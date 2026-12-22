@@ -87,11 +87,11 @@ export class SoundWorld {
     };
     const soft = this.loop('noise', 9, (l, r) => this.brown(l, r));
     if (next === 'rain') {
-      layer(this.loop('rain', 13, (l, r) => this.rain(l, r)), 1.15, 'lowpass', 6500, 0.4);
+      layer(this.loop('rain', 13, (l, r) => this.rain(l, r)), 1.4, 'lowpass', 6500, 0.4);
       layer(soft, 0.16, 'lowpass', 420, 0.4, 0.045, 90);
     } else if (next === 'river') {
-      layer(soft, 1.0, 'bandpass', 430, 0.5, 0.083, 130);
-      layer(soft, 0.75, 'bandpass', 1150, 0.9, 0.17, 300);
+      layer(soft, 0.62, 'bandpass', 430, 0.5, 0.083, 130);
+      layer(soft, 0.46, 'bandpass', 1150, 0.9, 0.17, 300);
     } else if (next === 'night') {
       layer(this.loop('crickets', 11, (l, r) => this.crickets(l, r)), 0.55, 'lowpass', 5200, 0.4);
       layer(soft, 0.24, 'lowpass', 340, 0.4, 0.05, 90);

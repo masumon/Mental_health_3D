@@ -44,7 +44,14 @@ public final class MainActivity extends Activity {
     root.setBackgroundColor(INK);
     setContentView(root);
     // The list of recent apps shows no picture of what was open, for people who share a phone.
-    if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false);
+    // Called by name, because the local debug build compiles against an older Android.
+    if (Build.VERSION.SDK_INT >= 33) {
+      try {
+        android.app.Activity.class.getMethod("setRecentsScreenshotEnabled", boolean.class).invoke(this, false);
+      } catch (ReflectiveOperationException e) {
+        android.util.Log.w("mind3d", "Recents screenshot setting is missing", e);
+      }
+    }
     voice = new Voice(this);
     open(saved);
   }
