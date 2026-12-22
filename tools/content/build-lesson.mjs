@@ -13,10 +13,10 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
     ...src,
     scenes: src.scenes.map((scene) => {
       let t = 0;
-      const segments = scene.segments.map(({ text, ev, cue }, i) => {
+      const segments = scene.segments.map(({ text, ev, cue, voice, who }, i) => {
         const start = t;
         t = round(t + Math.max(3, [...text].length / 12 + 1));
-        return { id: `${scene.id}-${i + 1}`, text, start, end: t, evidence: ev, ...(cue ? { cue } : {}), audio: null };
+        return { id: `${scene.id}-${i + 1}`, text, start, end: t, evidence: ev, ...(cue ? { cue } : {}), ...(voice ? { voice } : {}), ...(who ? { who } : {}), audio: null };
       });
       return { ...scene, segments, duration: t };
     }),

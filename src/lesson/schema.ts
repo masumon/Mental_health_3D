@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { PLACE_IDS, WHO } from '../stage/places/ids';
+import { POSE_IDS, type PoseId } from '../stage/poses';
 
 const status = z.enum(['NOT STARTED', 'IN PROGRESS', 'BLOCKED', 'REVIEW REQUIRED', 'PASSED', 'FAILED']);
 const physiology = z.strictObject({
@@ -8,11 +10,29 @@ const physiology = z.strictObject({
   tension: z.number().min(0).max(1),
 });
 const parts = z.record(z.string(), z.enum(['solid', 'ghost', 'hidden']));
+const level = z.number().min(0).max(1);
+/** People in a place. What is left out keeps its value from the sentence before. */
+const stageCue = z.strictObject({
+  inside: level.optional(), stare: level.optional(), stretch: level.optional(), mood: level.optional(),
+  poses: z.record(z.string(), z.enum(POSE_IDS as [PoseId, ...PoseId[]])).optional(),
+  glow: z.array(z.string()).optional(),
+  /** The lights come one after another, the way a person names things. */
+  inTurn: z.boolean().optional(),
+  /** A few words each; this is the only writing inside the scene. */
+  thoughts: z.array(z.string().max(18)).max(4).optional(),
+  away: z.array(z.string()).optional(),
+});
 const state = z.strictObject({
   view: z.string(), parts, highlight: z.array(z.string()), labels: z.array(z.string()).max(5),
   paths: z.array(z.string()), physiology, cut: z.number().min(0).max(1),
+  /** Seconds a heartbeat or breath change takes to arrive. Short when left out. */
+  ease: z.number().min(1).max(90).optional(),
+  /** How far attention has narrowed, 0..1: the edges of the picture fall away. */
+  narrow: z.number().min(0).max(1).optional(),
+  stage: stageCue.extend({ place: z.enum(PLACE_IDS) }).optional(),
 });
 const cue = state.partial().extend({
+  stage: stageCue.optional(),
   loop: z.number().int().min(1).max(4).optional(),
   overlay: z.enum(['emergency']).optional(),
 }).strict();
@@ -21,24 +41,48 @@ const segment = z.strictObject({
   evidence: z.array(z.string()), cue: cue.optional(),
   /** Path of a recorded, approved narration file. Null until one exists. */
   audio: z.string().nullable(),
+  /** Who speaks. Inner lines are composed examples of a thought, never a quotation from a real person. */
+  voice: z.enum(['narrator', 'inner', 'companion', 'other']).optional(),
+  /** Cast id of the person in the scene who says it. */
+  who: z.string().optional(),
 });
+const pick = z.strictObject({ text: z.string(), reply: z.string(), evidence: z.array(z.string()).min(1), fits: z.boolean().optional() });
 const interaction = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('find'), target: z.string(), prompt: z.string(), success: z.string() }),
   z.strictObject({
     type: z.literal('compare'), prompt: z.string(),
     a: z.strictObject({ label: z.string(), physiology }), b: z.strictObject({ label: z.string(), physiology }),
   }),
+  /** Thoughts a person may know from their own life. Never counted, scored or sent anywhere. */
+  z.strictObject({ type: z.literal('recognise'), prompt: z.string(), note: z.string(), options: z.array(pick).min(2) }),
+  /** Words to say or not to say. `fits` tells which. */
+  z.strictObject({ type: z.literal('say'), prompt: z.string(), options: z.array(pick.required({ fits: true })).min(2) }),
+  /** The learner's own taps bring the drawn heartbeat down, one step a tap. */
+  z.strictObject({ type: z.literal('settle'), prompt: z.string(), done: z.string(), note: z.string(), rates: z.array(z.number().min(40).max(160)).min(3) }),
 ]);
+/** The parts of an experience told from inside. Any topic can use them, in any order. */
+const beat = z.enum(['onset', 'body', 'help', 'thoughts', 'urge', 'clear-thinking', 'hope', 'steps', 'companion', 'aftermath', 'belief', 'prepare']);
 const scene = z.strictObject({
   id: z.string().regex(/^[a-z-]+$/), title: z.string(), state, segments: z.array(segment).min(1),
   duration: z.number().positive(), interaction: interaction.optional(), note: z.string().optional(),
+  beat: beat.optional(),
+  /** Seen by the person it happens to, or by the people around. */
+  lens: z.enum(['inside', 'outside']).optional(),
+  setting: z.enum(['rural', 'urban', 'any']).optional(),
 });
 
 export const lessonSchema = z.strictObject({
-  schemaVersion: z.literal('1.0.0'),
+  schemaVersion: z.literal('1.1.0'),
   id: z.string().regex(/^[a-z-]+$/), version: z.string().regex(/^\d+\.\d+\.\d+$/),
   title: z.string(), subtitle: z.string(), audience: z.string(), contentNote: z.string(),
+  /** Who it is written for. Adult-only lessons are listed apart from the ones for teenagers. */
+  ages: z.array(z.enum(['child', 'teen', 'adult', 'older'])).min(1),
+  adultOnly: z.boolean().optional(),
+  /** Shows a discreet way out, for people who share a phone or are not safe at home. */
+  sensitive: z.boolean().optional(),
   objectives: z.array(z.string()).min(1), disclaimer: z.string(), duration: z.number().positive(),
+  /** Who plays which part in a place, when it is not the person who usually does. */
+  casting: z.partialRecord(z.enum(PLACE_IDS), z.record(z.string(), z.enum(WHO).nullable())).optional(),
   scenes: z.array(scene).min(1),
   keyTerms: z.array(z.strictObject({ term: z.string(), en: z.string(), meaning: z.string(), evidence: z.array(z.string()).min(1) })),
   checks: z.array(z.strictObject({

@@ -10,13 +10,14 @@ const breath = { airways: 'solid', diaphragm: 'solid' };
 const person = { skin: 'ghost', ...cortexSolid, brainstem: 'solid', cerebellum: 'solid', ...heart, ...breath, adrenals: 'solid', kidneys: 'solid', stomach: 'ghost' };
 
 export default {
-  schemaVersion: '1.0.0',
+  schemaVersion: '1.1.0',
   id: 'panic-attack',
   version: '0.1.0',
   title: 'প্যানিক অ্যাটাক',
   subtitle: 'হঠাৎ তীব্র ভয়ের সময় মস্তিষ্ক ও শরীরে কী ঘটে',
   audience: 'প্রাপ্তবয়স্ক সাধারণ মানুষ, পরিবার ও শিক্ষার্থী',
   contentNote: 'এই পাঠে দ্রুত হৃদস্পন্দন ও শ্বাসের দৃশ্য আছে। দেখতে অস্বস্তি হলে যেকোনো সময় থামান। এই মুহূর্তে বুকে ব্যথা বা তীব্র শ্বাসকষ্ট হলে পাঠ দেখবেন না, আগে জরুরি সাহায্য নিন।',
+  ages: ['teen', 'adult', 'older'],
   objectives: [
     'প্যানিক অ্যাটাক কী এবং কী নয়, তা নিজের ভাষায় বলতে পারা',
     'বুক ধড়ফড়, দ্রুত শ্বাস, মাথা ঘোরা ও পেশি শক্ত হওয়ার কারণ বুঝতে পারা',

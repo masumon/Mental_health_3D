@@ -1,6 +1,11 @@
 import { useSyncExternalStore } from 'react';
+import type { WorldName } from '../world/palettes';
 
 export interface Settings {
+  world: 'auto' | WorldName;
+  light: 1 | 0.85 | 0.7 | 0.55;
+  ambient: 'off' | 'water' | 'breeze';
+  pace: 4 | 5 | 0;
   quality: 'auto' | 'high' | 'lite' | 'off';
   motion: 'auto' | 'full' | 'reduced';
   textScale: 1 | 1.15 | 1.3 | 1.5;
@@ -10,7 +15,7 @@ export interface Settings {
   muted: boolean;
 }
 const KEY = 'mind3d.settings.v1';
-const defaults: Settings = { quality: 'auto', motion: 'auto', textScale: 1, captions: true, speed: 1, volume: 1, muted: false };
+const defaults: Settings = { world: 'auto', light: 1, ambient: 'off', pace: 4, quality: 'auto', motion: 'auto', textScale: 1, captions: true, speed: 1, volume: 1, muted: false };
 
 const read = (): Settings => {
   try {
@@ -32,7 +37,18 @@ export function updateSettings(patch: Partial<Settings>) {
   for (const fn of listeners) fn();
 }
 export const getSettings = () => current;
+/** Left alone, the place follows the clock, and a phone set to dark gets the night. */
+export function pickWorld(s: Settings, hour = new Date().getHours()): WorldName {
+  if (s.world !== 'auto') return s.world;
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches || hour >= 19 || hour < 5) return 'night';
+  return hour >= 17 ? 'dusk' : 'dawn';
+}
+const BAR: Record<WorldName, string> = { dawn: '#eef2eb', dusk: '#2b2839', night: '#14232b' };
+
 export function applyToDocument() {
+  const world = pickWorld(current);
+  document.documentElement.dataset.world = world;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', BAR[world]);
   document.documentElement.style.setProperty('--scale', String(current.textScale));
   document.documentElement.dataset.motion = isReduced(current) ? 'reduced' : 'full';
 }

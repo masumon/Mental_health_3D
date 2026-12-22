@@ -8,6 +8,8 @@ import { EmergencyBlock, ReviewNote, SettingsSheet, SourceList } from './common'
 import { ExplorePage } from './ExplorePage';
 import { Icon } from './icons';
 import { LessonPage } from './LessonPage';
+import { WorldView } from './WorldView';
+import { useSettings } from './settings';
 
 const route = () => window.location.hash.replace(/^#\/?/, '').split('/');
 
@@ -25,13 +27,18 @@ export function App() {
   }, []);
   const [page, arg] = path;
   const home = !page;
+  const place = home ? 'home' : page === 'calm' ? 'calm' : null;
+  const { light } = useSettings();
+  useEffect(() => { document.documentElement.dataset.place = place ? 'world' : 'page'; }, [place]);
   return (
     <>
+      {place && <WorldView place={place} />}
+      {light < 1 && <div className="dim" style={{ opacity: (1 - light) * 1.1 }} aria-hidden="true" />}
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main')?.focus(); }}>মূল অংশে যান</a>
       <header className="top">
         {home ? <span className="brand">{site.appName}</span> : <a className="brand" href="#/"><Icon name="back" />{site.shortName}</a>}
         <nav aria-label="দ্রুত পথ">
-          {home && <button className="icon" onClick={() => setSettings(true)} aria-label="সেটিংস"><Icon name="settings" /></button>}
+          {(home || page === 'calm') && <button className="icon" onClick={() => setSettings(true)} aria-label="আরামের সেটিংস"><Icon name="settings" /></button>}
           <a className="sos" href="#/safety"><Icon name="emergency" />জরুরি</a>
         </nav>
       </header>
@@ -56,20 +63,17 @@ function Home() {
   const later = TOPICS.filter((t) => t.status === 'NOT STARTED');
   return (
     <main className="home" tabIndex={-1}>
-      {ready.map((t) => (
-        <section key={t.id} className="hero" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}fallback/cover.webp)` }}>
-          <div>
-            <h1>{site.tagline}</h1>
-            <h2>{t.title}</h2>
-            <p>{t.line}</p>
-            <a className="btn" href={`#/lesson/${t.id}`}><Icon name="play" fill /> পাঠ খুলুন</a>
-          </div>
-        </section>
-      ))}
-      <div className="page">
+      <section className="arrive">
+        <div className="say"><h1>এখানে কোনো তাড়া নেই</h1><p>{site.tagline}</p></div>
+        <div className="acts">
+          <a className="btn big" href="#/calm">এখন অস্থির লাগছে</a>
+          {ready.slice(0, 1).map((t) => <a key={t.id} className="btn glass" href={`#/lesson/${t.id}`}><Icon name="play" fill /> {t.title}: বুঝে দেখি</a>)}
+        </div>
+      </section>
+      <div className="below"><div className="page">
         <ul className="ways">
+          {ready.map((t) => <li key={t.id}><a href={`#/lesson/${t.id}`}><b>{t.title}</b><span>{t.line}</span></a></li>)}
           <li><a href="#/explore"><b>নিজে ঘুরে দেখুন</b><span>মস্তিষ্ক, হৃদপিণ্ড ও শ্বাসের 3D মডেল</span></a></li>
-          <li><a href="#/calm"><b>শ্বাস ও গ্রাউন্ডিং</b><span>ভয়ের মুহূর্তে মনোযোগ ফেরানোর অনুশীলন</span></a></li>
           <li><a href="#/safety"><b>জরুরি সাহায্য</b><span>বিপদচিহ্ন ও ফোন নম্বর</span></a></li>
         </ul>
         <h2>পরের পাঠ</h2>
@@ -77,7 +81,7 @@ function Home() {
         <ul className="later">{later.map((t) => <li key={t.id}><b>{t.title}</b><span>{t.line}</span></li>)}</ul>
         <ReviewNote />
         <Foot />
-      </div>
+      </div></div>
     </main>
   );
 }
@@ -132,9 +136,9 @@ function About() {
       <h2>লাইসেন্স ও কৃতজ্ঞতা</h2>
       <ul>
         <li>3D anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International। অংশগুলো একত্র করা, সরল করা ও রং করা হয়েছে। <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">লাইসেন্স</a></li>
-        <li>ফন্ট: Hind Siliguri ও Tiro Bangla, SIL Open Font License 1.1।</li>
+        <li>ফন্ট: Noto Sans Bengali ও Baloo Da 2, SIL Open Font License 1.1।</li>
         <li>software: Three.js, React, three-mesh-bvh, Zod (MIT License)।</li>
-        <li>স্নায়ুপথ ও হরমোনের রেখা এই প্রকল্পের নিজস্ব নকশা।</li>
+        <li>স্নায়ুপথ, হরমোনের রেখা, হাওরের দৃশ্য ও পরিবেশের শব্দ এই প্রকল্পের নিজস্ব তৈরি।</li>
       </ul>
     </main>
   );

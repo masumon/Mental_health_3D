@@ -7,6 +7,9 @@ import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { LabelLayer } from './labels';
 import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
 import { FlowPath } from './paths';
+import { Stage } from '../stage/Stage';
+import type { PlaceId } from '../stage/places/ids';
+import type { Casting } from '../stage/places/types';
 import type { AssetId, EngineStats, PartMode, PartSpec, PathSpec, SceneState, Tier, ViewSpec } from './types';
 
 export interface EngineOptions {
@@ -41,7 +44,7 @@ const SELECT = new THREE.Color('#7fe0c4');
 export class AnatomyEngine {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(30, 1, 0.02, 12);
+  private readonly camera = new THREE.PerspectiveCamera(30, 1, 0.03, 160);
   private readonly controls: OrbitControls;
   private readonly labels: LabelLayer;
   private readonly shared = createSharedUniforms();
@@ -51,6 +54,9 @@ export class AnatomyEngine {
   private readonly resizeObserver: ResizeObserver;
   private readonly timer = new THREE.Timer();
   private envTarget: THREE.WebGLRenderTarget | null = null;
+  private readonly key = new THREE.DirectionalLight('#fff1dd', 2.1);
+  private readonly rim = new THREE.DirectionalLight('#8fc7ff', 1.3);
+  private stage: Stage | null = null;
 
   private state: SceneState | null = null;
   private selected: string | null = null;
@@ -61,7 +67,8 @@ export class AnatomyEngine {
   private speed = 1;
   private reduced: boolean;
   private viewId = '';
-  private tween: { fromT: THREE.Vector3; fromO: THREE.Spherical; toT: THREE.Vector3; toO: THREE.Spherical; t: number } | null = null;
+  private placeId = '';
+  private tween: { fromT: THREE.Vector3; fromO: THREE.Spherical; toT: THREE.Vector3; toO: THREE.Spherical; fromF: number; toF: number; t: number } | null = null;
   private heartPhase = 0;
   private breathPhase = 0;
   private hr = 70;
@@ -71,6 +78,7 @@ export class AnatomyEngine {
   private cut = 0;
   private dirty = true;
   private disposed = false;
+  private still = false;
   private frames = 0;
   private fps = 0;
   private fpsAt = performance.now();
@@ -96,9 +104,8 @@ export class AnatomyEngine {
     this.scene.environmentIntensity = 0.55;
     room.dispose();
     pmrem.dispose();
-    const key = new THREE.DirectionalLight('#fff1dd', 2.1);
+    const { key, rim } = this;
     key.position.set(0.8, 1.2, 1.6);
-    const rim = new THREE.DirectionalLight('#8fc7ff', 1.3);
     rim.position.set(-1.4, 0.6, -1.2);
     // Lights ride with the camera so the lit side always faces the learner.
     this.camera.add(key, rim, key.target, rim.target);
@@ -128,11 +135,22 @@ export class AnatomyEngine {
     this.renderer.setAnimationLoop(this.frame);
   }
 
-  async load(assets: AssetId[]): Promise<void> {
+  /** Everything asked for has arrived, the later places included. */
+  complete: Promise<void> = Promise.resolve();
+
+  /** Resolves once the first place and the body can be shown; later places follow while the lesson runs. */
+  async load(assets: AssetId[], places: PlaceId[] = [], casting: Partial<Record<PlaceId, Casting>> = {}): Promise<void> {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     const done = assets.map(() => 0);
-    const report = () => this.o.onProgress?.(done.reduce((a, b) => a + b, 0) / assets.length);
-    await Promise.all(assets.map(async (asset, i) => {
+    let people = 0;
+    const steps = assets.length + (places.length ? 2 : 0);
+    const report = () => this.o.onProgress?.(Math.min(1, (done.reduce((a, b) => a + b, 0) + Math.min(places.length ? 2 : 0, people * 0.6)) / steps));
+    if (places.length) {
+      if (this.o.tier === 'high') { this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap; }
+      this.stage = new Stage({ loader, assetBase: this.o.assetBase, high: this.o.tier === 'high' });
+      this.scene.add(this.stage.group);
+    }
+    await Promise.all([this.stage?.load(places.slice(0, 1), casting, () => { people++; report(); }), ...assets.map(async (asset, i) => {
       const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
       const gltf = await loader.loadAsync(file, (e) => {
         done[i] = e.total ? (e.loaded / e.total) * 0.9 : 0.4;
@@ -147,9 +165,18 @@ export class AnatomyEngine {
       }
       done[i] = 1;
       report();
-    }));
+    })]);
+    if (this.disposed) return;
     if (this.state) this.applyState(this.state, true);
     this.dirty = true;
+    this.complete = (async () => {
+      for (const id of places.slice(1)) {
+        await new Promise((r) => setTimeout(r, 250));
+        if (this.disposed) return;
+        await this.stage!.load([id], casting);
+        if (this.state?.stage?.place === id) this.applyState(this.state, true);
+      }
+    })();
   }
 
   private addPart(spec: PartSpec, source: THREE.Mesh) {
@@ -193,7 +220,13 @@ export class AnatomyEngine {
     const labels = this.isolated ? [this.isolated] : state.labels.filter((id) => this.modeOf(id) !== 'hidden');
     if (this.selected && !labels.includes(this.selected) && this.modeOf(this.selected) !== 'hidden') labels.push(this.selected);
     this.labels.show(labels, this.selected);
-    if (state.view !== this.viewId) this.setView(state.view, instant);
+    const before = this.stage?.presence ?? 0;
+    this.stage?.apply(this.isolated ? null : state.stage ?? null, instant || (before < 0.01 && !!state.stage));
+    // The same name in another place is another view.
+    const place = state.stage?.place ?? '';
+    const moved = place !== this.placeId;
+    this.placeId = place;
+    if (moved || state.view !== this.viewId) this.setView(state.view, instant || (moved && !!place));
     if (instant) this.settle();
     this.dirty = true;
   }
@@ -265,16 +298,34 @@ export class AnatomyEngine {
     this.dirty = true;
   }
 
-  private fitDistance(radius: number) {
-    const v = THREE.MathUtils.degToRad(this.camera.fov / 2);
+  private fitDistance(radius: number, fov: number) {
+    const v = THREE.MathUtils.degToRad(fov / 2);
     const h = Math.atan(Math.tan(v) * this.camera.aspect);
     return radius / Math.sin(Math.min(v, h));
   }
 
+  /**
+   * On a tall screen a room cannot be seen by stepping back, there is a wall in the way.
+   * The lens widens first, and only then does the camera move, by a little.
+   */
+  private fitShot(radius: number, fov: number) {
+    const near = radius / Math.sin(THREE.MathUtils.degToRad(fov / 2)), want = radius * 0.8, a = this.camera.aspect;
+    if (a >= 1) return { fov, distance: near };
+    const half = Math.min(Math.atan(Math.tan(Math.asin(want / near)) / a), THREE.MathUtils.degToRad(Math.max(fov, 74) / 2));
+    const seen = Math.atan(Math.tan(half) * a);
+    return { fov: THREE.MathUtils.radToDeg(half) * 2, distance: Math.min(near * 1.2, Math.max(near * 0.9, want / Math.sin(seen))) };
+  }
+
   private setView(id: string, instant: boolean) {
+    const shot = this.stage?.shot(id);
     const view = this.o.views[id];
-    if (!view) return;
+    if (!shot && !view) return;
     this.viewId = id;
+    if (shot) {
+      const f = this.fitShot(shot.radius, shot.fov);
+      return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, f.distance);
+    }
+    if (!view) return;
     this.moveTo(new THREE.Vector3(...view.target), new THREE.Vector3(...view.dir), view.radius, instant);
   }
 
@@ -283,14 +334,15 @@ export class AnatomyEngine {
     if (sphere) this.moveTo(sphere.center.clone(), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
   }
 
-  private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean) {
+  private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean, fov = 30, distance = this.fitDistance(radius, fov)) {
     // Spend whatever spin is left from the last drag, or it would push the view off its mark.
     this.controls.enableDamping = false;
     this.controls.update();
     this.controls.enableDamping = !this.reduced;
-    const toO = new THREE.Spherical().setFromVector3(dir.setLength(this.fitDistance(radius)));
+    const toO = new THREE.Spherical().setFromVector3(dir.setLength(distance));
     if (instant || this.reduced) {
       this.tween = null;
+      this.setFov(fov);
       this.controls.target.copy(target);
       this.camera.position.setFromSpherical(toO).add(target);
       this.controls.update();
@@ -299,9 +351,14 @@ export class AnatomyEngine {
       let d = toO.theta - fromO.theta;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       toO.theta = fromO.theta + d;
-      this.tween = { fromT: this.controls.target.clone(), fromO, toT: target, toO, t: 0 };
+      this.tween = { fromT: this.controls.target.clone(), fromO, toT: target, toO, fromF: this.camera.fov, toF: fov, t: 0 };
     }
     this.dirty = true;
+  }
+
+  private setFov(fov: number) {
+    this.camera.fov = fov;
+    this.camera.updateProjectionMatrix();
   }
 
   /** Jumps every eased value to its target. Used for scrubbing, reduced motion and still images. */
@@ -361,10 +418,11 @@ export class AnatomyEngine {
     for (const path of this.paths.values()) active = path.update(mdt, animate, this.reduced) || active;
 
     if (p) {
-      this.hr = damp(this.hr, p.heartRate, 1.6, dt);
-      this.br = damp(this.br, p.breathRate, 1.6, dt);
-      this.depth = damp(this.depth, p.breathDepth, 1.6, dt);
-      this.tension = damp(this.tension, p.tension, 1.8, dt);
+      const rate = this.state?.ease ? 3 / this.state.ease : 1.6;
+      this.hr = damp(this.hr, p.heartRate, rate, dt);
+      this.br = damp(this.br, p.breathRate, rate, dt);
+      this.depth = damp(this.depth, p.breathDepth, rate, dt);
+      this.tension = damp(this.tension, p.tension, rate, dt);
       const cut = this.cutOverride ?? this.state!.cut;
       const c = this.reduced ? cut : damp(this.cut, cut, 5, dt);
       if (Math.abs(c - this.cut) > 1e-4) active = true;
@@ -384,10 +442,19 @@ export class AnatomyEngine {
     this.shared.uTension.value = this.tension;
     this.shared.uTremor.value = animate ? this.tension : 0;
     for (const part of this.parts.values()) part.u.uCut.value = this.cut;
+    if (this.stage) {
+      const on = this.stage.update(dt, { breath: this.shared.uBreath.value, beat: this.shared.uBeatV.value, tremor: this.shared.uTremor.value }, animate, this.reduced);
+      // A place brings its own light; the studio light of the anatomy steps back for it.
+      const away = this.stage.presence * (1 - (this.state?.stage?.inside ?? 0) * 0.6);
+      this.key.intensity = 2.1 * (1 - 0.78 * away);
+      this.rim.intensity = 1.3 * (1 - 0.8 * away);
+      this.scene.environmentIntensity = 0.55 * (1 - 0.68 * away);
+      active = active || on;
+    }
 
     if (this.tween) {
       const tw = this.tween;
-      tw.t = Math.min(1, tw.t + dt / 1.5);
+      tw.t = Math.min(1, tw.t + dt / 2.4);
       const e = tw.t < 0.5 ? 4 * tw.t ** 3 : 1 - (-2 * tw.t + 2) ** 3 / 2;
       this.controls.target.lerpVectors(tw.fromT, tw.toT, e);
       const s = new THREE.Spherical(
@@ -396,6 +463,7 @@ export class AnatomyEngine {
         THREE.MathUtils.lerp(tw.fromO.theta, tw.toO.theta, e),
       );
       this.camera.position.setFromSpherical(s).add(this.controls.target);
+      if (tw.fromF !== tw.toF) this.setFov(THREE.MathUtils.lerp(tw.fromF, tw.toF, e));
       if (tw.t >= 1) this.tween = null;
       active = true;
     }
@@ -407,12 +475,13 @@ export class AnatomyEngine {
     this.renderer.render(this.scene, this.camera);
     const size = this.o.canvas;
     this.labels.layout(this.camera, size.clientWidth, size.clientHeight);
-    this.measure(performance.now());
+    if (!this.still) this.measure(performance.now());
   }
 
   /** Stops live playback and draws one exact moment of a state. Used to make the still images. */
   freeze(state: SceneState, seconds: number) {
     this.renderer.setAnimationLoop(null);
+    this.still = true;
     this.setMotion(true);
     this.applyState(state, true);
     for (let t = 0; t < seconds; t += 1 / 30) this.step(1 / 30);
@@ -537,7 +606,7 @@ export class AnatomyEngine {
 
   stats(): EngineStats {
     const i = this.renderer.info;
-    return { tier: this.o.tier, triangles: this.triangles, calls: i.render.calls, geometries: i.memory.geometries, textures: i.memory.textures, fps: Math.round(this.fps), pixelRatio: this.pixelRatio };
+    return { tier: this.o.tier, triangles: this.triangles + (this.stage?.triangles() ?? 0), calls: i.render.calls, geometries: i.memory.geometries, textures: i.memory.textures, fps: Math.round(this.fps), pixelRatio: this.pixelRatio };
   }
 
   dispose() {
@@ -558,6 +627,7 @@ export class AnatomyEngine {
       part.mesh.material.dispose();
     }
     for (const path of this.paths.values()) path.dispose();
+    this.stage?.dispose();
     this.parts.clear();
     this.envTarget?.dispose();
     this.renderer.dispose();

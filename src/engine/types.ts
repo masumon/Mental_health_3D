@@ -1,4 +1,6 @@
 /** Data contract between lesson content and the 3D engine. No lesson-specific logic lives here. */
+import type { StageState } from '../stage/state';
+
 export type PartMode = 'solid' | 'ghost' | 'hidden';
 export type AssetId = 'brain' | 'body';
 export type Tier = 'high' | 'lite';
@@ -55,6 +57,10 @@ export interface SceneState {
   physiology: Physiology;
   /** 0 = whole, 1 = the person's left half of cuttable parts is removed. */
   cut: number;
+  /** Seconds a physiology change takes. */
+  ease?: number;
+  /** People in a place. Left out when only the anatomy is shown. */
+  stage?: StageState | null;
 }
 
 export interface EngineStats {

@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "steps": [
+    { "id": "calm-1", "kind": "say", "text": "এখানে একটু থামুন", "more": "আপনি একা নন। একটা একটা করে এগোব, কোনো তাড়া নেই।", "evidence": ["mindwell-helper"] },
+    { "id": "calm-2", "kind": "say", "text": "এটা প্যানিকের ঢেউ হতে পারে", "more": "ঢেউ যেমন ওঠে, তেমন নেমেও যায়। এখন জোর করে থামাতে হবে না।", "evidence": ["nhs-wales-panic", "mindwell-helper"] },
+    { "id": "calm-3", "kind": "say", "text": "পা দুটো মাটিতে রাখুন", "more": "মেঝেটা টের পান। চাইলে দুই পা আস্তে আস্তে মাটিতে চাপ দিন।", "evidence": ["mind-panic-help"] },
+    { "id": "calm-4", "kind": "sense", "text": "পাঁচটা জিনিস দেখুন", "more": "চারপাশে তাকান। একটা একটা করে নাম বলুন।", "evidence": ["nhsinform-grounding"] },
+    { "id": "calm-5", "kind": "sense", "text": "চারটা জিনিস ছুঁয়ে দেখুন", "more": "কাপড়, চেয়ার, দেয়াল বা নিজের হাত।", "evidence": ["nhsinform-grounding"] },
+    { "id": "calm-6", "kind": "sense", "text": "তিনটা শব্দ শুনুন", "more": "কাছের একটা, দূরের একটা, আর যেটা এতক্ষণ খেয়াল করেননি।", "evidence": ["nhsinform-grounding"] },
+    { "id": "calm-7", "kind": "breath", "text": "আরামে শ্বাস", "more": "শাপলাটা যেমন খোলে আর গুটায়, সেভাবে শ্বাস নিন আর ছাড়ুন। জোর করবেন না। শ্বাসে মন দিলে খারাপ লাগলে এই ধাপ বাদ দিন।", "evidence": ["nhs-breathing", "meuret-ritz-2010"] },
+    { "id": "calm-8", "kind": "after", "text": "এতটুকুই যথেষ্ট", "more": "একটু কমলে ভালো, না কমলেও আপনার দোষ নেই। পানি খান, বসুন, কাছের কাউকে জানান।", "evidence": ["mindwell-helper"] }
+  ]
+}

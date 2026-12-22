@@ -1,0 +1,279 @@
+import * as THREE from 'three';
+import type { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { Figure } from './Figure';
+import { placeUniforms } from './kit';
+import { PLACES } from './places';
+import type { PlaceId } from './places/ids';
+import type { StageState } from './state';
+import type { CastMember, Casting, Place } from './places/types';
+import type { PoseId } from './poses';
+
+export interface StageDrive { breath: number; beat: number; tremor: number; }
+/** Eye point of the anatomy, which never moves. The place is laid around it. */
+const ANATOMY_EYE = new THREE.Vector3(0, 1.592, 0.068);
+/** Seconds between two things that are named one after another. */
+const GAP = 1.15;
+export const STAGE_SCALE = 1.066;
+/** Marks that sit on the shell of a room and move with it. */
+const WALLS = new Set(['door', 'window', 'fan']);
+const damp = THREE.MathUtils.damp;
+
+interface Mark { at: readonly [number, number, number]; sprite: THREE.Sprite; ring: THREE.Mesh | null; now: number; }
+interface Thought { sprite: THREE.Sprite; now: number; text: string; }
+
+export class Stage {
+  readonly group = new THREE.Group();
+  private readonly places = new Map<PlaceId, Built>();
+  private current: Built | null = null;
+  private state: StageState | null = null;
+  private readonly u = placeUniforms();
+  private readonly gltf = new Map<string, Promise<GLTF>>();
+  private readonly halo = haloTexture();
+  private readonly sun = new THREE.DirectionalLight();
+  private readonly fill = new THREE.HemisphereLight();
+  private readonly thoughts: Thought[] = [];
+  private gone = false;
+  private stretch = 0;
+  private glowKey = '';
+  private glowAt = 0;
+  private time = 0;
+  /** 0..1, how much of the light belongs to the place rather than to the anatomy view. */
+  presence = 0;
+
+  constructor(private readonly o: { loader: GLTFLoader; assetBase: string; high: boolean }) {
+    this.group.scale.setScalar(STAGE_SCALE);
+    this.group.visible = false;
+    this.sun.castShadow = o.high;
+    this.sun.shadow.mapSize.set(1536, 1536);
+    this.sun.shadow.bias = -0.0006;
+    this.sun.shadow.normalBias = 0.012;
+    this.sun.shadow.radius = 3;
+    const c = this.sun.shadow.camera;
+    c.left = -2.6; c.right = 2.6; c.top = 2.6; c.bottom = -2.6; c.near = 0.5; c.far = 12;
+    this.group.add(this.sun, this.sun.target, this.fill);
+  }
+
+  /** Fetches the people and builds the rooms a lesson needs. */
+  async load(ids: PlaceId[], casting: Partial<Record<PlaceId, Casting>> = {}, onStep?: () => void): Promise<void> {
+    for (const id of ids) {
+      if (this.places.has(id)) continue;
+      const place = PLACES[id]({ high: this.o.high, u: this.u });
+      const parts = casting[id] ?? {};
+      const cast = place.cast.filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null).map((c) => ({ ...c, who: parts[c.id] ?? c.who }));
+      const people = new Map<string, { figure: Figure; spec: CastMember }>();
+      await Promise.all(cast.map(async (c, i) => {
+        const g = await this.person(c.who);
+        const figure = new Figure(g, c.look ?? {}, i + 1, this.o.high, c.pose);
+        figure.root.position.set(...c.at);
+        figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
+        people.set(c.id, { figure, spec: c });
+        onStep?.();
+      }));
+      const root = new THREE.Group();
+      root.visible = false;
+      root.add(place.group, ...[...people.values()].map((p) => p.figure.root));
+      const marks = new Map<string, Mark>();
+      for (const [k, at] of Object.entries(place.marks)) {
+        const flat = k === 'feet';
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.halo, color: '#ffd89a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+        sprite.position.set(...at); sprite.renderOrder = 20; sprite.visible = false;
+        let ring: THREE.Mesh | null = null;
+        if (flat) {
+          ring = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.3, 48, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd89a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+          ring.position.set(...at); ring.renderOrder = 6; root.add(ring);
+        }
+        root.add(sprite);
+        marks.set(k, { sprite, ring, now: 0, at });
+      }
+      this.group.add(root);
+      const b: Built = { id, place, root, people, marks };
+      this.align(b);
+      if (this.gone) return;
+      this.places.set(id, b);
+      if (this.state?.place === id) this.apply(this.state, true);
+    }
+  }
+
+  private person(who: string) {
+    let g = this.gltf.get(who);
+    if (!g) { g = this.o.loader.loadAsync(`${this.o.assetBase}models/people/${who}.glb`); this.gltf.set(who, g); }
+    return g;
+  }
+
+  /** Moves the whole place so that the main person's eyes meet the eyes of the anatomy. */
+  private align(b: Built) {
+    const hero = b.people.get(b.place.hero)!.figure;
+    hero.setPose(b.place.cast.find((c) => c.id === b.place.hero)!.pose === 'stand' ? 'stand' : 'sit', true);
+    hero.straight = 1;
+    hero.update(0, { breath: 0, tremor: 0, time: 0, still: true });
+    const eye = hero.eyeAt();
+    hero.straight = 0;
+    b.offset = ANATOMY_EYE.clone().sub(eye.multiplyScalar(STAGE_SCALE));
+  }
+
+  get views() {
+    return this.current?.place.shots;
+  }
+  /** A shot in the coordinates of the anatomy scene, or null when the id is not one. */
+  shot(id: string, place?: PlaceId): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number } | null {
+    const b = place ? this.places.get(place) : this.current;
+    const s = b?.place.shots[id];
+    if (!b || !s) return null;
+    return { target: new THREE.Vector3(...s.target).multiplyScalar(STAGE_SCALE).add(b.offset!), dir: new THREE.Vector3(...s.dir), radius: s.radius * STAGE_SCALE, fov: s.fov ?? 30 };
+  }
+
+  apply(state: StageState | null, instant: boolean) {
+    this.state = state;
+    const next = state ? this.places.get(state.place) ?? null : null;
+    if (next !== this.current) {
+      if (this.current) this.current.root.visible = false;
+      this.current = next;
+      if (next) {
+        next.root.visible = true;
+        this.group.position.copy(next.offset!);
+        const l = next.place.light;
+        this.sun.color.set(l.sun); this.sun.position.set(...l.sunAt); this.sun.target.position.set(0.4, 0.7, 0);
+        this.fill.color.set(l.sky); this.fill.groundColor.set(l.ground);
+      }
+      instant = true;
+    }
+    this.group.visible = !!next;
+    if (!next || !state) return;
+    for (const [id, p] of next.people) {
+      p.figure.root.visible = !state.away.includes(id);
+      p.figure.setPose(state.poses[id] ?? p.spec.pose, instant);
+      const hero = id === next.place.hero;
+      p.figure.xrayGoal = hero ? state.inside : 0;
+      p.figure.fade = hero ? 0 : state.inside;
+      p.figure.stare = hero ? 0 : state.stare * this.towardsHero(p.spec, state.poses[id] ?? p.spec.pose);
+      p.figure.stareUp = hero ? 0 : state.stare;
+      p.figure.glowGoal = state.glow.includes(id) ? 1 : 0;
+      p.figure.talk = state.talk === id;
+      if (instant) p.figure.settle();
+    }
+    if (this.glowKey !== state.glow.join()) { this.glowKey = state.glow.join(); this.glowAt = this.time; }
+    this.think(state.thoughts, instant);
+    if (instant) {
+      this.u.uDim.value = state.inside; this.u.uMood.value = state.mood; this.stretch = state.stretch;
+      for (const [k, m] of next.marks) m.now = state.glow.includes(k) ? 1 : 0;
+      for (const t of this.thoughts) t.now = state.thoughts.includes(t.text) ? 1 : 0;
+    }
+  }
+
+  private towardsHero(c: CastMember, _pose: PoseId) {
+    const [x, , z] = c.at;
+    let a = (Math.atan2(-x, -z) * THREE.MathUtils.RAD2DEG) - c.turn;
+    a = ((a + 540) % 360) - 180;
+    return THREE.MathUtils.clamp(a, -68, 68);
+  }
+
+  private think(words: string[], instant: boolean) {
+    for (const w of words) if (!this.thoughts.some((t) => t.text === w)) {
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: wordTexture(w), transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
+      const img = sprite.material.map!.image as HTMLCanvasElement;
+      const h = 0.05;
+      sprite.scale.set((h * img.width) / img.height, h, 1);
+      sprite.userData.size = sprite.scale.clone();
+      sprite.renderOrder = 30;
+      this.group.add(sprite);
+      this.thoughts.push({ sprite, now: 0, text: w });
+    }
+    if (instant) for (const t of this.thoughts) t.sprite.visible = words.includes(t.text);
+  }
+
+  /** Returns whether anything is on stage. */
+  update(dt: number, d: StageDrive, moving: boolean, instant: boolean): boolean {
+    const b = this.current, s = this.state;
+    const goal = b && s ? 1 : 0;
+    this.presence = instant ? goal : damp(this.presence, goal, 3, dt);
+    if (!b || !s) return false;
+    if (moving) this.time += dt;
+    const t = this.time, k = (now: number, want: number, rate: number) => (instant ? want : damp(now, want, rate, dt));
+    this.u.uDim.value = k(this.u.uDim.value, s.inside, 2.4);
+    this.u.uMood.value = k(this.u.uMood.value, s.mood, 1.4);
+    this.stretch = k(this.stretch, s.stretch, 0.8);
+    const l = b.place.light, open = 1 - this.u.uDim.value * 0.75;
+    this.sun.intensity = l.sunPower * open * (1 - 0.45 * this.u.uMood.value);
+    this.fill.intensity = l.fill * open;
+    b.place.update(t, dt, moving, this.stretch);
+    for (const { figure, spec } of b.people.values()) {
+      figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
+      if (!figure.root.visible) continue;
+      const hero = spec.id === b.place.hero;
+      figure.update(instant ? 10 : dt, { breath: hero || s.glow.includes('together') ? d.breath : 0.5 - 0.5 * Math.cos(t * 1.4 + spec.at[0] * 5), tremor: hero ? d.tremor : 0, time: t, still: !moving });
+      figure.root.visible = figure.fadeNow < 0.98;
+    }
+    for (const [name, m] of b.marks) {
+      const turn = s.glow.indexOf(name), since = this.time - this.glowAt - turn * GAP;
+      const lit = turn < 0 ? 0 : !s.inTurn || instant || !moving ? 1 : since < 0 ? 0 : since < GAP ? 1 : 0.35;
+      m.now = k(m.now, lit, 4);
+      if (b.place.warp && !m.ring && WALLS.has(name)) { const w = b.place.warp(this.stretch); m.sprite.position.set(m.at[0] * w[0], m.at[1] * w[1], m.at[2] * w[2]); }
+      const pulse = moving ? 0.86 + 0.14 * Math.sin(t * 2.2) : 1;
+      m.sprite.visible = m.now > 0.01;
+      const size = (m.ring ? 0.3 : 0.42) * (0.7 + 0.3 * m.now) * pulse;
+      m.sprite.scale.set(size, size, 1);
+      m.sprite.material.opacity = m.now * (m.ring ? 0.12 : 0.6);
+      if (m.ring) {
+        const r = moving ? (t * 0.35) % 1 : 0.4;
+        m.ring.visible = m.now > 0.01;
+        m.ring.scale.setScalar(0.7 + r * 0.9);
+        (m.ring.material as THREE.MeshBasicMaterial).opacity = m.now * 0.55 * (1 - r) * Math.min(1, r * 6 + (moving ? 0 : 1));
+      }
+    }
+    const hero = b.people.get(b.place.hero)!.figure, head = hero.eyeAt().add(hero.root.position), n = Math.max(1, s.thoughts.length);
+    for (const th of this.thoughts) {
+      const i = s.thoughts.indexOf(th.text);
+      th.now = k(th.now, i >= 0 ? 1 : 0, 2.2);
+      th.sprite.visible = th.now > 0.01;
+      if (!th.sprite.visible) continue;
+      if (i >= 0) th.sprite.userData.slot = i;
+      // The words sway on either side of the head and never leave the picture.
+      const slot = th.sprite.userData.slot as number, side = slot % 2 ? 1 : -1, sway = Math.sin(t * 0.7 + slot * 2);
+      const a = 0.42 + side * (n === 1 ? 0.95 : 1.15) + sway * 0.16, r = 0.17 + 0.012 * Math.sin(t * 0.9 + slot);
+      th.sprite.position.set(head.x + Math.sin(a) * r, head.y + 0.1 - 0.085 * Math.floor(slot / 2) - 0.045 * (slot % 2) + Math.sin(t * 1.1 + slot) * 0.012, head.z - 0.02 + Math.cos(a) * r);
+      th.sprite.scale.copy(th.sprite.userData.size as THREE.Vector3).multiplyScalar(0.94 + 0.06 * d.beat);
+      th.sprite.material.opacity = th.now * (0.85 + 0.15 * sway);
+    }
+    return true;
+  }
+
+  triangles() {
+    let n = 0;
+    this.current?.root.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (g && o.visible) n += (g.index?.count ?? g.attributes.position?.count ?? 0) / 3; });
+    return Math.round(n);
+  }
+
+  has(id: PlaceId) { return this.places.has(id); }
+
+  dispose() {
+    this.gone = true;
+    this.group.traverse((o) => {
+      const m = o as THREE.Mesh;
+      m.geometry?.dispose();
+      for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
+    });
+    this.halo.dispose();
+    this.sun.dispose();
+  }
+}
+interface Built { id: PlaceId; place: Place; root: THREE.Group; people: Map<string, { figure: Figure; spec: CastMember }>; marks: Map<string, Mark>; offset?: THREE.Vector3; }
+
+function haloTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d')!, r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,.95)'); r.addColorStop(0.25, 'rgba(255,255,255,.42)'); r.addColorStop(0.6, 'rgba(255,255,255,.12)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+function wordTexture(text: string) {
+  const c = document.createElement('canvas'), g = c.getContext('2d')!, font = '600 64px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = font;
+  c.width = Math.ceil(g.measureText(text).width) + 72; c.height = 124;
+  g.font = font; g.textBaseline = 'middle'; g.textAlign = 'center';
+  g.fillStyle = 'rgba(24,34,48,.62)';
+  g.beginPath(); g.roundRect(4, 8, c.width - 8, c.height - 16, 54); g.fill();
+  g.fillStyle = '#f6ecda'; g.fillText(text, c.width / 2, c.height * 0.54);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}

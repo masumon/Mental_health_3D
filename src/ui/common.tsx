@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import emergency from '../config/emergency.json';
 import { LAYERS, SOURCE, type AnatomyPart } from '../content';
 import type { PartMode } from '../engine/types';
+import { setAmbient } from '../world/ambient';
 import { Icon } from './icons';
 import { updateSettings, useSettings, type Settings } from './settings';
 
@@ -104,7 +105,7 @@ function Choice<K extends keyof Settings>({ name, legend, options }: { name: K; 
       <legend>{legend}</legend>
       {options.map((o) => (
         <label key={String(o.value)}>
-          <input type="radio" name={name} checked={s[name] === o.value} onChange={() => updateSettings({ [name]: o.value })} />
+          <input type="radio" name={name} checked={s[name] === o.value} onChange={() => { updateSettings({ [name]: o.value }); if (name === 'ambient') setAmbient(o.value as Settings['ambient']); }} />
           <span>{o.label}</span>
         </label>
       ))}
@@ -114,7 +115,10 @@ function Choice<K extends keyof Settings>({ name, legend, options }: { name: K; 
 
 export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?: boolean }) {
   return (
-    <Sheet title="সেটিংস" onClose={onClose}>
+    <Sheet title="আরামের সেটিংস" onClose={onClose}>
+      <Choice name="world" legend="রং ও আলো" options={[{ value: 'auto', label: 'সময়ের সঙ্গে' }, { value: 'dawn', label: 'ভোর' }, { value: 'dusk', label: 'গোধূলি' }, { value: 'night', label: 'রাত' }]} />
+      <Choice name="light" legend="পর্দার উজ্জ্বলতা" options={[{ value: 1, label: 'পুরো' }, { value: 0.85, label: 'একটু কম' }, { value: 0.7, label: 'মৃদু' }, { value: 0.55, label: 'খুব মৃদু' }]} />
+      <Choice name="ambient" legend="পেছনের শব্দ" options={[{ value: 'off', label: 'নীরব' }, { value: 'water', label: 'পানি' }, { value: 'breeze', label: 'বাতাস' }]} />
       <Choice name="textScale" legend="লেখার আকার" options={[{ value: 1, label: 'সাধারণ' }, { value: 1.15, label: 'বড়' }, { value: 1.3, label: 'আরও বড়' }, { value: 1.5, label: 'সবচেয়ে বড়' }]} />
       <Choice name="motion" legend="নড়াচড়া" options={[{ value: 'auto', label: 'ফোনের মতো' }, { value: 'full', label: 'চালু' }, { value: 'reduced', label: 'কম' }]} />
       <Choice name="quality" legend="3D মান" options={[{ value: 'auto', label: 'নিজে বাছবে' }, { value: 'high', label: 'উঁচু' }, { value: 'lite', label: 'হালকা' }, { value: 'off', label: '3D ছাড়া' }]} />
