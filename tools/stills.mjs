@@ -1,0 +1,62 @@
+// Renders the still image of every lesson step (used when 3D cannot run), the cover and the PNG icons.
+// Run after `npm run build`:  npm run stills [-- segment-id ...]
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createServer } from 'vite';
+import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
+
+const only = process.argv.slice(2);
+const vite = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
+const { resolveState } = await vite.ssrLoadModule('/src/lesson/resolve.ts');
+const lesson = JSON.parse(await readFile(join(root, 'src/content/lessons/panic-attack.json'), 'utf8'));
+await vite.close();
+
+const jobs = lesson.scenes.flatMap((s) => s.segments.map((g, i) => ({ id: g.id, state: resolveState(s, i), size: [820, 820] })));
+const byId = (id) => jobs.find((j) => j.id === id).state;
+jobs.push({ id: 'cover', state: { ...byId('what-3'), labels: [], paths: ['sympathetic'], highlight: [] }, size: [1100, 1100] });
+const list = only.length ? jobs.filter((j) => only.includes(j.id)) : jobs;
+
+const out = join(root, 'public/fallback');
+await mkdir(out, { recursive: true });
+const site = await serve();
+const browser = await launch();
+
+async function worker(n) {
+  const page = await browser.newPage({ viewport: { width: 820, height: 820 } });
+  page.on('pageerror', (e) => console.error(e.message));
+  await page.addInitScript(() => localStorage.setItem('mind3d.settings.v1', JSON.stringify({ quality: 'high' })));
+  await page.goto(`${site.url}#/explore`);
+  await ready(page);
+  await page.addStyleTag({ content: '.tools,.stage-tag{display:none!important}.stage{position:fixed!important;inset:0;z-index:99}*{transition:none!important}' });
+  for (;;) {
+    const job = list.shift();
+    if (!job) break;
+    await page.setViewportSize({ width: job.size[0], height: job.size[1] });
+    await page.waitForTimeout(300);
+    await page.evaluate((s) => { window.__engine.setMotion(true); window.__engine.applyState(s, true); }, job.state);
+    await page.waitForTimeout(1300);
+    const png = await page.locator('.stage').screenshot();
+    const webp = await page.evaluate(async (b64) => {
+      const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+      const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c.toDataURL('image/webp', 0.8).split(',')[1];
+    }, png.toString('base64'));
+    await writeFile(join(out, `${job.id}.webp`), Buffer.from(webp, 'base64'));
+    console.log(n, job.id, Math.round(webp.length * 0.75 / 1024), 'KB');
+  }
+  await page.close();
+}
+await Promise.all([0, 1, 2].map(worker));
+
+if (!only.length) {
+  const svg = await readFile(join(root, 'public/icon.svg'), 'utf8');
+  for (const size of [192, 512]) {
+    const page = await browser.newPage({ viewport: { width: size, height: size } });
+    await page.setContent(`<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
+    await page.screenshot({ path: join(root, `public/icon-${size}.png`) });
+    await page.close();
+  }
+}
+await browser.close();
+site.close();

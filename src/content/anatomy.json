@@ -1,0 +1,876 @@
+{
+ "source": "bodyparts3d",
+ "parts": [
+  {
+   "id": "prefrontal",
+   "asset": "brain",
+   "name": "ফ্রন্টাল লোব (সামনের অংশ)",
+   "term": "Frontal lobe, prefrontal areas",
+   "color": "#dcaea1",
+   "roughness": 0.62,
+   "texture": "cortex",
+   "cuttable": true,
+   "group": "cortex",
+   "anchors": [
+    [
+     0.034,
+     1.678,
+     0.046
+    ],
+    [
+     -0.034,
+     1.678,
+     0.046
+    ]
+   ],
+   "info": "পরিকল্পনা, যুক্তি দিয়ে ভাবা আর পরিস্থিতি যাচাই করার কাজে বড় ভূমিকা রাখে। ভয়ের মুহূর্তে এই অংশও মস্তিষ্কের অন্য অংশের সঙ্গে মিলে কাজ করে।",
+   "evidence": [
+    "ninds-brain",
+    "kyriakoulis-2025"
+   ]
+  },
+  {
+   "id": "motor-sensory",
+   "asset": "brain",
+   "name": "নড়াচড়া ও স্পর্শের অঞ্চল",
+   "term": "Pre- and postcentral gyri",
+   "color": "#d6a294",
+   "roughness": 0.62,
+   "texture": "cortex",
+   "cuttable": true,
+   "group": "cortex",
+   "anchors": [
+    [
+     0.045,
+     1.69,
+     -0.025
+    ],
+    [
+     -0.045,
+     1.69,
+     -0.025
+    ]
+   ],
+   "info": "শরীর নড়ানোর নির্দেশ দেয় এবং স্পর্শ, ব্যথা ও তাপমাত্রার খবর গ্রহণ করে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "parietal",
+   "asset": "brain",
+   "name": "প্যারাইটাল লোব",
+   "term": "Parietal lobe",
+   "color": "#dab0a0",
+   "roughness": 0.62,
+   "texture": "cortex",
+   "cuttable": true,
+   "group": "cortex",
+   "anchors": [
+    [
+     0.045,
+     1.675,
+     -0.07
+    ],
+    [
+     -0.045,
+     1.675,
+     -0.07
+    ]
+   ],
+   "info": "স্বাদ ও স্পর্শের মতো অনুভূতির খবর বুঝতে এবং পড়া ও হিসাবের কাজে সাহায্য করে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "temporal",
+   "asset": "brain",
+   "name": "টেম্পোরাল লোব",
+   "term": "Temporal lobe",
+   "color": "#d3a08f",
+   "roughness": 0.62,
+   "texture": "cortex",
+   "cuttable": true,
+   "group": "cortex",
+   "anchors": [
+    [
+     0.062,
+     1.618,
+     -0.02
+    ],
+    [
+     -0.062,
+     1.618,
+     -0.02
+    ]
+   ],
+   "info": "শব্দ চেনা ও স্মৃতির কাজে যুক্ত। অ্যামিগডালা ও হিপোক্যাম্পাস এই লোবের ভেতরের দিকে থাকে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "occipital",
+   "asset": "brain",
+   "name": "অক্সিপিটাল লোব",
+   "term": "Occipital lobe",
+   "color": "#d9ab9d",
+   "roughness": 0.62,
+   "texture": "cortex",
+   "cuttable": true,
+   "group": "cortex",
+   "anchors": [
+    [
+     0.025,
+     1.625,
+     -0.1
+    ],
+    [
+     -0.025,
+     1.625,
+     -0.1
+    ]
+   ],
+   "info": "চোখ থেকে আসা খবর বিশ্লেষণ করে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "white-matter",
+   "asset": "brain",
+   "name": "শ্বেত পদার্থ",
+   "term": "Cerebral white matter",
+   "color": "#efe3d3",
+   "roughness": 0.7,
+   "texture": "none",
+   "cuttable": true,
+   "group": "cortex",
+   "anchors": [
+    [
+     0.03,
+     1.66,
+     -0.03
+    ],
+    [
+     -0.03,
+     1.66,
+     -0.03
+    ]
+   ],
+   "info": "মস্তিষ্কের এক অংশ থেকে আরেক অংশে খবর নিয়ে যাওয়া স্নায়ুতন্তুর গুচ্ছ।",
+   "evidence": [
+    "openstax-cns"
+   ]
+  },
+  {
+   "id": "cingulate",
+   "asset": "brain",
+   "name": "সিঙ্গুলেট কর্টেক্স",
+   "term": "Cingulate gyrus",
+   "color": "#cf9fa6",
+   "roughness": 0.6,
+   "texture": "cortex",
+   "cuttable": true,
+   "group": "network",
+   "anchors": [
+    [
+     -0.006,
+     1.664,
+     0.02
+    ]
+   ],
+   "info": "শরীরের ভেতরের অবস্থার খবর আর আবেগ নিয়ে কাজ করা নেটওয়ার্কের একটি অংশ।",
+   "evidence": [
+    "khalsa-2018",
+    "kyriakoulis-2025"
+   ]
+  },
+  {
+   "id": "insula",
+   "asset": "brain",
+   "name": "ইনসুলা",
+   "term": "Insula",
+   "color": "#c98fb0",
+   "roughness": 0.6,
+   "texture": "cortex",
+   "group": "network",
+   "anchors": [
+    [
+     0.042,
+     1.643,
+     0.0
+    ],
+    [
+     -0.042,
+     1.643,
+     0.0
+    ]
+   ],
+   "info": "হৃদস্পন্দন বা শ্বাসের মতো শরীরের ভেতরের খবর গ্রহণ ও বিশ্লেষণের একটি গুরুত্বপূর্ণ জায়গা।",
+   "evidence": [
+    "khalsa-2018"
+   ]
+  },
+  {
+   "id": "corpus-callosum",
+   "asset": "brain",
+   "name": "কর্পাস ক্যালোসাম",
+   "term": "Corpus callosum",
+   "color": "#f1e7d8",
+   "roughness": 0.65,
+   "texture": "none",
+   "group": "deep",
+   "anchors": [
+    [
+     0.002,
+     1.656,
+     -0.01
+    ]
+   ],
+   "info": "মস্তিষ্কের বাঁ ও ডান পাশকে যুক্ত করা স্নায়ুতন্তুর সেতু।",
+   "evidence": [
+    "openstax-cns"
+   ]
+  },
+  {
+   "id": "thalamus",
+   "asset": "brain",
+   "name": "থ্যালামাস",
+   "term": "Thalamus",
+   "color": "#b9a2d0",
+   "roughness": 0.55,
+   "texture": "organ",
+   "group": "network",
+   "anchors": [
+    [
+     0.012,
+     1.638,
+     -0.02
+    ],
+    [
+     -0.012,
+     1.638,
+     -0.02
+    ]
+   ],
+   "info": "শরীর ও ইন্দ্রিয় থেকে আসা খবর মস্তিষ্কের অন্য অংশে পৌঁছে দেওয়ার কেন্দ্র।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "hippocampus",
+   "asset": "brain",
+   "name": "হিপোক্যাম্পাস",
+   "term": "Hippocampus",
+   "color": "#8fbdb0",
+   "roughness": 0.55,
+   "texture": "organ",
+   "group": "network",
+   "anchors": [
+    [
+     0.031,
+     1.617,
+     -0.022
+    ],
+    [
+     -0.031,
+     1.617,
+     -0.022
+    ]
+   ],
+   "info": "স্মৃতি তৈরি ও মনে করার কাজে সাহায্য করে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "amygdala",
+   "asset": "brain",
+   "name": "অ্যামিগডালা",
+   "term": "Amygdala",
+   "color": "#dd7d5c",
+   "roughness": 0.5,
+   "texture": "organ",
+   "group": "network",
+   "anchors": [
+    [
+     0.025,
+     1.617,
+     0.0
+    ],
+    [
+     -0.025,
+     1.617,
+     0.0
+    ]
+   ],
+   "info": "সম্ভাব্য বিপদ শনাক্ত করা ও শরীরকে সাড়া দিতে প্রস্তুত করার নেটওয়ার্কের একটি অংশ। এটি একা ভয় বা প্যানিক তৈরি করে না: অ্যামিগডালা নষ্ট হয়ে যাওয়া তিনজন মানুষেরও গবেষণাগারে প্যানিক হয়েছিল।",
+   "evidence": [
+    "kyriakoulis-2025",
+    "fanselow-2018",
+    "feinstein-2013"
+   ]
+  },
+  {
+   "id": "hypothalamus",
+   "asset": "brain",
+   "name": "হাইপোথ্যালামাস",
+   "term": "Hypothalamus",
+   "color": "#e3bd62",
+   "roughness": 0.5,
+   "texture": "organ",
+   "group": "network",
+   "anchors": [
+    [
+     0.005,
+     1.619,
+     0.001
+    ]
+   ],
+   "info": "শরীরের ভেতরের ভারসাম্য ও চাপের সাড়া নিয়ন্ত্রণে মস্তিষ্ক আর শরীরের মধ্যে সংযোগ রাখে।",
+   "evidence": [
+    "ninds-brain",
+    "apa-stress"
+   ]
+  },
+  {
+   "id": "pituitary",
+   "asset": "brain",
+   "name": "পিটুইটারি গ্রন্থি",
+   "term": "Pituitary gland",
+   "color": "#d98ea9",
+   "roughness": 0.5,
+   "texture": "organ",
+   "group": "deep",
+   "anchors": [
+    [
+     0.0,
+     1.606,
+     0.007
+    ]
+   ],
+   "info": "হাইপোথ্যালামাসের নির্দেশে নানা হরমোন ছাড়ে।",
+   "evidence": [
+    "apa-stress",
+    "openstax-adrenal"
+   ]
+  },
+  {
+   "id": "brainstem",
+   "asset": "brain",
+   "name": "ব্রেনস্টেম",
+   "term": "Brainstem",
+   "color": "#d2bd9f",
+   "roughness": 0.6,
+   "texture": "organ",
+   "group": "network",
+   "anchors": [
+    [
+     0.008,
+     1.585,
+     -0.018
+    ]
+   ],
+   "info": "শ্বাস ও হৃদস্পন্দনের মতো স্বয়ংক্রিয় কাজ চালায় এবং মস্তিষ্ককে শরীরের সঙ্গে যুক্ত রাখে।",
+   "evidence": [
+    "ninds-brain",
+    "kyriakoulis-2025"
+   ]
+  },
+  {
+   "id": "cerebellum",
+   "asset": "brain",
+   "name": "সেরিবেলাম",
+   "term": "Cerebellum",
+   "color": "#cc9d90",
+   "roughness": 0.62,
+   "texture": "cortex",
+   "group": "deep",
+   "anchors": [
+    [
+     0.03,
+     1.59,
+     -0.07
+    ],
+    [
+     -0.03,
+     1.59,
+     -0.07
+    ]
+   ],
+   "info": "নড়াচড়ার সমন্বয় ও শরীরের ভারসাম্য রাখতে সাহায্য করে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "id": "skin",
+   "asset": "body",
+   "name": "ত্বক",
+   "term": "Skin",
+   "color": "#b9927d",
+   "roughness": 0.7,
+   "motion": "skin",
+   "texture": "none",
+   "group": "shell",
+   "anchors": [
+    [
+     0.0,
+     1.55,
+     0.09
+    ]
+   ],
+   "info": "শরীরের বাইরের আবরণ। এখানে শুধু শরীরের সীমারেখা বোঝাতে স্বচ্ছভাবে দেখানো হয়েছে।",
+   "evidence": [
+    "bodyparts3d"
+   ]
+  },
+  {
+   "id": "skull",
+   "asset": "body",
+   "name": "মাথার খুলি",
+   "term": "Skull",
+   "color": "#e6dcc6",
+   "roughness": 0.75,
+   "texture": "bone",
+   "group": "bone",
+   "anchors": [
+    [
+     0.045,
+     1.66,
+     0.06
+    ]
+   ],
+   "info": "মস্তিষ্ককে ঘিরে থাকা হাড়। এখানে মস্তিষ্কের অবস্থান বোঝাতে দেখানো হয়েছে।",
+   "evidence": [
+    "bodyparts3d"
+   ]
+  },
+  {
+   "id": "spine",
+   "asset": "body",
+   "name": "মেরুদণ্ড",
+   "term": "Vertebral column",
+   "color": "#e2d6bd",
+   "roughness": 0.75,
+   "texture": "bone",
+   "group": "bone",
+   "anchors": [
+    [
+     0.0,
+     1.42,
+     -0.05
+    ]
+   ],
+   "info": "এর ভেতর দিয়ে সুষুম্নাকাণ্ড যায়, যা মস্তিষ্কের নির্দেশ শরীরে পৌঁছে দেয়।",
+   "evidence": [
+    "openstax-ans"
+   ]
+  },
+  {
+   "id": "ribcage",
+   "asset": "body",
+   "name": "পাঁজর",
+   "term": "Ribs and sternum",
+   "color": "#e4dac4",
+   "roughness": 0.75,
+   "motion": "ribs",
+   "texture": "bone",
+   "group": "bone",
+   "anchors": [
+    [
+     0.09,
+     1.24,
+     0.075
+    ],
+    [
+     -0.09,
+     1.24,
+     0.075
+    ]
+   ],
+   "info": "হৃদপিণ্ড ও ফুসফুসকে ঘিরে রাখে এবং শ্বাস নেওয়ার সময় ওপরে ও বাইরে সরে।",
+   "evidence": [
+    "openstax-breathing"
+   ]
+  },
+  {
+   "id": "shoulder-girdle",
+   "asset": "body",
+   "name": "কাঁধের হাড়",
+   "term": "Clavicles and scapulae",
+   "color": "#e4dac4",
+   "roughness": 0.75,
+   "texture": "bone",
+   "group": "bone",
+   "anchors": [
+    [
+     0.12,
+     1.41,
+     0.01
+    ]
+   ],
+   "info": "কলারবোন ও কাঁধের পাখনার হাড়। এখানে ঘাড় ও কাঁধের পেশির অবস্থান বোঝাতে দেখানো হয়েছে।",
+   "evidence": [
+    "bodyparts3d"
+   ]
+  },
+  {
+   "id": "neck-shoulder-muscles",
+   "asset": "body",
+   "name": "ঘাড় ও কাঁধের পেশি",
+   "term": "Trapezius, sternocleidomastoid and neck muscles",
+   "color": "#a9483f",
+   "roughness": 0.55,
+   "motion": "muscle",
+   "texture": "muscle",
+   "group": "muscle",
+   "anchors": [
+    [
+     0.075,
+     1.435,
+     -0.05
+    ],
+    [
+     -0.075,
+     1.435,
+     -0.05
+    ]
+   ],
+   "info": "চাপের সময় শরীরের পেশি শক্ত হয়ে যায়। ঘাড় ও কাঁধে তা অনেকেই টের পান।",
+   "evidence": [
+    "apa-stress"
+   ]
+  },
+  {
+   "id": "heart-ventricles",
+   "asset": "body",
+   "name": "হৃদপিণ্ডের নিলয়",
+   "term": "Ventricles of the heart",
+   "color": "#a63c37",
+   "roughness": 0.42,
+   "motion": "ventricle",
+   "texture": "muscle",
+   "group": "heart",
+   "anchors": [
+    [
+     0.04,
+     1.29,
+     0.065
+    ]
+   ],
+   "info": "নিচের দুটি প্রকোষ্ঠ। এরা সংকুচিত হয়ে ফুসফুসে ও সারা শরীরে রক্ত পাঠায়।",
+   "evidence": [
+    "openstax-heart"
+   ]
+  },
+  {
+   "id": "heart-atria",
+   "asset": "body",
+   "name": "হৃদপিণ্ডের অলিন্দ",
+   "term": "Atria of the heart",
+   "color": "#8c4552",
+   "roughness": 0.42,
+   "motion": "atrium",
+   "texture": "muscle",
+   "group": "heart",
+   "anchors": [
+    [
+     -0.025,
+     1.32,
+     0.035
+    ],
+    [
+     0.04,
+     1.335,
+     0.01
+    ]
+   ],
+   "info": "ওপরের দুটি প্রকোষ্ঠ। রক্ত এখানে এসে জমা হয়, তারপর নিলয়ে যায়।",
+   "evidence": [
+    "openstax-heart"
+   ]
+  },
+  {
+   "id": "coronary-arteries",
+   "asset": "body",
+   "name": "হৃদপিণ্ডের নিজস্ব ধমনি",
+   "term": "Coronary arteries",
+   "color": "#d6534a",
+   "roughness": 0.4,
+   "motion": "ventricle",
+   "texture": "none",
+   "group": "heart",
+   "anchors": [
+    [
+     0.03,
+     1.31,
+     0.07
+    ]
+   ],
+   "info": "হৃদপিণ্ডের পেশিকে রক্ত জোগায়। এখানে রক্ত চলাচল আটকে গেলে হার্ট অ্যাটাক হয়, যা প্যানিক অ্যাটাক থেকে আলাদা এবং জরুরি অবস্থা।",
+   "evidence": [
+    "nhs-heart-attack"
+   ]
+  },
+  {
+   "id": "great-arteries",
+   "asset": "body",
+   "name": "বড় ধমনি",
+   "term": "Aorta, carotid arteries and pulmonary trunk",
+   "color": "#c4453f",
+   "roughness": 0.42,
+   "motion": "vessel",
+   "texture": "none",
+   "group": "vessel",
+   "anchors": [
+    [
+     0.018,
+     1.38,
+     0.0
+    ]
+   ],
+   "info": "হৃদপিণ্ড থেকে রক্ত বাইরে নিয়ে যায়।",
+   "evidence": [
+    "openstax-heart"
+   ]
+  },
+  {
+   "id": "great-veins",
+   "asset": "body",
+   "name": "বড় শিরা",
+   "term": "Venae cavae",
+   "color": "#5b6f9e",
+   "roughness": 0.45,
+   "motion": "vessel",
+   "texture": "none",
+   "group": "vessel",
+   "anchors": [
+    [
+     -0.018,
+     1.2,
+     0.015
+    ]
+   ],
+   "info": "শরীর থেকে রক্ত হৃদপিণ্ডে ফিরিয়ে আনে।",
+   "evidence": [
+    "openstax-heart"
+   ]
+  },
+  {
+   "id": "airways",
+   "asset": "body",
+   "name": "শ্বাসনালি ও ফুসফুসের ভেতরের শাখা",
+   "term": "Trachea and bronchial tree",
+   "color": "#d9b7a4",
+   "roughness": 0.5,
+   "motion": "airway",
+   "texture": "organ",
+   "group": "breath",
+   "anchors": [
+    [
+     0.055,
+     1.31,
+     0.01
+    ],
+    [
+     -0.055,
+     1.31,
+     0.01
+    ]
+   ],
+   "info": "এই নালিগুলো দিয়ে বাতাস ফুসফুসে যায়। মডেলে ফুসফুসের নরম অংশটি নেই, তাই শুধু ভেতরের শাখাগুলো দেখা যাচ্ছে।",
+   "evidence": [
+    "openstax-breathing",
+    "bodyparts3d"
+   ]
+  },
+  {
+   "id": "diaphragm",
+   "asset": "body",
+   "name": "ডায়াফ্রাম",
+   "term": "Diaphragm",
+   "color": "#b0584a",
+   "roughness": 0.5,
+   "motion": "diaphragm",
+   "texture": "muscle",
+   "group": "breath",
+   "anchors": [
+    [
+     0.05,
+     1.25,
+     0.04
+    ],
+    [
+     -0.05,
+     1.25,
+     0.04
+    ]
+   ],
+   "info": "শ্বাস নেওয়ার প্রধান পেশি। সংকুচিত হলে নিচে নামে, তখন ফুসফুসে বাতাস ঢোকে।",
+   "evidence": [
+    "openstax-breathing"
+   ]
+  },
+  {
+   "id": "adrenals",
+   "asset": "body",
+   "name": "অ্যাড্রিনাল গ্রন্থি",
+   "term": "Adrenal glands",
+   "color": "#e0a94e",
+   "roughness": 0.45,
+   "texture": "organ",
+   "group": "stress",
+   "anchors": [
+    [
+     0.05,
+     1.165,
+     -0.015
+    ],
+    [
+     -0.045,
+     1.155,
+     -0.015
+    ]
+   ],
+   "info": "দুই কিডনির ওপরে থাকা দুটি ছোট গ্রন্থি। সংকেত পেলে রক্তে অ্যাড্রিনালিন ও নরঅ্যাড্রিনালিন ছাড়ে।",
+   "evidence": [
+    "openstax-adrenal",
+    "mccorry-2007"
+   ]
+  },
+  {
+   "id": "kidneys",
+   "asset": "body",
+   "name": "কিডনি",
+   "term": "Kidneys",
+   "color": "#9a5348",
+   "roughness": 0.45,
+   "texture": "organ",
+   "group": "stress",
+   "anchors": [
+    [
+     0.06,
+     1.1,
+     -0.015
+    ],
+    [
+     -0.06,
+     1.1,
+     -0.015
+    ]
+   ],
+   "info": "রক্ত ছেঁকে প্রস্রাব তৈরি করে। এখানে অ্যাড্রিনাল গ্রন্থির অবস্থান বোঝাতে দেখানো হয়েছে।",
+   "evidence": [
+    "openstax-adrenal"
+   ]
+  },
+  {
+   "id": "stomach",
+   "asset": "body",
+   "name": "পাকস্থলী",
+   "term": "Stomach",
+   "color": "#c98978",
+   "roughness": 0.45,
+   "texture": "organ",
+   "group": "digest",
+   "anchors": [
+    [
+     0.055,
+     1.18,
+     0.06
+    ]
+   ],
+   "info": "চাপের সময় হজমের কাজ কিছুটা কমে যেতে পারে, তখন বমি ভাব বা অস্বস্তি লাগতে পারে।",
+   "evidence": [
+    "openstax-ans",
+    "apa-stress"
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "shell",
+   "name": "শরীরের সীমারেখা",
+   "parts": [
+    "skin"
+   ]
+  },
+  {
+   "id": "bone",
+   "name": "হাড়",
+   "parts": [
+    "skull",
+    "spine",
+    "ribcage",
+    "shoulder-girdle"
+   ]
+  },
+  {
+   "id": "muscle",
+   "name": "ঘাড় ও কাঁধের পেশি",
+   "parts": [
+    "neck-shoulder-muscles"
+   ]
+  },
+  {
+   "id": "heart",
+   "name": "হৃদপিণ্ড ও বড় রক্তনালি",
+   "parts": [
+    "heart-ventricles",
+    "heart-atria",
+    "coronary-arteries",
+    "great-arteries",
+    "great-veins"
+   ]
+  },
+  {
+   "id": "breath",
+   "name": "শ্বাসনালি ও ডায়াফ্রাম",
+   "parts": [
+    "airways",
+    "diaphragm"
+   ]
+  },
+  {
+   "id": "stress",
+   "name": "অ্যাড্রিনাল, কিডনি ও পাকস্থলী",
+   "parts": [
+    "adrenals",
+    "kidneys",
+    "stomach"
+   ]
+  },
+  {
+   "id": "cortex",
+   "name": "মস্তিষ্কের বাইরের অংশ",
+   "parts": [
+    "prefrontal",
+    "motor-sensory",
+    "parietal",
+    "temporal",
+    "occipital",
+    "white-matter",
+    "cingulate"
+   ]
+  },
+  {
+   "id": "deep",
+   "name": "মস্তিষ্কের গভীরের অংশ",
+   "parts": [
+    "insula",
+    "corpus-callosum",
+    "thalamus",
+    "hippocampus",
+    "amygdala",
+    "hypothalamus",
+    "pituitary",
+    "brainstem",
+    "cerebellum"
+   ]
+  }
+ ]
+}

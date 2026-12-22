@@ -1,0 +1,27 @@
+// Turns lesson authoring sources into versioned lesson JSON with subtitle timestamps.
+// Timing is an estimate for silent playback: 12 Bengali code points per second plus a pause.
+// When a voice speaks, the player follows the voice and these times only pace the silent mode.
+import { readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const round = (n) => Math.round(n * 10) / 10;
+for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
+  const { default: src } = await import(join(here, file));
+  const lesson = {
+    ...src,
+    scenes: src.scenes.map((scene) => {
+      let t = 0;
+      const segments = scene.segments.map(({ text, ev, cue }, i) => {
+        const start = t;
+        t = round(t + Math.max(3, [...text].length / 12 + 1));
+        return { id: `${scene.id}-${i + 1}`, text, start, end: t, evidence: ev, ...(cue ? { cue } : {}), audio: null };
+      });
+      return { ...scene, segments, duration: t };
+    }),
+  };
+  lesson.duration = round(lesson.scenes.reduce((a, s) => a + s.duration, 0));
+  writeFileSync(join(here, '../../src/content/lessons', `${src.id}.json`), JSON.stringify(lesson, null, 1) + '\n');
+  console.log(src.id, `${Math.round(lesson.duration / 6) / 10} min`, lesson.scenes.length, 'scenes');
+}

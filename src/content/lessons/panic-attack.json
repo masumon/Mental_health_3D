@@ -1,0 +1,1402 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "panic-attack",
+ "version": "0.1.0",
+ "title": "প্যানিক অ্যাটাক",
+ "subtitle": "হঠাৎ তীব্র ভয়ের সময় মস্তিষ্ক ও শরীরে কী ঘটে",
+ "audience": "প্রাপ্তবয়স্ক সাধারণ মানুষ, পরিবার ও শিক্ষার্থী",
+ "contentNote": "এই পাঠে দ্রুত হৃদস্পন্দন ও শ্বাসের দৃশ্য আছে। দেখতে অস্বস্তি হলে যেকোনো সময় থামান। এই মুহূর্তে বুকে ব্যথা বা তীব্র শ্বাসকষ্ট হলে পাঠ দেখবেন না, আগে জরুরি সাহায্য নিন।",
+ "objectives": [
+  "প্যানিক অ্যাটাক কী এবং কী নয়, তা নিজের ভাষায় বলতে পারা",
+  "বুক ধড়ফড়, দ্রুত শ্বাস, মাথা ঘোরা ও পেশি শক্ত হওয়ার কারণ বুঝতে পারা",
+  "ভয় ও শরীরের অনুভূতি কীভাবে একে অন্যকে বাড়ায়, তা চিনতে পারা",
+  "কোন লক্ষণে দেরি না করে জরুরি সাহায্য নিতে হবে, তা মনে রাখতে পারা"
+ ],
+ "disclaimer": "এটি সরল করা ব্যাখ্যামূলক 3D দৃশ্য। এটি আপনার শরীর বা মস্তিষ্কের scan নয়, এবং এটি দেখে রোগ নির্ণয় করা যায় না।",
+ "scenes": [
+  {
+   "id": "what",
+   "title": "প্যানিক অ্যাটাক কী",
+   "state": {
+    "view": "person",
+    "parts": {
+     "skin": "ghost",
+     "prefrontal": "solid",
+     "motor-sensory": "solid",
+     "parietal": "solid",
+     "temporal": "solid",
+     "occipital": "solid",
+     "brainstem": "solid",
+     "cerebellum": "solid",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid",
+     "airways": "solid",
+     "diaphragm": "solid",
+     "adrenals": "solid",
+     "kidneys": "solid",
+     "stomach": "ghost"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "what-1",
+     "text": "প্যানিক অ্যাটাক হলো হঠাৎ আসা তীব্র ভয় বা অস্বস্তির ঢেউ। এর সঙ্গে শরীরেও জোরালো পরিবর্তন টের পাওয়া যায়।",
+     "start": 0,
+     "end": 9.8,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 124,
+       "breathRate": 27,
+       "breathDepth": 0.75,
+       "tension": 0.8
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "what-2",
+     "text": "বুক ধড়ফড় করতে পারে, শ্বাস দ্রুত হতে পারে, মাথা হালকা লাগতে পারে, হাত কাঁপতে পারে।",
+     "start": 9.8,
+     "end": 17.7,
+     "evidence": [
+      "nhs-anxiety-fear-panic"
+     ],
+     "cue": {
+      "highlight": [
+       "heart-ventricles",
+       "airways"
+      ],
+      "labels": [
+       "heart-ventricles",
+       "airways"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "what-3",
+     "text": "অনেক সময় চোখে পড়ার মতো কোনো কারণ ছাড়াই এটি শুরু হয়। বেশির ভাগ অ্যাটাক পাঁচ থেকে বিশ মিনিট থাকে, কারও ক্ষেত্রে আরও বেশি।",
+     "start": 17.7,
+     "end": 29,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "audio": null
+    },
+    {
+     "id": "what-4",
+     "text": "এটি দুর্বলতা নয়, অভিনয়ও নয়। আবার একবার প্যানিক অ্যাটাক হলেই যে প্যানিক ডিসঅর্ডার আছে, তা-ও নয়।",
+     "start": 29,
+     "end": 38.2,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "cue": {
+      "highlight": [],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "what-5",
+     "text": "চলুন দেখি, এই সময় মস্তিষ্ক ও শরীরে কী ঘটে।",
+     "start": 38.2,
+     "end": 42.8,
+     "evidence": [],
+     "cue": {
+      "view": "head",
+      "parts": {
+       "skin": "ghost",
+       "skull": "ghost"
+      },
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 14,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 42.8
+  },
+  {
+   "id": "brain",
+   "title": "মস্তিষ্কের বিপদ-সংকেত",
+   "state": {
+    "view": "brain",
+    "parts": {
+     "prefrontal": "solid",
+     "motor-sensory": "solid",
+     "parietal": "solid",
+     "temporal": "solid",
+     "occipital": "solid",
+     "insula": "solid",
+     "corpus-callosum": "solid",
+     "thalamus": "solid",
+     "hippocampus": "solid",
+     "amygdala": "solid",
+     "hypothalamus": "solid",
+     "pituitary": "solid",
+     "brainstem": "solid",
+     "cerebellum": "solid",
+     "cingulate": "solid"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "brain-1",
+     "text": "মস্তিষ্কের অনেকগুলো অংশ একসঙ্গে কাজ করে সম্ভাব্য বিপদ খোঁজে। এখন বাইরের একটি পাশ সরিয়ে ভেতরটা দেখছি।",
+     "start": 0,
+     "end": 9.4,
+     "evidence": [
+      "kyriakoulis-2025"
+     ],
+     "cue": {
+      "cut": 1,
+      "view": "network"
+     },
+     "audio": null
+    },
+    {
+     "id": "brain-2",
+     "text": "এটি অ্যামিগডালা। বিপদের আভাস পেলে শরীরকে সাড়া দিতে প্রস্তুত করার কাজে এটি অংশ নেয়।",
+     "start": 9.4,
+     "end": 17.4,
+     "evidence": [
+      "kyriakoulis-2025",
+      "fanselow-2018"
+     ],
+     "cue": {
+      "highlight": [
+       "amygdala"
+      ],
+      "labels": [
+       "amygdala"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "brain-3",
+     "text": "তবে ভয়ের একটিমাত্র কেন্দ্র বা সুইচ নেই। ইনসুলা, থ্যালামাস, হাইপোথ্যালামাস, ব্রেনস্টেম ও সামনের অংশও এই নেটওয়ার্কে থাকে।",
+     "start": 17.4,
+     "end": 28.5,
+     "evidence": [
+      "kyriakoulis-2025",
+      "feinstein-2013",
+      "khalsa-2018"
+     ],
+     "cue": {
+      "highlight": [
+       "amygdala",
+       "insula",
+       "thalamus",
+       "hypothalamus",
+       "brainstem"
+      ],
+      "labels": [
+       "amygdala",
+       "insula",
+       "thalamus",
+       "hypothalamus",
+       "brainstem"
+      ],
+      "paths": [
+       "threat-network"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "brain-4",
+     "text": "প্যানিকের সময় এই নেটওয়ার্ক সত্যিকারের বিপদ না থাকলেও সতর্কসংকেত দিতে পারে। কেন কারও বেশি হয়, তার পুরো উত্তর বিজ্ঞানীরা এখনো জানেন না।",
+     "start": 28.5,
+     "end": 40.8,
+     "evidence": [
+      "nhs-wales-panic",
+      "kyriakoulis-2025"
+     ],
+     "cue": {
+      "labels": [
+       "amygdala",
+       "brainstem"
+      ]
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "find",
+    "target": "amygdala",
+    "prompt": "মডেলটি ঘুরিয়ে অ্যামিগডালা খুঁজে স্পর্শ করুন।",
+    "success": "ঠিক ধরেছেন। এটি অ্যামিগডালা। কানের ভেতর দিকে, টেম্পোরাল লোবের গভীরে থাকে।"
+   },
+   "duration": 40.8
+  },
+  {
+   "id": "signal",
+   "title": "সংকেত শরীরে নামে",
+   "state": {
+    "view": "personLeft",
+    "parts": {
+     "skin": "ghost",
+     "prefrontal": "ghost",
+     "motor-sensory": "ghost",
+     "parietal": "ghost",
+     "temporal": "ghost",
+     "occipital": "ghost",
+     "brainstem": "solid",
+     "cerebellum": "solid",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid",
+     "airways": "solid",
+     "diaphragm": "solid",
+     "adrenals": "solid",
+     "kidneys": "solid",
+     "stomach": "solid",
+     "spine": "solid",
+     "hypothalamus": "solid",
+     "amygdala": "solid"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "signal-1",
+     "text": "মস্তিষ্ক থেকে সতর্কসংকেত মেরুদণ্ড বেয়ে সারা শরীরে ছড়ায়। এই পথের নাম সিমপ্যাথেটিক স্নায়ুব্যবস্থা।",
+     "start": 0,
+     "end": 9.3,
+     "evidence": [
+      "openstax-ans",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "paths": [
+       "sympathetic"
+      ],
+      "highlight": [
+       "brainstem"
+      ],
+      "labels": [
+       "brainstem",
+       "spine"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "signal-2",
+     "text": "এর কাজ শরীরকে লড়াই করতে বা সরে যেতে প্রস্তুত করা। এটি শরীরের স্বাভাবিক একটি সুরক্ষাব্যবস্থা।",
+     "start": 9.3,
+     "end": 18.1,
+     "evidence": [
+      "openstax-ans",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 124,
+       "breathRate": 27,
+       "breathDepth": 0.75,
+       "tension": 0.8
+      },
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "signal-3",
+     "text": "সংকেত একই সময়ে হৃদপিণ্ড, শ্বাসনালি, পাকস্থলী ও অ্যাড্রিনাল গ্রন্থিতে পৌঁছায়। তাই শরীরের অনেক জায়গায় একসঙ্গে পরিবর্তন টের পাওয়া যায়।",
+     "start": 18.1,
+     "end": 30.5,
+     "evidence": [
+      "openstax-ans"
+     ],
+     "cue": {
+      "highlight": [
+       "heart-ventricles",
+       "airways",
+       "adrenals",
+       "stomach"
+      ],
+      "labels": [
+       "heart-ventricles",
+       "airways",
+       "adrenals",
+       "stomach"
+      ]
+     },
+     "audio": null
+    }
+   ],
+   "note": "কমলা রেখাগুলো স্নায়ুপথের নকশা, আসল স্নায়ুর মাপ বা সঠিক অবস্থান নয়।",
+   "duration": 30.5
+  },
+  {
+   "id": "adrenaline",
+   "title": "অ্যাড্রিনালিন",
+   "state": {
+    "view": "adrenal",
+    "parts": {
+     "skin": "ghost",
+     "spine": "ghost",
+     "ribcage": "ghost",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid",
+     "adrenals": "solid",
+     "kidneys": "solid"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 105,
+     "breathRate": 27,
+     "breathDepth": 0.75,
+     "tension": 0.8
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "adrenaline-1",
+     "text": "দুই কিডনির ওপরে ছোট দুটি অ্যাড্রিনাল গ্রন্থি থাকে। সংকেত পেলে এরা রক্তে অ্যাড্রিনালিন ও নরঅ্যাড্রিনালিন ছাড়ে।",
+     "start": 0,
+     "end": 10.2,
+     "evidence": [
+      "openstax-adrenal",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "highlight": [
+       "adrenals"
+      ],
+      "labels": [
+       "adrenals",
+       "kidneys"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "adrenaline-2",
+     "text": "রক্তের সঙ্গে মিশে এই হরমোন হৃদপিণ্ডে ও শরীরের অন্য জায়গায় পৌঁছায়।",
+     "start": 10.2,
+     "end": 16.9,
+     "evidence": [
+      "openstax-adrenal"
+     ],
+     "cue": {
+      "view": "torso",
+      "paths": [
+       "adrenaline"
+      ],
+      "labels": [
+       "adrenals",
+       "heart-ventricles"
+      ],
+      "physiology": {
+       "heartRate": 124,
+       "breathRate": 27,
+       "breathDepth": 0.75,
+       "tension": 0.8
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "adrenaline-3",
+     "text": "তবে সবার শরীর সমানভাবে সাড়া দেয় না। একই মানুষেরও একেক সময় একেক রকম হতে পারে।",
+     "start": 16.9,
+     "end": 24.5,
+     "evidence": [
+      "carter-goldstein-2015"
+     ],
+     "audio": null
+    },
+    {
+     "id": "adrenaline-4",
+     "text": "কর্টিসল নামের আরেকটি হরমোনের পথ আলাদা এবং ধীর। দুটিকে এক ভাবা ঠিক নয়।",
+     "start": 24.5,
+     "end": 31.3,
+     "evidence": [
+      "openstax-adrenal",
+      "apa-stress"
+     ],
+     "cue": {
+      "labels": [
+       "adrenals"
+      ]
+     },
+     "audio": null
+    }
+   ],
+   "note": "হলুদ রেখা রক্তে হরমোন চলাচলের নকশা।",
+   "duration": 31.3
+  },
+  {
+   "id": "heart",
+   "title": "বুক ধড়ফড়",
+   "state": {
+    "view": "heart",
+    "parts": {
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid"
+    },
+    "highlight": [],
+    "labels": [
+     "heart-ventricles",
+     "heart-atria"
+    ],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "heart-1",
+     "text": "এটি শান্ত অবস্থার হৃদপিণ্ড। আগে ওপরের অলিন্দ, তারপর নিচের নিলয় সংকুচিত হয়ে রক্ত পাঠায়।",
+     "start": 0,
+     "end": 8.4,
+     "evidence": [
+      "openstax-heart"
+     ],
+     "audio": null
+    },
+    {
+     "id": "heart-2",
+     "text": "সতর্কসংকেত ও অ্যাড্রিনালিন এলে হৃদপিণ্ড দ্রুত ও জোরে চলে, যেন পেশিতে বেশি রক্ত পৌঁছায়।",
+     "start": 8.4,
+     "end": 16.7,
+     "evidence": [
+      "mccorry-2007",
+      "openstax-adrenal"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 124,
+       "breathRate": 27,
+       "breathDepth": 0.75,
+       "tension": 0.8
+      },
+      "highlight": [
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "heart-3",
+     "text": "তাই বুক ধড়ফড় করে। প্যানিকের সময় এই দ্রুত চলা শরীরের সাড়ার অংশ, কিন্তু অনুভূতিটি সত্যিই ভয় জাগাতে পারে।",
+     "start": 16.7,
+     "end": 26.6,
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "nhs-wales-panic"
+     ],
+     "cue": {
+      "highlight": []
+     },
+     "audio": null
+    },
+    {
+     "id": "heart-4",
+     "text": "মনে রাখবেন, বুকে ব্যথা মানেই প্যানিক নয়। হার্ট অ্যাটাকেও এমন লাগতে পারে। প্রথমবার হলে বা সন্দেহ থাকলে চিকিৎসকের পরীক্ষা দরকার।",
+     "start": 26.6,
+     "end": 38.2,
+     "evidence": [
+      "nhs-heart-attack",
+      "nhs-chest-pain",
+      "nice-cg113-public"
+     ],
+     "cue": {
+      "labels": [
+       "heart-ventricles",
+       "coronary-arteries"
+      ],
+      "highlight": [
+       "coronary-arteries"
+      ]
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "compare",
+    "prompt": "শান্ত ও সতর্ক অবস্থার হৃদস্পন্দন মিলিয়ে দেখুন।",
+    "a": {
+     "label": "শান্ত",
+     "physiology": {
+      "heartRate": 70,
+      "breathRate": 14,
+      "breathDepth": 0.45,
+      "tension": 0
+     }
+    },
+    "b": {
+     "label": "সতর্ক",
+     "physiology": {
+      "heartRate": 124,
+      "breathRate": 27,
+      "breathDepth": 0.75,
+      "tension": 0.8
+     }
+    }
+   },
+   "note": "মিনিটে ৭০ ও ১২৪ স্পন্দন শুধু বোঝানোর জন্য নেওয়া উদাহরণ।",
+   "duration": 38.2
+  },
+  {
+   "id": "breath",
+   "title": "শ্বাস, মাথা ঘোরা, ঝিনঝিন",
+   "state": {
+    "view": "breathing",
+    "parts": {
+     "skin": "ghost",
+     "ribcage": "ghost",
+     "airways": "solid",
+     "diaphragm": "solid"
+    },
+    "highlight": [],
+    "labels": [
+     "airways",
+     "diaphragm"
+    ],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "breath-1",
+     "text": "শ্বাস নিলে ডায়াফ্রাম নিচে নামে, পাঁজর বাইরের দিকে সরে, আর ফুসফুসে বাতাস ঢোকে।",
+     "start": 0,
+     "end": 7.5,
+     "evidence": [
+      "openstax-breathing"
+     ],
+     "cue": {
+      "highlight": [
+       "diaphragm"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "breath-2",
+     "text": "ভয়ের সময় শ্বাস দ্রুত হয়। কেউ কেউ শরীরের দরকারের চেয়ে বেশি শ্বাস নিতে থাকেন।",
+     "start": 7.5,
+     "end": 15.1,
+     "evidence": [
+      "openstax-breathing",
+      "meuret-ritz-2010"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 124,
+       "breathRate": 27,
+       "breathDepth": 0.75,
+       "tension": 0.8
+      },
+      "highlight": []
+     },
+     "audio": null
+    },
+    {
+     "id": "breath-3",
+     "text": "তখন রক্তে কার্বন ডাই-অক্সাইড কমে যায়। এতে মাথা হালকা লাগা, ঠোঁটের চারপাশে বা আঙুলে ঝিনঝিন, আর দম না পাওয়ার অনুভূতি হতে পারে।",
+     "start": 15.1,
+     "end": 26.6,
+     "evidence": [
+      "msd-hyperventilation",
+      "meuret-ritz-2010"
+     ],
+     "cue": {
+      "highlight": [
+       "airways"
+      ],
+      "view": "upper"
+     },
+     "audio": null
+    },
+    {
+     "id": "breath-4",
+     "text": "তাই এই সময় জোর করে বড় বড় শ্বাস নিলে অস্বস্তি বাড়তে পারে। ধীর ও আরামদায়ক শ্বাসই ভালো।",
+     "start": 26.6,
+     "end": 35,
+     "evidence": [
+      "meuret-ritz-2010",
+      "nhs-breathing"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 9,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "highlight": [],
+      "view": "breathing"
+     },
+     "audio": null
+    },
+    {
+     "id": "breath-5",
+     "text": "তবে শ্বাসকষ্টের অন্য কারণও থাকে, যেমন হাঁপানি বা হৃদরোগ। সব শ্বাসকষ্টকে প্যানিক ভাববেন না।",
+     "start": 35,
+     "end": 43.5,
+     "evidence": [
+      "msd-hyperventilation",
+      "nhs-chest-pain"
+     ],
+     "audio": null
+    }
+   ],
+   "duration": 43.5
+  },
+  {
+   "id": "muscle",
+   "title": "পেশি, ঘাম ও পেট",
+   "state": {
+    "view": "shoulders",
+    "parts": {
+     "skin": "ghost",
+     "spine": "solid",
+     "ribcage": "ghost",
+     "shoulder-girdle": "solid",
+     "skull": "ghost",
+     "neck-shoulder-muscles": "solid"
+    },
+    "highlight": [],
+    "labels": [
+     "neck-shoulder-muscles"
+    ],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "muscle-1",
+     "text": "বিপদের জন্য প্রস্তুত হতে শরীর পেশি শক্ত করে। তাই ঘাড়, কাঁধ ও বুকে টান লাগতে পারে, হাত-পা কাঁপতে পারে।",
+     "start": 0,
+     "end": 9.5,
+     "evidence": [
+      "apa-stress",
+      "nhs-anxiety-fear-panic"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 124,
+       "breathRate": 27,
+       "breathDepth": 0.75,
+       "tension": 0.8
+      },
+      "paths": [
+       "motor"
+      ],
+      "highlight": [
+       "neck-shoulder-muscles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "muscle-2",
+     "text": "শরীর ঠান্ডা রাখতে ঘাম হয়।",
+     "start": 9.5,
+     "end": 12.7,
+     "evidence": [
+      "openstax-ans"
+     ],
+     "audio": null
+    },
+    {
+     "id": "muscle-3",
+     "text": "হজমের কাজ তখন কমে যায়। তাই পেটে অস্বস্তি বা বমি ভাব হতে পারে।",
+     "start": 12.7,
+     "end": 18.9,
+     "evidence": [
+      "openstax-ans",
+      "apa-stress",
+      "nhs-anxiety-fear-panic"
+     ],
+     "cue": {
+      "view": "torso",
+      "paths": [
+       "sympathetic"
+      ],
+      "parts": {
+       "stomach": "solid",
+       "diaphragm": "ghost"
+      },
+      "highlight": [
+       "stomach"
+      ],
+      "labels": [
+       "stomach"
+      ]
+     },
+     "audio": null
+    }
+   ],
+   "duration": 18.9
+  },
+  {
+   "id": "loop",
+   "title": "ভয়ের চক্র",
+   "state": {
+    "view": "personLeft",
+    "parts": {
+     "skin": "ghost",
+     "prefrontal": "ghost",
+     "motor-sensory": "ghost",
+     "parietal": "ghost",
+     "temporal": "ghost",
+     "occipital": "ghost",
+     "brainstem": "solid",
+     "cerebellum": "solid",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid",
+     "airways": "solid",
+     "diaphragm": "solid",
+     "adrenals": "solid",
+     "kidneys": "ghost",
+     "stomach": "ghost",
+     "insula": "solid",
+     "thalamus": "solid",
+     "amygdala": "solid"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 124,
+     "breathRate": 27,
+     "breathDepth": 0.75,
+     "tension": 0.8
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "loop-1",
+     "text": "এবার আসল চক্রটি দেখি। প্রথমে শরীরে একটা অনুভূতি হয়, যেমন বুক ধড়ফড়।",
+     "start": 0,
+     "end": 6.8,
+     "evidence": [
+      "khalsa-2018"
+     ],
+     "cue": {
+      "loop": 1,
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "loop-2",
+     "text": "সেই খবর মস্তিষ্কে পৌঁছায়। ইনসুলাসহ কয়েকটি অংশ শরীরের ভেতরের এই খবর গ্রহণ করে।",
+     "start": 6.8,
+     "end": 14.4,
+     "evidence": [
+      "khalsa-2018"
+     ],
+     "cue": {
+      "loop": 1,
+      "paths": [
+       "body-to-brain"
+      ],
+      "highlight": [
+       "insula"
+      ],
+      "labels": [
+       "insula"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "loop-3",
+     "text": "মনে তখন ভয়ংকর একটা অর্থ আসতে পারে: আমার কি হার্ট অ্যাটাক হচ্ছে, আমি কি মরে যাচ্ছি?",
+     "start": 14.4,
+     "end": 22.3,
+     "evidence": [
+      "ohst-2018",
+      "nice-cg113-public"
+     ],
+     "cue": {
+      "loop": 2,
+      "highlight": [
+       "prefrontal",
+       "insula"
+      ],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "loop-4",
+     "text": "এই চিন্তায় ভয় আরও বাড়ে। মস্তিষ্ক আবার সতর্কসংকেত পাঠায়।",
+     "start": 22.3,
+     "end": 28.2,
+     "evidence": [
+      "ohst-2018",
+      "kyriakoulis-2025"
+     ],
+     "cue": {
+      "loop": 3,
+      "paths": [
+       "body-to-brain",
+       "sympathetic"
+      ],
+      "highlight": [
+       "amygdala",
+       "brainstem"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "loop-5",
+     "text": "তাতে শরীরের অনুভূতি আরও জোরালো হয়, আর চক্রটি ঘুরতে থাকে। চক্রটি চিনতে পারা কাজে লাগে, কারণ এর যেকোনো জায়গায় ভয়টা কমানো যায়।",
+     "start": 28.2,
+     "end": 39.9,
+     "evidence": [
+      "ohst-2018"
+     ],
+     "cue": {
+      "loop": 4,
+      "highlight": [
+       "heart-ventricles",
+       "airways"
+      ],
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "find",
+    "target": "heart-ventricles",
+    "prompt": "চক্রটি যে অঙ্গের অনুভূতি থেকে শুরু হতে দেখলেন, সেটি স্পর্শ করুন।",
+    "success": "ঠিক। এই পাঠে আমরা হৃদস্পন্দন দিয়ে শুরু করেছি। কারও ক্ষেত্রে শ্বাস বা মাথা ঘোরা দিয়েও শুরু হতে পারে।"
+   },
+   "duration": 39.9
+  },
+  {
+   "id": "settle",
+   "title": "শরীর আবার শান্ত হয়",
+   "state": {
+    "view": "personLeft",
+    "parts": {
+     "skin": "ghost",
+     "prefrontal": "ghost",
+     "motor-sensory": "ghost",
+     "parietal": "ghost",
+     "temporal": "ghost",
+     "occipital": "ghost",
+     "brainstem": "solid",
+     "cerebellum": "solid",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid",
+     "airways": "solid",
+     "diaphragm": "solid",
+     "adrenals": "solid",
+     "kidneys": "ghost",
+     "stomach": "solid"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [
+     "sympathetic"
+    ],
+    "physiology": {
+     "heartRate": 124,
+     "breathRate": 27,
+     "breathDepth": 0.75,
+     "tension": 0.8
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "settle-1",
+     "text": "শরীরে শান্ত করার ব্যবস্থাও আছে। এর নাম প্যারাসিমপ্যাথেটিক স্নায়ুব্যবস্থা। ভেগাস স্নায়ু এর বড় একটি পথ।",
+     "start": 0,
+     "end": 9.7,
+     "evidence": [
+      "openstax-ans",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "paths": [
+       "vagus"
+      ],
+      "labels": [
+       "brainstem",
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "settle-2",
+     "text": "এটি হৃদস্পন্দন ধীর করতে সাহায্য করে। প্যানিক অ্যাটাকের ঢেউ সাধারণত নিজে থেকেই কমে আসে।",
+     "start": 9.7,
+     "end": 17.9,
+     "evidence": [
+      "mccorry-2007",
+      "nhs-wales-panic"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 14,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "settle-3",
+     "text": "কারও দ্রুত কমে, কারও সময় লাগে, পরে ক্লান্তও লাগতে পারে। সবার অভিজ্ঞতা এক রকম নয়।",
+     "start": 17.9,
+     "end": 25.7,
+     "evidence": [
+      "nhs-wales-panic",
+      "carter-goldstein-2015"
+     ],
+     "cue": {
+      "highlight": [],
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "note": "সবুজ রেখা ভেগাস স্নায়ুর নকশা, সঠিক অবস্থান নয়।",
+   "duration": 25.7
+  },
+  {
+   "id": "cope",
+   "title": "সেই মুহূর্তে কী করবেন",
+   "state": {
+    "view": "breathing",
+    "parts": {
+     "skin": "ghost",
+     "ribcage": "ghost",
+     "airways": "solid",
+     "diaphragm": "solid",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [
+     "vagus"
+    ],
+    "physiology": {
+     "heartRate": 78,
+     "breathRate": 7,
+     "breathDepth": 0.5,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "cope-1",
+     "text": "আগে ভেবে দেখুন, এটি আপনার চেনা প্যানিকের মতো কি না। নতুন ধরনের বুকব্যথা বা বিপদচিহ্ন থাকলে এই ধাপগুলো নয়, আগে জরুরি সাহায্য।",
+     "start": 0,
+     "end": 11.4,
+     "evidence": [
+      "nhs-heart-attack",
+      "nhs-chest-pain"
+     ],
+     "audio": null
+    },
+    {
+     "id": "cope-2",
+     "text": "নিরাপদ হলে যেখানে আছেন সেখানেই থাকুন। নিজেকে মনে করান, এটি প্যানিকের ঢেউ, এটি কেটে যাবে।",
+     "start": 11.4,
+     "end": 19.7,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "audio": null
+    },
+    {
+     "id": "cope-3",
+     "text": "জোর না করে আরামে শ্বাস নিন, ধীরে ছাড়ুন। চাইলে মনে মনে গুনতে পারেন। মাথা ঘুরলে গোনা থামিয়ে স্বাভাবিক শ্বাসে ফিরুন।",
+     "start": 19.7,
+     "end": 30.3,
+     "evidence": [
+      "nhs-breathing",
+      "meuret-ritz-2010"
+     ],
+     "cue": {
+      "highlight": [
+       "diaphragm"
+      ],
+      "labels": [
+       "diaphragm"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "cope-4",
+     "text": "মনোযোগ আশপাশে আনুন। পাঁচটি জিনিস দেখুন, চারটি ছুঁয়ে দেখুন, তিনটি শব্দ শুনুন।",
+     "start": 30.3,
+     "end": 37.7,
+     "evidence": [
+      "nhsinform-grounding"
+     ],
+     "cue": {
+      "highlight": [],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "cope-5",
+     "text": "এগুলো চিকিৎসার বিকল্প নয়, আর সবার ক্ষেত্রে সমান কাজও করে না। কাজ না হলে সেটা আপনার ব্যর্থতা নয়।",
+     "start": 37.7,
+     "end": 46.8,
+     "evidence": [
+      "meuret-ritz-2010",
+      "nhsinform-grounding"
+     ],
+     "audio": null
+    }
+   ],
+   "note": "শ্বাসের গতি শুধু উদাহরণ। আপনার আরামই আসল মাপ।",
+   "duration": 46.8
+  },
+  {
+   "id": "help",
+   "title": "কখন সাহায্য নেবেন",
+   "state": {
+    "view": "person",
+    "parts": {
+     "skin": "ghost",
+     "prefrontal": "solid",
+     "motor-sensory": "solid",
+     "parietal": "solid",
+     "temporal": "solid",
+     "occipital": "solid",
+     "brainstem": "solid",
+     "cerebellum": "solid",
+     "heart-ventricles": "solid",
+     "heart-atria": "solid",
+     "coronary-arteries": "solid",
+     "great-arteries": "solid",
+     "great-veins": "solid",
+     "airways": "solid",
+     "diaphragm": "solid",
+     "adrenals": "solid",
+     "kidneys": "solid",
+     "stomach": "ghost"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 70,
+     "breathRate": 14,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0
+   },
+   "segments": [
+    {
+     "id": "help-1",
+     "text": "বুকে চাপ বা চেপে ধরা ব্যথা, ব্যথা হাতে, ঘাড়ে, চোয়ালে বা পিঠে ছড়ানো, তীব্র শ্বাসকষ্ট, জ্ঞান হারানো: এগুলোকে কখনো প্যানিক ভেবে বসে থাকবেন না।",
+     "start": 0,
+     "end": 12.8,
+     "evidence": [
+      "nhs-heart-attack",
+      "nhs-chest-pain"
+     ],
+     "cue": {
+      "highlight": [
+       "heart-ventricles",
+       "coronary-arteries"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "help-2",
+     "text": "বাংলাদেশে জরুরি অ্যাম্বুলেন্সের জন্য ৯৯৯, অর্থাৎ নয় নয় নয় নম্বরে ফোন করুন।",
+     "start": 12.8,
+     "end": 20.2,
+     "evidence": [
+      "bd-999"
+     ],
+     "cue": {
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "help-3",
+     "text": "বারবার অ্যাটাক হলে, বা আবার হবে এই ভয়ে কাজ, পড়া বা বাইরে যাওয়া বন্ধ হয়ে গেলে চিকিৎসক বা মানসিক স্বাস্থ্য পেশাজীবীর সঙ্গে কথা বলুন। কার্যকর চিকিৎসা আছে।",
+     "start": 20.2,
+     "end": 34.1,
+     "evidence": [
+      "nhs-wales-panic",
+      "nhs-anxiety-fear-panic"
+     ],
+     "cue": {
+      "highlight": [],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "help-4",
+     "text": "প্যানিক অ্যাটাক ভয়ংকর লাগে, কিন্তু এটি বোঝা যায়, আর এর সাহায্যও আছে। আপনি একা নন।",
+     "start": 34.1,
+     "end": 42,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "audio": null
+    }
+   ],
+   "duration": 42
+  }
+ ],
+ "keyTerms": [
+  {
+   "term": "প্যানিক অ্যাটাক",
+   "en": "Panic attack",
+   "meaning": "হঠাৎ আসা তীব্র ভয় ও শারীরিক লক্ষণের ঢেউ।",
+   "evidence": [
+    "nhs-wales-panic"
+   ]
+  },
+  {
+   "term": "প্যানিক ডিসঅর্ডার",
+   "en": "Panic disorder",
+   "meaning": "বারবার অপ্রত্যাশিত অ্যাটাক এবং অন্তত এক মাস ধরে পরের অ্যাটাক নিয়ে দুশ্চিন্তা। শুধু পেশাজীবীই এটি নির্ণয় করতে পারেন।",
+   "evidence": [
+    "nhs-wales-panic"
+   ]
+  },
+  {
+   "term": "সিমপ্যাথেটিক স্নায়ুব্যবস্থা",
+   "en": "Sympathetic nervous system",
+   "meaning": "শরীরকে দ্রুত সাড়া দিতে প্রস্তুত করে।",
+   "evidence": [
+    "mccorry-2007"
+   ]
+  },
+  {
+   "term": "প্যারাসিমপ্যাথেটিক স্নায়ুব্যবস্থা",
+   "en": "Parasympathetic nervous system",
+   "meaning": "বিশ্রাম ও হজমের সময় বেশি সক্রিয় থাকে এবং হৃদস্পন্দন ধীর করে।",
+   "evidence": [
+    "mccorry-2007",
+    "openstax-ans"
+   ]
+  },
+  {
+   "term": "অ্যাড্রিনালিন",
+   "en": "Adrenaline (epinephrine)",
+   "meaning": "অ্যাড্রিনাল গ্রন্থি থেকে আসা হরমোন, যা হৃদস্পন্দন বাড়ায়।",
+   "evidence": [
+    "openstax-adrenal"
+   ]
+  },
+  {
+   "term": "গ্রাউন্ডিং",
+   "en": "Grounding",
+   "meaning": "মনোযোগ ভয়ংকর চিন্তা থেকে সরিয়ে আশপাশের জিনিসে আনার অভ্যাস।",
+   "evidence": [
+    "nhsinform-grounding"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "প্যানিক অ্যাটাকের সময় বুক ধড়ফড় করে কেন?",
+   "options": [
+    "সতর্কসংকেত ও অ্যাড্রিনালিন হৃদপিণ্ডকে দ্রুত চালায়",
+    "মানুষটি ইচ্ছা করে এমন করছেন",
+    "হৃদপিণ্ড সব সময় নষ্ট হয়ে গেছে"
+   ],
+   "answer": 0,
+   "explain": "শরীর বিপদের জন্য প্রস্তুত হয়, তাই হৃদপিণ্ড দ্রুত চলে। তবে নতুন বুকব্যথা হলে পরীক্ষা জরুরি।",
+   "scene": "heart",
+   "evidence": [
+    "mccorry-2007",
+    "nhs-heart-attack"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "ভয়ের জন্য কি মস্তিষ্কের একটি অংশই দায়ী?",
+   "options": [
+    "হ্যাঁ, শুধু অ্যামিগডালা",
+    "না, কয়েকটি অংশের নেটওয়ার্ক একসঙ্গে কাজ করে",
+    "ভয় মস্তিষ্কে তৈরি হয় না"
+   ],
+   "answer": 1,
+   "explain": "অ্যামিগডালা গুরুত্বপূর্ণ, কিন্তু একা নয়। গবেষণায় অ্যামিগডালা ছাড়াও প্যানিক দেখা গেছে।",
+   "scene": "brain",
+   "evidence": [
+    "kyriakoulis-2025",
+    "feinstein-2013"
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "প্যানিকের সময় জোর করে বড় বড় শ্বাস নিলে কী হতে পারে?",
+   "options": [
+    "সব সময় সঙ্গে সঙ্গে সেরে যায়",
+    "কিছুই বদলায় না",
+    "মাথা ঘোরা ও অস্বস্তি বাড়তে পারে"
+   ],
+   "answer": 2,
+   "explain": "বেশি শ্বাসে রক্তে কার্বন ডাই-অক্সাইড কমে। তাই ধীর, আরামদায়ক শ্বাস ভালো।",
+   "scene": "breath",
+   "evidence": [
+    "meuret-ritz-2010",
+    "msd-hyperventilation"
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "বুকে চাপধরা ব্যথা হাতে বা চোয়ালে ছড়ালে কী করবেন?",
+   "options": [
+    "প্যানিক ধরে নিয়ে অপেক্ষা করব",
+    "দেরি না করে জরুরি সাহায্য নেব",
+    "শুধু শ্বাসের ব্যায়াম করব"
+   ],
+   "answer": 1,
+   "explain": "এটি হার্ট অ্যাটাকের লক্ষণ হতে পারে। বাংলাদেশে ৯৯৯ নম্বরে ফোন করুন।",
+   "scene": "help",
+   "evidence": [
+    "nhs-heart-attack",
+    "bd-999"
+   ]
+  }
+ ],
+ "summary": [
+  "প্যানিক অ্যাটাক হলো হঠাৎ আসা তীব্র ভয় ও শারীরিক লক্ষণের ঢেউ, যা সাধারণত নিজে থেকে কমে আসে।",
+  "মস্তিষ্কের কয়েকটি অংশের নেটওয়ার্ক শরীরকে সতর্ক করে, তাই হৃদস্পন্দন, শ্বাস ও পেশিতে পরিবর্তন হয়।",
+  "শরীরের অনুভূতি, ভয়ংকর অর্থ করা আর ভয় মিলে একটি চক্র তৈরি করতে পারে।",
+  "ধীর আরামদায়ক শ্বাস ও আশপাশে মনোযোগ অনেককে সাহায্য করে, তবে এগুলো চিকিৎসার বিকল্প নয়।",
+  "নতুন বা তীব্র বুকব্যথা, শ্বাসকষ্ট বা জ্ঞান হারানোকে কখনো শুধু প্যানিক ধরে নেবেন না।"
+ ],
+ "safetyNotes": [
+  "কোনো ব্যবহারকারীকে রোগ নির্ণয় বা চিকিৎসার নিশ্চয়তা দেওয়া হয় না।",
+  "জরুরি নম্বর ও বিপদচিহ্ন প্রতিটি পাতা থেকে এক স্পর্শে পাওয়া যায়।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-22",
+   "note": "প্রথম prototype, বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  }
+ ],
+ "duration": 400.4
+}

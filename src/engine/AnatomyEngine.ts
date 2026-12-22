@@ -1,0 +1,538 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
+import { LabelLayer } from './labels';
+import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
+import { FlowPath } from './paths';
+import type { AssetId, EngineStats, PartMode, PartSpec, PathSpec, SceneState, Tier, ViewSpec } from './types';
+
+export interface EngineOptions {
+  canvas: HTMLCanvasElement;
+  labelRoot: HTMLElement;
+  assetBase: string;
+  tier: Tier;
+  reducedMotion: boolean;
+  parts: PartSpec[];
+  paths: PathSpec[];
+  views: Record<string, ViewSpec>;
+  labelText: (id: string) => string;
+  onSelect: (id: string | null) => void;
+  onProgress?: (fraction: number) => void;
+  onContextLost?: () => void;
+}
+
+interface Part {
+  spec: PartSpec;
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+  u: PartUniforms;
+  mode: PartMode;
+  alpha: number;
+  ghost: number;
+  hi: number;
+}
+
+const damp = THREE.MathUtils.damp;
+const HILITE = new THREE.Color('#ffb84d');
+const SELECT = new THREE.Color('#7fe0c4');
+
+export class AnatomyEngine {
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(30, 1, 0.02, 12);
+  private readonly controls: OrbitControls;
+  private readonly labels: LabelLayer;
+  private readonly shared = createSharedUniforms();
+  private readonly parts = new Map<string, Part>();
+  private readonly paths = new Map<string, FlowPath>();
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly resizeObserver: ResizeObserver;
+  private readonly timer = new THREE.Timer();
+  private envTarget: THREE.WebGLRenderTarget | null = null;
+
+  private state: SceneState | null = null;
+  private selected: string | null = null;
+  private isolated: string | null = null;
+  private overrides: Record<string, PartMode> = {};
+  private cutOverride: number | null = null;
+  private motionOn = true;
+  private speed = 1;
+  private reduced: boolean;
+  private viewId = '';
+  private tween: { fromT: THREE.Vector3; fromO: THREE.Spherical; toT: THREE.Vector3; toO: THREE.Spherical; t: number } | null = null;
+  private heartPhase = 0;
+  private breathPhase = 0;
+  private hr = 70;
+  private br = 14;
+  private depth = 0.4;
+  private tension = 0;
+  private cut = 0;
+  private dirty = true;
+  private disposed = false;
+  private frames = 0;
+  private fps = 0;
+  private fpsAt = performance.now();
+  private slowSince = 0;
+  private pixelRatio: number;
+  private down: { x: number; y: number; t: number; id: number } | null = null;
+  private pointers = new Set<number>();
+  private triangles = 0;
+
+  constructor(private readonly o: EngineOptions) {
+    this.reduced = o.reducedMotion;
+    this.renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, o.tier === 'high' ? 2 : 1.5);
+    this.renderer.setPixelRatio(this.pixelRatio);
+    this.renderer.setClearColor(0, 0);
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
+
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const room = new RoomEnvironment();
+    this.envTarget = pmrem.fromScene(room, 0.04);
+    this.scene.environment = this.envTarget.texture;
+    this.scene.environmentIntensity = 0.55;
+    room.dispose();
+    pmrem.dispose();
+    const key = new THREE.DirectionalLight('#fff1dd', 2.1);
+    key.position.set(0.8, 1.2, 1.6);
+    const rim = new THREE.DirectionalLight('#8fc7ff', 1.3);
+    rim.position.set(-1.4, 0.6, -1.2);
+    // Lights ride with the camera so the lit side always faces the learner.
+    this.camera.add(key, rim, key.target, rim.target);
+    key.target.position.set(0, 0, -1);
+    rim.target.position.set(0, 0, -1);
+    this.scene.add(this.camera);
+
+    this.controls = new OrbitControls(this.camera, o.canvas);
+    this.controls.enableDamping = !this.reduced;
+    this.controls.dampingFactor = 0.09;
+    this.controls.minDistance = 0.09;
+    this.controls.maxDistance = 4.2;
+    this.controls.zoomSpeed = 0.8;
+    this.controls.addEventListener('change', () => { this.dirty = true; });
+    this.controls.addEventListener('start', () => { this.tween = null; });
+
+    this.labels = new LabelLayer(o.labelRoot, (id) => this.pick(id));
+    for (const p of o.paths) {
+      const path = new FlowPath(p);
+      this.paths.set(p.id, path);
+      this.scene.add(path.group);
+    }
+    this.bindInput();
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(o.canvas.parentElement ?? o.canvas);
+    this.resize();
+    this.renderer.setAnimationLoop(this.frame);
+  }
+
+  async load(assets: AssetId[]): Promise<void> {
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const done = assets.map(() => 0);
+    const report = () => this.o.onProgress?.(done.reduce((a, b) => a + b, 0) / assets.length);
+    await Promise.all(assets.map(async (asset, i) => {
+      const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
+      const gltf = await loader.loadAsync(file, (e) => {
+        done[i] = e.total ? (e.loaded / e.total) * 0.9 : 0.4;
+        report();
+      });
+      if (this.disposed) return;
+      for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
+        const node = gltf.scene.getObjectByName(spec.id);
+        const source = node && ((node as THREE.Mesh).isMesh ? (node as THREE.Mesh) : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
+        if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
+        this.addPart(spec, source);
+      }
+      done[i] = 1;
+      report();
+    }));
+    if (this.state) this.applyState(this.state, true);
+    this.dirty = true;
+  }
+
+  private addPart(spec: PartSpec, source: THREE.Mesh) {
+    source.updateWorldMatrix(true, false);
+    const src = source.geometry;
+    const pos = src.getAttribute('position');
+    const world = new Float32Array(pos.count * 3);
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) v.fromBufferAttribute(pos, i).applyMatrix4(source.matrixWorld).toArray(world, i * 3);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(world, 3));
+    geometry.setAttribute('normal', src.getAttribute('normal'));
+    geometry.setAttribute('color', src.getAttribute('color'));
+    geometry.setIndex(src.getIndex());
+    geometry.computeBoundingSphere();
+    const { material, uniforms } = createTissueMaterial(spec, this.shared, this.o.tier);
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = spec.id;
+    mesh.visible = false;
+    mesh.frustumCulled = false;
+    mesh.raycast = acceleratedRaycast;
+    this.scene.add(mesh);
+    this.triangles += (geometry.index?.count ?? 0) / 3;
+    this.parts.set(spec.id, { spec, mesh, u: uniforms, mode: 'hidden', alpha: 0, ghost: 0, hi: 0 });
+    this.labels.set(spec.id, this.o.labelText(spec.id), spec.anchors);
+  }
+
+  applyState(state: SceneState, instant = false) {
+    this.state = state;
+    for (const part of this.parts.values()) part.mode = this.modeOf(part.spec.id);
+    for (const [id, path] of this.paths) path.target = state.paths.includes(id) && !this.isolated ? 1 : 0;
+    const labels = this.isolated ? [this.isolated] : state.labels.filter((id) => this.modeOf(id) !== 'hidden');
+    if (this.selected && !labels.includes(this.selected) && this.modeOf(this.selected) !== 'hidden') labels.push(this.selected);
+    this.labels.show(labels, this.selected);
+    if (state.view !== this.viewId) this.setView(state.view, instant);
+    if (instant) this.settle();
+    this.dirty = true;
+  }
+
+  private modeOf(id: string): PartMode {
+    if (this.isolated) return id === this.isolated ? 'solid' : 'hidden';
+    return this.overrides[id] ?? this.state?.parts[id] ?? 'hidden';
+  }
+
+  private refresh() {
+    if (this.state) this.applyState(this.state);
+  }
+
+  setLayerOverrides(overrides: Record<string, PartMode>) {
+    this.overrides = { ...overrides };
+    this.refresh();
+  }
+
+  setCutOverride(value: number | null) {
+    this.cutOverride = value;
+    this.dirty = true;
+  }
+
+  select(id: string | null) {
+    this.selected = id;
+    this.refresh();
+  }
+
+  isolate(id: string | null) {
+    this.isolated = id;
+    this.refresh();
+    if (id) this.frameBounds(id);
+    else this.setView(this.state?.view ?? this.viewId, false);
+  }
+
+  setMotion(on: boolean) {
+    this.motionOn = on;
+    this.dirty = true;
+  }
+
+  setSpeed(speed: number) {
+    this.speed = speed;
+  }
+
+  setReducedMotion(on: boolean) {
+    this.reduced = on;
+    this.controls.enableDamping = !on;
+    this.dirty = true;
+  }
+
+  resetView() {
+    this.setView(this.state?.view ?? this.viewId, false);
+  }
+
+  zoomBy(factor: number) {
+    this.tween = null;
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, this.controls.minDistance, this.controls.maxDistance));
+    this.camera.position.copy(this.controls.target).add(offset);
+    this.dirty = true;
+  }
+
+  rotateBy(dTheta: number, dPhi: number) {
+    this.tween = null;
+    const s = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.controls.target));
+    s.theta += dTheta;
+    s.phi = THREE.MathUtils.clamp(s.phi + dPhi, 0.08, Math.PI - 0.08);
+    this.camera.position.setFromSpherical(s).add(this.controls.target);
+    this.dirty = true;
+  }
+
+  private fitDistance(radius: number) {
+    const v = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const h = Math.atan(Math.tan(v) * this.camera.aspect);
+    return radius / Math.sin(Math.min(v, h));
+  }
+
+  private setView(id: string, instant: boolean) {
+    const view = this.o.views[id];
+    if (!view) return;
+    this.viewId = id;
+    this.moveTo(new THREE.Vector3(...view.target), new THREE.Vector3(...view.dir), view.radius, instant);
+  }
+
+  private frameBounds(id: string) {
+    const sphere = this.parts.get(id)?.mesh.geometry.boundingSphere;
+    if (sphere) this.moveTo(sphere.center.clone(), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
+  }
+
+  private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean) {
+    const toO = new THREE.Spherical().setFromVector3(dir.setLength(this.fitDistance(radius)));
+    if (instant || this.reduced) {
+      this.tween = null;
+      this.controls.target.copy(target);
+      this.camera.position.setFromSpherical(toO).add(target);
+      this.controls.update();
+    } else {
+      const fromO = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.controls.target));
+      let d = toO.theta - fromO.theta;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      toO.theta = fromO.theta + d;
+      this.tween = { fromT: this.controls.target.clone(), fromO, toT: target, toO, t: 0 };
+    }
+    this.dirty = true;
+  }
+
+  /** Jumps every eased value to its target. Used for scrubbing, reduced motion and still images. */
+  settle() {
+    for (const part of this.parts.values()) this.easePart(part, 0, true);
+    for (const path of this.paths.values()) path.update(0, false, true);
+    const p = this.state?.physiology;
+    if (p) {
+      this.hr = p.heartRate; this.br = p.breathRate; this.depth = p.breathDepth; this.tension = p.tension;
+    }
+    this.cut = this.cutOverride ?? this.state?.cut ?? 0;
+  }
+
+  private easePart(part: Part, dt: number, instant: boolean): boolean {
+    const wantA = part.mode === 'hidden' ? 0 : 1;
+    const wantG = part.mode === 'ghost' ? 1 : part.mode === 'solid' ? 0 : part.ghost;
+    const isSel = part.spec.id === this.selected;
+    const wantH = isSel ? 0.8 : this.state?.highlight.includes(part.spec.id) && !this.isolated ? 1 : 0;
+    const a = instant ? wantA : damp(part.alpha, wantA, 6, dt);
+    const g = instant ? wantG : damp(part.ghost, wantG, 6, dt);
+    const h = instant ? wantH : damp(part.hi, wantH, 6, dt);
+    const moved = Math.abs(a - part.alpha) + Math.abs(g - part.ghost) + Math.abs(h - part.hi) > 1e-4;
+    part.alpha = Math.abs(a - wantA) < 0.004 ? wantA : a;
+    part.ghost = Math.abs(g - wantG) < 0.004 ? wantG : g;
+    part.hi = h;
+    part.u.uAlpha.value = part.alpha;
+    part.u.uGhost.value = part.ghost;
+    part.u.uHi.value = part.hi;
+    part.u.uHiColor.value.copy(isSel ? SELECT : HILITE);
+    const { mesh } = part;
+    mesh.visible = part.alpha > 0.003;
+    const opaque = part.alpha === 1 && part.ghost === 0 && part.spec.id !== 'skin';
+    if (mesh.material.transparent === opaque) {
+      mesh.material.transparent = !opaque;
+      mesh.material.needsUpdate = true;
+    }
+    mesh.material.depthWrite = part.ghost < 0.5 && part.alpha > 0.5;
+    mesh.renderOrder = part.spec.id === 'skin' ? 12 : part.ghost > 0.5 ? 10 : 0;
+    return moved;
+  }
+
+  private readonly frame = (now: number) => {
+    if (this.disposed) return;
+    this.timer.update(now);
+    const dt = Math.min(this.timer.getDelta(), 0.1);
+    const p = this.state?.physiology;
+    let active = this.dirty;
+    this.dirty = false;
+
+    for (const part of this.parts.values()) active = this.easePart(part, dt, this.reduced) || active;
+    const animate = this.motionOn && !this.reduced;
+    const mdt = dt * this.speed;
+    for (const path of this.paths.values()) active = path.update(mdt, animate, this.reduced) || active;
+
+    if (p) {
+      this.hr = damp(this.hr, p.heartRate, 1.6, dt);
+      this.br = damp(this.br, p.breathRate, 1.6, dt);
+      this.depth = damp(this.depth, p.breathDepth, 1.6, dt);
+      this.tension = damp(this.tension, p.tension, 1.8, dt);
+      const cut = this.cutOverride ?? this.state!.cut;
+      const c = this.reduced ? cut : damp(this.cut, cut, 5, dt);
+      if (Math.abs(c - this.cut) > 1e-4) active = true;
+      this.cut = c;
+    }
+    if (animate) {
+      this.heartPhase = (this.heartPhase + (mdt * this.hr) / 60) % 1;
+      this.breathPhase = (this.breathPhase + (mdt * this.br) / 60) % 1;
+      this.shared.uTime.value += mdt;
+      active = true;
+    }
+    const bump = (x: number, a: number, b: number) => THREE.MathUtils.smoothstep(x, a, a + 0.09) * (1 - THREE.MathUtils.smoothstep(x, b - 0.16, b));
+    // Atria contract first, ventricles a moment later.
+    this.shared.uBeatA.value = this.reduced ? 0 : bump(this.heartPhase, 0.02, 0.26);
+    this.shared.uBeatV.value = this.reduced ? 0 : bump(this.heartPhase, 0.17, 0.55);
+    this.shared.uBreath.value = this.reduced ? 0.3 : (0.5 - 0.5 * Math.cos(this.breathPhase * Math.PI * 2)) * this.depth * 1.6;
+    this.shared.uTension.value = this.tension;
+    this.shared.uTremor.value = animate ? this.tension : 0;
+    for (const part of this.parts.values()) part.u.uCut.value = this.cut;
+
+    if (this.tween) {
+      const tw = this.tween;
+      tw.t = Math.min(1, tw.t + dt / 1.5);
+      const e = tw.t < 0.5 ? 4 * tw.t ** 3 : 1 - (-2 * tw.t + 2) ** 3 / 2;
+      this.controls.target.lerpVectors(tw.fromT, tw.toT, e);
+      const s = new THREE.Spherical(
+        THREE.MathUtils.lerp(tw.fromO.radius, tw.toO.radius, e),
+        THREE.MathUtils.lerp(tw.fromO.phi, tw.toO.phi, e),
+        THREE.MathUtils.lerp(tw.fromO.theta, tw.toO.theta, e),
+      );
+      this.camera.position.setFromSpherical(s).add(this.controls.target);
+      if (tw.t >= 1) this.tween = null;
+      active = true;
+    }
+    this.controls.update();
+    if (this.dirty) active = true;
+    if (!active) return;
+
+    this.renderer.render(this.scene, this.camera);
+    const size = this.o.canvas;
+    this.labels.layout(this.camera, size.clientWidth, size.clientHeight);
+    this.measure(performance.now());
+  };
+
+  /** Lowers resolution when a device cannot keep up, before anything else is sacrificed. */
+  private measure(now: number) {
+    this.frames++;
+    if (now - this.fpsAt < 1000) return;
+    this.fps = (this.frames * 1000) / (now - this.fpsAt);
+    this.frames = 0;
+    this.fpsAt = now;
+    if (this.fps < 26 && this.pixelRatio > 0.8) {
+      this.slowSince ||= now;
+      if (now - this.slowSince > 2500) {
+        this.pixelRatio = Math.max(0.8, this.pixelRatio * 0.8);
+        this.renderer.setPixelRatio(this.pixelRatio);
+        this.resize();
+        this.slowSince = 0;
+      }
+    } else this.slowSince = 0;
+  }
+
+  private resize() {
+    const box = this.o.canvas.parentElement ?? this.o.canvas;
+    const w = Math.max(1, box.clientWidth);
+    const h = Math.max(1, box.clientHeight);
+    const before = this.camera.aspect;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    if (Math.abs(before - this.camera.aspect) > 0.01 && this.viewId && !this.isolated) this.setView(this.viewId, true);
+    this.dirty = true;
+  }
+
+  private pick(id: string | null) {
+    this.selected = id;
+    this.refresh();
+    this.o.onSelect(id);
+  }
+
+  private hit(clientX: number, clientY: number): string | null {
+    const r = this.o.canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const targets: THREE.Object3D[] = [];
+    for (const part of this.parts.values()) {
+      // Ghost parts are see-through, so touches pass through them to what the learner sees.
+      if (part.mode !== 'solid') continue;
+      const g = part.mesh.geometry as THREE.BufferGeometry & { boundsTree?: MeshBVH };
+      g.boundsTree ??= new MeshBVH(g, { indirect: true });
+      targets.push(part.mesh);
+    }
+    for (const h of this.raycaster.intersectObjects(targets, false)) {
+      const part = this.parts.get(h.object.name)!;
+      if (part.spec.cuttable && h.point.x > THREE.MathUtils.lerp(0.085, 0.0015, this.cut)) continue;
+      return part.spec.id;
+    }
+    return null;
+  }
+
+  private readonly onDown = (e: PointerEvent) => {
+    this.pointers.add(e.pointerId);
+    this.down = this.pointers.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId } : null;
+  };
+
+  private readonly onUp = (e: PointerEvent) => {
+    this.pointers.delete(e.pointerId);
+    const d = this.down;
+    this.down = null;
+    if (e.type !== 'pointerup' || !d || d.id !== e.pointerId || performance.now() - d.t > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 9) return;
+    this.pick(this.hit(e.clientX, e.clientY));
+  };
+
+  private readonly onKey = (e: KeyboardEvent) => {
+    const r = 0.16;
+    const act: Record<string, () => void> = {
+      ArrowLeft: () => this.rotateBy(-r, 0), ArrowRight: () => this.rotateBy(r, 0),
+      ArrowUp: () => this.rotateBy(0, -r), ArrowDown: () => this.rotateBy(0, r),
+      '+': () => this.zoomBy(0.86), '=': () => this.zoomBy(0.86), '-': () => this.zoomBy(1.16),
+      '0': () => this.resetView(), Home: () => this.resetView(), Escape: () => this.pick(null),
+    };
+    const fn = act[e.key];
+    if (!fn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    fn();
+  };
+
+  private readonly onLost = (e: Event) => {
+    e.preventDefault();
+    this.o.onContextLost?.();
+  };
+
+  private bindInput() {
+    const c = this.o.canvas;
+    c.addEventListener('pointerdown', this.onDown);
+    c.addEventListener('pointerup', this.onUp);
+    c.addEventListener('pointercancel', this.onUp);
+    c.addEventListener('keydown', this.onKey);
+    c.addEventListener('webglcontextlost', this.onLost);
+  }
+
+  /** Where a part's label anchor is on screen; used by automated tests to touch real anatomy. */
+  screenPoint(id: string): { x: number; y: number } | null {
+    const part = this.parts.get(id);
+    if (!part) return null;
+    const r = this.o.canvas.getBoundingClientRect();
+    const v = new THREE.Vector3(...part.spec.anchors[0]!).project(this.camera);
+    return { x: r.left + (v.x * 0.5 + 0.5) * r.width, y: r.top + (-v.y * 0.5 + 0.5) * r.height };
+  }
+
+  cameraState() {
+    return { position: this.camera.position.toArray(), target: this.controls.target.toArray(), moving: this.tween !== null };
+  }
+
+  partState(id: string) {
+    const p = this.parts.get(id);
+    return p ? { mode: p.mode, alpha: p.alpha, highlight: p.hi } : null;
+  }
+
+  stats(): EngineStats {
+    const i = this.renderer.info;
+    return { tier: this.o.tier, triangles: this.triangles, calls: i.render.calls, geometries: i.memory.geometries, textures: i.memory.textures, fps: Math.round(this.fps), pixelRatio: this.pixelRatio };
+  }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.renderer.setAnimationLoop(null);
+    this.resizeObserver.disconnect();
+    const c = this.o.canvas;
+    c.removeEventListener('pointerdown', this.onDown);
+    c.removeEventListener('pointerup', this.onUp);
+    c.removeEventListener('pointercancel', this.onUp);
+    c.removeEventListener('keydown', this.onKey);
+    c.removeEventListener('webglcontextlost', this.onLost);
+    this.controls.dispose();
+    this.labels.dispose();
+    for (const part of this.parts.values()) {
+      part.mesh.geometry.dispose();
+      part.mesh.material.dispose();
+    }
+    for (const path of this.paths.values()) path.dispose();
+    this.parts.clear();
+    this.envTarget?.dispose();
+    this.renderer.dispose();
+  }
+}

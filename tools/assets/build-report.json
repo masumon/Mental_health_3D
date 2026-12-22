@@ -1,0 +1,552 @@
+{
+ "brain/prefrontal": {
+  "source": [
+   "FJ1833",
+   "FJ1834",
+   "FJ1787",
+   "FJ1788",
+   "FJ1744",
+   "FJ1745",
+   "FJ1793",
+   "FJ1794"
+  ],
+  "triangles": 22508,
+  "liteTriangles": 8552
+ },
+ "brain/motor-sensory": {
+  "source": [
+   "FJ1800",
+   "FJ1801",
+   "FJ1797",
+   "FJ1798"
+  ],
+  "triangles": 12710,
+  "liteTriangles": 4828
+ },
+ "brain/parietal": {
+  "source": [
+   "FJ1835",
+   "FJ1836",
+   "FJ1841",
+   "FJ1842",
+   "FJ1732",
+   "FJ1733"
+  ],
+  "triangles": 18564,
+  "liteTriangles": 7054
+ },
+ "brain/temporal": {
+  "source": [
+   "FJ1837",
+   "FJ1838",
+   "FJ1839",
+   "FJ1840",
+   "FJ1789",
+   "FJ1790",
+   "FJ1746",
+   "FJ1747",
+   "FJ1783",
+   "FJ1784",
+   "FJ1785",
+   "FJ1786"
+  ],
+  "triangles": 17668,
+  "liteTriangles": 6712
+ },
+ "brain/occipital": {
+  "source": [
+   "FJ1791",
+   "FJ1792"
+  ],
+  "triangles": 7038,
+  "liteTriangles": 2674
+ },
+ "brain/white-matter": {
+  "source": [
+   "FJ1758",
+   "FJ1806"
+  ],
+  "triangles": 12784,
+  "liteTriangles": 4854
+ },
+ "brain/cingulate": {
+  "source": [
+   "FJ1739",
+   "FJ1740"
+  ],
+  "triangles": 3018,
+  "liteTriangles": 1146
+ },
+ "brain/insula": {
+  "source": [
+   "FJ1748",
+   "FJ1749"
+  ],
+  "triangles": 3890,
+  "liteTriangles": 1478
+ },
+ "brain/corpus-callosum": {
+  "source": [
+   "FJ1742"
+  ],
+  "triangles": 3988,
+  "liteTriangles": 1514
+ },
+ "brain/thalamus": {
+  "source": [
+   "FJ1782",
+   "FJ1827"
+  ],
+  "triangles": 2146,
+  "liteTriangles": 814
+ },
+ "brain/hippocampus": {
+  "source": [
+   "FJ1759",
+   "FJ1807"
+  ],
+  "triangles": 1596,
+  "liteTriangles": 606
+ },
+ "brain/amygdala": {
+  "source": [
+   "FJ1753",
+   "FJ1829"
+  ],
+  "triangles": 762,
+  "liteTriangles": 288
+ },
+ "brain/hypothalamus": {
+  "source": [
+   "FJ1760",
+   "FJ1808",
+   "FJ1780",
+   "FJ1828",
+   "FJ1768",
+   "FJ1815"
+  ],
+  "triangles": 4146,
+  "liteTriangles": 1574
+ },
+ "brain/pituitary": {
+  "source": [
+   "FJ1796"
+  ],
+  "triangles": 1134,
+  "liteTriangles": 430
+ },
+ "brain/brainstem": {
+  "source": [
+   "FJ1770",
+   "FJ1817",
+   "FJ1774",
+   "FJ1821",
+   "FJ1775",
+   "FJ1822",
+   "FJ1769",
+   "FJ1831",
+   "FJ1779",
+   "FJ1826",
+   "FJ1762",
+   "FJ1810"
+  ],
+  "triangles": 15832,
+  "liteTriangles": 6010
+ },
+ "brain/cerebellum": {
+  "source": [
+   "FJ1781",
+   "FJ1830"
+  ],
+  "triangles": 10492,
+  "liteTriangles": 3986
+ },
+ "body/skin": {
+  "source": [
+   "FJ2810",
+   "FJ2814",
+   "FJ2812"
+  ],
+  "triangles": 12200,
+  "liteTriangles": 4619
+ },
+ "body/skull": {
+  "source": [
+   "FJ3200",
+   "FJ3274",
+   "FJ3380",
+   "FJ3281",
+   "FJ3386",
+   "FJ3309",
+   "FJ3394",
+   "FJ3269",
+   "FJ3375",
+   "FJ3287",
+   "FJ3392",
+   "FJ3272",
+   "FJ3378",
+   "FJ3289"
+  ],
+  "triangles": 11988,
+  "liteTriangles": 4550
+ },
+ "body/spine": {
+  "source": [
+   "FJ3176",
+   "FJ3177",
+   "FJ3161",
+   "FJ3164",
+   "FJ3167",
+   "FJ3170",
+   "FJ3172",
+   "FJ3158",
+   "FJ3160",
+   "FJ3163",
+   "FJ3166",
+   "FJ3169",
+   "FJ3171",
+   "FJ3173",
+   "FJ3174",
+   "FJ3175",
+   "FJ3154",
+   "FJ3155",
+   "FJ3156",
+   "FJ3157",
+   "FJ3159",
+   "FJ3162",
+   "FJ3165",
+   "FJ3168",
+   "FJ3202",
+   "FJ3213",
+   "FJ3218",
+   "FJ3219",
+   "FJ3220",
+   "FJ3221",
+   "FJ3222",
+   "FJ3223",
+   "FJ3224",
+   "FJ3203",
+   "FJ3204",
+   "FJ3205",
+   "FJ3206",
+   "FJ3207",
+   "FJ3208",
+   "FJ3209",
+   "FJ3210",
+   "FJ3211",
+   "FJ3212",
+   "FJ3214",
+   "FJ3215",
+   "FJ3216",
+   "FJ3217"
+  ],
+  "triangles": 19896,
+  "liteTriangles": 7560
+ },
+ "body/ribcage": {
+  "source": [
+   "FJ3228",
+   "FJ3229",
+   "FJ3230",
+   "FJ3231",
+   "FJ3232",
+   "FJ3233",
+   "FJ3234",
+   "FJ3235",
+   "FJ3236",
+   "FJ3225",
+   "FJ3226",
+   "FJ3227",
+   "FJ3334",
+   "FJ3336",
+   "FJ3338",
+   "FJ3340",
+   "FJ3342",
+   "FJ3344",
+   "FJ3346",
+   "FJ3347",
+   "FJ3348",
+   "FJ3330",
+   "FJ3331",
+   "FJ3332",
+   "FJ3239",
+   "FJ3242",
+   "FJ3245",
+   "FJ3248",
+   "FJ3251",
+   "FJ3254",
+   "FJ3255",
+   "FJ3333",
+   "FJ3335",
+   "FJ3337",
+   "FJ3339",
+   "FJ3341",
+   "FJ3343",
+   "FJ3345",
+   "FJ3178",
+   "FJ3290",
+   "FJ3153"
+  ],
+  "triangles": 20978,
+  "liteTriangles": 7966
+ },
+ "body/shoulder-girdle": {
+  "source": [
+   "FJ3237",
+   "FJ3362",
+   "FJ3279",
+   "FJ3384",
+   "FJ3262",
+   "FJ3368"
+  ],
+  "triangles": 4684,
+  "liteTriangles": 1778
+ },
+ "body/neck-shoulder-muscles": {
+  "source": [
+   "FJ1520",
+   "FJ1520M",
+   "FJ1521",
+   "FJ1521M",
+   "FJ1554",
+   "FJ1554M",
+   "FJ1573",
+   "FJ1595",
+   "FJ1532",
+   "FJ1532M",
+   "FJ1545",
+   "FJ1545M"
+  ],
+  "triangles": 14950,
+  "liteTriangles": 5670
+ },
+ "body/heart-ventricles": {
+  "source": [
+   "FJ2428"
+  ],
+  "triangles": 6410,
+  "liteTriangles": 2426
+ },
+ "body/heart-atria": {
+  "source": [
+   "FJ2438",
+   "FJ2439"
+  ],
+  "triangles": 4798,
+  "liteTriangles": 1822
+ },
+ "body/coronary-arteries": {
+  "source": [
+   "FJ2631",
+   "FJ2632",
+   "FJ2633",
+   "FJ2634",
+   "FJ2635",
+   "FJ2636",
+   "FJ2637",
+   "FJ2638",
+   "FJ2639",
+   "FJ2640",
+   "FJ2641",
+   "FJ2642",
+   "FJ2643",
+   "FJ2644",
+   "FJ2645",
+   "FJ2646",
+   "FJ2647",
+   "FJ2648",
+   "FJ2649",
+   "FJ2650",
+   "FJ2651",
+   "FJ2652",
+   "FJ2653",
+   "FJ2654",
+   "FJ2667",
+   "FJ2668",
+   "FJ2671",
+   "FJ2672",
+   "FJ2673",
+   "FJ2674",
+   "FJ2675",
+   "FJ2677",
+   "FJ2692",
+   "FJ2693",
+   "FJ2694",
+   "FJ2695",
+   "FJ2714",
+   "FJ2719",
+   "FJ2723",
+   "FJ2737"
+  ],
+  "triangles": 6552,
+  "liteTriangles": 2486
+ },
+ "body/great-arteries": {
+  "source": [
+   "FJ3413",
+   "FJ3411",
+   "FJ3427",
+   "FJ1932",
+   "FJ3417",
+   "FJ3479",
+   "FJ3579",
+   "FJ3483",
+   "FJ3564",
+   "FJ1682",
+   "FJ1682M",
+   "FJ2966",
+   "FJ2924",
+   "FJ3019"
+  ],
+  "triangles": 6570,
+  "liteTriangles": 2496
+ },
+ "body/great-veins": {
+  "source": [
+   "FJ3645",
+   "FJ3659",
+   "FJ3441"
+  ],
+  "triangles": 1300,
+  "liteTriangles": 494
+ },
+ "body/airways": {
+  "source": [
+   "FJ2441",
+   "FJ2442",
+   "FJ2443",
+   "FJ2444",
+   "FJ2445",
+   "FJ2446",
+   "FJ2447",
+   "FJ2448",
+   "FJ2449",
+   "FJ2450",
+   "FJ2451",
+   "FJ2452",
+   "FJ2453",
+   "FJ2454",
+   "FJ2455",
+   "FJ2456",
+   "FJ2457",
+   "FJ2458",
+   "FJ2459",
+   "FJ2460",
+   "FJ2461",
+   "FJ2462",
+   "FJ2463",
+   "FJ2464",
+   "FJ2465",
+   "FJ2466",
+   "FJ2467",
+   "FJ2468",
+   "FJ2469",
+   "FJ2470",
+   "FJ2471",
+   "FJ2472",
+   "FJ2473",
+   "FJ2474",
+   "FJ2475",
+   "FJ2476",
+   "FJ2477",
+   "FJ2478",
+   "FJ2479",
+   "FJ2480",
+   "FJ2481",
+   "FJ2482",
+   "FJ2483",
+   "FJ2484",
+   "FJ2485",
+   "FJ2486",
+   "FJ2487",
+   "FJ2488",
+   "FJ2489",
+   "FJ2490",
+   "FJ2491",
+   "FJ2492",
+   "FJ2493",
+   "FJ2494",
+   "FJ2495",
+   "FJ2496",
+   "FJ2497",
+   "FJ2498",
+   "FJ2499",
+   "FJ2500",
+   "FJ2501",
+   "FJ2502",
+   "FJ2503",
+   "FJ2504",
+   "FJ2505",
+   "FJ2506",
+   "FJ2507",
+   "FJ2508",
+   "FJ2509",
+   "FJ2510",
+   "FJ2511",
+   "FJ2512",
+   "FJ2513",
+   "FJ2514",
+   "FJ2515",
+   "FJ2516",
+   "FJ2517",
+   "FJ2518",
+   "FJ2519",
+   "FJ2520",
+   "FJ2521",
+   "FJ2522",
+   "FJ2523",
+   "FJ2524",
+   "FJ2525",
+   "FJ2526",
+   "FJ2527",
+   "FJ2528",
+   "FJ2529",
+   "FJ2530",
+   "FJ2531",
+   "FJ2532",
+   "FJ2533",
+   "FJ2534",
+   "FJ2535",
+   "FJ2536",
+   "FJ2537",
+   "FJ2538",
+   "FJ2539",
+   "FJ2540",
+   "FJ2541",
+   "FJ2808",
+   "FJ2440"
+  ],
+  "triangles": 18156,
+  "liteTriangles": 6898
+ },
+ "body/diaphragm": {
+  "source": [
+   "FJ3131"
+  ],
+  "triangles": 5268,
+  "liteTriangles": 2000
+ },
+ "body/adrenals": {
+  "source": [
+   "FJ3129",
+   "FJ3130"
+  ],
+  "triangles": 3042,
+  "liteTriangles": 1154
+ },
+ "body/kidneys": {
+  "source": [
+   "FJ3145",
+   "FJ3147"
+  ],
+  "triangles": 2992,
+  "liteTriangles": 1136
+ },
+ "body/stomach": {
+  "source": [
+   "FJ2564"
+  ],
+  "triangles": 1686,
+  "liteTriangles": 640
+ }
+}
