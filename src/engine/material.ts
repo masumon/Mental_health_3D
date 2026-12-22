@@ -90,7 +90,7 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     uGhost: { value: 0 },
     uAlpha: { value: 0 },
     uHi: { value: 0 },
-    uHiColor: { value: new THREE.Color('#ffb84d') },
+    uHiColor: { value: new THREE.Color('#f3c88a') },
     uCut: { value: 0 },
   };
   const Base = tier === 'high' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;

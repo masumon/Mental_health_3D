@@ -234,6 +234,25 @@ const suites = {
     await btn(p, /শব্দ/).first().click();
     clean(p);
   },
+  async body() {
+    const p = await open('#/body', { settings: { ...LITE, muted: true } });
+    await ready(p);
+    for (const [name, sees] of [['মাথা', /৯৯৯/], ['শ্বাস', /আস্তে ছাড়ুন/], ['বুক', /বুকে চাপ/], ['পেট', /হজম/], ['কাঁধ, হাত', /কাঁধ দুটো/]]) {
+      await btn(p, name).click();
+      await p.locator('.heard').getByText(sees).first().waitFor();
+      assert.equal(await p.locator('.then a[href="tel:999"]').count(), name === 'পেট' ? 0 : 1, `${name}: emergency number beside the words`);
+    }
+    // Touching the body itself, not only the buttons. The whole figure comes back when a spot is released.
+    await btn(p, 'কাঁধ, হাত').click();
+    await until(p, (e) => !e.cameraState().moving);
+    const box = await p.locator('.stage canvas').boundingBox();
+    const tried = [];
+    for (const y of [0.17, 0.2, 0.36, 0.38]) { await p.mouse.click(box.width / 2, box.height * y); await p.waitForTimeout(200); tried.push(await p.locator('main').getAttribute('data-spot')); if (tried.at(-1)) break; }
+    assert.ok(tried.at(-1), `touching the model picks a place: ${tried}`);
+    await p.locator('.then a[href^="#/lesson/"]').click();
+    await p.locator('.intro').or(p.locator('.dock')).first().waitFor();
+    clean(p);
+  },
   async failure() {
     let block = true;
     const p = await lesson({ routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())), context: { serviceWorkers: 'block' } });
@@ -301,7 +320,7 @@ async function access(which) {
       problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
     };
     const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/lesson/panic-inside', '#/nowhere']) {
+    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/lesson/panic-inside', '#/nowhere']) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
       await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
       await check(p, hash);

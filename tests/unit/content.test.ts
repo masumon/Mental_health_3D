@@ -10,6 +10,7 @@ import { askState, resolveState } from '../../src/lesson/resolve';
 import { PLACE_IDS } from '../../src/stage/places/ids';
 import { applyPack, type VoicePack } from '../../src/narration/pack';
 import topicList from '../../src/content/topics.json';
+import body from '../../src/content/body.json';
 import calm from '../../src/content/calm.json';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
 
@@ -103,6 +104,19 @@ describe('help and calm', () => {
     expect(banglaDate(new Date(2027, 1, 21))).toMatchObject({ day: 8, month: 'ফাল্গুন', year: 1433 });
     expect(banglaDate(new Date(2027, 3, 13))).toMatchObject({ day: 30, month: 'চৈত্র', year: 1433 });
     expect(banglaDate(new Date(2026, 11, 16))).toMatchObject({ day: 1, month: 'পৌষ', year: 1433 });
+  });
+  it('names no illness when someone points to where it hurts, and always says when to get help', () => {
+    for (const s of body.spots) {
+      const text = s.lines.join(' ');
+      expect(s.evidence.length && s.evidence.every((e) => SOURCE.has(e)), s.id).toBeTruthy();
+      expect(text, s.id).not.toMatch(/প্যানিক|ডিসঅর্ডার|রোগ/);
+      expect(text, s.id).toMatch(/৯৯৯|ডাক্তার/);
+      expect(s.urgent, s.id).toBe(text.includes('৯৯৯'));
+      expect(VIEWS[s.view], s.id).toBeTruthy();
+      expect(existsSync(`public/fallback/${s.still}.webp`), s.id).toBe(true);
+      expect(inside.scenes.some((x) => x.id === s.scene), s.id).toBe(true);
+      expect(s.lines.every((l) => l.length <= 90), s.id).toBe(true);
+    }
   });
   it('promises no cure anywhere', () => {
     for (const w of HARD) expect(JSON.stringify([calm, emergency, topicList])).not.toContain(w);

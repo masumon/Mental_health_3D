@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
 import { SOURCES, TOPICS } from '../content';
+import { BodyPage } from './BodyPage';
 import { CalendarPage } from './CalendarPage';
 import { CalmPage } from './CalmPage';
 import { ReviewNote, SettingsSheet } from './common';
@@ -34,7 +35,7 @@ export function App() {
   const help = page === 'help' || page === 'safety';
   const place = home ? 'home' : page === 'calm' || help ? 'calm' : null;
   const { light, sound } = useSettings();
-  useEffect(() => { if (page !== 'lesson') document.documentElement.dataset.place = place ? 'world' : 'page'; }, [place, page]);
+  useEffect(() => { if (page !== 'lesson') document.documentElement.dataset.place = place ? 'world' : page === 'body' ? 'stage' : 'page'; }, [place, page]);
   if (hidden || page === 'calendar') return <CalendarPage />;
   return (
     <>
@@ -55,6 +56,7 @@ export function App() {
         {home ? <Home />
           : page === 'lesson' && arg && TOPICS.some((t) => t.id === arg && t.status !== 'NOT STARTED') ? <LessonPage key={`${arg}/${more ?? ''}`} id={arg} from={more} />
           : page === 'explore' ? <ExplorePage />
+          : page === 'body' ? <BodyPage />
           : page === 'calm' ? <CalmPage />
           : help ? <HelpPage door={arg} />
           : page === 'sources' ? <Sources />
@@ -84,6 +86,7 @@ function Home() {
       </section>
       <div className="below"><div className="page">
         <ul className="ways">
+          <li><a href="#/body"><img src={img('what-1')} alt="" /><span><b>কোথায় কষ্ট?</b>শরীরে ছুঁয়ে দেখান</span></a></li>
           <li><a className="wide" href={`#/lesson/${main.id}`}><img src={img(main.still!)} alt="" /><span><b>{main.title}</b>{main.line}</span></a></li>
           {deeper.map((t) => <li key={t.id}><a href={`#/lesson/${t.id}`}><img src={img(t.still!)} alt="" loading="lazy" /><span><b>{t.title}</b>{t.line}</span></a></li>)}
           <li><a href="#/explore"><img src={img('heart-1')} alt="" loading="lazy" /><span><b>নিজে ঘুরে দেখুন</b>মস্তিষ্ক, হৃদপিণ্ড, শ্বাস</span></a></li>

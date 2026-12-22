@@ -221,7 +221,7 @@ export class Stage {
     const hero = b.people.get(b.place.hero)!.figure, head = this.group.localToWorld(hero.eyeAt().add(hero.root.position)), cam = d.camera;
     const depth = Math.max(0.2, -head.applyMatrix4(cam.matrixWorldInverse).z), tall = cam.aspect < 1, view = 2 * Math.tan((cam.fov * Math.PI) / 360) * depth;
     // Words start below the buttons and the note at the top of the screen.
-    const v = cam.view?.enabled ? cam.view : null, high = v ? Math.min(0.62, 1 - (2 * (v.offsetY + 116)) / v.fullHeight) : tall ? 0.6 : 0.62;
+    const v = cam.view?.enabled ? cam.view : null, high = v ? Math.min(tall ? 0.62 : 0.5, 1 - (2 * (v.offsetY + 116)) / v.fullHeight) : tall ? 0.6 : 0.5;
     for (const th of this.thoughts) {
       const i = s.thoughts.indexOf(th.text);
       th.now = k(th.now, i >= 0 ? 1 : 0, 2.2);

@@ -40,8 +40,8 @@ interface Part {
 }
 
 const damp = THREE.MathUtils.damp;
-const HILITE = new THREE.Color('#ffb84d');
-const SELECT = new THREE.Color('#7fe0c4');
+const HILITE = new THREE.Color('#f3c88a');
+const SELECT = new THREE.Color('#a9d3c0');
 
 export class AnatomyEngine {
   private readonly renderer: THREE.WebGLRenderer;
