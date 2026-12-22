@@ -1,9 +1,8 @@
 # Checks every change. It publishes nothing and keeps no APK: before the clinical review nobody should install this from here.
 name: check
+# Started by hand for now: GitHub refuses to run jobs until a billing issue on the owner's account is settled.
+# Then add `push:` and `pull_request:` below.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

@@ -29,6 +29,10 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 
 Types, unit tests, all browser suites, audit and debug APK passed, on Linux with Chromium at phone and desktop sizes and software drawing.
 
+## GitHub Actions
+
+`.github/workflows/check.yml` is written but has never run. On 2026-12-22 GitHub refused to start it: "your account is locked due to a billing issue". The owner settles that in GitHub's billing settings. Until then the Gradle store build is also untested.
+
 ## Not tested
 
 Real phones and emulators, Safari, Firefox, TalkBack with a person, frame rate, heat, battery, sound by ear, use by patients or by people who read little. An automated accessibility pass does not prove that people can use it.

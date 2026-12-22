@@ -22,6 +22,7 @@ The repository was empty on 2026-12-22, so there was no earlier code, data or be
 ## Known issues
 
 - Never run on a real phone or an emulator. The debug APK builds and is signed; installing it is the next check.
+- The Gradle build and GitHub Actions have never run, see [testing](testing.md#github-actions).
 - Sound levels were measured, not heard by a person. Whether the phone's voice sounds natural is unknown.
 - The Bengali has not been read by an editor or by speakers of regional dialects.
 - Frame rate, heat and battery are unmeasured.
