@@ -1,0 +1,185 @@
+package io.github.masumon.mentalhealth3d;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.Locale;
+
+/**
+ * Shows the same web build that the website uses, from files inside the APK.
+ * Nothing is loaded from the network: every request that is not one of those files is refused.
+ */
+public final class MainActivity extends Activity {
+  private static final String HOST = "appassets.androidplatform.net";
+  private static final String BASE = "https://" + HOST + "/";
+  private static final int INK = Color.rgb(18, 24, 27);
+
+  private FrameLayout root;
+  private WebView web;
+  private Voice voice;
+
+  @Override
+  protected void onCreate(Bundle saved) {
+    super.onCreate(saved);
+    root = new FrameLayout(this);
+    // Android 15 and later draw behind the system bars, so the content is moved in from them here.
+    root.setFitsSystemWindows(true);
+    root.setBackgroundColor(INK);
+    setContentView(root);
+    voice = new Voice(this);
+    open(saved);
+  }
+
+  private void open(Bundle saved) {
+    try {
+      web = new WebView(this);
+    } catch (RuntimeException e) {
+      // Android System WebView is missing, disabled or being updated.
+      Toast.makeText(this, R.string.no_webview, Toast.LENGTH_LONG).show();
+      finish();
+      return;
+    }
+    web.setBackgroundColor(INK);
+    WebSettings s = web.getSettings();
+    s.setJavaScriptEnabled(true);
+    s.setDomStorageEnabled(true);
+    s.setAllowFileAccess(false);
+    s.setAllowContentAccess(false);
+    s.setGeolocationEnabled(false);
+    s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+    s.setMediaPlaybackRequiresUserGesture(false);
+    // The app has its own text size setting, and text zoom would break the layout around the model.
+    s.setTextZoom(100);
+    WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+    web.setWebViewClient(new Client());
+    web.addJavascriptInterface(voice, "MindVoice");
+    voice.attach(web);
+    root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    if (saved == null || web.restoreState(saved) == null) web.loadUrl(BASE + "index.html");
+  }
+
+  @Override
+  protected void onSaveInstanceState(Bundle out) {
+    super.onSaveInstanceState(out);
+    if (web != null) web.saveState(out);
+  }
+
+  @Override
+  protected void onPause() {
+    super.onPause();
+    voice.stop();
+    if (web != null) web.onPause();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (web != null) web.onResume();
+  }
+
+  @Override
+  public void onBackPressed() {
+    if (web != null && web.canGoBack()) web.goBack();
+    else super.onBackPressed();
+  }
+
+  @Override
+  protected void onDestroy() {
+    voice.close();
+    close();
+    super.onDestroy();
+  }
+
+  private void close() {
+    if (web == null) return;
+    root.removeView(web);
+    web.destroy();
+    web = null;
+  }
+
+  private final class Client extends WebViewClient {
+    @Override
+    public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+      Uri uri = request.getUrl();
+      String path = uri.getPath();
+      if (!HOST.equals(uri.getHost()) || !"https".equals(uri.getScheme()) || path == null || path.contains("..")) return refuse(403, "Forbidden");
+      try {
+        WebResourceResponse r = new WebResourceResponse(type(path), null, getAssets().open("www" + path));
+        r.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-cache"));
+        return r;
+      } catch (IOException e) {
+        return refuse(404, "Not Found");
+      }
+    }
+
+    private WebResourceResponse refuse(int code, String why) {
+      return new WebResourceResponse("text/plain", "utf-8", code, why, Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
+    }
+
+    // Phone numbers and source links open in the phone's own apps, never inside this one.
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean shouldOverrideUrlLoading(WebView view, String url) {
+      Uri uri = Uri.parse(url);
+      if (HOST.equals(uri.getHost())) return false;
+      String scheme = String.valueOf(uri.getScheme()).toLowerCase(Locale.ROOT);
+      Intent intent = null;
+      // ACTION_DIAL only fills in the number. The person presses call.
+      if (scheme.equals("tel")) intent = new Intent(Intent.ACTION_DIAL, uri);
+      else if (scheme.equals("https")) intent = new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE);
+      if (intent != null) {
+        try {
+          startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+          String text = scheme.equals("tel") ? getString(R.string.no_dialer, uri.getSchemeSpecificPart()) : getString(R.string.no_browser);
+          Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show();
+        }
+      }
+      return true;
+    }
+
+    // No @Override, because this method came with Android 8. If the page's process runs out of memory, start it again.
+    @SuppressWarnings("unused")
+    public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+      if (view != web) return true;
+      voice.stop();
+      close();
+      open(null);
+      return true;
+    }
+  }
+
+  static String type(String path) {
+    switch (path.substring(path.lastIndexOf('.') + 1)) {
+      case "html": return "text/html";
+      case "js": return "text/javascript";
+      case "css": return "text/css";
+      case "json": return "application/json";
+      case "webmanifest": return "application/manifest+json";
+      case "glb": return "model/gltf-binary";
+      case "webp": return "image/webp";
+      case "png": return "image/png";
+      case "svg": return "image/svg+xml";
+      case "woff2": return "font/woff2";
+      case "woff": return "font/woff";
+      case "wasm": return "application/wasm";
+      default: return "application/octet-stream";
+    }
+  }
+}

@@ -1,0 +1,48 @@
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+def web = rootProject.file('../dist')
+def pkg = new JsonSlurper().parse(rootProject.file('../package.json'))
+def (major, minor, patch) = pkg.version.tokenize('.')*.toInteger()
+
+android {
+    namespace = 'io.github.masumon.mentalhealth3d'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'io.github.masumon.mentalhealth3d'
+        minSdk = 24
+        targetSdk = 36
+        versionName = pkg.version
+        versionCode = major * 10000 + minor * 100 + patch
+    }
+
+    // The release key stays with the owner. It is read from the environment and never stored here.
+    def key = System.getenv('ANDROID_KEYSTORE')
+    if (key) {
+        signingConfigs {
+            release {
+                storeFile = file(key)
+                storePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias = System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.release
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    androidResources { noCompress += ['glb', 'webp', 'woff2'] }
+    sourceSets.main.assets.directories.add(layout.buildDirectory.dir('web').get().asFile.path)
+}
+
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(web) { exclude 'sw.js' }
+    into layout.buildDirectory.dir('web/www')
+    doFirst { if (!new File(web, 'index.html').exists()) throw new GradleException('Run "npm run build" first.') }
+}
+tasks.named('preBuild') { dependsOn copyWeb }
