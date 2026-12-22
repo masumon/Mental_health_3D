@@ -1,13 +1,15 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { HOLDS, POSES, type Pose, type PoseId, type V3 } from './poses';
+import { HOLDS, POSES, WRAPPED, type Held, type Pose, type PoseId, type V3 } from './poses';
 
 const RAD = THREE.MathUtils.DEG2RAD;
 const damp = THREE.MathUtils.damp;
 const v = (a: V3) => new THREE.Vector3(a[0], a[1], a[2]);
 type Side = 'L' | 'R';
 const SIDES: Side[] = ['L', 'R'];
+/** Walking pace, radians a second; places slide past at the matching speed. */
+export const STEP = 4.1;
 
 export interface FigureLook {
   /** Colour multipliers per part, so one figure can be several people. */
@@ -28,7 +30,7 @@ const XRAY = {
   #include <opaque_fragment>`,
 };
 const SURFACE: Record<string, { roughness: number; sheen?: number }> = {
-  skin: { roughness: 0.6 }, cloth: { roughness: 0.92, sheen: 0.35 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88, sheen: 0.4 }, hair: { roughness: 0.68 }, eye: { roughness: 0.12 },
+  skin: { roughness: 0.6 }, cloth: { roughness: 0.92, sheen: 0.35 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88, sheen: 0.4 }, wrap: { roughness: 0.7, sheen: 0.3 }, hair: { roughness: 0.68 }, eye: { roughness: 0.12 },
 };
 
 export class Figure {
@@ -62,8 +64,10 @@ export class Figure {
   /** Speaking just now. */
   talk = false;
 
-  private held: { phone: THREE.Mesh; pen: THREE.Mesh } | null = null;
-  private holds: 'phone' | 'pen' | null = null;
+  private held: Record<Held, THREE.Mesh> | null = null;
+  holds: Held | null = null;
+  /** Cloth on the head, shown only in the poses that ask for it. */
+  private wrap: THREE.Mesh[] = [];
 
   constructor(gltf: GLTF, look: FigureLook, seed: number, high: boolean, pose: PoseId) {
     const scene = cloneRig(gltf.scene) as THREE.Group;
@@ -93,6 +97,7 @@ export class Figure {
       m.receiveShadow = part !== 'eye';
       this.materials.push(mat);
       this.meshes.push(m);
+      if (part === 'wrap') { this.wrap.push(m); m.visible = WRAPPED.has(pose); }
       if (m.morphTargetInfluences) this.faces.push(m);
     });
     scene.updateMatrixWorld(true);
@@ -111,7 +116,7 @@ export class Figure {
       this.materials.push(o.material);
       return o;
     };
-    this.held = { phone: lay([0.145, 0.009, 0.07], '#20282c', 0.75, 0.024, 0), pen: lay([0.15, 0.008, 0.008], '#3a5f9a', 0.72, 0.03, -0.9) };
+    this.held = { phone: lay([0.145, 0.009, 0.07], '#20282c', 0.75, 0.024, 0), pen: lay([0.15, 0.008, 0.008], '#3a5f9a', 0.72, 0.03, -0.9), torch: lay([0.19, 0.036, 0.036], '#a9b0ae', 0.85, 0.03, 0) };
     this.root.add(scene);
   }
 
@@ -133,6 +138,7 @@ export class Figure {
   setPose(id: PoseId, instant: boolean) {
     this.goal = POSES[id];
     this.holds = HOLDS[id] ?? null;
+    for (const m of this.wrap) m.visible = WRAPPED.has(id);
     if (instant) this.now = structuredClone(this.goal);
   }
 
@@ -166,11 +172,20 @@ export class Figure {
     this.shade();
   }
 
+  /** Turns the torch in the hand to what it should light. */
+  shine(aim: (at: THREE.Vector3) => THREE.Vector3) {
+    const o = this.held?.torch;
+    if (!o) return;
+    this.root.updateWorldMatrix(true, true);
+    const at = o.getWorldPosition(new THREE.Vector3()), dir = aim(at).clone().sub(at).normalize();
+    o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir));
+  }
+
   private shade() {
     this.uniforms.uXray.value = this.xray;
     this.uniforms.uFade.value = this.fadeNow;
     this.uniforms.uGlow.value.setRGB(1, 0.78, 0.5).multiplyScalar(this.glow * 0.55);
-    if (this.held) for (const k of ['phone', 'pen'] as const) this.held[k].visible = this.holds === k && this.xray < 0.25 && this.fadeNow < 0.4;
+    if (this.held) for (const k of ['phone', 'pen', 'torch'] as const) this.held[k].visible = this.holds === k && this.xray < 0.25 && this.fadeNow < 0.4;
     const through = this.xray > 0 || this.fadeNow > 0.01;
     for (const m of this.meshes) {
       const mat = m.material as THREE.MeshStandardMaterial;
@@ -204,7 +219,7 @@ export class Figure {
     const q = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(e.set(x * RAD, y * RAD, z * RAD, 'YXZ'));
     this.world.clear();
     const hips = this.bones.get('hips')!;
-    hips.position.set(p.hip[0] * u, p.hip[1] * u + (this.rest.get('hips')!.y - this.hipJoint()), p.hip[2] * u);
+    hips.position.set(p.hip[0] * u, (p.hip[1] - 0.012 * p.walk * (1 + Math.cos(t * STEP * 2))) * u, p.hip[2] * u);
     const shake = still ? 0 : d.tremor;
     const free = 1 - this.straight, m = this.stareMix;
     const lean = (p.lean + wob(0.5, 0.5)) * free, turn = (p.turn + wob(0.37, 0.6)) * free;
@@ -224,14 +239,15 @@ export class Figure {
       const side = s === 'L' ? 1 : -1;
       const len = this.rest.get(`arm${s}`)!.distanceTo(this.rest.get(`clavicle${s}`)!);
       this.place(`clavicle${s}`, chest.clone().multiply(q(0, 0, side * Math.asin(Math.min(0.5, up / len)) / RAD)));
+      const go = Math.sin(t * STEP + (side > 0 ? 0 : Math.PI)) * p.walk, lift = Math.max(0, Math.cos(t * STEP + (side > 0 ? 0 : Math.PI))) * p.walk;
       const jig = shake * 0.0035 * Math.sin(t * 47 + side);
       const arm = { hand: p[`hand${s}`], palm: p[`palm${s}`], aim: p[`aim${s}`], pole: p[`elbow${s}`] };
       const follow = arm.hand[1] > 0.7 && p.hip[1] < 0.6 ? d.breath * 0.006 : 0;
-      this.limb(`arm${s}`, `fore${s}`, `hand${s}`, v(arm.hand).multiplyScalar(u).add(new THREE.Vector3(jig, jig * 0.7, follow)), v(arm.pole));
+      this.limb(`arm${s}`, `fore${s}`, `hand${s}`, v(arm.hand).multiplyScalar(u).add(new THREE.Vector3(jig, jig * 0.7 + 0.02 * go * go, follow - 0.09 * go)), v(arm.pole));
       this.hand(s, v(arm.aim).normalize(), v(arm.palm).normalize(), p[`curl${s}`]);
       const foot = p[`foot${s}`];
       const ankle = v(foot).multiplyScalar(u);
-      ankle.y += this.rest.get(`foot${s}`)!.y;
+      ankle.y += this.rest.get(`foot${s}`)!.y + 0.055 * lift; ankle.z += 0.14 * go;
       this.limb(`thigh${s}`, `shin${s}`, `foot${s}`, ankle, new THREE.Vector3(side * 0.12, 0.4, 1));
       // The sole stays flat; toes point a little outwards.
       this.place(`foot${s}`, q(0, side * 6 - Math.atan2(this.ends[`toe${s}`]!.x - this.rest.get(`foot${s}`)!.x, this.ends[`toe${s}`]!.z - this.rest.get(`foot${s}`)!.z) / RAD + side * 6, 0));
@@ -247,8 +263,6 @@ export class Figure {
       w[i.blink!] = shut; w[i.worry!] = p.worry; w[i.ease!] = p.ease; w[i.breath!] = breathe;
     }
   }
-
-  private hipJoint() { return this.rest.get('hips')!.y; }
 
   private limb(a: string, b: string, c: string, target: THREE.Vector3, pole: THREE.Vector3) {
     const A = this.at(a), ra = this.rest.get(a)!, rb = this.rest.get(b)!, rc = this.rest.get(c)!;

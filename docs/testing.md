@@ -3,8 +3,8 @@
 | What | Command | Covers |
 |---|---|---|
 | Types | `npm run typecheck` | all TypeScript, strict |
-| Unit and content | `npm test` | 34 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures |
-| Browser | `npm run e2e` | 15 suites below. Needs a build first |
+| Unit and content | `npm test` | 41 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures |
+| Browser | `npm run e2e` | 16 suites below. Needs a build first |
 | Dependencies | `npm audit` | known vulnerabilities |
 | APK | `npm run build && npm run apk` | builds, aligns, signs with a debug key and verifies the signature |
 
@@ -14,6 +14,7 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 |---|---|
 | `lesson` | play, pause, seek, speed, resume, quiz and end |
 | `story` | Rakib's story from content note to end |
+| `tension` | Rahima's story: every scene drawn, all three choices |
 | `model` | labels, cutaway and layers, touching a part, focus |
 | `body` | "Where does it hurt?" |
 | `voice` | recorded file first, then phone voice, then timed words |

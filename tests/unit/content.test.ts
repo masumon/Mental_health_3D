@@ -5,6 +5,7 @@ import { DEVELOPER } from '../../src/config/developer';
 import { LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS } from '../../src/content';
 import attack from '../../src/content/lessons/panic-attack.json';
 import inside from '../../src/content/lessons/panic-inside.json';
+import tension from '../../src/content/lessons/tension.json';
 import { lessonSchema } from '../../src/lesson/schema';
 import { askState, resolveState } from '../../src/lesson/resolve';
 import { PLACE_IDS } from '../../src/stage/places/ids';
@@ -17,7 +18,7 @@ import { banglaDate, talkOpen } from '../../src/ui/dates';
 
 /** The camera places of each room, read from its source so that no 3D code runs here. */
 const shots = Object.fromEntries(PLACE_IDS.map((id) => {
-  const text = readFileSync(`src/stage/places/${id === 'tong' ? 'stall' : id}.ts`, 'utf8');
+  const text = readFileSync(`src/stage/places/${{ tong: 'stall', raat: 'uthan' }[id as string] ?? id}.ts`, 'utf8');
   const block = text.slice(text.indexOf('shots: {'), text.indexOf('marks: {'));
   return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
 }));
@@ -25,10 +26,11 @@ const shots = Object.fromEntries(PLACE_IDS.map((id) => {
 const NO_FACT: Record<string, string[]> = {
   'panic-attack': ['what-5'],
   'panic-inside': ['in-onset-1', 'in-body-1', 'in-companion-3', 'in-steps-7', 'in-belief-1', 'in-belief-2', 'in-belief-3', 'in-belief-4', 'in-belief-5', 'in-avoid-1', 'in-help-1', 'in-close-3'],
+  'tension': ['te-onset-1', 'te-onset-2', 'te-body-4', 'te-night-3', 'te-belief-1', 'te-walk-5', 'te-close-2', 'te-close-4'],
 };
 const HARD = ['রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে', 'মানিয়ে নিন'];
 
-describe.each([attack, inside])('lesson $id', (raw) => {
+describe.each([attack, inside, tension])('lesson $id', (raw) => {
   const lesson = lessonSchema.parse(raw);
   const segments = lesson.scenes.flatMap((s) => s.segments);
   const paths = new Set(PATHS.map((p) => p.id));
@@ -75,7 +77,7 @@ describe.each([attack, inside])('lesson $id', (raw) => {
   it('fits subtitles in a readable time, a few words at once', () => {
     for (const g of segments) {
       expect([...g.text].length / (g.end - g.start), g.id).toBeLessThanOrEqual(12.1);
-      if (raw.id === 'panic-inside') expect([...g.text].length, g.id).toBeLessThanOrEqual(110);
+      if (raw.id !== 'panic-attack') expect([...g.text].length, g.id).toBeLessThanOrEqual(110);
     }
   });
 });
@@ -132,7 +134,7 @@ describe('catalogue', () => {
   it('opens only lessons that exist, and keeps adult ones apart', () => {
     const open = TOPICS.filter((t) => /PROTOTYPE|PUBLISHED/.test(t.status)).map((t) => t.id);
     for (const id of open) expect(existsSync(`src/content/lessons/${id}.json`), id).toBe(true);
-    expect(open.sort()).toEqual(['panic-attack', 'panic-inside']);
+    expect(open.sort()).toEqual(['panic-attack', 'panic-inside', 'tension']);
     expect(TOPICS.filter((t) => t.adultOnly)).toHaveLength(2);
   });
   it('contains every anatomy part in all model files', () => {

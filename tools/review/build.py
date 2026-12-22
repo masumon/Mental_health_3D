@@ -22,7 +22,10 @@ FONT, INK, SOFT = 'Noto Sans Bengali', RGBColor(0x1f, 0x2d, 0x33), RGBColor(0x5b
 DIGITS = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
 bn = lambda v: str(v).translate(DIGITS)
 VOICE = {None: 'বর্ণনা', 'inner': 'মনের কথা', 'other': 'সংলাপ', 'companion': 'পাশের মানুষ'}
-WHO = {'mate': 'তানভীর', 'near': 'তানভীর', 'hero': 'রাকিব', 'doctor': 'ডাক্তার', 'beside': 'দোকানের চাচা'}
+WHO = {
+    'panic-inside': {'mate': 'তানভীর', 'near': 'তানভীর', 'hero': 'রাকিব', 'doctor': 'ডাক্তার', 'beside': 'দোকানের চাচা'},
+    'tension': {'near': 'শিউলি', 'by': 'করিম', 'hero': 'রহিমা', 'doctor': 'ডাক্তার', 'guard': 'পাহারাদার'},
+}
 used: set[str] = set()
 lines = flagged = 0
 
@@ -114,7 +117,7 @@ def lesson(name):
         t = grid(COLS, HEADS)
         for g in s['segments']:
             who = VOICE[g.get('voice')]
-            if g.get('who') in WHO: who += f', {WHO[g["who"]]}'
+            if g.get('who') in WHO.get(name, {}): who += f', {WHO[name][g["who"]]}'
             says(t, g['id'], g['text'], g['evidence'], who, g['id'])
         if s.get('note'): says(t, f'{s["id"]}-note', s['note'], [], 'পর্দার ছোট লেখা')
         i = s.get('interaction')
@@ -138,7 +141,7 @@ doc.add_heading('মন ও মস্তিষ্ক 3D: বিশেষজ্�
 para(doc, 'এই app এখনো প্রকাশ করা হয়নি। কোনো বিশেষজ্ঞ এর কথা বা দৃশ্য দেখেননি। আপনার মতামত আর তারপর মালিকের অনুমতি ছাড়া এটি মানুষের হাতে যাবে না।', bold=True)
 para(doc, 'app কী করে: বাংলাদেশের মানুষকে 3D দৃশ্য আর বাংলা কণ্ঠে মনের কষ্ট বুঝতে সাহায্য করে। রোগ নির্ণয় করে না, চিকিৎসা দেয় না, সারিয়ে তোলার কথা বলে না।')
 para(doc, 'কীভাবে দেখবেন')
-for x in ('আগে app বা ওয়েবের পাতায় রাকিবের গল্পটা একবার দেখুন, তারপর এই ফাইল।', 'প্রতিটি কথার পাশে একটা ঘর আছে। ঠিক থাকলে টিক দিন। বদলাতে হলে আপনার ভাষায় লিখুন।', 'হলুদ ঘর মানে কথাটার পেছনে সূত্র নেই। সেগুলো আগে দেখুন।', 'রাকিব, তানভীর, মিতু, খালা ও চাচা বানানো চরিত্র। কোনো আসল মানুষের কথা এখানে নেই।'):
+for x in ('আগে app বা ওয়েবের পাতায় রাকিব আর রহিমার গল্প দুটো একবার করে দেখুন, তারপর এই ফাইল।', 'প্রতিটি কথার পাশে একটা ঘর আছে। ঠিক থাকলে টিক দিন। বদলাতে হলে আপনার ভাষায় লিখুন।', 'হলুদ ঘর মানে কথাটার পেছনে সূত্র নেই। সেগুলো আগে দেখুন।', 'রাকিব, তানভীর, মিতু, খালা, চাচা, রহিমা, শিউলি ও করিম বানানো চরিত্র। কোনো আসল মানুষের কথা এখানে নেই।'):
     doc.add_paragraph(style='List Bullet').add_run(x)
 summary = para(doc, ''); doc.add_heading('আগে এই প্রশ্নগুলো', 1)
 qs = json.loads((Path(__file__).parent / 'questions.json').read_text('utf8'))
@@ -147,6 +150,7 @@ for q in qs:
     c = row(t); para(c[0], bn(q['id'][1:]), bold=True); para(c[1], q['ask']); para(c[2], q['where'], soft=True, size=8); c[3].add_paragraph(); c[3].add_paragraph()
 
 lesson('panic-inside')
+lesson('tension')
 
 # ---------- shared pages
 doc.add_page_break(); doc.add_heading('সব পাঠের সঙ্গে থাকা পাতা', 1)
@@ -177,7 +181,7 @@ for i in order:
 doc.add_page_break(); doc.add_heading('সিদ্ধান্ত', 1)
 para(doc, 'এই অংশ শুধু পর্যালোচক নিজে পূরণ করবেন।', soft=True)
 t = grid([70, 197], ['বিষয়', 'পর্যালোচকের লেখা'])
-for x in ('রাকিবের গল্প', 'আরও গভীরে (প্যানিকের সময় মস্তিষ্ক ও শরীর)', 'শান্ত হওয়ার পাতা, কোথায় কষ্ট?, সাহায্যের পাতা'):
+for x in ('রাকিবের গল্প', 'রহিমার গল্প', 'আরও গভীরে (প্যানিকের সময় মস্তিষ্ক ও শরীর)', 'শান্ত হওয়ার পাতা, কোথায় কষ্ট?, সাহায্যের পাতা'):
     c = row(t); para(c[0], x, bold=True); para(c[1], '☐ প্রকাশের উপযুক্ত   ☐ লেখা বদলের পর উপযুক্ত   ☐ এখনো উপযুক্ত নয়'); c[1].add_paragraph()
 for x in ('সবচেয়ে জরুরি তিনটি বদল', 'নাম ও পেশা', 'যোগ্যতা ও নিবন্ধন', 'স্বার্থের সংঘাত আছে কি না', 'তারিখ', 'স্বাক্ষর'):
     c = row(t); para(c[0], x, bold=True); [c[1].add_paragraph() for _ in range(3 if 'বদল' in x else 1)]

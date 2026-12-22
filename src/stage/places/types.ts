@@ -3,6 +3,7 @@ import type * as THREE from 'three';
 import type { FigureLook } from '../Figure';
 import type { PoseId } from '../poses';
 import type { P3, PlaceUniforms } from '../kit';
+import type { StageState } from '../state';
 
 export type { Who } from './ids';
 /** Who plays each part of a place in one lesson; null leaves the seat empty. */
@@ -22,7 +23,9 @@ export interface Shot {
   /** Lens in degrees. */
   fov?: number;
 }
-export interface PlaceLight { sun: string; sunAt: P3; sunPower: number; sky: string; ground: string; fill: number; }
+export interface PlaceLight { sun: string; sunAt: P3; sunPower: number; sky: string; ground: string; fill: number;
+  /** How much of the studio light stays, 1 unless it is night outside. */
+  air?: number; }
 export interface Place {
   group: THREE.Group;
   cast: CastMember[];
@@ -34,9 +37,11 @@ export interface Place {
   marks: Record<string, P3>;
   /** How fear bends the room: scale of its shell along x, y and z. */
   warp?: (stretch: number) => P3;
-  /** Longest direction, pulled out when the place seems to stretch. */
   /** How far the other people move away with that stretch. */
   pull?: number;
-  update(t: number, dt: number, moving: boolean, stretch: number): void;
+  /** `s` is what the lesson asks for just now; `still` is set when a single picture is drawn. */
+  update(t: number, dt: number, moving: boolean, stretch: number, s: StageState, still: boolean): void;
+  /** Called with where a lit torch is in the world; answers the world point it shines at. */
+  carry?: (torch: THREE.Vector3) => THREE.Vector3;
 }
 export type PlaceMaker = (o: { high: boolean; u: PlaceUniforms }) => Place;

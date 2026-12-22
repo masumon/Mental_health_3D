@@ -107,6 +107,33 @@ const suites = {
     await p.locator('main a[href="#/lesson/panic-inside/in-steps"]').first().waitFor();
     clean(p);
   },
+  async tension() {
+    // Rahima's courtyard: both looks of the place load, each answer moves the scene, and a thread can be picked.
+    const p = await lesson({ id: 'tension', settings: { ...LITE, muted: true, speed: 1.5 } });
+    await ready(p);
+    assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
+    const n = await p.locator('.steps button').count();
+    assert.equal(n, 10);
+    for (let i = 1; i <= n; i++) {
+      await step(p, i);
+      await p.waitForTimeout(250);
+      const seen = await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; });
+      assert.equal(seen, 'visible', `scene ${i} is drawn`);
+    }
+    for (const [at_, ask, pick, reply, next] of [
+      [2, 'আপনার কোথায় ধরে থাকে?', 'মাথা', /একবার ডাক্তার দেখান/, 'te-knot'],
+      [5, 'আপনি মেয়ের জায়গায় হলে কী বলতেন?', 'তোমার পাশে একটু বসি?', /আগে পাশে বসা/, 'te-belief'],
+      [7, 'কোন সুতাটা আগে ধরবেন?', 'কিস্তির টাকা', /আজকের কাজ একটাই/, 'te-walk'],
+    ]) {
+      await step(p, at_);
+      await p.getByText(ask).waitFor({ timeout: 120000 });
+      await p.locator('.ask').getByRole('button', { name: pick }).click();
+      await p.getByText(reply).waitFor();
+      await p.locator('.ask .btn').last().click();
+      assert.equal((await at(p)).scene, next);
+    }
+    clean(p);
+  },
   async model() {
     const p = await lesson();
     await ready(p);
@@ -320,7 +347,7 @@ async function access(which) {
       problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
     };
     const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/lesson/panic-inside', '#/nowhere']) {
+    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/lesson/panic-inside', '#/lesson/tension', '#/nowhere']) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
       await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
       await check(p, hash);

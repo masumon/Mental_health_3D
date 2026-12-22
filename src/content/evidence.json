@@ -97,7 +97,7 @@
    "kind": "reference",
    "url": "https://www.apa.org/topics/stress/body",
    "reviewed": "2024-10-21",
-   "supports": "চাপে পেশি শক্ত হওয়া, হৃদস্পন্দন বাড়া, পেটের অস্বস্তি; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
+   "supports": "চাপে পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃদস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
    "limits": "সাধারণ চাপ নিয়ে লেখা, শুধু প্যানিক নিয়ে নয়"
   },
   {
@@ -360,7 +360,7 @@
    "year": "2026",
    "kind": "official",
    "url": "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders",
-   "supports": "মনোচিকিৎসা উদ্বেগজনিত রোগের মূল চিকিৎসা, কিছু ওষুধও কাজে লাগতে পারে; নির্ভরতার ঝুঁকির কারণে benzodiazepine সাধারণত সুপারিশ করা হয় না; যাঁদের দরকার তাঁদের প্রায় চারজনে একজন চিকিৎসা পান",
+   "supports": "উদ্বেগে অস্থিরতা, খিটখিটে ভাব, মনোযোগ ও ঘুমের কষ্ট, বমিভাব বা পেটের অস্বস্তি হতে পারে; মনোচিকিৎসা মূল চিকিৎসা, কিছু ওষুধও কাজে লাগতে পারে; নির্ভরতার ঝুঁকির কারণে benzodiazepine সাধারণত সুপারিশ করা হয় না; অল্প হাঁটা, নিয়মিত ঘুম ও খাওয়া সাহায্য করতে পারে; যাঁদের দরকার তাঁদের প্রায় চারজনে একজন চিকিৎসা পান",
    "limits": "সব উদ্বেগজনিত রোগ নিয়ে সাধারণ তথ্য, শুধু প্যানিক নিয়ে নয়। নিজে নিজে ঘুমের ওষুধ খাওয়ার কথা আলাদা করে বলা নেই"
   },
   {
@@ -403,6 +403,119 @@
    "reviewed": "2024-09-12",
    "supports": "স্ট্রোকের লক্ষণ: মুখ এক পাশে ঝুলে পড়া, এক হাত দুর্বল বা অবশ, কথা জড়ানো, শরীরের এক পাশ অবশ; সঙ্গে সঙ্গে জরুরি নম্বরে ফোন",
    "limits": "যুক্তরাজ্যের জরুরি নম্বর ৯৯৯ বাংলাদেশের নম্বর নয়; বাংলাদেশের নম্বর আলাদা সূত্রে মেলানো"
+  },
+  {
+   "id": "nhs-gad",
+   "org": "NHS",
+   "title": "Generalised anxiety disorder (GAD)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder/",
+   "reviewed": "2024-10-22",
+   "supports": "দুশ্চিন্তা থামানো কঠিন হওয়া ও রোজকার জীবনে বাধা; অস্থিরতা, খিটখিটে ভাব, টানটান শরীর, পেটের কষ্ট, ক্লান্তি, মাথা ঘোরা, ঘুমের সমস্যা; কথা বলা, ঘুম, ব্যায়াম ও ক্যাফেইন কমানো; কথা বলে চিকিৎসা ও ওষুধ",
+   "limits": "যুক্তরাজ্যের সেবার পথ ধরে লেখা"
+  },
+  {
+   "id": "nice-gad-assess",
+   "org": "NICE",
+   "title": "CG113 Appendix: Assessing generalised anxiety disorder",
+   "year": "2011, updated 2020",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/cg113/chapter/Appendix-Assessing-generalised-anxiety-disorder",
+   "supports": "অন্তত ছয় মাস ধরে বেশির ভাগ দিন দুশ্চিন্তা, যা থামানো কঠিন; সঙ্গে পেশি শক্ত থাকা, ক্লান্তি, খিটখিটে ভাব, ঘুমের ব্যাঘাত",
+   "limits": "চিকিৎসকের যাচাইয়ের মাপকাঠি, নিজে রোগ ধরার জন্য নয়"
+  },
+  {
+   "id": "nhs-worries",
+   "org": "NHS Every Mind Matters",
+   "title": "Tackling your worries",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/",
+   "supports": "এখন কিছু করা যায় কি না দেখা, করলে এখনই বা সময় ঠিক করে, না হলে ছেড়ে দেওয়া; দিনে ১০ থেকে ১৫ মিনিট দুশ্চিন্তার সময়; লিখে রাখা",
+   "limits": "নিজে করার কৌশল, চিকিৎসার বিকল্প নয়"
+  },
+  {
+   "id": "nhs-helping-others",
+   "org": "NHS Every Mind Matters",
+   "title": "Helping others",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/supporting-others/helping-others/",
+   "supports": "মন দিয়ে শোনা, ছোট কাজে হাত লাগানো, সঙ্গে ডাক্তারের কাছে যাওয়া, জোর না করা",
+   "limits": "সাধারণ পরামর্শ, বাংলাদেশের পরিবার নিয়ে লেখা নয়"
+  },
+  {
+   "id": "nhs-high-bp",
+   "org": "NHS",
+   "title": "High blood pressure",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+   "reviewed": "2024-07-19",
+   "supports": "উচ্চ রক্তচাপের সাধারণত লক্ষণ থাকে না; মাপা ছাড়া জানার উপায় নেই",
+   "limits": "যুক্তরাজ্যের পরামর্শ"
+  },
+  {
+   "id": "nhs-wales-headache",
+   "org": "NHS 111 Wales",
+   "title": "Headache",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/h/article/headache/",
+   "reviewed": "2026-11-19",
+   "supports": "বেশি ব্যথার ওষুধও মাথাব্যথার একটা সাধারণ কারণ; বারবার হলে ডাক্তার; হঠাৎ প্রচণ্ড মাথাব্যথা, অবশ ভাব, কথা জড়ানো বা খিঁচুনিতে জরুরি সেবা",
+   "limits": "যুক্তরাজ্যের জরুরি নম্বর আলাদা; বাংলাদেশের নম্বর আলাদা সূত্রে মেলানো"
+  },
+  {
+   "id": "hossain-2025",
+   "org": "Hossain MJ, Das CK, Islam K, Pathan MAS. JMOMC 2025;11(1):18-22",
+   "title": "Clinical Presentation of Somatic Complaints among Generalized Anxiety Disorder Patients in Manikganj, Bangladesh",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://banglajol.info/index.php/JMOMC/article/view/84868",
+   "supports": "মানিকগঞ্জে দুশ্চিন্তার রোগে ভোগা ২২৮ জনের মধ্যে গরম মাথা প্রায় ৮৫%, মাথাব্যথা প্রায় ৭০%, খিদে কম প্রায় ৩৬%",
+   "limits": "দুটি মানসিক রোগের সেবাকেন্দ্রের রোগী; সবার জন্য হার নয়। ঘাড় শক্ত বা পেট মোচড়ানো এতে মাপা হয়নি"
+  },
+  {
+   "id": "wahid-2021",
+   "org": "Wahid SS, Sarker M, Arafat ASME, Apu AR, Kohrt BA. Cult Med Psychiatry 2022;46(2):531-563",
+   "title": "Tension and Other Idioms of Distress Among Slum Dwelling Young Men: A Qualitative Study of Depression in Urban Bangladesh",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9034992/",
+   "supports": "কষ্ট বোঝাতে \"টেনশন\" কথাটার ব্যবহার, টাকার চিন্তা বড় কারণ, ঘুম নষ্ট হওয়া, রাগ পরিবারের ওপর পড়া",
+   "limits": "ঢাকার এক বস্তির ৬০ জন তরুণের সাক্ষাৎকার; গ্রামের নারীদের নিয়ে নয়"
+  },
+  {
+   "id": "selim-2010",
+   "org": "Selim N. J Health Popul Nutr 2010;28(1):95-106",
+   "title": "Cultural Dimensions of Depression in Bangladesh: A Qualitative Study in Two Villages of Matlab",
+   "year": "2010",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2975851/",
+   "supports": "মতলবের গ্রামে \"চিন্তা রোগ\", শরীরের ব্যথা, ঘুম না হওয়া, অভাবকে বড় কারণ মনে করা, আগে আপনজনের কাছে সাহায্য চাওয়া",
+   "limits": "ছোট ও পুরোনো গবেষণা, দুটি গ্রাম"
+  },
+  {
+   "id": "richards-2020",
+   "org": "Richards A, Kanady JC, Neylan TC. Neuropsychopharmacology 2020;45(1):55-73",
+   "title": "Sleep disturbance in PTSD and other anxiety-related disorders: an updated review of clinical features, physiological characteristics, and psychological and neurobiological mechanisms",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6879567/",
+   "supports": "উদ্বেগজনিত রোগে ঘুমের সময়ও সজাগ ভাব; রাতের দুশ্চিন্তা সেটা বাড়ায়; ঘুমের সমস্যা পরে উদ্বেগের ঝুঁকিও বাড়ায়",
+   "limits": "নানা ধরনের রোগ ও পদ্ধতির গবেষণা একসঙ্গে"
+  },
+  {
+   "id": "goldstein-2013",
+   "org": "Goldstein AN, et al. J Neurosci 2013;33(26):10607-15",
+   "title": "Tired and Apprehensive: Anxiety Amplifies the Impact of Sleep Loss on Aversive Brain Anticipation",
+   "year": "2013",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3693050/",
+   "supports": "ঘুম না হলে সামনে খারাপ কিছু আসছে ভাবার সময় দুই পাশের amygdala আর ডান দিকের insula বেশি সাড়া দেয়",
+   "limits": "মাত্র ১৮ জন সুস্থ তরুণ, পুরো এক রাত না ঘুমিয়ে"
   }
  ]
 }

@@ -20,7 +20,7 @@ import { bn, getSettings, updateSettings, useSettings } from './settings';
 const LOOP = ['শরীরের অনুভূতি', 'ভয়ংকর অর্থ করা', 'ভয় বাড়ে', 'শরীরের সাড়া বাড়ে'];
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 /** What the place itself sounds like. The room of a mess at night has crickets outside, a tea stall has morning birds. */
-const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off' };
+const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off', uthan: 'morning', raat: 'night', aal: 'morning' };
 
 export function LessonPage({ id, from }: { id: string; from?: string }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);

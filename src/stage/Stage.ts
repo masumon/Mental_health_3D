@@ -6,7 +6,7 @@ import { PLACES } from './places';
 import type { PlaceId } from './places/ids';
 import type { StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
-import type { PoseId } from './poses';
+import { isStanding, type PoseId } from './poses';
 
 export interface StageDrive { breath: number; beat: number; tremor: number; camera: THREE.PerspectiveCamera; }
 /** Eye point of the anatomy, which never moves. The place is laid around it. */
@@ -16,6 +16,8 @@ const GAP = 1.15;
 export const STAGE_SCALE = 1.066;
 /** Marks that sit on the shell of a room and move with it. */
 const WALLS = new Set(['door', 'window', 'fan']);
+/** Things that show it themselves when they are named: water boils over, a leaf falls. */
+const OWN = new Set(['pot', 'leaf']);
 const damp = THREE.MathUtils.damp;
 
 interface Mark { at: readonly [number, number, number]; sprite: THREE.Sprite; ring: THREE.Mesh | null; now: number; }
@@ -39,6 +41,8 @@ export class Stage {
   private time = 0;
   /** 0..1, how much of the light belongs to the place rather than to the anatomy view. */
   presence = 0;
+  /** How much of the studio light the place keeps; less at night. */
+  air = 1;
 
   constructor(private readonly o: { loader: GLTFLoader; assetBase: string; high: boolean }) {
     this.group.scale.setScalar(STAGE_SCALE);
@@ -75,7 +79,7 @@ export class Stage {
       const marks = new Map<string, Mark>();
       for (const [k, at] of Object.entries(place.marks)) {
         const flat = k === 'feet';
-        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.halo, color: '#ffd89a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.halo, color: k.startsWith('hot') ? '#ff5f3c' : '#ffd89a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
         sprite.position.set(...at); sprite.renderOrder = 20; sprite.visible = false;
         let ring: THREE.Mesh | null = null;
         if (flat) {
@@ -103,7 +107,7 @@ export class Stage {
   /** Moves the whole place so that the main person's eyes meet the eyes of the anatomy. */
   private align(b: Built) {
     const hero = b.people.get(b.place.hero)!.figure;
-    hero.setPose(b.place.cast.find((c) => c.id === b.place.hero)!.pose === 'stand' ? 'stand' : 'sit', true);
+    hero.setPose(isStanding(b.place.cast.find((c) => c.id === b.place.hero)!.pose) ? 'stand' : 'sit', true);
     hero.straight = 1;
     hero.update(0, { breath: 0, tremor: 0, time: 0, still: true });
     const eye = hero.eyeAt();
@@ -133,7 +137,7 @@ export class Stage {
         this.group.position.copy(next.offset!);
         const l = next.place.light;
         this.sun.color.set(l.sun); this.sun.position.set(...l.sunAt); this.sun.target.position.set(0.4, 0.7, 0);
-        this.fill.color.set(l.sky); this.fill.groundColor.set(l.ground);
+        this.fill.color.set(l.sky); this.fill.groundColor.set(l.ground); this.air = l.air ?? 1;
       }
       instant = true;
     }
@@ -193,12 +197,13 @@ export class Stage {
     const l = b.place.light, open = 1 - this.u.uDim.value * 0.75;
     this.sun.intensity = l.sunPower * open * (1 - 0.45 * this.u.uMood.value);
     this.fill.intensity = l.fill * open;
-    b.place.update(t, dt, moving, this.stretch);
+    b.place.update(t, dt, moving, this.stretch, s, instant);
     for (const { figure, spec } of b.people.values()) {
       figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
       if (!figure.root.visible) continue;
       const hero = spec.id === b.place.hero;
       figure.update(instant ? 10 : dt, { breath: hero || s.glow.includes('together') ? d.breath : 0.5 - 0.5 * Math.cos(t * 1.4 + spec.at[0] * 5), tremor: hero ? d.tremor : 0, time: t, still: !moving });
+      if (b.place.carry && figure.holds === 'torch') figure.shine(b.place.carry);
       figure.root.visible = figure.fadeNow < 0.98;
     }
     for (const [name, m] of b.marks) {
@@ -207,10 +212,10 @@ export class Stage {
       m.now = k(m.now, lit, 4);
       if (b.place.warp && !m.ring && WALLS.has(name)) { const w = b.place.warp(this.stretch); m.sprite.position.set(m.at[0] * w[0], m.at[1] * w[1], m.at[2] * w[2]); }
       const pulse = moving ? 0.86 + 0.14 * Math.sin(t * 2.2) : 1;
-      m.sprite.visible = m.now > 0.01;
-      const size = (m.ring ? 0.3 : 0.42) * (0.7 + 0.3 * m.now) * pulse;
+      m.sprite.visible = m.now > 0.01 && !OWN.has(name);
+      const hot = name.startsWith('hot'), size = (m.ring ? 0.3 : hot ? 0.5 : 0.42) * (0.7 + 0.3 * m.now) * pulse;
       m.sprite.scale.set(size, size, 1);
-      m.sprite.material.opacity = m.now * (m.ring ? 0.12 : 0.6);
+      m.sprite.material.opacity = m.now * (m.ring ? 0.12 : hot ? 0.85 : 0.6);
       if (m.ring) {
         const r = moving ? (t * 0.35) % 1 : 0.4;
         m.ring.visible = m.now > 0.01;

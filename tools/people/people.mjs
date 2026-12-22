@@ -156,17 +156,20 @@ function shirt({ skin, dress, pants, hair, sleeve = 1.75, collar = true, fold = 
   };
 }
 
-function saree({ skin, dress, band, blouse, hair, tip, coat = null }) {
+function saree({ skin, dress, band, blouse, hair, tip, full = false }) {
   return (k, f) => {
     const { J, H, ankle, waist, rgb } = k, neck = ringNeck(k, 0.1, 0.078, -0.008), tone = cloth(k, dress, { band, at: ankle - 0.03, width: 0.07 });
     const c = top(k, { hem: waist - 0.02, neck, sleeve: 0.86, off: 0.011, body: 0.004, arm: 0.006 }).paint(rgb(blouse));
     c.add(k.loft({ top: waist + 0.02, bottom: ankle - 0.03, off: 0.032, flare: 0.05, folds: 11, depth: 0.014, start: 0.006, rows: 30, narrow: 0.05 }).paint(tone));
     const under = new k.Mesh(c.v, c.f), s = 1.6 / H, w = waist * s;
     // From the right hip across the front, over the left shoulder and down the back.
-    const pallu = k.drape(
+    const pallu = k.drape(...(full ? [
+      [[-0.1, w - 0.04, -0.13], [-0.19, w - 0.03, 0.0], [-0.13, w - 0.02, 0.15], [0.02, w + 0.0, 0.17], [0.12, w + 0.12, 0.14], [0.165, 1.25, 0.08], [0.17, 1.335, -0.02], [0.17, 1.2, -0.13], [0.17, 1.02, -0.16], [0.17, 0.84, -0.18], [0.17, 0.72, -0.2]],
+      [[-0.1, w + 0.13, -0.12], [-0.17, w + 0.17, 0.0], [-0.14, w + 0.26, 0.11], [-0.07, 1.22, 0.17], [0.02, 1.3, 0.13], [0.07, 1.36, 0.05], [0.06, 1.38, -0.04], [0.02, 1.25, -0.13], [0.0, 1.05, -0.16], [0.0, 0.86, -0.18], [0.0, 0.72, -0.2]],
+      { under, off: 0.014, folds: 5, depth: 0.006, rows: 84, cols: 15 }] : [
       [[-0.1, w - 0.03, -0.13], [-0.19, w - 0.02, 0.0], [-0.13, w + 0.01, 0.14], [0, w + 0.08, 0.18], [0.06, 1.2, 0.17], [0.075, 1.33, 0.07], [0.08, 1.37, -0.03], [0.05, 1.25, -0.13], [0.03, 1.05, -0.16], [0.02, 0.86, -0.18], [0.02, 0.72, -0.2]],
       [[-0.1, w + 0.1, -0.12], [-0.17, w + 0.12, 0.0], [-0.11, w + 0.17, 0.12], [0.02, w + 0.24, 0.17], [0.13, 1.23, 0.14], [0.155, 1.32, 0.05], [0.155, 1.33, -0.04], [0.15, 1.2, -0.13], [0.15, 1.02, -0.16], [0.16, 0.84, -0.18], [0.16, 0.72, -0.2]],
-      { under, off: 0.014, folds: 4, depth: 0.008, rows: 84, cols: 15 });
+      { under, off: 0.014, folds: 4, depth: 0.008, rows: 84, cols: 15 }]));
     pallu.map((v, i) => { const u = (i % 15) / 14; return { c: u < 0.09 || u > 0.91 || Math.floor(i / 15) > 79 ? rgb(band) : tone(v.p.clone().setY(2)) }; });
     const y = J.eyeL.y * s, z = J.eyeL.z * s;
     return {
@@ -185,6 +188,47 @@ const coat = (inner, { hem = 0.12, length = 'knee' } = {}) => (k, f) => {
   parts.coat = { mesh: m.clip((p) => (p.z > J.chest.z - 0.03 ? Math.abs(p.x) - 0.012 - 0.045 * smooth(waist, knee, p.y) * 0 - 0.03 * smooth(J.chest.y - 0.1, J.neck.y - 0.05, p.y) : 1)).paint((p) => (p.z > J.chest.z && Math.abs(p.x) < 0.024 ? edge : white)), both: true, keep: 0.6 };
   return parts;
 };
+/**
+ * Cloth over the head: it follows hair and bun, hangs from the widest place and stays open at the face.
+ * `front` is how far forward of the eyes the edge lies, `end` the height of the lower edge at the back and at the face.
+ */
+function hood(k, over, { front, end, off = 0.008, fold = 0.004, paint, rows = 26, cols = 61, flare = 0, hug = 0.985 }) {
+  const { J, H, vert, sheet, smooth, lerp, Vector3 } = k, s = H / 1.6, e = J.eyeL, cz = e.z - 0.088 * s;
+  const pts = [...k.body.v.filter((v) => (v.w.get('head') ?? 0) + (v.w.get('neck') ?? 0) > 0.6), ...over.flatMap((m) => m.v)].map((v) => v.p);
+  let top = 0; for (const p of pts) top = Math.max(top, p.y);
+  const low = e.y + Math.min(...end) * s, A = 72, rings = [];
+  let last = new Array(A).fill(0);
+  for (let i = 0; i < rows; i++) {
+    const t = i / (rows - 1), y = i === 0 ? top + off : lerp(top + off, low, t ** 1.5), near = pts.filter((p) => Math.abs(p.y - y) < 0.016 * s);
+    let r = Array.from({ length: A }, (_, j) => { const a = (j / A) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a); let m = 0; for (const p of near) m = Math.max(m, p.x * x + (p.z - cz) * z); return m + off; });
+    for (let q = 0; q < 4; q++) { const o = r.slice(); r = o.map((v, j) => Math.max(v * 0.6, 0) + (o[(j + 1) % A] + o[(j + A - 1) % A]) * 0.2); }
+    r = r.map((v, j) => Math.max(v, last[j] * hug)); last = r;
+    if (i === 0) r = r.map(() => 0.002);
+    rings.push({ y, r });
+  }
+  const grid = rings.map(({ y, r }, i) => {
+    const radius = (a) => { const f = (((a / (Math.PI * 2)) % 1) + 1) % 1 * A, j = Math.floor(f); return lerp(r[j % A], r[(j + 1) % A], f - j); };
+    // Half the arc round the back that lies behind the front edge.
+    const edge = e.z + front * s - 0.03 * s * smooth(0.0, -0.13, (y - e.y) / s);
+    let half = Math.PI; for (let q = 0; q < 90; q++) { const a = Math.PI - (q / 90) * Math.PI; if (cz - Math.cos(a) * radius(Math.PI - a) <= edge) { half = a; break; } }
+    return Array.from({ length: cols }, (_, j) => {
+      const u = j / (cols - 1), b = (u * 2 - 1) * half, a = Math.PI + b, down = smooth(0.35, 1, i / (rows - 1));
+      const q = radius(a) + s * (fold * (0.4 + down) * Math.sin(b * 11 + i * 0.12) * Math.min(1, i / 5) + flare * down * down), side = Math.abs(u * 2 - 1);
+      const yy = Math.max(y, e.y + s * lerp(end[0], end[1], smooth(0.35, 1, side)));
+      const h = smooth(-0.17, -0.06, (yy - e.y) / s), w = new Map([['head', h], ['neck', (1 - h) * 0.6], ['chest', (1 - h) * 0.4]]);
+      return vert(new Vector3(Math.sin(a) * q, yy, cz + Math.cos(a) * q), w, {}, paint(u, i / (rows - 1), b, yy));
+    });
+  });
+  return sheet(grid).flip();
+}
+/** The end of the saree drawn over the hair, and a wet checked gamcha on top that the app shows only while the head is hot. */
+const covered = (inner, { dress, band }) => (k, f) => {
+  const parts = inner(k, f), { rgb, mix3 } = k, tone = rgb(dress), edge = rgb(band), on = (x) => (x - Math.floor(x) < 0.36 ? 1 : 0);
+  const veil = hood(k, [parts.hair.mesh], { front: -0.052, end: [-0.2, -0.2], flare: 0.03, off: 0.006, paint: (u) => (Math.min(u, 1 - u) < 0.045 ? edge : mix3(tone, tone.map((x) => x * 0.72), 0.12 + 0.1 * Math.sin(u * 60))) });
+  parts.wrap = { mesh: hood(k, [parts.hair.mesh, veil], { front: 0.005, end: [-0.01, 0.04], off: 0.008, fold: 0.004, hug: 0.955, rows: 30, cols: 85, paint: (u, t, b, y) => mix3(mix3(rgb('#a83a34'), rgb('#e6d6bd'), 0.72 * on(b * 3.4)), rgb('#7d2526'), 0.6 * on(y * 34)) }), both: true, keep: 1 };
+  parts.scarf.mesh.add(veil);
+  return parts;
+};
 const lighter = (dress, keep) => (k, f) => { const parts = dress(k, f); for (const [n, p] of Object.entries(parts)) p.keep ??= keep[n] ?? keep.all; return parts; };
 const KEEP = { skin: 0.42, cloth: 0.6, scarf: 0.7, pants: 0.6, hair: 0.75, eye: 0.6, all: 0.6 };
 
@@ -195,5 +239,9 @@ export const PEOPLE = {
   tanvir: { sex: 'male', age: { young: 1 }, build: { 'averagemuscle-averageweight': 0.75 }, hairColor: '#1d1511', brow: 1.4, dress: lighter(shirt({ skin: SKIN.deep, dress: '#6f9a94', lungi: ['#5a6f9a', '#d8cfb8', '#36466b'], hair: '#1d1511', sleeve: 0.66, collar: false, beard: '#231a15', shoe: 'sandal', quiff: 0.008 }), KEEP) },
   khala: { sex: 'female', age: { young: 0.45, old: 0.55 }, build: { 'averagemuscle-averageweight': 0.8 }, hairColor: '#4a423d', dress: lighter(saree({ skin: SKIN.deep, dress: '#8c5a66', band: '#e0c08a', blouse: '#5b3a4a', hair: '#3c3430', tip: '#8a827b' }), KEEP) },
   chacha: { sex: 'male', age: { young: 0.25, old: 0.75 }, build: { 'averagemuscle-minweight': 0.5 }, hairColor: '#8d857e', brow: 1.3, dress: lighter(shirt({ skin: SKIN.deep, dress: '#d9d2c0', fold: false, long: true, lungi: ['#4c6b74', '#c9c2a8', '#2f474f'], hair: '#7d766f', tip: '#c9c4bd', beard: '#cfcac3', shoe: 'sandal', quiff: 0.004 }), KEEP) },
+  rahima: { sex: 'female', age: { young: 0.62, old: 0.38 }, build: { 'averagemuscle-averageweight': 0.45 }, hairColor: '#241a16', dress: lighter(covered(saree({ skin: SKIN.warm, dress: '#4f8274', band: '#d9925a', blouse: '#8a4a3c', hair: '#241a16', tip: '#4d3f37', full: true }), { dress: '#4f8274', band: '#d9925a' }), KEEP) },
+  shiuli: { sex: 'female', age: { young: 1 }, build: { 'averagemuscle-minweight': 0.45 }, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#b5626a', band: '#ecc98c', pants: '#e9dcc4', orna: '#e6b98a', hair: '#17100d' }), KEEP) },
+  karim: { sex: 'male', age: { young: 0.5, old: 0.5 }, build: { 'averagemuscle-minweight': 0.55 }, hairColor: '#3a302b', brow: 1.35, dress: lighter(shirt({ skin: SKIN.deep, dress: '#c3b48f', lungi: ['#3f6b62', '#d2c9ab', '#264540'], hair: '#3a302b', tip: '#7f766f', sleeve: 1.2, beard: '#4b423c', shoe: 'sandal', quiff: 0.006 }), KEEP) },
+  pahara: { sex: 'male', age: { young: 0.4, old: 0.6 }, build: { 'averagemuscle-averageweight': 0.6 }, hairColor: '#4a423d', brow: 1.5, dress: lighter(shirt({ skin: SKIN.deep, dress: '#a08a58', pants: '#6d6040', hair: '#4a423d', tip: '#8f867e', sleeve: 1.7, shoe: '#2c2622', quiff: 0.004 }), KEEP) },
   daktar: { sex: 'female', age: { young: 0.7, old: 0.3 }, build: { 'averagemuscle-averageweight': 0.5 }, hairColor: '#201713', dress: lighter(coat(saree({ skin: SKIN.light, dress: '#5f7f9a', band: '#d8c9a4', blouse: '#48657d', hair: '#201713', tip: '#463730' })), KEEP) },
 };

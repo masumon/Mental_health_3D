@@ -1,25 +1,8 @@
 // Authoring source: one night with Rakib. The pictures carry the story and the voice explains;
 // nothing here is meant to be read as a page. Script outline: research topic T01.
 // People and lines are composed examples. The app says so, and they are nobody's testimony.
-const calm = { heartRate: 72, breathRate: 13, breathDepth: 0.45, tension: 0 };
-const rising = { heartRate: 98, breathRate: 19, breathDepth: 0.55, tension: 0.3 };
-const high = { heartRate: 114, breathRate: 24, breathDepth: 0.65, tension: 0.6 };
-const all = (ids, m) => Object.fromEntries(ids.map((id) => [id, m]));
-const CORTEX = ['prefrontal', 'motor-sensory', 'parietal', 'temporal', 'occipital'];
-const DEEP = ['corpus-callosum', 'thalamus', 'hippocampus', 'amygdala', 'hypothalamus', 'pituitary', 'cingulate'];
-const HEART = ['heart-ventricles', 'heart-atria', 'coronary-arteries', 'great-arteries', 'pulmonary-arteries', 'great-veins'];
-/** As others see him: the body keeps its inside to itself. */
-const outside = { ...all([...CORTEX, ...DEEP, ...HEART, 'insula', 'brainstem', 'cerebellum', 'airways', 'diaphragm', 'spine', 'adrenals', 'stomach', 'skin', 'ribcage'], 'hidden') };
-const person = { ...outside, ...all([...CORTEX, ...HEART], 'solid'), brainstem: 'solid', cerebellum: 'solid', airways: 'solid', diaphragm: 'ghost', spine: 'ghost' };
-const chest = { ...outside, ...all(HEART, 'solid'), airways: 'ghost', diaphragm: 'ghost' };
-const lungs = { ...outside, ...all(HEART, 'ghost'), airways: 'solid', diaphragm: 'solid' };
-const brain = { ...outside, ...all([...CORTEX, ...DEEP], 'solid'), insula: 'ghost', brainstem: 'solid', cerebellum: 'solid' };
-const through = { ...person, ...all(CORTEX, 'ghost'), insula: 'solid', thalamus: 'solid', amygdala: 'solid' };
+import { calm, rising, high, all, CORTEX, outside, person, chest, lungs, brain, through, into, back, start, inner } from './shared.mjs';
 
-const into = (view, parts, stage = {}) => ({ view, parts, stage: { inside: 1, thoughts: [], ...stage } });
-const back = (view, stage = {}) => ({ view, parts: outside, highlight: [], paths: [], cut: 0, stage: { inside: 0, ...stage } });
-const start = (place, view, stage = {}, rest = {}) => ({ view, parts: outside, highlight: [], labels: [], paths: [], physiology: calm, cut: 0, ...rest, stage: { place, ...stage } });
-const inner = { voice: 'inner' };
 const tanvir = { voice: 'companion', who: 'near' };
 
 export default {

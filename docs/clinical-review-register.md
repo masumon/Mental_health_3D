@@ -6,6 +6,7 @@ Nothing here has been reviewed by a clinician. Only a qualified reviewer may cha
 |---|---|---|---|---|---|---|
 | Rakib's night (`panic-inside`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Panic in depth (`panic-attack`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Rahima's courtyard (`tension`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Where does it hurt | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
@@ -20,6 +21,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | NHS 111 Wales lists "chemical imbalance" as a possible cause | the full cause is not known | too simple, and easily misread |
 | NHS mentions clonazepam; WHO advises against benzodiazepines for anxiety | no drug is named; do not take sleeping pills by yourself | dosing and choice belong to the doctor |
 | One study of imams in Bangladesh | "prayer and treatment together" is given as advice, not as a finding | the study does not test it |
+| NICE counts worry from six months on | "month after month, nearly every day" | nobody should count days before asking for help |
 
 ## Steps
 

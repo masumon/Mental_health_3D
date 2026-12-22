@@ -465,9 +465,10 @@ export class AnatomyEngine {
       const on = this.stage.update(dt, { breath: this.shared.uBreath.value, beat: this.shared.uBeatV.value, tremor: this.shared.uTremor.value, camera: this.camera }, animate, this.reduced);
       // A place brings its own light; the studio light of the anatomy steps back for it.
       const away = this.stage.presence * (1 - (this.state?.stage?.inside ?? 0) * 0.6);
-      this.key.intensity = 2.1 * (1 - 0.78 * away);
-      this.rim.intensity = 1.3 * (1 - 0.8 * away);
-      this.scene.environmentIntensity = 0.55 * (1 - 0.68 * away);
+      const air = 1 - (1 - this.stage.air) * away;
+      this.key.intensity = 2.1 * (1 - 0.78 * away) * air;
+      this.rim.intensity = 1.3 * (1 - 0.8 * away) * air;
+      this.scene.environmentIntensity = 0.55 * (1 - 0.68 * away) * air;
       active = active || on;
     }
 
