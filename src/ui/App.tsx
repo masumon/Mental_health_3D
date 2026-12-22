@@ -87,7 +87,7 @@ function Home() {
       <div className="below"><div className="page">
         <ul className="ways">
           <li><a href="#/body"><img src={img('what-1')} alt="" /><span><b>কোথায় কষ্ট?</b>শরীরে ছুঁয়ে দেখান</span></a></li>
-          <li><a className="wide" href={`#/lesson/${main.id}`}><img src={img(main.still!)} alt="" /><span><b>{main.title}</b>{main.line}</span></a></li>
+          <li><a href={`#/lesson/${main.id}`}><img src={img(main.still!)} alt="" /><span><b>{main.title}</b>{main.line}</span></a></li>
           {deeper.map((t) => <li key={t.id}><a href={`#/lesson/${t.id}`}><img src={img(t.still!)} alt="" loading="lazy" /><span><b>{t.title}</b>{t.line}</span></a></li>)}
           <li><a href="#/explore"><img src={img('heart-1')} alt="" loading="lazy" /><span><b>নিজে ঘুরে দেখুন</b>মস্তিষ্ক, হৃদপিণ্ড, শ্বাস</span></a></li>
         </ul>

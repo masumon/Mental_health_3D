@@ -90,11 +90,9 @@ details[open] > summary::before { content: '−'; }
 .ways, .cards { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ways li:first-child { grid-column: 1 / -1; }
 .ways a { position: relative; display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; text-decoration: none; color: #f5f6ee; background: #24383d; }
-.ways a.wide { aspect-ratio: 16 / 10; }
 .ways img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ways a > span { position: absolute; inset: auto 0 0; padding: 40px 14px 12px; line-height: 1.4; background: linear-gradient(transparent, rgb(13 23 27 / 0.86) 46%); }
 .ways b { display: block; font: 600 1.25rem/1.4 var(--head); }
-.ways a.wide b { font-size: 1.6rem; }
 .cards li { display: grid; align-content: start; gap: 6px; line-height: 1.45; }
 .cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: #24383d; }
 @media (min-width: 720px) { .cards { grid-template-columns: repeat(4, 1fr); } }
