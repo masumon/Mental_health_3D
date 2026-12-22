@@ -94,7 +94,7 @@ const suites = {
       assert.ok(box.height > 800 && seen === 'visible', `scene ${i} fills the screen`);
     }
     await step(p, 5);
-    await p.getByText('আপনি পাশে থাকলে কী বলতেন?').waitFor({ timeout: 60000 });
+    await p.getByText('আপনি পাশে থাকলে কী বলতেন?').waitFor({ timeout: 120000 });
     await btn(p, /আমি এখানেই আছি/).click();
     await p.getByText('ছোট, সত্যি, আর ভরসা দেয়।').waitFor();
     await p.locator('.ask .btn').last().click();
@@ -354,22 +354,20 @@ async function access(which) {
 const pick = process.argv.slice(2);
 const queue = Object.entries(suites).filter(([n]) => !pick.length || pick.includes(n));
 let failed = 0;
-const worker = async () => {
-  for (let job = queue.shift(); job; job = queue.shift()) {
-    const [name, fn] = job;
-    const t = Date.now();
-    try {
-      await fn();
-      console.log(`PASS ${name} ${((Date.now() - t) / 1000).toFixed(1)}s`);
-    } catch (e) {
-      failed++;
-      console.log(`FAIL ${name}: ${e.message.slice(0, 1800)}\n${(e.stack.match(/run\.mjs:\d+/g) ?? []).slice(0, 3).join(' ')}`);
-      const pages = browser.contexts().flatMap((c) => c.pages());
-      await pages.at(-1)?.screenshot({ path: join(out, `${name}.png`), timeout: 5000 }).catch(() => {});
-    }
+// One suite at a time: 3D drawn without a graphics card needs the whole machine. To go faster, start a second run with other names.
+for (const [name, fn] of queue) {
+  const t = Date.now();
+  try {
+    await fn();
+    console.log(`PASS ${name} ${((Date.now() - t) / 1000).toFixed(1)}s`);
+  } catch (e) {
+    failed++;
+    console.log(`FAIL ${name}: ${e.message.slice(0, 1800)}\n${(e.stack.match(/run\.mjs:\d+/g) ?? []).slice(0, 3).join(' ')}`);
+    const pages = browser.contexts().flatMap((c) => c.pages());
+    await pages.at(-1)?.screenshot({ path: join(out, `${name}.png`), timeout: 5000 }).catch(() => {});
   }
-};
-await Promise.all([worker(), worker()]);
+  await Promise.all(browser.contexts().map((c) => c.close()));
+}
 await browser.close();
 site.close();
 process.exit(failed ? 1 : 0);

@@ -1,0 +1,33 @@
+# Assets, voice and licences
+
+The credits people see are in the app under "পরিচিতি" and in [NOTICE.md](../NOTICE.md).
+
+| Asset | Files | Source | Licence | Commercial use | State |
+|---|---|---|---|---|---|
+| Brain, heart, lungs, skeleton, skin | `public/models/brain*.glb`, `body*.glb` | BodyParts3D 4.0 | CC BY 4.0 | yes, with credit | in use |
+| Seven people | `public/models/people/*.glb` | MakeHuman base mesh, clothes, hair | CC0 1.0 | yes | in use |
+| 101 stills | `public/fallback/*.webp` | rendered from the two above | CC BY 4.0 applies to anatomy | yes, with credit | in use |
+| Places, water, boat, plants | code | this project | owner's | yes | in use |
+| River, rain, birds, night, music, heartbeat | code | this project | owner's | yes | in use |
+| Fonts | npm packages | Noto Sans Bengali, Baloo Da 2 | OFL 1.1 | yes | in use |
+| Libraries | npm packages | React, Three.js, three-mesh-bvh, Zod | MIT | yes | in use |
+
+Which BodyParts3D pieces make each part, and triangle counts: `tools/assets/build-report.json`.
+
+**Code licence: not chosen.** Until the owner chooses one, all rights are reserved even though the repository can be read by anyone.
+
+## Voice
+
+Status **BLOCKED** for a recorded voice. The app speaks with the phone's own Bengali voice.
+
+| Option | Accent | Licence and consent | Cost | Finding |
+|---|---|---|---|---|
+| Google OpenSLR 37 recordings, or the Piper voice trained on them | Bangladesh | CC BY-SA 4.0 | free | best open choice; could not be downloaded from the build machine, whose network does not allow those two sites |
+| AI4Bharat Indic-TTS | probably West Bengal | code and model MIT; training data under IIT Madras's own terms, which allow royalty-free use but do not describe the speakers' consent | free | samples made; **not bundled** |
+| Google Cloud Text-to-Speech | believed to be Indian Bengali, to confirm | service terms | Chirp 3 HD $30 per million characters, first million each month free (price page read 2026-12-22) | needs an account and the owner's approval |
+| Azure Speech, Bengali (Bangladesh) | Bangladesh | service terms | 500,000 characters a month free; paid price was not shown on the page | needs an account and the owner's approval |
+| A Bangladeshi voice artist | Bangladesh | written consent and full rights needed | depends on the artist | most natural; also gives real emotion |
+
+Not used: voices for non-commercial use only, voices with no stated licence, and any copy of a real person's voice.
+
+A voice is accepted only when a Bangladeshi listener finds it natural and calm, the licence covers bundling, and the script has passed the clinical review.

@@ -1,0 +1,26 @@
+# Clinical review register
+
+Nothing here has been reviewed by a clinician. Only a qualified reviewer may change a status to PASSED, and their name and date must be recorded.
+
+| Item | Version | Clinical | Language | Visual | Reviewer | Date |
+|---|---|---|---|---|---|---|
+| Rakib's night (`panic-inside`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Panic in depth (`panic-attack`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Where does it hurt | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+
+The reviewer's file, every line with its picture, sources and a box for the decision: [Word](review/clinical-review.docx), [PDF](review/clinical-review.pdf). It is built from the app's own content with `python3 tools/review/build.py`, so it cannot drift from what people hear. Questions for the reviewer: `tools/review/questions.json`.
+
+## Where we differ from a source
+
+| Source says | We say | Why |
+|---|---|---|
+| NHS 111 Wales: breathe slowly and deeply | breathe in comfortably, out slowly, stop if dizzy | over-breathing can add to dizziness |
+| NHS 111 Wales lists "chemical imbalance" as a possible cause | the full cause is not known | too simple, and easily misread |
+| NHS mentions clonazepam; WHO advises against benzodiazepines for anxiety | no drug is named; do not take sleeping pills by yourself | dosing and choice belong to the doctor |
+| One study of imams in Bangladesh | "prayer and treatment together" is given as advice, not as a finding | the study does not test it |
+
+## Steps
+
+1. Reviewer fills in the file. 2. Changes go into the content sources with a revision note. 3. Reviewer confirms the changed lines. 4. Register and lesson `review` fields are updated. 5. The owner gives the final yes. 6. Release.

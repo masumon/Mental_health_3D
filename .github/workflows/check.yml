@@ -1,0 +1,40 @@
+# Checks every change. It publishes nothing and keeps no APK: before the clinical review nobody should install this from here.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web-and-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Gradle
+        env:
+          VERSION: 9.9.4
+          SHA256: b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
+        run: |
+          curl -fsSLo /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip"
+          echo "$SHA256  /tmp/gradle.zip" | sha256sum -c
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-$VERSION/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: gradle -p android assembleDebug lintDebug --no-daemon

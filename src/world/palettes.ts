@@ -23,6 +23,6 @@ export const PALETTES: Record<WorldName, Palette> = {
     top: '#142433', mid: '#1e3a48', horizon: '#446a72', sun: '#e6eee6', cloud: '#4a6b74',
     hills: ['#35565f', '#28454e', '#1b323a'], mist: '#4a7078', deep: '#142c36',
     petal: '#dfe3ea', petalTip: '#a9a6c9', leaf: '#335a4e', reed: '#1f3a3a', mote: '#dcefb0',
-    sunDir: [0.13, 0.27, -1], sunPower: 0.7, light: 0.55, stars: 1,
+    sunDir: [0.13, 0.125, -1], sunPower: 0.7, light: 0.55, stars: 1,
   },
 };
