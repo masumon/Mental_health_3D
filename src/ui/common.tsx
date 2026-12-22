@@ -1,8 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import emergency from '../config/emergency.json';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LAYERS, SOURCE, type AnatomyPart } from '../content';
 import type { PartMode } from '../engine/types';
-import { setAmbient } from '../world/ambient';
+import { onTone, setTone } from '../world/ambient';
 import { Icon } from './icons';
 import { updateSettings, useSettings, type Settings } from './settings';
 
@@ -27,19 +26,6 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
 export const ReviewNote = () => (
   <p className="review"><b>REVIEW REQUIRED</b> বিশেষজ্ঞ চিকিৎসকের পর্যালোচনা এখনো হয়নি। এটি পরীক্ষামূলক সংস্করণ।</p>
 );
-
-export function EmergencyBlock() {
-  const e = emergency.emergency;
-  return (
-    <section className="danger" aria-labelledby="danger-h">
-      <h2 id="danger-h">এগুলোকে প্যানিক ধরে নিয়ে অপেক্ষা করবেন না</h2>
-      <ul>{emergency.dangerSigns.items.map((s) => <li key={s}>{s}</li>)}</ul>
-      <p>নিজে গাড়ি চালিয়ে যাবেন না। কাউকে পাশে থাকতে বলুন।</p>
-      <a className="btn call" href={`tel:${e.dial}`}><Icon name="phone" /> {e.number} এ ফোন করুন</a>
-      <small>{e.name}: {e.detail}</small>
-    </section>
-  );
-}
 
 export const SourceList = ({ ids }: { ids: string[] }) => (
   <ul className="sources">
@@ -105,11 +91,52 @@ function Choice<K extends keyof Settings>({ name, legend, options }: { name: K; 
       <legend>{legend}</legend>
       {options.map((o) => (
         <label key={String(o.value)}>
-          <input type="radio" name={name} checked={s[name] === o.value} onChange={() => { updateSettings({ [name]: o.value }); if (name === 'ambient') setAmbient(o.value as Settings['ambient']); }} />
+          <input type="radio" name={name} checked={s[name] === o.value} onChange={() => updateSettings({ [name]: o.value })} />
           <span>{o.label}</span>
         </label>
       ))}
     </fieldset>
+  );
+}
+
+const Level = ({ name, label }: { name: 'volume' | 'natureLevel' | 'musicLevel'; label: string }) => {
+  const s = useSettings();
+  return <label className="range">{label}<input type="range" min={0} max={1} step={0.05} value={s[name]} onChange={(e) => updateSettings({ [name]: Number(e.target.value) })} /></label>;
+};
+const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart'; label: string }) => {
+  const s = useSettings();
+  return <label className="toggle"><input type="checkbox" role="switch" checked={s[name]} onChange={(e) => updateSettings({ [name]: e.target.checked })} /><span>{label}</span></label>;
+};
+
+export function SoundChoices({ tone }: { tone?: boolean }) {
+  const s = useSettings();
+  return (
+    <>
+      <Toggle name="sound" label="পেছনের শব্দ" />
+      {s.sound && <>
+        <Choice name="nature" legend="কোন জায়গার শব্দ" options={[{ value: 'auto', label: 'আলোর সঙ্গে' }, { value: 'morning', label: 'ভোরের পাখি' }, { value: 'river', label: 'নদী' }, { value: 'rain', label: 'টিনের চালে বৃষ্টি' }, { value: 'night', label: 'রাতের ঝিঁঝিঁ' }, { value: 'off', label: 'শুধু সুর' }]} />
+        <Level name="natureLevel" label="প্রকৃতির শব্দ" />
+        <Toggle name="music" label="শান্ত সুর" />
+        {s.music && <Level name="musicLevel" label="সুরের জোর" />}
+        <Toggle name="heart" label="ছবির হৃদপিণ্ডের শব্দ" />
+      </>}
+      {tone && <Tones />}
+    </>
+  );
+}
+
+/** Off every time the app opens. It makes no promise, and says who should leave it alone. */
+function Tones() {
+  const [on, setOn] = useState(false);
+  useEffect(() => { onTone(setOn); return () => onTone(null); }, []);
+  return (
+    <details className="tone">
+      <summary>হেডফোনে দুই কানে দুই সুর (পরীক্ষামূলক)</summary>
+      <p>দুই কানে সামান্য আলাদা দুটো সুর বাজে। কারও শুনতে আরাম লাগে, কারও লাগে না। মন বা মস্তিষ্ক বদলে দেয়, এমন প্রমাণ পাকা নয়।</p>
+      <p>আওয়াজ কম রাখুন। গাড়ি চালানো বা রাস্তা পার হওয়ার সময় শুনবেন না। খিঁচুনি, কানে ভোঁ ভোঁ বা শব্দে কষ্ট থাকলে আগে ডাক্তারকে জিজ্ঞেস করুন। খারাপ লাগলে থামান।</p>
+      <div className="row"><button className="btn quiet" aria-pressed={on} onClick={() => setTone(on ? null : 6)}>{on ? 'থামান' : 'হেডফোন পরে শুনুন'}</button></div>
+      <p className="fine">১০ মিনিট পর নিজেই থামে। পাঠ শুরু হলেও থামে।</p>
+    </details>
   );
 }
 
@@ -118,10 +145,12 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
     <Sheet title="আরামের সেটিংস" onClose={onClose}>
       <Choice name="world" legend="রং ও আলো" options={[{ value: 'auto', label: 'সময়ের সঙ্গে' }, { value: 'dawn', label: 'ভোর' }, { value: 'dusk', label: 'গোধূলি' }, { value: 'night', label: 'রাত' }]} />
       <Choice name="light" legend="পর্দার উজ্জ্বলতা" options={[{ value: 1, label: 'পুরো' }, { value: 0.85, label: 'একটু কম' }, { value: 0.7, label: 'মৃদু' }, { value: 0.55, label: 'খুব মৃদু' }]} />
-      <Choice name="ambient" legend="পেছনের শব্দ" options={[{ value: 'off', label: 'নীরব' }, { value: 'water', label: 'পানি' }, { value: 'breeze', label: 'বাতাস' }]} />
+      <SoundChoices tone />
+      <Choice name="captions" legend="কথার লেখা" options={[{ value: 'auto', label: 'কণ্ঠ না থাকলে' }, { value: 'on', label: 'সব সময়' }, { value: 'off', label: 'বন্ধ' }]} />
       <Choice name="textScale" legend="লেখার আকার" options={[{ value: 1, label: 'সাধারণ' }, { value: 1.15, label: 'বড়' }, { value: 1.3, label: 'আরও বড়' }, { value: 1.5, label: 'সবচেয়ে বড়' }]} />
       <Choice name="motion" legend="নড়াচড়া" options={[{ value: 'auto', label: 'ফোনের মতো' }, { value: 'full', label: 'চালু' }, { value: 'reduced', label: 'কম' }]} />
       <Choice name="quality" legend="3D মান" options={[{ value: 'auto', label: 'নিজে বাছবে' }, { value: 'high', label: 'উঁচু' }, { value: 'lite', label: 'হালকা' }, { value: 'off', label: '3D ছাড়া' }]} />
+      <p className="note"><span><b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে app-টি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার ছুঁন।</span></p>
       {voice === false && <VoiceHelp />}
       <p className="fine">এই পছন্দগুলো শুধু আপনার যন্ত্রেই থাকে। আপনার কোনো তথ্য কোথাও পাঠানো হয় না।</p>
     </Sheet>

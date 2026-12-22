@@ -1,21 +1,30 @@
 import { useSyncExternalStore } from 'react';
+import type { SoundWish } from '../world/ambient';
 import type { WorldName } from '../world/palettes';
+import type { Nature } from '../world/sound';
 
 export interface Settings {
   world: 'auto' | WorldName;
   light: 1 | 0.85 | 0.7 | 0.55;
-  ambient: 'off' | 'water' | 'breeze';
+  /** Sound of the place. Auto follows the light of the scene. */
+  sound: boolean;
+  nature: 'auto' | Exclude<Nature, 'off'> | 'off';
+  natureLevel: number;
+  music: boolean;
+  musicLevel: number;
+  heart: boolean;
   pace: 4 | 5 | 0;
   quality: 'auto' | 'high' | 'lite' | 'off';
   motion: 'auto' | 'full' | 'reduced';
   textScale: 1 | 1.15 | 1.3 | 1.5;
-  captions: boolean;
+  /** Auto shows the words only while no voice can be heard. */
+  captions: 'auto' | 'on' | 'off';
   speed: number;
   volume: number;
   muted: boolean;
 }
-const KEY = 'mind3d.settings.v1';
-const defaults: Settings = { world: 'auto', light: 1, ambient: 'off', pace: 4, quality: 'auto', motion: 'auto', textScale: 1, captions: true, speed: 1, volume: 1, muted: false };
+const KEY = 'mind3d.settings.v2';
+const defaults: Settings = { world: 'auto', light: 1, sound: true, nature: 'auto', natureLevel: 0.5, music: true, musicLevel: 0.4, heart: true, pace: 4, quality: 'auto', motion: 'auto', textScale: 1, captions: 'auto', speed: 1, volume: 1, muted: false };
 
 const read = (): Settings => {
   try {
@@ -43,6 +52,12 @@ export function pickWorld(s: Settings, hour = new Date().getHours()): WorldName 
   if (window.matchMedia('(prefers-color-scheme: dark)').matches || hour >= 19 || hour < 5) return 'night';
   return hour >= 17 ? 'dusk' : 'dawn';
 }
+/** What should be heard behind the voice, from the choices and the light of the scene. */
+export function soundWish(s = current): SoundWish {
+  const world = pickWorld(s);
+  const own: Nature = s.nature !== 'auto' ? s.nature : world === 'night' ? 'night' : world === 'dusk' ? 'river' : 'morning';
+  return { nature: s.sound ? own : 'off', music: s.sound && s.music, natureLevel: s.natureLevel, musicLevel: s.musicLevel, heart: s.sound && s.heart };
+}
 const BAR: Record<WorldName, string> = { dawn: '#eef2eb', dusk: '#2b2839', night: '#14232b' };
 
 export function applyToDocument() {
@@ -56,6 +71,7 @@ const query = () => window.matchMedia('(prefers-reduced-motion: reduce)');
 export const isReduced = (s: Settings) => s.motion === 'reduced' || (s.motion === 'auto' && query().matches);
 query().addEventListener('change', () => { applyToDocument(); for (const fn of listeners) fn(); });
 
+export const onSettings = (fn: () => void) => { listeners.add(fn); };
 export const useSettings = () =>
   useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn); }, getSettings);
 

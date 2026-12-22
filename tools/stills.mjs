@@ -8,12 +8,13 @@ import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
 const only = process.argv.slice(2);
 const vite = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 const { resolveState } = await vite.ssrLoadModule('/src/lesson/resolve.ts');
-const lesson = JSON.parse(await readFile(join(root, 'src/content/lessons/panic-attack.json'), 'utf8'));
+const names = ['panic-attack', 'panic-inside'];
+const lessons = await Promise.all(names.map(async (n) => JSON.parse(await readFile(join(root, `src/content/lessons/${n}.json`), 'utf8'))));
 await vite.close();
 
-const jobs = lesson.scenes.flatMap((s) => s.segments.map((g, i) => ({ id: g.id, state: resolveState(s, i), size: [820, 820] })));
+const jobs = lessons.flatMap((l) => l.scenes.flatMap((s) => s.segments.map((g, i) => ({ id: g.id, lesson: l.id, state: resolveState(s, i), size: [820, 820] }))));
 const byId = (id) => jobs.find((j) => j.id === id).state;
-jobs.push({ id: 'cover', state: { ...byId('what-3'), labels: [], paths: ['sympathetic'], highlight: [] }, size: [1100, 1100] });
+jobs.push({ id: 'cover', lesson: 'panic-attack', state: { ...byId('what-3'), labels: [], paths: ['sympathetic'], highlight: [] }, size: [1100, 1100] });
 const list = only.length ? jobs.filter((j) => only.includes(j.id)) : jobs;
 
 const out = join(root, 'public/fallback');
@@ -24,13 +25,20 @@ const browser = await launch();
 async function worker(n) {
   const page = await browser.newPage({ viewport: { width: 820, height: 820 } });
   page.on('pageerror', (e) => console.error(e.message));
-  await page.addInitScript(() => localStorage.setItem('mind3d.settings.v1', JSON.stringify({ quality: 'high' })));
-  await page.goto(`${site.url}#/explore`);
-  await ready(page);
-  await page.addStyleTag({ content: '.tools,.stage-tag{display:none!important}.stage{position:fixed!important;inset:0;z-index:99}*{transition:none!important}' });
+  await page.addInitScript(() => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'high' })));
+  let open = '';
   for (;;) {
     const job = list.shift();
     if (!job) break;
+    if (open !== job.lesson) {
+      open = job.lesson;
+      await page.goto('about:blank');
+      await page.goto(`${site.url}#/lesson/${open}`);
+      await page.addStyleTag({ content: '.over,.top,.chapter,.edges,.stage-tag{display:none!important}*{transition:none!important}' });
+      await ready(page);
+      await page.evaluate(() => window.__engine.complete);
+      await page.waitForTimeout(400);
+    }
     if (page.viewportSize().width !== job.size[0]) {
       await page.setViewportSize({ width: job.size[0], height: job.size[1] });
       await page.waitForTimeout(500);

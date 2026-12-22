@@ -7,11 +7,12 @@ import '@fontsource/baloo-da-2/latin-600.css';
 import './ui/styles.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
-import { applyToDocument, getSettings } from './ui/settings';
-import { armAmbient } from './world/ambient';
+import { applyToDocument, onSettings, soundWish } from './ui/settings';
+import { armAmbient, refreshSound } from './world/ambient';
 
 applyToDocument();
-armAmbient(() => getSettings().ambient);
+armAmbient(soundWish);
+onSettings(refreshSound);
 createRoot(document.getElementById('root')!).render(<App />);
 
 // The APK serves its own files, so only the website needs the offline cache.

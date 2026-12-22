@@ -53,7 +53,7 @@ export const POSES = {
   /** Looking around, naming what is there. */
   around: of(sit, { lean: 1, nod: -2, look: 24, eyes: [14, 4], worry: 0.25, ease: 0.15, footL: [0.1, 0, 0.36], footR: [-0.1, 0, 0.36] }),
   /** One hand on the belly, following the breath. */
-  belly: of(sit, { lean: 0, nod: 7, eyes: [0, -16], worry: 0.05, ease: 0.45, handR: [-0.1, 0.65, 0.2], palmR: [0.2, 0, -1], aimR: [1, 0.12, 0.15], elbowR: [-1, -0.6, -0.2], curlR: 0.1, handL: [0.1, 0.78, 0.215], palmL: [-0.2, 0, -1], aimL: [-1, 0.3, 0.05], elbowL: [1, -0.7, 0], curlL: 0.1 }),
+  belly: of(sit, { lean: 0, nod: 7, eyes: [0, -16], worry: 0.05, ease: 0.45, handR: [-0.1, 0.65, 0.2], palmR: [0.2, 0, -1], aimR: [1, 0.12, 0.15], elbowR: [-1, -0.6, -0.2], curlR: 0.1, handL: [0.1, 0.7, 0.22], palmL: [-0.2, 0, -1], aimL: [-1, 0.15, 0.05], elbowL: [1, -0.7, 0], curlL: 0.1 }),
   /** Studying at the table on the right, pen in hand. */
   write: of(sit, { lean: 10, turn: -20, look: -40, nod: 22, eyes: [-4, -12], ease: 0.2, handR: [-0.42, 0.71, 0.34], palmR: [0.5, -0.9, 0.1], aimR: [-0.25, -0.2, 1], elbowR: [-1, -0.4, -0.5], curlR: 0.75, handL: [-0.02, 0.62, 0.26] }),
   /** On the phone, the other hand resting. */
@@ -68,7 +68,7 @@ export const POSES = {
   toRight: of(sit, { turn: -16, look: -40, eyes: [-6, 0], nod: 3, ease: 0.4 }),
   tellLeft: of(sit, { turn: 14, look: 38, eyes: [6, -2], nod: 6, ease: 0.3, worry: 0.25, handR: [-0.07, 0.79, 0.22], palmR: [0.15, 0, -1], aimR: [0.9, 0.45, 0.1], elbowR: [-1, -0.7, 0], curlR: 0.2 }),
   /** Leaning in to the person on the right, one open hand offered but not touching. */
-  offerRight: of(sit, { lean: 7, turn: -22, look: -40, eyes: [-6, -2], nod: 6, ease: 0.45, worry: 0.2, handR: [-0.13, 0.78, 0.34], palmR: [0.2, 1, 0.1], aimR: [-0.45, 0.2, 1], elbowR: [-0.8, -1, -0.3], curlR: 0.15 }),
+  offerRight: of(sit, { lean: 7, turn: -22, look: -40, eyes: [-6, -2], nod: 6, ease: 0.45, worry: 0.2, handR: [0.0, 0.7, 0.35], palmR: [0.1, 1, 0.1], aimR: [-0.2, 0.15, 1], elbowR: [-0.8, -1, -0.3], curlR: 0.15 }),
   /** Passengers. */
   doze: of(sit, { nod: 26, headTilt: 9, eyes: [0, -26], ease: 0.1, lean: 3 }),
   phone: of(sit, { nod: 24, eyes: [0, -16], handR: [-0.06, 0.77, 0.3], palmR: [0.2, 0.75, -0.75], aimR: [0.4, 0.8, 0.5], elbowR: [-0.8, -1, 0], curlR: 0.8 }),

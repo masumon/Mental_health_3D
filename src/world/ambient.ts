@@ -1,65 +1,77 @@
-/**
- * Quiet background sound made by the phone itself from filtered noise. No recording is used,
- * so there is nothing to license. It only plays after the person turns it on.
- */
-type Kind = 'off' | 'water' | 'breeze';
+import { SoundWorld, type Nature } from './sound';
+
+/** One sound world for the whole app. It starts with the first touch, because browsers hold sound until then. */
+export interface SoundWish { nature: Nature; music: boolean; natureLevel: number; musicLevel: number; heart: boolean }
+/** A scene can bring the sound of its own place, such as a quiet night. Null gives it back to the settings. */
+export function setPlaceSound(n: Nature | null) { placeSound = n; refreshSound(); }
+let placeSound: Nature | null = null;
+
+const TONE_MINUTES = 10;
 let ctx: AudioContext | null = null;
-let out: GainNode | null = null;
-let kind: Kind = 'off';
-let low = false;
-let stopNow: (() => void) | null = null;
+let world: SoundWorld | null = null;
+let get: () => SoundWish = () => ({ nature: 'off', music: false, natureLevel: 0, musicLevel: 0, heart: false });
+let timer = 0;
+let hidden = false;
+let ducks = 0;
+let toneTimer = 0;
+let toneHeard: ((on: boolean) => void) | null = null;
 
-const level = () => (low ? 0.05 : 0.16);
-
-function build(k: Exclude<Kind, 'off'>) {
-  const c = ctx!;
-  const len = c.sampleRate * 7;
-  const buf = c.createBuffer(2, len, c.sampleRate);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
-    let b = 0;
-    for (let i = 0; i < len; i++) { b = 0.985 * b + 0.15 * (Math.random() * 2 - 1); d[i] = b; }
-    // Blend the end into the start so the loop has no click.
-    const n = c.sampleRate;
-    for (let i = 0; i < n; i++) { const t = i / n; d[len - n + i] = d[len - n + i]! * (1 - t) + d[i]! * t; }
+function begin(): SoundWorld | null {
+  if (hidden) return null;
+  if (!world) {
+    if (typeof AudioContext === 'undefined') return null;
+    ctx = new AudioContext();
+    const w = get();
+    world = new SoundWorld(ctx, { nature: w.natureLevel, music: w.musicLevel, heart: w.heart ? 1 : 0, tone: 1 });
+    if (ducks) world.duck(true);
+    timer = window.setInterval(() => { if (ctx!.state === 'running') world!.schedule(ctx!.currentTime + 2.6); }, 900);
   }
-  const gain = c.createGain();
-  gain.gain.value = 0;
-  gain.connect(c.destination);
-  const nodes: (AudioScheduledSourceNode)[] = [];
-  const layers = k === 'water' ? [[420, 0.6, 0.9, 0.09], [1300, 1.4, 0.35, 0.17]] : [[260, 0.4, 1, 0.05], [620, 0.7, 0.35, 0.08]];
-  layers.forEach(([freq, q, amount, rate], i) => {
-    const src = c.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = 1; src.loopEnd = 7; src.playbackRate.value = 1 - i * 0.13;
-    const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq!; f.Q.value = q!;
-    const g = c.createGain(); g.gain.value = amount!;
-    const lfo = c.createOscillator(); lfo.frequency.value = rate!;
-    const depth = c.createGain(); depth.gain.value = amount! * 0.45;
-    const sweep = c.createGain(); sweep.gain.value = freq! * 0.25;
-    lfo.connect(depth).connect(g.gain); lfo.connect(sweep).connect(f.frequency);
-    src.connect(f).connect(g).connect(gain);
-    src.start(0, i * 2.3); lfo.start();
-    nodes.push(src, lfo);
-  });
-  gain.gain.setTargetAtTime(level(), c.currentTime, 1.2);
-  return { gain, stop: () => { gain.gain.setTargetAtTime(0, c.currentTime, 0.4); setTimeout(() => { nodes.forEach((n) => n.stop()); gain.disconnect(); }, 2200); } };
+  if (!document.hidden) void ctx!.resume();
+  return world;
 }
 
-export function setAmbient(next: Kind) {
-  if (next === kind) return;
-  stopNow?.(); stopNow = null; out = null;
-  kind = next;
-  if (next === 'off') { void ctx?.suspend(); return; }
-  ctx ??= new AudioContext();
-  void ctx.resume();
-  const b = build(next);
-  out = b.gain; stopNow = b.stop;
+/** Brings the sound in line with the settings. */
+export function refreshSound() {
+  const own = get(), w = { ...own, nature: own.nature === 'off' ? 'off' as const : placeSound ?? own.nature };
+  if (!world && w.nature === 'off' && !w.music) return;
+  if (!armed) return;
+  const s = begin();
+  if (!s) return;
+  s.setMix({ nature: w.natureLevel, music: w.musicLevel, heart: w.heart ? 1 : 0 });
+  s.setNature(w.nature);
+  s.setMusic(w.music);
 }
-/** Softer while a lesson is speaking. */
-export function duckAmbient(on: boolean) { low = on; if (ctx && out) out.gain.setTargetAtTime(level(), ctx.currentTime, 0.8); }
-
-/** A saved choice starts with the first touch, because browsers hold sound until then. */
-export function armAmbient(get: () => Kind) {
-  const go = () => { setAmbient(get()); removeEventListener('pointerdown', go); removeEventListener('keydown', go); };
+let armed = false;
+export function armAmbient(read: () => SoundWish) {
+  get = read;
+  const go = () => { armed = true; refreshSound(); removeEventListener('pointerdown', go); removeEventListener('keydown', go); };
   addEventListener('pointerdown', go); addEventListener('keydown', go);
-  document.addEventListener('visibilitychange', () => { if (ctx && kind !== 'off') void (document.hidden ? ctx.suspend() : ctx.resume()); });
+  document.addEventListener('visibilitychange', () => { if (ctx && !hidden) void (document.hidden ? ctx.suspend() : ctx.resume()); });
+}
+/** Softer while someone is speaking. Calls are paired, so a lesson and an answer can overlap. */
+export function duckAmbient(on: boolean) { ducks = Math.max(0, ducks + (on ? 1 : -1)); world?.duck(ducks > 0); }
+
+/** The drawn heart, heard only when the picture is inside the body. */
+export function heartBeat(seconds: number, inside: number) { if (armed && inside > 0.3 && !document.hidden && get().heart) begin()?.beat(seconds, Math.min(1, inside)); }
+
+/** Experimental layer for headphones. It starts only from its own button and stops by itself. */
+export function setTone(beat: number | null) {
+  clearTimeout(toneTimer);
+  const s = beat === null ? world : begin();
+  s?.setTone(beat);
+  toneHeard?.(beat !== null);
+  if (beat !== null) toneTimer = window.setTimeout(() => setTone(null), TONE_MINUTES * 60000);
+}
+export const onTone = (fn: ((on: boolean) => void) | null) => { toneHeard = fn; };
+
+/** The quick way out: everything is silent at once and stays silent until the person comes back. */
+export function hideSound(on: boolean) {
+  hidden = on;
+  if (on) {
+    setTone(null);
+    world?.silence(0.02);
+    clearInterval(timer);
+    const c = ctx; ctx = null; world = null;
+    setTimeout(() => void c?.close(), 120);
+  } else refreshSound();
 }

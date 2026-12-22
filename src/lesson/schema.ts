@@ -46,19 +46,21 @@ const segment = z.strictObject({
   /** Cast id of the person in the scene who says it. */
   who: z.string().optional(),
 });
-const pick = z.strictObject({ text: z.string(), reply: z.string(), evidence: z.array(z.string()).min(1), fits: z.boolean().optional() });
+/** The picture while the learner is asked something, on top of the last sentence's picture. */
+const shown = { cue: cue.optional() };
+const pick = z.strictObject({ text: z.string(), reply: z.string(), evidence: z.array(z.string()).min(1), fits: z.boolean().optional(), ...shown });
 const interaction = z.discriminatedUnion('type', [
-  z.strictObject({ type: z.literal('find'), target: z.string(), prompt: z.string(), success: z.string() }),
+  z.strictObject({ ...shown, type: z.literal('find'), target: z.string(), prompt: z.string(), success: z.string() }),
   z.strictObject({
-    type: z.literal('compare'), prompt: z.string(),
+    ...shown, type: z.literal('compare'), prompt: z.string(),
     a: z.strictObject({ label: z.string(), physiology }), b: z.strictObject({ label: z.string(), physiology }),
   }),
   /** Thoughts a person may know from their own life. Never counted, scored or sent anywhere. */
-  z.strictObject({ type: z.literal('recognise'), prompt: z.string(), note: z.string(), options: z.array(pick).min(2) }),
+  z.strictObject({ ...shown, type: z.literal('recognise'), prompt: z.string(), note: z.string(), options: z.array(pick).min(2) }),
   /** Words to say or not to say. `fits` tells which. */
-  z.strictObject({ type: z.literal('say'), prompt: z.string(), options: z.array(pick.required({ fits: true })).min(2) }),
+  z.strictObject({ ...shown, type: z.literal('say'), prompt: z.string(), options: z.array(pick.required({ fits: true })).min(2) }),
   /** The learner's own taps bring the drawn heartbeat down, one step a tap. */
-  z.strictObject({ type: z.literal('settle'), prompt: z.string(), done: z.string(), note: z.string(), rates: z.array(z.number().min(40).max(160)).min(3) }),
+  z.strictObject({ ...shown, type: z.literal('settle'), prompt: z.string(), done: z.string(), note: z.string(), rates: z.array(z.number().min(40).max(160)).min(3) }),
 ]);
 /** The parts of an experience told from inside. Any topic can use them, in any order. */
 const beat = z.enum(['onset', 'body', 'help', 'thoughts', 'urge', 'clear-thinking', 'hope', 'steps', 'companion', 'aftermath', 'belief', 'prepare']);
@@ -89,7 +91,8 @@ export const lessonSchema = z.strictObject({
     id: z.string(), question: z.string(), options: z.array(z.string()).min(2), answer: z.number().int().min(0),
     explain: z.string(), scene: z.string(), evidence: z.array(z.string()).min(1),
   })),
-  summary: z.array(z.string()).min(1), safetyNotes: z.array(z.string()).min(1),
+  /** What stays: a picture from the lesson and a few words. */
+  summary: z.array(z.strictObject({ text: z.string().max(60), still: z.string() })).min(1), safetyNotes: z.array(z.string()).min(1),
   review: z.strictObject({
     clinical: status, script: status, visual: status, language: status,
     reviewer: z.string().nullable(), reviewedAt: z.string().nullable(),

@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, SceneState } from '../engine/types';
 import { PARTS, PATHS, VIEWS, partName } from '../content';
+import type { PlaceId } from '../stage/places/ids';
+import type { Casting } from '../stage/places/types';
+import { heartBeat } from '../world/ambient';
 import { bn, hasWebGL, isReduced, pickTier, useSettings } from './settings';
 import { Icon } from './icons';
 
@@ -17,6 +20,15 @@ interface Props {
   still: string;
   onSelect: (id: string | null) => void;
   onLayers?: () => void;
+  /** Places the story visits, first one first, and who plays which part there. */
+  places?: PlaceId[];
+  casting?: Partial<Record<PlaceId, Casting>>;
+  /** Pixels at the bottom covered by words and buttons; the picture is composed above them. */
+  inset?: number;
+  /** The drawn heart is heard while the picture is inside the body. */
+  beats?: boolean;
+  /** Buttons for turning the model by hand. A lesson keeps them in its menu. */
+  tools?: boolean;
   engine: RefObject<AnatomyEngine | null>;
   /** The picture, live or still, is on screen. */
   onReady?: () => void;
@@ -56,9 +68,11 @@ export function SceneView(p: Props) {
           onSelect: (id) => latest.current.onSelect(id),
           onProgress: (f) => live && setProgress(f),
           onContextLost: () => live && setLost(true),
+          onBeat: (s, inside) => { if (latest.current.beats && latest.current.motion) heartBeat(s, inside); },
         });
         engine.applyState(latest.current.state, true);
-        await engine.load(['brain', 'body']);
+        engine.setInset(latest.current.inset ?? 0);
+        await engine.load(['brain', 'body'], latest.current.places, latest.current.casting);
         if (!live) return;
         const l = latest.current;
         engine.setLayerOverrides(l.overrides);
@@ -97,6 +111,8 @@ export function SceneView(p: Props) {
   useEffect(() => { if (ready) e.current?.setCutOverride(p.cut); }, [ready, p.cut, e]);
   useEffect(() => { if (ready) e.current?.setReducedMotion(reduced); }, [ready, reduced, e]);
 
+  useEffect(() => { if (ready) e.current?.setInset(p.inset ?? 0); }, [ready, p.inset, e]);
+
   const retry = useCallback(() => { setLost(false); setAttempt((n) => n + 1); }, []);
   const seen = p.state.labels.map(partName).join(', ');
 
@@ -109,12 +125,12 @@ export function SceneView(p: Props) {
       {phase === 'loading' && (
         <div className="stage-msg" role="status">
           <div className="bar"><i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} /></div>
-          <p>3D মডেল আসছে, {bn(Math.round(progress * 100))}%</p>
+          <p>দৃশ্য আসছে, {bn(Math.round(progress * 100))}%</p>
         </div>
       )}
       {phase === 'error' && (
         <div className="stage-msg" role="alert">
-          <p>3D মডেল আনা যায়নি। internet সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
+          <p>3D দৃশ্য আনা যায়নি। internet সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
           <div className="row">
             <button className="btn" onClick={retry}>আবার চেষ্টা</button>
             <button className="btn quiet" onClick={() => setPhase('fallback')}>ছবি দিয়ে দেখুন</button>
@@ -130,8 +146,7 @@ export function SceneView(p: Props) {
           </figcaption>
         </figure>
       )}
-      <p className="stage-tag">সরলীকৃত 3D <b>REVIEW REQUIRED</b></p>
-      {ready && (
+      {ready && p.tools !== false && (
         <div className="tools" role="group" aria-label="3D নিয়ন্ত্রণ">
           <button onClick={() => e.current?.zoomBy(0.8)} aria-label="কাছে আনুন"><Icon name="plus" /></button>
           <button onClick={() => e.current?.zoomBy(1.25)} aria-label="দূরে নিন"><Icon name="minus" /></button>

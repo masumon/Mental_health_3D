@@ -17,6 +17,8 @@ export interface CastMember {
 export interface Shot {
   /** Same meaning as a view of the anatomy, but in the place's own metres. */
   target: P3; dir: P3; radius: number;
+  /** Where to look on a tall screen, when a wide aim would leave the person at the edge. */
+  tall?: P3;
   /** Lens in degrees. */
   fov?: number;
 }

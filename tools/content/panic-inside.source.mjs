@@ -43,7 +43,7 @@ export default {
         { text: 'কী হলো আমার?', ev: ['nhs-wales-panic'], ...inner, cue: { view: 'face', physiology: high, ease: 5, narrow: 0.2 } },
         { text: 'বুক ধড়ফড় করছে। হাত ঘামছে, ঝিনঝিন করছে।', ev: ['nhs-anxiety-fear-panic', 'nhs-wales-panic'], cue: { view: 'chest', stage: { poses: { hero: 'storm' }, mood: 0.4 } } },
         { text: 'এই কষ্ট সত্যি। রাকিব ভান করছে না।', ev: ['nhs-wales-panic', 'mccorry-2007'], cue: { view: 'face' } },
-        { text: 'প্রথমবার এমন হলে আজই ডাক্তার দেখান। বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-heart-attack', 'nhs-chest-pain', 'bd-999'], cue: { view: 'back', overlay: 'emergency', narrow: 0 } },
+        { text: 'প্রথমবার এমন হলে আজই ডাক্তার দেখান। বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-heart-attack', 'nhs-chest-pain', 'bd-999'], cue: { view: 'wide', overlay: 'emergency', narrow: 0 } },
       ],
     },
     {
@@ -106,10 +106,10 @@ export default {
       interaction: {
         type: 'say', prompt: 'আপনি পাশে থাকলে কী বলতেন?',
         options: [
-          { text: 'কিছু হয় নাই তো!', fits: false, reply: 'শুনলে মনে হয়, কেউ বিশ্বাস করছে না।', evidence: ['mindwell-helper', 'hewitt-2021'] },
-          { text: 'আমি এখানেই আছি।', fits: true, reply: 'ছোট, সত্যি, আর ভরসা দেয়।', evidence: ['mindwell-helper'] },
-          { text: 'কেন হচ্ছে? আবার শুরু হলো?', fits: false, reply: 'তখন উত্তর গোছানো কঠিন। প্রশ্ন পরে।', evidence: ['mindwell-helper', 'baker-2022'] },
-          { text: 'বাইরে যাবি? চল, সঙ্গে যাই।', fits: true, reply: 'সিদ্ধান্তটা তার হাতে থাকল, আর সে একাও হলো না।', evidence: ['mindwell-helper', 'baker-2022'] },
+          { text: 'কিছু হয় নাই তো!', fits: false, cue: { view: 'pair', stage: { poses: { hero: 'storm' } } }, reply: 'শুনলে মনে হয়, কেউ বিশ্বাস করছে না।', evidence: ['mindwell-helper', 'hewitt-2021'] },
+          { text: 'আমি এখানেই আছি।', fits: true, cue: { view: 'pair', physiology: rising, stage: { poses: { hero: 'toLeft' } } }, reply: 'ছোট, সত্যি, আর ভরসা দেয়।', evidence: ['mindwell-helper'] },
+          { text: 'কেন হচ্ছে? আবার শুরু হলো?', fits: false, cue: { view: 'pair', stage: { poses: { hero: 'blank' } } }, reply: 'তখন উত্তর গোছানো কঠিন। প্রশ্ন পরে।', evidence: ['mindwell-helper', 'baker-2022'] },
+          { text: 'বাইরে যাবি? চল, সঙ্গে যাই।', fits: true, cue: { view: 'pair', physiology: rising, stage: { poses: { hero: 'toLeft' } } }, reply: 'সিদ্ধান্তটা তার হাতে থাকল, আর সে একাও হলো না।', evidence: ['mindwell-helper', 'baker-2022'] },
         ],
       },
     },
@@ -126,7 +126,7 @@ export default {
         { text: 'ঘরটা আবার আগের মতো।', ev: [], cue: { ...back('wide', { mood: 0, stretch: 0, poses: { hero: 'sit' } }) } },
       ],
       interaction: {
-        type: 'settle', prompt: 'আস্তে শ্বাস ছাড়ুন, আর প্রতিবার একবার ছুঁয়ে দিন।',
+        type: 'settle', cue: into('person', { ...person, ...all(CORTEX, 'ghost'), airways: 'solid' }), prompt: 'আস্তে শ্বাস ছাড়ুন, আর প্রতিবার একবার ছুঁয়ে দিন।',
         done: 'এই তো, ঢেউটা নেমে গেছে। আপনার সময় বেশি লাগলেও ক্ষতি নেই।',
         note: 'ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না।', rates: [112, 104, 96, 88, 80, 72],
       },
@@ -149,7 +149,7 @@ export default {
         { text: 'মিতু সেদিন বাসে বাড়ি ফিরছিল।', ev: [] },
         { text: 'আমাকে এখনই নামতে হবে।', ev: ['baker-2022', 'mindwell-helper'], ...inner, cue: { view: 'face', physiology: high, ease: 4, narrow: 0.3, stage: { poses: { hero: 'startle' }, mood: 0.5, stare: 0.5, stretch: 0.5 } } },
         { text: 'তারপর থেকে সে আর বাসে ওঠেনি।', ev: ['nhs-panic-disorder', 'baker-2022'], cue: { view: 'wide', physiology: calm, narrow: 0, stage: { away: ['hero'], stare: 0, stretch: 0, mood: 0.35 } } },
-        { text: 'আজ বাস, কাল বাজার, পরশু পরীক্ষা। এড়াতে এড়াতে জীবনটা ছোট হয়ে আসে।', ev: ['nhs-wales-panic', 'nhs-panic-disorder'], cue: { view: 'out' } },
+        { text: 'আজ বাস, কাল বাজার, পরশু পরীক্ষা। এড়াতে এড়াতে জীবনটা ছোট হয়ে আসে।', ev: ['nhs-wales-panic', 'nhs-panic-disorder'], cue: { view: 'window', stage: { away: ['hero', 'beside'] } } },
         { text: 'দোষটা মিতুর নয়। সাহায্য নিলে আবার ফেরা যায়।', ev: ['nhs-wales-panic', 'who-anxiety'], cue: { view: 'window', stage: { away: [], poses: { hero: 'gaze' }, mood: 0 } } },
       ],
     },
@@ -184,7 +184,12 @@ export default {
     { id: 'q1', question: 'পাশের মানুষটির এমন হলে আগে কী?', options: ['একের পর এক প্রশ্ন', 'শান্তভাবে পাশে থাকা', 'জোরে বলা, কিছু হয় নাই'], answer: 1, explain: 'আপনি আছেন, এটুকুই তখন বড় কথা।', scene: 'in-companion', evidence: ['mindwell-helper'] },
     { id: 'q2', question: 'বুকে চাপ বা জ্ঞান হারালে?', options: ['প্যানিক ভেবে অপেক্ষা', '৯৯৯ নম্বরে ফোন', 'ঘুমের ওষুধ'], answer: 1, explain: 'এগুলো অন্য অসুখেরও লক্ষণ হতে পারে। আগে জরুরি সাহায্য।', scene: 'in-help', evidence: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'] },
   ],
-  summary: ['কষ্টটা সত্যি, আর ঢেউটা নামে।', 'পা মাটিতে। আস্তে শ্বাস ছাড়ুন।', 'পাশে থাকলে বলুন: আমি আছি।', 'প্রথমবার বা বারবার হলে ডাক্তার দেখান।'],
+  summary: [
+    { text: 'কষ্টটা সত্যি, আর ঢেউটা নামে।', still: 'in-steps-7' },
+    { text: 'পা মাটিতে। আস্তে শ্বাস ছাড়ুন।', still: 'in-steps-2' },
+    { text: 'পাশে থাকলে বলুন, আমি আছি।', still: 'in-companion-4' },
+    { text: 'প্রথমবার বা বারবার হলে ডাক্তার দেখান।', still: 'in-help-3' },
+  ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
     'রোগের নাম প্রথম আসে ডাক্তারের মুখে, দর্শকের ওপর বসানো হয় না।',

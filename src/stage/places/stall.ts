@@ -86,7 +86,7 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
     ],
     light: { sun: '#ffdcae', sunAt: [-3.2, 2.6, -1.4], sunPower: 4.2, sky: '#c4d6dc', ground: '#8f7650', fill: 0.85 },
     shots: {
-      wide: { target: [0.7, 0.92, 0.9], dir: [-0.75, 0.2, 1], radius: 1.35, fov: 46 },
+      wide: { target: [0.42, 0.9, 0.7], dir: [-0.6, 0.16, 1], radius: 1.3, fov: 46 },
       pair: { target: [0.28, 0.92, 0.05], dir: [-0.42, 0.06, 1], radius: 0.56, fov: 46 },
       face: { target: [0.02, 1.13, 0.06], dir: [0.5, 0.02, 1], radius: 0.24, fov: 34 },
       from: { target: [0.62, 1.12, 0.05], dir: [-0.5, 0.03, 1], radius: 0.26, fov: 34 },

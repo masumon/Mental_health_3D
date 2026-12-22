@@ -23,7 +23,14 @@ export const VIEWS = scenes.views as unknown as Record<string, ViewSpec>;
 export const PATHS = scenes.paths as unknown as (PathSpec & { name: string })[];
 export const SOURCES = evidence.sources as EvidenceSource[];
 export const SOURCE = new Map(SOURCES.map((s) => [s.id, s]));
-export const TOPICS = topics;
+export interface Topic {
+  id: string; title: string; line: string; area: string; status: string;
+  /** The first story people are led to, its picture, and the scene for someone who wants to help. */
+  main?: boolean; still?: string; beside?: string;
+  /** Never listed next to material for teenagers. */
+  adultOnly?: boolean;
+}
+export const TOPICS = topics as Topic[];
 export const partName = (id: string) => PART.get(id)?.name ?? id;
 
 const loaders = import.meta.glob('./lessons/*.json');
@@ -33,5 +40,6 @@ export async function loadLesson(id: string) {
   if (!load) throw new Error(`Unknown lesson: ${id}`);
   const raw = ((await load()) as { default: unknown }).default;
   const { lessonSchema } = await import('../lesson/schema');
-  return lessonSchema.parse(raw);
+  const { applyPack } = await import('../narration/pack');
+  return applyPack(lessonSchema.parse(raw));
 }

@@ -3,6 +3,8 @@ export interface SpeakOptions {
   text: string;
   audio: string | null;
   rate: number;
+  /** 1 is the voice as it is. Device voices use it to tell people in a story apart. */
+  pitch: number;
   volume: number;
   onStart: () => void;
   onEnd: () => void;
@@ -44,7 +46,7 @@ class RecordedVoice implements VoiceProvider {
 
 interface AndroidBridge {
   hasBengali(): boolean;
-  speak(id: string, text: string, rate: number, volume: number): void;
+  speak(id: string, text: string, rate: number, volume: number, pitch: number): void;
   stop(): void;
 }
 declare global {
@@ -73,7 +75,7 @@ class AndroidVoice implements VoiceProvider {
       else if (type === 'done') o.onEnd();
       else o.onError();
     };
-    window.MindVoice!.speak(id, o.text, o.rate, o.volume);
+    window.MindVoice!.speak(id, o.text, o.rate, o.volume, o.pitch);
   }
   stop() {
     window.__mindVoiceEvent = undefined;
@@ -99,6 +101,7 @@ class BrowserVoice implements VoiceProvider {
     u.voice = voice;
     u.lang = voice.lang;
     u.rate = o.rate;
+    u.pitch = o.pitch;
     u.volume = o.volume;
     u.onstart = o.onStart;
     u.onend = o.onEnd;

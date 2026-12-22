@@ -54,12 +54,13 @@ final class Voice extends UtteranceProgressListener implements TextToSpeech.OnIn
   }
 
   @JavascriptInterface
-  public void speak(String id, String text, float rate, float volume) {
+  public void speak(String id, String text, float rate, float volume, float pitch) {
     if (!bengali || text == null || text.length() > TextToSpeech.getMaxSpeechInputLength()) {
       tell(id, "error");
       return;
     }
     tts.setSpeechRate(Math.max(0.5f, Math.min(2f, rate)));
+    tts.setPitch(Math.max(0.7f, Math.min(1.3f, pitch)));
     Bundle params = new Bundle();
     params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, Math.max(0f, Math.min(1f, volume)));
     if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, id) != TextToSpeech.SUCCESS) tell(id, "error");

@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.webkit.RenderProcessGoneDetail;
@@ -28,7 +29,7 @@ import java.util.Locale;
 public final class MainActivity extends Activity {
   private static final String HOST = "appassets.androidplatform.net";
   private static final String BASE = "https://" + HOST + "/";
-  private static final int INK = Color.rgb(18, 24, 27);
+  private static final int INK = Color.rgb(20, 35, 43);
 
   private FrameLayout root;
   private WebView web;
@@ -42,6 +43,8 @@ public final class MainActivity extends Activity {
     root.setFitsSystemWindows(true);
     root.setBackgroundColor(INK);
     setContentView(root);
+    // The list of recent apps shows no picture of what was open, for people who share a phone.
+    if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false);
     voice = new Voice(this);
     open(saved);
   }
@@ -178,6 +181,10 @@ public final class MainActivity extends Activity {
       case "svg": return "image/svg+xml";
       case "woff2": return "font/woff2";
       case "woff": return "font/woff";
+      case "mp3": return "audio/mpeg";
+      case "m4a": return "audio/mp4";
+      case "ogg":
+      case "opus": return "audio/ogg";
       case "wasm": return "application/wasm";
       default: return "application/octet-stream";
     }

@@ -8,7 +8,7 @@ import type { StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
 import type { PoseId } from './poses';
 
-export interface StageDrive { breath: number; beat: number; tremor: number; }
+export interface StageDrive { breath: number; beat: number; tremor: number; camera: THREE.PerspectiveCamera; }
 /** Eye point of the anatomy, which never moves. The place is laid around it. */
 const ANATOMY_EYE = new THREE.Vector3(0, 1.592, 0.068);
 /** Seconds between two things that are named one after another. */
@@ -115,11 +115,11 @@ export class Stage {
     return this.current?.place.shots;
   }
   /** A shot in the coordinates of the anatomy scene, or null when the id is not one. */
-  shot(id: string, place?: PlaceId): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number } | null {
+  shot(id: string, place?: PlaceId, tall = false): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number } | null {
     const b = place ? this.places.get(place) : this.current;
     const s = b?.place.shots[id];
     if (!b || !s) return null;
-    return { target: new THREE.Vector3(...s.target).multiplyScalar(STAGE_SCALE).add(b.offset!), dir: new THREE.Vector3(...s.dir), radius: s.radius * STAGE_SCALE, fov: s.fov ?? 30 };
+    return { target: new THREE.Vector3(...(tall && s.tall ? s.tall : s.target)).multiplyScalar(STAGE_SCALE).add(b.offset!), dir: new THREE.Vector3(...s.dir), radius: s.radius * STAGE_SCALE, fov: s.fov ?? 30 };
   }
 
   apply(state: StageState | null, instant: boolean) {
@@ -171,9 +171,7 @@ export class Stage {
     for (const w of words) if (!this.thoughts.some((t) => t.text === w)) {
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: wordTexture(w), transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
       const img = sprite.material.map!.image as HTMLCanvasElement;
-      const h = 0.05;
-      sprite.scale.set((h * img.width) / img.height, h, 1);
-      sprite.userData.size = sprite.scale.clone();
+      sprite.userData.ratio = img.width / img.height;
       sprite.renderOrder = 30;
       this.group.add(sprite);
       this.thoughts.push({ sprite, now: 0, text: w });
@@ -220,18 +218,22 @@ export class Stage {
         (m.ring.material as THREE.MeshBasicMaterial).opacity = m.now * 0.55 * (1 - r) * Math.min(1, r * 6 + (moving ? 0 : 1));
       }
     }
-    const hero = b.people.get(b.place.hero)!.figure, head = hero.eyeAt().add(hero.root.position), n = Math.max(1, s.thoughts.length);
+    const hero = b.people.get(b.place.hero)!.figure, head = this.group.localToWorld(hero.eyeAt().add(hero.root.position)), cam = d.camera;
+    const depth = Math.max(0.2, -head.applyMatrix4(cam.matrixWorldInverse).z), tall = cam.aspect < 1, view = 2 * Math.tan((cam.fov * Math.PI) / 360) * depth;
     for (const th of this.thoughts) {
       const i = s.thoughts.indexOf(th.text);
       th.now = k(th.now, i >= 0 ? 1 : 0, 2.2);
       th.sprite.visible = th.now > 0.01;
       if (!th.sprite.visible) continue;
       if (i >= 0) th.sprite.userData.slot = i;
-      // The words sway on either side of the head and never leave the picture.
+      // Laid out on the screen, so that a word is always whole and beside the face, on any phone.
       const slot = th.sprite.userData.slot as number, side = slot % 2 ? 1 : -1, sway = Math.sin(t * 0.7 + slot * 2);
-      const a = 0.42 + side * (n === 1 ? 0.95 : 1.15) + sway * 0.16, r = 0.17 + 0.012 * Math.sin(t * 0.9 + slot);
-      th.sprite.position.set(head.x + Math.sin(a) * r, head.y + 0.1 - 0.085 * Math.floor(slot / 2) - 0.045 * (slot % 2) + Math.sin(t * 1.1 + slot) * 0.012, head.z - 0.02 + Math.cos(a) * r);
-      th.sprite.scale.copy(th.sprite.userData.size as THREE.Vector3).multiplyScalar(0.94 + 0.06 * d.beat);
+      const ratio = th.sprite.userData.ratio as number, h = Math.min(view * (tall ? 0.056 : 0.1), (view * cam.aspect * 0.86) / ratio);
+      const edge = 0.95 - (h * ratio) / (view * cam.aspect);
+      const x = THREE.MathUtils.clamp(side * (tall ? 0.5 : 0.62) + sway * 0.03, -edge, edge), y = (tall ? 0.6 : 0.62) - slot * (tall ? 0.15 : 0.24) + Math.sin(t * 1.1 + slot) * 0.015;
+      this.group.worldToLocal(th.sprite.position.set((x * view * cam.aspect) / 2, (y * view) / 2, -depth).applyMatrix4(cam.matrixWorld));
+      const size = (h / STAGE_SCALE) * (0.94 + 0.06 * d.beat);
+      th.sprite.scale.set(size * ratio, size, 1);
       th.sprite.material.opacity = th.now * (0.85 + 0.15 * sway);
     }
     return true;

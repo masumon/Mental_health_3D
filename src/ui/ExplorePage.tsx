@@ -37,9 +37,9 @@ export function ExplorePage() {
     if (id && (overrides[id] ?? state.parts[id] ?? 'hidden') === 'hidden') setOverrides({ ...overrides, [id]: 'solid' });
   };
   return (
-    <main className="lesson" tabIndex={-1} data-scene="explore">
+    <main className="lab" tabIndex={-1} data-scene="explore">
       <h1 className="sr">3D মডেল নিজে ঘুরে দেখুন</h1>
-      <SceneView state={state} motion={moving} speed={1} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={preset.still} onSelect={select} onLayers={() => setSheet('layers')} engine={engine} />
+      <SceneView state={state} motion={moving} speed={1} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={preset.still} onSelect={select} onLayers={() => setSheet('layers')} engine={engine} beats />
       <div className="panel">
         <div className="tabs" role="group" aria-label="কোন অংশ দেখবেন">
           {PRESETS.map((p) => <button key={p.id} aria-pressed={p === preset} onClick={() => { setPreset(p); setOverrides({}); setCut(null); setSelected(null); setIsolated(null); }}>{p.name}</button>)}
@@ -54,7 +54,7 @@ export function ExplorePage() {
         <details className="parts"><summary>সব অংশের তালিকা</summary>
           <ul>{PARTS.map((p) => <li key={p.id}><button className="link" onClick={() => select(p.id)}>{p.name}</button></li>)}</ul>
         </details>
-        <p className="fine">আসল মানব anatomy-র তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও scan নয়, এবং মানুষভেদে গঠন আলাদা হয়।</p>
+        <p className="fine">আসল মানব anatomy-র তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও scan নয়, এবং মানুষভেদে গঠন আলাদা হয়। <b>REVIEW REQUIRED</b></p>
       </div>
       {sheet === 'layers' && <LayerSheet parts={state.parts} overrides={overrides} cut={cut ?? state.cut} onChange={setOverrides} onCut={setCut} onReset={() => { setOverrides({}); setCut(null); }} onClose={() => setSheet(null)} />}
       {sheet === 'settings' && <SettingsSheet onClose={() => setSheet(null)} />}

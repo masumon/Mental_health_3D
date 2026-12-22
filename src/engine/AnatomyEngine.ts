@@ -25,6 +25,8 @@ export interface EngineOptions {
   onSelect: (id: string | null) => void;
   onProgress?: (fraction: number) => void;
   onContextLost?: () => void;
+  /** The drawn heart contracts: seconds a full beat takes, and how far inside the body the picture is, 0..1. */
+  onBeat?: (seconds: number, inside: number) => void;
 }
 
 interface Part {
@@ -68,6 +70,7 @@ export class AnatomyEngine {
   private reduced: boolean;
   private viewId = '';
   private placeId = '';
+  private inset = 0;
   private tween: { fromT: THREE.Vector3; fromO: THREE.Spherical; toT: THREE.Vector3; toO: THREE.Spherical; fromF: number; toF: number; t: number } | null = null;
   private heartPhase = 0;
   private breathPhase = 0;
@@ -277,6 +280,20 @@ export class AnatomyEngine {
     this.dirty = true;
   }
 
+  /** Height at the bottom of the picture that words and buttons cover. The subject moves up by half of it. */
+  setInset(px: number) {
+    if (px === this.inset) return;
+    this.inset = px;
+    this.offsetView();
+    this.dirty = true;
+  }
+
+  private offsetView() {
+    const { clientWidth: w, clientHeight: h } = this.o.canvas.parentElement ?? this.o.canvas;
+    if (this.inset && h > this.inset) this.camera.setViewOffset(w, h, 0, this.inset / 2, w, h);
+    else this.camera.clearViewOffset();
+  }
+
   resetView() {
     this.setView(this.state?.view ?? this.viewId, false);
   }
@@ -317,7 +334,7 @@ export class AnatomyEngine {
   }
 
   private setView(id: string, instant: boolean) {
-    const shot = this.stage?.shot(id);
+    const shot = this.stage?.shot(id, undefined, this.camera.aspect < 1);
     const view = this.o.views[id];
     if (!shot && !view) return;
     this.viewId = id;
@@ -429,7 +446,9 @@ export class AnatomyEngine {
       this.cut = c;
     }
     if (animate) {
-      this.heartPhase = (this.heartPhase + (mdt * this.hr) / 60) % 1;
+      const was = this.heartPhase;
+      this.heartPhase = (was + (mdt * this.hr) / 60) % 1;
+      if (was < 0.17 && this.heartPhase >= 0.17) this.o.onBeat?.(60 / this.hr / this.speed, this.state?.stage ? this.state.stage.inside : 1);
       this.breathPhase = (this.breathPhase + (mdt * this.br) / 60) % 1;
       this.shared.uTime.value += mdt;
       active = true;
@@ -443,7 +462,7 @@ export class AnatomyEngine {
     this.shared.uTremor.value = animate ? this.tension : 0;
     for (const part of this.parts.values()) part.u.uCut.value = this.cut;
     if (this.stage) {
-      const on = this.stage.update(dt, { breath: this.shared.uBreath.value, beat: this.shared.uBeatV.value, tremor: this.shared.uTremor.value }, animate, this.reduced);
+      const on = this.stage.update(dt, { breath: this.shared.uBreath.value, beat: this.shared.uBeatV.value, tremor: this.shared.uTremor.value, camera: this.camera }, animate, this.reduced);
       // A place brings its own light; the studio light of the anatomy steps back for it.
       const away = this.stage.presence * (1 - (this.state?.stage?.inside ?? 0) * 0.6);
       this.key.intensity = 2.1 * (1 - 0.78 * away);
@@ -513,7 +532,7 @@ export class AnatomyEngine {
     const before = this.camera.aspect;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
+    this.offsetView();
     if (Math.abs(before - this.camera.aspect) > 0.01 && this.viewId && !this.isolated) this.setView(this.viewId, true);
     this.dirty = true;
   }

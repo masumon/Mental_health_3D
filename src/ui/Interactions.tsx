@@ -1,0 +1,100 @@
+import { useEffect, useState } from 'react';
+import type { Physiology } from '../engine/types';
+import type { Cue, Interaction } from '../lesson/schema';
+import { hush, say, type Line } from '../narration/say';
+import { Icon } from './icons';
+import { bn, useSettings } from './settings';
+
+interface Props {
+  id: string;
+  task: Interaction;
+  /** For "find": what the learner touched. */
+  found: 'no' | 'yes' | 'wrong';
+  foundName?: string;
+  onCue: (c: Cue | undefined) => void;
+  onBody: (p: Partial<Physiology> | null) => void;
+  onNext: () => void;
+}
+
+/** A question is asked aloud and answered by touch. The picture answers first, the voice second, writing last. */
+export function Ask({ id, task, found, foundName, onCue, onBody, onNext }: Props) {
+  const { captions } = useSettings();
+  const [lit, setLit] = useState(-1);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [heard, setHeard] = useState(false);
+  const [taps, setTaps] = useState(0);
+  const [side, setSide] = useState<number | null>(null);
+  const speak = (lines: Line[], on: Parameters<typeof say>[1] = {}) => setHeard(say(lines, on));
+  const options = task.type === 'recognise' || task.type === 'say' ? task.options : [];
+
+  useEffect(() => {
+    speak([{ id: `${id}-ask`, text: task.prompt }, ...options.map((o, i) => ({ id: `${id}-opt-${i + 1}`, text: o.text, pitch: 0.94 }))], { line: (i) => setLit(i - 1), done: () => setLit(-1) });
+    return hush;
+  }, [id]);
+  useEffect(() => { if (task.type === 'find' && found === 'yes') speak([{ id: `${id}-done`, text: task.success }]); }, [found]);
+
+  const pick = (i: number) => {
+    setPicked(i); setLit(-1);
+    onCue(options[i]!.cue);
+    speak([{ id: `${id}-reply-${i + 1}`, text: options[i]!.reply }]);
+  };
+  const reply = picked === null ? null : options[picked]!;
+  const words = captions === 'on' || !heard;
+
+  if (task.type === 'settle') {
+    const end = taps >= task.rates.length - 1;
+    const tap = () => {
+      const n = Math.min(taps + 1, task.rates.length - 1), t = n / (task.rates.length - 1);
+      setTaps(n);
+      onBody({ heartRate: task.rates[n]!, breathRate: 18 - 11 * t, breathDepth: 0.6 - 0.15 * t, tension: 0.5 * (1 - t) });
+      navigator.vibrate?.(18);
+      if (n === task.rates.length - 1) speak([{ id: `${id}-done`, text: task.done }]);
+    };
+    return (
+      <section className="ask" aria-live="polite">
+        <p>{end ? task.done : task.prompt}</p>
+        {end ? <button className="btn" onClick={onNext}>এগিয়ে যাই</button> : (
+          <>
+            <button className="settle" onClick={tap} style={{ '--n': taps / (task.rates.length - 1) } as React.CSSProperties}><Icon name="leaf" /><span>ছাড়ছি</span></button>
+            <button className="link" onClick={onNext}>এড়িয়ে যাই</button>
+          </>
+        )}
+        <small>{task.note}</small>
+      </section>
+    );
+  }
+  if (task.type === 'recognise' || task.type === 'say') {
+    return (
+      <section className="ask" aria-live="polite">
+        <p>{reply && words ? reply.reply : task.prompt}</p>
+        <div className="picks" data-kind={task.type}>
+          {options.map((o, i) => (
+            <button key={o.text} aria-pressed={picked === i} data-lit={lit === i} data-fits={picked === i && task.type === 'say' ? o.fits : undefined} onClick={() => pick(i)}>
+              {picked === i && task.type === 'say' && <Icon name={o.fits ? 'check' : 'close'} />}{o.text}
+            </button>
+          ))}
+        </div>
+        <button className="btn" onClick={onNext}>এগিয়ে যাই</button>
+        {task.type === 'recognise' && <small>{task.note}</small>}
+      </section>
+    );
+  }
+  if (task.type === 'compare') {
+    return (
+      <section className="ask" aria-live="polite">
+        <p>{task.prompt}</p>
+        <div className="picks">
+          {[task.a, task.b].map((o, i) => <button key={o.label} aria-pressed={side === i} onClick={() => { setSide(i); onBody(o.physiology); }}>{o.label}: {bn(o.physiology.heartRate)}</button>)}
+        </div>
+        <button className="btn" onClick={onNext}>এগিয়ে যাই</button>
+      </section>
+    );
+  }
+  return (
+    <section className="ask" aria-live="polite">
+      <p>{found === 'yes' ? task.success : task.prompt}</p>
+      {found === 'wrong' && <p className="hint">এটি {foundName}। আবার চেষ্টা করুন, পাশের নামগুলোও ছোঁয়া যায়।</p>}
+      <button className="btn" onClick={onNext}>{found === 'yes' ? 'এগিয়ে যাই' : 'এড়িয়ে যাই'}</button>
+    </section>
+  );
+}

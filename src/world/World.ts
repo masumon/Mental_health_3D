@@ -14,9 +14,15 @@ float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); 
 float vn(vec2 x){ vec2 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
   return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < OCT; i++) { v += a * vn(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
-vec3 hill(vec3 col, vec3 d, float az, float base, float amp, float freq, float seed, vec3 tint, float haze){
+vec3 hill(vec3 col, vec3 d, float az, float base, float amp, float freq, float seed, float rough, vec3 tint, float haze){
   float h = base + amp * (fbm(vec2(az * freq + seed, seed)) - .35);
-  float m = smoothstep(-.0015, .0025, h - d.y);
+  float trees = sqrt(vn(vec2(az * freq * 15. + seed, seed))) * .75 + sqrt(vn(vec2(az * freq * 44., seed))) * .25;
+  h += rough * (trees - .55);
+  float m = smoothstep(-.0012, .0022, h - d.y);
+  float lit = exp(-pow((az - atan(uSunDir.x, -uSunDir.z)) * 1.5, 2.));
+  float body = fbm(vec2(az * freq * 7. + seed, d.y * 60. + seed));
+  tint *= .86 + .3 * body;
+  tint = mix(tint, uSun, lit * uSunPower * (1. - .7 * uStars) * (.08 + .22 * smoothstep(.02, 0., h - d.y)));
   float fog = exp(-max(d.y, 0.) * haze);
   float drift = .82 + .3 * fbm(vec2(az * 5. + uTime * .012 + seed, d.y * 22.));
   return mix(col, mix(tint, uMist, clamp(fog * drift, 0., 1.)), m);
@@ -32,15 +38,19 @@ vec3 world(vec3 d){
   c = smoothstep(.46, .82, c) * smoothstep(.03, .3, d.y);
   col = mix(col, uCloud, c * .55);
   if (uStars > 0. && STARRY > 0) {
-    vec2 g = floor(d.xy * 190.); float r = h21(g);
-    col += step(.9972, r) * smoothstep(.12, .4, d.y) * (.45 + .3 * sin(uTime * .6 + r * 900.)) * (1. - c);
+    vec2 q = vec2(atan(d.x, -d.z), d.y) * 52.; vec2 g = floor(q); float r = h21(g);
+    vec2 o = q - g - .5 - .3 * vec2(sin(r * 91.), cos(r * 57.));
+    float size = .035 + .05 * fract(r * 417.);
+    col += step(.86, r) * smoothstep(size, size * .25, length(o)) * smoothstep(.14, .42, d.y) * (.55 + .25 * sin(uTime * .6 + r * 900.)) * (1. - c) * (1. - smoothstep(.96, .995, s));
   }
   col += uSun * uSunPower * swell * (.26 * pow(s, 40.) + .13 * pow(s, 6.));
-  col = mix(col, uSun * 1.12, smoothstep(.99895, .9992, s) * .92);
+  float disc = smoothstep(.99905, .99922, s);
+  vec3 face = uSun * (1.12 - uStars * .3 * smoothstep(.42, .7, fbm(d.xy * 46.)));
+  col = mix(col, face, disc * .94 * (1. - .35 * c));
   float az = atan(d.x, -d.z);
-  col = hill(col, d, az, .092, .11, 2.3, 3.7, uHill0, 13.);
-  col = hill(col, d, az, .052, .085, 3.4, 9.1, uHill1, 24.);
-  col = hill(col, d, az, .018, .05, 6.5, 21.3, uHill2, 60.);
+  col = hill(col, d, az, .062, .1, 2.3, 3.7, .0016, uHill0, 17.);
+  col = hill(col, d, az, .034, .07, 3.4, 9.1, .0035, uHill1, 30.);
+  col = hill(col, d, az, .01, .034, 6.5, 21.3, .011, uHill2, 80.);
   return col;
 }`;
 
@@ -64,37 +74,41 @@ void main(){
   vec3 col = mix(uDeep, world(normalize(r)), clamp(.32 + f, 0., 1.));
   float s = max(dot(normalize(r), uSunDir), 0.);
   col += uSun * uSunPower * min(pow(s, 260.), .8) * .22;
-  col = mix(col, mix(uHorizon, uMist, .5), smoothstep(6., 46., dist) * .72);
+  float bank = fbm(vec2(p.x * .09 + uTime * .02, p.y * .3));
+  col = mix(col, mix(uHorizon, uMist, .5), smoothstep(5., 40., dist) * .55 + smoothstep(9., 24., dist) * .3 * bank);
   gl_FragColor = vec4(col, mix(.72, 1., smoothstep(1.5, 9., dist)));
   #include <colorspace_fragment>
 }`;
 
 const PETALS = [
-  { n: 9, len: 0.36, wide: 0.115, shut: 1.12, open: 0.1, twist: 0 },
-  { n: 9, len: 0.34, wide: 0.105, shut: 1.22, open: 0.42, twist: 0.35 },
-  { n: 7, len: 0.3, wide: 0.09, shut: 1.3, open: 0.74, twist: 0.1 },
-  { n: 6, len: 0.24, wide: 0.07, shut: 1.4, open: 1.02, twist: 0.5 },
+  { n: 8, len: 0.37, wide: 0.112, shut: 1.2, open: 0.06, twist: 0 },
+  { n: 8, len: 0.36, wide: 0.106, shut: 1.27, open: 0.34, twist: 0.39 },
+  { n: 8, len: 0.33, wide: 0.094, shut: 1.33, open: 0.62, twist: 0.16 },
+  { n: 7, len: 0.28, wide: 0.08, shut: 1.39, open: 0.88, twist: 0.5 },
+  { n: 5, len: 0.22, wide: 0.062, shut: 1.45, open: 1.12, twist: 0.2 },
 ];
 
 export interface WorldOptions { canvas: HTMLCanvasElement; world: WorldName; place?: Place; lite: boolean; still?: boolean }
 type Place = 'home' | 'calm';
 /** Where the camera looks, as height at the flower: tall screens, wide screens. */
-const LOOK: Record<Place, [number, number]> = { home: [0.63, 0.5], calm: [0.7, 0.52] };
+const LOOK: Record<Place, [number, number]> = { home: [0.63, 0.57], calm: [0.7, 0.58] };
 
 export class World {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
   private u: Record<string, { value: any }>;
-  private flowers: { group: THREE.Group; petals: THREE.InstancedMesh[]; lag: number; most: number; size: number; at: THREE.Vector3 }[] = [];
+  private flowers: { group: THREE.Group; petals: THREE.InstancedMesh[]; threads: THREE.Object3D; lag: number; most: number; size: number; at: THREE.Vector3 }[] = [];
   private pads!: THREE.InstancedMesh;
   private padAt: { x: number; z: number; s: number; r: number; p: number }[] = [];
   private petalColor = new THREE.Color();
   private petalMat: THREE.MeshStandardMaterial;
   private padMat: THREE.MeshStandardMaterial;
   private boat = new THREE.Group();
-  private boatMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
-  private boatTwin = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, opacity: 0.35 });
+  private boatMat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, vertexColors: true });
+  private lamp!: THREE.Mesh;
+  private glow!: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
+  private boatTwin = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, vertexColors: true, transparent: true, opacity: 0.4 });
   private sun = new THREE.DirectionalLight('#fff', 2);
   private sky = new THREE.HemisphereLight('#fff', '#888', 1.6);
   private breath = 0.7;
@@ -136,6 +150,15 @@ export class World {
       fragmentShader: `#define STARRY 0\n${SKY}${WATER}`,
     }));
     this.petalMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide });
+    // Thin petals let the low sun through, so the side turned away from it glows and never goes grey.
+    this.petalMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uSunDir = this.u.uSunDir!; sh.uniforms.uSun = this.u.uSun!; sh.uniforms.uSunPower = this.u.uSunPower!; sh.uniforms.uBreath = this.u.uBreath!;
+      sh.fragmentShader = `uniform vec3 uSunDir, uSun; uniform float uSunPower, uBreath;\n${sh.fragmentShader}`.replace('#include <opaque_fragment>', `
+        vec3 toSun = normalize((viewMatrix * vec4(uSunDir, 0.)).xyz);
+        float through = pow(clamp(.5 - .5 * dot(normal, toSun), 0., 1.), 1.4), rim = pow(1. - abs(dot(normal, normalize(vViewPosition))), 2.5);
+        outgoingLight += vColor.rgb * uSun * uSunPower * (through * (.07 + .2 * uBreath * vColor.b) + rim * .14);
+        #include <opaque_fragment>`);
+    };
     this.padMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, side: THREE.DoubleSide });
     this.makeReeds();
     this.makeMotes(o.lite ? 26 : 60);
@@ -168,15 +191,21 @@ export class World {
     this.sun.position.set(p.sunDir[0] * 4, 3.2, 1.2);
     this.sky.color.set(p.cloud); this.sky.groundColor.set(p.deep); this.sky.intensity = 2.3 * p.light;
     this.petalColor.set(p.petal);
-    this.petalMat.emissive.set(p.petalTip); this.petalMat.emissiveIntensity = 0.24 * p.light + 0.1 * p.stars;
+    this.petalMat.emissive.set(p.petalTip); this.petalMat.emissiveIntensity = 0.13 * p.light + 0.08 * p.stars;
     this.padMat.color.set(p.leaf);
-    this.boatMat.color.set(p.hills[2]).multiplyScalar(0.62); this.boatTwin.color.copy(this.boatMat.color);
+    // Far things take on the colour of the air.
+    const air = new THREE.Color(p.hills[1]);
+    for (const m of [this.boatMat, this.boatTwin]) { m.color.set('#ffffff').lerp(air, 0.45); m.emissive.copy(air).multiplyScalar(0.16); }
+    const lit = name === 'dawn' ? 0 : name === 'dusk' ? 0.55 : 0.8;
+    this.boat.traverse((m) => { if (m instanceof THREE.Mesh && m.geometry === this.lamp.geometry) m.visible = lit > 0; });
+    this.glow.material.uniforms.uA!.value = lit;
     const tip = new THREE.Color(p.petalTip), warm = new THREE.Color('#f5e7b4'), c = new THREE.Color();
     for (const f of this.flowers) for (const m of f.petals) {
-      const at = m.geometry.getAttribute('position'), col = m.geometry.getAttribute('color'), t = m.geometry.getAttribute('along');
+      const at = m.geometry.getAttribute('position'), col = m.geometry.getAttribute('color'), t = m.geometry.getAttribute('along'), sd = m.geometry.getAttribute('side');
       for (let i = 0; i < at.count; i++) {
         const k = t.getX(i);
-        c.copy(warm).lerp(this.petalColor, THREE.MathUtils.smoothstep(k, 0, 0.22)).lerp(tip, THREE.MathUtils.smoothstep(k, 0.55, 1) * 0.75);
+        c.copy(warm).lerp(this.petalColor, THREE.MathUtils.smoothstep(k, 0, 0.22)).lerp(tip, THREE.MathUtils.smoothstep(k, 0.45, 1) * 0.7);
+        c.multiplyScalar(1 - 0.1 * Math.abs(Math.sin(sd.getX(i) * 6)) * (1 - k) + 0.05 * Math.abs(sd.getX(i))).multiplyScalar(0.62 + 0.38 * THREE.MathUtils.smoothstep(k, 0.05, 0.6));
         col.setXYZ(i, c.r, c.g, c.b);
       }
       col.needsUpdate = true;
@@ -193,16 +222,18 @@ export class World {
   tilt(x: number, y: number) { this.look.tx = x; this.look.ty = y; }
 
   private petalGeometry(len: number, wide: number) {
-    const g = new THREE.PlaneGeometry(1, 1, 6, 10);
+    const g = new THREE.PlaneGeometry(1, 1, 8, 12);
     const p = g.getAttribute('position');
-    const along = new Float32Array(p.count);
+    const along = new Float32Array(p.count), side = new Float32Array(p.count);
     for (let i = 0; i < p.count; i++) {
       const s = p.getX(i) * 2, t = p.getY(i) + 0.5;
-      const w = wide * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + t * 0.94)), 0.6) * (1 - 0.18 * t);
-      p.setXYZ(i, t * len, 0.17 * len * Math.sin(t * Math.PI * 0.5) * t + s * s * w * 0.42, s * w);
-      along[i] = t;
+      // Widest past the middle, drawn in to a soft point, hollow like a spoon, with a slow curl at the rim.
+      const w = wide * (0.3 + 0.7 * THREE.MathUtils.smoothstep(t, 0, 0.55)) * Math.pow(Math.max(0, 1 - Math.pow(t, 3.4)), 0.62) + 0.0004;
+      const hollow = s * s * w * (0.75 - 0.5 * t), rise = 0.24 * len * t * t - 0.1 * len * Math.max(0, t - 0.72) ** 2 * 9;
+      p.setXYZ(i, t * len, rise + hollow + 0.004 * Math.sin(s * 4 + t * 5) * t, s * w);
+      along[i] = t; side[i] = s;
     }
-    g.setAttribute('along', new THREE.BufferAttribute(along, 1));
+    g.setAttribute('along', new THREE.BufferAttribute(along, 1)); g.setAttribute('side', new THREE.BufferAttribute(side, 1));
     g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(p.count * 3), 3));
     g.computeVertexNormals();
     return g;
@@ -227,7 +258,7 @@ export class World {
     group.add(twin);
     for (const m of petals) m.frustumCulled = false;
     this.scene.add(group);
-    this.flowers.push({ group, petals, lag, most, size, at });
+    this.flowers.push({ group, petals, threads, lag, most, size, at });
   }
 
   private makePads(count: number) {
@@ -282,21 +313,45 @@ export class World {
     this.scene.add(mesh);
   }
 
-  /** A small covered country boat resting far out on the water. */
+  /** A small covered country boat resting out on the water, with a lantern after dark. */
   private makeBoat() {
-    const g = new THREE.PlaneGeometry(1, 1, 24, 6), p = g.getAttribute('position');
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i) * 2, a = (p.getY(i) + 0.5) * Math.PI;
-      const beam = 0.17 * Math.pow(1 - Math.min(1, Math.abs(x) ** 2.6), 0.6) + 0.004, lift = 0.3 * Math.abs(x) ** 3.2;
-      p.setXYZ(i, x * 1.15, 0.13 + lift - Math.sin(a) * (0.17 + lift * 0.45), Math.cos(a) * beam);
-    }
-    g.computeVertexNormals();
-    const roof = new THREE.CylinderGeometry(0.17, 0.17, 0.72, 16, 1, true, -Math.PI / 2, Math.PI).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 1.25, 1).translate(0.05, 0.13, 0);
-    this.boat.add(new THREE.Mesh(g, this.boatMat), new THREE.Mesh(roof, this.boatMat));
-    const twin = this.boat.clone(); twin.scale.y = -0.8; twin.position.y = -0.02;
-    twin.traverse((m) => { if (m instanceof THREE.Mesh) m.material = this.boatTwin; });
-    this.boat.add(twin);
-    this.boat.position.set(-1.75, 0, -8.5); this.boat.rotation.y = 0.35;
+    const wood = new THREE.Color('#6b4a33'), pale = new THREE.Color('#94704c'), cane = new THREE.Color('#b08d5b'), c = new THREE.Color();
+    const paint = (g: THREE.BufferGeometry, f: (x: number, y: number, z: number, u: number, v: number) => THREE.Color) => {
+      const p = g.getAttribute('position'), uv = g.getAttribute('uv'), col = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) f(p.getX(i), p.getY(i), p.getZ(i), uv.getX(i), uv.getY(i)).toArray(col, i * 3);
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+      return new THREE.Mesh(g, this.boatMat);
+    };
+    const shell = (scale: number, drop: number) => {
+      const g = new THREE.PlaneGeometry(1, 1, 36, 12), p = g.getAttribute('position');
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i) * 2, a = (p.getY(i) + 0.5) * Math.PI, e = Math.abs(x);
+        const beam = (0.21 * Math.pow(1 - Math.min(1, e ** 2.4), 0.7) + 0.006) * scale, lift = (x > 0 ? 0.34 : 0.26) * e ** 2.8;
+        p.setXYZ(i, x * 1.2 * (0.985 + 0.015 * scale), 0.14 + lift - Math.sin(a) ** 0.8 * (0.17 + lift * 0.5) * scale + drop, Math.cos(a) * beam);
+      }
+      return g;
+    };
+    const hull = paint(shell(1, 0), (_x, _y, _z, u, v) => c.copy(wood).lerp(pale, (Math.min(v, 1 - v) < 0.1 ? 0.8 : 0) + 0.18 * (Math.floor(v * 12) % 2) + 0.12 * Math.sin(u * 40)));
+    const inner = paint(shell(0.9, 0.012), () => c.copy(wood).multiplyScalar(0.6));
+    const hood = new THREE.CylinderGeometry(0.2, 0.2, 0.86, 18, 24, true, -Math.PI / 2, Math.PI).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 1.3, 1).translate(-0.12, 0.13, 0);
+    const roof = paint(hood, (_x, _y, _z, u, v) => c.copy(cane).multiplyScalar(0.72 + 0.2 * (Math.round(v * 24) % 2) + 0.16 * (Math.round(u * 18) % 2)));
+    const deck = paint(new THREE.BoxGeometry(0.5, 0.012, 0.3).translate(0.6, 0.15, 0), () => c.copy(pale).multiplyScalar(0.9));
+    const pole = paint(new THREE.CylinderGeometry(0.008, 0.011, 1.5, 6).rotateZ(-1.28).translate(0.3, 0.52, 0.06), () => c.copy(cane));
+    const body = new THREE.Group(); body.add(hull, inner, roof, deck, pole);
+    this.lamp = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffd08a' }));
+    this.lamp.position.set(0.36, 0.31, 0);
+    this.glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+      uniforms: { uA: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'varying vec2 vU; void main(){ vU = uv - .5; vec4 v = modelViewMatrix * vec4(0., 0., 0., 1.); v.xy += position.xy; gl_Position = projectionMatrix * v; }',
+      fragmentShader: 'uniform float uA; varying vec2 vU; void main(){ float d = max(0., 1. - length(vU) * 2.); gl_FragColor = vec4(vec3(1., .72, .38) * d * d * uA, 1.); }',
+    }));
+    this.glow.position.copy(this.lamp.position);
+    this.glow.renderOrder = 3;
+    body.add(this.lamp, this.glow);
+    const twin = body.clone(); twin.scale.y = -0.85; twin.position.y = -0.015;
+    twin.traverse((m) => { if (m instanceof THREE.Mesh && m.material === this.boatMat) m.material = this.boatTwin; });
+    this.boat.add(body, twin);
+    this.boat.rotation.y = 0.42;
     this.scene.add(this.boat);
   }
 
@@ -308,7 +363,7 @@ export class World {
       uniforms: this.u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: `uniform float uTime; varying float vA; void main(){ vec3 p = position; float s = p.x * 9. + p.z * 5.;
         p.x += .25 * sin(uTime * .09 + s); p.y += .14 * sin(uTime * .13 + s * 1.7); vA = .35 + .35 * sin(uTime * .5 + s * 3.);
-        vec4 v = viewMatrix * vec4(p, 1.); gl_PointSize = 16. / -v.z; gl_Position = projectionMatrix * v; }`,
+        vec4 v = viewMatrix * vec4(p, 1.); vA *= smoothstep(1., 2., -v.z); gl_PointSize = 16. / -v.z; gl_Position = projectionMatrix * v; }`,
       fragmentShader: `uniform vec3 uMote; varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(uMote, smoothstep(.5, 0., d) * vA * .55); }`,
     });
     const points = new THREE.Points(g, m);
@@ -356,10 +411,11 @@ export class World {
         }
         m.instanceMatrix.needsUpdate = true;
       });
+      f.threads.scale.set(0.25 + 0.75 * open, 0.6 + 0.4 * open, 0.25 + 0.75 * open);
       f.group.position.y = f.at.y + 0.008 * Math.sin(t * 0.7 + f.lag * 3);
       f.group.rotation.z = 0.02 * Math.sin(t * 0.45 + f.lag);
     }
-    this.boat.position.y = 0.01 * Math.sin(t * 0.5); this.boat.rotation.x = 0.03 * Math.sin(t * 0.42); this.boat.position.x = -1.75 + 0.25 * Math.sin(t * 0.018);
+    this.boat.position.y = 0.01 * Math.sin(t * 0.5); this.boat.rotation.x = 0.03 * Math.sin(t * 0.42); this.boat.position.x = (tall ? -1.02 : -2.6) + 0.18 * Math.sin(t * 0.018); this.boat.position.z = -8.2;
     this.padAt.forEach((p, i) => {
       o.position.set(p.x, 0.012 + 0.006 * Math.sin(t * 0.7 + p.p), p.z);
       o.rotation.set(0.012 * Math.sin(t * 0.5 + p.p), p.r + 0.03 * Math.sin(t * 0.1 + p.p), 0.012 * Math.cos(t * 0.6 + p.p));

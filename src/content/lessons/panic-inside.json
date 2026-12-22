@@ -178,7 +178,7 @@
       "bd-999"
      ],
      "cue": {
-      "view": "back",
+      "view": "wide",
       "overlay": "emergency",
       "narrow": 0
      },
@@ -1185,6 +1185,14 @@
      {
       "text": "কিছু হয় নাই তো!",
       "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "storm"
+        }
+       }
+      },
       "reply": "শুনলে মনে হয়, কেউ বিশ্বাস করছে না।",
       "evidence": [
        "mindwell-helper",
@@ -1194,6 +1202,20 @@
      {
       "text": "আমি এখানেই আছি।",
       "fits": true,
+      "cue": {
+       "view": "pair",
+       "physiology": {
+        "heartRate": 98,
+        "breathRate": 19,
+        "breathDepth": 0.55,
+        "tension": 0.3
+       },
+       "stage": {
+        "poses": {
+         "hero": "toLeft"
+        }
+       }
+      },
       "reply": "ছোট, সত্যি, আর ভরসা দেয়।",
       "evidence": [
        "mindwell-helper"
@@ -1202,6 +1224,14 @@
      {
       "text": "কেন হচ্ছে? আবার শুরু হলো?",
       "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "blank"
+        }
+       }
+      },
       "reply": "তখন উত্তর গোছানো কঠিন। প্রশ্ন পরে।",
       "evidence": [
        "mindwell-helper",
@@ -1211,6 +1241,20 @@
      {
       "text": "বাইরে যাবি? চল, সঙ্গে যাই।",
       "fits": true,
+      "cue": {
+       "view": "pair",
+       "physiology": {
+        "heartRate": 98,
+        "breathRate": 19,
+        "breathDepth": 0.55,
+        "tension": 0.3
+       },
+       "stage": {
+        "poses": {
+         "hero": "toLeft"
+        }
+       }
+      },
       "reply": "সিদ্ধান্তটা তার হাতে থাকল, আর সে একাও হলো না।",
       "evidence": [
        "mindwell-helper",
@@ -1488,6 +1532,43 @@
    ],
    "interaction": {
     "type": "settle",
+    "cue": {
+     "view": "person",
+     "parts": {
+      "prefrontal": "ghost",
+      "motor-sensory": "ghost",
+      "parietal": "ghost",
+      "temporal": "ghost",
+      "occipital": "ghost",
+      "corpus-callosum": "hidden",
+      "thalamus": "hidden",
+      "hippocampus": "hidden",
+      "amygdala": "hidden",
+      "hypothalamus": "hidden",
+      "pituitary": "hidden",
+      "cingulate": "hidden",
+      "heart-ventricles": "solid",
+      "heart-atria": "solid",
+      "coronary-arteries": "solid",
+      "great-arteries": "solid",
+      "pulmonary-arteries": "solid",
+      "great-veins": "solid",
+      "insula": "hidden",
+      "brainstem": "solid",
+      "cerebellum": "solid",
+      "airways": "solid",
+      "diaphragm": "ghost",
+      "spine": "ghost",
+      "adrenals": "hidden",
+      "stomach": "hidden",
+      "skin": "hidden",
+      "ribcage": "hidden"
+     },
+     "stage": {
+      "inside": 1,
+      "thoughts": []
+     }
+    },
     "prompt": "আস্তে শ্বাস ছাড়ুন, আর প্রতিবার একবার ছুঁয়ে দিন।",
     "done": "এই তো, ঢেউটা নেমে গেছে। আপনার সময় বেশি লাগলেও ক্ষতি নেই।",
     "note": "ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না।",
@@ -1752,7 +1833,13 @@
       "nhs-panic-disorder"
      ],
      "cue": {
-      "view": "out"
+      "view": "window",
+      "stage": {
+       "away": [
+        "hero",
+        "beside"
+       ]
+      }
      },
      "audio": null
     },
@@ -2094,10 +2181,22 @@
   }
  ],
  "summary": [
-  "কষ্টটা সত্যি, আর ঢেউটা নামে।",
-  "পা মাটিতে। আস্তে শ্বাস ছাড়ুন।",
-  "পাশে থাকলে বলুন: আমি আছি।",
-  "প্রথমবার বা বারবার হলে ডাক্তার দেখান।"
+  {
+   "text": "কষ্টটা সত্যি, আর ঢেউটা নামে।",
+   "still": "in-steps-7"
+  },
+  {
+   "text": "পা মাটিতে। আস্তে শ্বাস ছাড়ুন।",
+   "still": "in-steps-2"
+  },
+  {
+   "text": "পাশে থাকলে বলুন, আমি আছি।",
+   "still": "in-companion-4"
+  },
+  {
+   "text": "প্রথমবার বা বারবার হলে ডাক্তার দেখান।",
+   "still": "in-help-3"
+  }
  ],
  "safetyNotes": [
   "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
