@@ -44,7 +44,7 @@ export function App() {
           : page === 'safety' ? <Safety />
           : page === 'sources' ? <Sources />
           : page === 'about' ? <About />
-          : <main className="page"><h1>পাতাটি নেই</h1><p><a href="#/">শুরুর পাতায় ফিরুন</a></p></main>}
+          : <main className="page" tabIndex={-1}><h1>পাতাটি নেই</h1><p><a href="#/">শুরুর পাতায় ফিরুন</a></p></main>}
       </div>
       {settings && <SettingsSheet onClose={() => setSettings(false)} />}
     </>
@@ -55,7 +55,7 @@ function Home() {
   const ready = TOPICS.filter((t) => t.status !== 'NOT STARTED');
   const later = TOPICS.filter((t) => t.status === 'NOT STARTED');
   return (
-    <main className="home">
+    <main className="home" tabIndex={-1}>
       {ready.map((t) => (
         <section key={t.id} className="hero" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}fallback/cover.webp)` }}>
           <div>
@@ -91,7 +91,7 @@ const Foot = () => (
 
 function Safety() {
   return (
-    <main className="page">
+    <main className="page" tabIndex={-1}>
       <h1>জরুরি সাহায্য</h1>
       <EmergencyBlock />
       <h2>কথা বলার নম্বর</h2>
@@ -106,7 +106,7 @@ function Safety() {
 }
 
 const Sources = () => (
-  <main className="page">
+  <main className="page" tabIndex={-1}>
     <h1>সূত্র ও প্রমাণ</h1>
     <p>প্রতিটি বৈজ্ঞানিক কথার পেছনে এই তালিকার এক বা একাধিক সূত্র আছে। সব সূত্র ২২ ডিসেম্বর ২০২৬ তারিখে পড়া হয়েছে।</p>
     <ReviewNote />
@@ -119,7 +119,7 @@ const Sources = () => (
 function About() {
   const o = site.organisation;
   return (
-    <main className="page">
+    <main className="page" tabIndex={-1}>
       <h1>{site.appName}</h1>
       <p className="lead">{site.tagline}</p>
       <p>এটি শেখার জন্য তৈরি। এটি চিকিৎসা দেয় না, রোগ নির্ণয় করে না, এবং চিকিৎসকের বিকল্প নয়।</p>

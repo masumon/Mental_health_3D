@@ -37,7 +37,7 @@ export function ExplorePage() {
     if (id && (overrides[id] ?? state.parts[id] ?? 'hidden') === 'hidden') setOverrides({ ...overrides, [id]: 'solid' });
   };
   return (
-    <main className="lesson" data-scene="explore">
+    <main className="lesson" tabIndex={-1} data-scene="explore">
       <h1 className="sr">3D মডেল নিজে ঘুরে দেখুন</h1>
       <SceneView state={state} motion={moving} speed={1} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={preset.still} onSelect={select} onLayers={() => setSheet('layers')} engine={engine} />
       <div className="panel">

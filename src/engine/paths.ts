@@ -18,7 +18,7 @@ export class FlowPath {
           transparent: true, depthWrite: false, depthTest: !through,
           uniforms: {
             uColor: { value: new THREE.Color(spec.color) }, uShift: { value: 0 }, uLevel: { value: 0 },
-            uRepeat: { value: Math.max(1, length * spec.density) }, uThrough: { value: through ? 0.38 : 1 },
+            uRepeat: { value: Math.max(1, length * spec.density) }, uThrough: { value: through ? 0.6 : 1 },
           },
           vertexShader: `varying float vU; varying vec3 vN, vV;
             void main(){ vU = uv.x; vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
@@ -26,7 +26,7 @@ export class FlowPath {
             void main(){ float f = fract(vU * uRepeat - uShift); float pulse = smoothstep(.55,.92,f) * (1. - smoothstep(.96,1.,f));
               float body = .35 + .65 * abs(dot(normalize(vN), normalize(vV)));
               float reveal = smoothstep(vU - .02, vU + .02, uLevel * 1.05);
-              gl_FragColor = vec4(uColor * (.55 + .5 * body + 1.1 * pulse), (.34 + .62 * pulse) * uThrough * reveal * min(1., uLevel * 3.));
+              gl_FragColor = vec4(mix(uColor * (.6 + .5 * body), vec3(1.), .75 * pulse), (.5 + .5 * pulse) * uThrough * reveal * min(1., uLevel * 3.));
               #include <colorspace_fragment>
             }`,
         });

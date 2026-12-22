@@ -174,6 +174,15 @@ export class AnatomyEngine {
     this.scene.add(mesh);
     this.triangles += (geometry.index?.count ?? 0) / 3;
     this.parts.set(spec.id, { spec, mesh, u: uniforms, mode: 'hidden', alpha: 0, ghost: 0, hi: 0 });
+    // Authors give a rough spot; the label dot then sits on the nearest real surface point.
+    for (const a of spec.anchors) {
+      let best = Infinity;
+      const [x, y, z] = a;
+      for (let i = 0; i < world.length; i += 3) {
+        const d = (world[i]! - x) ** 2 + (world[i + 1]! - y) ** 2 + (world[i + 2]! - z) ** 2;
+        if (d < best) { best = d; a[0] = world[i]!; a[1] = world[i + 1]!; a[2] = world[i + 2]!; }
+      }
+    }
     this.labels.set(spec.id, this.o.labelText(spec.id), spec.anchors);
   }
 
@@ -275,6 +284,10 @@ export class AnatomyEngine {
   }
 
   private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean) {
+    // Spend whatever spin is left from the last drag, or it would push the view off its mark.
+    this.controls.enableDamping = false;
+    this.controls.update();
+    this.controls.enableDamping = !this.reduced;
     const toO = new THREE.Spherical().setFromVector3(dir.setLength(this.fitDistance(radius)));
     if (instant || this.reduced) {
       this.tween = null;
@@ -333,7 +346,11 @@ export class AnatomyEngine {
   private readonly frame = (now: number) => {
     if (this.disposed) return;
     this.timer.update(now);
-    const dt = Math.min(this.timer.getDelta(), 0.1);
+    if (this.step(Math.min(this.timer.getDelta(), 0.1))) this.draw();
+  };
+
+  /** Moves everything forward by dt seconds. Returns whether the picture changed. */
+  private step(dt: number): boolean {
     const p = this.state?.physiology;
     let active = this.dirty;
     this.dirty = false;
@@ -383,14 +400,24 @@ export class AnatomyEngine {
       active = true;
     }
     this.controls.update();
-    if (this.dirty) active = true;
-    if (!active) return;
+    return active || this.dirty;
+  }
 
+  private draw() {
     this.renderer.render(this.scene, this.camera);
     const size = this.o.canvas;
     this.labels.layout(this.camera, size.clientWidth, size.clientHeight);
     this.measure(performance.now());
-  };
+  }
+
+  /** Stops live playback and draws one exact moment of a state. Used to make the still images. */
+  freeze(state: SceneState, seconds: number) {
+    this.renderer.setAnimationLoop(null);
+    this.setMotion(true);
+    this.applyState(state, true);
+    for (let t = 0; t < seconds; t += 1 / 30) this.step(1 / 30);
+    this.draw();
+  }
 
   /** Lowers resolution when a device cannot keep up, before anything else is sacrificed. */
   private measure(now: number) {

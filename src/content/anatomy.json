@@ -620,7 +620,7 @@
    "id": "great-arteries",
    "asset": "body",
    "name": "বড় ধমনি",
-   "term": "Aorta, carotid arteries and pulmonary trunk",
+   "term": "Aorta and carotid arteries",
    "color": "#c4453f",
    "roughness": 0.42,
    "motion": "vessel",
@@ -633,7 +633,29 @@
      0.0
     ]
    ],
-   "info": "হৃদপিণ্ড থেকে রক্ত বাইরে নিয়ে যায়।",
+   "info": "হৃদপিণ্ড থেকে অক্সিজেনভরা রক্ত সারা শরীরে নিয়ে যায়।",
+   "evidence": [
+    "openstax-heart"
+   ]
+  },
+  {
+   "id": "pulmonary-arteries",
+   "asset": "body",
+   "name": "ফুসফুসের ধমনি",
+   "term": "Pulmonary trunk and pulmonary arteries",
+   "color": "#54679a",
+   "roughness": 0.42,
+   "motion": "vessel",
+   "texture": "none",
+   "group": "vessel",
+   "anchors": [
+    [
+     0.03,
+     1.365,
+     0.035
+    ]
+   ],
+   "info": "ডান নিলয় থেকে রক্ত ফুসফুসে নেয়। এই রক্তে অক্সিজেন কম, তাই ধমনি হলেও নীল রঙে দেখানো হয়েছে। রঙ শুধু চেনার জন্য।",
    "evidence": [
     "openstax-heart"
    ]
@@ -824,6 +846,7 @@
     "heart-atria",
     "coronary-arteries",
     "great-arteries",
+    "pulmonary-arteries",
     "great-veins"
    ]
   },

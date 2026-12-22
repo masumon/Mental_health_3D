@@ -31,23 +31,30 @@ async function worker(n) {
   for (;;) {
     const job = list.shift();
     if (!job) break;
-    await page.setViewportSize({ width: job.size[0], height: job.size[1] });
-    await page.waitForTimeout(300);
-    await page.evaluate((s) => { window.__engine.setMotion(true); window.__engine.applyState(s, true); }, job.state);
-    await page.waitForTimeout(1300);
-    const png = await page.locator('.stage').screenshot();
-    const webp = await page.evaluate(async (b64) => {
+    if (page.viewportSize().width !== job.size[0]) {
+      await page.setViewportSize({ width: job.size[0], height: job.size[1] });
+      await page.waitForTimeout(500);
+    }
+    let webp = '';
+    // The compositor can drop a lone frame, which leaves an empty picture, so an empty one is drawn again.
+    for (let tries = 0; webp.length < 9000; tries++) {
+    if (tries > 5) throw new Error(`${job.id} stayed empty`);
+    await page.evaluate((s) => { window.__engine.freeze(s, 5); }, job.state);
+    await page.waitForTimeout(150);
+    const png = await page.screenshot({ timeout: 90000 });
+    webp = await page.evaluate(async (b64) => {
       const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
       const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
       c.getContext('2d').drawImage(img, 0, 0);
       return c.toDataURL('image/webp', 0.8).split(',')[1];
     }, png.toString('base64'));
+    }
     await writeFile(join(out, `${job.id}.webp`), Buffer.from(webp, 'base64'));
     console.log(n, job.id, Math.round(webp.length * 0.75 / 1024), 'KB');
   }
   await page.close();
 }
-await Promise.all([0, 1, 2].map(worker));
+await Promise.all([0, 1].map(worker));
 
 if (!only.length) {
   const svg = await readFile(join(root, 'public/icon.svg'), 'utf8');

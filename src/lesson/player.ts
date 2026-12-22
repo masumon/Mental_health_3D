@@ -30,6 +30,8 @@ export class LessonPlayer {
   private spoken = false;
   private speakAt = 0;
   private started = false;
+  /** Counts sentences, so a late callback from an earlier one is ignored. */
+  private turn = 0;
   private failed = new Set<string>();
 
   constructor(readonly lesson: Lesson, private readonly voices: VoiceProvider[], opts: { speed: number; muted: boolean; volume: number }) {
@@ -130,6 +132,7 @@ export class LessonPlayer {
   }
 
   private hush() {
+    this.turn++;
     this.speaking?.stop();
     this.speaking = null;
     this.spoken = false;
@@ -146,11 +149,13 @@ export class LessonPlayer {
     this.speaking = voice;
     this.speakAt = performance.now();
     this.set({ voice: voice.id });
+    const turn = this.turn;
+    const mine = (fn: () => void) => () => { if (turn === this.turn) fn(); };
     voice.speak({
       text: seg.text, audio: seg.audio, rate: this.snap.speed, volume: this.snap.volume,
-      onStart: () => { this.started = true; },
-      onEnd: () => { this.spoken = true; },
-      onError: () => this.voiceFailed(voice),
+      onStart: mine(() => { this.started = true; }),
+      onEnd: mine(() => { this.spoken = true; }),
+      onError: mine(() => this.voiceFailed(voice)),
     });
   }
 

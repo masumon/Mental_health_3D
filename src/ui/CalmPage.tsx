@@ -22,7 +22,7 @@ export function CalmPage() {
   const phase = Math.floor(sec / 4) % 2 === 0 ? 'in' : 'out';
   const s = SENSES[step]!;
   return (
-    <main className="page">
+    <main className="page" tabIndex={-1}>
       <h1>শ্বাস ও গ্রাউন্ডিং</h1>
       <div className="note warn"><p>বুকে চাপ বা ছড়িয়ে পড়া ব্যথা, তীব্র শ্বাসকষ্ট বা জ্ঞান হারানোর মতো কিছু হলে এটি করবেন না। <a href="#/safety">জরুরি সাহায্য নিন</a>।</p></div>
       <section>

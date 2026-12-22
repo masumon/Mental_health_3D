@@ -26,14 +26,14 @@ export function LessonPage({ id }: { id: string }) {
     return () => { live = false; };
   }, [id, attempt]);
 
-  if (error) return <main className="page"><div role="alert"><h1>পাঠটি আনা যায়নি</h1><p>internet সংযোগ দেখে আবার চেষ্টা করুন।</p><button className="btn" onClick={() => setAttempt((n) => n + 1)}>আবার চেষ্টা</button></div></main>;
+  if (error) return <main className="page" tabIndex={-1}><div role="alert"><h1>পাঠটি আনা যায়নি</h1><p>internet সংযোগ দেখে আবার চেষ্টা করুন।</p><button className="btn" onClick={() => setAttempt((n) => n + 1)}>আবার চেষ্টা</button></div></main>;
   if (!lesson) return <main className="page" role="status"><p>পাঠ আসছে…</p></main>;
   return begun ? <LessonPlayerView lesson={lesson} /> : <LessonIntro lesson={lesson} onStart={() => setBegun(true)} />;
 }
 
 function LessonIntro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
   return (
-    <main className="page">
+    <main className="page" tabIndex={-1}>
       <h1>{lesson.title}</h1>
       <p className="lead">{lesson.subtitle}</p>
       <p className="meta">{bn(Math.round(lesson.duration / 60))} মিনিট, {bn(lesson.scenes.length)}টি ধাপ</p>
@@ -55,6 +55,7 @@ function LessonPlayerView({ lesson }: { lesson: Lesson }) {
   }, [lesson]);
   const snap = useSyncExternalStore(player.subscribe, player.getSnapshot);
   const engine = useRef<AnatomyEngine | null>(null);
+  const opened = useRef(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [isolated, setIsolated] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Record<string, PartMode>>({});
@@ -133,10 +134,11 @@ function LessonPlayerView({ lesson }: { lesson: Lesson }) {
   if (snap.status === 'ended') return <LessonEnd lesson={lesson} onScene={(id) => player.goTo(lesson.scenes.findIndex((s) => s.id === id))} />;
 
   return (
-    <main className="lesson" data-status={snap.status} data-scene={scene.id} data-segment={segment.id}>
+    <main className="lesson" tabIndex={-1} data-status={snap.status} data-scene={scene.id} data-segment={segment.id}>
       <h1 className="sr">{lesson.title}</h1>
       <SceneView state={state} motion={playing || snap.status === 'interaction' || compare !== null} speed={snap.speed} selected={selected} isolated={isolated}
-        overrides={overrides} cut={cut} still={segment.id} onSelect={onSelect} onLayers={() => setSheet('layers')} engine={engine} />
+        overrides={overrides} cut={cut} still={segment.id} onSelect={onSelect} onLayers={() => setSheet('layers')} engine={engine}
+        onReady={() => { if (!opened.current) { opened.current = true; player.play(); } }} />
       <div className="panel">
         <ol className="steps" aria-label="পাঠের ধাপ">
           {lesson.scenes.map((s, i) => (
@@ -215,7 +217,7 @@ function LessonEnd({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) 
   const top = useRef<HTMLHeadingElement>(null);
   useEffect(() => { top.current?.focus(); window.scrollTo(0, 0); }, []);
   return (
-    <main className="page">
+    <main className="page" tabIndex={-1}>
       <h1 ref={top} tabIndex={-1}>পাঠ শেষ</h1>
       <h2>মনে রাখার কথা</h2>
       <ul>{lesson.summary.map((s) => <li key={s}>{s}</li>)}</ul>

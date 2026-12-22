@@ -18,6 +18,7 @@ interface Props {
   onSelect: (id: string | null) => void;
   onLayers?: () => void;
   engine: RefObject<AnatomyEngine | null>;
+  /** The picture, live or still, is on screen. */
   onReady?: () => void;
 }
 type Phase = 'loading' | 'ready' | 'error' | 'fallback';
@@ -69,7 +70,6 @@ export function SceneView(p: Props) {
         // Read-only handle for automated tests and for support on a real device.
         (window as unknown as Record<string, unknown>).__engine = engine;
         setPhase('ready');
-        l.onReady?.();
       } catch (e) {
         console.error('3D scene failed', e);
         engine?.dispose();
@@ -83,6 +83,8 @@ export function SceneView(p: Props) {
     };
     // A quality change needs new assets and materials, so the engine is rebuilt for it.
   }, [tier, off, lost, attempt]);
+
+  useEffect(() => { if (phase === 'ready' || phase === 'fallback') latest.current.onReady?.(); }, [phase]);
 
   const ready = phase === 'ready';
   const e = p.engine;
@@ -128,7 +130,7 @@ export function SceneView(p: Props) {
           </figcaption>
         </figure>
       )}
-      <p className="stage-tag">বোঝানোর জন্য সরলীকৃত 3D। চিকিৎসক পর্যালোচনা বাকি <b>(REVIEW REQUIRED)</b></p>
+      <p className="stage-tag">সরলীকৃত 3D <b>REVIEW REQUIRED</b></p>
       {ready && (
         <div className="tools" role="group" aria-label="3D নিয়ন্ত্রণ">
           <button onClick={() => e.current?.zoomBy(0.8)} aria-label="কাছে আনুন"><Icon name="plus" /></button>

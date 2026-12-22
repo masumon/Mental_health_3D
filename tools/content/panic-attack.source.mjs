@@ -4,8 +4,8 @@ const calm = { heartRate: 70, breathRate: 14, breathDepth: 0.45, tension: 0 };
 const alarm = { heartRate: 124, breathRate: 27, breathDepth: 0.75, tension: 0.8 };
 const cortexGhost = { prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost' };
 const cortexSolid = { prefrontal: 'solid', 'motor-sensory': 'solid', parietal: 'solid', temporal: 'solid', occipital: 'solid' };
-const deep = { insula: 'solid', 'corpus-callosum': 'solid', thalamus: 'solid', hippocampus: 'solid', amygdala: 'solid', hypothalamus: 'solid', pituitary: 'solid', brainstem: 'solid', cerebellum: 'solid', cingulate: 'solid' };
-const heart = { 'heart-ventricles': 'solid', 'heart-atria': 'solid', 'coronary-arteries': 'solid', 'great-arteries': 'solid', 'great-veins': 'solid' };
+const deep = { insula: 'ghost', 'corpus-callosum': 'solid', thalamus: 'solid', hippocampus: 'solid', amygdala: 'solid', hypothalamus: 'solid', pituitary: 'solid', brainstem: 'solid', cerebellum: 'solid', cingulate: 'solid' };
+const heart = { 'heart-ventricles': 'solid', 'heart-atria': 'solid', 'coronary-arteries': 'solid', 'great-arteries': 'solid', 'pulmonary-arteries': 'solid', 'great-veins': 'solid' };
 const breath = { airways: 'solid', diaphragm: 'solid' };
 const person = { skin: 'ghost', ...cortexSolid, brainstem: 'solid', cerebellum: 'solid', ...heart, ...breath, adrenals: 'solid', kidneys: 'solid', stomach: 'ghost' };
 
@@ -49,7 +49,7 @@ export default {
     },
     {
       id: 'signal', title: 'সংকেত শরীরে নামে',
-      state: { view: 'personLeft', parts: { ...person, spine: 'solid', prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost', hypothalamus: 'solid', amygdala: 'solid', stomach: 'solid' }, highlight: [], labels: [], paths: [], physiology: calm, cut: 0 },
+      state: { view: 'personLeft', parts: { ...person, diaphragm: 'ghost', 'great-arteries': 'ghost', 'great-veins': 'ghost', spine: 'ghost', prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost', hypothalamus: 'solid', amygdala: 'solid', stomach: 'solid' }, highlight: [], labels: [], paths: [], physiology: calm, cut: 0 },
       segments: [
         { text: 'মস্তিষ্ক থেকে সতর্কসংকেত মেরুদণ্ড বেয়ে সারা শরীরে ছড়ায়। এই পথের নাম সিমপ্যাথেটিক স্নায়ুব্যবস্থা।', ev: ['openstax-ans', 'mccorry-2007'], cue: { paths: ['sympathetic'], highlight: ['brainstem'], labels: ['brainstem', 'spine'] } },
         { text: 'এর কাজ শরীরকে লড়াই করতে বা সরে যেতে প্রস্তুত করা। এটি শরীরের স্বাভাবিক একটি সুরক্ষাব্যবস্থা।', ev: ['openstax-ans', 'mccorry-2007'], cue: { physiology: alarm, labels: [] } },
@@ -102,7 +102,7 @@ export default {
     },
     {
       id: 'loop', title: 'ভয়ের চক্র',
-      state: { view: 'personLeft', parts: { ...person, prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost', insula: 'solid', thalamus: 'solid', amygdala: 'solid', kidneys: 'ghost' }, highlight: [], labels: [], paths: [], physiology: alarm, cut: 0 },
+      state: { view: 'personLeft', parts: { ...person, diaphragm: 'ghost', 'great-arteries': 'ghost', 'great-veins': 'ghost', prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost', insula: 'solid', thalamus: 'solid', amygdala: 'solid', kidneys: 'ghost' }, highlight: [], labels: [], paths: [], physiology: alarm, cut: 0 },
       segments: [
         { text: 'এবার আসল চক্রটি দেখি। প্রথমে শরীরে একটা অনুভূতি হয়, যেমন বুক ধড়ফড়।', ev: ['khalsa-2018'], cue: { loop: 1, highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
         { text: 'সেই খবর মস্তিষ্কে পৌঁছায়। ইনসুলাসহ কয়েকটি অংশ শরীরের ভেতরের এই খবর গ্রহণ করে।', ev: ['khalsa-2018'], cue: { loop: 1, paths: ['body-to-brain'], highlight: ['insula'], labels: ['insula'] } },
@@ -114,7 +114,7 @@ export default {
     },
     {
       id: 'settle', title: 'শরীর আবার শান্ত হয়',
-      state: { view: 'personLeft', parts: { ...person, prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost', stomach: 'solid', kidneys: 'ghost' }, highlight: [], labels: [], paths: ['sympathetic'], physiology: alarm, cut: 0 },
+      state: { view: 'personLeft', parts: { ...person, diaphragm: 'ghost', 'great-arteries': 'ghost', 'great-veins': 'ghost', prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost', stomach: 'solid', kidneys: 'ghost' }, highlight: [], labels: [], paths: ['sympathetic'], physiology: alarm, cut: 0 },
       segments: [
         { text: 'শরীরে শান্ত করার ব্যবস্থাও আছে। এর নাম প্যারাসিমপ্যাথেটিক স্নায়ুব্যবস্থা। ভেগাস স্নায়ু এর বড় একটি পথ।', ev: ['openstax-ans', 'mccorry-2007'], cue: { paths: ['vagus'], labels: ['brainstem', 'heart-ventricles'] } },
         { text: 'এটি হৃদস্পন্দন ধীর করতে সাহায্য করে। প্যানিক অ্যাটাকের ঢেউ সাধারণত নিজে থেকেই কমে আসে।', ev: ['mccorry-2007', 'nhs-wales-panic'], cue: { physiology: calm, highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },

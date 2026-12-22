@@ -133,16 +133,16 @@ ${NOISE}`)
 #endif
   float ao = mix(.28, 1., vAo);
   diffuseColor.rgb *= mix(ao, 1., uGhost);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uHiColor * (.45 + .55 * ao), uHi * .62);`)
+  diffuseColor.rgb = mix(diffuseColor.rgb, uHiColor * (.45 + .55 * ao), uHi * .2);`)
       .replace('#include <opaque_fragment>', `
   float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
   float rim = pow(1. - ndv, 2.4);
-  outgoingLight += uHiColor * uHi * (.10 + .55 * rim);
+  outgoingLight += uHiColor * uHi * (.03 + 1.05 * rim);
 #ifdef CUTTABLE
   if (!gl_FrontFacing) outgoingLight *= vec3(.62,.50,.50);
 #endif
-  float ghostA = .035 + .50 * rim;
-  vec3 ghostC = diffuseColor.rgb * .55 + vec3(.62,.80,.88) * (.10 + .55 * rim);
+  float ghostA = .035 + .50 * rim + uHi * .22;
+  vec3 ghostC = diffuseColor.rgb * .55 + vec3(.62,.80,.88) * (.10 + .55 * rim) + uHiColor * uHi * (.35 + .6 * rim);
   outgoingLight = mix(outgoingLight, ghostC, uGhost);
   diffuseColor.a = uAlpha * mix(1., ghostA, uGhost);
 #ifdef SKIN_FADE

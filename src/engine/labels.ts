@@ -76,8 +76,9 @@ export class LabelLayer {
 
   private column(rows: { item: LabelItem; x: number; y: number; w: number; h: number }[], side: 'left' | 'right', width: number, height: number) {
     const gap = 6;
-    const top = 56;
-    const bottom = height - 10;
+    const top = 40;
+    // Leaves room for the 3D buttons in the lower right corner.
+    const bottom = height - (side === 'right' ? 66 : 10);
     rows.sort((a, b) => a.y - b.y);
     let cursor = top;
     const ys = rows.map((r) => {

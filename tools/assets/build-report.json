@@ -393,13 +393,19 @@
    "FJ3483",
    "FJ3564",
    "FJ1682",
-   "FJ1682M",
+   "FJ1682M"
+  ],
+  "triangles": 4312,
+  "liteTriangles": 1638
+ },
+ "body/pulmonary-arteries": {
+  "source": [
    "FJ2966",
    "FJ2924",
    "FJ3019"
   ],
-  "triangles": 6570,
-  "liteTriangles": 2496
+  "triangles": 2258,
+  "liteTriangles": 858
  },
  "body/great-veins": {
   "source": [
