@@ -131,7 +131,7 @@ function kameez({ skin, dress, band, pants, orna, hair, braid = true, veil = fal
 }
 function shirt({ skin, dress, pants, hair, sleeve = 1.75, collar = true, fold = true, lungi = null, long = false, beard = null, capHat = null, coat = null, line = 0.066, quiff = 0.014, tip = '#33261f', shoe = '#2c2622' }) {
   return (k, f) => {
-    const { J, ankle, knee, waist, rgb } = k, neck = ringNeck(k, 0.076, 0.062, 0.0), hem = long ? waist - 0.01 : J.hips.y - 0.012;
+    const { J, ankle, knee, waist, rgb } = k, neck = ringNeck(k, 0.076, 0.062, 0.0), hem = long ? waist - 0.01 : J.hips.y + 0.05;
     const upper = top(k, { hem, neck, sleeve, off: 0.011, body: 0.02, arm: 0.007 });
     const tone = cloth(k, dress), seam = rgb(dress).map((x) => x * 0.55);
     const front = (p) => (collar && p.z > J.chest.z - 0.02 && Math.abs(p.x) < 0.0045 && (!long || p.y > J.chest.y - 0.08) ? seam : tone(p));

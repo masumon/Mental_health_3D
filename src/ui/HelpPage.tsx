@@ -1,3 +1,4 @@
+import { talkOpen } from './dates';
 import { useEffect, useMemo, useState } from 'react';
 import emergency from '../config/emergency.json';
 import { hush, say } from '../narration/say';
@@ -15,8 +16,6 @@ const SAY: Record<Door | 'all', string[]> = {
   doctor: ['মনের কষ্টেও ডাক্তার দেখানো যায়।', 'কাছের সরকারি হাসপাতাল দিয়ে শুরু করতে পারেন। একা যেতে না চাইলে কাউকে সঙ্গে নিন।'],
   alone: ['আপনি একা নন।', 'এই কষ্টটা এখনই কাউকে বলুন।', 'কাছের একজনকে ডাকুন, পাশে থাকতে বলুন।'],
 };
-/** Kaan Pete Roi answers from 3 pm to 3 am, Dhaka time. */
-export function talkOpen(now = new Date()) { const h = (now.getUTCHours() + 6) % 24; return h >= 15 || h < 3; }
 
 const Call = ({ name, number, dial, detail, note, main, open }: { name: string; number: string; dial: string; detail: string; note?: string; main?: boolean; open?: boolean }) => (
   <li>

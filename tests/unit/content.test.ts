@@ -3,24 +3,48 @@ import { describe, expect, it } from 'vitest';
 import emergency from '../../src/config/emergency.json';
 import { DEVELOPER } from '../../src/config/developer';
 import { LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS } from '../../src/content';
-import raw from '../../src/content/lessons/panic-attack.json';
+import attack from '../../src/content/lessons/panic-attack.json';
+import inside from '../../src/content/lessons/panic-inside.json';
 import { lessonSchema } from '../../src/lesson/schema';
-import { resolveState } from '../../src/lesson/resolve';
+import { askState, resolveState } from '../../src/lesson/resolve';
+import { PLACE_IDS } from '../../src/stage/places/ids';
+import { applyPack, type VoicePack } from '../../src/narration/pack';
+import topicList from '../../src/content/topics.json';
+import calm from '../../src/content/calm.json';
+import { banglaDate, talkOpen } from '../../src/ui/dates';
 
-const lesson = lessonSchema.parse(raw);
-const segments = lesson.scenes.flatMap((s) => s.segments);
-const paths = new Set(PATHS.map((p) => p.id));
 
-describe('lesson content', () => {
-  it('uses only parts, views and paths that exist, at every step', () => {
-    for (const scene of lesson.scenes) scene.segments.forEach((g, i) => {
-      const s = resolveState(scene, i);
-      expect(VIEWS[s.view], `${g.id} view ${s.view}`).toBeDefined();
-      for (const id of [...Object.keys(s.parts), ...s.highlight, ...s.labels]) expect(PART.has(id), `${g.id} part ${id}`).toBe(true);
-      for (const id of s.paths) expect(paths.has(id), `${g.id} path ${id}`).toBe(true);
-      // A label or highlight on something hidden would explain nothing.
-      for (const id of [...s.highlight, ...s.labels]) expect(s.parts[id] ?? 'hidden', `${g.id} shows ${id}`).not.toBe('hidden');
-    });
+/** The camera places of each room, read from its source so that no 3D code runs here. */
+const shots = Object.fromEntries(PLACE_IDS.map((id) => {
+  const text = readFileSync(`src/stage/places/${id === 'tong' ? 'stall' : id}.ts`, 'utf8');
+  const block = text.slice(text.indexOf('shots: {'), text.indexOf('marks: {'));
+  return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
+}));
+/** Sentences that tell the story or guide the learner, and state no fact. */
+const NO_FACT: Record<string, string[]> = {
+  'panic-attack': ['what-5'],
+  'panic-inside': ['in-onset-1', 'in-body-1', 'in-companion-3', 'in-steps-7', 'in-belief-1', 'in-belief-2', 'in-belief-3', 'in-belief-4', 'in-belief-5', 'in-avoid-1', 'in-help-1', 'in-close-3'],
+};
+const HARD = ['রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে', 'মানিয়ে নিন'];
+
+describe.each([attack, inside])('lesson $id', (raw) => {
+  const lesson = lessonSchema.parse(raw);
+  const segments = lesson.scenes.flatMap((s) => s.segments);
+  const paths = new Set(PATHS.map((p) => p.id));
+  const picks = (scene: (typeof lesson.scenes)[number]) => { const x = scene.interaction; return x && 'options' in x ? x.options.map((o) => ('cue' in o ? o.cue : undefined)) : []; };
+
+  it('uses only parts, views, places and paths that exist, at every step', () => {
+    for (const scene of lesson.scenes) {
+      const states = [...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const), ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const)];
+      for (const [id, s] of states) {
+        const known = s.stage ? shots[s.stage.place]!.has(s.view) || s.view in VIEWS : s.view in VIEWS;
+        expect(known, `${id} view ${s.view}`).toBe(true);
+        for (const p of [...Object.keys(s.parts), ...s.highlight, ...s.labels]) expect(PART.has(p), `${id} part ${p}`).toBe(true);
+        for (const p of s.paths) expect(paths.has(p), `${id} path ${p}`).toBe(true);
+        // A label or highlight on something hidden would explain nothing.
+        for (const p of [...s.highlight, ...s.labels]) expect(s.parts[p] ?? 'hidden', `${id} shows ${p}`).not.toBe('hidden');
+      }
+    }
   });
   it('gives the same state for a step however it is reached', () => {
     for (const scene of lesson.scenes) {
@@ -31,11 +55,11 @@ describe('lesson content', () => {
   });
   it('backs every sentence, term and answer with a listed source', () => {
     const silent = segments.filter((g) => g.evidence.length === 0).map((g) => g.id);
-    expect(silent, 'only sentences that state no fact may go without a source').toEqual(NO_FACT);
+    expect(silent.sort(), 'only sentences that state no fact may go without a source').toEqual([...NO_FACT[raw.id]!].sort());
     for (const id of [...segments, ...lesson.keyTerms, ...lesson.checks, ...PARTS].flatMap((x) => x.evidence)) expect(SOURCE.has(id), id).toBe(true);
   });
-  it('has a still picture for every step', () => {
-    for (const g of segments) expect(existsSync(`public/fallback/${g.id}.webp`), g.id).toBe(true);
+  it('has a still picture for every step and every closing card', () => {
+    for (const id of [...segments.map((g) => g.id), ...lesson.summary.map((s) => s.still)]) expect(existsSync(`public/fallback/${id}.webp`), id).toBe(true);
   });
   it('is not called reviewed or published before a named clinician has reviewed it', () => {
     expect(lesson.review.clinical).toBe('REVIEW REQUIRED');
@@ -44,16 +68,46 @@ describe('lesson content', () => {
   });
   it('avoids diagnosis, blame and the "chemical imbalance" explanation', () => {
     const text = JSON.stringify(raw);
-    for (const w of ['পাগল', 'রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে']) expect(text).not.toContain(w);
+    for (const w of ['পাগল', ...HARD]) expect(text).not.toContain(w);
     expect(text).not.toContain('—');
   });
-  it('fits subtitles in a readable time', () => {
-    for (const g of segments) expect([...g.text].length / (g.end - g.start), g.id).toBeLessThanOrEqual(12.1);
+  it('fits subtitles in a readable time, a few words at once', () => {
+    for (const g of segments) {
+      expect([...g.text].length / (g.end - g.start), g.id).toBeLessThanOrEqual(12.1);
+      if (raw.id === 'panic-inside') expect([...g.text].length, g.id).toBeLessThanOrEqual(110);
+    }
   });
 });
 
-/** Sentences that only guide the learner through the app. */
-const NO_FACT = ['what-5'];
+describe('a voice pack', () => {
+  const lesson = lessonSchema.parse(inside), [first, second] = lesson.scenes[0]!.segments;
+  const pack: VoicePack = { id: 't', label: '', licence: '', source: '', files: { [first!.id]: { src: 'voice/a.mp3', seconds: 9 } } };
+  it('is laid under the lines without touching the words', () => {
+    const with_ = applyPack(lesson, pack);
+    expect(with_.scenes[0]!.segments[0]).toMatchObject({ text: first!.text, start: 0, end: 9.6 });
+    expect(with_.scenes[0]!.segments[0]!.audio).toMatch(/voice\/a\.mp3$/);
+    expect(with_.scenes[0]!.segments[1]!.start).toBe(9.6);
+    expect(with_.scenes[0]!.segments[1]!.audio).toBe(second!.audio);
+    expect(lessonSchema.safeParse(with_).success).toBe(true);
+  });
+  it('changes nothing when it is empty', () => { expect(applyPack(lesson, { ...pack, files: {} })).toBe(lesson); });
+});
+
+describe('help and calm', () => {
+  it('knows when the listening line is open, in Bangladesh time', () => {
+    const at = (h: number) => talkOpen(new Date(Date.UTC(2026, 11, 22, h)));
+    expect([at(8), at(9), at(20), at(21)]).toEqual([false, true, true, false]);
+  });
+  it('shows the right Bangla date', () => {
+    expect(banglaDate(new Date(2027, 3, 14))).toMatchObject({ day: 1, month: 'বৈশাখ', year: 1434 });
+    expect(banglaDate(new Date(2027, 1, 21))).toMatchObject({ day: 8, month: 'ফাল্গুন', year: 1433 });
+    expect(banglaDate(new Date(2027, 3, 13))).toMatchObject({ day: 30, month: 'চৈত্র', year: 1433 });
+    expect(banglaDate(new Date(2026, 11, 16))).toMatchObject({ day: 1, month: 'পৌষ', year: 1433 });
+  });
+  it('promises no cure anywhere', () => {
+    for (const w of HARD) expect(JSON.stringify([calm, emergency, topicList])).not.toContain(w);
+  });
+});
 
 describe('catalogue', () => {
   it('has unique ids and complete sources', () => {
@@ -61,9 +115,11 @@ describe('catalogue', () => {
     for (const s of SOURCES) expect(s.url, s.id).toMatch(/^https:\/\//);
     expect(LAYERS.flatMap((l) => l.parts).sort()).toEqual(PARTS.map((p) => p.id).sort());
   });
-  it('opens only lessons that exist', () => {
-    const open = JSON.stringify(TOPICS).match(/PROTOTYPE|PUBLISHED/g) ?? [];
-    expect(open).toHaveLength(1);
+  it('opens only lessons that exist, and keeps adult ones apart', () => {
+    const open = TOPICS.filter((t) => /PROTOTYPE|PUBLISHED/.test(t.status)).map((t) => t.id);
+    for (const id of open) expect(existsSync(`src/content/lessons/${id}.json`), id).toBe(true);
+    expect(open.sort()).toEqual(['panic-attack', 'panic-inside']);
+    expect(TOPICS.filter((t) => t.adultOnly)).toHaveLength(2);
   });
   it('contains every anatomy part in all model files', () => {
     for (const tier of ['', '.lite']) for (const asset of ['brain', 'body']) {

@@ -42,7 +42,7 @@ export function App() {
       {light < 1 && <div className="dim" style={{ opacity: (1 - light) * 1.1 }} aria-hidden="true" />}
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main')?.focus(); }}>মূল অংশে যান</a>
       <header className="top">
-        {home ? <span className="brand">{site.appName}</span> : <a className="brand" href={help && arg ? '#/help' : '#/'} aria-label={help && arg ? 'সাহায্যের পাতা' : 'শুরুর পাতা'}><Icon name="back" /><span>{site.shortName}</span></a>}
+        {home ? <span className="brand">{site.appName}</span> : <a className="brand" href={help && arg ? '#/help' : '#/'} aria-label={`${site.shortName}: ${help && arg ? 'সাহায্যের পাতা' : 'শুরুর পাতা'}`}><Icon name="back" /><span>{site.shortName}</span></a>}
         <nav aria-label="দ্রুত পথ">
           <button className="icon" onClick={hide} aria-label="পাতা লুকান"><Icon name="calendar" /></button>
           {place && <button className="icon" onClick={() => updateSettings({ sound: !sound })} aria-pressed={sound} aria-label="পেছনের শব্দ"><Icon name={sound ? 'sound' : 'nosound'} /></button>}

@@ -43,7 +43,8 @@ export default {
         { text: 'কী হলো আমার?', ev: ['nhs-wales-panic'], ...inner, cue: { view: 'face', physiology: high, ease: 5, narrow: 0.2 } },
         { text: 'বুক ধড়ফড় করছে। হাত ঘামছে, ঝিনঝিন করছে।', ev: ['nhs-anxiety-fear-panic', 'nhs-wales-panic'], cue: { view: 'chest', stage: { poses: { hero: 'storm' }, mood: 0.4 } } },
         { text: 'এই কষ্ট সত্যি। রাকিব ভান করছে না।', ev: ['nhs-wales-panic', 'mccorry-2007'], cue: { view: 'face' } },
-        { text: 'প্রথমবার এমন হলে আজই ডাক্তার দেখান। বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-heart-attack', 'nhs-chest-pain', 'bd-999'], cue: { view: 'wide', overlay: 'emergency', narrow: 0 } },
+        { text: 'প্রথমবার এমন হলে আজই ডাক্তার দেখান।', ev: ['nhs-chest-pain', 'nice-cg113-public'], cue: { view: 'wide', narrow: 0 } },
+        { text: 'বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-heart-attack', 'nhs-chest-pain', 'bd-999'], cue: { overlay: 'emergency' } },
       ],
     },
     {

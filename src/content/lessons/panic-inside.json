@@ -169,23 +169,36 @@
     },
     {
      "id": "in-onset-6",
-     "text": "প্রথমবার এমন হলে আজই ডাক্তার দেখান। বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।",
+     "text": "প্রথমবার এমন হলে আজই ডাক্তার দেখান।",
      "start": 20.6,
-     "end": 32,
+     "end": 24.5,
+     "evidence": [
+      "nhs-chest-pain",
+      "nice-cg113-public"
+     ],
+     "cue": {
+      "view": "wide",
+      "narrow": 0
+     },
+     "audio": null
+    },
+    {
+     "id": "in-onset-7",
+     "text": "বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।",
+     "start": 24.5,
+     "end": 32.9,
      "evidence": [
       "nhs-heart-attack",
       "nhs-chest-pain",
       "bd-999"
      ],
      "cue": {
-      "view": "wide",
-      "overlay": "emergency",
-      "narrow": 0
+      "overlay": "emergency"
      },
      "audio": null
     }
    ],
-   "duration": 32
+   "duration": 32.9
   },
   {
    "id": "in-body",
@@ -2225,5 +2238,5 @@
    "note": "রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 254.7
+ "duration": 255.6
 }

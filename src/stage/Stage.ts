@@ -220,6 +220,8 @@ export class Stage {
     }
     const hero = b.people.get(b.place.hero)!.figure, head = this.group.localToWorld(hero.eyeAt().add(hero.root.position)), cam = d.camera;
     const depth = Math.max(0.2, -head.applyMatrix4(cam.matrixWorldInverse).z), tall = cam.aspect < 1, view = 2 * Math.tan((cam.fov * Math.PI) / 360) * depth;
+    // Words start below the buttons and the note at the top of the screen.
+    const v = cam.view?.enabled ? cam.view : null, high = v ? Math.min(0.62, 1 - (2 * (v.offsetY + 116)) / v.fullHeight) : tall ? 0.6 : 0.62;
     for (const th of this.thoughts) {
       const i = s.thoughts.indexOf(th.text);
       th.now = k(th.now, i >= 0 ? 1 : 0, 2.2);
@@ -230,7 +232,7 @@ export class Stage {
       const slot = th.sprite.userData.slot as number, side = slot % 2 ? 1 : -1, sway = Math.sin(t * 0.7 + slot * 2);
       const ratio = th.sprite.userData.ratio as number, h = Math.min(view * (tall ? 0.056 : 0.1), (view * cam.aspect * 0.86) / ratio);
       const edge = 0.95 - (h * ratio) / (view * cam.aspect);
-      const x = THREE.MathUtils.clamp(side * (tall ? 0.5 : 0.62) + sway * 0.03, -edge, edge), y = (tall ? 0.6 : 0.62) - slot * (tall ? 0.15 : 0.24) + Math.sin(t * 1.1 + slot) * 0.015;
+      const x = THREE.MathUtils.clamp(side * (tall ? 0.5 : 0.62) + sway * 0.03, -edge, edge), y = high - slot * (tall ? 0.15 : 0.24) + Math.sin(t * 1.1 + slot) * 0.015;
       this.group.worldToLocal(th.sprite.position.set((x * view * cam.aspect) / 2, (y * view) / 2, -depth).applyMatrix4(cam.matrixWorld));
       const size = (h / STAGE_SCALE) * (0.94 + 0.06 * d.beat);
       th.sprite.scale.set(size * ratio, size, 1);
