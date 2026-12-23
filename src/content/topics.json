@@ -271,12 +271,19 @@
   "group": "work"
  },
  {
-  "id": "t14",
+  "id": "child-fear",
   "title": "ছোটদের ভয় ও রাগ",
-  "line": "",
+  "line": "টুনির ঘরে ছায়া",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "cf-torch-1",
+  "beside": "cf-torch",
+  "group": "young",
+  "feels": [
+   "অন্ধকারে ভয় পায়",
+   "রেগে গিয়ে কাঁদে",
+   "ভয়ে পেট ব্যথা করে"
+  ]
  },
  {
   "id": "t15",

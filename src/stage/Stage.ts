@@ -4,6 +4,7 @@ import { Figure } from './Figure';
 import { facePictures, type FacePictures } from './surface';
 import { partLeaves, placeUniforms } from './kit';
 import { PLACES } from './places';
+import { BORROWED } from './young';
 import type { PlaceId } from './places/ids';
 import { EMPTY_STAGE, type StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
@@ -19,7 +20,7 @@ export const STAGE_SCALE = 1.066;
 /** Marks that sit on the shell of a room and move with it. */
 const WALLS = new Set(['door', 'window', 'fan']);
 /** Things that show it themselves when they are named: water boils over, a leaf falls. */
-const OWN = new Set(['pot', 'leaf', 'weight', 'mind', 'body', 'curtain']);
+const OWN = new Set(['pot', 'leaf', 'weight', 'mind', 'body', 'curtain', 'bird', 'cloud', 'ember', 'bell']);
 /** Turns a standing body onto its back, head away from the front. */
 export const LAID = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const damp = THREE.MathUtils.damp;
@@ -75,8 +76,8 @@ export class Stage {
       const cast = place.cast.filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null).map((c) => ({ ...c, who: parts[c.id] ?? c.who }));
       const people = new Map<string, { figure: Figure; spec: CastMember }>();
       await Promise.all(cast.map(async (c, i) => {
-        const g = await this.person(c.who);
-        const figure = new Figure(g, c.look ?? {}, i + 1, this.o.high, c.pose, pictures);
+        const lent = BORROWED[c.who], g = await this.person(lent?.from ?? c.who);
+        const figure = new Figure(g, { ...lent?.look, ...c.look }, i + 1, this.o.high, c.pose, pictures);
         figure.root.position.set(...c.at);
         figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
         await figure.lighten();
