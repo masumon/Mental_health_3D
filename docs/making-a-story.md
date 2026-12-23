@@ -28,7 +28,7 @@ Go inside the person with `moment('nerve-rush')` from `tools/content/body.mjs`, 
 
 Start from the topic's page in [topics](topics/README.md). Hold the result to the [quality bar](quality-bar.md).
 
-1. `src/stage/places/<place>.ts` only if no place fits; add its id in `ids.ts`, the maker in `index.ts`, its sound in `SOUND` in `LessonPage.tsx`. People already in the cast can play a part through `casting`. A new person goes in `WHO` and in `tools/people/people.mjs`.
+1. `src/stage/places/<place>.ts` only if no place fits; then one new line, just before the closing bracket, in each of `ids.ts`, `index.ts` (its import and its maker) and `sound.ts`, all in `src/stage/places/`. Never join those lists into one long line: two branches then clash, and a clash there stopped the build once. People already in the cast can play a part through `casting`. A new person goes in `WHO` and in `tools/people/people.mjs`.
 2. `tools/content/<id>.source.mjs`, then `npm run content`. Read `tension.source.mjs` and `sleep-paralysis.source.mjs` first.
 3. `tools/content/<id>.meta.json`: `names` (who is who, for the review file) and `noFact` (ids of lines that state no fact and so have no source).
 4. `src/content/evidence.json` (add your sources at the end), `src/content/topics.json` (a ready topic carries the lesson id, `PROTOTYPE`, a `still`, and `feels`: two or three things people say when it hurts, without the name of the condition), questions for the expert at the end of `tools/review/questions.json`, one browser suite in `tests/e2e/stories/<id>.mjs` (below). Tests, stills and the review file find the story by themselves.
@@ -62,7 +62,7 @@ A lesson marked `sensitive` also goes into `never` in `src/content/family.json`.
 
 ### Names already used
 
-One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul.
+One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi.
 
 ## The places
 
