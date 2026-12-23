@@ -23,6 +23,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
+| `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

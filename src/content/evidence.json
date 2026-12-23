@@ -2281,6 +2281,147 @@
    "reviewed": "2026-12-15",
    "supports": "দেরি না করে আগে সাহায্য নিলে সত্যিকার তফাত হতে পারে; ডাক্তার, শিশু মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞের কাছে পাঠানোর কথা বলা",
    "limits": "শিশুর বেড়ে ওঠা নিয়ে লেখা, শুধু ভয় নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
+   "id": "nhs-memory",
+   "org": "NHS",
+   "title": "Memory loss (amnesia)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/memory-loss-amnesia/",
+   "reviewed": "2023-10-09",
+   "supports": "দুশ্চিন্তা, মন খারাপ ও ঘুমের সমস্যা ভুলে যাওয়ার সাধারণ ও চিকিৎসাযোগ্য কারণ; রোজকার জীবনে বাধা হলে ডাক্তার; নিজে রোগের নাম না দেওয়া; সঙ্গে কাউকে নেওয়া",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "nia-depression",
+   "org": "NIA",
+   "title": "Depression and Older Adults",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/mental-and-emotional-health/depression-and-older-adults",
+   "reviewed": "2025-02-05",
+   "supports": "মন খারাপের রোগ বার্ধক্যের স্বাভাবিক অংশ নয়; কারও মূল লক্ষণ দুঃখ নয়, অনাগ্রহ, খিটখিটে ভাব বা শরীরের কষ্ট; খাওয়া কমা; চিকিৎসায় বেশির ভাগ মানুষ ভালো বোধ করেন; দুই সপ্তাহের বেশি হলে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "who-older",
+   "org": "WHO",
+   "title": "Mental health of older adults",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-of-older-adults",
+   "reviewed": "2026-07-20",
+   "supports": "একা থাকা ও একা লাগা প্রায় চারভাগের একভাগ বয়স্ক মানুষকে ছোঁয়; প্রিয়জন হারানো, আয় ও কাজের উদ্দেশ্য কমা; অর্থপূর্ণ সামাজিক কাজে মন ভালো হয়; যত্নকারীরও সহায়তা দরকার",
+   "limits": "সারা বিশ্বের গড় কথা, বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "nhsw-confusion",
+   "org": "NHS 111 Wales",
+   "title": "Confusion (delirium)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/confusion(delirium)/",
+   "reviewed": "2025-10-02",
+   "supports": "হঠাৎ বিভ্রান্তি জরুরি অবস্থা, পাশে থাকা ও হাসপাতাল; কারণ সংক্রমণ, স্ট্রোক, রক্তে চিনি কমা, মাথায় আঘাত, ওষুধ; ধীরে ধীরে ভুলে যাওয়ায় ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "nia-connect",
+   "org": "NIA",
+   "title": "Loneliness and Social Isolation: Tips for Staying Connected",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/loneliness-and-social-isolation/loneliness-and-social-isolation-tips-staying-connected",
+   "reviewed": "2024-07-11",
+   "supports": "একা থাকা, কান বা চোখের সমস্যা, আপনজনের মৃত্যু ঝুঁকি বাড়ায়; কম শুনলে মানুষ সরে যান; রোজ যোগাযোগের সময় ঠিক করা, অন্যকে সাহায্য, একসঙ্গে ব্যায়াম; কানে কম শুনলে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "nia-forget",
+   "org": "NIA",
+   "title": "Memory Problems, Forgetfulness, and Aging",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/memory-problems-forgetfulness-and-aging",
+   "reviewed": "2023-11-22",
+   "supports": "একই প্রশ্ন বারবার, চেনা জায়গায় হারানো, নিজের যত্ন না নেওয়া, কম খাওয়ায় ডাক্তার; থাইরয়েড, ভিটামিন বি১২-এর অভাব, ওষুধের পার্শ্বপ্রতিক্রিয়া চিকিৎসাযোগ্য কারণ",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "nia-signs",
+   "org": "NIA",
+   "title": "Age-Related Forgetfulness or Signs of Dementia?",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/age-related-forgetfulness-or-signs-dementia",
+   "reviewed": "2025-06-05",
+   "supports": "একবার ভুল আর বারবার ভুলের তফাত; মাসের বিল সামলাতে না পারা, বারবার ভুল সিদ্ধান্ত, তারিখ বা ঋতু হারিয়ে ফেলা",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "alz-memory",
+   "org": "Alzheimer's Society",
+   "title": "Memory loss and dementia",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/memory-loss",
+   "supports": "যে পুরোনো স্মৃতি বহুবার বলা হয়েছে, সেটা নতুনটার চেয়ে শক্ত; ঘটনার খুঁটিনাটি ভুলে গেলেও ভালো লাগাটা থাকতে পারে",
+   "limits": "ডিমেনশিয়া নিয়ে লেখা; গল্পের মানুষটির ডিমেনশিয়া আছে, এমন বলা হয়নি"
+  },
+  {
+   "id": "alz-talk",
+   "org": "Alzheimer's Society",
+   "title": "Language and dementia: what not to say",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/blog/language-dementia-what-not-to-say",
+   "reviewed": "2026-04-10",
+   "supports": "পরীক্ষা নেওয়ার মতো প্রশ্ন না করা; \"এইমাত্র বললাম\" বলে লাভ হয় না; বারবার প্রশ্নের শান্ত উত্তর",
+   "limits": "ডিমেনশিয়া নিয়ে লেখা পরামর্শ, গবেষণা নয়"
+  },
+  {
+   "id": "nhs-dementia-talk",
+   "org": "NHS",
+   "title": "Communicating with someone with dementia",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/dementia/living-with-dementia/communication/",
+   "reviewed": "2023-02-13",
+   "supports": "ধীরে, পরিষ্কার, ছোট বাক্য; উত্তরের সময় দেওয়া; আলাপে টেনে নেওয়া; নিজের বিষয়ে নিজেকে কথা বলতে দেওয়া",
+   "limits": "ডিমেনশিয়া নিয়ে লেখা; পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nia-care",
+   "org": "NIA",
+   "title": "Taking Care of Yourself: Tips for Caregivers",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/caregiving/taking-care-yourself-tips-caregivers",
+   "reviewed": "2023-10-12",
+   "supports": "যত্নকারীর বিরতি দরকার; অন্য আত্মীয় কিছু সময় দায়িত্ব নিতে পারেন; সাহায্য চাওয়া; নিজের শরীরের যত্ন",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "openstax-memory",
+   "org": "OpenStax",
+   "title": "Psychology 8.2, Parts of the Brain Involved with Memory",
+   "year": "2014",
+   "kind": "textbook",
+   "url": "https://openstax.org/books/psychology/pages/8-2-parts-of-the-brain-involved-with-memory",
+   "supports": "নতুন স্মৃতি গড়তে হিপোক্যাম্পাস লাগে; তা হারানো মানুষেরও পুরোনো স্মৃতি থাকতে পারে; স্মৃতিতে মস্তিষ্কের অনেক জায়গা কাজ করে",
+   "limits": "সাধারণ পাঠ্যবই"
+  },
+  {
+   "id": "nhsinform-falls",
+   "org": "NHS inform (Scotland)",
+   "title": "Prevent falls by identifying hazards at home",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhsinform.scot/healthy-living/preventing-falls/home-safety/prevent-falls-by-identifying-hazards-at-home/",
+   "reviewed": "2023-03-14",
+   "supports": "মেঝে ও সিঁড়ি খালি রাখা, ভালো আলো, ভেজা মেঝে মুছে ফেলা, আলগা পাটি সরানো",
+   "limits": "ঘরের ভেতরের কথা লেখা; উঠানের পথে একই নিয়ম ধরা হয়েছে"
   }
  ]
 }
