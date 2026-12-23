@@ -165,6 +165,12 @@
       "taken": "শুধু বদমেজাজ নয়",
       "still": "an-pot-2",
       "evidence": ["nhs-anger", "mind-anger"]
+    },
+    "body-pain": {
+      "sees": ["রিপোর্ট ভালো, তবু রোজ শরীরে কষ্ট", "বারবার নতুন ডাক্তার খোঁজে"],
+      "taken": "বানানো কথা নয়",
+      "still": "bp-onset-4",
+      "evidence": ["nhs-mus", "lowe-2024"]
     }
   }
 }
