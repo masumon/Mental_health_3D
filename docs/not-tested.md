@@ -54,3 +54,4 @@ When something passes, write the date, device and commit beside it. When it fail
 | 2026-12-23 | `low-mood` | types, unit tests, build | its browser suite `low-mood`, sound, a phone |
 | 2026-12-23 | `ocd` | types, unit tests, build | its browser suite `ocd`, sound, a phone; the lines on prayer and faith by a religious scholar |
 | 2026-12-23 | `after-trauma` | read only, not run | its browser suite `after-trauma`, sound, a phone; its 47 still pictures; hearing by someone who has lived through a crash |
+| 2026-12-23 | `children-away` | read only, not run | its browser suite `children-away`, sound, a phone; its 49 still pictures; the medical lines by a gynaecologist |
