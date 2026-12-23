@@ -106,8 +106,9 @@ export default {
         { text: 'দুই পক্ষ সামলাব কীভাবে?', ev: [], voice: 'inner', who: 'mate', cue: { view: 'mate', stage: { thoughts: [], mood: 0.1, glow: ['doorway'] } } },
         { text: 'আরিফও একা ভাবে। পুরুষ বলে কাউকে বলে না।', ev: [], cue: { view: 'mate' } },
         { text: 'শাশুড়িও একদিন এই দরজা দিয়ে নতুন বউ হয়ে ঢুকেছিলেন।', ev: [], cue: { view: 'eyes', ease: 6, stage: { mood: 0, glow: ['doorway'] } } },
+        { text: 'এই রান্নাঘরে এখন আমি কে?', ev: [], voice: 'inner', who: 'saas', cue: { view: 'saas', stage: { glow: [], poses: { saas: 'gaze' } } } },
       ],
-      note: 'তিনজনের কষ্ট তিন রকম। কথা না হলে কেউ কারওটা দেখে না।',
+      note: 'তিনজনের কষ্ট তিন রকম। কথা না হলে কেউ কারওটা দেখে না। শাশুড়ির শেষ ভাবনাটা তানিয়ার রাতের ভাবনারই আরেক পিঠ।',
     },
     {
       id: 'fy-belief', title: 'মেয়েদের এমন সইতে হয়?', beat: 'belief', lens: 'outside', setting: 'rural',
