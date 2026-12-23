@@ -18,6 +18,10 @@ Each one can be reversed; the last column says what that costs.
 | 12 | "I want to die" is a help page, never a story | A lesson on it | Someone in that moment needs a person, not a plot | none |
 | 13 | Zero cost: free assets, tools and hosting; the APK by direct link | Paid voices, store listing, asset packs | The owner's rule | the owner decides |
 | 14 | Calm parts at about 70 words a minute, pauses counted, in one file | A speed set in each lesson | The owner chose the pace by ear; `src/narration/pace.ts` keeps it for any voice | low |
+| 15 | People enter by the body or by a feeling, not by the name of an illness | A list of topics on the home page | Item 49: most do not know the name, and many cannot read it. The list is one touch away | low |
+| 16 | "বড় ও সহজ" is one switch for text, buttons and reading aloud | A separate mode or app for older people | One app for everyone; one touch is easier than five settings | low |
+| 17 | The family card is not offered in sensitive stories | Offering it everywhere | At home the reader may be the danger | keep |
+| 18 | The answer at the door for adults is never stored | Remembering it | Others open the same phone. It cannot be checked, so nothing that depends on the age being true stands behind it | low |
 
 ## How the engine was chosen
 

@@ -18,7 +18,7 @@ export function CalmPage() {
   useEffect(() => { say([{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }], {}, 'calm'); return hush; }, [step]);
   return (
     <main className="calm" tabIndex={-1} data-step={step.id}>
-      {step.kind === 'breath' ? <Breath text={step.text} more={step.more} /> : (
+      {step.kind === 'breath' ? <Breath text={step.text} more={step.more} onSkip={() => setI(i + 1)} /> : (
         <div className="say rise" key={step.id} aria-live="polite"><h1>{step.text}</h1><p>{step.more}</p></div>
       )}
       <div className="acts">
@@ -43,19 +43,23 @@ export function CalmPage() {
 
 /** Spoken for the first breaths, then left to the flower. */
 const VOICED = 3;
-function Breath({ text, more }: { text: string; more: string }) {
-  const { pace } = useSettings();
+function Breath({ text, more, onSkip }: { text: string; more: string; onSkip: () => void }) {
+  const { pace, buzz } = useSettings();
   const [run, setRun] = useState(false);
   const [phase, setPhase] = useState<'in' | 'out'>('out');
   const count = useRef(0);
   const cue = (inward: boolean) => { if (count.current++ < VOICED * 2) say([{ id: inward ? 'breath-in' : 'breath-out', text: inward ? 'হালকা করে নিন' : 'ধীরে ছাড়ুন' }], {}, 'calm'); };
+  /** One long touch for in, two short ones for out, so that the rhythm needs neither eyes nor ears. */
+  const feel = useRef(buzz);
+  feel.current = buzz;
+  const touch = (inward: boolean) => { if (feel.current && 'vibrate' in navigator) navigator.vibrate(inward ? 140 : [50, 110, 50]); };
   useEffect(() => {
     if (!run) { setGuide(null); return; }
     count.current = 0;
     if (pace === 0) return;
     let up = true, t = 0;
     // Breathing out takes a little longer than breathing in.
-    const turn = () => { const s = up ? pace : pace * 1.35; setPhase(up ? 'in' : 'out'); setGuide({ to: up ? 1 : 0.12, seconds: s }); cue(up); up = !up; t = window.setTimeout(turn, s * 1000); };
+    const turn = () => { const s = up ? pace : pace * 1.35; setPhase(up ? 'in' : 'out'); setGuide({ to: up ? 1 : 0.12, seconds: s }); cue(up); touch(up); up = !up; t = window.setTimeout(turn, s * 1000); };
     turn();
     return () => clearTimeout(t);
   }, [run, pace]);
@@ -69,8 +73,9 @@ function Breath({ text, more }: { text: string; more: string }) {
       <div className="row">
         {run && pace === 0 && <button className="btn" onClick={own}>{phase === 'in' ? 'এখন ছাড়ছি' : 'এখন নিচ্ছি'}</button>}
         <button className={run ? 'btn glass' : 'btn'} onClick={() => { hush(); setPhase('out'); setRun(!run); }}>{run ? 'থামান' : 'ছন্দ চালান'}</button>
+        {!run && <button className="btn glass" onClick={onSkip}>এই ধাপ বাদ</button>}
       </div>
-      {!run && (
+      {run && (
         <fieldset className="seg"><legend className="sr">শ্বাসের গতি</legend>
           {PACES.map((p) => <label key={p.value}><input type="radio" name="pace" checked={pace === p.value} onChange={() => updateSettings({ pace: p.value })} /><span>{p.label}</span></label>)}
         </fieldset>
