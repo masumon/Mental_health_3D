@@ -51,6 +51,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `food-and-body` | yes, by `feels` | part | yes | yes | now yes (pebbles into the clay bowl, by touch), family yes, when yes, where yes |
 | `adhd` | yes, by `feels` | part | yes | yes | now yes (window, one line, sand clock, a small job, by touch), school yes, when yes, where yes |
 | `child-away` | yes, by `feels` | yes, slow breaths that still the quilt | yes, brain, throat, belly and sleep, then the calming nerve | yes | now yes, family yes (those a child lives with), when yes, where yes |
+| `attraction` | yes (`feels`) | yes, path of light | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -117,6 +118,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `food-and-body` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `adhd` | y | y | y | y | y | y | p | y | p | y | y | y | y | y |
 | `child-away` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `attraction` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

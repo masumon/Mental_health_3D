@@ -13,7 +13,7 @@
   "T10": {"state": "done", "in_app": ["childless"]},
   "T11": {"state": "done", "in_app": ["men"]},
   "T12": {"state": "building", "branch": "`story/marriage-health`: code written, not run yet", "in_app": ["marriage-health"]},
-  "T13": {"state": "building", "branch": "a story/ branch, by story builder 5"},
+  "T13": {"state": "done", "in_app": ["attraction"]},
   "T14": {"state": "done", "in_app": ["child-fear"]},
   "T15": {"state": "building", "branch": "a story/ branch, by story builder 6"},
   "T16": {"state": "done", "in_app": ["exam-bullying"]},

@@ -40,6 +40,7 @@ import { khata } from './khat';
 import { khola } from './dokan';
 import { kol } from './kol';
 import { kone } from './kone';
+import { korridor } from './poth';
 import { maaghor } from './chula';
 import { maath } from './maath';
 import { meje } from './meje';
@@ -51,6 +52,7 @@ import { nishi } from './baranda';
 import { nishut } from './heshel';
 import { phatok } from './karkhana';
 import { porar } from './porar';
+import { poth } from './poth';
 import { raat } from './uthan';
 import { ranna } from './ranna';
 import { rodela } from './ghupchi';
@@ -141,4 +143,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   thala,
   meje,
   hostel,
+  korridor,
+  poth,
 };
