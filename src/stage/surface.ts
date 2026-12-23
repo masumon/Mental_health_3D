@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { NOISE, noiseTexture } from './noise';
 
 /** What the build notes about a person's face, kept on the skin material. */
 export interface FaceNotes { brow: [number, number, number]; thick: number; age: number; lip: number; }
@@ -26,8 +27,8 @@ export async function facePictures(base: string): Promise<FacePictures> {
   return { face: t, eye: e };
 }
 
-const ROUGH: Record<string, { roughness: number; sheen?: number }> = {
-  skin: { roughness: 0.62 }, cloth: { roughness: 0.92, sheen: 0.35 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88, sheen: 0.4 }, wrap: { roughness: 0.7, sheen: 0.3 }, hair: { roughness: 0.6 }, lash: { roughness: 0.7 }, eye: { roughness: 0.2 },
+const ROUGH: Record<string, { roughness: number }> = {
+  skin: { roughness: 0.62 }, cloth: { roughness: 0.92 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88 }, wrap: { roughness: 0.7 }, hair: { roughness: 0.6 }, lash: { roughness: 0.7 }, eye: { roughness: 0.2 },
 };
 
 const HEAD = /* glsl */ `
@@ -57,13 +58,11 @@ vec3 bump(vec3 p, vec3 n, float h) {
   if (size < 1e-9 || !(steep < 1e6)) return n;
   return normalize(size * n - g * min(1., size * .8 / max(steep, 1e-9)));
 }`;
-const CLOTH_HEAD = /* glsl */ `
+const CLOTH_HEAD = /* glsl */ `${NOISE}
 uniform vec3 uBand, uExtra;
 uniform vec4 uCut; // kind of cloth, width of the border, buttons down the front, pocket
 varying vec2 vTrim;
 float seen, crease;
-float h2(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
-float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + 1.), f.x), f.y); }
 /** 1 inside a line of half width w around 0. */
 float ln(float d, float w, float a) { return 1. - smoothstep(w - a, w + a, abs(d)); }
 /** Lines repeated every p metres. */
@@ -186,14 +185,16 @@ export interface PersonUniforms { uXray: { value: number }; uFade: { value: numb
 
 export function surface(part: string, high: boolean, notes: Partial<FaceNotes & ClothNotes>, pictures: FacePictures, shared: PersonUniforms): THREE.MeshStandardMaterial {
   const s = ROUGH[part] ?? { roughness: 0.9 };
-  const mat = high && s.sheen ? new THREE.MeshPhysicalMaterial({ sheen: s.sheen, sheenRoughness: 0.7 }) : new THREE.MeshStandardMaterial();
+  const mat = new THREE.MeshStandardMaterial();
+  // One shader serves the solid and the see-through person, so that looking inside never waits for a compiler.
+  mat.blending = THREE.NoBlending; mat.forceSinglePass = true;
   mat.roughness = s.roughness;
   mat.vertexColors = true;
   const kind = part === 'lash' ? 'hair' : part === 'skin' || part === 'hair' || part === 'eye' ? part : notes.kind ? 'cloth' : 'flat';
   if (kind === 'eye') mat.map = pictures.eye;
   // Single hairs are drawn as part of a pixel; the picture itself stays opaque behind them.
   if (kind === 'hair' && high) { mat.alphaToCoverage = true; mat.blending = THREE.CustomBlending; mat.blendSrc = THREE.OneFactor; mat.blendDst = THREE.ZeroFactor; mat.blendSrcAlpha = mat.blendDstAlpha = THREE.OneFactor; mat.blendEquationAlpha = THREE.MaxEquation; }
-  const own = kind === 'skin' ? { uFace: { value: pictures.face }, uBrow: { value: new THREE.Color(...(notes.brow ?? [0.01, 0.008, 0.006])) }, uTraits: { value: new THREE.Vector3(((notes.thick ?? 1) - 0.8) / 0.7, notes.age ?? 0, notes.lip ?? 0.6) } } : kind === 'cloth' ? { uBand: { value: new THREE.Color(...(notes.band ?? [0.5, 0.5, 0.5])) }, uExtra: { value: new THREE.Color(...(notes.extra ?? [0.5, 0.5, 0.5])) }, uCut: { value: new THREE.Vector4(KINDS.indexOf(notes.kind!), notes.wide ?? 0, notes.front ?? 0, notes.pocket ?? 0) } } : {};
+  const own = kind === 'skin' ? { uFace: { value: pictures.face }, uBrow: { value: new THREE.Color(...(notes.brow ?? [0.01, 0.008, 0.006])) }, uTraits: { value: new THREE.Vector3(((notes.thick ?? 1) - 0.8) / 0.7, notes.age ?? 0, notes.lip ?? 0.6) } } : kind === 'cloth' ? { uNoise: { value: noiseTexture() }, uBand: { value: new THREE.Color(...(notes.band ?? [0.5, 0.5, 0.5])) }, uExtra: { value: new THREE.Color(...(notes.extra ?? [0.5, 0.5, 0.5])) }, uCut: { value: new THREE.Vector4(KINDS.indexOf(notes.kind!), notes.wide ?? 0, notes.front ?? 0, notes.pocket ?? 0) } } : {};
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, shared, own);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec2 vPart;${kind === 'cloth' ? '\nattribute vec2 uv1; varying vec2 vTrim;' : ''}`).replace('#include <begin_vertex>', `#include <begin_vertex>\nvPart = uv;${kind === 'cloth' ? ' vTrim = uv1;' : ''}`);
@@ -210,6 +211,6 @@ export function surface(part: string, high: boolean, notes: Partial<FaceNotes & 
     f = f.replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;').replace('#include <color_fragment>', 'diffuseColor.rgb *= clamp(vTone, 0., 1.);');
     sh.fragmentShader = f.replace('#include <opaque_fragment>', `${kind === 'hair' || kind === 'skin' ? SPARK : ''}${kind === 'hair' ? HAIR_TAIL : kind === 'eye' ? EYE_TAIL : kind === 'cloth' ? CLOTH_TAIL : ''}${TAIL}`);
   };
-  mat.customProgramCacheKey = () => `person-${kind}-${high}-${!!s.sheen}`;
+  mat.customProgramCacheKey = () => `person-${kind}-${high}`;
   return mat;
 }

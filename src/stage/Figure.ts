@@ -167,6 +167,14 @@ export class Figure {
     o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir));
   }
 
+  /** Puts on the look of the inner view for a moment, so that its shaders exist before they are needed; null puts back what was. */
+  preview(inside: boolean | null) {
+    if (inside !== null) { this.kept ??= this.xray; this.xray = inside ? 1 : 0; }
+    else if (this.kept !== null) { this.xray = this.kept; this.kept = null; }
+    this.shade();
+  }
+  private kept: number | null = null;
+
   private shade() {
     this.uniforms.uXray.value = this.xray;
     this.uniforms.uDrain.value = this.drain;
@@ -176,7 +184,7 @@ export class Figure {
     const through = this.xray > 0 || this.fadeNow > 0.01;
     for (const m of this.meshes) {
       const mat = m.material as THREE.MeshStandardMaterial;
-      if (mat.transparent !== through) { mat.transparent = through; if (mat.blendEquationAlpha !== null) { mat.alphaToCoverage = !through; mat.blending = through ? THREE.NormalBlending : THREE.CustomBlending; } mat.needsUpdate = true; }
+      if (mat.transparent !== through) { mat.transparent = through; const hair = mat.blendEquationAlpha !== null; mat.blending = through ? THREE.NormalBlending : hair ? THREE.CustomBlending : THREE.NoBlending; if (hair) { mat.alphaToCoverage = !through; mat.needsUpdate = true; } }
       mat.depthWrite = this.xray < 0.5 && this.fadeNow < 0.6;
       m.renderOrder = through ? 14 : 0;
       m.castShadow = this.xray < 0.5 && mat.roughness > 0.2;
