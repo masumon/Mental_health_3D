@@ -1461,6 +1461,134 @@
    "reviewed": "2023-07-05",
    "supports": "কয়েক দিন নয়, সপ্তাহ বা মাস ধরে মন খারাপ; এটা দুর্বলতার চিহ্ন নয়; দেরি না করে ডাক্তার; কথা বলে চিকিৎসা, জীবনযাপনের বদল, ওষুধ",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nida-treatment",
+   "org": "NIDA",
+   "title": "Drugs, Brains, and Behavior: Treatment and Recovery",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery",
+   "supports": "আসক্তির চিকিৎসা আছে, এটা নিয়ন্ত্রণে রাখার পথ, একবারে সারিয়ে দেওয়া নয়; আবার শুরু হওয়া মানে চিকিৎসা ব্যর্থ নয়, ডাক্তারের সঙ্গে চিকিৎসা বদলানো; ছাড়ার পর আগের মাত্রায় ফিরলে প্রাণের ঝুঁকি; শুধু শরীর থেকে বের করা যথেষ্ট নয়; অস্থিরতা, ঘুমহীনতা, মনমরা, উদ্বেগ",
+   "limits": "যুক্তরাষ্ট্রের গবেষণা থেকে লেখা"
+  },
+  {
+   "id": "nida-brain",
+   "org": "NIDA",
+   "title": "Drugs, Brains, and Behavior: Drugs and the Brain",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/drugs-brain",
+   "supports": "আনন্দ ও অভ্যাসের পথ বদলে যায়, অন্য কিছুতে আনন্দ কমে; অ্যামিগডালার আশপাশের চাপের জায়গা সংবেদনশীল হয়; সামনের অংশ চিন্তা, সিদ্ধান্ত ও নিজেকে থামানোর কাজ করে",
+   "limits": "সরল করা ব্যাখ্যা; নেশাভেদে বদল আলাদা",
+   "reviewed": "2026-03-09"
+  },
+  {
+   "id": "nida-misuse",
+   "org": "NIDA",
+   "title": "Drugs, Brains, and Behavior: Drug Misuse and Addiction",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/drug-misuse-addiction",
+   "supports": "মানুষ কেন শুরু করে: ভালো লাগা, কষ্ট কমানো, কৌতূহল, সঙ্গীদের চাপ; শুরুর সিদ্ধান্ত ইচ্ছায় হলেও পরে নিজেকে থামানোর ক্ষমতা কমে; গুরুতর, ঠেকানো যায়, চিকিৎসা করা যায়",
+   "limits": "যুক্তরাষ্ট্রের গবেষণা থেকে লেখা",
+   "reviewed": "2026-03-09"
+  },
+  {
+   "id": "nhs-drug-help",
+   "org": "NHS",
+   "title": "Drug addiction: getting help",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/live-well/addiction-support/drug-addiction-getting-help/",
+   "supports": "সাধারণ ডাক্তার শুরু করার ভালো জায়গা; কথার চিকিৎসা, ওষুধ, সাহায্য নিয়ে ছাড়া",
+   "limits": "যুক্তরাজ্যের সেবার কথা; বাংলাদেশের ব্যবস্থা আলাদা",
+   "reviewed": "2023-02-13"
+  },
+  {
+   "id": "nhs-drug-families",
+   "org": "NHS",
+   "title": "Advice for families of people who use drugs",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/live-well/healthy-body/advice-for-the-families-of-drug-users/",
+   "supports": "পরিবার প্রায়ই চিকিৎসায় বড় ভূমিকা রাখে; পরিবারের নিজের জন্য সাহায্য নেওয়াও দরকার",
+   "limits": "যুক্তরাজ্যের পরামর্শ",
+   "reviewed": "2023-02-13"
+  },
+  {
+   "id": "adfam-enabling",
+   "org": "Adfam",
+   "title": "Avoiding enabling",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://adfam.org.uk/help-for-families/you-and-your-loved-one/avoiding-enabling",
+   "supports": "টাকা দিয়ে বা বারবার বাঁচিয়ে দিয়ে পরিবার না বুঝেই নেশা চলতে দিতে পারে; সীমা ঠিক করা কঠিন",
+   "limits": "যুক্তরাজ্যের পরিবার-সহায়তা সংস্থার পরামর্শ; পাতায় তারিখ নেই, সালটা দেখার সাল; মারধরের ভয় নিয়ে কিছু নেই"
+  },
+  {
+   "id": "nhs-alcohol-2026",
+   "org": "NHS",
+   "title": "Alcohol misuse",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/alcohol-misuse/",
+   "supports": "নির্ভরতা হয়ে গেলে হঠাৎ থামানো খুব বিপজ্জনক; ঘাম, কাঁপুনি, ঘুমের কষ্ট, দ্রুত হৃৎস্পন্দন, খিঁচুনি; আগে চিকিৎসকের সাহায্য",
+   "limits": "শুধু মদের কথা; সব নেশায় একই লক্ষণ হয় না",
+   "reviewed": "2026-04-24"
+  },
+  {
+   "id": "frank-emergency",
+   "org": "FRANK",
+   "title": "What to do in an emergency",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.talktofrank.com/get-help/what-to-do-in-an-emergency",
+   "supports": "সাড়া না দিলে, খিঁচুনি, শ্বাসের কষ্ট বা ঠোঁট নীল হলে জরুরি নম্বর; পাশে থাকা; শ্বাস চললে কাত করে শোয়ানো; কী হয়েছে সত্যি বলা",
+   "limits": "যুক্তরাজ্যের পাতা; পাতায় তারিখ নেই, সালটা দেখার সাল"
+  },
+  {
+   "id": "who-compulsory-2020",
+   "org": "WHO ও জাতিসংঘের অন্য সংস্থা",
+   "title": "Compulsory drug detention and rehabilitation centres: joint statement",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.who.int/news/item/01-06-2020-compulsory-drug-detention-and-rehabilitation-centres",
+   "supports": "জোর করে আটকে রাখার কেন্দ্রে উপকারের প্রমাণ নেই; নিজের ইচ্ছায়, মানুষের কাছাকাছি সেবা",
+   "limits": "এশিয়া ও প্রশান্ত মহাসাগরীয় অঞ্চলের জোর করে আটকে রাখা কেন্দ্র নিয়ে বিবৃতি",
+   "reviewed": "2020-06-01"
+  },
+  {
+   "id": "maehira-2013",
+   "org": "Maehira Y et al. Harm Reduct J 10:14",
+   "title": "Factors associated with relapse into drug use among male and female attendees of a three-month drug detoxification-rehabilitation programme in Dhaka, Bangladesh",
+   "year": "2013",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3846454",
+   "supports": "ঢাকায় অনেকের দুই মাসের মধ্যে আবার শুরু হয়; একা থাকা ঝুঁকি বাড়ায়; সঙ্গী ও পরিবারের সমস্যা বড় কারণ",
+   "limits": "একটি কর্মসূচির মানুষ; সবার হার নয়"
+  },
+  {
+   "id": "dailystar-rehab-2020",
+   "org": "The Daily Star",
+   "title": "Rehabs need revamps",
+   "year": "2020",
+   "kind": "reference",
+   "url": "https://www.thedailystar.net/frontpage/news/rehabs-need-revamps-1998365",
+   "supports": "অনেক কেন্দ্রের লাইসেন্স ছিল না, মারধরের অভিযোগ; লাইসেন্সে মনোরোগ চিকিৎসক ও কাউন্সেলর লাগে",
+   "limits": "সংবাদ প্রতিবেদন, ২০২০ সালের; নিয়ম বদলেছে কি না দেখতে হবে",
+   "reviewed": "2020-11-20"
+  },
+  {
+   "id": "prothomalo-dnc-2025",
+   "org": "প্রথম আলো",
+   "title": "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তরের জরিপের খবর",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://www.prothomalo.com/bangladesh/wvgkkx2ghe",
+   "supports": "দেশে মাদক নেন এমন মানুষ আনুমানিক ৮৩ লাখ",
+   "limits": "সংবাদ প্রতিবেদন; তখন জরিপটি প্রকাশিত হয়নি; সবাই আসক্ত, এমন নয়",
+   "reviewed": "2025-06-26"
   }
  ]
 }

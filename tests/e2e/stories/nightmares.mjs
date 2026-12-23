@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready }) => {
   // Tuli's dream is rewritten by hand: four things are touched and the endless stair gets a door.
   const p = await lesson({ id: 'nightmares', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ open, lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ LITE, open, lesson, at, btn, engine, until, step, clean, ready }) => {
   // Tania and Arif: a mother's answer is chosen, then five talks open a window in the wall between two rooms.
   const p = await lesson({ id: 'before-marriage', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

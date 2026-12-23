@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ site, START, lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ LITE, site, START, lesson, at, btn, engine, until, step, clean, ready }) => {
   // Salma's room: three signs are touched and named. Nothing of the visit stays on the phone, and another story's place is left alone.
   const kept = JSON.stringify({ lesson: 'tension', scene: 'te-knot' });
   const p = await lesson({ id: 'control-at-home', settings: { ...LITE, muted: true, speed: 1.5 }, init: `if (!sessionStorage.t) { sessionStorage.t = '1'; localStorage.setItem('mind3d.place.v1', ${JSON.stringify(kept)}); }` });

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready }) => {
   // Sohel's room by day: four things are touched and it turns into night. Then the help scene names the emergency number.
   const p = await lesson({ id: 'sleep-paralysis', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

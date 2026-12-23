@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, engine, step, clean, ready }) => {
+export default async ({ LITE, lesson, at, engine, step, clean, ready }) => {
   // Rahima's courtyard: both looks of the place load, each answer moves the scene, and a thread can be picked.
   const p = await lesson({ id: 'tension', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
