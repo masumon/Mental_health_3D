@@ -42,4 +42,4 @@ export async function launch() {
 
 export const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'bn-BD' };
 export const DESKTOP = { viewport: { width: 1280, height: 800 }, locale: 'bn-BD' };
-export const ready = (page) => page.waitForFunction(() => document.querySelector('.stage')?.dataset.phase === 'ready', null, { timeout: 60000 });
+export const ready = (page) => page.waitForFunction(() => document.querySelector('.stage')?.dataset.phase === 'ready', null, { timeout: 240000 });

@@ -83,20 +83,34 @@
   ]
  },
  {
-  "id": "t04",
+  "id": "low-mood",
   "title": "মন খারাপ থেকে বিষণ্নতা",
-  "line": "",
+  "line": "জমিলার উঠান, ইমরানের ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mind"
+  "status": "PROTOTYPE",
+  "still": "lo-onset-6",
+  "beside": "lo-beside",
+  "group": "mind",
+  "feels": [
+   "কিছুই ভালো লাগে না",
+   "শরীর খুব ভারী লাগে",
+   "কথা বলতে ইচ্ছে করে না"
+  ]
  },
  {
-  "id": "t09",
+  "id": "control-at-home",
   "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
-  "line": "",
+  "line": "সালমার ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "co-signs-1",
+  "beside": "co-door",
+  "group": "home",
+  "feels": [
+   "ঘরেই ভয় লাগে",
+   "কাউকে বলতে পারি না",
+   "পায়ের শব্দে চমকে উঠি"
+  ]
  },
  {
   "id": "before-marriage",
@@ -106,7 +120,12 @@
   "status": "PROTOTYPE",
   "still": "bm-onset-4",
   "beside": "bm-outside",
-  "group": "home", "feels": ["বিয়ের কথা উঠলে গলা শুকায়", "আমার মত কেউ জিজ্ঞেস করে না", "পারব তো, এই ভয়"]
+  "group": "home",
+  "feels": [
+   "বিয়ের কথা উঠলে গলা শুকায়",
+   "আমার মত কেউ জিজ্ঞেস করে না",
+   "পারব তো, এই ভয়"
+  ]
  },
  {
   "id": "t06",

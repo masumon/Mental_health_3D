@@ -1,33 +1,4 @@
 {
-  "names": {
-    "hero": "তানিয়া",
-    "near": "তানিয়ার মা",
-    "mate": "আরিফ",
-    "dress": "আরিফ",
-    "aunt": "খালা",
-    "doctor": "ডাক্তার"
-  },
-  "noFact": [
-    "bm-onset-1",
-    "bm-onset-2",
-    "bm-onset-3",
-    "bm-onset-4",
-    "bm-brain-1",
-    "bm-brain-2",
-    "bm-brain-6",
-    "bm-outside-1",
-    "bm-outside-2",
-    "bm-outside-3",
-    "bm-outside-4",
-    "bm-belief-1",
-    "bm-talk-1",
-    "bm-talk-2",
-    "bm-talk-3",
-    "bm-talk-4",
-    "bm-mind-1",
-    "bm-mind-3",
-    "bm-mind-4",
-    "bm-young-1",
-    "bm-close-1"
-  ]
+  "names": {"hero": "তানিয়া", "near": "তানিয়ার মা", "mate": "আরিফ", "dress": "আরিফ", "aunt": "খালা", "doctor": "ডাক্তার"},
+  "noFact": ["bm-onset-1", "bm-onset-2", "bm-onset-3", "bm-onset-4", "bm-brain-1", "bm-brain-2", "bm-brain-6", "bm-outside-1", "bm-outside-2", "bm-outside-3", "bm-outside-4", "bm-belief-1", "bm-talk-1", "bm-talk-2", "bm-talk-3", "bm-talk-4", "bm-mind-1", "bm-mind-3", "bm-mind-4", "bm-young-1", "bm-close-1"]
 }

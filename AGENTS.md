@@ -74,9 +74,9 @@ Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev
 | `npm test` | words, sources, limits, player, voice pace |
 | `npm run build` | the website in `dist/` |
 | `npm run preview` | serves `dist/` |
-| `npm run e2e` | browser tests against `dist/`; `npm run e2e -- story quiet` runs two suites |
+| `npm run e2e` | browser tests against `dist/`; `npm run e2e -- tension quiet` runs two suites |
 | `npm run content` | lessons from `tools/content/*.source.mjs` |
-| `npm run stills -- te-knot-4 te-knot-5` | pictures used when 3D cannot run; without names, all of them |
+| `npm run stills -- te-knot-4 te-knot-5` | pictures used when 3D cannot run; `--missing` draws only the new ones, no names draws all |
 | `npm run specs` | topic pages in `docs/topics` |
 
 On Windows and macOS the browser tests use the Chrome or Edge that is installed. If neither is found, set `CHROMIUM_PATH` to the browser's file. If PowerShell refuses to run `npm`, use `npm.cmd` or a Command Prompt.
@@ -113,7 +113,7 @@ More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 5. Make the place if none fits, then the script, then `npm run content`.
 6. Register the story in the places that `making-a-story.md` lists.
 7. Look at every scene on a phone-shaped and a wide window. Hold it to the [quality bar](docs/quality-bar.md).
-8. `npm run typecheck`, `npm test`, `npm run build`, `npm run stills -- <its line ids>`, `npm run e2e -- <its suite>`.
+8. `npm run typecheck`, `npm test`, `npm run build`, `npm run stills -- --missing`, `npm run e2e -- <its suite>`.
 9. Set the topic to `done`, `npm run specs`, commit, push the branch, and say what was not tested.
 
 ## Before you say it is finished

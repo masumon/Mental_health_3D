@@ -1002,6 +1002,232 @@
    "reviewed": "2026-09-10",
    "supports": "১৩ থেকে ১৮ বছর বয়সে দিনে ৮ থেকে ১০ ঘণ্টা ঘুম",
    "limits": "যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
+   "id": "who-lives-2014",
+   "org": "World Health Organization",
+   "title": "Health care for women subjected to intimate partner violence or sexual violence: a clinical handbook (WHO/RHR/14.26)",
+   "year": "2014",
+   "kind": "guideline",
+   "url": "https://www.philippines.unfpa.org/sites/default/files/pub-pdf/WHO_RHR_14.26_eng_1.pdf",
+   "supports": "একা কথা বলা, শোনা, জোর না করা, দোষ না দেওয়া, তাঁর সিদ্ধান্ত মেনে নেওয়া, আগে থেকে নিরাপত্তার পরিকল্পনা (কোথায় যাবেন, কাগজ, টাকা, প্রতিবেশী), আঘাতের লিখিত নথি, যুগলকে একসঙ্গে বসিয়ে পরামর্শ না দেওয়া; মন ভার, উদ্বেগ, ঘুমের কষ্ট, দীর্ঘদিনের ব্যথা",
+   "limits": "স্বাস্থ্যকর্মীদের জন্য লেখা, শুধু নারীদের নিয়ে; UNFPA-র সাইটে রাখা কপি পড়া হয়েছে"
+  },
+  {
+   "id": "who-vaw",
+   "org": "World Health Organization",
+   "title": "Violence against women, fact sheet",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
+   "reviewed": "2026-06-18",
+   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক",
+   "limits": "শুধু নারীদের নিয়ে; সম্পর্ক দেখায়, প্রত্যেকের ক্ষেত্রে এমন হবেই বলে না"
+  },
+  {
+   "id": "nhs-abuse",
+   "org": "NHS",
+   "title": "Getting help for domestic violence and abuse",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/",
+   "reviewed": "2026-06-23",
+   "supports": "টাকা নিয়ন্ত্রণ, বার্তা পড়া, মানুষ থেকে আলাদা করা নির্যাতনের চিহ্ন; যে কেউ শিকার হতে পারেন, পুরুষও; প্রস্তুত না হলে ছেড়ে যেতে না বলা",
+   "limits": "পাতার নম্বর ও আইন যুক্তরাজ্যের; এই app-এ শুধু বাংলাদেশের নম্বর আছে"
+  },
+  {
+   "id": "govuk-abuse",
+   "org": "GOV.UK",
+   "title": "Domestic abuse: how to get help",
+   "year": "2025",
+   "kind": "official",
+   "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+   "supports": "গুটিয়ে যাওয়া বা একা হয়ে পড়া, টাকা নিয়ন্ত্রণ, ঘর থেকে বের হতে না দেওয়া, ফোনে নজর রাখা নির্যাতনের চিহ্ন হতে পারে; নারী-পুরুষ যে কেউ",
+   "limits": "যুক্তরাজ্যের পাতা; চিহ্ন দেখলেই নির্যাতন নিশ্চিত হয় না"
+  },
+  {
+   "id": "ndah-plan",
+   "org": "National Domestic Abuse Helpline, Refuge",
+   "title": "Making a safety plan",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nationaldahelpline.org.uk/?p=805",
+   "supports": "ছাড়ার সময় বিপদ হতে পারে; টাকা ও কাগজ প্রতিবেশী বা বিশ্বস্ত কারও কাছে রাখা; ফোন নির্যাতনকারীর হাতে থাকতে পারে",
+   "limits": "যুক্তরাজ্যের পরামর্শ; বাংলাদেশের ঘরে কতটা খাটে, নারী সহায়তা সংস্থার দেখা দরকার"
+  },
+  {
+   "id": "ndah-supporter",
+   "org": "National Domestic Abuse Helpline, Refuge",
+   "title": "Supporting a survivor",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nationaldahelpline.org.uk/Supporting-a-survivor",
+   "supports": "ঘর ছাড়ার সময়টা নারীর জন্য সবচেয়ে বিপজ্জনক হতে পারে; সরাসরি বাধা দিতে যাওয়া দুজনের জন্যই বিপজ্জনক; বিশ্বাস করা",
+   "limits": "যুক্তরাজ্যের পরামর্শ, গবেষণার সংখ্যা নয়"
+  },
+  {
+   "id": "refuge-supporter",
+   "org": "Refuge",
+   "title": "Support someone I know who is being abused",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://refuge.org.uk/what-is-domestic-abuse/support-someone-i-know-who-is-being-abused/",
+   "supports": "বিশ্বাস করা, দোষ তাঁর নয় বলা, ছেড়ে যেতে চাপ না দেওয়া, কাগজপত্র রেখে দেওয়ার প্রস্তাব",
+   "limits": "যুক্তরাজ্যের পরামর্শ"
+  },
+  {
+   "id": "womensaid-talk",
+   "org": "Women's Aid",
+   "title": "How to support someone experiencing domestic abuse",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.womensaid.org.uk/?p=6913",
+   "supports": "\"আমি বিশ্বাস করি\" বলা; নির্যাতনকারীর মুখোমুখি হলে নির্যাতন বাড়তে পারে",
+   "limits": "যুক্তরাজ্যের পরামর্শ"
+  },
+  {
+   "id": "cleveland-hypervigilance",
+   "org": "Cleveland Clinic",
+   "title": "Hypervigilance",
+   "year": "2023",
+   "kind": "reference",
+   "url": "https://health.clevelandclinic.org/hypervigilance",
+   "reviewed": "2023-11-16",
+   "supports": "বিপদ খুঁজতে থাকা মস্তিষ্কের নিজেকে বাঁচানোর উপায়; সামান্য শব্দে চমকানো, পেশি শক্ত, হালকা শ্বাস, ঘুমের কষ্ট",
+   "limits": "ঘরের নির্যাতন নিয়ে আলাদা লেখা নয়"
+  },
+  {
+   "id": "mayo-men-abuse",
+   "org": "Mayo Clinic",
+   "title": "Domestic violence against men: Know the signs",
+   "year": "2024",
+   "kind": "reference",
+   "url": "https://www.mayoclinic.org/health/domestic-violence-against-men/MY00557",
+   "reviewed": "2024-01-13",
+   "supports": "ঘরের নির্যাতন যে কারও সঙ্গে হতে পারে, পুরুষের সঙ্গেও",
+   "limits": "যুক্তরাষ্ট্রের পাতা"
+  },
+  {
+   "id": "bbs-vaw-2024",
+   "org": "Bangladesh Bureau of Statistics ও UNFPA",
+   "title": "Violence Against Women Survey 2024: Key Findings",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://bangladesh.unfpa.org/sites/default/files/report_documents/2025-03/VAW_KEYFINDINGS_2024_Publsihed%2027FEB2025.pdf",
+   "supports": "স্বামীর শারীরিক বা যৌন সহিংসতার শিকার নারীদের ৬৪ শতাংশ কাউকে কখনো বলেননি",
+   "limits": "শুধু স্বামীর শারীরিক বা যৌন সহিংসতা নিয়ে এই সংখ্যা; পুরুষদের কথা নেই"
+  },
+  {
+   "id": "bd-dv-act-2010",
+   "org": "বাংলাদেশ সরকার, আইন মন্ত্রণালয়",
+   "title": "পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইন, ২০১০",
+   "year": "2010",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-details-1063.html",
+   "supports": "ধারা ৩: শারীরিক, মানসিক (অপমান, চলাফেরা ও যোগাযোগে বাধা), যৌন ও আর্থিক ক্ষতি পারিবারিক সহিংসতা; আদালতের সুরক্ষা আদেশ",
+   "limits": "নারী ও শিশুর সুরক্ষার জন্য লেখা, পুরুষের জন্য নয়; এটি আইনি পরামর্শ নয়, একজন আইনজীবীর দেখা দরকার"
+  },
+  {
+   "id": "bd-16699",
+   "org": "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+   "title": "জরুরি নম্বর: ১৬৬৯৯",
+   "year": "",
+   "kind": "official",
+   "url": "https://bangladesh.gov.bd/pages/static-pages/69a55ba386514399668e4e89",
+   "supports": "১৬৬৯৯: জাতীয় আইনগত সহায়তা প্রদান সংস্থার হেল্পলাইন; টোল ফ্রি",
+   "limits": "পাতায় খোলা থাকার সময় লেখা নেই; প্রকাশের আগে ফোন করে যাচাই দরকার"
+  },
+  {
+   "id": "mowca-109",
+   "org": "মহিলা ও শিশু বিষয়ক মন্ত্রণালয়, বাংলাদেশ",
+   "title": "Ministry of Women and Children Affairs: Presentation, March 2023",
+   "year": "2023",
+   "kind": "official",
+   "url": "https://mowca.portal.gov.bd//sites/default/files/files/mowca.portal.gov.bd/publications/2232e974_c9d5_437c_bb2c_4b558af52020/English_MoWCA_Presentation_March_23.pdf",
+   "supports": "১০৯: নারী ও শিশু নির্যাতন প্রতিরোধে ২০১২ থেকে চালু জাতীয় টোল ফ্রি হেল্পলাইন",
+   "limits": "খোলা থাকার সময় লেখা নেই; প্রকাশের আগে ফোন করে যাচাই দরকার"
+  },
+  {
+   "id": "who-depression",
+   "org": "World Health Organization",
+   "title": "Depressive disorder (depression)",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
+   "supports": "প্রায় রোজ, দিনের বেশির ভাগ সময়, অন্তত দুই সপ্তাহ; ঘুম, খিদে, শক্তি ও আত্মসম্মান কমা; সামাজিক, মানসিক ও শারীরিক কারণ মিলে হয়; যে কারও হতে পারে; কথার চিকিৎসা আগে, হালকা বিষণ্নতায় ওষুধ লাগে না; মদ ও নেশা একে বাড়ায়; চলাফেরা, যোগাযোগ, নিয়মিত খাওয়া-ঘুম",
+   "limits": "সাধারণ তথ্যপত্র, একজনের রোগ নির্ণয়ের জন্য নয়"
+  },
+  {
+   "id": "nhs-low-mood",
+   "org": "NHS Every Mind Matters",
+   "title": "Low mood",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/low-mood/",
+   "reviewed": "2026-12-08",
+   "supports": "মাঝেমধ্যে মন খারাপ সবারই হয় ও কয়েক দিনে হালকা হয়; দুই সপ্তাহের বেশি হলে বিষণ্নতা হতে পারে; সহজ কাজ দিয়ে শুরু; ভরসার মানুষকে বলা; শরীরের কারণ খুঁজে দেখা",
+   "limits": "যুক্তরাজ্যের পাঠকের জন্য লেখা"
+  },
+  {
+   "id": "nhs-depression-symptoms",
+   "org": "NHS",
+   "title": "Symptoms: Depression in adults",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/",
+   "reviewed": "2023-07-05",
+   "supports": "ধীর চলা ও কথা, শক্তি কম, খিদে কমা বা বাড়া, কারণ না মেলা ব্যথা, ভোরে ঘুম ভাঙা, অপরাধবোধ, বন্ধুদের এড়ানো, শখ ফেলে রাখা",
+   "limits": "লক্ষণ একজন থেকে আরেকজনে আলাদা"
+  },
+  {
+   "id": "who-mhgap-dep",
+   "org": "World Health Organization",
+   "title": "mhGAP training manuals: Depression module",
+   "year": "2017",
+   "kind": "guideline",
+   "url": "https://cdn.who.int/media/docs/default-source/brain-health/mhgap-training-manuals/dep_module.pdf?sfvrsn=d16555c6_5",
+   "supports": "বিষণ্নতা অলসতা বা দুর্বলতা নয়, মানুষটার দোষ নয়; একা হয়ে গেলে মন আরও নামে; কাজে ধীরে ধীরে ফেরা, ঘুম, খাওয়া, চলাফেরা",
+   "limits": "স্বাস্থ্যকর্মীদের প্রশিক্ষণের বই; পাতায় সাল লেখা নেই, সালটি সিরিজের"
+  },
+  {
+   "id": "rcpsych-depression",
+   "org": "Royal College of Psychiatrists",
+   "title": "Depression",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/depression",
+   "supports": "বিষণ্নতা দুর্বলতার চিহ্ন নয়; পাশের মানুষ শুনবেন, সময় দেবেন, না চাইলে উপদেশ নয়; মদে কয়েক ঘণ্টা ভালো লাগলেও পরে খারাপ হয়",
+   "limits": "যুক্তরাজ্যের পাঠকের জন্য লেখা"
+  },
+  {
+   "id": "southwark-ba",
+   "org": "Talking Therapies Southwark (NHS)",
+   "title": "Introduction to Behavioural Activation for depression",
+   "year": "2021",
+   "kind": "guideline",
+   "url": "https://talkingtherapiessouthwark.nhs.uk/wp-content/uploads/2021/06/1.-Introduction-to-BA-for-depression-revised-2021.pdf",
+   "supports": "মন নামলে মানুষ গুটিয়ে যায়, তাতে মন আরও নামে; ছোট ধাপে কাজে ফেরা",
+   "limits": "একটি এলাকার সেবার পুস্তিকা, গবেষণা নয়"
+  },
+  {
+   "id": "kaiser-2015",
+   "org": "Kaiser RH, Andrews-Hanna JR, Wager TD, Pizzagalli DA. JAMA Psychiatry 2015;72(6):603-611",
+   "title": "Large-scale network dysfunction in major depressive disorder: a meta-analysis of resting-state functional connectivity",
+   "year": "2015",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4456260/",
+   "supports": "মস্তিষ্কের কোনো একটা জায়গা নয়, মন দেওয়া, নিজেকে নিয়ে ভাবা ও আবেগের কয়েকটি নেটওয়ার্কের যোগাযোগে দলগত গড় পার্থক্য (৫৫৬ জন বিষণ্ন, ৫১৮ জন তুলনার মানুষ)",
+   "limits": "দলের গড়, একজনের পরীক্ষা নয়; কারণ না ফল, তা বলে না"
+  },
+  {
+   "id": "kohler-2015",
+   "org": "Neural Plasticity",
+   "title": "Autobiographical Memory Disturbances in Depression: A Novel Therapeutic Target?",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4561987/",
+   "supports": "বিষণ্নতায় কষ্টের স্মৃতি তাড়াতাড়ি ও বেশি মনে পড়ার ঝোঁক অনেক গবেষণায় পাওয়া",
+   "limits": "বর্ণনামূলক পর্যালোচনা; একটি মেটা-বিশ্লেষণ এই ঝোঁককে পুরো সমর্থন করেনি"
   }
  ]
 }
