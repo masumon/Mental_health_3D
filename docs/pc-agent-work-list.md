@@ -27,6 +27,8 @@ AGENTS.md আর docs/vision.md পড়ো। তারপর docs/pc-agent-wo
 | # | কাজ | কেন এই জায়গায় | টিক |
 |---|---|---|---|
 | ১ | [সব চালু করা, লাল ঠিক করা](#১-সব-চালু-করা) | বাকি সব এর ওপর দাঁড়িয়ে | ☐ |
+| ১খ | [code পড়ে ভুল খোঁজা](#১খ-code-পড়ে-ভুল-খোঁজা) | পরীক্ষা যা ধরে না, চোখে পড়ার আগে | ☐ |
+| ১গ | [পুরো project এক নিয়মে সাজানো](#১গ-পুরো-project-এক-নিয়মে-সাজানো) | পরীক্ষা সবুজ হলে, বড় কাজের আগে | ☐ |
 | ২ | [আসল পর্দায় প্রথম দেখা](#২-আসল-পর্দায়-প্রথম-দেখা) | ৬২টা পাঠের প্রথম ছয়টা ছাড়া কোনোটা কেউ চলতে দেখেনি | ☐ |
 | ৩ | [আসল শিশু ও কিশোরের শরীর](#৩-আসল-শিশু-ও-কিশোরের-শরীর) | এখন শিশু মানে ছোট করা বড় মানুষ। এক দেখাতেই ধরা পড়ে | ☐ |
 | ৪ | [মুখের ভাব, তারপর ঠোঁট](#৪-মুখের-ভাব-তারপর-ঠোঁট) | জীবন্ত লাগার সবচেয়ে বড় ধাপ | ☐ |
@@ -51,6 +53,76 @@ docs/not-tested.md-এর "Do this first, on the PC" অংশ মেনে npm 
 ```
 
 **শেষ মানে:** `npm run check` সবুজ, `npm run dev`-এ প্রতিটা গল্প খোলে, কোনো স্থির ছবি বাদ নেই।
+
+### ১খ. code পড়ে ভুল খোঁজা
+
+**যা লাগবে:** কিছু না। **শুরু:** কাজ ১ সবুজ হওয়ার পর। বেশির ভাগ ভুল `npm run check` নিজেই ধরে, তাই এখানে শুধু যা সে ধরতে পারে না।
+
+```text
+src, android/app/src আর tests পড়ে ভুল খোঁজো, এক বারে এক ভাগ: (ক) src/stage/places a থেকে j, (খ) src/stage/places k থেকে z আর src/stage/*.ts, (গ) src-এর বাকি সব, (ঘ) android, tests, tools। আগে docs/pc-agent-work-list.md-এর ১খ-এর "আগে থেকে পাওয়া" তালিকাটা শেষ করো, তারপর "কী খুঁজবে" ধরে চলো। প্রতিটা সন্দেহ আগে সেই পাতা খুলে বা একটা ছোট test লিখে প্রমাণ করো, তারপর সবচেয়ে ছোট বদলে ঠিক করো। সৌন্দর্যের জন্য কিছু বদলাবে না। প্রতি ভাগের পর npm run check -- quick, একটা commit, আর খাতায় লেখো: কী পেলে, কী ঠিক হলো, কোনটা শুধু সন্দেহ।
+```
+
+**আগে থেকে পাওয়া** (commit `d02c528` শুধু পড়ে; লাইনের নম্বর সরে থাকতে পারে। প্রতিটা আগে প্রমাণ, তারপর ঠিক)
+
+| কোথায় | কী | কী করবেন |
+|---|---|---|
+| `src/stage/Stage.ts` ৩৭৮ | গল্পে ভুল `touch` নাম থাকলে `this.spot(id)!` পুরো 3D থামিয়ে দেয় | নাম না পেলে বাদ দিন; test-এ নাম মেলান |
+| `Stage.ts` ১২২, ১২৮ | জায়গা আসার মাঝে পাতা ছাড়লে তার geometry আর material মোছে না | যোগ করার আগে `gone` দেখা, বানানোটা মুছে ফেলা |
+| `Stage.ts` ৮৮ | একই জায়গা একসঙ্গে দুবার আনতে বললে দুবার তৈরি হতে পারে | আগে `src/engine/AnatomyEngine.ts` ১৬০ থেকে ২৩৫ দেখুন |
+| `Stage.ts` ১৪২, ২৫৯, ৩৪৩ | প্রধান মানুষ বাদ পড়লে `people.get(hero)!` থামিয়ে দেয় | সন্দেহ মাত্র, আগে প্রমাণ |
+| `src/narration/voices.ts` ৬৬, ৭৫ | কথার নম্বর প্রতিবার `u1` থেকে শুরু। Android-এ থেমে যাওয়া কথার দেরি করা সংকেত নতুন কথা কেটে দিতে পারে | সবার জন্য একটাই গণনা |
+| `src/ui/Listen.tsx`, প্রথম `useEffect` | Chrome-এর তালিকা আসার আগেই "বাংলা কণ্ঠ নেই" বলতে পারে | `LessonPage`-এর মতো `onVoicesChanged` |
+| `places/khabar.ts` ৯, ৬৮, ৯৫ | দুর্বল ফোনে অতিথি থাকে না, কিন্তু তাঁর ফোনের আলো খালি টুলে পড়ে | `high` না হলে `FACES` থেকে `guest` বাদ; `thala.ts` ৯১-ও দেখুন |
+| `places/ranna.ts` ১৫৭ থেকে ১৫৯ | দুপুর আর বিকেলের একই চিহ্ন: বিকেলে `phone`, `khata` দুপুরের জায়গা দেখায়, দুপুরে `keys`, `list` নেই | দুই বেলার আলাদা চিহ্ন, যদি গল্প ডাকে |
+| `src/ui/TopicsPage.tsx` ২১ | যিনি শুনে চলেন, তাঁর লেখায় ইংরেজি সংখ্যা | `bn()` |
+| `tools/review/register.mjs` ৭ | উৎসের তালিকায় `family.json`, `near.json` বাদ | যোগ করে `npm run register` |
+| প্রতি frame-এ নতুন জিনিস | `bus.ts` ১৭৬, `baranda.ts` ২৩২, `bidesh.ts` ১১৫, `akika.ts` ২০১, `nouka.ts` ১৫৫, `src/stage/Figure.ts` | একবার বানিয়ে বারবার ব্যবহার |
+| `Figure.ts` ১২৫ থেকে ১২৮ | একজনের সূক্ষ্মতা বদলালে একই ফাইলের অন্যজনেরও বদলাতে পারে | geometry আলাদা কি না দেখুন |
+
+**গল্পে মেলান** (`tools/content/*.source.mjs`): এক জায়গায় একই মানুষ দুবার, বা দুজন এক বিন্দুতে। যাঁকে লাগছে না, দৃশ্যে তিনি `away`-তে থাকবেন।
+
+- `khat`: sister / near · `kol`: mate / near · `kone`: dress / mate · `mess`: mate / near · `moshari`: bhai / by · `tiffin`: hero / down, near / mate
+- `meje`, `hostel`: hero / bed, near / door · `ranna`, `bikel`: door / near · `thala`: by / apu
+- `matirghor`: elder / father, hero / small। এখনকার প্রতিটা দৃশ্যে `small` `away`-তে, নাহলে চারা, বীজ, মাটি আর দেয়ালের দাগ মুছে যায়
+- `mukho`: প্রতিটা দৃশ্যে `hero` `away`-তে, নাহলে দুই চেয়ারের মাঝে একজন দাঁড়িয়ে থাকে
+- `chokro`, `dawa`, `dughori`, `mukho`: গল্পে এমন মানুষের নাম আছে যিনি দৃশ্যে নেই। হয়তো ইচ্ছা করেই শুধু কণ্ঠ
+
+**এখনো কেউ পড়েনি, এগুলো আগে**
+
+- `src/stage/places`: `chokro` `chorki` `chula` `chulo` `dawa` `dialysis` `dokan` `dorji` `dughori` `duighor` `ghor` `ghupchi` `ghur` `golpoghor` `hall` `heshel` `iskul` `janala` `jhor` `sebaghor` `shopno` `shreni` `sondhya` `tinghor` `tul` `tuni` `uthan` `ward`
+- `src/ui/styles.css`, `src/content`-এর তালিকাগুলো একে অন্যের সঙ্গে মেলে কি না, `tests/unit/stories`, `tests/e2e/stories`, `tools/people`, `tools/assets`, `tools/review/build.py`, `tools/docs/topics.mjs`
+
+**কী খুঁজবে**
+
+1. **নিরাপত্তা, সবার আগে:** মন খারাপের কোনো দৃশ্যে ফ্যান, দড়ি, ফাঁসের মতো কাপড়, রেলিং, রেললাইন, গভীর পানি, ধারালো কিছু, ওষুধের পাতা। `sensitive` গল্পে ফোনে কোনো চিহ্ন থাকে কি না। পাতা লুকানোর বোতাম সব পাতায়। জরুরি নম্বর `src/config` আর [evidence-register](evidence-register.md)-এ যাচাই করা নম্বরের বাইরে কি না।
+2. **মেলে কি না:** গল্প যে জায়গা, camera (`shots`), ভঙ্গি, আলো বা stage-এর নাম ধরে ডাকে, সেই জায়গার code-এ তা আছে কি না। মানুষের `id` আর কথার বক্তা এক কি না।
+3. **স্মৃতি ও ফোনের চাপ:** পাতা ছাড়লে geometry, material, texture, শব্দ, timer, listener মোছে কি না। প্রতি frame-এ নতুন `Vector3` বা mesh তৈরি হয় কি না।
+4. **মাপ:** মানুষ মাটিতে, চেয়ারে ঠিক বসে; হাত কাপ বা দরজা ছোঁয়; কেউ দেয়ালের ভেতরে নয়।
+5. **না পেলে কী হয়:** 3D না চললে, net না থাকলে, বাংলা কণ্ঠ না থাকলে, "কম নড়াচড়া" চালু থাকলে।
+6. **Android:** পেছনে যাওয়ার বোতাম, পর্দা ঘোরানো, WebView থেমে গেলে আবার শুরু, অকারণ অনুমতি।
+
+**শেষ মানে:** চার ভাগই পড়া, `npm run check` সবুজ, আর যা প্রমাণ হয়নি তা [not-tested](not-tested.md)-এ।
+
+### ১গ. পুরো project এক নিয়মে সাজানো
+
+**যা লাগবে:** কিছু না, Prettier `npm ci`-তেই আসে। **শুরু:** `npm run check` সবুজ, আর কোনো বদল জমা না দেওয়া নেই।
+
+নিয়ম ঠিক করা আছে: `.prettierrc` (এক লাইনে ১৪০ অক্ষর, একক উদ্ধৃতি), বাদ যা যাবে তা `.prettierignore`-এ (`docs`, `.md`, তৈরি হওয়া গল্পের json, `public`, `android`, `tools/voice`)। এই নিয়মে একটা আলাদা কপিতে সাজিয়ে দেখা হয়েছিল: চার শর মতো ফাইল বদলায়, Prettier কোনো ফাইলে code-এর মানে বদলাতে দেখেনি, আর লেখা তৈরির script-এর ফল হুবহু এক ছিল। Test চালানো হয়নি।
+
+```text
+docs/pc-agent-work-list.md-এর ১গ-এর ধাপগুলো ক্রমে করো। এটা শুধু সাজানো: code-এর একটা শব্দও হাতে বদলাবে না। কোনো ধাপে ফল না মিললে থামো, git restore . দিয়ে ফেরো, আমাকে বলো।
+```
+
+1. `git status` খালি, `npm run check` সবুজ। ফলটা লিখে রাখুন: কয়টা পরীক্ষা, কয়টা পাস।
+2. `npm run format`, দুবার। চারটা ফাইল প্রথমবারে পুরো বসে না (`akika`, `baranda`, `chulo`, `nouka`)। তারপর `npm run format:check` সবুজ।
+3. মানে বদলায়নি, তার প্রমাণ: `npm run content`, `npm run specs`, `npm run register`, `npm run sheets`। এরপর `git status`-এ `src/content/lessons`, `docs` বা `tools/voice`-এর কোনো ফাইল **থাকবে না**।
+4. `npm run check` আবার। ধাপ ১-এর সঙ্গে একই সংখ্যা।
+5. একটাই commit, ভেতরে আর কিছু নয়: `Format the whole project (no change of behaviour)`।
+6. সেই commit-এর নম্বর `.git-blame-ignore-revs` ফাইলে লিখে আলাদা commit, যাতে কে কোন লাইন লিখেছে তা হারায় না। তারপর `git config blame.ignoreRevsFile .git-blame-ignore-revs`।
+
+`src/stage/places/`-এর `ids.ts`, `index.ts`, `sound.ts`-এ এক লাইনে এক জায়গা থাকবে। না থাকলে সেটাই থামার কারণ।
+
+**শেষ মানে:** `npm run format:check` আর `npm run check` দুটোই সবুজ, আগে ও পরে পরীক্ষার সংখ্যা এক, আর পুরো সাজানো একটা commit-এ, যা এক command-এ ফেরানো যায়।
 
 ### ২. আসল পর্দায় প্রথম দেখা
 

@@ -58,7 +58,7 @@ npm run build      # static site in dist/
 npm run check      # everything the PC has to check, in order; writes test-results/check.txt
 npm test           # content, player and contrast checks
 npm run e2e        # browser tests against dist/
-npm run apk        # debug APK, see docs/setup-and-release.md
+npm run apk        # debug APK, Linux only. Windows: cd android, then .\gradlew.bat assembleDebug
 ```
 
 ## Documents

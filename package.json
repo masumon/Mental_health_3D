@@ -30,6 +30,8 @@
     "meshoptimizer": "^1.3.0",
     "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
+    "prettier": "3.10.3",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
@@ -48,6 +50,8 @@
     "check": "node tools/check.mjs",
     "doctor": "node tools/doctor.mjs",
     "apk": "bash android/build-local.sh",
-    "register": "node tools/review/register.mjs"
+    "register": "node tools/review/register.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   }
 }

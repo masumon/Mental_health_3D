@@ -11,7 +11,7 @@ Those two words are the whole request. Do these steps without asking for a promp
 1. **Read** this page, [start-bn](docs/start-bn.md) and [vision](docs/vision.md).
 2. **Fetch.** `git status` first. If the owner has changes of their own, keep them and say so; never discard or overwrite them. Then `git pull`.
 3. **Look at the PC:** `npm run doctor`. `npm ci` if packages are missing or `package-lock.json` changed.
-4. **Find the place:** the newest entry in [the work log](docs/work-log.md), then the first ☐ in [the work list](docs/pc-agent-work-list.md) (eleven jobs, in order).
+4. **Find the place:** the newest entry in [the work log](docs/work-log.md), then the first ☐ in [the work list](docs/pc-agent-work-list.md) (thirteen jobs, in order: 1, 1খ, 1গ, 2 to 11).
 5. **What it needs:** that job in [needs](docs/needs.md). Ask the owner once, in the fixed form given there, for whatever must be installed, connected or accepted. Meanwhile do the part that works without it.
 6. **Say three short lines in Bengali:** what you begin, in which files, what they will be able to see at the end. Then begin; do not wait for an answer.
 7. **Work in this round, again and again:** search for something better than what these pages say → picture before → smallest change → picture after, from the same `shot` → [the gate](#the-gate-before-a-tick) → work log → tick → commit → next job.
@@ -179,6 +179,7 @@ Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev
 | `npm run specs` | topic pages in `docs/topics` |
 | `npm run sheets` | who says each line, a woman or a man, in `docs/voice` |
 | `npm run register` | the evidence register |
+| `npm run format` | one style for all code. The first time only as job ১গ, in a commit of its own |
 
 On Windows and macOS the browser tests use the Chrome or Edge that is installed. If neither is found, set `CHROMIUM_PATH` to the browser's file. If PowerShell refuses to run `npm`, use `npm.cmd` or a Command Prompt.
 

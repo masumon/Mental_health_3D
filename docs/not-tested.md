@@ -36,7 +36,7 @@ Then tell the coding agent "নির্দেশনা পড়ুন": it sta
 - [ ] **`npm run e2e` on the current code.** The words of the help, the alarm lines and the start notice have changed since, so a suite may fail on an old sentence rather than on a fault
 - [ ] The body work (`#/inside`, `#/body/<id>`, the living body), all on `main`: types, build, the unit tests "what is happening inside" and the living body, the browser suite `inside`, and `npm run content` with `sign()` and `journey()`. Only the syntax of the tool scripts and the links between the data files were checked
 - [ ] `npm run doctor` (`tools/doctor.mjs`): written and read only. On Windows look at whether it finds Android Studio, the SDK and Blender where they really are
-- [ ] The project after it was formatted (Prettier). The tool itself compared each file before and after and found the same program; nothing was run
+- [ ] The project after formatting: not done on `main`, it is [job ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো). On a separate copy Prettier compared each file and found the same program; no test was run
 - [ ] Whether each agent in VS Code picks up `AGENTS.md` and the skills in `.agents/skills` by itself. If one does not, say "AGENTS.md পড়ুন"
 - [ ] Anything on Windows or macOS: `npm ci`, tests, build, browser suites with the installed Chrome or Edge
 - [ ] The Gradle build, in Android Studio or with `gradlew`. `android/app/build.gradle` has only been read, never executed

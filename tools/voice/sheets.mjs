@@ -7,21 +7,23 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(p, 'utf8'), json = (p) => JSON.parse(read(p));
+/** Source text with every indented line joined to the one before, so that a search does not depend on where the formatter breaks a line. */
+const source = (p) => read(p).replace(/\n[ \t]+/g, ' ');
 const PLACES = 'src/stage/places', LESSONS = 'src/content/lessons', OUT = 'docs/voice';
 const URGENT = /৯৯৯|দেরি নয়|দেরি না করে|জরুরি/;
 
 /* ---- the people: a woman, a man, a girl or a boy ---- */
-const sex = Object.fromEntries([...read('tools/people/people.mjs').matchAll(/^ {2}(\w+): \{ sex: '(female|male)', age: \{([^}]*)\}/gm)].map((m) => [m[1], m[3].includes('child') ? (m[2] === 'female' ? 'girl' : 'boy') : m[2] === 'female' ? 'woman' : 'man']));
-for (const m of read('src/stage/young.ts').matchAll(/^ {2}(\w+): \{ from: '(\w+)', look: \{ (?:young: \{ size: ([\d.]+))?/gm)) {
+const sex = Object.fromEntries([...source('tools/people/people.mjs').matchAll(/(\w+): \{ sex: '(female|male)', age: \{([^}]*)\}/g)].map((m) => [m[1], m[3].includes('child') ? (m[2] === 'female' ? 'girl' : 'boy') : m[2] === 'female' ? 'woman' : 'man']));
+for (const m of source('src/stage/young.ts').matchAll(/(\w+): \{ from: '(\w+)', look: \{ (?:young: \{ size: ([\d.]+))?/g)) {
   const grown = sex[m[2]]; if (!grown) throw new Error(`${m[1]} borrows ${m[2]}, who is not in people.mjs`);
   sex[m[1]] = +(m[3] ?? 1) < 0.9 ? (grown === 'woman' ? 'girl' : 'boy') : grown;
 }
 
 /* ---- who stands where: read from the source of each place ---- */
-const makers = [...read(`${PLACES}/index.ts`).matchAll(/import \{ (.+?) \} from '\.\/(\w+)'/g)].flatMap((m) => m[1].split(', ').map((id) => [id, m[2]]));
+const makers = [...source(`${PLACES}/index.ts`).matchAll(/import \{ (.+?) \} from '\.\/(\w+)'/g)].flatMap((m) => m[1].split(', ').map((id) => [id, m[2]]));
 const castOf = {};
 for (const [id, file] of makers) {
-  let text; try { text = read(`${PLACES}/${file}.ts`); } catch { continue; }
+  let text; try { text = source(`${PLACES}/${file}.ts`); } catch { continue; }
   // A file that makes two places tells them apart by a true or false; what is true comes first in its lists.
   const how = text.match(new RegExp(`export const ${id}\\b[^\\n]*= \\w+\\((true|false)\\)`))?.[1];
   const own = how ? null : text.indexOf(`export const ${id}`), next = own === null ? -1 : text.indexOf('\nexport const ', own + 5);

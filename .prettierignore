@@ -1,0 +1,16 @@
+# Built, downloaded or not ours
+dist
+node_modules
+public
+android
+package-lock.json
+
+# Written by a generator: change the source and run it again
+src/content/lessons
+
+# Text and research data for people, set by hand
+docs
+*.md
+
+# The voice work has its own page: docs/voice-making.md
+tools/voice

@@ -38,6 +38,9 @@ async function worker(n) {
       await page.goto('about:blank');
       await page.goto(`${site.url}#/lesson/${open}`);
       await page.addStyleTag({ content: '.over,.top,.chapter,.edges,.stage-tag{display:none!important}*{transition:none!important}' });
+      // The two stories for adults ask the age first, each time the page is loaded.
+      const door = page.getByRole('button', { name: '১৮ বা তার বেশি', exact: true });
+      if (lessons.find((l) => l.id === open)?.adultOnly) await door.click();
       await ready(page);
       await page.evaluate(() => window.__engine.complete);
       await page.waitForTimeout(400);

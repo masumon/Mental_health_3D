@@ -138,7 +138,7 @@ Skill: [polish-scene](../.agents/skills/polish-scene/SKILL.md), নতুন জ
 
 | Extension | কেন |
 |---|---|
-| Prettier (`esbenp.prettier-vscode`) | save করলেই এক নিয়মে সাজানো |
+| Prettier (`esbenp.prettier-vscode`) | save করলেই এক নিয়মে সাজানো। "Format on save" চালু করুন [কাজ ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) শেষ হওয়ার পর |
 | EditorConfig (`editorconfig.editorconfig`) | সব editor-এ একই ফাঁক |
 | Vitest (`vitest.explorer`) | test এক চাপে |
 

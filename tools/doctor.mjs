@@ -84,7 +84,7 @@ try {
 if (free !== null) folder.push([free >= 15, `free disk: ${free} GB`, 'about 15 GB is comfortable with Android Studio and Blender']);
 
 // The next job: the first unticked row of the table in the work list.
-const job = /^\| ([০-৯]+) \| \[([^\]]+)\]\(#[^)]*\).*☐ \|\s*$/m.exec(readFileSync(join(root, 'docs/pc-agent-work-list.md'), 'utf8'));
+const job = /^\| ([০-৯]+[খগ]?) \| \[([^\]]+)\]\(#[^)]*\).*☐ \|\s*$/m.exec(readFileSync(join(root, 'docs/pc-agent-work-list.md'), 'utf8'));
 
 const MARK = { ok: '[ok]     ', missing: '[MISSING]', later: '[later]  ' };
 console.log(`\n${process.platform} ${process.arch}\n`);

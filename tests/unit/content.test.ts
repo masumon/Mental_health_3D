@@ -18,19 +18,20 @@ import practice from '../../src/content/practice.json';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
 
 
-/** Places that share a source file with another. */
+/** Source text with every indented line joined to the one before, so that a search does not depend on where the formatter breaks a line. */
+const source = (path: string) => readFileSync(path, 'utf8').replace(/\n[ \t]+/g, ' ');
 /** The file each place is made in, read from the list of imports: some files make two. */
-const ALIAS = Object.fromEntries([...readFileSync('src/stage/places/index.ts', 'utf8').matchAll(/import \{ (.+?) \} from '\.\/(\w+)'/g)].flatMap((m) => m[1]!.split(', ').map((id) => [id, m[2]!])));
+const ALIAS = Object.fromEntries([...source('src/stage/places/index.ts').matchAll(/import \{ (.+?) \} from '\.\/(\w+)'/g)].flatMap((m) => m[1]!.split(', ').map((id) => [id, m[2]!])));
 /** The camera places of each room, read from its source so that no 3D code runs here. */
 const shots = Object.fromEntries(PLACE_IDS.map((id) => {
-  const text = readFileSync(`src/stage/places/${ALIAS[id as string] ?? id}.ts`, 'utf8');
+  const text = source(`src/stage/places/${ALIAS[id as string] ?? id}.ts`);
   // The room by night and by day keeps two lists above its code.
   const list = { ghor: 'const NIGHT', bela: 'const DAY', khat: 'const NIGHT', khata: 'const DAY', brishti: 'const NIGHT', sokal: 'const DAY' }[id as string], from = text.indexOf(list ?? 'shots: {');
   const block = text.slice(from, list ? text.indexOf('\n};', from) : text.indexOf('marks: {'));
   return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
 }));
 /** The spots of each room that can light up or be touched. A room built in a loop has names this cannot see. */
-const spots = (place: string) => { const text = readFileSync(`src/stage/places/${ALIAS[place] ?? place}.ts`, 'utf8'); return (name: string) => name === 'together' || text.includes(name.replace(/^(hot|thread)-.*/, '$1')); };
+const spots = (place: string) => { const text = source(`src/stage/places/${ALIAS[place] ?? place}.ts`); return (name: string) => name === 'together' || text.includes(name.replace(/^(hot|thread)-.*/, '$1')); };
 /** What only the tests and the review file need to know about a story: its people's names, and the lines that state no fact. */
 const meta = (id: string) => JSON.parse(readFileSync(`tools/content/${id}.meta.json`, 'utf8')) as { names: Record<string, string>; noFact: string[] };
 const LESSONS = readdirSync('src/content/lessons').map((f) => JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as typeof inside);

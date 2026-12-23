@@ -8,7 +8,7 @@
 | Unit and content | `npm test` | more than 110 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures. `design.test.ts`: contrast of all three looks worked out from the style sheet, the search, which story is offered where, the back button |
 | Browser | `npm run e2e` | the suites below. Needs a build first |
 | Dependencies | `npm audit` | known vulnerabilities |
-| APK | `npm run build && npm run apk` | builds, aligns, signs with a debug key and verifies the signature |
+| APK | Linux: `npm run build && npm run apk`. Windows: `npm run build`, then `.\gradlew.bat assembleDebug` in `android` | builds, aligns, signs with a debug key and verifies the signature |
 
 Browser suites run one at a time, because 3D without a graphics card needs the whole machine. Two halves can run side by side: `npm run e2e -- lesson panic-inside model` in one terminal and the rest in another.
 
