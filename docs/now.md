@@ -24,7 +24,7 @@ Write your row **before** you start, commit and push it at once, so nobody else 
 
 | Who | Job | Files or folders held | Since | Branch |
 |---|---|---|---|---|
-| *(nobody)* | | | | |
+| Cloud agent | Items 2, 3, 4 and 7 of "Next": the three failing suites, and the 25 children's own bodies | `src/engine/AnatomyEngine.ts`, `src/stage/young.ts`, `src/stage/Stage.ts`, `src/stage/Figure.ts`, `src/ui/LessonPage.tsx`, `src/narration/`, `tests/e2e/run.mjs`, `tests/e2e/stories/{two-mirrors,hurt-at-home}*` | 2026-12-24 05:35 | `feature/work` |
 
 Rules when several work at once:
 
