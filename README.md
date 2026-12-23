@@ -35,11 +35,17 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
 | Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
 | Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
+| Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not yet run or seen, REVIEW REQUIRED |
 | Before marriage: Tania and Arif, two rooms and one wall, 11 scenes | `#/lesson/before-marriage` | works, REVIEW REQUIRED |
 | Low mood and depression: Jamila's yard and Imran's room, 10 scenes | `#/lesson/low-mood` | works, REVIEW REQUIRED |
 | Thoughts that prick and doing it again (OCD): Naim at the tap, 10 scenes | `#/lesson/ocd` | built, REVIEW REQUIRED |
 | After trauma: Hasan's junction, 10 scenes | `#/lesson/after-trauma` | written, not run yet, REVIEW REQUIRED |
 | Children far away, menopause: Hasina's veranda, 10 scenes | `#/lesson/children-away` | written, not run yet, REVIEW REQUIRED |
+| Childlessness and pregnancy loss: Shahida's quilt, 10 scenes | `#/lesson/childless` | written, not run yet, REVIEW REQUIRED |
+| After flood and cyclone: Sufia's yard, 10 scenes | `#/lesson/after-flood` | written, not run yet, REVIEW REQUIRED |
+| Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | code written, not yet run, REVIEW REQUIRED |
+| After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | built, not yet looked at, REVIEW REQUIRED |
+| Small children's fear and anger: Tuni's room, 10 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
 | The first visit: behind the counsellor's and the psychiatrist's door, 9 scenes | `#/lesson/first-visit` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |

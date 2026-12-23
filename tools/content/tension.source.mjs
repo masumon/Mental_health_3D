@@ -89,6 +89,7 @@ export default {
         { text: 'আব্বা, মার বোধ হয় প্রেশার।', ev: ['nhs-high-bp'], ...shiuli, voice: 'other', cue: { view: 'near' } },
         { text: 'কেউ রাগ দেখল, কেউ প্রেশার। জটটা কেউ দেখল না।', ev: ['wahid-2021'], cue: { view: 'three', stage: { stretch: 1, mood: 0.2 } } },
         { text: 'প্রেশার চেহারা দেখে বোঝা যায় না। মেপে জানতে হয়।', ev: ['nhs-high-bp'], cue: { view: 'pair', stage: { stretch: 0 } } },
+        { id: 'te-outside-5', text: '"এত চিন্তা কোরো না" বলে লাভ হয় না। পাশে বসে শুনুন।', ev: ['nice-gad-assess', 'nhs-helping-others'], cue: { view: 'near' } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি মেয়ের জায়গায় হলে কী বলতেন?',
@@ -151,6 +152,7 @@ export default {
         { text: 'এতটা দুশ্চিন্তারও চিকিৎসা আছে। আপনার দোষ নয়।', ev: ['who-anxiety', 'nhs-gad'], ...doctor, cue: { view: 'doctor', stage: { glow: [] } } },
         { text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ওষুধও, ডাক্তারের পরামর্শে।', ev: ['who-anxiety', 'nhs-gad'], cue: { view: 'pair' } },
         { text: 'প্রায় রোজ দুশ্চিন্তা, ঘুম বা কাজ নষ্ট, শরীরের কষ্ট ফিরে ফিরে আসা। এমন হলে দেরি নয়।', ev: ['nhs-gad', 'nice-gad-assess'], cue: { view: 'face' } },
+        { id: 'te-help-5b', text: 'ছোটরা এটা বলে বোঝাতে পারে না। খিটখিটে হয়, কাঁদে, কাছ ছাড়তে চায় না, ঘুম ভাঙে।', ev: ['nhs-child-anxiety'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-gad'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],
@@ -189,5 +191,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

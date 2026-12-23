@@ -11,7 +11,7 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 [The table of topics](topics/README.md) says which are `done`, `building` and `open`. For each that is not done:
 
 1. If a branch `story/<name>` exists, take that branch and finish it. Otherwise make one from `main`.
-2. Read its page `docs/topics/T__.md`. If it has none (T34 to T40 came later), write its outline first in `docs/research/topics.json`, in the shape of its neighbours, from two or more guidelines (WHO, NICE, NHS, DGHS) that you have opened, and add those to `docs/research/source-register.json`. Then `npm run specs`.
+2. Read its page `docs/topics/T__.md`. If it has none (T37 to T42 came later; T43 to T51 are only named, in [gaps](research/gaps.md)), write its outline first in `docs/research/topics.json`, in the shape of its neighbours, from two or more guidelines (WHO, NICE, NHS, DGHS) that you have opened, and add those to `docs/research/source-register.json`. Then `npm run specs`.
 3. Follow [making-a-story](making-a-story.md) from step 1 to 6.
 4. Hold it to [the owner's points and the five promises](review/five-points.md) and add its row there.
 5. `npm run content && npm test && npm run build && npm run stills -- --missing && npm run e2e -- <lesson id>`. Look at every new picture in `public/fallback/`.

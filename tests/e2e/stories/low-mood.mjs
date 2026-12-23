@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
   // Imran's room in the morning: a friend's words are chosen, then five tags on the wheel are touched and it slows down.
   const p = await lesson({ id: 'low-mood', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

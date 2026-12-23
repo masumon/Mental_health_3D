@@ -147,6 +147,7 @@ export default {
         { text: 'চার সপ্তাহ পরও কষ্ট থাকলে দেখানো দরকার। কাজ বা ঘুম আটকে গেলে আগেই আসবেন।', ev: ['nhs111w-ptsd', 'nhs-ptsd'], ...doctor, cue: { view: 'talk' } },
         { text: 'এর জন্য আলাদা কথার চিকিৎসা আছে। ধীরে, আপনার গতিতে।', ev: ['nice-ptsd', 'who-ptsd'], ...doctor, cue: { view: 'doctor' } },
         { text: 'ঘটনা অনেক বছর আগের হলেও চিকিৎসায় উপকার হতে পারে।', ev: ['nhs111w-ptsd'], cue: { view: 'face' } },
+        { id: 'at-help-3b', text: 'ছোটরা খেলার মধ্যে ঘটনাটা ফিরিয়ে আনতে পারে। বিছানা ভেজাতে পারে, একা ঘুমাতে চায় না।', ev: ['nhs-ptsd-children'], cue: { view: 'talk' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-ptsd', 'who-ptsd'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'কেউ এখনো আপনাকে কষ্ট দিলে ১০৯। শিশুর জন্য ১০৯৮।', ev: ['bd-109', 'bd-1098'], cue: { view: 'pair', stage: { glow: [] } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
@@ -187,5 +188,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

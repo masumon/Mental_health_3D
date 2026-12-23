@@ -152,28 +152,49 @@
   "group": "home"
  },
  {
-  "id": "t07",
+  "id": "pregnancy",
   "title": "গর্ভাবস্থা",
-  "line": "",
+  "line": "নাজমার ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "pr-onset-4",
+  "beside": "pr-outside",
+  "group": "home",
+  "feels": [
+   "মা হব, তবু ভয় লাগে",
+   "অল্পতেই কান্না পায়",
+   "রাতে ঘুম আসে না"
+  ]
  },
  {
-  "id": "t08",
+  "id": "postpartum",
   "title": "সন্তান জন্মের পর",
-  "line": "",
+  "line": "রোজিনা ও রফিকের ভাড়া ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "pp-lamp-2",
+  "beside": "pp-lamp",
+  "group": "home",
+  "feels": [
+   "মা হয়েও আনন্দ পাই না",
+   "বাচ্চা কাঁদলে আমিও কাঁদি",
+   "রাতে একটুও ঘুম আসে না"
+  ]
  },
  {
-  "id": "t10",
+  "id": "childless",
   "title": "সন্তান না হওয়া, বা হারানো",
-  "line": "",
+  "line": "শাহিদার কাঁথা",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "ch-onset-3",
+  "beside": "ch-outside",
+  "group": "home",
+  "feels": [
+   "সবাই একই প্রশ্ন করে",
+   "নিজের দাম নেই মনে হয়",
+   "কষ্টটা কেউ দেখে না"
+  ]
  },
  {
   "id": "t41",
@@ -214,12 +235,18 @@
   ]
  },
  {
-  "id": "t31",
+  "id": "memory",
   "title": "ভুলে যাওয়া ও স্মৃতি",
-  "line": "",
+  "line": "ফারহানার রান্নাঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "me-library-3",
+  "group": "mind",
+  "feels": [
+   "সব ভুলে যাই",
+   "ঘরে ঢুকে মনে থাকে না কেন এলাম",
+   "মা একই কথা বারবার জিজ্ঞেস করেন"
+  ]
  },
  {
   "id": "t34",
@@ -271,12 +298,19 @@
   "group": "work"
  },
  {
-  "id": "t14",
+  "id": "child-fear",
   "title": "ছোটদের ভয় ও রাগ",
-  "line": "",
+  "line": "টুনির ঘরে ছায়া",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "cf-torch-1",
+  "beside": "cf-torch",
+  "group": "young",
+  "feels": [
+   "অন্ধকারে ভয় পায়",
+   "রেগে গিয়ে কাঁদে",
+   "ভয়ে পেট ব্যথা করে"
+  ]
  },
  {
   "id": "t15",
@@ -360,12 +394,19 @@
   "group": "habit"
  },
  {
-  "id": "t21",
+  "id": "after-flood",
   "title": "বন্যা ও ঘূর্ণিঝড়ের পর",
-  "line": "",
+  "line": "সুফিয়ার উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "af-inside-1",
+  "beside": "af-son",
+  "group": "loss",
+  "feels": [
+   "মেঘ দেখলেই বুক কাঁপে",
+   "ঝড়-বন্যার ভয় যায় না",
+   "আমি বাঁচলাম, ওরা কেন না"
+  ]
  },
  {
   "id": "after-trauma",
