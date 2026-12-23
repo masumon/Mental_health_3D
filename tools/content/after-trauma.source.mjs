@@ -6,6 +6,7 @@ const rashed = { voice: 'companion', who: 'near' };
 const doctor = { voice: 'other', who: 'doctor' };
 /** The other hour has slid over this one: the clock is wrong, the street is grey and far. */
 const then = { pale: 0.85, stretch: 0.7, poses: { hero: 'rooted' } };
+const ma = { voice: 'other', who: 'ma' };
 const now = { pale: 0, stretch: 0, mood: 0 };
 
 export default {
@@ -74,6 +75,30 @@ export default {
         { text: 'এটা দুর্বলতা নয়। শরীর আপনাকে বাঁচাতে চাইছে।', ev: [], cue: { view: 'hero', physiology: rising, stage: { pale: 0.6, stretch: 0.4 } } },
       ],
       note: 'সরল করা ছবি। গবেষণা এখনো চলছে, সবার মস্তিষ্কে একইভাবে হয় না।',
+    },
+    {
+      id: 'at-road', title: 'ঘুরপথ', beat: 'thoughts', lens: 'inside', setting: 'rural',
+      state: start('ghur', 'wide', { poses: { hero: 'stand', ma: 'stand' } }),
+      segments: [
+        { text: 'সন্ধ্যা। হাসান বাড়ি ফিরছে, ঘুরপথে।', ev: [], cue: { ease: 4 } },
+        { text: 'সোজা রাস্তাটা ছোট। এই পথটা অনেক লম্বা।', ev: [], cue: { view: 'ways', ease: 5, stage: { glow: ['both'] } } },
+        { text: 'দূরে একটা হর্ন। একটা আলো সরে গেল।', ev: [], cue: { view: 'road', physiology: rising, stage: { glow: ['light', 'horn'], poses: { hero: 'jolt' } } } },
+        { text: 'শরীরটা আবার সেইখানে।', ev: ['nhs-ptsd', 'brewin-2018'], cue: { view: 'hero', physiology: high, ease: 5, stage: { pale: 0.8, stretch: 0.5, glow: [], poses: { hero: 'rooted' } } } },
+        { text: 'ওই রাস্তায় আর পারি না।', ev: ['nhs-ptsd'], ...inner, cue: { view: 'face', stage: { thoughts: ['ওই পথে না'] } } },
+        { text: 'মনে করিয়ে দেয় এমন জায়গা এড়িয়ে চলা এরই একটা লক্ষণ।', ev: ['nhs-ptsd', 'nhs111w-ptsd'], cue: { view: 'ways', physiology: rising, stage: { pale: 0.3, stretch: 0, thoughts: [], glow: ['both'], poses: { hero: 'stand' } } } },
+        { text: 'রোজ এত দেরি! আড্ডা ছাড়া আর কী?', ev: [], ...ma, cue: { view: 'home', stage: { pale: 0, glow: [], poses: { ma: 'wonder' } } } },
+        { text: 'ঢাকার এক হাসপাতালে দুর্ঘটনায় আহত প্রতি দশজনে প্রায় চারজনের এমন লক্ষণ মিলেছে।', ev: ['jbcps-rta-2022'], cue: { view: 'wide', stage: { glow: ['light'], poses: { hero: 'heed' } } } },
+        { text: 'দুর্ঘটনায় মাথায় জোরে লাগলে আগে হাসপাতাল। দেরি নয়, ৯৯৯।', ev: ['nhs-head-injury', 'bd-999'], cue: { view: 'road', overlay: 'emergency', stage: { glow: [] } } },
+      ],
+      note: 'হাসপাতালের সংখ্যাটা ২০২ জন ভর্তি রোগীর প্রশ্নপত্রের বাছাই, রোগনির্ণয় নয়। সব আহত মানুষের কথা এতে বলা যায় না।',
+      interaction: {
+        type: 'say', prompt: 'মা দরজায় কী বললে ভালো হয়?',
+        options: [
+          { text: 'এত দেরি! কোথায় ছিলি?', fits: false, cue: { view: 'home', stage: { glow: [], poses: { ma: 'wonder' } } }, reply: 'রাগ শুনে আসল কথাটা আর বলা হয় না।', evidence: ['mind-ptsd-friends'] },
+          { text: 'পথে কষ্ট হয়, বাবা?', fits: true, cue: { view: 'home', stage: { glow: ['both'], poses: { ma: 'heed' } } }, reply: 'দোষ নেই, চাপও নেই। বলার একটা জায়গা হলো।', evidence: ['mind-ptsd-friends'] },
+          { text: 'কাল ওই রাস্তা দিয়েই আসবি!', fits: false, cue: { view: 'hero', stage: { pale: 0.8, stretch: 0.5, glow: [], poses: { hero: 'rooted' } } }, reply: 'জোর করলে ভয় বাড়তে পারে। ফেরাটা ধীরে, চিকিৎসকের সঙ্গে ঠিক করে।', evidence: ['mind-ptsd-friends', 'nhs111w-ptsd'] },
+        ],
+      },
     },
     {
       id: 'at-outside', title: 'রাশেদ যা দেখে', beat: 'companion', lens: 'outside', setting: 'urban',
@@ -146,6 +171,7 @@ export default {
       segments: [
         { text: 'চার সপ্তাহ পরও কষ্ট থাকলে দেখানো দরকার। কাজ বা ঘুম আটকে গেলে আগেই আসবেন।', ev: ['nhs111w-ptsd', 'nhs-ptsd'], ...doctor, cue: { view: 'talk' } },
         { text: 'এর জন্য আলাদা কথার চিকিৎসা আছে। ধীরে, আপনার গতিতে।', ev: ['nice-ptsd', 'who-ptsd'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'at-help-2b', text: 'এড়িয়ে চলা কাজে একটু একটু করে ফেরাও চিকিৎসার অংশ হতে পারে। যেমন, রাস্তায় চলা।', ev: ['nhs111w-ptsd'], ...doctor, cue: { view: 'pair' } },
         { text: 'ঘটনা অনেক বছর আগের হলেও চিকিৎসায় উপকার হতে পারে।', ev: ['nhs111w-ptsd'], cue: { view: 'face' } },
         { id: 'at-help-3b', text: 'ছোটরা খেলার মধ্যে ঘটনাটা ফিরিয়ে আনতে পারে। বিছানা ভেজাতে পারে, একা ঘুমাতে চায় না।', ev: ['nhs-ptsd-children'], cue: { view: 'talk' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-ptsd', 'who-ptsd'], cue: { view: 'door', stage: { glow: ['door'] } } },
@@ -181,6 +207,7 @@ export default {
   ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
+    'দুর্ঘটনা দেখানো হয়নি, কোনো গাড়িও দেখা যায় না: শুধু একটা নরম আলো সরে যায়, আর হর্ন মানে মাটিতে আলোর বৃত্ত।',
     'ঘটনাটা দেখানো, বলা বা শোনানো হয়নি। শব্দটা শুধু মাটিতে ছড়ানো আলোর বৃত্ত, আর স্মৃতির কার্ডগুলো ফাঁকা।',
     'সতর্কবার্তা গল্পের আগে আসে, থামানোর পথ সব সময় খোলা। তবু গল্পটা কারও পুরোনো ভয় জাগাতে পারে, তাই পুরো দৃশ্য ট্রমা বিশেষজ্ঞ দেখবেন।',
     'যৌন বা ঘরের নির্যাতনের আলাদা গল্প আছে। এখানে শুধু ১০৯ ও ১০৯৮ বলা হয়েছে।',
@@ -188,5 +215,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'সড়ক দুর্ঘটনার পরের একটা দৃশ্য যোগ: লম্বা ঘুরপথ, মায়ের ভুল বোঝা, মাথায় চোট লাগলে আগে হাসপাতাল। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

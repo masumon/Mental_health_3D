@@ -29,7 +29,7 @@ async function open(hash, { settings = LITE, device = PHONE, context = {}, init,
   return page;
 }
 const START = /শুরু করি|এখান থেকে দেখি/;
-const lesson = async (o = {}) => { const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o); await p.getByRole('button', { name: START }).click(); return p; };
+const lesson = async (o = {}) => { const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o); if (o.adult) await btn(p, '১৮ বা তার বেশি').click(); await p.getByRole('button', { name: START }).click(); return p; };
 const more = async (p) => { await btn(p, 'আরও').click(); return p.locator('dialog'); };
 const shut = (p) => p.keyboard.press('Escape');
 const at = (p) => p.locator('main.lesson').evaluate((m) => ({ scene: m.dataset.scene, segment: m.dataset.segment, status: m.dataset.status }));
@@ -196,6 +196,14 @@ const suites = {
     await p.locator('.guide', { hasText: 'ধীরে ছাড়ুন' }).waitFor({ timeout: 9000 });
     await btn(p, 'থামান').click();
     await btn(p, 'ছন্দ চালান').waitFor();
+    // A practice for a good day: chosen from the list, one squeeze held and let go.
+    await p.goto(`${site.url}#/practice`);
+    await p.getByRole('link', { name: 'শরীর ঢিলা করা' }).click();
+    await btn(p, 'পরেরটা').click();
+    await btn(p, 'একবার করি').click();
+    await p.locator('.guide', { hasText: 'এবার ছেড়ে দিন' }).waitFor({ timeout: 9000 });
+    await btn(p, 'থামান').click();
+    await btn(p, 'একবার করি').waitFor();
     clean(p);
   },
   async ways() {
@@ -273,6 +281,25 @@ const suites = {
     await p.locator('.intro').or(p.locator('.dock')).first().waitFor();
     clean(p);
   },
+  async inside() {
+    const p = await open('#/inside', { settings: { ...LITE, muted: true } });
+    await p.locator('.insides a[href="#/body/dizzy"]').click();
+    // A sign that can also be an emergency asks about that before it explains anything.
+    await p.locator('main[data-sign="dizzy"][data-step="check"] .alarms li').first().waitFor();
+    assert.equal(await p.locator('.then a[href="tel:999"]').count(), 1);
+    await btn(p, 'এমন কিছু নেই, দেখি').click();
+    await ready(p);
+    const seen = [];
+    for (let i = 0; i < 20; i++) {
+      seen.push(await p.locator('main').getAttribute('data-step'));
+      if (await btn(p, 'পরের ধাপ').isDisabled()) break;
+      await btn(p, 'পরের ধাপ').click();
+    }
+    assert.deepEqual(seen.slice(-3), ['doctor', 'say', 'family']);
+    await btn(p, 'আরও জানুন').click();
+    await p.getByText('শরীরের কারণও হতে পারে').waitFor();
+    clean(p);
+  },
   async failure() {
     let block = true;
     const p = await lesson({ routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())), context: { serviceWorkers: 'block' } });
@@ -340,7 +367,7 @@ async function access(which) {
       problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
     };
     const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/feel', '#/near', '#/topics', '#/adults', '#/family', '#/poster', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
+    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/practice', '#/practice/muscle', '#/topics/care', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/feel', '#/near', '#/topics', '#/adults', '#/family', '#/poster', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
       await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
       await check(p, hash);

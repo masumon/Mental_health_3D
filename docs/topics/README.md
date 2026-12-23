@@ -24,40 +24,39 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done |
 | [T27](T27.md) | কাজের চাপ ও রাগ | 5 | done |
-| [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on a story/ branch, by story builder 8 |
-| [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on a story/ branch, by story builder 5 |
+| [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on `story/marriage-health`: code written, not run yet |
+| [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | done |
 | [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
 | [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done |
-| [T26](T26.md) | লোকের সামনে ভয় | 6 | being built now, on a story/ branch, by story builder 6 |
+| [T26](T26.md) | লোকের সামনে ভয় | 6 | done |
 | [T17](T17.md) | মোবাইল ও গেম | 7 | done |
-| [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | being built now, on a story/ branch, by story builder 8 |
+| [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | done |
 | [T19](T19.md) | মাদক থেকে ফেরা | 7 | done |
 | [T20](T20.md) | অনলাইন জুয়া | 7 | done |
 | [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done |
 | [T22](T22.md) | ট্রমার পর | 8 | done |
-| [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
+| [T23](T23.md) | প্রিয়জন হারানো | 8 | done |
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | done |
 | [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | done |
 | [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | done |
-| [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
+| [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | done |
 | [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
 | [T41](T41.md) | মাঝখানে আটকে পড়া মানুষ | 4 | done |
 | [T38](T38.md) | অটিজম: অন্যভাবে গড়া একটা মন | 8 | done |
 | [T45](T45.md) | সম্পর্ক ভাঙা | 4 | done |
-| T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T42 | ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন | added later | being built now, on story/men-abuse; its outline is not in the research file yet |
-| T43 | মৃগী: খিঁচুনি জিনের আছর নয় | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T44 | শিখতে দেরি, কথা দেরিতে ফোটে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
+| [T43](T43.md) | মৃগী: খিঁচুনি জিনের আছর নয় | 8 | done |
+| [T42](T42.md) | ঘরে অপমানিত মানুষ | 4 | done |
+| [T39](T39.md) | মন বসে না, স্থির থাকা যায় না (ADHD) | 8 | done |
+| [T40](T40.md) | খাওয়া আর শরীর নিয়ে কষ্ট | 8 | done |
+| [T47](T47.md) | অনলাইনে ছবি দিয়ে ভয় দেখানো | 4 | done |
+| [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | done |
+| [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
+| [T50](T50.md) | তালাক বা আলাদা হওয়ার পর | 4 | done |
 | T46 | যে মানুষটা সেবা করে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T47 | ছবি দিয়ে ভয় দেখানো: অনলাইন ব্ল্যাকমেইল | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
-| T48 | আবেগের ঝড়: হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T50 | তালাক বা আলাদা হওয়ার পর | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T51 | তোতলানো ও চুপ হয়ে যাওয়া শিশু | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T53 | পরের ঘরে ছোট মানুষ | added later | being built now, on story/child-away; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 
 Before you take an open topic, look at the branches on GitHub (`git fetch && git branch -r`), then set its state in `state.json` to `building` with your branch and push that first.

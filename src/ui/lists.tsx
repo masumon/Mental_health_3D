@@ -3,7 +3,7 @@ import { Icon } from './icons';
 import { groupsOf, isOpen } from './pick';
 import { picture } from './ways';
 
-const SIGN: Record<string, string> = { mind: 'low', home: 'home', mistaken: 'eye', work: 'work', young: 'young', habit: 'mobile', loss: 'loss' };
+const SIGN: Record<string, string> = { mind: 'low', home: 'home', mistaken: 'eye', work: 'work', young: 'young', habit: 'mobile', loss: 'loss', care: 'together' };
 
 /** Narrows a long list. A group with nothing in it is not shown, so no touch ends in an empty page. */
 export function Groups({ of, at, onPick }: { of: Topic[]; at: string; onPick: (id: string) => void }) {

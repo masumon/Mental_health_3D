@@ -3864,6 +3864,1109 @@
    "app_use_bn": "বাইরে থেকে দেখার দৃশ্য",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-430",
+   "source_key": "CDC-AID",
+   "claim_bn": "খিঁচুনিতে পাশে থাকা, জিনিস সরানো, মাথার নিচে নরম কিছু, কাত করা, সময় দেখা; মুখে কিছু নয়; ৫ মিনিট পেরোলে জরুরি",
+   "source_title": "First Aid for Seizures",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+   "doi": "",
+   "published": "2024-05-15",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাষ্ট্রের",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-431",
+   "source_key": "WHO-EPI",
+   "claim_bn": "অতিরিক্ত বিদ্যুৎ সংকেত থেকে; ছোঁয়াচে নয়; ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন",
+   "source_title": "Epilepsy: fact sheet",
+   "publisher": "WHO",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+   "doi": "",
+   "published": "2024-02-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "ঊর্ধ্বসীমা, একজনের জন্য কথা নয়",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-432",
+   "source_key": "CTG-ATT",
+   "claim_bn": "৩৯০ স্বজনের ৫৯.৬% নাকে চামড়া ধরার কথা বলেন, ৬.৭% ঠিক প্রথম সাহায্য জানেন",
+   "source_title": "Knowledge, Attitude and Practice about Epilepsy among Attendants of Epilepsy Patients in Bangladesh: A Hospital Based Study",
+   "publisher": "JCMCTA 2024; 35(1): 10-15",
+   "url": "https://www.banglajol.info/index.php/JCMCTA/article/view/83877/54652",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটা হাসপাতাল, ২০১৭-১৮",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-433",
+   "source_key": "EPI-ACT",
+   "claim_bn": "বেশির ভাগ খিঁচুনি ছোট ও নিজে থামে; পরে মাথাব্যথা, ঘুম; আগে অদ্ভুত অনুভূতি",
+   "source_title": "Seizures",
+   "publisher": "Epilepsy Action",
+   "url": "https://www.epilepsy.org.uk/info/seizures",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-434",
+   "source_key": "CDC-SAFE",
+   "claim_bn": "একা সাঁতার নয়; কম ঘুমে খিঁচুনি আসতে পারে; মন খারাপ হলে সাহায্য",
+   "source_title": "Health and Safety Concerns with Epilepsy",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/epilepsy/health-safety-concerns/index.html",
+   "doi": "",
+   "published": "2024-05-15",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "ঝুঁকি একেকজনের একেক রকম",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-421",
+   "source_key": "HUNTLEY2019",
+   "claim_bn": "নির্যাতনের শিকার পুরুষেরা চুপ থাকেন অবিশ্বাসের ভয়ে, পুরুষত্ব নিয়ে লজ্জায় আর সন্তান হারানোর ভয়ে; বিশ্বাস করা ও দোষ না দেওয়া মুখ খুলতে সাহায্য করে।",
+   "source_title": "Help-seeking by male victims of domestic violence and abuse (DVA): a systematic review and qualitative evidence synthesis",
+   "publisher": "BMJ Open",
+   "url": "https://core.ac.uk/download/195284995.pdf",
+   "doi": "",
+   "published": "2019",
+   "accessed": "2026-12-23",
+   "evidence_type": "পদ্ধতিগত পর্যালোচনা (গুণগত)",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "বেশির ভাগ ধনী দেশের গবেষণা",
+   "related_topics": [
+    "T42",
+    "T09"
+   ],
+   "app_use_bn": "চায়ের দোকানের হাসি ও বন্ধুর উত্তর",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-422",
+   "source_key": "KARIM2021",
+   "claim_bn": "২৪টি গ্রামের ৯৬০ জন বিবাহিত পুরুষের ৯.৭ শতাংশ স্ত্রীর কাছ থেকে কখনো মানসিক নির্যাতনের কথা বলেছেন।",
+   "source_title": "Gender differences in marital violence: A cross-ethnic study among Bengali, Garo, and Santal communities in rural Bangladesh",
+   "publisher": "PLoS ONE (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133476/",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "জরিপ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "বেছে নেওয়া গ্রাম, জাতীয় হিসাব নয়; নারীদের জানানো নির্যাতন অনেক বেশি",
+   "related_topics": [
+    "T42"
+   ],
+   "app_use_bn": "\"পুরুষ আবার নির্যাতিত হয়?\" কথার উত্তর",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-423",
+   "source_key": "COKER2002",
+   "claim_bn": "সঙ্গীর নির্যাতনের সঙ্গে নারী ও পুরুষ দুজনেরই বিষণ্নতার লক্ষণ ও অসুস্থতার সম্পর্ক পাওয়া গেছে।",
+   "source_title": "Physical and mental health effects of intimate partner violence for men and women",
+   "publisher": "American Journal of Preventive Medicine",
+   "url": "https://uknowledge.uky.edu/crvaw_facpub/211",
+   "doi": "",
+   "published": "2002",
+   "accessed": "2026-12-23",
+   "evidence_type": "জরিপ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাষ্ট্রের পুরোনো তথ্য; কারণ প্রমাণ করে না",
+   "related_topics": [
+    "T42",
+    "T09"
+   ],
+   "app_use_bn": "অপমান শরীরে কোথায় যায়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-424",
+   "source_key": "LEGALAID2000",
+   "claim_bn": "আইনি তথ্য ও পরামর্শ যেকোনো আবেদনকারী পেতে পারেন, নারী বা পুরুষ।",
+   "source_title": "আইনগত সহায়তা প্রদান আইন, ২০০০",
+   "publisher": "Laws of Bangladesh",
+   "url": "https://bdlaws.minlaw.gov.bd/act-details-834.html",
+   "doi": "",
+   "published": "2000",
+   "accessed": "2026-12-23",
+   "evidence_type": "আইন",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "মামলার সহায়তায় শর্ত আছে; আইনজীবীর দেখা বাকি",
+   "related_topics": [
+    "T42",
+    "T09"
+   ],
+   "app_use_bn": "১৬৬৯৯ কার জন্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-321",
+   "source_key": "NHAD",
+   "claim_bn": "সহজে মন সরে যাওয়া, ভুলে যাওয়া, ছটফট; মেয়েরা কম ধরা পড়ে; পাঁচ বছরের নিচে অনেকেই ছটফটে; ক্লান্তি ও দুশ্চিন্তায় একই রকম দেখায়; ১৫ থেকে ২০ মিনিটের ভাগ, একবারে একটা কথা, তালিকা, প্রশংসা; ওষুধ শুধু বিশেষজ্ঞ শুরু করেন, সবার লাগে না; মন খারাপ ও আত্মহত্যার ঝুঁকি বেশি",
+   "source_title": "ADHD in children and young people",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "ব্রিটিশ সেবার কথা",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-322",
+   "source_key": "NHWA",
+   "claim_bn": "মস্তিষ্কের কাজের ধরন আলাদা",
+   "source_title": "ADHD in children and young people",
+   "publisher": "NHS 111 Wales",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/a/article/adhdinchildrenandyoungpeople",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ তথ্য; কীভাবে আলাদা, তা বিস্তারে নেই",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-323",
+   "source_key": "NMAD",
+   "claim_bn": "অন্তত ছয় মাস, একাধিক জায়গায়, ক্ষতি হলে তবেই; ঘুম, চাপ ও দুশ্চিন্তায় একই রকম; বংশের ভূমিকা বড়; বড় বয়সেও থাকে, সাহায্য নিতে দেরি হয়ে যায় না; ধৈর্য, সহজ নিয়ম, প্রশংসা",
+   "source_title": "Attention-Deficit/Hyperactivity Disorder: What You Need to Know (24-MH-8300)",
+   "publisher": "NIMH (US)",
+   "url": "https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "কারণ পুরো জানা নেই",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-324",
+   "source_key": "NMBR",
+   "claim_bn": "আট হাজারের বেশি শিশু-কিশোরের ছবিতে গভীর অংশের সঙ্গে সামনের কর্টেক্সের যোগাযোগ একটু অন্য রকম; সামনের অংশ মনোযোগ ও হঠাৎ আচরণ থামানোর সঙ্গে জড়িত",
+   "source_title": "NIH researchers identify brain connections associated with ADHD in youth",
+   "publisher": "NIMH (US), American Journal of Psychiatry",
+   "url": "https://www.nimh.nih.gov/news/science-updates/2024/nih-researchers-identify-brain-connections-associated-with-adhd-in-youth",
+   "doi": "10.1176/appi.ajp.20230026",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "বড় পর্যবেক্ষণ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "গড়ের মিল, ছোট পার্থক্য; কারণ প্রমাণ করে না; ছবি দিয়ে রোগ ধরা যায় না",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-325",
+   "source_key": "RCAD",
+   "claim_bn": "বড় হলে ছটফট কমে, মনোযোগের কষ্ট থেকে যেতে পারে; ভালো লাগা কাজে গভীর মনোযোগ, নতুন চিন্তা, বিপদে ভালো কাজ; নাম জানলে অনেকের স্বস্তি",
+   "source_title": "ADHD in adults",
+   "publisher": "Royal College of Psychiatrists",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/adhd-in-adults",
+   "doi": "",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "বিশেষজ্ঞ সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "ভালো দিকগুলো মানুষের নিজের বলা কথা, সবার নয়",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-326",
+   "source_key": "ADDH",
+   "claim_bn": "ঢাকার হাসপাতালে ADHD নিয়ে আসা ৫০ শিশু; গড় বয়স ৯.৩, ৭৬% ছেলে",
+   "source_title": "ADHD among children attending hospitals in Dhaka",
+   "publisher": "Bangladesh Journal of Psychiatry 2025;39(1):6-9",
+   "url": "https://www.banglajol.info/index.php/bjpsy/article/view/93181",
+   "doi": "10.3329/bjpsy.v39i1.93181",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "ছোট গবেষণা",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "মাত্র ৫০ জন, শুধু হাসপাতালের; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-327",
+   "source_key": "CDAD",
+   "claim_bn": "কারণ জানা নেই, বংশের ভূমিকা আছে; পর্দার সময় বেঁধে দেওয়া ভালো অভ্যাস",
+   "source_title": "About ADHD",
+   "publisher": "CDC (US)",
+   "url": "https://www.cdc.gov/adhd/about/index.html",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "পর্দাকে কারণ বলা হয়নি, শুধু অভ্যাসের কথা",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-328",
+   "source_key": "UNAD",
+   "claim_bn": "ভেতর থেকে কেমন লাগে: কথা হারিয়ে যাওয়া, শব্দ ও অস্থিরতা, সারাক্ষণ চেষ্টা, নিজেকে আলাদা ভাবা",
+   "source_title": "What ADHD feels like to me",
+   "publisher": "Understood.org",
+   "url": "https://www.understood.org/en/articles/what-adhd-feels-like-to-me",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "মানুষের অভিজ্ঞতা",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "কয়েকজন মানুষের অভিজ্ঞতা, শুধু অনুভূতির জন্য; কোনো কথা হুবহু নেওয়া হয়নি",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-329",
+   "source_key": "CDCL",
+   "claim_bn": "মন ধরে রাখতে বাড়তি পরিশ্রম লাগে; বিরতি, নড়াচড়া, মন টানে এমন জিনিস কমানো, ছোট কাজ, পরিষ্কার কথা, ভালো কাজে ঘন ঘন প্রশংসা",
+   "source_title": "ADHD in the Classroom: Helping Children Succeed in School",
+   "publisher": "CDC (US)",
+   "url": "https://www.cdc.gov/adhd/treatment/classroom.html",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "বোর্ড মোছার কাজ বা জানালা থেকে সরানো আমাদের উদাহরণ, পাতায় হুবহু নেই",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-330",
+   "source_key": "ADHI",
+   "claim_bn": "আঠারো শতকের শেষ দিকের চিকিৎসকের বইয়েও এমন মনোযোগের কষ্টের বর্ণনা আছে",
+   "source_title": "Who says this is a modern disorder? The early history of attention deficit hyperactivity disorder",
+   "publisher": "World Journal of Psychiatry 2015;5(4):379-386",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26740929/",
+   "doi": "10.5498/wjp.v5.i4.379",
+   "published": "2015",
+   "accessed": "2026-12-23",
+   "evidence_type": "পর্যালোচনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "ইতিহাসের পর্যালোচনা; সারাংশ পড়া হয়েছে; তখনকার কেউ কেউ অন্য অসুখেও ভুগতে পারেন",
+   "related_topics": [
+    "T39"
+   ],
+   "app_use_bn": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-331",
+   "source_key": "NHED",
+   "claim_bn": "খাবার দিয়ে অনুভূতি সামলানোর চেষ্টা; যে কারও হতে পারে, কিশোর ও তরুণ বয়সে বেশি; শীত, ক্লান্তি, মাথা ঘোরা, মাসিক বন্ধ; শরীর বা খাওয়া নিয়ে সমালোচনা একটা ঝুঁকি; কাছের কাউকে নিয়ে ডাক্তারের কাছে যাওয়া; চিকিৎসায় বেশির ভাগ মানুষ ভালো হতে পারেন, সময় একেকজনের একেক রকম",
+   "source_title": "Overview: Eating disorders",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/overview/",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "ব্রিটিশ সেবার কথা; বুকের ভার বা আলাদা কথাগুলো আমাদের ভাষা",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-332",
+   "source_key": "NHEP",
+   "claim_bn": "দোষ না দিয়ে নিজের চিন্তার কথা বলা; রাগের পেছনে ভয় থাকতে পারে; চেহারা নিয়ে ভালো কথাও এড়ানো; টেবিলে অন্য গল্প; খাওয়ার পরে পরিবারের সঙ্গে কিছু করা; গুণের প্রশংসা; খুলে না বললেও আবার চেষ্টা",
+   "source_title": "Advice for parents: Eating disorders",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/advice-for-parents/",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "অসুখ ধরা পড়েছে এমন সন্তানের অভিভাবকের জন্য লেখা; লুডু আমাদের উদাহরণ",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-333",
+   "source_key": "NMED",
+   "claim_bn": "ইচ্ছা করে নেওয়া কিছু নয়, গুরুতর অসুখ; যেকোনো গড়ন, লিঙ্গ ও বয়সের মানুষের হতে পারে; বংশ, শরীর, মন ও সমাজ মিলে কারণ; হাড়, হৃৎপিণ্ড ও নাড়ির ক্ষতি; মৃত্যুঝুঁকি ও আত্মহত্যার ঝুঁকি আছে; কিশোর বয়সে পরিবারভিত্তিক চিকিৎসা; আগে চিকিৎসা জরুরি",
+   "source_title": "Eating Disorders: What You Need to Know",
+   "publisher": "NIMH (US)",
+   "url": "https://www.nimh.nih.gov/health/publications/eating-disorders",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "কারণ পুরো জানা নেই; সব ধরনের জন্য একই ঝুঁকি নয়",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-334",
+   "source_key": "OXED",
+   "claim_bn": "পেছনের অনুভূতি বোঝার চেষ্টা; বেশি জোরাজুরি না করা; খাবার ছাড়া অন্য কিছু একসঙ্গে করা; পারিবারিক খাওয়া আনন্দের রাখা",
+   "source_title": "Advice for parents and carers of young people with eating disorders",
+   "publisher": "Oxford Health NHS Foundation Trust",
+   "url": "https://oxfordhealth.nhs.uk/camhs/carers/ed/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "বিশেষজ্ঞ সেবার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটা এলাকার সেবার পাতা",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-335",
+   "source_key": "LOED",
+   "claim_bn": "অজ্ঞান হওয়া, বুকে ব্যথা বা বুক ধড়ফড়, এলোমেলো কথা, খিঁচুনি, আত্মহত্যার কথা: জরুরি বিভাগে যাওয়া",
+   "source_title": "Worsening symptom advice for eating disorders (CAMHS)",
+   "publisher": "NHS Lothian",
+   "url": "https://apps.nhslothian.scot/files/sites/2/Worsening-symptom-advice-for-eating-disorders-CAMHS-v1.1-PIL.pdf",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "বিশেষজ্ঞ সেবার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটা এলাকার সেবার কাগজ; পুরো তালিকা আরও লম্বা, গল্পে তিনটা আছে",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-336",
+   "source_key": "CCIS",
+   "claim_bn": "শরীর শক্তি কম পেলে মনোযোগ ও সিদ্ধান্ত নেওয়া কঠিন হয়, একই চিন্তা ঘোরে, খাবারের ভাবনা সারাক্ষণ থাকে; শরীর আবার শক্তি পেলে ধীরে ধীরে কমে",
+   "source_title": "What is Starvation Syndrome? (information sheet)",
+   "publisher": "Centre for Clinical Interventions, Western Australia",
+   "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Mental-Health-Professionals/Eating-Disorders/Eating-Disorders---Information-Sheets/Eating-Disorders-Information-Sheet---What-is-Starvation-Syndrome.pdf",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "বিশেষজ্ঞ সেবার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "কম খাওয়ার কষ্ট নিয়ে লেখা, সব খাওয়ার অসুখে এক রকম নয়; মস্তিষ্কের কোন অংশ, তা বলা নেই",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-337",
+   "source_key": "EDBD",
+   "claim_bn": "দুই বিশ্ববিদ্যালয়ের ৭০০ শিক্ষার্থীর ৩০.৬% প্রশ্নমালায় ঝুঁকির ঘরে",
+   "source_title": "Internet addiction, depressive symptoms, and anxiety symptoms are associated with the risk of eating disorders among university students in Bangladesh",
+   "publisher": "Al Banna MH et al. Scientific Reports 13:20527",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10665554/",
+   "doi": "10.1038/s41598-023-47101-z",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "একবারের জরিপ",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "ঝুঁকি মানে অসুখ নয়; মাত্র দুই বিশ্ববিদ্যালয়",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-338",
+   "source_key": "DSED",
+   "claim_bn": "আত্মীয়ের মন্তব্য, ভাইবোনের সঙ্গে তুলনা, লজ্জা, দাওয়াত এড়ানো, \"ইচ্ছা করলেই পারো\", এ দেশে এমন হয় বলে অনেকের বিশ্বাস না করা",
+   "source_title": "Living with an eating disorder",
+   "publisher": "The Daily Star, Bangladesh",
+   "url": "https://www.thedailystar.net/shout/news/living-eating-disorder-3069501",
+   "doi": "",
+   "published": "2022",
+   "accessed": "2026-12-23",
+   "evidence_type": "মানুষের অভিজ্ঞতা, সংবাদপত্র",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "কয়েকজনের অভিজ্ঞতা, শুধু অনুভূতি ও চারপাশের জন্য; কোনো কথা হুবহু নেওয়া হয়নি",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-339",
+   "source_key": "HHSS",
+   "claim_bn": "অন্যের ছবির সঙ্গে নিজেকে মাপা, শরীর নিয়ে কষ্ট ও খাওয়ার কষ্ট বাড়তে পারে, কিশোরী মেয়েদের বেশি",
+   "source_title": "Social Media and Youth Mental Health: advisory summary",
+   "publisher": "US Surgeon General, HHS",
+   "url": "https://www.hhs.gov/sites/default/files/sg-youth-mental-health-social-media-summary.pdf",
+   "doi": "",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সম্পর্ক দেখায়, সবার ক্ষতি হয় বলে না; মার্কিন তথ্য",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-413",
+   "source_key": "UNICEF_SEXTORTION",
+   "claim_bn": "একা চেপে রেখো না; বাবা মা শান্ত থেকে দোষ না দিয়ে একসঙ্গে কাজ করবেন।",
+   "source_title": "What is sextortion?",
+   "publisher": "UNICEF",
+   "url": "https://www.unicef.org/parenting/child-care/digital-parenting/what-is-sextortion",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "প্রথম কথাটা কী হবে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-414",
+   "source_key": "NCA_SEXTORTION",
+   "claim_bn": "টাকা দিলে থামার নিশ্চয়তা নেই, আরও চাইতে পারে; প্রমাণ রেখে জানাও; ছেলেরাও ঝুঁকিতে।",
+   "source_title": "Sextortion",
+   "publisher": "National Crime Agency",
+   "url": "https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের অভিজ্ঞতা",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "টাকা না দেওয়ার কারণ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-415",
+   "source_key": "ESAFETY_SEXTORTION",
+   "claim_bn": "প্রমাণ রাখা, বন্ধুদেরও ব্লক করতে বলা, অ্যাকাউন্ট মুছে না ফেলা; টাকা দিলে দ্রুত ব্যাংককে জানানো।",
+   "source_title": "How to deal with sextortion",
+   "publisher": "eSafety Commissioner",
+   "url": "https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "অস্ট্রেলিয়া; দেশের মোবাইল ব্যাংকিংয়ে কতটা কাজ হয় জানা নেই",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "ধাপগুলো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-416",
+   "source_key": "TAKE_IT_DOWN",
+   "claim_bn": "আঠারোর আগে তোলা ছবি না পাঠিয়েই কিছু অ্যাপে আটকাতে বলা যায়।",
+   "source_title": "Take It Down FAQ",
+   "publisher": "NCMEC",
+   "url": "https://takeitdown.ncmec.org/faq/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সব অ্যাপে নয়; পুরো মুছে যাওয়ার নিশ্চয়তা নেই",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "ছবি আটকানোর পথ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-417",
+   "source_key": "STOPNCII",
+   "claim_bn": "আঠারো বা তার বেশি বয়সে তোলা ছবির জন্য একই রকম সেবা।",
+   "source_title": "StopNCII FAQ",
+   "publisher": "StopNCII.org",
+   "url": "https://stopncii.org/faq/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "শুধু অংশ নেওয়া অ্যাপে",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "ধাপের নিচের টীকা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-418",
+   "source_key": "RAHMAN2023",
+   "claim_bn": "৪৯১ জন বিশ্ববিদ্যালয় শিক্ষার্থীর মধ্যে অনলাইন হয়রানির সঙ্গে বিষণ্নতা ও উদ্বেগের লক্ষণ বেশি মিলেছে।",
+   "source_title": "Cyber-victimisation among university students in Bangladesh",
+   "publisher": "J Health Popul Nutr (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629170/",
+   "doi": "",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "অনলাইনে সুবিধামতো বাছাই, একবারের মাপ, ছকে কিছু অমিল",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "একা চেপে রাখার ভার",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-435",
+   "source_key": "RCP-GLD",
+   "claim_bn": "শেখা চলতে থাকে, ধীরে; মানসিক রোগ নয়; কারণ অনেক সময় অজানা",
+   "source_title": "The child with general learning disability: for parents and carers",
+   "publisher": "Royal College of Psychiatrists",
+   "url": "https://www.rcpsych.ac.uk/mental-health/parents-and-young-people/information-for-parents-and-carers/the-child-with-general-learning-disability-for-parents-and-carers",
+   "doi": "",
+   "published": "2015-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের, পুরোনো",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-436",
+   "source_key": "AAP-LANG",
+   "claim_bn": "কানের পরীক্ষা, স্পিচ থেরাপি; আগে সাহায্যে তফাত; অটিজমের ইশারা হতে পারে",
+   "source_title": "Language Delays in Toddlers: Information for Parents",
+   "publisher": "American Academy of Pediatrics",
+   "url": "https://healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx",
+   "doi": "",
+   "published": "2021-04-30",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাষ্ট্রের",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-437",
+   "source_key": "EVE-SLT",
+   "claim_bn": "এক, দুই ও তিন বছরে কখন দেখাতে হবে",
+   "source_title": "When to be concerned: community speech and language therapy",
+   "publisher": "Evelina London (NHS)",
+   "url": "https://www.evelinalondon.nhs.uk/our-services/community/community-speech-and-language-therapy/when-to-be-concerned.aspx",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "এক হাসপাতালের পাতা",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-438",
+   "source_key": "BD-NDD",
+   "claim_bn": "৯০৬ অভিভাবকের ৭৮.৮% মাঝারি চাপে",
+   "source_title": "Quality of Life, Coping Strategies, and Psychosocial Support Status of Caregivers Having Children With Neurodevelopmental Disabilities",
+   "publisher": "Cureus 2024; 16(9): e68640",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11451428/",
+   "doi": "10.7759/cureus.68640",
+   "published": "2024-09-04",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "কেন্দ্রে আসা মানুষ, ২০১৯",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-439",
+   "source_key": "RCN-STEP",
+   "claim_bn": "ছোট ধাপ, করে দেখানো, বারবার, প্রশংসা",
+   "source_title": "Teaching skills to children with disability",
+   "publisher": "Raising Children Network",
+   "url": "https://raisingchildren.net.au/disability/school-play-work/learning-behaviour/teaching-skills-to-children-with-disability",
+   "doi": "",
+   "published": "2025-12-22",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "অস্ট্রেলিয়ার",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-450",
+   "source_key": "NHS_MOOD_EMPTY",
+   "claim_bn": "অল্প সময়ে মেজাজের বড় ওঠানামা, ফাঁকা লাগা, ছেড়ে যাওয়ার ভয়, মানুষকে পুরো ভালো বা পুরো খারাপ মনে হওয়া একসঙ্গে থাকতে পারে।",
+   "source_title": "Symptoms",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/symptoms/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "একটি রোগের পাতা; গল্পে রোগের নাম নেই",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "ঝড় ও ফাঁকার ছবি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-451",
+   "source_key": "NHS_MOOD_CAUSES",
+   "claim_bn": "একটা কারণ নেই, কয়েকটা জিনিস মিলে হয়।",
+   "source_title": "Causes",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/causes/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি রোগের পাতা; মস্তিষ্কের রাসায়নিকের অনুমান নেওয়া হয়নি",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "কেন হয়, এক লাইনে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-452",
+   "source_key": "CAMHS_REGULATION",
+   "claim_bn": "কারও অনুভূতি কয়েক সেকেন্ডে শূন্য থেকে একশোতে ওঠে; নাম দেওয়া ও তাগিদ পার হতে দেওয়া শেখা যায়।",
+   "source_title": "Emotional regulation",
+   "publisher": "Manchester University NHS Foundation Trust, CAMHS",
+   "url": "https://mft.nhs.uk/camhs/advice/emotional-regulation",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "কিশোর সেবার পরামর্শ",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "শরীরের দৃশ্য ও তিনটা কাজ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-453",
+   "source_key": "MIND_MANAGING_ANGER",
+   "claim_bn": "সাড়া দিতে একটু দেরি, সরে যাওয়া, ধীর শ্বাস, পরে কথায় ফেরা।",
+   "source_title": "Managing anger",
+   "publisher": "Mind",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/managing-anger/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "তিনটা কাজ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-454",
+   "source_key": "MIND_FRIENDS_LIMITS",
+   "claim_bn": "গরম মুহূর্তে তর্ক নয়; সরে গিয়ে ফেরা, শান্ত সময়ে সীমা, নিজের যত্ন।",
+   "source_title": "For friends and family",
+   "publisher": "Mind",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/borderline-personality-disorder-bpd/for-friends-and-family/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি রোগের পাতা; পরীক্ষা করা ফল নয়",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "রুমার কাজ ও সীমা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-455",
+   "source_key": "BURKLUND2014",
+   "claim_bn": "নিজের অনুভূতির নাম বললে কষ্ট কিছুটা কমেছে।",
+   "source_title": "The common and distinct neural bases of affect labeling and reappraisal in healthy adults",
+   "publisher": "Frontiers in Psychology (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970015/",
+   "doi": "",
+   "published": "2014",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "৩৯ জন সুস্থ বয়স্ক মানুষ, ছবি দেখে মাপা",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "\"আমি ভয় পেয়েছি\" বলার কারণ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-456",
+   "source_key": "MILLER2020",
+   "claim_bn": "ফাঁকা লাগা মানে নিজের ও অন্যদের থেকে বিচ্ছিন্ন বোধ; মাপা কঠিন, গবেষণা কম।",
+   "source_title": "Measuring the shadows: A systematic review of chronic emptiness",
+   "publisher": "PLoS ONE (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329066/",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি রোগের মানুষদের নিয়ে",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "ফাঁকা কাচের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-457",
+   "source_key": "NICE_TALK_TEAM",
+   "claim_bn": "কথা বলে চিকিৎসা, একটি দলের সঙ্গে, এক বছর বা বেশি লাগতে পারে।",
+   "source_title": "What treatment should I be offered?",
+   "publisher": "NICE",
+   "url": "https://www.nice.org.uk/guidance/cg78/ifp/chapter/What-treatment-should-I-be-offered-for-borderline-personality-disorder",
+   "doi": "",
+   "published": "2009",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "বাংলাদেশে কোথায় আছে দেখা বাকি",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "চিকিৎসার লাইন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-458",
+   "source_key": "NHS_THYROID_OVER",
+   "claim_bn": "থাইরয়েড বেশি চললে মেজাজ ওঠানামা ও বুক ধড়ফড় হতে পারে; রক্ত পরীক্ষায় বোঝা যায়।",
+   "source_title": "Overactive thyroid: Symptoms",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "লক্ষণ অন্য কারণেও হয়",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "আগে শরীর দেখা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-460",
+   "source_key": "HEALTHDIRECT_DIVORCE",
+   "claim_bn": "সংসার ভাঙলে শরীর ও মনে জোরালো সাড়া স্বাভাবিক; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার।",
+   "source_title": "Coping with divorce or breakup",
+   "publisher": "Healthdirect Australia",
+   "url": "https://www.healthdirect.gov.au/coping-with-divorce-or-breakup",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ, অস্ট্রেলিয়ার",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "শরীরের দৃশ্য, সন্তানের কথা, কখন সাহায্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-461",
+   "source_key": "BETTERHEALTH_CHILDREN",
+   "claim_bn": "সন্তানকে বারবার বলা যে তার দোষ নয়; তাকে দিয়ে অন্য বাড়ির খোঁজ নেওয়া নয়; নিয়মিত রুটিন।",
+   "source_title": "Family breakups - supporting children",
+   "publisher": "Better Health Channel, Victoria",
+   "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/family-breakups-supporting-children",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ, অস্ট্রেলিয়ার",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "তিতলির দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-462",
+   "source_key": "SBARRA2015",
+   "claim_bn": "বেশির ভাগ মানুষ সামলে ওঠেন, ১০ থেকে ১৫ শতাংশের বড় কষ্ট থাকে; দশ সপ্তাহের পরও ঘুমের সমস্যা গুরুত্বপূর্ণ।",
+   "source_title": "Divorce and Health: Current Trends and Future Directions",
+   "publisher": "Psychosomatic Medicine (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4397145/",
+   "doi": "",
+   "published": "2015",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "পশ্চিমা গবেষণা; কারণ প্রমাণিত নয়",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "ডাক্তারের লাইন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-463",
+   "source_key": "OLIFFE2022",
+   "claim_bn": "সম্পর্ক শেষ হলে পুরুষেরা কষ্ট লুকাতে পারেন, বিচারের ভয়ে; ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন।",
+   "source_title": "Mapping Men’s Mental Health Help-Seeking After an Intimate Partner Relationship Break-Up",
+   "publisher": "Qualitative Health Research (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9411703/",
+   "doi": "",
+   "published": "2022",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "৪৭ জন, কানাডা ও অস্ট্রেলিয়া",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "জাহিদের \"ভালো আছি\"",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-464",
+   "source_key": "NAHAR2020",
+   "claim_bn": "ঢাকার ১৫৬ জন একা মায়ের ৪৮.৮ শতাংশের বিষণ্নতা বা দুশ্চিন্তার রোগ পাওয়া গেছে।",
+   "source_title": "Depressive and anxiety disorders among single mothers in Dhaka",
+   "publisher": "International Journal of Social Psychiatry",
+   "url": "https://journals.sagepub.com/doi/10.1177/0020764020920671",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "শুধু সারাংশ পড়া; বেছে নেওয়া নমুনা; কত জন তালাকপ্রাপ্ত বলা নেই",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "কলপাড়ের দৃশ্যে এক লাইন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-465",
+   "source_key": "DAILYSTAR_SINGLE_MOTHERS",
+   "claim_bn": "একা মায়েরা আত্মীয়দের প্রশ্ন ও প্রতিবেশীর দূরে সরে যাওয়ার কথা বলেছেন।",
+   "source_title": "The hidden struggles of single mothers in Dhaka",
+   "publisher": "The Daily Star",
+   "url": "https://www.thedailystar.net/opinion/views/news/the-hidden-struggles-single-mothers-dhaka-3972751",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "মতামত",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "৯ জন, মতামত লেখা",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "কলপাড়ের চুপ; সংখ্যা হিসেবে নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-466",
+   "source_key": "PROTHOMALO_SVRS2022",
+   "claim_bn": "২০২২ সালে দেশে স্থূল তালাকের হার ১.৪, আগের বছরগুলোতে ০.৬ থেকে ১.১।",
+   "source_title": "Extramarital relationships are main reason for divorce",
+   "publisher": "Prothom Alo English, BBS SVRS 2022 থেকে",
+   "url": "https://en.prothomalo.com/bangladesh/bi48k3yakr",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "দ্বিতীয় হাতের খবর, মূল BBS প্রতিবেদন পড়া হয়নি; খবরে হারের একক লেখা নেই; কারণের সংখ্যাগুলো পরস্পর মেলে না",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "গল্পে বলা হয়নি; মূল প্রতিবেদন মিলিয়ে তবেই ব্যবহার",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

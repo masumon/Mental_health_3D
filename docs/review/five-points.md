@@ -36,13 +36,36 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `gambling` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `child-bride` | yes, by `feels` | part, breakfast first and one small thing a day | yes, body, heart, belly and the growing front of the brain | yes | now yes, family yes, when yes, where yes |
 | `voices` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `epilepsy` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `marriage-health` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `shame-cycle` | yes | yes | yes | yes | now yes, family part, when yes, where yes |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
+| `first-visit` | part | yes | yes | yes | now part, family yes, when yes, where yes |
+| `first-minutes` | part | part | now | yes | now yes, family yes, when yes, where part |
+| `when-to-go` | yes (`recognise`) | part | now | yes | now yes, family yes, when yes, where yes |
+| `therapies` | yes (threads, steps of the ghat) | part | no | yes | therapy yes, family yes, medicine in general yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 | `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
 | `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
+| `hurt-at-home` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `grief` | yes (`feels`) | part | yes | yes | now yes, family yes (daughter and neighbour), when yes, where yes |
+| `food-and-body` | yes, by `feels` | part | yes | yes | now yes (pebbles into the clay bowl, by touch), family yes, when yes, where yes |
+| `adhd` | yes, by `feels` | part | yes | yes | now yes (window, one line, sand clock, a small job, by touch), school yes, when yes, where yes |
+| `child-away` | yes, by `feels` | yes, slow breaths that still the quilt | yes, brain, throat, belly and sleep, then the calming nerve | yes | now yes, family yes (those a child lives with), when yes, where yes |
+| `attraction` | yes (`feels`) | yes, path of light | yes | yes | now yes, family yes, when yes, where yes |
+| `phobia` | yes, by `feels` | yes; the power cut is dark but silent and short, no needle, blood or animal is shown | yes; inside: network, person, heart, arms, brain | yes: force does not break a fear, avoiding feeds it; a bite and pressure in the chest are never called fear | now yes, family yes, when yes, where yes |
+| `all-eyes` | yes, by `feels` | yes, a long breath in which the eyes grow small | yes, nerves, hands, throat and brain | yes | now yes, family yes, when yes, where yes |
+| `online-threat` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `slow-learning` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `practice` | yes (water over the steps) | part | no | yes | practice yes, doctor yes |
+| `who-helps` | yes (glass wall, threads, water) | part | yes (mockery, harmful cures) | yes | family yes, friend yes, teacher yes, imam yes, doctor yes |
+| `recovery` | yes (water over the steps) | part | part | yes | family yes, doctor yes, school yes, work yes, rights yes |
+| `storm-inside` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `after-divorce` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `one-more` | yes, by `feels` | yes, door after door closes and the room comes back | yes, the pull, the late brake, neck, eyes and the night signal | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -78,7 +101,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `control-at-home` | p | y | y | y | y | y | y | y | y | p | y | p | y | y |
 | `low-mood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `ocd` | p | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `after-trauma` | y | y | y | p | y | y | y | y | p | p | y | y | y | y |
+| `after-trauma` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
 | `children-away` | y | y | y | y | y | p | y | y | y | p | y | y | y | y |
 | `childless` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `memory` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
@@ -101,6 +124,23 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `breakup` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
 | `child-bride` | y | y | y | y | y | y | y | y | y | y | y | p | y | y |
 | `voices` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `epilepsy` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `marriage-health` | y | y | y | y | y | y | p | y | y | p | p | y | y | y |
+| `shame-cycle` | y | y | y | y | y | y | p | y | y | p | p | y | y | y |
+| `hurt-at-home` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
+| `grief` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+| `food-and-body` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `adhd` | y | y | y | y | y | y | p | y | p | y | y | y | y | y |
+| `child-away` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `attraction` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `phobia` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `all-eyes` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `online-threat` | y | y | y | y | y | y | y | p | y | y | y | y | y | y |
+| `slow-learning` | y | y | y | y | y | y | y | y | y | y | y | y | p | y |
+| `storm-inside` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `after-divorce` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+
+The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
@@ -112,8 +152,6 @@ In `control-at-home` the one near is the neighbour, because the family is where 
 | `unreality` | what the brain and the hormones do | one body scene: alarm on, feeling turned down |
 | `sleep-paralysis`, `nightmares` | how it shows the next day, and what the house makes of it | one line and one pose at breakfast |
 | `before-marriage` | the body is shown, the behaviour hardly, and "she is just being difficult" is not answered | one line of a relative, one answer |
-| `after-trauma` | what he avoids and does, more than what he feels | one shot: the longer road he now takes |
-| `one-more` | yes, by `feels` | yes, door after door closes and the room comes back | yes, the pull, the late brake, neck, eyes and the night signal | yes | now yes, family yes, when yes, where yes |
 | `child-fear` | the body is told through a bird, a cloud and an ember, never opened | right for a small child; the grown-up beside the child could be shown the real body |
 | `old-age` | the body behind low mood in old age is said, not shown | leave until the hormones are on `main` |
 
