@@ -20,7 +20,6 @@ const COLD = new THREE.Color('#6d86a8'), LIT = new THREE.Color('#ffd592');
 export const bansh: PlaceMaker = ({ high, u }) => {
   const group = new THREE.Group(), r = seeded(41);
   const shell = new Kit(high), wall = new Kit(high), metal = new Kit(high).of('metal'), k = new Kit(high), shine = new Kit(high).of('metal');
-  const grain = (p: THREE.Vector3) => mix(WOOD, '#8c674a', 0.5 + 0.5 * Math.sin(p.x * 39 + p.y * 3 + Math.sin(p.z * 8) * 2));
 
   /* The house. Brick below, lime wash above, eaten by rain near the plinth. */
   const wash = (p: THREE.Vector3) => mix('#c9c3a4', '#b3ab8c', 0.5 + 0.5 * Math.sin(p.x * 2.1 + p.y * 2.9))

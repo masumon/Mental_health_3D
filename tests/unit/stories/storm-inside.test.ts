@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import story from '../../../src/content/lessons/storm-inside.json';
+import raw from '../../../src/content/lessons/storm-inside.json';
+import { lessonSchema } from '../../../src/lesson/schema';
+
+const story = lessonSchema.parse(raw);
 
 type Pick = { text: string; reply: string; fits?: boolean };
 type Ask = { interaction?: { options?: Pick[]; spots?: { name: string; reply: string }[] } };

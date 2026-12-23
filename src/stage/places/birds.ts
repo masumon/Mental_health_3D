@@ -15,7 +15,7 @@ const LONG = 0.07;
 export function flock(u: PlaceUniforms, papers: string[], high: boolean, seed = 7): Flock {
   const group = new THREE.Group(), r = seeded(seed), mat = placeMaterial(u, { side: THREE.DoubleSide, grain: 0.03, roughness: 0.92 });
   const fold = (a: P3, b: P3, tip: P3): P3[][] => [0, 1, 2, 3].map((i) => { const q = i / 3, on = (p: P3): P3 => p.map((x, j) => THREE.MathUtils.lerp(x, tip[j]!, q)) as P3; const A = on(a), B = on(b); return [A, [0, 1, 2].map((j) => (A[j]! + B[j]!) / 2) as P3, B]; });
-  const birds = papers.map((paper, i) => {
+  const birds = papers.map((paper) => {
     const root = new THREE.Group(), body = new Kit(high), l = LONG * (0.92 + r() * 0.16), crease = (p: THREE.Vector3) => mix(paper, '#ffffff', 0.22 + 0.2 * Math.sin(p.z * 210 + p.y * 160));
     for (const s of [-1, 1]) body.sheet(fold([0, 0.16 * l, -0.34 * l], [0, 0.16 * l, 0.3 * l], [s * 0.1 * l, -0.02 * l, 0.02 * l]), crease, { of: 'plain' });
     body.sheet(fold([0, 0.02 * l, 0.12 * l], [0, 0.2 * l, 0.26 * l], [0, 0.5 * l, 0.46 * l]), crease, { of: 'plain' }).sheet(fold([0, 0.5 * l, 0.46 * l], [0, 0.4 * l, 0.41 * l], [0, 0.4 * l, 0.62 * l]), (p) => mix(paper, '#8a4a32', p.z > 0.55 * l ? 0.4 : 0.12), { of: 'plain' });

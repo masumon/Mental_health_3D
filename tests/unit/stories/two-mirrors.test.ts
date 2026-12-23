@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import story from '../../../src/content/lessons/two-mirrors.json';
+import raw from '../../../src/content/lessons/two-mirrors.json';
+import { lessonSchema } from '../../../src/lesson/schema';
+
+const story = lessonSchema.parse(raw);
 
 type Ask = { interaction?: { type: string; options?: { text: string; fits?: boolean }[]; spots?: { mark: string }[] } };
 const lines = story.scenes.flatMap((s) => s.segments), said = lines.map((g) => g.text).join(' '), all = JSON.stringify(story);

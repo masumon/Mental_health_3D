@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import story from '../../../src/content/lessons/child-bride.json';
+import raw from '../../../src/content/lessons/child-bride.json';
+import { lessonSchema } from '../../../src/lesson/schema';
+
+const story = lessonSchema.parse(raw);
 
 const lines = story.scenes.flatMap((s) => s.segments), said = lines.map((g) => g.text).join(' ');
 const all = JSON.stringify(story), shown = JSON.stringify(story.scenes);

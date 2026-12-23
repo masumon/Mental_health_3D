@@ -4,7 +4,7 @@ import family from '../content/family.json';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, Physiology } from '../engine/types';
 import { LessonPlayer } from '../lesson/player';
-import { askState, resolveState } from '../lesson/resolve';
+import { askState, placesOf, resolveState } from '../lesson/resolve';
 import type { Cue, Lesson } from '../lesson/schema';
 import { hush, say } from '../narration/say';
 import { createVoices, onVoicesChanged } from '../narration/voices';
@@ -68,11 +68,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const task = snap.status === 'interaction' ? scene.interaction : undefined;
   const base = useMemo(() => (task ? askState(scene, cue) : resolveState(scene, snap.segment)), [scene, snap.segment, task, cue]);
   const state = useMemo(() => (body ? { ...base, physiology: { ...base.physiology, ...body }, ease: 2 } : base), [base, body]);
-  const places = useMemo(() => {
-    const all = lesson.scenes.flatMap((s) => s.state.stage?.place ?? []);
-    const first = lesson.scenes[snap.scene]!.state.stage?.place;
-    return [...new Set(first ? [first, ...all] : all)];
-  }, [lesson]);
+  const places = useMemo(() => placesOf(lesson, lesson.scenes[snap.scene]!.state.stage?.place), [lesson]);
   const playing = snap.status === 'playing';
   const place = scene.state.stage?.place;
   const part = selected && !task ? PART.get(selected) : undefined;

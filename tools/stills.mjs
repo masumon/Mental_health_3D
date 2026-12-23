@@ -28,7 +28,8 @@ const browser = await launch();
 async function worker(n) {
   const page = await browser.newPage({ viewport: { width: 820, height: 820 } });
   page.on('pageerror', (e) => console.error(e.message));
-  await page.addInitScript(() => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'high' })));
+  // about:blank has no storage of its own; only the app's page needs the setting.
+  await page.addInitScript(() => { if (location.protocol.startsWith('http')) localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'high' })); });
   let open = '';
   for (;;) {
     const job = list.shift();

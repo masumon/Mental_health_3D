@@ -38,6 +38,7 @@ describe('the one who cares for everyone', () => {
   it('names no medicine and no other phone number', () => {
     const all = JSON.stringify(story.scenes);
     expect(all).not.toMatch(/মি\.?গ্রা|ট্যাবলেট/);
-    for (const n of all.match(/[০-৯]{3,}/g) ?? []) expect(['৯৯৯', '১৬২৬৩']).toContain(n);
+    // Not phone numbers: the year of a survey, in a note. Named one by one, so that any other number still fails.
+    for (const n of all.match(/[০-৯]{3,}/g) ?? []) expect(['৯৯৯', '১৬২৬৩', '২০২১']).toContain(n);
   });
 });

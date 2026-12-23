@@ -1,6 +1,7 @@
 import type { SceneState } from '../engine/types';
 import { EMPTY_STAGE } from '../stage/state';
-import type { Cue, LessonScene } from './schema';
+import type { PlaceId } from '../stage/places/ids';
+import type { Cue, Lesson, LessonScene } from './schema';
 
 export interface ResolvedState extends SceneState {
   loop: number | null;
@@ -33,6 +34,20 @@ export function resolveState(scene: LessonScene, segment: number): ResolvedState
   if (out.stage) out.stage = { ...out.stage, talk: scene.segments[segment]?.who ?? null };
   return out;
 }
+/**
+ * Every place a lesson shows, in the order it first needs them: each scene's own place, then the places a sentence
+ * or a question moves to in the middle of it. A place that is never loaded shows an empty stage.
+ */
+export function placesOf(lesson: Lesson, first?: PlaceId): PlaceId[] {
+  const moved = (c: Cue | undefined) => c?.stage?.place ?? [];
+  const all = lesson.scenes.flatMap((s) => {
+    const x = s.interaction;
+    const asks = !x ? [] : [x.cue, ...('options' in x ? x.options.map((o) => o.cue) : []), ...(x.type === 'touch' ? x.spots.map((o) => o.cue) : [])];
+    return [...(s.state.stage ? [s.state.stage.place] : []), ...s.segments.flatMap((g) => moved(g.cue)), ...asks.flatMap(moved)];
+  });
+  return [...new Set(first ? [first, ...all] : all)];
+}
+
 /** The picture while the learner is asked something. */
 export function askState(scene: LessonScene, picked: Cue | undefined): ResolvedState {
   let out = resolveState(scene, scene.segments.length - 1);

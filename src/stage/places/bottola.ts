@@ -113,6 +113,9 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
   group.add(dome, fields(u, { from: -75, to: 75, y: YARD - 0.02, near: '#5f7038', far: '#8a8246', wet: '#b99a7c', haze: '#b79a92' }));
 
   let load = together ? 1 : 0, laid = 0;
+  const marks: Record<string, P3> = together
+    ? { sack: [DOWN[0], DOWN[1] + 0.12, DOWN[2]], khata: [BOOK[0], BOOK[1] + 0.03, BOOK[2]], sandals: [SHOES[0], SHOES[1] + 0.04, SHOES[2]], cups: [CUPS[0], CUPS[1] + 0.07, CUPS[2]], near: [0.7, 1.0, 0.12], lap: [0, 0.62, 0.28], stall: [STALL[0], YARD + 1.2, STALL[2] + 0.6] }
+    : { sack: [0.12, 1.3, -0.2], 'hot-jaw': [0.04, 1.385, 0.1], 'hot-chest': [0, 1.2, 0.12], 'hot-shoulder': [0.15, 1.4, 0.0], stall: [STALL[0], YARD + 1.2, STALL[2] + 0.6] };
   return {
     group, hero: 'hero',
     cast: together
@@ -135,9 +138,7 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
       sack: { target: [0, 1.24, -0.12], dir: [0.95, 0.16, 0.36], radius: 0.6, fov: 42 },
       behind: { target: [0, 1.05, -0.2], dir: [0.7, 0.2, -0.75], radius: 0.95, fov: 46 },
     },
-    marks: together
-      ? { sack: [DOWN[0], DOWN[1] + 0.12, DOWN[2]], khata: [BOOK[0], BOOK[1] + 0.03, BOOK[2]], sandals: [SHOES[0], SHOES[1] + 0.04, SHOES[2]], cups: [CUPS[0], CUPS[1] + 0.07, CUPS[2]], near: [0.7, 1.0, 0.12], lap: [0, 0.62, 0.28], stall: [STALL[0], YARD + 1.2, STALL[2] + 0.6] }
-      : { sack: [0.12, 1.3, -0.2], 'hot-jaw': [0.04, 1.385, 0.1], 'hot-chest': [0, 1.2, 0.12], 'hot-shoulder': [0.15, 1.4, 0.0], stall: [STALL[0], YARD + 1.2, STALL[2] + 0.6] },
+    marks,
     update(t, dt, moving, stretch, _s, still) {
       const to = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt)), live = moving && !still;
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;

@@ -7,7 +7,7 @@ import type { PlaceMaker } from './types';
 import { drawn, frame, halo, wall, type Wall } from './walls';
 
 const X0 = -4.4, X1 = 4.4, Z0 = -1.35, Z1 = 3.0, H = 3.1;
-const BACK: Wall = { foot: [0, 0, Z0], turn: 0, w: X1 - X0, h: H }, LEFT: Wall = { foot: [X0, 0, (Z0 + Z1) / 2], turn: 90, w: Z1 - Z0, h: H }, RIGHT: Wall = { foot: [X1, 0, (Z0 + Z1) / 2], turn: -90, w: Z1 - Z0, h: H };
+const LEFT: Wall = { foot: [X0, 0, (Z0 + Z1) / 2], turn: 90, w: Z1 - Z0, h: H }, RIGHT: Wall = { foot: [X1, 0, (Z0 + Z1) / 2], turn: -90, w: Z1 - Z0, h: H };
 const bed = (x: number): Bed => ({ x, top: 0.6, feet: 0.74, w: 0.86 });
 /** The bed the story stops at, and its neighbours. */
 const HERE = bed(-1.02), NEXT = bed(1.32), ENDS = [bed(-3.1), bed(3.2)];

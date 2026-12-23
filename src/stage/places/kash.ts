@@ -104,7 +104,7 @@ const home = (spring: boolean): PlaceMaker => ({ high, u }) => {
   // Its shade: the same size in both places.
   const shade = new THREE.Mesh(new THREE.CircleGeometry(0.52, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softDot(), color: '#2b2a3c', transparent: true, opacity: 0.55, depthWrite: false }));
   shade.position.set(CHAIR.x, 0.006, CHAIR.z); shade.renderOrder = 2; group.add(shade);
-  const capAt: P3 = [-1.44, 0.69, 0.78], shadeAt: P3 = [-1.62, 0.5, 0.42], feetAt: P3 = [-0.92, 0.0, 1.14];
+  const capAt: P3 = [-1.44, 0.69, 0.78], feetAt: P3 = [-0.92, 0.0, 1.14];
   const cap = mesh(new Kit(high).turned([[0.082, 0], [0.085, 0.045], [0.075, 0.062], [0, 0.066]], (p) => mix('#f4efe2', '#d9cfb8', 0.5 + 0.5 * Math.sin(Math.atan2(p.z, p.x) * 22)))); cap.position.set(...capAt); cap.scale.set(1.15, 1, 0.92);
   mesh(new Kit(high).rod([-1.7, 0, 0.52], [-1.54, 0.84, 0.36], 0.006, '#4c4038').turned([[0.004, 0], [0.032, 0.1], [0.036, 0.42], [0.012, 0.58], [0.005, 0.6]], (p) => mix('#2e3338', '#474e54', 0.5 + 0.5 * Math.sin(Math.atan2(p.z, p.x) * 8)), { at: [-1.682, 0.1, 0.5], turn: [-10.6, 0, -10.6] }).pipe([[-1.54, 0.84, 0.36], [-1.53, 0.92, 0.35], [-1.49, 0.94, 0.33], [-1.46, 0.89, 0.32]], 0.01, '#8a5d38', 10));
   const pair = new Kit(high);

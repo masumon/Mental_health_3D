@@ -5,7 +5,7 @@ import { DEVELOPER } from '../../src/config/developer';
 import { BODY, LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS, moment } from '../../src/content';
 import inside from '../../src/content/lessons/panic-inside.json';
 import { lessonSchema } from '../../src/lesson/schema';
-import { askState, resolveState } from '../../src/lesson/resolve';
+import { askState, placesOf, resolveState } from '../../src/lesson/resolve';
 import { PLACE_IDS } from '../../src/stage/places/ids';
 import { applyPack, type VoicePack } from '../../src/narration/pack';
 import topicList from '../../src/content/topics.json';
@@ -26,8 +26,10 @@ const ALIAS = Object.fromEntries([...source('src/stage/places/index.ts').matchAl
 const shots = Object.fromEntries(PLACE_IDS.map((id) => {
   const text = source(`src/stage/places/${ALIAS[id as string] ?? id}.ts`);
   // The room by night and by day keeps two lists above its code.
-  const list = { ghor: 'const NIGHT', bela: 'const DAY', khat: 'const NIGHT', khata: 'const DAY', brishti: 'const NIGHT', sokal: 'const DAY' }[id as string], from = text.indexOf(list ?? 'shots: {');
-  const block = text.slice(from, list ? text.indexOf('\n};', from) : text.indexOf('marks: {'));
+  const list = { ghor: 'const NIGHT', bela: 'const DAY', khat: 'const NIGHT', khata: 'const DAY', brishti: 'const NIGHT', sokal: 'const DAY' }[id as string];
+  // A file that makes two rooms holds two lists: begin at this room's own maker, where it has one.
+  const own = text.search(new RegExp(`export const ${id}: PlaceMaker = \\(`)), from = list ? text.indexOf(list) : text.indexOf('shots: {', Math.max(own, 0));
+  const block = text.slice(from, list ? text.indexOf('\n};', from) : text.indexOf('marks: {', from));
   return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
 }));
 /** The spots of each room that can light up or be touched. A room built in a loop has names this cannot see. */
@@ -36,6 +38,11 @@ const spots = (place: string) => { const text = source(`src/stage/places/${ALIAS
 const meta = (id: string) => JSON.parse(readFileSync(`tools/content/${id}.meta.json`, 'utf8')) as { names: Record<string, string>; noFact: string[] };
 const LESSONS = readdirSync('src/content/lessons').map((f) => JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as typeof inside);
 const HARD = ['রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে', 'মানিয়ে নিন'];
+
+it('reads a list of camera places for every room', () => {
+  // An empty list would let every view of that room pass unchecked, or fail them all.
+  for (const [id, list] of Object.entries(shots)) expect(list.size, id).toBeGreaterThan(0);
+});
 
 describe.each(LESSONS)('lesson $id', (raw) => {
   const lesson = lessonSchema.parse(raw);
@@ -62,6 +69,13 @@ describe.each(LESSONS)('lesson $id', (raw) => {
       expect(Object.values(x.from).some((v) => v > 0)).toBe(true);
       expect(new Set(x.spots.map((s) => s.mark)).size).toBe(x.spots.length);
       for (const s of x.spots) expect(s.evidence.every((e) => SOURCE.has(e)) && s.reply.length > 0, s.mark).toBe(true);
+    }
+  });
+  it('loads every place it shows, the ones it moves to in the middle of a scene too', () => {
+    const loaded = new Set(placesOf(lesson));
+    for (const scene of lesson.scenes) {
+      const states = [...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const), ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const)];
+      for (const [id, s] of states) if (s.stage) expect(loaded.has(s.stage.place), `${id} shows ${s.stage.place}`).toBe(true);
     }
   });
   it('gives the same state for a step however it is reached', () => {

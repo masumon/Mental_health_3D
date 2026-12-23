@@ -96,7 +96,7 @@ export const bencho: PlaceMaker = ({ high, u }) => {
       { id: 'up', who: 'samir', at: [0.62, 0, 0.13], turn: 14, pose: 'standing' },
       { id: 'mate', who: 'tutul', at: [1.52, 0, 0], turn: -18, pose: 'toRight', look: { tint: { cloth: '#f7f7ff', pants: '#5f7fa8' } } },
       { id: 'teacher', who: 'nabila', at: [1.5, 0, 1.2], turn: -124, pose: 'standing', look: { tint: { cloth: '#d7e3b8', scarf: '#f3e7c4' } } },
-      { id: 'boy', who: 'shaon', at: [-0.12, 0, -1.3], turn: 6, pose: 'sit', look: { tint: { cloth: '#f7f7ff', pants: '#5f7fa8' } }, extra: true },
+      { id: 'boy', who: 'roton', at: [-0.12, 0, -1.3], turn: 6, pose: 'sit', look: { tint: { cloth: '#f7f7ff', pants: '#5f7fa8' } }, extra: true },
       { id: 'girl', who: 'tuni', at: [0.58, 0, -1.3], turn: -6, pose: 'sit', look: { tint: { cloth: '#a9c8f2', scarf: '#ffffff' } }, extra: true },
       { id: 'came', who: 'toya', at: DOOR, turn: -12, pose: 'rooted' },
       { id: 'ma', who: 'salma', at: [1.98, 0, -2.62], turn: -36, pose: 'standing', look: { tint: { cloth: '#cfa8d8' } } },

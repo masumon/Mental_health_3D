@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import story from '../../../src/content/lessons/breakup.json';
+import raw from '../../../src/content/lessons/breakup.json';
+import { lessonSchema } from '../../../src/lesson/schema';
+
+const story = lessonSchema.parse(raw);
 
 const lines = story.scenes.flatMap((s) => s.segments), said = lines.map((g) => g.text).join(' ');
 const answers = story.scenes.flatMap((s) => (s as { interaction?: { options?: { text: string; reply: string; fits?: boolean }[] } }).interaction?.options ?? []);

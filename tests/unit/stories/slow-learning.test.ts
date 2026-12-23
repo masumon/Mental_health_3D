@@ -29,6 +29,7 @@ describe('a boy who learns slowly', () => {
   it('names no medicine and no other phone number', () => {
     const all = JSON.stringify(story.scenes);
     expect(all).not.toMatch(/মি\.?গ্রা|ট্যাবলেট/);
-    for (const n of all.match(/[০-৯]{3,}/g) ?? []) expect(['৯৯৯', '১৬২৬৩']).toContain(n);
+    // Not phone numbers: how many parents a study asked. Named one by one, so that any other number still fails.
+    for (const n of all.match(/[০-৯]{3,}/g) ?? []) expect(['৯৯৯', '১৬২৬৩', '৯০৬']).toContain(n);
   });
 });
