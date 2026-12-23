@@ -1,10 +1,12 @@
 import { aal } from './aal';
+import { adha } from './adha';
 import { akika } from './akika';
 import { atur } from './atur';
 import { badh } from './badh';
 import { baranda } from './baranda';
 import { bazar } from './bazar';
 import { bela } from './ghor';
+import { bencho } from './bencho';
 import { bhara } from './bhara';
 import { bhor } from './atur';
 import { bidesh } from './bidesh';
@@ -31,20 +33,24 @@ import { ghat } from './ghat';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
 import { ghur } from './ghur';
+import { golpoghor } from './golpoghor';
 import { hall } from './hall';
 import { heshel } from './heshel';
 import { hostel } from './meje';
 import { janala } from './janala';
+import { jhor } from './jhor';
 import { karkhana } from './karkhana';
 import { kash } from './kash';
 import { khabar } from './khabar';
 import { khat } from './khat';
 import { khata } from './khat';
+import { khela } from './kotha';
 import { khola } from './dokan';
 import { klas } from './klas';
 import { kol } from './kol';
 import { kone } from './kone';
 import { korridor } from './poth';
+import { kotha } from './kotha';
 import { lift } from './lift';
 import { maaghor } from './chula';
 import { maath } from './maath';
@@ -59,6 +65,7 @@ import { nishut } from './heshel';
 import { phatok } from './karkhana';
 import { porar } from './porar';
 import { poth } from './poth';
+import { pukur } from './pukur';
 import { raat } from './uthan';
 import { ranna } from './ranna';
 import { rodela } from './ghupchi';
@@ -75,12 +82,8 @@ import { tong } from './stall';
 import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
-import { pukur } from './pukur';
-import { khela, kotha } from './kotha';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
-import { jhor } from './jhor';
-import { adha } from './adha';
 
 /** Every place and what builds it. A new place is one import line, one line here, one in ids.ts and one in sound.ts. */
 export const PLACES: Record<PlaceId, PlaceMaker> = {
@@ -166,4 +169,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   matirghor,
   jhor,
   adha,
+  bencho,
+  golpoghor,
 };

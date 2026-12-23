@@ -1,0 +1,38 @@
+{
+  "names": {
+    "hero": "তোয়া",
+    "near": "সামির",
+    "up": "সামির",
+    "mate": "ক্লাসের ছেলে",
+    "teacher": "আপা",
+    "came": "তোয়া",
+    "ma": "মা",
+    "by": "মা",
+    "boy": "ক্লাসের আরেকজন",
+    "girl": "ক্লাসের আরেকজন",
+    "doctor": "স্পিচ থেরাপিস্ট"
+  },
+  "noFact": [
+    "qc-onset-1",
+    "qc-onset-2",
+    "qc-onset-3",
+    "qc-onset-4",
+    "qc-onset-5",
+    "qc-door-1",
+    "qc-door-2",
+    "qc-door-4",
+    "qc-boy-5",
+    "qc-boy-6",
+    "qc-why-1",
+    "qc-belief-1",
+    "qc-belief-3",
+    "qc-wait-1",
+    "qc-wait-2",
+    "qc-wait-3",
+    "qc-wait-6",
+    "qc-close-1",
+    "qc-close-2",
+    "qc-close-3",
+    "qc-close-4"
+  ]
+}

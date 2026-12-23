@@ -291,6 +291,12 @@
       "taken": "অহংকার নয়, লোকের প্রশ্নের ভয়",
       "still": "tl-tap-3",
       "evidence": ["oliffe-2022", "daily-star-single-mothers"]
+    },
+    "quiet-child": {
+      "sees": ["বাড়িতে কলকল করে, স্কুলে একটা কথাও না", "কথার শুরুতে শব্দ আটকে যায়"],
+      "taken": "জেদ, লজ্জা বা নার্ভাস স্বভাব নয়",
+      "still": "qc-door-3",
+      "evidence": ["nhs-selective-mutism", "nhs-stammering"]
     }
   }
 }

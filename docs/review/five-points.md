@@ -65,6 +65,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `recovery` | yes (water over the steps) | part | part | yes | family yes, doctor yes, school yes, work yes, rights yes |
 | `storm-inside` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `after-divorce` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `quiet-child` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

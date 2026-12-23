@@ -4967,6 +4967,86 @@
    "app_use_bn": "গল্পে বলা হয়নি; মূল প্রতিবেদন মিলিয়ে তবেই ব্যবহার",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-440",
+   "source_key": "NHS-SM",
+   "claim_bn": "ভয়ে কথা বন্ধ, ইচ্ছে করে নয়; এক মাসের বেশি হলে দেখানো; চাপ বা লোভ নয়",
+   "source_title": "Selective mutism",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/selective-mutism/",
+   "doi": "",
+   "published": "2023-02-17",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T51"
+   ],
+   "app_use_bn": "তোতলানো ও চুপ হয়ে যাওয়া শিশু",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-441",
+   "source_key": "NHS-STAM",
+   "claim_bn": "১২ জনে ১ জন ছোট শিশু, তিনজনে দুজন পরে সাবলীল; মা-বাবার দোষ নয়",
+   "source_title": "Stammering",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/stammering/",
+   "doi": "",
+   "published": "2023-03-17",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের হিসাব",
+   "related_topics": [
+    "T51"
+   ],
+   "app_use_bn": "তোতলানো ও চুপ হয়ে যাওয়া শিশু",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-442",
+   "source_key": "NHSW-STAM",
+   "claim_bn": "কথা শেষ করে না দেওয়া, তাড়া না দেওয়া",
+   "source_title": "Stammering",
+   "publisher": "NHS 111 Wales",
+   "url": "https://111.wales.nhs.uk/Stammering/",
+   "doi": "",
+   "published": "2025-08-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T51"
+   ],
+   "app_use_bn": "তোতলানো ও চুপ হয়ে যাওয়া শিশু",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-443",
+   "source_key": "DS-SPEECH",
+   "claim_bn": "দেশে হিসাব নেই, থেরাপি কম জায়গায়; ক্লাসে উত্তর না শোনা",
+   "source_title": "Growing up and navigating life with speech disorders",
+   "publisher": "The Daily Star",
+   "url": "https://tds-images.thedailystar.net/rising-stars/news/growing-and-navigating-life-speech-disorders-3683766",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "কয়েকজনের কথা, তারিখ দেখা যায়নি",
+   "related_topics": [
+    "T51"
+   ],
+   "app_use_bn": "তোতলানো ও চুপ হয়ে যাওয়া শিশু",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

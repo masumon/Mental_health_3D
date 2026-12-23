@@ -51,7 +51,7 @@
   "T48": {"state": "done", "in_app": ["storm-inside"]},
   "T49": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা"},
   "T50": {"state": "done", "in_app": ["after-divorce"]},
-  "T51": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "তোতলানো ও চুপ হয়ে যাওয়া শিশু"},
+  "T51": {"state": "done", "in_app": ["quiet-child"]},
   "T52": {"state": "done", "in_app": ["child-bride"]},
   "T53": {"state": "done", "in_app": ["child-away"]}
 }
