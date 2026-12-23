@@ -39,6 +39,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
 | Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
 | Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
+| Work stress and anger: a day of heat, one pot, and a child who hears only the shout, 10 scenes | `#/lesson/anger` | written, not yet run or seen, REVIEW REQUIRED |
 | Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not run yet, REVIEW REQUIRED |
 | Pressure on men: four men, one sentence, and the sack nobody sees, 10 scenes | `#/lesson/men` | written, not yet run or seen, REVIEW REQUIRED |
 | Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not yet run or seen, REVIEW REQUIRED |
@@ -60,7 +61,11 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Very high, very low (bipolar): Tanvir, and a fan that sticks at five and at nought, 10 scenes | `#/lesson/bipolar` | written, not run yet, REVIEW REQUIRED |
 | Exams and bullying: Arko's blank page and the school field, 10 scenes | `#/lesson/exam-bullying` | written, not run yet, REVIEW REQUIRED |
 | Online gambling: Babul in his shop after closing time, 10 scenes | `#/lesson/gambling` | written, not run yet, REVIEW REQUIRED |
-| Epilepsy, a fit is not a jinn: Sajib falls at the tiffin break, 10 scenes | `#/lesson/epilepsy` | written, not run yet, REVIEW REQUIRED |
+| Pain with normal reports, and the fear of serious illness: Karim, a thick file, and a radio stuck at its loudest, 10 scenes | `#/lesson/body-pain` | written, not run yet, REVIEW REQUIRED |
+| Autism as a way a child develops, and what a crowded bus does to it: Ayan's pinwheel, 10 scenes | `#/lesson/autism` | written, not run yet, REVIEW REQUIRED |
+| A breakup: the light of Shaon's phone, 10 scenes | `#/lesson/breakup` | written, not run yet, REVIEW REQUIRED |
+| A child made a wife: Shefali's school bag and the kitchen where everyone is older, 10 scenes | `#/lesson/child-bride` | written, not run yet, REVIEW REQUIRED |
+| Hearing what nobody else hears, and the word people throw: Badol's phone shop, 11 scenes | `#/lesson/voices` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |
@@ -68,6 +73,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Quick hide (turns the app into a calendar) | button on every page | works |
 | Recorded Bangladeshi voice | [voice](docs/assets-and-licences.md#voice) | BLOCKED: uses the phone's own Bengali voice |
 | All other topics | [docs/topics](docs/topics/README.md) | each has a builder on its own branch; all are listed on the home page |
+| Epilepsy, a fit is not a jinn: Sajib falls at the tiffin break, 10 scenes | `#/lesson/epilepsy` | written, not run yet, REVIEW REQUIRED |
 
 ## Run
 

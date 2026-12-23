@@ -157,8 +157,44 @@
     "caught-between": {
       "sees": ["ঘরে ফিরে চুপ হয়ে যায়", "মা বা বউয়ের কথা উঠলেই রেগে যায়"],
       "taken": "বদলে যাওয়া নয়, টানাপোড়েন",
-      "still": "cb-outside-1",
+      "still": "aj-outside-1",
       "evidence": ["repetti-2017", "mayo-male-depression"]
+    },
+    "anger": {
+      "sees": ["ঘরে ফিরে ছোট কথায় চেঁচিয়ে ওঠে", "একটু পরে নিজেই চুপ হয়ে যায়"],
+      "taken": "শুধু বদমেজাজ নয়",
+      "still": "an-pot-2",
+      "evidence": ["nhs-anger", "mind-anger"]
+    },
+    "body-pain": {
+      "sees": ["রিপোর্ট ভালো, তবু রোজ শরীরে কষ্ট", "বারবার নতুন ডাক্তার খোঁজে"],
+      "taken": "বানানো কথা নয়",
+      "still": "bp-onset-4",
+      "evidence": ["nhs-mus", "lowe-2024"]
+    },
+    "autism": {
+      "sees": ["শব্দে কানে হাত চাপা দেয়", "নাম ধরে ডাকলে ফেরে না"],
+      "taken": "জেদ নয়, মায়ের দোষও নয়",
+      "still": "au-full-4",
+      "evidence": ["nas-meltdown", "nhs-autism"]
+    },
+    "breakup": {
+      "sees": ["সারা রাত ফোনে পুরোনো ছবি", "খায় না, ক্লাসে যায় না"],
+      "taken": "আরেকটা আসবে, এমন নয়",
+      "still": "br-outside-2",
+      "evidence": ["kidshelpline-breakup", "ccf-breakup"]
+    },
+    "child-bride": {
+      "sees": ["চুপচাপ, কাজে ভুল হয়", "খায় না, জানালায় তাকিয়ে থাকে"],
+      "taken": "দেমাগ নয়, ভয়",
+      "still": "sf-outside-3",
+      "evidence": ["nhs-child-depression", "burgess-2022"]
+    },
+    "voices": {
+      "sees": ["একা একা কথা বলে, যেন উত্তর দেয়", "ঘুম নেই, সবাইকে সন্দেহ করে"],
+      "taken": "জিন নয়, ভান নয়",
+      "still": "vo-outside-1",
+      "evidence": ["nhs-psychosis", "nimh-psychosis"]
     },
     "epilepsy": {
       "sees": ["হঠাৎ পড়ে গিয়ে শরীর ঝাঁকি খায়", "কয়েক সেকেন্ড শূন্যে তাকিয়ে থাকে, ডাকলে সাড়া নেই"],

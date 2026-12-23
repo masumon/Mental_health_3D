@@ -134,6 +134,9 @@ export const POSES = {
   ready: of(stand, { nod: 4, eyes: [0, -1], shoulders: 0.022, worry: 0.65, ease: 0, handL: [0.05, 0.9, 0.2], palmL: [-0.25, 1, 0.05], aimL: [-0.62, 0.05, 0.8], elbowL: [1, -0.6, -0.3], curlL: 0.2, handR: [-0.055, 0.947, 0.205], palmR: [0.2, -1, -0.05], aimR: [0.75, 0.02, 0.65], elbowR: [-1, -0.5, -0.3], curlR: 0.28 }),
   /** A dry throat: the fingers rest below the neck. */
   throat: of(sit, { lean: 4, nod: 6, look: 4, eyes: [2, -4], shoulders: 0.022, worry: 0.75, ease: 0, mouth: 0.25, handR: [-0.055, 0.9, 0.185], palmR: [0.1, -0.1, -1], aimR: [0.6, 0.8, -0.1], elbowR: [-1, -0.8, 0.1], curlR: 0.28 }),
+  /** It is too loud: both hands over the ears, the eyes nearly shut. */
+  cover: of(sit, { lean: 11, nod: 20, look: 2, eyes: [0, -19], shoulders: 0.034, worry: 0.95, ease: 0, mouth: 0.15,
+    handL: [0.118, 1.045, 0.07], palmL: [-0.96, 0.05, -0.1], aimL: [-0.05, 0.92, -0.32], elbowL: [0.9, -0.8, 0.5], curlL: 0.16, handR: [-0.118, 1.045, 0.07], palmR: [0.96, 0.05, -0.1], aimR: [0.05, 0.92, -0.32], elbowR: [-0.9, -0.8, 0.5], curlR: 0.16 }),
   /** Close beside someone on the left, one hand laid over theirs. */
   holdLeft: of(sit, { lean: 7, turn: 20, look: 38, eyes: [5, -3], nod: 7, ease: 0.55, handL: [0.4, 0.69, 0.3], palmL: [-0.05, -1, 0], aimL: [0.75, -0.08, 0.5], elbowL: [0.3, -1, -0.5], curlL: 0.3 }),
   /** A small baby lies in the left arm, the head in the crook of the elbow: with eyes for it, with eyes for nothing, close to tears, and on one's feet. */
