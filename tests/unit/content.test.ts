@@ -34,6 +34,8 @@ const shots = Object.fromEntries(PLACE_IDS.map((id) => {
 }));
 /** The spots of each room that can light up or be touched. A room built in a loop has names this cannot see. */
 const spots = (place: string) => { const text = source(`src/stage/places/${ALIAS[place] ?? place}.ts`); return (name: string) => name === 'together' || text.includes(name.replace(/^(hot|thread)-.*/, '$1')); };
+/** The people of each room who stay home on a weak phone, read from its source. */
+const extras = (place: string) => [...source(`src/stage/places/${ALIAS[place] ?? place}.ts`).matchAll(/\{ id: '([\w-]+)'[^}]*?extra: true/g)].map((m) => m[1]!);
 /** What only the tests and the review file need to know about a story: its people's names, and the lines that state no fact. */
 const meta = (id: string) => JSON.parse(readFileSync(`tools/content/${id}.meta.json`, 'utf8')) as { names: Record<string, string>; noFact: string[] };
 const LESSONS = readdirSync('src/content/lessons').map((f) => JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as typeof inside);
@@ -77,6 +79,24 @@ describe.each(LESSONS)('lesson $id', (raw) => {
       const states = [...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const), ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const)];
       for (const [id, s] of states) if (s.stage) expect(loaded.has(s.stage.place), `${id} shows ${s.stage.place}`).toBe(true);
     }
+  });
+  it('keeps on a weak phone everyone who speaks or lights up', () => {
+    // A camera place may share a name with a person and still frame others, so views are not asked about here.
+    for (const scene of lesson.scenes) scene.segments.forEach((g, i) => {
+      const s = resolveState(scene, i);
+      if (!s.stage) return;
+      const gone = extras(s.stage.place);
+      for (const id of [g.who, ...s.stage.glow]) if (id) expect(gone, `${g.id}: ${id} in ${s.stage.place}`).not.toContain(id);
+    });
+  });
+  it('never turns the camera or a light to a fan, water, a rope, a rail or medicine while the mood is very low', () => {
+    // AGENTS.md, "Never": the camera goes to a window, a table or a hand instead.
+    const RISK = /^(fan|river|water|pond|ghat|well|medicine|pills?|rope|rail|track|bridge|roof|blade|knife)$/;
+    for (const scene of lesson.scenes) scene.segments.forEach((g, i) => {
+      const s = resolveState(scene, i);
+      if (!s.stage || (s.stage.mood ?? 0) < 0.5) return;
+      for (const id of [s.view, ...s.stage.glow, ...s.stage.touch]) expect(RISK.test(id), `${g.id}: ${id} with mood ${s.stage.mood}`).toBe(false);
+    });
   });
   it('gives the same state for a step however it is reached', () => {
     for (const scene of lesson.scenes) {

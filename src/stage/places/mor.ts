@@ -119,7 +119,7 @@ export const mor: PlaceMaker = ({ high, u }) => {
     cast: [
       { id: 'hero', who: 'imran', at: [0, 0, 0], turn: 6, pose: 'stand' },
       { id: 'near', who: 'rafi', at: [0.8, 0, 0.1], turn: -34, pose: 'stand' },
-      { id: 'seller', who: 'karim', at: [gx, 0, gz - 0.62], turn: 22, pose: 'standing', extra: true },
+      { id: 'seller', who: 'karim', at: [gx, 0, gz - 0.62], turn: 22, pose: 'standing' },
       { id: 'by', who: 'mitu', at: [-0.55, 0, -3.55], turn: 8, pose: 'stand', extra: true },
     ],
     light: { sun: '#ffdfb2', sunAt: [-2.8, 3.1, 1.6], sunPower: 3.9, sky: '#c6d8e0', ground: '#95826a', fill: 0.85 },

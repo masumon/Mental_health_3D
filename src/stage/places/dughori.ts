@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, board, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, colour, board, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
 import { fields, sky } from './outside';
 import { drawn, frame, halo, wall, type Gap, type Wall } from './walls';
 import type { PlaceMaker } from './types';
@@ -188,14 +188,14 @@ const room = (night: boolean): PlaceMaker => ({ high, u }) => {
       // He is home: the shirt and the sandals are on him.
       his.visible = night || s.away.includes('back'); photoInk.color.setScalar(dim * (night ? 0.42 : 0.92));
       const held = s.poses.hero === 'phone' || s.poses.hero === 'call' || s.poses.hero === 'late'; phone.visible = !held; ring = to(ring, s.glow.includes('phone') ? 1 : 0, 4);
-      phone.rotation.y = 0.3 + (live ? 0.03 * ring * Math.sin(t * 34) * smooth(0.1, 0.5, Math.sin(t * 2.4)) : 0); (face.material as THREE.MeshBasicMaterial).color.set('#1c2529').lerp(new THREE.Color('#bfe0d2'), ring * dim);
+      phone.rotation.y = 0.3 + (live ? 0.03 * ring * Math.sin(t * 34) * smooth(0.1, 0.5, Math.sin(t * 2.4)) : 0); (face.material as THREE.MeshBasicMaterial).color.copy(colour('#1c2529')).lerp(colour('#bfe0d2'), ring * dim);
       // Each spot that is done shuts one window; the last one sends them all back to their own wall.
       const shut = asked ? 4 - s.touch.length : 0;
       eyes.forEach((e, i) => {
         const want = asked ? (i < shut ? 0 : 1) : smooth(0.05 + i * 0.12, 0.4 + i * 0.2, stretch); e.open = to(e.open, want, 1.5);
         const near = e.open * smooth(0.15, 0.9, asked ? 1 : stretch); e.g.position.lerpVectors(e.from, e.to, near); if (live) e.g.position.y += 0.014 * near * Math.sin(t * 0.8 + i * 2.1);
         e.g.scale.setScalar(1 - 0.3 * near); e.leaves[0]!.rotation.y = -2.1 * e.open; e.leaves[1]!.rotation.y = 2.1 * e.open;
-        e.person.visible = e.open > 0.05; e.person.rotation.y = live ? 0.16 * Math.sin(t * 0.5 + i) : 0; e.lamp.color.set('#2a2622').lerp(new THREE.Color('#f2b45e'), e.open).multiplyScalar(dim);
+        e.person.visible = e.open > 0.05; e.person.rotation.y = live ? 0.16 * Math.sin(t * 0.5 + i) : 0; e.lamp.color.copy(colour('#2a2622')).lerp(colour('#f2b45e'), e.open).multiplyScalar(dim);
       });
       shine.material.opacity = 0.5 * dim * (1 - 0.3 * u.uMood.value); bulb.material.opacity = dim;
     },

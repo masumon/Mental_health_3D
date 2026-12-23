@@ -83,6 +83,7 @@ export class Figure {
       const tint = look.tint?.[part as 'cloth'];
       if (tint) mat.color.set(tint);
       m.material = mat;
+      m.geometry = ownIndex(m.geometry);
       m.frustumCulled = false;
       m.castShadow = part !== 'eye';
       m.receiveShadow = part !== 'eye';
@@ -187,8 +188,8 @@ export class Figure {
     const o = this.held?.torch;
     if (!o) return;
     this.root.updateWorldMatrix(true, true);
-    const at = o.getWorldPosition(new THREE.Vector3()), dir = aim(at).clone().sub(at).normalize();
-    o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir));
+    const at = o.getWorldPosition(TORCH_AT), dir = TORCH_DIR.copy(aim(at)).sub(at).normalize();
+    o.quaternion.copy(o.parent!.getWorldQuaternion(TORCH_Q).invert()).multiply(TORCH_TURN.setFromUnitVectors(ALONG, dir));
   }
 
   /** Puts on the look of the inner view for a moment, so that its shaders exist before they are needed; null puts back what was. */
@@ -358,14 +359,33 @@ function lids(t: number): number {
   const S = 3.9, i = Math.floor(t / S), s = t - i * S, at = 0.3 + chance(i * 1.3) * (S - 1.2), one = (d: number) => (d < 0 || d > 0.3 ? 0 : d < 0.08 ? d / 0.08 : d < 0.12 ? 1 : 1 - (d - 0.12) / 0.18);
   return Math.max(one(s - at), chance(i * 2.9) > 0.8 ? one(s - at - 0.36) : 0);
 }
+/**
+ * The same points with an index of its own. Two figures of one person (sitting, and on their feet) share every array,
+ * but each is drawn as finely as its own size on the screen asks: with one index, the last to choose chose for both.
+ */
+function ownIndex(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const own = new THREE.BufferGeometry();
+  for (const [k, a] of Object.entries(g.attributes)) own.setAttribute(k, a);
+  own.morphAttributes = g.morphAttributes;
+  own.morphTargetsRelative = g.morphTargetsRelative;
+  own.setIndex(g.index);
+  for (const x of g.groups) own.addGroup(x.start, x.count, x.materialIndex);
+  own.boundingBox = g.boundingBox; own.boundingSphere = g.boundingSphere;
+  own.userData = g.userData;
+  return own;
+}
+/** Scratch for the torch, which is turned every frame. */
+const TORCH_AT = new THREE.Vector3(), TORCH_DIR = new THREE.Vector3(), TORCH_Q = new THREE.Quaternion(), TORCH_TURN = new THREE.Quaternion(), ALONG = new THREE.Vector3(1, 0, 0);
 const spin = (axis: THREE.Vector3, a: number) => new THREE.Quaternion().setFromAxisAngle(axis, a);
 /** Thumb to little finger: bend of knuckle and middle joint, open and per unit of curl, and how far the finger closes up to the middle one. */
 const FINGERS: [number, number, number, number, number][] = [[0.02, 0.28, 0.06, 0.6, 0.12], [0.1, 0.92, 0.12, 1.0, 0.5], [0.13, 1.08, 0.16, 1.12, 0], [0.16, 1.16, 0.2, 1.16, 0.55], [0.2, 1.2, 0.2, 1.1, 0.6]];
 
 /** Rotation whose x axis is `x` and whose y axis lies towards `y`. */
+const ASKEW = new THREE.Vector3(0.3, 0.5, 0.8), BASIS = new THREE.Matrix4(), FX = new THREE.Vector3(), FY = new THREE.Vector3(), FZ = new THREE.Vector3();
 function frame(x: THREE.Vector3, y: THREE.Vector3): THREE.Quaternion {
-  const X = x.clone().normalize(), Z = X.clone().cross(y);
-  if (Z.lengthSq() < 1e-8) Z.crossVectors(X, new THREE.Vector3(0.3, 0.5, 0.8));
+  // Called for every hand and limb in every frame: only the answer is new.
+  const X = FX.copy(x).normalize(), Z = FZ.copy(X).cross(y);
+  if (Z.lengthSq() < 1e-8) Z.crossVectors(X, ASKEW);
   Z.normalize();
-  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Z.clone().cross(X), Z));
+  return new THREE.Quaternion().setFromRotationMatrix(BASIS.makeBasis(X, FY.copy(Z).cross(X), Z));
 }

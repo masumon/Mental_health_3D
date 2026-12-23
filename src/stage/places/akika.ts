@@ -120,7 +120,7 @@ const yard = (dusk: boolean): PlaceMaker => ({ high, u }) => {
   group.add(trees, dome, fields(u, dusk ? { from: -75, to: 75, y: -0.07, near: '#35473a', far: '#4c4c46', wet: '#8a7486', haze: '#6e5f74' } : { from: -75, to: 75, y: -0.07, near: '#6a8a38', far: '#9b9640', wet: '#dcb98c', haze: '#e6c796' }));
 
   /* Lights of the evening: small lamps on a wire, one bulb, and the window. */
-  const lamps: { glass: THREE.InstancedMesh; tone: THREE.Color[] }[] = [], halos: THREE.Sprite[] = [];
+  const lamps: { glass: THREE.InstancedMesh; tone: THREE.Color[] }[] = [], halos: THREE.Sprite[] = [], tint = new THREE.Color();
   const pane = new THREE.MeshBasicMaterial({ color: dusk ? '#e9a95a' : '#40322a' }), paneTone = pane.color.clone();
   for (const [x0, x1, y0, y1] of [[w0, w1, wy0, wy1], [d0, d1, 0.2, dh]] as const) { const q = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), pane); q.position.set((x0 + x1) / 2, (y0 + y1) / 2, Z0 - 0.05); group.add(q); }
   const halo = (p: P3, size: number, color: string, power: number) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot(), color, transparent: true, opacity: power, depthWrite: false, blending: THREE.AdditiveBlending })); s.position.set(...p); s.scale.setScalar(size); s.userData.power = power; group.add(s); halos.push(s); };
@@ -198,7 +198,7 @@ const yard = (dusk: boolean): PlaceMaker => ({ high, u }) => {
       quilt.update(moving ? t : 0, pulls, lift, open, lit);
       rock = to(rock, s.glow.includes('cradle') ? 1.7 : 1, 1.2); swing.rotation.z = moving ? 0.085 * rock * Math.sin(t * 1.35) : 0.05;
       pane.color.copy(paneTone).multiplyScalar(dim * (1 - 0.35 * u.uMood.value));
-      for (const { glass, tone } of lamps) { const c = new THREE.Color(); tone.forEach((q, i) => glass.setColorAt(i, c.copy(q).multiplyScalar(dim * (moving ? 0.72 + 0.28 * Math.sin(t * 0.8 + i * 1.7) : 0.9)))); glass.instanceColor!.needsUpdate = true; }
+      for (const { glass, tone } of lamps) { tone.forEach((q, i) => glass.setColorAt(i, tint.copy(q).multiplyScalar(dim * (moving ? 0.72 + 0.28 * Math.sin(t * 0.8 + i * 1.7) : 0.9)))); glass.instanceColor!.needsUpdate = true; }
       halos.forEach((h, i) => { h.material.opacity = (h.userData.power as number) * dim * (1 - 0.35 * u.uMood.value) * (moving && h.scale.x < 0.3 ? 0.75 + 0.25 * Math.sin(t * 0.8 + i * 6.8) : 1); });
       steam.forEach((q, i) => { const c = ((moving ? t : 2) * 0.16 + i / steam.length) % 1; q.position.set(px + 0.74 + 0.05 * Math.sin(t * 0.7 + i * 2.1) + c * 0.08, 0.92 + c * 0.6, pz); q.scale.setScalar(0.12 + c * 0.3); q.material.opacity = Math.sin(Math.PI * c) * 0.16 * dim; });
     },

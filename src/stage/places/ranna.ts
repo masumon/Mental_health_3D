@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, mix, placeMaterial, smooth, type P3 } from '../kit';
+import { Kit, colour, mix, placeMaterial, smooth, type P3 } from '../kit';
 import { city } from './city';
 import { softDot } from './ghor';
 import { sky } from './outside';
@@ -129,6 +129,12 @@ const make = (evening: boolean): PlaceMaker => ({ high, u }) => {
   const town = city(u, { high, night: evening, seed: 31, count: high ? 9 : 6, base: -10, at: (i, r) => ({ x: -9 + i * 2.6 + r(), z: -11 - r() * 9, turn: (r() - 0.5) * 0.3, w: 3.6 + r() * 2, h: 9 + r() * 9 }) });
   group.add(dome, town);
 
+  // A spot only where its thing is at that time of day: the scripts at noon, the list and the keys in the evening, the phone in its bowl then.
+  const marks: Record<string, P3> = {
+    cooker: [COOKER[0], TOP + 0.24, -0.86], son: [1.47, 1.35, BACK + 0.14], near: [0.7, 1.2, 0.14], ma: [-1.08, 1.02, 0.36], window: [-0.95, 1.55, BACK], 'hot-neck': [0.05, 1.27, 0.03],
+    phone: evening ? [phone.position.x, phone.position.y + 0.03, phone.position.z] : [PHONE[0], PHONE[1] + 0.03, PHONE[2] + 0.03],
+  };
+  if (evening) { marks.list = [LIST[0], LIST[1], LIST[2] + 0.03]; marks.keys = [LIST[0], HOOKS - 0.05, BACK + 0.07]; } else marks.khata = [-1.62, TOP + 0.2, -0.84];
   return {
     group, hero: 'hero',
     cast: [
@@ -154,10 +160,7 @@ const make = (evening: boolean): PlaceMaker => ({ high, u }) => {
       three: { target: [-0.2, 1.04, 0], tall: [-0.24, 1.02, 0], dir: [0.06, 0.1, 1], radius: 1.12, fov: 48 },
       window: { target: [-0.95, 1.5, -1.15], dir: [0.34, 0.02, 1], radius: 0.6, fov: 44 },
     },
-    marks: {
-      cooker: [COOKER[0], TOP + 0.24, -0.86], phone: [PHONE[0], PHONE[1] + 0.03, PHONE[2] + 0.03], khata: [-1.62, TOP + 0.2, -0.84], son: [1.47, 1.35, BACK + 0.14], near: [0.7, 1.2, 0.14], ma: [-1.08, 1.02, 0.36],
-      list: [LIST[0], LIST[1], LIST[2] + 0.03], keys: [LIST[0], HOOKS - 0.05, BACK + 0.07], window: [-0.95, 1.55, BACK], 'hot-neck': [0.05, 1.27, 0.03],
-    },
+    marks,
     update(t, _dt, moving, _stretch, s, still) {
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
       const live = moving && !still;
@@ -169,7 +172,7 @@ const make = (evening: boolean): PlaceMaker => ({ high, u }) => {
       puffs.forEach((p, i) => { const q = still ? (i + 0.5) / puffs.length : (t * 0.75 + i / puffs.length) % 1; p.position.set(COOKER[0] + 0.05 * Math.sin(i * 2.1 + t * 0.6) * (0.3 + q), TOP + 0.32 + 0.62 * q, COOKER[2] + 0.04 * Math.cos(i * 1.7) * q); p.scale.setScalar(0.05 + 0.24 * q); p.material.opacity = 0.34 * hiss * (1 - q) * smooth(0, 0.12, q); });
       // A call comes in: the screen breathes slowly and the phone trembles on the slab.
       const call = s.glow.includes('phone') || s.poses.hero === undefined ? 1 : 0.35, wave = still ? 0.8 : 0.5 + 0.5 * Math.sin(t * 2.6);
-      ring.material.opacity = 0.55 * call * wave; glass.material.color.set('#2c4a44').lerp(new THREE.Color('#9ff0d8'), 0.25 + 0.75 * call * wave);
+      ring.material.opacity = 0.55 * call * wave; glass.material.color.copy(colour('#2c4a44')).lerp(colour('#9ff0d8'), 0.25 + 0.75 * call * wave);
       phone.position.x = PHONE[0] + (live ? 0.0012 * call * wave * Math.sin(t * 47) : 0);
     },
   };

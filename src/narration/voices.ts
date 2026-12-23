@@ -61,9 +61,13 @@ declare global {
 }
 
 /** Android's own text-to-speech through the APK shell, because WebView has no Web Speech API. */
+/**
+ * One count for every Android voice: a new one is made for each set of lines, and a late "done" from a line that was
+ * stopped must never carry the same name as the line that follows it.
+ */
+let spoken = 0;
 class AndroidVoice implements VoiceProvider {
   readonly id = 'android';
-  private n = 0;
   canSpeak() {
     try {
       return window.MindVoice?.hasBengali() ?? false;
@@ -72,7 +76,7 @@ class AndroidVoice implements VoiceProvider {
     }
   }
   speak(o: SpeakOptions) {
-    const id = `u${++this.n}`;
+    const id = `u${++spoken}`;
     window.__mindVoiceEvent = (from, type) => {
       if (from !== id) return;
       if (type === 'start') o.onStart();

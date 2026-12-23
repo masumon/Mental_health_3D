@@ -109,7 +109,7 @@ export const nouka: PlaceMaker = ({ high, u }) => {
 
   // An oar hangs from the hand that holds its end. Out of use it lies along the edge of the boat.
   const shape = new Kit(high).of('wood').rod([0, 0.09, 0], [0, -OAR + 0.42, 0], 0.017, '#b48a58').rod([-0.05, 0.085, 0], [0.05, 0.085, 0], 0.016, '#9a7346').add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 12).scale(1, 1, 0.16), (p) => mix('#c9a06a', '#a87c4b', smooth(-OAR + 0.5, -OAR, p.y)), { at: [0, -OAR + 0.22, 0] }).merge();
-  const oarMat = placeMaterial(u, { grain: 0.05 }), DOWN = new THREE.Vector3(0, -1, 0), aim = new THREE.Vector3(), Q = new THREE.Quaternion(), swing = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0);
+  const oarMat = placeMaterial(u, { grain: 0.05 }), DOWN = new THREE.Vector3(0, -1, 0), RESTING = new THREE.Euler(), aim = new THREE.Vector3(), Q = new THREE.Quaternion(), swing = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0);
   const oars = [0, BACK].map((z, i) => { const m = new THREE.Mesh(shape, oarMat); m.castShadow = true; m.frustumCulled = false; group.add(m); return { m, z, i }; });
   const ring = new THREE.RingGeometry(0.9, 1, 36).rotateX(-Math.PI / 2), rings = oars.map(() => { const q = new THREE.Mesh(ring, new THREE.MeshBasicMaterial({ color: '#f4f7ec', transparent: true, opacity: 0, depthWrite: false })); q.renderOrder = 4; group.add(q); return q; });
 
@@ -152,7 +152,7 @@ export const nouka: PlaceMaker = ({ high, u }) => {
           const f = left ? -1 : 1; m.position.set(TOP[0] * f, TOP[1], TOP[2] + o.z); aim.set((LOW[0] - TOP[0]) * f, LOW[1] - TOP[1], LOW[2] - TOP[2]).normalize();
           m.quaternion.copy(Q.setFromUnitVectors(DOWN, aim)).premultiply(swing.setFromAxisAngle(X, 0.075 * Math.sin(beat)));
           const c = (beat / (Math.PI * 2)) % 1; ringAt.position.set(f * -0.86, WATER + 0.03, o.z + 0.36); ringAt.scale.setScalar(0.08 + 0.34 * c); (ringAt.material as THREE.MeshBasicMaterial).opacity = 0.5 * Math.sin(Math.PI * c) * (1 - 0.8 * u.uDim.value); ringAt.visible = true;
-        } else { m.position.set(o.i ? 0.33 : -0.35, EDGE - 0.02, o.i ? 0.2 : 0.62); m.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2 - 0.02, 0, o.i ? 0.03 : -0.03)); ringAt.visible = false; }
+        } else { m.position.set(o.i ? 0.33 : -0.35, EDGE - 0.02, o.i ? 0.2 : 0.62); m.quaternion.setFromEuler(RESTING.set(Math.PI / 2 - 0.02, 0, o.i ? 0.03 : -0.03)); ringAt.visible = false; }
       }
       birds.forEach(({ b, l, q, i }) => { const a = tick * 0.05 + i * 0.16; b.position.set(-16 + ((a * 9) % 34), 5.4 + i * 0.5 + 0.2 * Math.sin(tick * 0.4 + i), 17 + i * 1.3); b.rotation.y = Math.PI / 2; const f = 0.45 * Math.sin(tick * 2.1 + i); l.rotation.z = f; q.rotation.z = -f; });
     },

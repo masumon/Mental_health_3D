@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, board, mix, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, colour, board, mix, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
 import { isLying } from '../poses';
 import { bedFrame, cup, mora, quilt, type Bed } from './bedside';
 import { softDot } from './ghor';
@@ -143,12 +143,12 @@ const make = (night: boolean): PlaceMaker => ({ high, u }) => {
       own.visible = night && !s.away.includes('asleep');
       warm = to(warm, s.glow.includes('tea') || stretch < 0.12 ? 1 : 0, 0.9);
       steam.forEach((q, i) => { const c = (clock * 0.2 + i / 4) % 1; q.position.set(TEA[0] + 0.014 * Math.sin(clock + i * 2.1), TEA[1] + 0.075 + c * 0.2, TEA[2]); q.scale.setScalar(0.03 + 0.08 * c); q.material.opacity = 0.42 * warm * Math.sin(Math.PI * c) * dim; });
-      drink.color.set('#7f5a40').lerp(new THREE.Color('#b86f34'), warm); skin.material.opacity = 0.75 * (1 - warm);
+      drink.color.copy(colour('#7f5a40')).lerp(colour('#b86f34'), warm); skin.material.opacity = 0.75 * (1 - warm);
       const many = Math.round(stretch * cups.length); cups.forEach((c, i) => { c.now = to(c.now, i < many ? 1 : 0, 3.5); c.g.scale.setScalar(0.001 + c.now); c.g.visible = c.now > 0.02; });
       ring = to(ring, s.glow.includes('bell') ? 1 : 0, 5); const beat = (clock * 0.5) % 1;
       spoon.rotation.z = 0.12 + 0.3 * ring * Math.max(0, Math.sin(beat * Math.PI * 6)) * (beat < 0.5 ? 1 : 0);
       waves.forEach((q, i) => { const c = (clock * 0.5 + i * 0.16) % 1; q.scale.setScalar(0.04 + 0.42 * c); q.material.opacity = 0.65 * ring * (1 - c) * smooth(0, 0.1, c) * dim; });
-      rest = to(rest, night ? 1 : taken('lamp') ? 0.6 : 0, 2); glow.material.opacity = rest * 0.7 * (1 + 0.03 * Math.sin(clock * 7)) * dim; bulb.material.color.set('#8a8272').lerp(new THREE.Color('#ffdf9e'), rest).multiplyScalar(dim); photo.material.color.setScalar((night ? 0.34 : 0.92) * dim);
+      rest = to(rest, night ? 1 : taken('lamp') ? 0.6 : 0, 2); glow.material.opacity = rest * 0.7 * (1 + 0.03 * Math.sin(clock * 7)) * dim; bulb.material.color.copy(colour('#8a8272')).lerp(colour('#ffdf9e'), rest).multiplyScalar(dim); photo.material.color.setScalar((night ? 0.34 : 0.92) * dim);
       tags.forEach((q) => { q.now = to(q.now, taken(q.id) ? 1 : 0, 5); q.b.scale.setScalar(0.001 + q.now); q.b.visible = q.now > 0.02; });
     },
   };

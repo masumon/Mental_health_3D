@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, mix, placeMaterial, smooth, type P3 } from '../kit';
+import { Kit, colour, mix, placeMaterial, smooth, type P3 } from '../kit';
 import { city } from './city';
 import { softDot } from './ghor';
 import { sky } from './outside';
@@ -108,7 +108,7 @@ export const chulo: PlaceMaker = ({ high, u }) => {
       const shake = smooth(0.35, 0.85, boil) * (1 - off) * (live ? Math.sin(t * 17) * Math.sin(t * 5.3) : 0.4);
       lid.position.set(0.16 * off, 0.218 + 0.012 * Math.abs(shake) + 0.3 * off, 0.05 * off); lid.rotation.set(0.05 * shake + 0.5 * off, 0, -0.06 * shake - 0.75 * off);
       base.rotation.z = 0.008 * shake;
-      flames.forEach((f, i) => { const w = live ? Math.sin(t * (6.3 + i) + i * 2) : 0.3, h = 0.05 + 0.16 * boil; f.scale.set(0.07 + 0.05 * boil, h + 0.02 * w * (0.4 + boil), 1); f.position.y = TOP + 0.05 + h * 0.35; f.material.color.set('#7fb4ff').lerp(new THREE.Color('#ff8a34'), smooth(0.15, 0.6, boil)); f.material.opacity = (0.35 + 0.55 * boil) * dim; });
+      flames.forEach((f, i) => { const w = live ? Math.sin(t * (6.3 + i) + i * 2) : 0.3, h = 0.05 + 0.16 * boil; f.scale.set(0.07 + 0.05 * boil, h + 0.02 * w * (0.4 + boil), 1); f.position.y = TOP + 0.05 + h * 0.35; f.material.color.copy(colour('#7fb4ff')).lerp(colour('#ff8a34'), smooth(0.15, 0.6, boil)); f.material.opacity = (0.35 + 0.55 * boil) * dim; });
       heat.material.opacity = (0.06 + 0.4 * boil) * dim * (live ? 0.93 + 0.07 * Math.sin(t * 3.1) : 1); heat.scale.setScalar(0.7 + 0.7 * boil);
       steam.forEach((p, i) => { const q = still ? (i + 0.5) / steam.length : (t * (0.16 + 0.3 * boil) + i / steam.length) % 1, a = i * 2.4; p.position.set(STOVE[0] + (0.05 + 0.13 * boil * q) * Math.cos(a) + 0.1 * q, TOP + 0.33 + q * (0.35 + 0.85 * boil), STOVE[2] + (0.04 + 0.1 * boil * q) * Math.sin(a)); p.scale.setScalar(0.07 + q * (0.14 + 0.3 * boil)); p.material.opacity = Math.sin(Math.PI * q) * (0.08 + 0.34 * boil) * dim; });
       glass.position.set(GLASS[0], GLASS[1] - 0.012 + 0.024 * spilt, GLASS[2]); glass.rotation.set(0, 0.5, -1.5708 * spilt);

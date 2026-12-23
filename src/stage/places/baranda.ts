@@ -137,6 +137,8 @@ const veranda = (night: boolean): PlaceMaker => ({ high, u }) => {
 
   /* The phone on the bench, and the quilt across her lap while she sews. */
   const phone = new THREE.Group(), pk = new Kit(high), face = new THREE.Mesh(new THREE.PlaneGeometry(0.056, 0.118).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#1c2529' }));
+  // The screen's dark and lit colours, made once: the ring is drawn every frame.
+  const DARK = new THREE.Color('#1c2529'), LIT = new THREE.Color('#bfe0d2');
   pk.soft([0.068, 0.009, 0.138], 0.004, '#20282c', { of: 'plain' }); face.position.y = 0.0052; phone.add(mesh(pk, glossy, false), face); phone.position.set(...PHONE); phone.rotation.y = 0.35; group.add(phone);
   const cloth = new Kit(high), rows: P3[][] = [];
   for (let i = 0; i <= 14; i++) { const q = i / 14; rows.push(Array.from({ length: 21 }, (_, j) => { const x = (j / 20 - 0.5) * 0.66, side = smooth(0.16, 0.33, Math.abs(x)); return [x, (q < 0.62 ? 0.585 + 0.012 * Math.sin(x * 20) : 0.585 - (q - 0.62) * 0.9) - 0.13 * side + 0.006 * Math.sin(j * 1.9 + i), 0.06 + Math.min(q, 0.62) * 0.62 + Math.max(0, q - 0.62) * 0.12] as P3; })); }
@@ -229,7 +231,7 @@ const veranda = (night: boolean): PlaceMaker => ({ high, u }) => {
       second.visible = s.glow.includes('two') && !s.away.includes('near');
       const used = s.poses.hero === 'call' || s.poses.hero === 'phone';
       phone.visible = !used; ring = to(ring, s.glow.includes('phone') ? 1 : 0, 4);
-      phone.rotation.y = 0.35 + (moving ? 0.03 * ring * Math.sin(t * 34) * smooth(0.1, 0.5, Math.sin(t * 2.4)) : 0); (face.material as THREE.MeshBasicMaterial).color.set('#1c2529').lerp(new THREE.Color('#bfe0d2'), ring * dim);
+      phone.rotation.y = 0.35 + (moving ? 0.03 * ring * Math.sin(t * 34) * smooth(0.1, 0.5, Math.sin(t * 2.4)) : 0); (face.material as THREE.MeshBasicMaterial).color.copy(DARK).lerp(LIT, ring * dim);
       quilt.visible = s.poses.hero === 'hold';
       cloths.forEach((c, i) => { c.rotation.x = 0.05 * Math.sin(t * 0.8 + i) + 0.02 * Math.sin(t * 2.1 + i); });
       birds.forEach((b) => b.update(moving ? t : 1.3));

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from './icons';
 import { Groups, Stories } from './lists';
 import { ADULT, FOR_ALL, find, groupsOf } from './pick';
+import { bn } from './settings';
 
 const last = { group: '' };
 
@@ -18,7 +19,7 @@ export function TopicsPage({ open }: { open?: string }) {
       <label className="find"><span className="sr">বিষয় খুঁজুন</span><Icon name="search" />
         <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="যেমন: ঘুম, টেনশন, মাথা গরম" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" />
       </label>
-      <p className="sr" role="status">{text.trim() ? `${list.length}টি বিষয় পাওয়া গেছে` : ''}</p>
+      <p className="sr" role="status">{text.trim() ? `${bn(list.length)}টি বিষয় পাওয়া গেছে` : ''}</p>
       {list.length
         ? <Stories of={list} />
         : <section><h2>এই নামে কিছু পাওয়া গেল না</h2><p>নাম না জানলেও চলে। কেমন লাগছে, সেটা বেছে দেখুন।</p>

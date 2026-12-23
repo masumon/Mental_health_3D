@@ -62,6 +62,7 @@ export class Stage {
   private readonly fill = new THREE.HemisphereLight();
   private readonly thoughts: Thought[] = [];
   private gone = false;
+  private readonly loading = new Map<PlaceId, Promise<void>>();
   private stretch = 0;
   private glowKey = '';
   private glowAt = 0;
@@ -88,47 +89,58 @@ export class Stage {
   async load(ids: PlaceId[], casting: Partial<Record<PlaceId, Casting>> = {}, onStep?: () => void): Promise<void> {
     const pictures = await (this.pictures ??= facePictures(this.o.assetBase));
     for (const id of ids) {
-      if (this.places.has(id)) continue;
-      const place = PLACES[id]({ high: this.o.high, u: this.u });
-      partLeaves(place.group);
-      const parts = casting[id] ?? {};
-      const cast = place.cast.filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null).map((c) => ({ ...c, who: parts[c.id] ?? c.who }));
-      const people = new Map<string, { figure: Figure; spec: CastMember }>();
-      await Promise.all(cast.map(async (c, i) => {
-        const lent = BORROWED[c.who], g = await this.person(lent?.from ?? c.who);
-        const figure = new Figure(g, { ...lent?.look, ...c.look }, i + 1, this.o.high, c.pose, pictures);
-        figure.root.position.set(...c.at);
-        figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
-        await figure.lighten();
-        people.set(c.id, { figure, spec: c });
-        onStep?.();
-      }));
-      const root = new THREE.Group();
-      root.visible = false;
-      root.add(place.group, ...[...people.values()].map((p) => p.figure.root));
-      const marks = new Map<string, Mark>();
-      for (const [k, at] of Object.entries(place.marks)) {
-        const flat = k === 'feet';
-        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.halo, color: k.startsWith('hot') ? '#ff5f3c' : '#ffd89a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
-        sprite.position.set(...at); sprite.renderOrder = 20; sprite.visible = false; sprite.layers.set(OVERLAY);
-        let ring: THREE.Mesh | null = null;
-        if (flat) {
-          ring = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.3, 48, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd89a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-          ring.position.set(...at); ring.renderOrder = 6; root.add(ring);
-        }
-        root.add(sprite);
-        marks.set(k, { sprite, ring, now: 0, at });
-      }
-      this.group.add(root);
-      const b: Built = { id, place, root, people, marks };
-      this.align(b);
-      // Glass is drawn once, not back and front: it needs one shader instead of three.
-      place.group.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m)) m.forceSinglePass = true; });
-      if (b.laid) root.traverse((o) => { if ((o as THREE.Group).isGroup) o.renderOrder = -1; });
       if (this.gone) return;
-      this.places.set(id, b);
-      if (this.state?.place === id) this.apply(this.state, true);
+      if (this.places.has(id)) continue;
+      // Asked for twice at once, a room is still built only once.
+      const pending = this.loading.get(id);
+      if (pending) { await pending; continue; }
+      const job = this.build(id, casting, pictures, onStep);
+      this.loading.set(id, job);
+      try { await job; } finally { this.loading.delete(id); }
     }
+  }
+
+  private async build(id: PlaceId, casting: Partial<Record<PlaceId, Casting>>, pictures: FacePictures, onStep?: () => void): Promise<void> {
+    const place = PLACES[id]({ high: this.o.high, u: this.u });
+    partLeaves(place.group);
+    const parts = casting[id] ?? {};
+    const cast = place.cast.filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null).map((c) => ({ ...c, who: parts[c.id] ?? c.who }));
+    const people = new Map<string, { figure: Figure; spec: CastMember }>();
+    await Promise.all(cast.map(async (c, i) => {
+      const lent = BORROWED[c.who], g = await this.person(lent?.from ?? c.who);
+      const figure = new Figure(g, { ...lent?.look, ...c.look }, i + 1, this.o.high, c.pose, pictures);
+      figure.root.position.set(...c.at);
+      figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
+      await figure.lighten();
+      people.set(c.id, { figure, spec: c });
+      onStep?.();
+    }));
+    const root = new THREE.Group();
+    root.visible = false;
+    root.add(place.group, ...[...people.values()].map((p) => p.figure.root));
+    const marks = new Map<string, Mark>();
+    for (const [k, at] of Object.entries(place.marks)) {
+      const flat = k === 'feet';
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.halo, color: k.startsWith('hot') ? '#ff5f3c' : '#ffd89a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+      sprite.position.set(...at); sprite.renderOrder = 20; sprite.visible = false; sprite.layers.set(OVERLAY);
+      let ring: THREE.Mesh | null = null;
+      if (flat) {
+        ring = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.3, 48, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd89a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+        ring.position.set(...at); ring.renderOrder = 6; root.add(ring);
+      }
+      root.add(sprite);
+      marks.set(k, { sprite, ring, now: 0, at });
+    }
+    this.group.add(root);
+    const b: Built = { id, place, root, people, marks };
+    this.align(b);
+    // Glass is drawn once, not back and front: it needs one shader instead of three.
+    place.group.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m)) m.forceSinglePass = true; });
+    if (b.laid) root.traverse((o) => { if ((o as THREE.Group).isGroup) o.renderOrder = -1; });
+    // The page was left while this room was on its way: what was made for it is let go, not kept in memory.
+    if (this.gone) { this.group.remove(root); free(root); return; }
+    this.places.set(id, b);
+    if (this.state?.place === id) this.apply(this.state, true);
   }
 
   private person(who: string) {
@@ -375,7 +387,10 @@ export class Stage {
     if (!b) return null;
     let best: string | null = null, near = reach;
     for (const id of this.state?.touch ?? []) {
-      const p = this.spot(id)!.project(camera), d = Math.hypot((p.x - x) * aspect, p.y - y);
+      // A name this place does not have is passed over: one wrong word in a story must not stop the whole picture.
+      const at = this.spot(id);
+      if (!at) continue;
+      const p = at.project(camera), d = Math.hypot((p.x - x) * aspect, p.y - y);
       if (p.z < 1 && d < near) { near = d; best = id; }
     }
     return best;
@@ -391,11 +406,7 @@ export class Stage {
 
   dispose() {
     this.gone = true;
-    this.group.traverse((o) => {
-      const m = o as THREE.Mesh;
-      m.geometry?.dispose();
-      for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
-    });
+    free(this.group);
     void this.pictures?.then((p) => { p.face.dispose(); p.eye.dispose(); }, () => undefined);
     this.halo.dispose(); this.u.uNoise.value.dispose();
     for (const b of this.places.values()) b.around?.dispose();
@@ -403,6 +414,15 @@ export class Stage {
   }
 }
 interface Built { id: PlaceId; place: Place; root: THREE.Group; people: Map<string, { figure: Figure; spec: CastMember }>; marks: Map<string, Mark>; offset?: THREE.Vector3; laid?: boolean; around?: THREE.WebGLRenderTarget; lit?: THREE.MeshStandardMaterial[]; }
+
+/** Lets the graphics chip forget every shape, surface and picture under a group. */
+function free(group: THREE.Object3D) {
+  group.traverse((o) => {
+    const m = o as THREE.Mesh;
+    m.geometry?.dispose();
+    for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
+  });
+}
 
 function haloTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 128;

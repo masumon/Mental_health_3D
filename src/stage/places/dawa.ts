@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, crown, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, colour, crown, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
 import { chicken } from './hens';
 import { fields, sky } from './outside';
 import type { PlaceMaker } from './types';
@@ -198,7 +198,7 @@ const yard = (then: boolean): PlaceMaker => ({ high, u }) => {
       });
       kept = to(kept, s.glow.includes('window') ? 1 : 0, 2);
       const held = s.poses.hero === 'call' || s.poses.hero === 'phone' || s.poses.near === 'phone' || s.poses.near === 'call'; phone.visible = !then && !held; ring = to(ring, s.glow.includes('phone') ? 1 : 0, 4);
-      phone.rotation.y = 0.3 + (moving ? 0.03 * ring * Math.sin(t * 34) * smooth(0.1, 0.5, Math.sin(t * 2.4)) : 0); face.color.set('#1c2529').lerp(new THREE.Color('#bfe0d2'), ring * dim);
+      phone.rotation.y = 0.3 + (moving ? 0.03 * ring * Math.sin(t * 34) * smooth(0.1, 0.5, Math.sin(t * 2.4)) : 0); face.color.copy(colour('#1c2529')).lerp(colour('#bfe0d2'), ring * dim);
       swing.forEach(({ o, a }, i) => { o.rotation.x = moving ? a * Math.sin(t * 0.9 + i * 1.3) + 0.3 * a * Math.sin(t * 2.3 + i) : 0; });
       birds.forEach((b) => b.update(moving ? t : 1.3));
     },

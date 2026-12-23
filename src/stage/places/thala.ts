@@ -64,7 +64,7 @@ export const thala: PlaceMaker = (o) => {
       // Her aunt sits here at the meal. On another evening it is a cousin, who went through the same.
       { id: 'by', who: 'rahima', at: [-0.78, 0, 0.04], turn: 8, pose: 'sit' },
       { id: 'apu', who: 'nabila', at: [-0.78, 0, 0.04], turn: 8, pose: 'sit' },
-      { id: 'father', who: 'selim', at: [1.5, 0, 0.52], turn: -72, pose: 'sit', extra: true },
+      { id: 'father', who: 'selim', at: [1.5, 0, 0.52], turn: -72, pose: 'sit' },
     ],
     light: base.light,
     shots: {

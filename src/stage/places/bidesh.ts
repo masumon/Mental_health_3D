@@ -79,6 +79,8 @@ export const bidesh: PlaceMaker = ({ high, u }) => {
   // The call: a phone turned to him, with the light of a yard in it.
   const body = new Kit(high).of('plain'); body.soft([0.08, 0.155, 0.009], 0.004, '#20262a');
   const phone = new THREE.Group(), screen = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.142), new THREE.MeshBasicMaterial({ color: '#ffe0a0' }));
+  // The screen's dark and lit colours, made once instead of every frame.
+  const DARK = new THREE.Color('#1a2125'), LIT = new THREE.Color('#ffe0a0');
   phone.add(new THREE.Mesh(body.merge(), placeMaterial(u, { roughness: 0.3, grain: 0 })), screen); screen.position.z = -0.0055; screen.rotation.y = Math.PI;
   phone.position.set(...PHONE); phone.rotation.set(0.26, -0.45, 0); group.add(phone);
   const dot = softDot(), glow = (at: P3, size: number, color: string, opacity: number) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })); s.position.set(...at); s.scale.setScalar(size); group.add(s); return s; };
@@ -112,7 +114,7 @@ export const bidesh: PlaceMaker = ({ high, u }) => {
       const mine = s.poses.hero === 'phone' || s.poses.hero === 'call'; phone.visible = !mine;
       lit = to(lit, s.poses.hero === 'blank' || s.poses.hero === 'ground' ? 0 : 1, 2.2); near = to(near, s.glow.includes('picture') ? 1 : 0, 2);
       const flick = live ? 0.93 + 0.07 * Math.sin(t * 1.7) : 1;
-      screen.material.color.set('#1a2125').lerp(new THREE.Color('#ffe0a0'), lit * dim); call.material.opacity = (mine ? 0 : 0.42) * lit * flick * dim;
+      screen.material.color.copy(DARK).lerp(LIT, lit * dim); call.material.opacity = (mine ? 0 : 0.42) * lit * flick * dim;
       tube.material.opacity = 0.3 * (1 - 0.6 * stretch) * dim; home.material.opacity = 0.4 * near * dim;
     },
   };

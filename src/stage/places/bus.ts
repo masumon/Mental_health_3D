@@ -135,7 +135,7 @@ export const bus: PlaceMaker = ({ high, u }) => {
   const bag = satchel(high, u); bag.position.set(0, 0.86, 0.2); group.add(bag);
 
   let slide = 0;
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
   return {
     group, hero: 'hero', pull: 0.75,
     cast: [
@@ -173,7 +173,7 @@ export const bus: PlaceMaker = ({ high, u }) => {
       spots.forEach(([x, z], i) => {
         const w = moving ? Math.sin(t * 2.1 + i * 0.5) * 5 + Math.sin(t * 5.3 + i) * 2 : 0;
         Q.setFromEuler(E.set(w * 0.0175, 0, w * 0.6 * 0.0175));
-        handles.setMatrixAt(i, M.compose(new THREE.Vector3(x, 1.71, z), Q, one));
+        handles.setMatrixAt(i, M.compose(at.set(x, 1.71, z), Q, one));
       });
       handles.instanceMatrix.needsUpdate = true;
       body.scale.z = 1 + stretch * 0.75;

@@ -90,6 +90,9 @@ export class Kit {
   }
 }
 
+const COLOURS = new Map<string, THREE.Color>();
+/** A colour made once and shared, for what a room changes in every frame. Read it, never change it. */
+export const colour = (hex: string) => { let c = COLOURS.get(hex); if (!c) COLOURS.set(hex, (c = new THREE.Color(hex))); return c; };
 export const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(new THREE.Color(b), THREE.MathUtils.clamp(t, 0, 1));
 /** Rises from a to b; with a above b it falls instead, as in shader code. */
 export const smooth = (a: number, b: number, x: number) => (a < b ? THREE.MathUtils.smoothstep(x, a, b) : 1 - THREE.MathUtils.smoothstep(x, b, a));

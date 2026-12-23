@@ -65,7 +65,8 @@ export const khabar: PlaceMaker = ({ high, u }) => {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffe3b0' })); bulb.position.y = -1.39; cord.add(mesh(lk, things, false), bulb); cord.position.set(0.1, 3.36, 0.55); group.add(cord);
   const halo = light('#ffcf8c', 1.3, [0.1, 1.95, 0.57]), moth = light('#fff1cf', 0.045, [0.2, 1.9, 0.6]);
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: dots, color: '#ffc27a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); pool.position.set(0.05, TOP + 0.006, 0.8); pool.renderOrder = 2; group.add(pool);
-  const screens = FACES.map(([id, at], i) => ({ id, i, big: light('#8fc4ff', 0.62, at), core: light('#d5ebff', 0.24, [at[0], at[1] - 0.14, at[2] + 0.12]) }));
+  // The guest stays home on a weak phone, and so does the light of the guest's phone: it would fall on an empty stool.
+  const screens = FACES.filter(([id]) => high || id !== 'guest').map(([id, at], i) => ({ id, i, big: light('#8fc4ff', 0.62, at), core: light('#d5ebff', 0.24, [at[0], at[1] - 0.14, at[2] + 0.12]) }));
   const steam = [-0.36, 0.36].flatMap((x, i) => [0, 1, 2].map((j) => ({ s: light('#e8e4d8', 0.08, [x, TOP + 0.1, 0.87]), x, o: i * 0.3 + j / 3 })));
   const dome = sky(u, { top: '#101c36', low: '#33456a', glow: '#8094bd', sun: new THREE.Vector3(-0.3, 0.2, -1), cloud: 0.4 }); group.add(dome);
 

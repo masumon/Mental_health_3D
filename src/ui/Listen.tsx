@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { hush, say, type Line } from '../narration/say';
+import { onVoicesChanged } from '../narration/voices';
 import { Icon } from './icons';
 import { getSettings, isReduced, updateSettings } from './settings';
 
@@ -21,10 +22,15 @@ export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) 
     const ok = say(lines, { line: light, done: () => { setOn(false); light(-1); } }, 'calm');
     setOn(ok);
     setNone(!ok);
+    waiting.current = !ok;
   };
+  const waiting = useRef(false), again = useRef(start);
+  again.current = start;
   useEffect(() => {
     if (getSettings().easy && !getSettings().muted) start();
-    return hush;
+    // Chrome fills its list of voices a moment after the page opens: what found no voice then is tried again when it does.
+    const off = onVoicesChanged(() => { if (waiting.current) again.current(); });
+    return () => { off(); hush(); };
   }, []);
   // A list that was narrowed is another list: reading on would light the wrong card.
   const key = lines.map((l) => l.id).join();
