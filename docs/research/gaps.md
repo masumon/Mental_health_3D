@@ -65,6 +65,7 @@ One or two lines, or one short scene, is enough. Whoever next touches that story
 |---|---|---|---|---|
 | **T52** | বয়সের আগে বউ | A girl of 15 whose school bag still hangs in her mother's room, and a kitchen where everyone is older | T05 and T06 are about grown women who could say yes or no. Nearly half are married before 18 (BD-014). Among married girls of 15 to 19, 14.6% met the cut-off for depression; a husband's violence and pregnancy went with more of it, feeling close to husband and mother-in-law with less (BD-230) | She is a child: no wedding night, no hint of it. The law and 1098 are in the story (BD-047) |
 | **T53** | পরের ঘরে ছোট মানুষ | Two children far from home: a girl who works in a flat, a boy in a hostel or madrasa. Both cry only under the blanket | Every other child story has a parent in the next room. Here nobody asks. Harsh words were the commonest harm to child domestic workers, reported by about half in the middle study (BD-232) | No blame on madrasas as such: in one Dhaka study 56% of madrasa pupils had good quality of life, and feeling safe made the most difference (BD-233). Show one adult who does it well. No beating on screen. 1098 |
+| **T54** | এক উঠান, দুই দরজা | A husband has married again. One plate too many in one house, one too few in the other | Neither T41 nor T50 can hold it: nobody has left, and four people hurt at once | Judge none of the four. The man's pressure and his responsibility are both said. No reading of religion. A lawyer checks the law lines |
 
 **The rest go inside:**
 

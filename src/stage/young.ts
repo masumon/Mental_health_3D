@@ -31,4 +31,10 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   yusuf: { from: 'sohel', look: { young: { size: 0.79, head: 1.18, slim: 0.83 }, tint: { cloth: '#fffbe8' } } },
   // Grown, but not built yet: the teacher who walks the row at night.
   hujur: { from: 'imam', look: { tint: { cloth: '#dfeaf4' } } },
+  // One yard, two doors: the two wives and the husband wear figures of grown people in other colours; the girl is ten, her brother six.
+  sajeda: { from: 'jamila', look: { tint: { cloth: '#ffd9b8', scarf: '#ffd9b8' } } },
+  kajol: { from: 'laboni', look: { tint: { cloth: '#ffc2d2', scarf: '#ffe2c4' } } },
+  motin: { from: 'karim', look: { tint: { cloth: '#dbe6f4' } } },
+  jhuma: { from: 'moyna', look: { young: { size: 0.82, head: 1.15, slim: 0.85 }, tint: { cloth: '#ffe3a0', scarf: '#fff0d0' } } },
+  shanto: { from: 'rakib', look: { young: { size: 0.68, head: 1.26, slim: 0.82 }, tint: { cloth: '#c9f0d0' } } },
 };

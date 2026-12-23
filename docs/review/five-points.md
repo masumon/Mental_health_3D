@@ -34,6 +34,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
 | `gambling` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `two-homes` | yes, by `feels` | words to a child, and asking what each one needs; no breathing | yes, brain, heart, throat and sleep | yes | now yes, family yes (all four sides), when yes, where yes |
 | `child-away` | yes, by `feels` | yes, slow breaths that still the quilt | yes, brain, throat, belly and sleep, then the calming nerve | yes | now yes, family yes (those a child lives with), when yes, where yes |
 | `child-bride` | yes, by `feels` | part, breakfast first and one small thing a day | yes, body, heart, belly and the growing front of the brain | yes | now yes, family yes, when yes, where yes |
 | `voices` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
@@ -95,6 +96,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
 | `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
 | `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `two-homes` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `child-away` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `anger` | y | y | y | y | y | y | y | p | y | p | y | y | y | y |

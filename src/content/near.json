@@ -201,6 +201,12 @@
       "taken": "বাহানা বা অকৃতজ্ঞতা নয়",
       "still": "cw-outside-3",
       "evidence": ["aboutkidshealth-homesick", "rch-anxiety"]
+    },
+    "two-homes": {
+      "sees": ["চুপ হয়ে গেছে, ঠিকমতো খায় না, ঘুমায় না", "সন্তানকে দিয়ে দুই ঘরে কথা পাঠায়"],
+      "taken": "শুধু হিংসা নয়",
+      "still": "tw-first-3",
+      "evidence": ["nhs-low-mood", "youngminds-separation"]
     }
   }
 }
