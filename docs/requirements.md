@@ -31,7 +31,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | # | Asked | State | Where it is answered |
 |---|---|---|---|
 | 44 | Write code only; run nothing here. The owner runs, tests and fixes on their own PC. Fast, a clear structure, results of the research turned into code, and nothing said so far left out | done, and kept to | `npm run check`, [not-tested](not-tested.md), [architecture](architecture.md), this list |
-| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | open | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt and fatherhood in T25 to T27 and T10 |
+| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | open | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt, going abroad and new fatherhood in T11, temper in T27 |
 | 46 | It is also for people who have no problem themselves: to understand, to notice someone near them, and to know the way out | part | rule 10 in [AGENTS.md](../AGENTS.md), checked in [the owner's points](review/five-points.md#the-owners-points) |
 
 ## Goal (42)

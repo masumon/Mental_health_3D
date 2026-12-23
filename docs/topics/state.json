@@ -22,7 +22,7 @@
   "T19": {"state": "building", "branch": "a story/ branch, by story builder 7"},
   "T20": {"state": "building", "branch": "a story/ branch, by story builder 7"},
   "T21": {"state": "building", "branch": "a story/ branch, by story builder 7"},
-  "T22": {"state": "building", "branch": "a story/ branch, by story builder 7"},
+  "T22": {"state": "done", "in_app": ["after-trauma"]},
   "T23": {"state": "building", "branch": "a story/ branch, by story builder 7"},
   "T24": {"state": "help", "in_app": ["#/help/alone"]},
   "T25": {"state": "done", "in_app": ["ocd"]},
