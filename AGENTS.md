@@ -208,7 +208,7 @@ The APK on Windows: `npm run build`, then `cd android`, then `.\gradlew.bat asse
 | `docs` | every guide; `.agents/skills` the short ones for repeated work |
 | `android` | the app shell |
 
-**Who is changing what now.** Two branches only: `main` holds what the PC has tested; `feature/work` is where every change goes first. The cloud agent changes code and docs there ([cloud-agent](docs/cloud-agent.md)); the PC agent tests it and reports in [pc-report](docs/pc-report.md). The voice (`docs/voice-making.md`, `tools/voice`) is job 9খ of the work list.
+**Who is changing what now.** Two branches only: `main` holds only what has been tested, and only the cloud test agent moves it, by fast-forward ([rounds](docs/now.md#rounds-to-main)); `feature/work` is where every change goes first. The cloud agent changes code and docs there ([cloud-agent](docs/cloud-agent.md)); the PC agent tests it and reports in [pc-report](docs/pc-report.md). The voice (`docs/voice-making.md`, `tools/voice`) is job 9খ of the work list.
 
 More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 

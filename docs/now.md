@@ -6,7 +6,7 @@ The live board of this project. **Every agent and every developer reads this pag
 
 ## Where it stands (updated 2026-12-24)
 
-- **Branches:** only `main` (what the PC has tested) and `feature/work` (where every change goes first). Both at the same commit after this update.
+- **Branches:** only `main` (what has been tested) and `feature/work` (where every change goes first). Which commit `main` is at, and what it was tested with: [Rounds to main](#rounds-to-main).
 - **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC builds the APK and looks at the app on a phone ([pc-report](pc-report.md)). **Changed by the owner, 2026-12-24 05:26: the browser suites and the stills are now run in the cloud too, by the cloud test agent below. PC agent: do not run them again.**
 - **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: 70 passed, 3 failing, 2 not rerun after their fix; details in [pc-report](pc-report.md).
 - **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 half done (25 children built, not yet used). Everything else ☐. [work list](pc-agent-work-list.md)
@@ -35,7 +35,7 @@ Write your row **before** you start, commit and push it at once, so nobody else 
 Rules when several work at once:
 
 1. `git pull` before you write your row; if someone holds the files you need, take another job.
-2. Work on `feature/work` only, in small commits. `git pull --rebase` before every push. Never force-push, never push to `main` (only the PC agent fast-forwards `main` when its tests are green).
+2. Work on `feature/work` only, in small commits. `git pull --rebase` before every push. Never force-push, never push to `main` (only the cloud test agent fast-forwards it, see [Rounds to main](#rounds-to-main)).
 3. Generated files (`src/content/lessons/*.json`, `docs/topics/T*.md`, `docs/voice/*`, `docs/evidence-register.md`, stills in `public/fallback/`) are made by one agent at a time: hold them in your row.
 4. Shared pages that everyone edits (this page, [work-log](work-log.md), [not-tested](not-tested.md), [pc-report](pc-report.md)): add your lines, never rewrite another's.
 
@@ -52,11 +52,20 @@ The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC 
 | 5 | C (test) | All stills again, once, after item 7 is in (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
 | 6 | P | The APK alone: `cd android`, `.\gradlew.bat assembleDebug`; then the back button on a phone (O) | [test-on-phone](../.agents/skills/test-on-phone/SKILL.md) |
 | 7 | C | Job 3: take the 25 built children out of `BORROWED` in `src/stage/young.ts`; then item 5 redraws the stills | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
-| 8 | P | When 1 to 6 are green: tick jobs 1 and 1খ in the work list, fast-forward `main` | [work list](pc-agent-work-list.md) |
+| 8 | C (test) | When 1 to 5 are green: tick jobs 1 and 1খ in the work list | [work list](pc-agent-work-list.md) |
 | 9 | C | Job ১গ, formatting: one commit of its own | [work list ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) |
 | 10 | C | Job ৪, faces: MakeHuman expression units as morph targets (mapping in [cloud-agent](cloud-agent.md#what-to-do-next-in-order)) | [work list ৪](pc-agent-work-list.md#৪-মুখের-ভাব-তারপর-ঠোঁট) |
 | 11 | C, P | Jobs ৫ to ১১ in the work list's order | [work list](pc-agent-work-list.md) |
+| 12 | C (holder of `tools/stills.mjs`) | In `worker`, right after `await ready(page);` add `await page.evaluate((s) => window.__engine.freeze(s, 0.1), job.state);`. Without it the live picture takes every core where 3D is drawn in software, the later places never arrive and no still is drawn. Tried by the cloud test agent: with it a still takes 2.6 s | this row |
 | — | O | GitHub Actions is off until the card on the account passes its check (Free plan, nothing owed). Later | [pc-report](pc-report.md#for-the-owner) |
+
+## Rounds to main
+
+Changed by the owner, 2026-12-24 05:33: finished work goes to `main` too, safely. **Only the cloud test agent moves `main`, and only as a fast-forward to a commit of `feature/work`.** Each round, at exactly that commit: `npm run typecheck`, `npm test` and `npm run build` are green, and every browser suite touched since the last `main` passes. If one fails, `main` stays where it is and the failing line goes to "Next" for whoever holds the file. `main` is fetched first each time.
+
+| When | `main` at | Tested with | Not tested here |
+|---|---|---|---|
+| 2026-12-24 | `8fe3d07` | the PC's round: [pc-report](pc-report.md) | APK, phone |
 
 ## Before you stop: update these
 

@@ -10,10 +10,10 @@ Read [AGENTS.md](../AGENTS.md) first. Its rules, its **Never** list and the gate
 |---|---|---|
 | Writes | code, stories (`tools/content/*.source.mjs`), places, people specs, tests, docs, research with opened sources | only [pc-report.md](pc-report.md), the generated stills in `public/fallback/`, and models it built |
 | Runs | `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, `npm run content`, `npm run specs`, `npm run sheets`, `npm run register` | browser suites (`npm run e2e`), `npm run stills`, `npm run check`, Gradle and the APK, looking at pictures, the phone |
-| Pushes to | `feature/work` | `feature/work`, and fast-forwards `main` when a round is green |
+| Pushes to | `feature/work` | `feature/work` only |
 | Never | says a browser suite, a picture or the APK passed: you cannot run them. Write "not tested on the PC yet" | changes code beyond a one-line fix it has proved |
 
-`main` holds only what the PC has tested. Never push to `main` yourself, never force-push, never rewrite history.
+`main` holds only what has been tested. Since 2026-12-24 one agent moves it, the cloud test agent, and only by fast-forward, in [rounds](now.md#rounds-to-main). Nobody else pushes to `main`, the PC agent included; never force-push, never rewrite history.
 
 > **Changed by the owner, 2026-12-24:** the browser suites and the stills are run in the cloud now, by one cloud test agent (Chromium draws in software there, so speed and the exact look on a phone still need the PC or a phone). The PC keeps the APK and the phone. Where this page says "the PC runs the suites or the stills", read "the cloud test agent".
 
