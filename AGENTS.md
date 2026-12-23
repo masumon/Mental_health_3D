@@ -2,6 +2,8 @@
 
 For any coding agent, and any person, who opens this repository. Read this page, then the two or three pages it names for your task. If something here disagrees with the code, the code is right: fix this page in the same change.
 
+**On the owner's PC, work from the ordered list: [the PC agent's work list](docs/pc-agent-work-list.md)** (Bengali). Eleven jobs in order, each with a prompt ready to paste.
+
 **The guides the owner asked for. Read the first one before any work.**
 
 | Page | Answers |
@@ -13,11 +15,12 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [design system](docs/design-system.md) | colour, type, shape, movement, web and Android |
 | [how people, places and light become real](docs/visual-direction.md) (Bengali) | what looks false, why, and which file puts it right |
 | [the inner world](docs/inner-world.md) (Bengali) | how a thought, a feeling, a memory, a dream and an imagined figure each look, so nobody mistakes one for what is really there |
+| [the look of each scene](docs/scene-look/README.md) (Bengali) | one page a topic: the place, the light, the faces, what must never share a frame, a ready picture prompt |
 | [3D technology](docs/3d-technology.md) (Bengali) | real children, lips, cloth, light and speed: what to use, with its licence |
 | [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
 
-Still being written, on their branches: the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`). `ux-psychology` describes screens whose code is still on `design/ui-ux`.
+Still being written: the body guide (`feature/body`).
 
 ## What this is
 
@@ -25,7 +28,7 @@ Still being written, on their branches: the look of each scene and the PC agent'
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** twenty-six lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** twenty-seven lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 

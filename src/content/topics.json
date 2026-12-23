@@ -112,12 +112,18 @@
   ]
  },
  {
-  "id": "t36",
+  "id": "phobia",
   "title": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)",
-  "line": "",
+  "line": "তিথি আর লিফট",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mind"
+  "status": "PROTOTYPE",
+  "still": "ph-onset-4",
+  "group": "mind",
+  "feels": [
+   "একটা জিনিস দেখলেই শরীর জমে যায়",
+   "জানি বিপদ নেই, তবু ভয় যায় না",
+   "ভয়ের জন্য ঘুরপথে যাই, কাজ বাদ দিই"
+  ]
  },
  {
   "id": "control-at-home",
@@ -210,12 +216,19 @@
   ]
  },
  {
-  "id": "t41",
+  "id": "caught-between",
   "title": "মাঝখানে আটকে পড়া মানুষ",
-  "line": "",
+  "line": "আনিসের উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "cb-onset-4",
+  "beside": "cb-outside",
+  "group": "home",
+  "feels": [
+   "সবাই আমাকে টানে",
+   "অল্পেই রেগে যাই",
+   "আমার কথা কেউ শোনে না"
+  ]
  },
  {
   "id": "t42",

@@ -3354,6 +3354,67 @@
    "reviewed": "2026-07-01"
   },
   {
+   "id": "mayo-male-depression",
+   "org": "Mayo Clinic",
+   "title": "Male depression: Understanding the issues",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.mayoclinic.org/diseases-conditions/depression/in-depth/male-depression/art-20046216",
+   "reviewed": "2024-02-13",
+   "supports": "পুরুষের বিষণ্নতা রাগ, খিটখিটে ভাব, কাজে বা বাইরে ডুবে থাকা, মাথাব্যথা বা হজমের গোলমাল হয়ে দেখা দিতে পারে; অনেকে কষ্টের কথা বলেন না, তাই ধরা পড়ে না; সাহায্য চাওয়া শক্তির চিহ্ন",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের পুরুষদের তথ্য নয়"
+  },
+  {
+   "id": "gram-2018",
+   "org": "Gram L, et al. World Development 2018;112:193-204",
+   "title": "Revisiting the patriarchal bargain: The intergenerational power dynamics of household money management in rural Nepal",
+   "year": "2018",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6167740/",
+   "supports": "স্বামীরা একদিকে স্ত্রী ও সন্তানের, অন্যদিকে মা-বাবা ও ভাইবোনের দায়িত্বের মাঝে আটকে পড়েন; শাশুড়িরা ছেলে ও বউয়ের ওপর হাত হারানোর ভয় পান",
+   "limits": "নেপালের সমতলের ৪২টি পরিবারের সাক্ষাৎকার, ২০১৪-১৫; বাংলাদেশের নয়। গল্পের প্রত্যেকের কথা বানানো"
+  },
+  {
+   "id": "repetti-2017",
+   "org": "Repetti RL, Wang S. Current Opinion in Psychology 2017;13:15-18",
+   "title": "Effects of job stress on family relationships",
+   "year": "2017",
+   "kind": "review",
+   "url": "https://www.psych.ucla.edu/wp-content/uploads/Repetti-Wang-Current-Opinion-2017.pdf",
+   "supports": "কাজের চাপের দিনে ঘরে ফিরে কেউ নিজেকে গুটিয়ে নেন, কেউ বেশি খিটখিটে বা রাগী হন",
+   "limits": "বেশির ভাগ গবেষণা যুক্তরাষ্ট্রের; সবার বেলায় এমন হয় না"
+  },
+  {
+   "id": "nhs-anger",
+   "org": "NHS",
+   "title": "Get help with anger",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/",
+   "supports": "অন্যায় বা অসহায় লাগা থেকে রাগ আসতে পারে; দশ পর্যন্ত গোনা, হাঁটা, বাইরের কারও সঙ্গে কথা বলা কাজে লাগতে পারে; রাগে কাউকে কষ্ট দিলে সাহায্য নেওয়া দরকার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "relate-family",
+   "org": "Relate",
+   "title": "Not getting on with your partner's family",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://relate.org.uk/get-help/not-getting-your-partners-family",
+   "supports": "শান্ত জায়গায় কথা বলা; দোষ না দিয়ে নিজের কথা \"আমি\" দিয়ে বলা; কী সাহায্য চান তা বলা; সম্মান রেখে পরিষ্কার সীমা জানানো",
+   "limits": "যুক্তরাজ্যের দম্পতিদের জন্য লেখা; একসঙ্গে থাকা বড় পরিবারের কথা কম"
+  },
+  {
+   "id": "usu-inlaws",
+   "org": "Utah State University Extension",
+   "title": "The Art of In-Law Relations: Strategies for Success",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://extension.usu.edu/relationships/faq/the-art-of-in-law-relations-strategies-for-success",
+   "supports": "দুজনে মিলে সীমা ঠিক করা ও ধরে রাখা; পরিবারের সামনে সঙ্গীর পাশে থাকা",
+   "limits": "যুক্তরাষ্ট্রের বিশ্ববিদ্যালয়ের পরামর্শপাতা, গবেষণা নয়; পাতায় বছর পাওয়া যায়নি"
+  },
+  {
    "id": "nhs-mus",
    "org": "NHS",
    "title": "Medically unexplained symptoms",

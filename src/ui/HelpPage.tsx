@@ -18,7 +18,7 @@ const Call = ({ name, number, dial, detail, note, main, open }: { name: string; 
   </li>
 );
 
-/** Three doors first, then one thing behind each. Every number was read on its owner's own page on the date shown. */
+/** Five doors first, then one thing behind each. Every number was read on its owner's own page on the date shown. */
 export function HelpPage({ door }: { door?: string }) {
   const at = (['danger', 'talk', 'doctor', 'alone'] as const).find((d) => d === door);
   const [line, setLine] = useState(-1);
@@ -29,12 +29,13 @@ export function HelpPage({ door }: { door?: string }) {
   if (!at) return (
     <main className="help" tabIndex={-1}>
       <h1>{help.ask.text}</h1>
-      <nav className="doors" aria-label="সাহায্যের তিন দরজা">
+      <nav className="doors" aria-label="কোন সাহায্য">
         <a href="#/help/danger"><Icon name="emergency" /><b>এখনই বিপদ</b></a>
+        <a href="#/help/alone"><Icon name="together" /><b>{DOORS.alone.ask}</b></a>
         <a href="#/help/talk"><Icon name="talk" /><b>কারও সঙ্গে কথা বলতে চাই</b></a>
         <a href="#/help/doctor"><Icon name="doctor" /><b>ডাক্তার দেখাতে চাই</b></a>
+        <a href="#/family"><Icon name="show" /><b>কাছের মানুষকে দেখাতে চাই</b></a>
       </nav>
-      <a className="btn glass" href="#/help/alone">{DOORS.alone.ask}</a>
     </main>
   );
   return (

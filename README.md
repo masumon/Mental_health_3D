@@ -13,11 +13,11 @@ npm run dev
 
 আগে clone করা থাকলে শুধু `git pull`, তারপর `npm ci`।
 
-**VS Code-এর agent-কে প্রথমে বলুন:** "AGENTS.md পড়ে কাজ শুরু করো।" সেখানে সব নিয়ম, কাজের ধাপ ও ফাইলের ঠিকানা আছে। আসল PC আর ফোনে যা যা করতে হবে, তার তালিকা [এখানে](docs/pc-and-phone-work.md)।
+**VS Code-এর agent-কে প্রথমে বলুন:** "AGENTS.md পড়ে কাজ শুরু করো।" সেখানে সব নিয়ম, কাজের ধাপ ও ফাইলের ঠিকানা আছে। কোনটার পর কোনটা, আর প্রতি কাজে copy করে বসানোর তৈরি কথা: **[PC-র agent-এর কাজের তালিকা](docs/pc-agent-work-list.md)**। আসল PC আর ফোনে যা যা করতে হবে, তার তালিকা [এখানে](docs/pc-and-phone-work.md)।
 
 **এক command-এ সব পরীক্ষা:** `npm run check`। কোথাও ভুল দেখালে `test-results/check.txt` ফাইলটা agent-কে দিন।
 
-**আপনি কী চেয়েছেন, শেষে কী পাবেন:** [মূল ভিশন](docs/vision.md) · [শেষে কী হাতে আসবে](docs/final-result.md) · নকশার নিয়ম: [কোথায় কী, কেন](docs/ux-psychology.md), [সবার জন্য নকশা](docs/design-for-everyone.md), [রং, লেখা, আকৃতি](docs/design-system.md)
+**আপনি কী চেয়েছেন, শেষে কী পাবেন:** [মূল ভিশন](docs/vision.md) · [শেষে কী হাতে আসবে](docs/final-result.md) · [ছবি ও 3D বাস্তব করা](docs/visual-direction.md) · [প্রতি বিষয়ের দৃশ্য](docs/scene-look/README.md) · নকশার নিয়ম: [কোথায় কী, কেন](docs/ux-psychology.md), [সবার জন্য নকশা](docs/design-for-everyone.md), [রং, লেখা, আকৃতি](docs/design-system.md)
 
 কোনো মনোরোগ বিশেষজ্ঞ এখনো এটি দেখেননি। তাঁর দেখা ও মালিকের চূড়ান্ত অনুমতির আগে এটি সবার জন্য ছাড়া হবে না।
 
@@ -47,6 +47,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Low mood and depression: Jamila's yard and Imran's room, 10 scenes | `#/lesson/low-mood` | works, REVIEW REQUIRED |
 | Thoughts that prick and doing it again (OCD): Naim at the tap, 10 scenes | `#/lesson/ocd` | built, REVIEW REQUIRED |
 | After trauma: Hasan's junction, 10 scenes | `#/lesson/after-trauma` | written, not run yet, REVIEW REQUIRED |
+| Caught between mother and wife: Anis's yard, 11 scenes | `#/lesson/caught-between` | written, not run yet, REVIEW REQUIRED |
 | Children far away, menopause: Hasina's veranda, 10 scenes | `#/lesson/children-away` | written, not run yet, REVIEW REQUIRED |
 | Childlessness and pregnancy loss: Shahida's quilt, 10 scenes | `#/lesson/childless` | written, not run yet, REVIEW REQUIRED |
 | After flood and cyclone: Sufia's yard, 10 scenes | `#/lesson/after-flood` | written, not run yet, REVIEW REQUIRED |
@@ -60,6 +61,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Pain with normal reports, and the fear of serious illness: Karim, a thick file, and a radio stuck at its loudest, 10 scenes | `#/lesson/body-pain` | written, not run yet, REVIEW REQUIRED |
 | Exams and bullying: Arko's blank page and the school field, 10 scenes | `#/lesson/exam-bullying` | written, not run yet, REVIEW REQUIRED |
 | Online gambling: Babul in his shop after closing time, 10 scenes | `#/lesson/gambling` | written, not run yet, REVIEW REQUIRED |
+| The strong fear of one thing: Tithi, an interview on the ninth floor, and a lift that seems to shrink, 10 scenes | `#/lesson/phobia` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |

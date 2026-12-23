@@ -26,6 +26,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `jinn-or-fit` | yes, by `feels` | part | yes | yes | now yes, family yes (first aid by touch), when yes, where yes |
+| `caught-between` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes (son and neighbour), when yes, where yes |
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
@@ -37,14 +38,17 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 | `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
+| `phobia` | yes, by `feels` | yes; the power cut is dark but silent and short, no needle, blood or animal is shown | yes; inside: network, person, heart, arms, brain | yes: force does not break a fear, avoiding feeds it; a bite and pressure in the chest are never called fear | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
 **In every story, for the entry screen and the frame around the stories (design branch)**
 
-- **A. Entry.** The home page lists stories by the name of the condition. Only "কোথায় কষ্ট?" begins with a feeling, and it leads only to panic and tension. The words to begin with are now in `src/content/topics.json` as `feels`; the screen still has to use them.
-- **B. Calm first.** A small leaf on every picture opens the calm page, and pausing offers it, but no story asks "is it happening to you now?" before it shows someone in distress.
-- **C. Where.** At the end, "সাহায্য নিই" opens the general help page. It should open the doctor page, which says where to go, with the talk line and 999 beside it.
+Closed in code on 23 December 2026, read and not run:
+
+- **A. Entry.** The home page begins with the body and with "কেমন লাগছে?", both by picture and voice. The list of topics is a page of its own.
+- **B. Calm first.** Every story opens with "এখন এমন হচ্ছে? আগে শান্ত হই" above its start button. The leaf stays on every picture.
+- **C. Where.** The end of a story says "আপনি একা নন। সাহায্য আছে।" and leads to the doctor page, the talk line and the family card. In sensitive stories the danger page stands where the card would be.
 
 **In the stories themselves**
 
@@ -86,6 +90,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
 | `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
 | `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
