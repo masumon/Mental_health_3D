@@ -31,6 +31,22 @@ Then tell the coding agent "নির্দেশনা পড়ুন": it sta
 | Debug APK built with Debian's tools | 2026-12-22 | `7e51c83` |
 | **Everything merged after that** | **never run, only read** | `after-trauma` and every row below it, `tools/check.mjs`, the later changes in `src/stage`, the new lines in older stories. Only the generators that write the lessons, the topic pages and the registers were used |
 
+## Found and fixed on the PC, 2026-12-24 (Windows 11, Node 24.18, Chrome)
+
+Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each fault below was proved first, most of them by a test that fails on the old code. What is still not seen or not heard:
+
+- [ ] **Places a scene moves to in the middle** (`placesOf` in `src/lesson/resolve.ts`): `attraction` → `mess`, `first-visit` → `aal`, `low-mood` → `raat`, `old-age` → `shekal` were never loaded and showed an empty stage there. Now loaded; the four moments not yet looked at in 3D
+- [ ] **The seller in `mor` and the father in `thala`** now stay on weak phones because they speak. One more person in each: its cost on a cheap phone is for job 8
+- [ ] **`bencho`'s boy at the back** is `roton` (the old name `shaon` broke the build). Not looked at beside the others
+- [ ] **Android voice numbering** (`src/narration/voices.ts`): proved by a unit test with a stand-in for `MindVoice`, never on a phone
+- [ ] **Listen tries again when Chrome's voices arrive late**: not tried in a browser with "সহজ" on
+- [ ] **Each figure keeps its own level of detail** (`ownIndex` in `src/stage/Figure.ts`): two figures of one person (`bencho`: Samir sitting and standing) not looked at from near and far
+- [ ] **Per-frame work still left in `Figure.update`**: every bone still clones a matrix or a quaternion each frame. Not rewritten without a measurement: measure in job 8 first
+- [ ] **Suspected, not proved**: `Stage.align` stops if a place's main person is left out. No story leaves one out today (checked: every `casting` null and every `extra`), so nothing was changed
+- [ ] **For the expert**: in `gambling`, a thin sheet of water runs over the shop floor and carries the notes away (`dokan`, view `stream`), also while the mood is very low. It is shallow and inside his mind, not a pond or a river; the rule in AGENTS.md names deep water. A clinician should say whether it may stay
+- [ ] **28 places nobody has read line by line** (list in [the work list, ১খ](pc-agent-work-list.md#১খ-code-পড়ে-ভুল-খোঁজা)): they are now held by tests for names, views, places that load, people who speak, very low mood and empty camera lists, and searched for per-frame allocations; not read for anything else
+  - Read so far for safety and memory: `shreni` lost two pictures to the GPU on every visit (held by a shader, not `.map`); `free()` in `Stage.ts` now disposes them. Checked and left: the `dughori` fan is a hand fan; the `ghor` fan stands on a table; the `ghupchi` balcony rail is seen only at mood 0.08 with the camera turned to the room; the `shopno` dark water stays under mood 0.35 (fear, not very low mood). Still to read for sizes and logic: the other places on the list.
+
 ## Not run
 
 - [ ] **`npm run e2e` on the current code.** The words of the help, the alarm lines and the start notice have changed since, so a suite may fail on an old sentence rather than on a fault
