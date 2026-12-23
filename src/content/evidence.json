@@ -2783,7 +2783,7 @@
    "year": "2020",
    "kind": "reference",
    "url": "https://www.hrw.org/report/2020/10/06/living-chains/shackling-people-psychosocial-disabilities-worldwide",
-   "supports": "বেঁধে রাখায় শরীর ও মনের ক্ষতি হয়; পেছনে কলঙ্ক, বিশ্বাস ও সেবার অভাব",
+   "supports": "বেঁধে রাখায় শরীর ও মনের ক্ষতি হয় (সংক্রমণ, অপুষ্টি, স্নায়ুর ক্ষতি, পেশি শুকানো, মনের আঘাত); পেছনে কলঙ্ক, বিশ্বাস ও সেবার অভাব",
    "limits": "বাংলাদেশের সংখ্যা নেই"
   },
   {
@@ -3864,6 +3864,116 @@
    "url": "https://www.who.int/en/news-room/fact-sheets/detail/adolescent-pregnancy",
    "supports": "১০ থেকে ১৯ বছরের মায়েদের খিঁচুনি (একলাম্পসিয়া), প্রসবের পরের সংক্রমণ ও শরীরজোড়া সংক্রমণের ঝুঁকি ২০ থেকে ২৪ বছরের মায়েদের চেয়ে বেশি",
    "limits": "সারা বিশ্বের হিসাব; কোনো একজনের ঝুঁকি মাপে না"
+  },
+  {
+   "id": "nimh-psychosis",
+   "org": "National Institute of Mental Health (USA)",
+   "title": "Understanding Psychosis",
+   "year": "2023",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/publications/understanding-psychosis",
+   "supports": "প্রায়ই কৈশোরের শেষ থেকে পঁচিশের কাছাকাছি শুরু, আগে বা পরেও হতে পারে; একটা কারণ নেই: বংশ, মস্তিষ্কের বেড়ে ওঠা, চাপ, আঘাত; ঘুমের অভাব, কিছু ওষুধ, মদ বা নেশা, অন্য অসুখেও হয়; অনেকের চিকিৎসার আগে এক বছরের বেশি কাটে; তাড়াতাড়ি চিকিৎসায় সাধারণত ফল ভালো; পরিকল্পনায় রোগী নিজে থাকেন",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা; দেরির হিসাব বাংলাদেশের নয়"
+  },
+  {
+   "id": "nimh-schizophrenia",
+   "org": "National Institute of Mental Health (USA)",
+   "title": "Schizophrenia",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/publications/schizophrenia",
+   "supports": "যা শোনা বা দেখা যায় তা তাঁর কাছে সত্যি মনে হয়; বেশির ভাগ মানুষ হিংস্র নন; ডাক্তারের সঙ্গে কথা না বলে ওষুধ বন্ধ নয়",
+   "limits": "স্কিজোফ্রেনিয়া নিয়ে লেখা; চিকিৎসা না হলে বা নেশা থাকলে ঝুঁকি বাড়ে বলেও পাতায় আছে; গল্পে কামালের কোনো রোগের নাম বলা হয় না"
+  },
+  {
+   "id": "who-schizophrenia",
+   "org": "World Health Organization",
+   "title": "Schizophrenia, fact sheet",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/schizophrenia",
+   "supports": "অন্তত এক তৃতীয়াংশের লক্ষণ পুরোপুরি চলে যায়; অপমান ও বৈষম্য চিকিৎসা, শিক্ষা, কাজের পথ আটকায়; ওষুধ, পরিবারকে নিয়ে কাজ, কথা বলে চিকিৎসা, কাজে ফেরার সহায়তা",
+   "limits": "চীনা ভাষার পাতা পড়া হয়েছে, ইংরেজি পাতার সঙ্গে মেলানো বাকি"
+  },
+  {
+   "id": "mind-voices",
+   "org": "Mind",
+   "title": "Hearing voices: helping someone who hears voices",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/hearing-voices/helping-someone-who-hears-voices/",
+   "supports": "অভিজ্ঞতাটা তাঁর কাছে সত্যি, সেটা মেনে নেওয়া; তিনি আগের মানুষটিই; শব্দ তাঁকে কেমন লাগায় তা জিজ্ঞেস করা; মন অন্য দিকে নেওয়ার কাজ; সাহায্য পেতে পাশে থাকা; নিজের যত্নও নেওয়া",
+   "limits": "যুক্তরাজ্যের পরামর্শ; নাম ধরে ডাকার কথাটা এই পাতার ভাবনা থেকে নেওয়া, হুবহু লেখা নয়"
+  },
+  {
+   "id": "mhfa-psychosis",
+   "org": "Mental Health First Aid Canada",
+   "title": "Psychosis First Aid Guidelines",
+   "year": "2008",
+   "kind": "guideline",
+   "url": "https://www.mentalhealthcommission.ca/wp-content/uploads/drupal/KEC_MHFAPsychosisGuidelines_ENG_0_1.pdf",
+   "supports": "তর্ক, হাসি বা উড়িয়ে দেওয়া নয়; সৎ থাকা; ছোট সহজ বাক্য; অনুমতি ছাড়া ছোঁয়া নয়; কীভাবে সাহায্য হবে তা বেছে নিতে দেওয়া; ঝুঁকিতে জরুরি সেবা",
+   "limits": "২০০৮ সালের নির্দেশনা, নতুন সংস্করণের সঙ্গে মেলানো বাকি"
+  },
+  {
+   "id": "jardri-voices",
+   "org": "Jardri et al., American Journal of Psychiatry",
+   "title": "Cortical Activations During Auditory Verbal Hallucinations in Schizophrenia: A Coordinate-Based Meta-Analysis",
+   "year": "2011",
+   "kind": "study",
+   "url": "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2010.09101522",
+   "supports": "১০টি গবেষণা, ৬৮ জন: কণ্ঠ শোনার সময় কথা বলা, কথা শোনা ও স্মৃতির জায়গা সক্রিয়",
+   "limits": "ছোট সংখ্যা; সক্রিয় থাকা মানে কারণ নয়"
+  },
+  {
+   "id": "moseley-2013",
+   "org": "Moseley, Fernyhough, Ellison",
+   "title": "Auditory verbal hallucinations as atypical inner speech monitoring, and the potential of neurostimulation as a treatment option",
+   "year": "2013",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3870271",
+   "supports": "ধারণা: নিজের ভেতরের কথাকে নিজের বলে চেনা না গেলে তা বাইরের কণ্ঠ মনে হতে পারে",
+   "limits": "তত্ত্ব, প্রমাণিত কারণ নয়"
+  },
+  {
+   "id": "howes-2016",
+   "org": "Howes & Nour, World Psychiatry",
+   "title": "Dopamine and the aberrant salience hypothesis of schizophrenia",
+   "year": "2016",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4780291",
+   "supports": "ধারণা: ডোপামিনের কাজ বদলালে সাধারণ জিনিসেও বাড়তি গুরুত্ব লাগে",
+   "limits": "সরাসরি প্রমাণিত নয়; গল্পে ধারণা বলেই বলা হয়েছে"
+  },
+  {
+   "id": "arafat-imams-2025",
+   "org": "Arafat et al., Brain and Behavior",
+   "title": "Attitude, Literacy, and Social Stigma Toward Mental Illness Among Islamic Religious Leaders (Imams) in Bangladesh",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12528799",
+   "supports": "৩৫৮ জন ইমাম: প্রায় ৮৭ শতাংশ মনে করেন মানসিক অসুস্থতা একটা রোগ, প্রায় ৮৫ শতাংশ মনে করেন চিকিৎসায় ভালো হতে পারে",
+   "limits": "জরিপ, দেশের সব ইমামের কথা নয়; প্রায় ২৪ শতাংশ জিনকেও প্রায়ই কারণ ভাবেন"
+  },
+  {
+   "id": "dhaka-help-2026",
+   "org": "Social Psychiatry and Psychiatric Epidemiology",
+   "title": "Influences on help-seeking for serious mental illness in Dhaka, Bangladesh: a mixed-methods study",
+   "year": "2026",
+   "kind": "study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41174073/",
+   "supports": "কড়াইলের যে রোগীরা জাতীয় ইনস্টিটিউটে এসেছিলেন, তাঁদের প্রায় অর্ধেক আগে ধর্মীয় বা লোকজ চিকিৎসকের কাছে গিয়েছিলেন",
+   "limits": "সারসংক্ষেপ পড়া হয়েছে, পুরো লেখা নয়; ঢাকার একটা এলাকা"
+  },
+  {
+   "id": "dhaka-caregivers-2023",
+   "org": "medRxiv",
+   "title": "Caregiving burden and associated factors among family caregivers of individuals with schizophrenia in Bangladesh: A cross-sectional study",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://www.medrxiv.org/content/10.1101/2023.06.01.23290855v1",
+   "supports": "ঢাকার ১৭৫ জন যত্নকারী: গড় চাপ মাঝারি থেকে বেশি",
+   "limits": "অন্য গবেষকেরা এখনো যাচাই করেননি এমন খসড়া; ২০২০ সালের তথ্য"
   }
  ]
 }

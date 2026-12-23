@@ -65,8 +65,9 @@ A lesson marked `sensitive` also goes into `never` in `src/content/family.json`.
 
 ### Names already used
 
-One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi, Anis, Lipi, Tuhin, Munni, Shiuli, Asif, Ayan, Shaon, Tareq, Shefali, Rina.
+One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi, Anis, Lipi, Tuhin, Munni, Shiuli, Asif, Ayan, Shaon, Tareq, Shefali, Rina, Badol, Laboni.
 One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi, Shefali, Rina.
+One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Badol, Laboni, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi.
 
 ## The places
 

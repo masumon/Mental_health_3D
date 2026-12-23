@@ -189,6 +189,12 @@
       "taken": "দেমাগ নয়, ভয়",
       "still": "sf-outside-3",
       "evidence": ["nhs-child-depression", "burgess-2022"]
+    },
+    "voices": {
+      "sees": ["একা একা কথা বলে, যেন উত্তর দেয়", "ঘুম নেই, সবাইকে সন্দেহ করে"],
+      "taken": "জিন নয়, ভান নয়",
+      "still": "vo-outside-1",
+      "evidence": ["nhs-psychosis", "nimh-psychosis"]
     }
   }
 }

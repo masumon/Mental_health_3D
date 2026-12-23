@@ -3,6 +3,7 @@ import { akika } from './akika';
 import { atur } from './atur';
 import { badh } from './badh';
 import { baranda } from './baranda';
+import { bazar } from './bazar';
 import { bela } from './ghor';
 import { bhara } from './bhara';
 import { bhor } from './atur';
@@ -35,6 +36,7 @@ import { kol } from './kol';
 import { kone } from './kone';
 import { maaghor } from './chula';
 import { maath } from './maath';
+import { meramat } from './bazar';
 import { mess } from './mess';
 import { mor } from './mor';
 import { nishi } from './baranda';
@@ -113,4 +115,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   hall,
   chula,
   maaghor,
+  bazar,
+  meramat,
 };
