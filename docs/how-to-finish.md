@@ -15,7 +15,7 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 3. Follow [making-a-story](making-a-story.md) from step 1 to 6.
 4. Hold it to [the owner's points and the five promises](review/five-points.md) and add its row there.
 5. `npm run content`, then `npm run check -- quick`, then `npm run e2e -- <lesson id>`. Look at every new picture in `public/fallback/`.
-6. Set `done` in `state.json`, `npm run specs`, merge into `main`, push.
+6. Set `done` in `state.json`, `npm run specs`, `npm run sheets`, merge into `main`, push.
 
 Some topics need more care than the rest:
 
@@ -65,7 +65,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 
 ## 3. The body and the hormones
 
-Written on `feature/body`, not run: 31 feelings, 23 roads through the body and 20 bodily causes at `#/inside`, with four bodies from child to old age. What is left, in order: [body guide](body-guide.md), §১৫. Use: [body scene](body-scene.md). What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
+On `main`, not run: 31 feelings, 23 roads through the body and 20 bodily causes at `#/inside`, with four bodies from child to old age. What is left, in order: [body guide](body-guide.md), §১৫. Use: [body scene](body-scene.md). What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
 
 ## 4. Treatment, counselling, exercises, the part others play
 

@@ -42,6 +42,7 @@ To install a debug APK: copy it to the phone, open it, allow installing from tha
 npm run content                          # lessons from their sources
 npm run stills                           # pictures used when 3D is missing
 npm run specs                            # one page per topic
+npm run sheets                           # who reads which line, for the voices
 node tools/review/register.mjs           # evidence register
 python3 tools/review/build.py            # clinical review file
 ```

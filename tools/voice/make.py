@@ -23,6 +23,7 @@ SRC, OUT, MODEL = ROOT / "src" / "content", ROOT / "voice-build", ROOT / "voice-
 REPO, REVISION = "Ekam/Libra-TTS", "a29b9e64155bffd08966f180502ca412cb358c92"  # the files the samples were made with
 read = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
 CAST, SAY_AS = read(HERE / "cast.json"), read(HERE / "say_as.json")["words"]
+SPEAKERS = read(HERE / "speakers.json")  # who says each line: npm run sheets
 URGENT = re.compile("৯৯৯|দেরি নয়|দেরি না করে|জরুরি")
 
 
@@ -32,31 +33,26 @@ def other_than(names, narrator):
     return next((n for n in names if n != narrator), names[0])
 
 
+def voices_of(person):
+    """The voices a person may have, best first: their own, or those for a woman, a man or a child."""
+    return CAST["people"].get(person) or CAST["anyone"][SPEAKERS["sex"].get(person, person)]
+
+
 def lesson_lines(d):
-    casting = d.get("casting") or {}
-    hero = next((c["hero"] for c in casting.values() if c.get("hero")), None)
+    hero, sex = SPEAKERS["hero"].get(d["id"]), SPEAKERS["sex"]
     n = CAST["narrator"]
-    teller = n["default"] if not hero else n["female"] if hero in CAST["women"] else n["male"]
-    people = {}
-    for part in casting.values():
-        for role, who in part.items():
-            if who:
-                people.setdefault(role, who)
+    teller = n["default"] if not hero else n["female"] if sex[hero] in ("woman", "girl") else n["male"]
     for s in d["scenes"]:
-        here = {**people, **{k: v for k, v in (casting.get((s["state"].get("stage") or {}).get("place")) or {}).items() if v}}
         for g in s["segments"]:
-            who, how = g.get("who"), g.get("voice")
-            voice, tone = teller, "guide"
-            if how == "inner":
-                voice = other_than(CAST["people"].get(hero, [teller]), None) if hero else teller
-                tone = "inner"
-            elif how == "companion":
-                tone = "tender"
-            if who:
-                names = CAST["people"].get(here.get(who, "")) or CAST["roles"].get(who) or CAST["roles"]["default"]
-                voice = other_than(names, None if who == "hero" else teller)
+            who, how, person = g.get("who"), g.get("voice"), SPEAKERS["lines"].get(g["id"])
+            voice, tone = teller, "tender" if how == "companion" else "guide"
+            if who or how == "inner":
+                if who and not person:
+                    raise ValueError(f"nobody is known to say {g['id']}: run npm run sheets")
+                if person:
+                    voice = other_than(voices_of(person), None if who in (None, "hero") else teller)
                 tone = "inner" if how == "inner" else "doctor" if who == "doctor" else "tender" if how == "companion" else "talk"
-                if tone in ("talk", "tender") and here.get(who) in CAST["children"]:
+                if tone in ("talk", "tender") and sex.get(person, person) in ("girl", "boy"):
                     tone = "child"
             if URGENT.search(g["text"]):
                 tone = "steady"

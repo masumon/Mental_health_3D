@@ -11,18 +11,12 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `sleep-paralysis` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `nightmares` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `anger` | yes (`feels`) | yes, pot | yes | yes | now yes, family yes, when yes, where yes |
-| `tension` | part | part | yes | yes | now yes, family part, when yes, where yes |
-| `unreality` | no | part | yes | yes | now yes, family yes, when yes, where no |
-| `sleep-paralysis` | no | part | yes | yes | now yes, family yes, when yes, where no |
-| `nightmares` | no | part | yes | part | now yes, family yes, when yes, where no |
 | `men` | yes (`feels`) | yes, sack | yes | yes | now yes, family yes, when yes, where yes |
 | `before-marriage` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `first-year` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `memory` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `control-at-home` | words ready (`feels`) | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
 | `low-mood` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
-| `control-at-home` | part | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
-| `low-mood` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
@@ -141,11 +135,11 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `slow-learning` | y | y | y | y | y | y | y | y | y | y | y | y | p | y |
 | `storm-inside` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
 | `after-divorce` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
-
-The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 | `quiet-child` | y | y | y | y | y | y | y | y | y | p | y | p | y | y |
 | `two-homes` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `one-more` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
+
+The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
