@@ -177,6 +177,12 @@
       "taken": "জেদ নয়, মায়ের দোষও নয়",
       "still": "au-full-4",
       "evidence": ["nas-meltdown", "nhs-autism"]
+    },
+    "breakup": {
+      "sees": ["সারা রাত ফোনে পুরোনো ছবি", "খায় না, ক্লাসে যায় না"],
+      "taken": "আরেকটা আসবে, এমন নয়",
+      "still": "br-outside-2",
+      "evidence": ["kidshelpline-breakup", "ccf-breakup"]
     }
   }
 }

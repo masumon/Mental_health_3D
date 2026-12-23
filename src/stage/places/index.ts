@@ -23,6 +23,7 @@ import { dori } from './dori';
 import { ghat } from './ghat';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
+import { hall } from './hall';
 import { heshel } from './heshel';
 import { karkhana } from './karkhana';
 import { khabar } from './khabar';
@@ -107,4 +108,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   phatok,
   chulo,
   chorki,
+  hall,
 };

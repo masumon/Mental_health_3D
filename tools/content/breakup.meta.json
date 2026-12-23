@@ -1,0 +1,4 @@
+{
+  "names": {"hero": "শাওন", "near": "তারেক", "beside": "বন্ধু", "friend": "বন্ধু", "seller": "দোকানি", "far": "ছাত্র", "farther": "ছাত্র", "doctor": "ডাক্তার"},
+  "noFact": ["br-onset-1", "br-onset-2", "br-onset-3", "br-onset-4", "br-onset-5", "br-body-1", "br-thoughts-1", "br-thoughts-2", "br-thoughts-3", "br-thoughts-4", "br-pull-1", "br-pull-2", "br-pull-3", "br-cards-1", "br-cards-2", "br-cards-3", "br-cards-4", "br-outside-1", "br-outside-2", "br-outside-3", "br-outside-4", "br-belief-1", "br-belief-3", "br-belief-4", "br-friend-1", "br-friend-2", "br-friend-3", "br-morning-1", "br-morning-2", "br-morning-3", "br-morning-4", "br-morning-5"]
+}

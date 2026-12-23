@@ -40,6 +40,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 | `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
+| `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
 
 ## Gaps
 
@@ -95,6 +96,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `anger` | y | y | y | y | y | y | y | p | y | p | y | y | y | y |
 | `body-pain` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
 | `autism` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+| `breakup` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

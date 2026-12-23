@@ -3784,6 +3784,66 @@
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing",
    "supports": "শব্দ, দেখা ও ছোঁয়ার খবর থ্যালামাস হয়ে টেম্পোরাল, অক্সিপিটাল ও স্পর্শের কর্টেক্সে যায়",
    "limits": "পাঠ্যবই; অটিজমের কথা নেই"
+  },
+  {
+   "id": "ccf-breakup",
+   "org": "Cleveland Clinic",
+   "title": "How To Get Over a Breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://health.clevelandclinic.org/how-to-get-over-a-breakup",
+   "supports": "আবেগ আসতে দেওয়া, ঘুম ও রুটিন, বার্তা পাঠানো বা পাতা দেখা থেকে বিরত থাকা, আনফলো, পাঠাতে ইচ্ছে হলে ভরসার মানুষকে ফোন; কোনো বাঁধা সময় নেই; নেশা বা ক্ষতির চিন্তা এলে পেশাদার সাহায্য",
+   "limits": "একটি হাসপাতালের সাধারণ পরামর্শ, গবেষণাপত্র নয়; যুক্তরাষ্ট্রের পাঠকের জন্য"
+  },
+  {
+   "id": "kidshelpline-breakup",
+   "org": "Kids Helpline, Australia",
+   "title": "Coping with a Breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://kidshelpline.com.au/node/1947",
+   "supports": "ভাঙাটা সাধারণত কারও একার দোষ নয়; নানা অনুভূতি একসঙ্গে আসা স্বাভাবিক; এক দিন করে এগোনো; ভরসার মানুষকে বলা; সময়ের সঙ্গে হালকা হয়",
+   "limits": "কিশোর ও তরুণদের জন্য লেখা, অস্ট্রেলিয়ার সেবা"
+  },
+  {
+   "id": "brook-breakup",
+   "org": "Brook",
+   "title": "How to get over a breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.brook.org.uk/your-life/how-to-get-over-a-breakup/",
+   "supports": "যোগাযোগ বা পাতা বন্ধ রাখা; সবার সামনে রাগ না ঝাড়া, বদনাম না করা; ভরসার বন্ধু; কোনো বাঁধা সময় নেই; ব্যায়াম, লেখা; রাগ সামলানো কঠিন হলে কাউন্সেলর",
+   "limits": "যুক্তরাজ্যের তরুণদের একটি সেবা সংস্থার পরামর্শ, গবেষণা নয়"
+  },
+  {
+   "id": "marshall-2012",
+   "org": "Marshall TC. Cyberpsychology, Behavior, and Social Networking 2012;15(10):521-526",
+   "title": "Facebook Surveillance of Former Romantic Partners: Associations with PostBreakup Recovery and Personal Growth",
+   "year": "2012",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3472530/",
+   "supports": "৪৬৪ জনের মধ্যে যাঁরা আগের সঙ্গীর পাতা বেশি দেখতেন, তাঁদের কষ্ট ও টান বেশি, নিজের এগোনোর বোধ কম",
+   "limits": "একবারের মাপ, কোনটা কারণ তা বলে না; বেশির ভাগ তরুণী, পশ্চিমা ছাত্রছাত্রী"
+  },
+  {
+   "id": "kross-2011",
+   "org": "Kross E, Berman MG, Mischel W, Smith EE, Wager TD. PNAS 2011;108(15):6270-6275",
+   "title": "Social rejection shares somatosensory representations with physical pain",
+   "year": "2011",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3076808/",
+   "supports": "ছয় মাসের মধ্যে অনিচ্ছায় সম্পর্ক ভাঙা ৪০ জন; আগের সঙ্গীর ছবি দেখে ভাঙার কথা ভাবলে শারীরিক ব্যথার সঙ্গে মেলা কিছু জায়গা জাগে: সিঙ্গুলেট, ইনসুলা, থ্যালামাস",
+   "limits": "ছোট, একটি গবেষণা; একই জায়গা জাগা মানে একই অনুভূতি বা একই কাজ নয়"
+  },
+  {
+   "id": "bd-life-events-2023",
+   "org": "PLoS ONE 2023, খুলনা",
+   "title": "A qualitative investigation of stressful life events and mental health disorders: The views of patients and caregivers in Bangladesh",
+   "year": "2023",
+   "kind": "গুণগত গবেষণা",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9910653/",
+   "supports": "খুলনায় চিকিৎসা নেওয়া ২১ থেকে ২৫ বছরের ৮ জন শিক্ষার্থীর ২ জন সম্পর্ক ভাঙাকে নিজের কষ্টের সঙ্গে জুড়েছেন",
+   "limits": "খুব ছোট, এক শহর; কত মানুষের হয় বা কারণ কী, তা বলা যায় না"
   }
  ]
 }
