@@ -49,4 +49,4 @@ When something passes, write the date, device and commit beside it. When it fail
 
 | Merged | What | Checked before the merge | Left for the PC |
 |---|---|---|---|
-| | | | |
+| 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 48 still pictures looked at | its browser suite `marriage`, sound, a phone; the law lines by a lawyer |

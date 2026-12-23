@@ -1,0 +1,2129 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "before-marriage",
+ "version": "0.1.0",
+ "title": "বিয়ের আগে",
+ "subtitle": "তানিয়া, আরিফ আর মাঝখানের দেয়াল",
+ "audience": "যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন",
+ "ages": [
+  "teen",
+  "adult"
+ ],
+ "contentNote": "বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। তানিয়া ও আরিফ বানানো চরিত্র।",
+ "objectives": [
+  "বিয়ের কথা উঠলে শরীরে কী হয়",
+  "আগে কোন পাঁচটা কথা বলা যায়",
+  "কখন, কাকে জানাবেন"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। কাকে বা কখন বিয়ে করবেন, তা এই app বলে না। আইনের কথাগুলো একজন আইনজীবী এখনো মেলাননি।",
+ "scenes": [
+  {
+   "id": "bm-onset",
+   "title": "আজ দেখতে আসবে",
+   "beat": "onset",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "house",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "mate"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "wipe",
+      "near": "sit",
+      "dress": "ready",
+      "glass": "ready"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-onset-1",
+     "text": "সিলেটের একটা গ্রাম। আজ তানিয়াকে দেখতে আসবে।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-onset-2",
+     "text": "চা, সেমাই, নতুন গামছা। বারান্দায় ভাড়া করা চেয়ার।",
+     "start": 5.1,
+     "end": 10.8,
+     "evidence": [],
+     "cue": {
+      "view": "tray"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-onset-3",
+     "text": "একই সময়ে আরেক ঘরে আরিফ। সেও তৈরি হচ্ছে।",
+     "start": 10.8,
+     "end": 15.5,
+     "evidence": [],
+     "cue": {
+      "view": "his"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-onset-4",
+     "text": "দুই ঘরে দুজন একইভাবে হাতের তালু মুছছে।",
+     "start": 15.5,
+     "end": 20.1,
+     "evidence": [],
+     "cue": {
+      "view": "both",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 20.1
+  },
+  {
+   "id": "bm-body",
+   "title": "গলা শুকায়, পেট মোচড়ায়",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "palms",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "mate"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "wipe",
+      "near": "sit",
+      "dress": "ready",
+      "glass": "ready"
+     },
+     "mood": 0.1,
+     "glow": [
+      "hot-palms"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-body-1",
+     "text": "তানিয়ার হাতের তালু ভেজা।",
+     "start": 0,
+     "end": 3.4,
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "openstax-ans"
+     ],
+     "audio": null
+    },
+    {
+     "id": "bm-body-2",
+     "text": "গলা শুকিয়ে কাঠ।",
+     "start": 3.4,
+     "end": 6.4,
+     "evidence": [
+      "nhs-dry-mouth"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "glow": [
+        "hot-throat"
+       ],
+       "poses": {
+        "hero": "throat"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-body-3",
+     "text": "পেটটা মোচড়ায়। সকাল থেকে কিছু মুখে দেয়নি।",
+     "start": 6.4,
+     "end": 11.4,
+     "evidence": [
+      "nhs-stress",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "glow": [
+        "hot-belly"
+       ],
+       "poses": {
+        "hero": "wipe"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-body-4",
+     "text": "বুকও একটু জোরে চলে।",
+     "start": 11.4,
+     "end": 14.4,
+     "evidence": [
+      "nhs-stress",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "aunt",
+        "girl",
+        "mate"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "wipe",
+        "near": "sit",
+        "dress": "ready",
+        "glass": "ready"
+       },
+       "glow": []
+      },
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "ease": 4
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "বড় কোনো দিনের আগে আপনার শরীর কোথায় টের পায়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "cue": {
+     "view": "hers",
+     "parts": {
+      "prefrontal": "hidden",
+      "motor-sensory": "hidden",
+      "parietal": "hidden",
+      "temporal": "hidden",
+      "occipital": "hidden",
+      "corpus-callosum": "hidden",
+      "thalamus": "hidden",
+      "hippocampus": "hidden",
+      "amygdala": "hidden",
+      "hypothalamus": "hidden",
+      "pituitary": "hidden",
+      "cingulate": "hidden",
+      "heart-ventricles": "hidden",
+      "heart-atria": "hidden",
+      "coronary-arteries": "hidden",
+      "great-arteries": "hidden",
+      "pulmonary-arteries": "hidden",
+      "great-veins": "hidden",
+      "insula": "hidden",
+      "brainstem": "hidden",
+      "cerebellum": "hidden",
+      "airways": "hidden",
+      "diaphragm": "hidden",
+      "spine": "hidden",
+      "adrenals": "hidden",
+      "stomach": "hidden",
+      "skin": "hidden",
+      "ribcage": "hidden"
+     },
+     "highlight": [],
+     "paths": [],
+     "cut": 0,
+     "stage": {
+      "inside": 0,
+      "away": [
+       "aunt",
+       "girl",
+       "mate"
+      ],
+      "stretch": 1,
+      "poses": {
+       "hero": "wipe",
+       "near": "sit",
+       "dress": "ready",
+       "glass": "ready"
+      },
+      "glow": []
+     },
+     "labels": [],
+     "physiology": {
+      "heartRate": 98,
+      "breathRate": 19,
+      "breathDepth": 0.55,
+      "tension": 0.3
+     }
+    },
+    "options": [
+     {
+      "text": "গলা শুকায়",
+      "cue": {
+       "view": "body",
+       "stage": {
+        "glow": [
+         "hot-throat"
+        ],
+        "poses": {
+         "hero": "throat"
+        }
+       }
+      },
+      "reply": "অনেকেরই হয়। দু-এক চুমুক পানি খান, একটু বসুন।",
+      "evidence": [
+       "nhs-dry-mouth"
+      ]
+     },
+     {
+      "text": "পেট মোচড়ায়",
+      "cue": {
+       "view": "body",
+       "stage": {
+        "glow": [
+         "hot-belly"
+        ]
+       }
+      },
+      "reply": "চাপ পেটেও টের পাওয়া যায়। তানিয়ারও তাই।",
+      "evidence": [
+       "nhs-stress",
+       "apa-stress"
+      ]
+     },
+     {
+      "text": "হাত ঘামে",
+      "cue": {
+       "view": "palms",
+       "stage": {
+        "glow": [
+         "hot-palms"
+        ]
+       }
+      },
+      "reply": "শরীর সজাগ হলে ঘাম বাড়ে। দেয়ালের ওপাশেও একজন হাত মুছছে।",
+      "evidence": [
+       "openstax-ans",
+       "nhs-anxiety-fear-panic"
+      ]
+     },
+     {
+      "text": "কোথাও না",
+      "cue": {
+       "view": "his"
+      },
+      "reply": "সবার শরীর এক রকম বলে না। সেটাও ঠিক আছে।",
+      "evidence": [
+       "nhs-stress"
+      ]
+     }
+    ]
+   },
+   "duration": 14.4
+  },
+  {
+   "id": "bm-brain",
+   "title": "দুজনের মনের কথা",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "mate"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "wipe",
+      "near": "sit",
+      "dress": "ready",
+      "glass": "ready"
+     },
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-brain-1",
+     "text": "আমার মত কেউ জিজ্ঞেস করবে?",
+     "start": 0,
+     "end": 3.4,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "thoughts": [
+        "আমার মত?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "bm-brain-2",
+     "text": "আমি পারব তো?",
+     "start": 3.4,
+     "end": 6.4,
+     "evidence": [],
+     "cue": {
+      "view": "mirror",
+      "stage": {
+       "thoughts": [
+        "পারব তো?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "dress",
+     "audio": null
+    },
+    {
+     "id": "bm-brain-3",
+     "text": "বড় কিছু সামনে এলে মস্তিষ্ক শরীরকে তৈরি হতে বলে।",
+     "start": 6.4,
+     "end": 11.9,
+     "evidence": [
+      "apa-stress",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "aunt",
+        "girl",
+        "mate"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "wipe",
+        "near": "sit",
+        "dress": "ready",
+        "glass": "ready"
+       }
+      },
+      "cut": 0.6,
+      "highlight": [
+       "hypothalamus"
+      ],
+      "labels": [
+       "hypothalamus"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-brain-4",
+     "text": "সংকেত নামে বুকে, পেটে, হাতের তালুতে।",
+     "start": 11.9,
+     "end": 16.3,
+     "evidence": [
+      "openstax-ans",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "aunt",
+        "girl",
+        "mate"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "wipe",
+        "near": "sit",
+        "dress": "ready",
+        "glass": "ready"
+       }
+      },
+      "cut": 0,
+      "highlight": [
+       "heart-ventricles",
+       "stomach"
+      ],
+      "labels": [],
+      "paths": [
+       "sympathetic"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-brain-5",
+     "text": "নতুন জীবনের আগে এমন একটু সজাগ হওয়া স্বাভাবিক।",
+     "start": 16.3,
+     "end": 21.6,
+     "evidence": [
+      "nhs-stress"
+     ],
+     "cue": {
+      "view": "both",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "aunt",
+        "girl",
+        "mate"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "wipe",
+        "near": "sit",
+        "dress": "ready",
+        "glass": "ready"
+       },
+       "mood": 0,
+       "thoughts": []
+      },
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-brain-6",
+     "text": "শরীরের এই সাড়া হ্যাঁ-ও বলে না, না-ও বলে না।",
+     "start": 21.6,
+     "end": 26.7,
+     "evidence": [],
+     "cue": {
+      "view": "hers"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 26.7
+  },
+  {
+   "id": "bm-outside",
+   "title": "সবাই ভাবে লজ্জা",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "aunt",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "near",
+      "girl",
+      "mate"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "wipe",
+      "aunt": "wonder"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-outside-1",
+     "text": "মেয়ে আমাদের খুব লাজুক!",
+     "start": 0,
+     "end": 3.2,
+     "evidence": [],
+     "voice": "other",
+     "who": "aunt",
+     "audio": null
+    },
+    {
+     "id": "bm-outside-2",
+     "text": "বাইরে থেকে দেখা যায় শুধু নিচু চোখ।",
+     "start": 3.2,
+     "end": 7.5,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-outside-3",
+     "text": "প্রশ্নটা কেউ দেখে না।",
+     "start": 7.5,
+     "end": 10.5,
+     "evidence": [],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "mood": 0.15,
+       "thoughts": [
+        "আমার মত?"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-outside-4",
+     "text": "আরিফকে দেখে সবাই বলে, ছেলে কত নিশ্চিন্ত।",
+     "start": 10.5,
+     "end": 15.2,
+     "evidence": [],
+     "cue": {
+      "view": "mirror",
+      "stage": {
+       "mood": 0.1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি তানিয়ার মায়ের জায়গায় হলে কী বলতেন?",
+    "cue": {
+     "view": "mother",
+     "stage": {
+      "away": [
+       "aunt",
+       "girl",
+       "mate"
+      ],
+      "stretch": 1,
+      "poses": {
+       "hero": "wipe",
+       "near": "toLeft"
+      },
+      "mood": 0.1,
+      "thoughts": []
+     }
+    },
+    "options": [
+     {
+      "text": "চুপ করে বসে থাক। ওরা যেন কিছু না বোঝে।",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "mood": 0.25,
+        "thoughts": [
+         "আমার মত?"
+        ]
+       }
+      },
+      "reply": "কথাটা ভেতরেই আটকে থাকে। মত আর জানা হয় না।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "তোর মনে কী চলছে, আমাকে বল।",
+      "fits": true,
+      "cue": {
+       "view": "mother",
+       "stage": {
+        "mood": 0,
+        "poses": {
+         "hero": "toRight",
+         "near": "holdLeft"
+        }
+       }
+      },
+      "reply": "আগে শোনা, পরে বলা। তানিয়া প্রথমবার চোখ তোলে।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "সবারই তো বিয়ে হয়। এত ভাবার কী আছে?",
+      "fits": false,
+      "cue": {
+       "view": "body",
+       "stage": {
+        "mood": 0.25,
+        "poses": {
+         "hero": "wipe",
+         "near": "sit"
+        }
+       }
+      },
+      "reply": "ভাবনাটা কমে না। শুধু বলা বন্ধ হয়ে যায়।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "চাইলে তোরা দুজন আগে একটু কথা বল।",
+      "fits": true,
+      "cue": {
+       "view": "hers",
+       "stage": {
+        "mood": 0,
+        "stretch": 0.7,
+        "poses": {
+         "hero": "toLeft",
+         "near": "toLeft"
+        }
+       }
+      },
+      "reply": "দেয়ালে ছোট্ট একটা জানালা খোলে।",
+      "evidence": [
+       "aifs-2016"
+      ]
+     }
+    ]
+   },
+   "duration": 15.2
+  },
+  {
+   "id": "bm-belief",
+   "title": "বিয়ে হলেই সব ঠিক?",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "aunt",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "near",
+      "girl",
+      "mate"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "wipe",
+      "aunt": "wonder"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-belief-1",
+     "text": "মন খারাপ? বিয়ে হলেই সব ঠিক হয়ে যাবে।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "voice": "other",
+     "who": "aunt",
+     "audio": null
+    },
+    {
+     "id": "bm-belief-2",
+     "text": "খালা মায়া থেকেই বলেন। কথাটা অনেক ঘরে চলে।",
+     "start": 4.6,
+     "end": 9.5,
+     "evidence": [
+      "sharma-2013",
+      "sharma-2015"
+     ],
+     "cue": {
+      "view": "hers"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-belief-3",
+     "text": "তবে আগে থেকে থাকা কষ্ট শুধু বিয়েতে যায় না। কারও কারও বাড়ে।",
+     "start": 9.5,
+     "end": 16.1,
+     "evidence": [
+      "sharma-2013"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-belief-4",
+     "text": "তার জন্য দরকার চিকিৎসা। বিয়ে সেটার বদলে নয়।",
+     "start": 16.1,
+     "end": 21.3,
+     "evidence": [
+      "who-anxiety",
+      "sharma-2013"
+     ],
+     "cue": {
+      "view": "green",
+      "stage": {
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-belief-5",
+     "text": "মনের অসুখ নিয়েও বহু মানুষ সংসার করেন।",
+     "start": 21.3,
+     "end": 25.9,
+     "evidence": [
+      "sharma-2015"
+     ],
+     "cue": {
+      "view": "both",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "aunt",
+        "girl",
+        "dress",
+        "glass"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "wipe",
+        "near": "sit",
+        "mate": "wipe"
+       },
+       "mood": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 25.9
+  },
+  {
+   "id": "bm-talk",
+   "title": "দেয়ালে একটা জানালা",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "both",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "dress",
+      "glass"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "wipe",
+      "near": "sit",
+      "mate": "wipe"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-talk-1",
+     "text": "মাঝখানে একটা দেয়াল। ওপাশের মানুষটাকে কেউ চেনে না।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bm-talk-2",
+     "text": "আপনি কি বিয়ের পরও পড়তে চান?",
+     "start": 5.6,
+     "end": 9.3,
+     "evidence": [],
+     "cue": {
+      "view": "mate",
+      "stage": {
+       "poses": {
+        "mate": "toRight"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "bm-talk-3",
+     "text": "চাই। আপনার কাজটা কেমন?",
+     "start": 9.3,
+     "end": 12.4,
+     "evidence": [],
+     "cue": {
+      "view": "window",
+      "ease": 5,
+      "stage": {
+       "stretch": 0.8,
+       "poses": {
+        "hero": "toLeft",
+        "mate": "toRight"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "bm-talk-4",
+     "text": "বড়রা পাশেই আছেন। কথাটা হচ্ছে খোলাখুলি।",
+     "start": 12.4,
+     "end": 17,
+     "evidence": [],
+     "cue": {
+      "view": "hers",
+      "stage": {
+       "poses": {
+        "near": "toLeft"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "তাকের পাঁচটা জিনিস পাঁচটা কথা। একে একে ছুঁয়ে দিন।",
+    "note": "কথা বললে একে অন্যকে বোঝা সহজ হয়। তাতে সংসার কেমন হবে, তা আগে থেকে বলা যায় না।",
+    "done": "দেয়ালটা এখনো আছে। মাঝখানে বড় একটা জানালা।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "away": [
+       "aunt",
+       "girl",
+       "dress",
+       "glass"
+      ],
+      "stretch": 1,
+      "poses": {
+       "hero": "toLeft",
+       "near": "toLeft",
+       "mate": "toRight"
+      },
+      "mood": 0
+     }
+    },
+    "from": {
+     "stretch": 1
+    },
+    "spots": [
+     {
+      "mark": "books",
+      "name": "পড়াশোনা",
+      "reply": "পড়া কি চলবে? কত দূর?",
+      "evidence": [
+       "aifs-2016"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "money",
+      "name": "টাকা",
+      "reply": "আয়, খরচ, ধার। কার হাতে কী থাকবে?",
+      "evidence": [
+       "usu-before-marriage"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "child",
+      "name": "সন্তান",
+      "reply": "সন্তান চাই কি না, চাইলে কবে?",
+      "evidence": [
+       "usu-before-marriage"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "home",
+      "name": "কোথায় থাকব",
+      "reply": "কোন ঘরে, কার সঙ্গে থাকব?",
+      "evidence": [
+       "aifs-2016"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "work",
+      "name": "কাজ",
+      "reply": "কে কী কাজ করব? ঘরের কাজ কে করবে?",
+      "evidence": [
+       "usu-before-marriage"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 17
+  },
+  {
+   "id": "bm-mind",
+   "title": "তোর মত কী?",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "window",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "dress",
+      "glass"
+     ],
+     "stretch": 0.6,
+     "mood": 0,
+     "poses": {
+      "hero": "toLeft",
+      "near": "toLeft",
+      "mate": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-mind-1",
+     "text": "আমার একটু সময় লাগবে।",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "bm-mind-2",
+     "text": "কথাটা দুজনেই বলতে পারে। না-ও বলতে পারে।",
+     "start": 3,
+     "end": 7.6,
+     "evidence": [
+      "gov-forced-marriage"
+     ],
+     "cue": {
+      "view": "mate",
+      "stage": {
+       "poses": {
+        "mate": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-mind-3",
+     "text": "তোর মত কী, আগে সেটা শুনি।",
+     "start": 7.6,
+     "end": 11,
+     "evidence": [],
+     "cue": {
+      "view": "mother",
+      "stage": {
+       "poses": {
+        "hero": "toRight",
+        "near": "holdLeft"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bm-mind-4",
+     "text": "না বললেও আমি তোর পাশে।",
+     "start": 11,
+     "end": 14.1,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bm-mind-5",
+     "text": "চাইলে দুজনেই শরীর পরীক্ষা করিয়ে নিন। থ্যালাসেমিয়ার পরীক্ষাটাও।",
+     "start": 14.1,
+     "end": 21,
+     "evidence": [
+      "hossain-2020"
+     ],
+     "cue": {
+      "view": "both"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 21
+  },
+  {
+   "id": "bm-worse",
+   "title": "যা করলে ভাঙে",
+   "beat": "urge",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "mate",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "dress",
+      "glass"
+     ],
+     "stretch": 0.6,
+     "poses": {
+      "hero": "wipe",
+      "near": "sit",
+      "mate": "wipe"
+     },
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-worse-1",
+     "text": "অসুখ লুকালে পরে জানাজানি হয়। তখন বিশ্বাস ভাঙে।",
+     "start": 0,
+     "end": 5.4,
+     "evidence": [
+      "sharma-2015"
+     ],
+     "audio": null
+    },
+    {
+     "id": "bm-worse-2",
+     "text": "শান্ত গলায় সহজ করে বলুন, কী কষ্ট আর কী হলে ভালো থাকেন।",
+     "start": 5.4,
+     "end": 11.5,
+     "evidence": [
+      "relate-telling"
+     ],
+     "cue": {
+      "view": "window",
+      "stage": {
+       "mood": 0,
+       "poses": {
+        "hero": "toLeft",
+        "mate": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-worse-3",
+     "text": "\"না করলে মান যাবে।\" ভয় দেখিয়ে রাজি করানো মানে মত নেওয়া নয়।",
+     "start": 11.5,
+     "end": 18.2,
+     "evidence": [
+      "gov-forced-marriage"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.3,
+       "poses": {
+        "hero": "wipe"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-worse-4",
+     "text": "যৌতুক চাওয়া, দেওয়া বা নেওয়া আইনে শাস্তিযোগ্য অপরাধ।",
+     "start": 18.2,
+     "end": 24.2,
+     "evidence": [
+      "bd-dowry-2018"
+     ],
+     "cue": {
+      "view": "both",
+      "stage": {
+       "mood": 0.1
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 24.2
+  },
+  {
+   "id": "bm-young",
+   "title": "বয়স হয়নি যার",
+   "beat": "prepare",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "porch",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "near",
+      "dress",
+      "glass"
+     ],
+     "stretch": 0.6,
+     "poses": {
+      "hero": "sit",
+      "girl": "lost"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-young-1",
+     "text": "তুলি স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bm-young-2",
+     "text": "মেয়ের ১৮ আর ছেলের ২১ বছরের আগে বিয়ে আইনে নিষেধ।",
+     "start": 4.8,
+     "end": 10.4,
+     "evidence": [
+      "bd-child-marriage-2017"
+     ],
+     "cue": {
+      "view": "girl"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-young-3",
+     "text": "এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।",
+     "start": 10.4,
+     "end": 16.1,
+     "evidence": [
+      "unicef-bd-child-marriage",
+      "burgess-2022"
+     ],
+     "audio": null
+    },
+    {
+     "id": "bm-young-4",
+     "text": "আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।",
+     "start": 16.1,
+     "end": 21.8,
+     "evidence": [
+      "bd-child-marriage-2017"
+     ],
+     "cue": {
+      "view": "porch"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-young-5",
+     "text": "এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।",
+     "start": 21.8,
+     "end": 29.4,
+     "evidence": [
+      "bd-child-marriage-2017",
+      "bd-1098",
+      "bd-109",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "girl"
+     },
+     "audio": null
+    }
+   ],
+   "note": "ছোট কারও বিয়ের কথা উঠলে কাজটা তাকে তৈরি করা নয়, থামানো।",
+   "duration": 29.4
+  },
+  {
+   "id": "bm-help",
+   "title": "কখন সাহায্য নেবেন",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-help-1",
+     "text": "ভয়ে দিনের পর দিন ঘুম বা খাওয়া বন্ধ থাকলে ডাক্তার দেখান।",
+     "start": 0,
+     "end": 6.3,
+     "evidence": [
+      "nhs-stress",
+      "nhs-gad"
+     ],
+     "audio": null
+    },
+    {
+     "id": "bm-help-2",
+     "text": "হঠাৎ বুক ধড়ফড়, দম আটকে আসে? এর চিকিৎসা আছে।",
+     "start": 6.3,
+     "end": 11.5,
+     "evidence": [
+      "nhs-panic-disorder"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "bm-help-3",
+     "text": "আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।",
+     "start": 11.5,
+     "end": 17.5,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone"
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-help-4",
+     "text": "কেউ জোর করে বিয়ে দিতে চাইলে ১০৯। এখনই বিপদ হলে ৯৯৯।",
+     "start": 17.5,
+     "end": 23.3,
+     "evidence": [
+      "bd-109",
+      "bd-999",
+      "gov-forced-marriage"
+     ],
+     "cue": {
+      "view": "door",
+      "overlay": "emergency",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.3
+  },
+  {
+   "id": "bm-close",
+   "title": "কথাটা আগে",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "tray",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kone",
+     "away": [
+      "aunt",
+      "girl",
+      "dress",
+      "glass"
+     ],
+     "stretch": 0.3,
+     "mood": 0,
+     "poses": {
+      "hero": "toRight",
+      "near": "holdLeft",
+      "mate": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-close-1",
+     "text": "চা ঠান্ডা হয়ে গেছে। কথা এখনো চলছে।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bm-close-2",
+     "text": "সিদ্ধান্তের আগে বলা সহজ। পরে সেই কথাই কঠিন হয়ে যায়।",
+     "start": 4.3,
+     "end": 10.2,
+     "evidence": [
+      "sharma-2015"
+     ],
+     "cue": {
+      "view": "window",
+      "stage": {
+       "poses": {
+        "hero": "toLeft",
+        "mate": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-close-3",
+     "text": "হ্যাঁ হোক বা না, মতটা দুজনের নিজের।",
+     "start": 10.2,
+     "end": 14.5,
+     "evidence": [
+      "gov-forced-marriage"
+     ],
+     "cue": {
+      "view": "both",
+      "ease": 6,
+      "stage": {
+       "stretch": 0,
+       "poses": {
+        "hero": "toLeft",
+        "near": "sit",
+        "mate": "toRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 14.5
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "tania",
+   "near": "jamila"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "সম্মতি",
+   "en": "Consent",
+   "meaning": "ভয় বা চাপ ছাড়া নিজের ইচ্ছায় হ্যাঁ বলা।",
+   "evidence": [
+    "gov-forced-marriage"
+   ]
+  },
+  {
+   "term": "যৌতুক",
+   "en": "Dowry",
+   "meaning": "বিয়ের শর্ত হিসেবে চাওয়া বা দেওয়া টাকা বা জিনিস। আইনে দেনমোহর যৌতুক নয়।",
+   "evidence": [
+    "bd-dowry-2018"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "আগে থেকে মনের কষ্ট থাকলে কোনটা কাজে লাগে?",
+   "options": [
+    "বিয়ে হলে এমনিই চলে যাবে",
+    "চিকিৎসা, আর আগেই খুলে বলা",
+    "কাউকে না জানানো"
+   ],
+   "answer": 1,
+   "explain": "বিয়ে চিকিৎসার বদলে নয়। লুকালে পরে বিশ্বাস ভাঙে।",
+   "scene": "bm-belief",
+   "evidence": [
+    "sharma-2013",
+    "sharma-2015"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "ছোট কারও বিয়ের কথা উঠলে কী করবেন?",
+   "options": [
+    "তাকে বোঝাব, এটাই নিয়ম",
+    "চুপ থাকব, ঘরের ব্যাপার",
+    "শিক্ষক, ইউএনও বা ১০৯৮ নম্বরে জানাব"
+   ],
+   "answer": 2,
+   "explain": "জানালে থামানোর দায়িত্ব কর্মকর্তাদের। ১০৯৮ বিনা খরচে।",
+   "scene": "bm-young",
+   "evidence": [
+    "bd-child-marriage-2017",
+    "bd-1098"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "দুই ঘরে একই ভেজা হাত।",
+   "still": "bm-onset-4"
+  },
+  {
+   "text": "আগে পাঁচটা কথা।",
+   "still": "bm-talk-3"
+  },
+  {
+   "text": "সময় চাওয়া যায়, না-ও বলা যায়।",
+   "still": "bm-mind-3"
+  },
+  {
+   "text": "জোর করলে ১০৯, বিপদে ৯৯৯।",
+   "still": "bm-help-4"
+  }
+ ],
+ "sensitive": true,
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "দুই পরিবারের কাউকে খারাপ মানুষ করে দেখানো হয়নি। দেখতে আসার রীতি বা ধর্ম নিয়ে কোনো ঠাট্টা নেই।",
+  "কিশোরী চরিত্রটি শুধু বারান্দায় দাঁড়িয়ে দেখে। তার বিয়ের কোনো প্রস্তুতি দেখানো বা শেখানো হয়নি।",
+  "যৌতুক ও বাল্যবিবাহের আইনের দুটি কথা আইনের পাতা পড়ে লেখা, আইনজীবী দেখেননি। বিশেষ বিধানের কথাটা আগে দেখবেন।",
+  "মনের অসুখের কথা অন্য পরিবারকে কীভাবে, কতটা বলা হবে, তা বিশেষজ্ঞ আগে দেখবেন। গবেষণাগুলো ভারতের।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 231.7
+}

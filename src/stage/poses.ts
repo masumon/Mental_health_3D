@@ -116,6 +116,13 @@ export const POSES = {
   free: of(stand, { nod: -4, look: 5, eyes: [2, 3], shoulders: 0, worry: 0, ease: 0.7, handL: [0.25, 0.74, 0.05], handR: [-0.25, 0.74, 0.04] }),
   /** An easy morning walk. */
   stroll: of(stand, { nod: 1, look: 3, ease: 0.45, walk: 1, handL: [0.24, 0.75, 0.05], handR: [-0.24, 0.75, 0.05] }),
+  /** Damp palms: one is wiped with the other, sitting on the edge of the bed or standing at the mirror. */
+  wipe: of(sit, { lean: 7, nod: 17, look: 2, eyes: [0, -11], shoulders: 0.022, worry: 0.7, ease: 0, mouth: 0.1, handL: [0.05, 0.665, 0.285], palmL: [-0.25, 1, 0.05], aimL: [-0.62, 0.05, 0.8], elbowL: [1, -0.8, -0.3], curlL: 0.2, handR: [-0.055, 0.712, 0.29], palmR: [0.2, -1, -0.05], aimR: [0.75, 0.02, 0.65], elbowR: [-1, -0.6, -0.3], curlR: 0.28, footL: [0.075, 0, 0.38], footR: [-0.075, 0, 0.36] }),
+  ready: of(stand, { nod: 4, eyes: [0, -1], shoulders: 0.022, worry: 0.65, ease: 0, handL: [0.05, 0.9, 0.2], palmL: [-0.25, 1, 0.05], aimL: [-0.62, 0.05, 0.8], elbowL: [1, -0.6, -0.3], curlL: 0.2, handR: [-0.055, 0.947, 0.205], palmR: [0.2, -1, -0.05], aimR: [0.75, 0.02, 0.65], elbowR: [-1, -0.5, -0.3], curlR: 0.28 }),
+  /** A dry throat: the fingers rest below the neck. */
+  throat: of(sit, { lean: 4, nod: 6, look: 4, eyes: [2, -4], shoulders: 0.022, worry: 0.75, ease: 0, mouth: 0.25, handR: [-0.055, 0.9, 0.185], palmR: [0.1, -0.1, -1], aimR: [0.6, 0.8, -0.1], elbowR: [-1, -0.8, 0.1], curlR: 0.28 }),
+  /** Close beside someone on the left, one hand laid over theirs. */
+  holdLeft: of(sit, { lean: 7, turn: 20, look: 38, eyes: [5, -3], nod: 7, ease: 0.55, handL: [0.4, 0.69, 0.3], palmL: [-0.05, -1, 0], aimL: [0.75, -0.08, 0.5], elbowL: [0.3, -1, -0.5], curlL: 0.3 }),
   /** In bed: asleep on the back, awake but unable to move, asleep on one side, and stretched out at ease. */
   asleep: of(lie, { eyes: [0, -28], ease: 0.35, headTilt: 5, handR: [-0.07, 0.95, 0.205], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
   frozen: of(lie, { eyes: [0, -1], worry: 0.8, ease: 0, mouth: 0.25, nod: 8, handL: [0.29, 0.76, 0.0], handR: [-0.29, 0.75, 0.0] }),
