@@ -4,7 +4,7 @@
   "T01": {"state": "done", "in_app": ["panic-inside", "panic-attack"]},
   "T02": {"state": "done", "in_app": ["tension"]},
   "T03": {"state": "done", "in_app": ["sleep-paralysis"]},
-  "T04": {"state": "building", "branch": "a story/ branch, by story builder 1"},
+  "T04": {"state": "done", "in_app": ["low-mood"]},
   "T05": {"state": "done", "in_app": ["before-marriage"]},
   "T06": {"state": "building", "branch": "a story/ branch, by story builder 3"},
   "T07": {"state": "building", "branch": "a story/ branch, by story builder 4"},

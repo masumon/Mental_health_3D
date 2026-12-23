@@ -80,6 +80,12 @@ export const POSES = {
   tellLeft: of(sit, { turn: 14, look: 38, eyes: [6, -2], nod: 6, ease: 0.3, worry: 0.25, handR: [-0.07, 0.79, 0.22], palmR: [0.15, 0, -1], aimR: [0.9, 0.45, 0.1], elbowR: [-1, -0.7, 0], curlR: 0.2 }),
   /** Leaning in to the person on the right, one open hand offered but not touching. */
   offerRight: of(sit, { lean: 7, turn: -22, look: -40, eyes: [-6, -2], nod: 6, ease: 0.45, worry: 0.2, handR: [0.0, 0.7, 0.35], palmR: [0.1, 1, 0.1], aimR: [-0.2, 0.15, 1], elbowR: [-0.8, -1, -0.3], curlR: 0.15 }),
+  /** On a mattress on the floor, back against the wall, feet over its edge: knees up, arms hung over them, eyes on nothing; and beside someone, turned to them with the hands at rest. */
+  huddle: of(sit, { hip: [0, 0.11, 0], lean: 9, nod: 17, look: -7, headTilt: 5, eyes: [-2, -9], shoulders: 0.012, worry: 0.45, ease: 0, mouth: 0.1, handL: [0.03, 0.44, 0.5], handR: [-0.06, 0.45, 0.5], palmL: [0, -0.75, 0.55], palmR: [0, -0.75, 0.55], aimL: [-0.75, -0.55, 0.35], aimR: [0.8, -0.5, 0.35], elbowL: [1, -0.5, 0], elbowR: [-1, -0.5, 0], footL: [0.12, -0.12, 0.5], footR: [-0.12, -0.12, 0.47], curlL: 0.4, curlR: 0.4 }),
+  huddleLook: of(sit, { hip: [0, 0.11, 0], lean: 9, nod: 21, look: 34, headTilt: 5, eyes: [6, -10], shoulders: 0.014, worry: 0.6, ease: 0, mouth: 0.15, handL: [0.03, 0.44, 0.5], handR: [-0.06, 0.45, 0.5], palmL: [0, -0.75, 0.55], palmR: [0, -0.75, 0.55], aimL: [-0.75, -0.55, 0.35], aimR: [0.8, -0.5, 0.35], elbowL: [1, -0.5, 0], elbowR: [-1, -0.5, 0], footL: [0.12, -0.12, 0.5], footR: [-0.12, -0.12, 0.47], curlL: 0.4, curlR: 0.4 }),
+  floorBy: of(sit, { hip: [0, 0.11, 0], lean: 5, turn: -10, nod: 7, look: -34, headTilt: 3, eyes: [-6, -3], ease: 0.3, worry: 0.15, handL: [0.12, 0.44, 0.44], handR: [-0.12, 0.45, 0.42], aimL: [-0.35, -0.4, 0.85], aimR: [0.35, -0.4, 0.85], palmL: [0, -1, -0.3], palmR: [0, -1, -0.3], elbowL: [1, -0.4, 0], elbowR: [-1, -0.4, 0], footL: [0.13, -0.12, 0.55], footR: [-0.12, -0.12, 0.5] }),
+  /** Wiping something on the left, one arm out to it. */
+  dust: of(sit, { lean: 11, turn: 18, look: 30, nod: 15, eyes: [6, -10], ease: 0.4, handL: [0.4, 0.74, 0.36], palmL: [-0.3, -0.95, -0.1], aimL: [0.45, -0.15, 0.9], elbowL: [1, -0.4, -0.5], curlL: 0.55, handR: [-0.08, 0.61, 0.27] }),
   /** Passengers. */
   doze: of(sit, { nod: 26, headTilt: 9, eyes: [0, -26], ease: 0.1, lean: 3 }),
   phone: of(sit, { nod: 24, eyes: [0, -16], handR: [-0.06, 0.77, 0.3], palmR: [0.2, 0.75, -0.75], aimR: [0.4, 0.8, 0.5], elbowR: [-0.8, -1, 0], curlR: 0.8 }),
@@ -129,6 +135,8 @@ export const POSES = {
   asleep: of(lie, { eyes: [0, -28], ease: 0.35, headTilt: 5, handR: [-0.07, 0.95, 0.205], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
   frozen: of(lie, { eyes: [0, -1], worry: 0.8, ease: 0, mouth: 0.25, nod: 8, handL: [0.29, 0.76, 0.0], handR: [-0.29, 0.75, 0.0] }),
   side: of(lie, { roll: 72, eyes: [0, -28], ease: 0.5, nod: 14, handL: [0.15, 1.3, 0.2], palmL: [-0.9, 0.1, -0.3], aimL: [-0.15, 1, -0.1], elbowL: [0.3, -1, 0.5], handR: [0.13, 1.1, 0.2], palmR: [0.9, 0, -0.3], aimR: [0.5, 0.7, 0.15], elbowR: [-0.2, -1, 0.35], curlR: 0.5, footL: [0.05, 0.03, -0.1], footR: [-0.06, 0.06, -0.05] }),
+  /** On one side, eyes open, with no reason to get up. */
+  abed: of(lie, { roll: 72, eyes: [-2, -7], worry: 0.35, ease: 0, mouth: 0.1, nod: 14, handL: [0.15, 1.3, 0.2], palmL: [-0.9, 0.1, -0.3], aimL: [-0.15, 1, -0.1], elbowL: [0.3, -1, 0.5], handR: [0.13, 1.1, 0.2], palmR: [0.9, 0, -0.3], aimR: [0.5, 0.7, 0.15], elbowR: [-0.2, -1, 0.35], curlR: 0.5, footL: [0.05, 0.03, -0.1], footR: [-0.06, 0.06, -0.05] }),
   rested: of(lie, { eyes: [0, -28], ease: 0.7, handL: [0.07, 0.93, 0.21], palmL: [-0.1, -0.1, -1], aimL: [-0.95, 0.1, -0.02], elbowL: [1, -0.3, -0.35], handR: [-0.08, 1.0, 0.215], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;

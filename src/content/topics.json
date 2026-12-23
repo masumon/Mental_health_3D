@@ -83,12 +83,19 @@
   ]
  },
  {
-  "id": "t04",
+  "id": "low-mood",
   "title": "মন খারাপ থেকে বিষণ্নতা",
-  "line": "",
+  "line": "জমিলার উঠান, ইমরানের ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mind"
+  "status": "PROTOTYPE",
+  "still": "lo-onset-6",
+  "beside": "lo-beside",
+  "group": "mind",
+  "feels": [
+   "কিছুই ভালো লাগে না",
+   "শরীর খুব ভারী লাগে",
+   "কথা বলতে ইচ্ছে করে না"
+  ]
  },
  {
   "id": "control-at-home",

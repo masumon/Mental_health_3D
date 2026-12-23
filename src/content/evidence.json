@@ -1146,6 +1146,88 @@
    "url": "https://mowca.portal.gov.bd//sites/default/files/files/mowca.portal.gov.bd/publications/2232e974_c9d5_437c_bb2c_4b558af52020/English_MoWCA_Presentation_March_23.pdf",
    "supports": "১০৯: নারী ও শিশু নির্যাতন প্রতিরোধে ২০১২ থেকে চালু জাতীয় টোল ফ্রি হেল্পলাইন",
    "limits": "খোলা থাকার সময় লেখা নেই; প্রকাশের আগে ফোন করে যাচাই দরকার"
+  },
+  {
+   "id": "who-depression",
+   "org": "World Health Organization",
+   "title": "Depressive disorder (depression)",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
+   "supports": "প্রায় রোজ, দিনের বেশির ভাগ সময়, অন্তত দুই সপ্তাহ; ঘুম, খিদে, শক্তি ও আত্মসম্মান কমা; সামাজিক, মানসিক ও শারীরিক কারণ মিলে হয়; যে কারও হতে পারে; কথার চিকিৎসা আগে, হালকা বিষণ্নতায় ওষুধ লাগে না; মদ ও নেশা একে বাড়ায়; চলাফেরা, যোগাযোগ, নিয়মিত খাওয়া-ঘুম",
+   "limits": "সাধারণ তথ্যপত্র, একজনের রোগ নির্ণয়ের জন্য নয়"
+  },
+  {
+   "id": "nhs-low-mood",
+   "org": "NHS Every Mind Matters",
+   "title": "Low mood",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/low-mood/",
+   "reviewed": "2026-12-08",
+   "supports": "মাঝেমধ্যে মন খারাপ সবারই হয় ও কয়েক দিনে হালকা হয়; দুই সপ্তাহের বেশি হলে বিষণ্নতা হতে পারে; সহজ কাজ দিয়ে শুরু; ভরসার মানুষকে বলা; শরীরের কারণ খুঁজে দেখা",
+   "limits": "যুক্তরাজ্যের পাঠকের জন্য লেখা"
+  },
+  {
+   "id": "nhs-depression-symptoms",
+   "org": "NHS",
+   "title": "Symptoms: Depression in adults",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/",
+   "reviewed": "2023-07-05",
+   "supports": "ধীর চলা ও কথা, শক্তি কম, খিদে কমা বা বাড়া, কারণ না মেলা ব্যথা, ভোরে ঘুম ভাঙা, অপরাধবোধ, বন্ধুদের এড়ানো, শখ ফেলে রাখা",
+   "limits": "লক্ষণ একজন থেকে আরেকজনে আলাদা"
+  },
+  {
+   "id": "who-mhgap-dep",
+   "org": "World Health Organization",
+   "title": "mhGAP training manuals: Depression module",
+   "year": "2017",
+   "kind": "guideline",
+   "url": "https://cdn.who.int/media/docs/default-source/brain-health/mhgap-training-manuals/dep_module.pdf?sfvrsn=d16555c6_5",
+   "supports": "বিষণ্নতা অলসতা বা দুর্বলতা নয়, মানুষটার দোষ নয়; একা হয়ে গেলে মন আরও নামে; কাজে ধীরে ধীরে ফেরা, ঘুম, খাওয়া, চলাফেরা",
+   "limits": "স্বাস্থ্যকর্মীদের প্রশিক্ষণের বই; পাতায় সাল লেখা নেই, সালটি সিরিজের"
+  },
+  {
+   "id": "rcpsych-depression",
+   "org": "Royal College of Psychiatrists",
+   "title": "Depression",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/depression",
+   "supports": "বিষণ্নতা দুর্বলতার চিহ্ন নয়; পাশের মানুষ শুনবেন, সময় দেবেন, না চাইলে উপদেশ নয়; মদে কয়েক ঘণ্টা ভালো লাগলেও পরে খারাপ হয়",
+   "limits": "যুক্তরাজ্যের পাঠকের জন্য লেখা"
+  },
+  {
+   "id": "southwark-ba",
+   "org": "Talking Therapies Southwark (NHS)",
+   "title": "Introduction to Behavioural Activation for depression",
+   "year": "2021",
+   "kind": "guideline",
+   "url": "https://talkingtherapiessouthwark.nhs.uk/wp-content/uploads/2021/06/1.-Introduction-to-BA-for-depression-revised-2021.pdf",
+   "supports": "মন নামলে মানুষ গুটিয়ে যায়, তাতে মন আরও নামে; ছোট ধাপে কাজে ফেরা",
+   "limits": "একটি এলাকার সেবার পুস্তিকা, গবেষণা নয়"
+  },
+  {
+   "id": "kaiser-2015",
+   "org": "Kaiser RH, Andrews-Hanna JR, Wager TD, Pizzagalli DA. JAMA Psychiatry 2015;72(6):603-611",
+   "title": "Large-scale network dysfunction in major depressive disorder: a meta-analysis of resting-state functional connectivity",
+   "year": "2015",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4456260/",
+   "supports": "মস্তিষ্কের কোনো একটা জায়গা নয়, মন দেওয়া, নিজেকে নিয়ে ভাবা ও আবেগের কয়েকটি নেটওয়ার্কের যোগাযোগে দলগত গড় পার্থক্য (৫৫৬ জন বিষণ্ন, ৫১৮ জন তুলনার মানুষ)",
+   "limits": "দলের গড়, একজনের পরীক্ষা নয়; কারণ না ফল, তা বলে না"
+  },
+  {
+   "id": "kohler-2015",
+   "org": "Neural Plasticity",
+   "title": "Autobiographical Memory Disturbances in Depression: A Novel Therapeutic Target?",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4561987/",
+   "supports": "বিষণ্নতায় কষ্টের স্মৃতি তাড়াতাড়ি ও বেশি মনে পড়ার ঝোঁক অনেক গবেষণায় পাওয়া",
+   "limits": "বর্ণনামূলক পর্যালোচনা; একটি মেটা-বিশ্লেষণ এই ঝোঁককে পুরো সমর্থন করেনি"
   }
  ]
 }
