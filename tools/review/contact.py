@@ -5,9 +5,10 @@
 import json, sys, glob, os
 from PIL import Image, ImageDraw
 root = sys.argv[1]; out = os.path.join(root, 'test-results', 'contact')
+os.makedirs(out, exist_ok=True)
 for f in sorted(glob.glob(os.path.join(root, 'src/content/lessons/*.json'))):
-    l = json.load(open(f, encoding='utf8')); pre = l['scenes'][0]['id'].split('-')[0] + '-'
-    pics = sorted(glob.glob(os.path.join(root, 'public/fallback', pre + '*.webp')))
+    l = json.load(open(f, encoding='utf8'))
+    pics = [p for s in l['scenes'] for g in s['segments'] if os.path.exists(p := os.path.join(root, 'public/fallback', g['id'] + '.webp'))]
     if not pics: print('none', l['id']); continue
     S, cols = 200, 8; rows = (len(pics) + cols - 1) // cols
     sheet = Image.new('RGB', (cols * S, rows * (S + 16)), '#14232b'); d = ImageDraw.Draw(sheet)

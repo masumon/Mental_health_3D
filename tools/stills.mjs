@@ -43,6 +43,8 @@ async function worker(n) {
       const door = page.getByRole('button', { name: '১৮ বা তার বেশি', exact: true });
       if (lessons.find((l) => l.id === open)?.adultOnly) await door.click();
       await ready(page);
+      // The live picture stops here. Where 3D is drawn in software it takes every core, and the places never finish loading.
+      await page.evaluate((s) => window.__engine.freeze(s, 0.1), job.state);
       await page.evaluate(() => window.__engine.complete);
       await page.waitForTimeout(400);
     }
