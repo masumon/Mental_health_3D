@@ -48,7 +48,7 @@ export default {
         options: [
           { text: 'জেগেও নড়তে পারিনি', cue: { view: 'finger', stage: { ...held, glow: ['finger'] } }, reply: 'শরীর তখনো ঘুমে ছিল। সাধারণত কয়েক মিনিটেই ছাড়ে।', evidence: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'] },
           { text: 'বুকে চাপ লেগেছে', cue: { view: 'chest', stage: { ...held, glow: ['weight'] } }, reply: 'অনেকে ঠিক এটাই বলেন। শ্বাস কিন্তু চলতে থাকে।', evidence: ['cleveland-sleep-paralysis', 'olunu-2018'] },
-          { text: 'মনে হয়েছে ঘরে কেউ আছে', cue: { view: 'corner', stage: { ...held } }, reply: 'এটাও এর চেনা অংশ। আপনার মাথা নষ্ট হয়নি।', evidence: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'] },
+          { text: 'মনে হয়েছে ঘরে কেউ আছে', cue: { view: 'corner', stage: { ...held } }, reply: 'এটাও এর চেনা অংশ। পুরো জাগলে মিলিয়ে যায়। জাগার পরও কাউকে দেখলে ডাক্তারকে বলুন।', evidence: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'] },
           { text: 'কখনো হয়নি', cue: { view: 'wide', stage: { ...alone, stretch: 0, mood: 0, poses: { hero: 'asleep' } } }, reply: 'তাহলে ময়নার জায়গা থেকে দেখুন। সেই দৃশ্য সামনেই।', evidence: ['cleveland-sleep-paralysis'] },
         ],
       },
@@ -57,7 +57,7 @@ export default {
       id: 'sl-switch', title: 'দুইটা সুইচ', beat: 'clear-thinking', lens: 'inside', setting: 'urban',
       state: start('ghor', 'switches', { ...alone, poses: { hero: 'asleep' } }, { physiology: asleep }),
       segments: [
-        { text: 'ভাবুন দুটো সুইচ। একটা জাগার, একটা নড়ার। ঘুমালে দুটোই নেভানো।', ev: [] },
+        { text: 'ভাবুন দুটো সুইচ। একটা জাগার, একটা নড়ার। স্বপ্নের ঘুমে দুটোই নেভানো।', ev: [] },
         { text: 'স্বপ্নের সময় মস্তিষ্ক হাত-পা ঢিলে করে রাখে, যাতে স্বপ্ন দেখে আমরা উঠে না দৌড়াই।', ev: ['cleveland-sleep-paralysis', 'sharon-2024'], cue: { ...into('person', { ...person, brainstem: 'solid' }, alone), highlight: ['brainstem'], labels: ['brainstem'] } },
         { text: 'আজ জাগার সুইচ আগে জ্বলেছে। নড়ার সুইচ এখনো বন্ধ।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { ...back('panel', { ...held, stretch: 0.5, glow: ['mind'] }), physiology: rising, labels: [] } },
         { text: 'ভয়ের পথগুলো তখন সজাগ। কিছু গবেষকের ধারণা, ছায়াটা এভাবেই তৈরি হয়।', ev: ['olunu-2018'], cue: { ...into('brain', { ...brain, amygdala: 'solid' }, alone), cut: 1, highlight: ['amygdala'], labels: ['amygdala'] } },
@@ -71,14 +71,14 @@ export default {
       state: start('ghor', 'pair', { away: ['by'], poses: { hero: 'frozen' } }, { physiology: rising }),
       segments: [
         { text: 'ময়না দেখে, সোহেল চুপচাপ শুয়ে। শুধু চোখ দুটো নড়ছে।', ev: ['cleveland-sleep-paralysis', 'olunu-2018'] },
-        { text: 'ভেতরে সে চিৎকার করছে। বাইরে কোনো শব্দ নেই।', ev: ['nhs-sleep-paralysis'], cue: { view: 'cheek' } },
+        null,
         { text: 'এই, শুনছ? আমি ময়না।', ev: [], ...moyna, cue: { view: 'near' } },
         { text: 'আস্তে ডাকা, কাঁধে একটা হাত। অনেক সময় এতেই ঘোর কেটে যায়।', ev: ['cleveland-sleep-paralysis'], cue: { view: 'pair', physiology: calm, ease: 6, stage: { glow: ['shoulder'], poses: { hero: 'rested', near: 'offerRight' } } } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি ময়নার জায়গায় হলে কী করতেন?',
         options: [
-          { text: 'আস্তে ডেকে কাঁধে হাত রাখি', fits: true, cue: { view: 'pair', stage: { away: ['by'], stretch: 0, mood: 0, glow: ['shoulder'], poses: { hero: 'rested', near: 'offerRight' } } }, reply: 'ছোঁয়া আর চেনা গলা। শরীর জেগে ওঠে।', evidence: ['cleveland-sleep-paralysis'] },
+          { text: 'আস্তে ডেকে কাঁধে হাত রাখি', fits: true, cue: { view: 'pair', stage: { away: ['by'], stretch: 0, mood: 0, glow: ['shoulder'], poses: { hero: 'rested', near: 'offerRight' } } }, reply: 'ছোঁয়া আর চেনা গলা। অনেক সময় এতেই শরীর জেগে ওঠে।', evidence: ['cleveland-sleep-paralysis'] },
           { text: 'ভান কোরো না তো!', fits: false, cue: { view: 'cheek', stage: { ...held, away: ['by'] } }, reply: 'ভান নয়। সে সত্যিই নড়তে পারছে না।', evidence: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'] },
           { text: 'বলি, শ্বাস চলছে, কেটে যাবে', fits: true, cue: { view: 'pair', stage: { away: ['by'], stretch: 0, mood: 0, poses: { hero: 'rested', near: 'offerRight' } } }, reply: 'সে সব শুনছে। শান্ত কথা ভয় কমায়।', evidence: ['olunu-2018', 'mindwell-helper'] },
           { text: 'ভয়ে চিৎকার করি', fits: false, cue: { view: 'near', stage: { ...held, away: ['by'] } }, reply: 'ভয় পাওয়া স্বাভাবিক। আগে নিজে একটা ধীর শ্বাস নিন, তারপর আস্তে ডাকুন।', evidence: ['mindwell-helper', 'cleveland-sleep-paralysis'] },
@@ -112,7 +112,7 @@ export default {
       segments: [
         { text: 'কাজ রাতে, ঘুম দিনে। ঘরটাকেই তাই রাত বানাতে হবে।', ev: ['hse-shift'] },
         { text: 'চলো, ঘরটা গুছিয়ে দিই।', ev: [], ...moyna, cue: { view: 'near', stage: { poses: { near: 'toRight', hero: 'toLeft' } } } },
-        { text: 'রোজ মোটামুটি একই সময়ে শোয়া। ঘুমের জন্য সাত থেকে নয় ঘণ্টা রাখা।', ev: ['nhs-sleep-paralysis', 'hse-shift'], cue: { view: 'table', stage: { glow: ['clock'] } } },
+        { text: 'রোজ মোটামুটি একই সময়ে শোয়া। ঘুমের জন্য বড়দের সাত থেকে নয় ঘণ্টা, কিশোরদের আট থেকে দশ।', ev: ['nhs-sleep-paralysis', 'hse-shift', 'cdc-sleep'], cue: { view: 'table', stage: { glow: ['clock'] } } },
       ],
       interaction: {
         type: 'touch', prompt: 'ঘরের জিনিসগুলো ছুঁয়ে দিন। ঘরটা ঘুমের জন্য তৈরি হবে।',
@@ -135,7 +135,7 @@ export default {
         { text: 'আর ঘুমাব না। আবার যদি ধরে?', ev: ['nhs-sleep-paralysis'], ...inner, cue: { stage: { thoughts: ['আবার যদি ধরে?'] } } },
         { text: 'জেগে থাকলে ঘুম আরও কমে। তাতে এটা আবার হওয়ার সুযোগ বাড়ে।', ev: ['cleveland-sleep-paralysis', 'denis-2018'], cue: { view: 'wide', stage: { stretch: 1, thoughts: [] } } },
         { text: 'মারধর নয়, ধোঁয়া দেওয়া নয়। এতে শুধু কষ্ট বাড়ে।', ev: [], cue: { view: 'three', stage: { stretch: 0.4, poses: { hero: 'tired', by: 'sit' } } } },
-        { text: 'নিজে নিজে ঘুমের বড়ি কিনে খাবেন না। আগে ডাক্তারকে জিজ্ঞাসা করুন।', ev: ['nhs-insomnia'], cue: { view: 'pair', physiology: calm, ease: 5, stage: { mood: 0, poses: { hero: 'toLeft', near: 'toRight' } } } },
+        { text: 'নিজে নিজে ঘুমের বড়ি কিনে খাবেন না। রোজ খেলে হঠাৎ ছাড়বেনও না। আগে ডাক্তারকে জিজ্ঞাসা করুন।', ev: ['nhs-insomnia', 'nhs-diazepam'], cue: { view: 'pair', physiology: calm, ease: 5, stage: { mood: 0, poses: { hero: 'toLeft', near: 'toRight' } } } },
         { text: 'ঘুমচোখে গাড়ি চালাবেন না, মেশিনেও হাত দেবেন না।', ev: ['nhs-insomnia', 'hse-shift'], cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
       ],
     },
@@ -143,11 +143,12 @@ export default {
       id: 'sl-help', title: 'ডাক্তারের ঘরে', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide'),
       segments: [
-        { text: 'ময়না সঙ্গে এসেছে।', ev: ['nhs-helping-others'] },
+        null,
         { text: 'বারবার হয়? ঘুমাতে ভয় লাগে? তাহলে আসা ঠিক হয়েছে।', ev: ['nhs-sleep-paralysis'], ...doctor, cue: { view: 'talk' } },
         { text: 'সারা দিন ক্লান্ত? দিনের বেলা হঠাৎ ঘুমিয়ে পড়েন? সেটাও বলবেন।', ev: ['nhs-narcolepsy', 'nhs-sleep-paralysis'], ...doctor, cue: { view: 'doctor' } },
         { text: 'ঘুমে দম আটকে গেলে, হাঁসফাঁস করলে বা জোরে নাক ডাকলেও দেখাতে হবে।', ev: ['nhs-sleep-apnoea'], cue: { view: 'pair' } },
         { text: 'মাসের পর মাস ঘুম না হলে ফেলে রাখবেন না। এর চিকিৎসা আছে।', ev: ['nhs-insomnia'], cue: { view: 'face' } },
+        { id: 'sl-help-5b', text: 'ডাকলে বা ছুঁলেও কিছুতেই না জাগলে, কিংবা শ্বাস ঠিকমতো না চললে এখনই ৯৯৯।', ev: ['nhs-heart-attack', 'bd-999'], cue: { view: 'pair', overlay: 'emergency' } },
         { text: 'জাগার পরও এক পাশ অবশ, মুখ বাঁকা বা কথা জড়ানো থাকলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
     },

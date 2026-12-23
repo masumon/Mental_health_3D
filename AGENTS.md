@@ -1,0 +1,127 @@
+# Start here
+
+For any coding agent, and any person, who opens this repository. Read this page, then the two or three pages it names for your task. If something here disagrees with the code, the code is right: fix this page in the same change.
+
+## What this is
+
+**মন ও মস্তিষ্ক 3D**: short 3D stories in Bengali about the mind, the brain and the body, for people in Bangladesh. A person watches someone like them in a place they know, is taken inside that person's body and thoughts, sees what helps, and learns when to see a doctor. One codebase gives a website and an Android APK. No account, no server, no tracking.
+
+**For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
+
+**State:** six stories work. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+
+## Rules the owner set
+
+1. **3D is the lesson.** People understand by watching. As few words as possible, on screen and spoken. Show the outside and the inside of the person.
+2. **Real and alive.** People, places, cloth, light and movement look natural and professional. A stiff doll in an empty room is a fault, not a style.
+3. **Bangladesh first.** Village and city, food, homes, speech, beliefs, services. International versions come later.
+4. **Every topic answers:** what it is, what happens and when, what helps, what does not, the common belief about it, when to see a doctor, and why not to wait.
+5. **Calm.** Quiet colours, soft light, comfortable Bengali type, nothing that hurries. The viewer can change light, colour, sound, pace and text size.
+6. **Voice.** Natural, warm, clear Bangladeshi Bengali, a woman and a man. Calm and breathing parts go at about 70 words a minute, pauses counted (`src/narration/pace.ts`). Until a voice is cleared in writing, the phone's own voice speaks.
+7. **Zero cost.** Only free assets, tools and hosting whose licence allows this use. No paid service, trial or store fee.
+8. **No public release** before a qualified mental health professional has reviewed the finished app **and** the owner has then said yes. The expert sees the whole finished app at the end.
+9. **Ask the owner first** for: money, new accounts, accepting terms, release keys, a public deployment. Decide the rest yourself and write down why.
+
+The full list, with the state of each: [docs/requirements.md](docs/requirements.md). The owner's original brief, in Bengali: [docs/brief](docs/brief/master-instruction-bn.md).
+
+## Never
+
+- Never call anything clinically reviewed, approved or safe. An AI agent's review is not a clinician's. Every lesson stays `REVIEW REQUIRED` until a named professional signs.
+- Never promise a cure, diagnose the viewer, advise on starting, stopping or changing a medicine, or explain a warning sign away as fear.
+- Never invent a source, a number, a quotation or a helpline. Read the original page again before a figure is spoken. Phone numbers come only from `src/config/emergency.json`.
+- Never show or describe a way of self-harm, and never make a story of someone who wants to die (T24 is a help page).
+- Never show violence, sexual imagery, drugs or their use, gambling sites, or an unclothed person. Children are always clothed.
+- Never put adult topics (T12, T18) beside anything a teenager sees.
+- Never write blame, "পাগল" about a person, "মানিয়ে নিন", "chemical imbalance", "সেরে যাবে". Never mock faith: prayer and treatment stand side by side.
+- Never present invented lines as a real person's words.
+- Never claim that alpha, beta or gamma sounds change mood.
+- Never copy a real person's voice, and never add a sound, model, picture or font without its licence in [docs/assets-and-licences.md](docs/assets-and-licences.md).
+- Never commit secrets, keys, keystores or anyone's personal details. This repository can be read by anyone.
+- Never edit `src/content/lessons/*.json`, `docs/topics/T*.md` or `docs/evidence-register.md` by hand: they are generated.
+- Never skip a failing test, force-push, or rewrite `main`.
+- Never report a check as done if it was not run. Say "not tested".
+
+## Run it
+
+Node 22 or later and Git. The commands are the same in Windows PowerShell, macOS and Linux unless stated.
+
+```powershell
+git clone https://github.com/masumon/Mental_health_3D.git
+cd Mental_health_3D
+npm ci
+npm run dev
+```
+
+Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev -- --host`, then open the "Network" address.
+
+| Command | Does |
+|---|---|
+| `npm run typecheck` | strict TypeScript |
+| `npm test` | words, sources, limits, player, voice pace |
+| `npm run build` | the website in `dist/` |
+| `npm run preview` | serves `dist/` |
+| `npm run e2e` | browser tests against `dist/`; `npm run e2e -- story quiet` runs two suites |
+| `npm run content` | lessons from `tools/content/*.source.mjs` |
+| `npm run stills -- te-knot-4 te-knot-5` | pictures used when 3D cannot run; without names, all of them |
+| `npm run specs` | topic pages in `docs/topics` |
+
+On Windows and macOS the browser tests use the Chrome or Edge that is installed. If neither is found, set `CHROMIUM_PATH` to the browser's file. If PowerShell refuses to run `npm`, use `npm.cmd` or a Command Prompt.
+
+The APK on Windows: `npm run build`, then `cd android`, then `.\gradlew.bat assembleDebug`, or Android Studio. What to install first and what to check after: [docs/pc-and-phone-work.md](docs/pc-and-phone-work.md). (`npm run apk` is a shortcut for Linux only.)
+
+## Where things are
+
+| Path | Holds |
+|---|---|
+| `tools/content/<story>.source.mjs` | **the stories**: scenes, spoken lines, sources, camera, moods, choices |
+| `src/content` | the generated lessons, topic list, evidence, words of the help, calm and body pages |
+| `src/config` | helplines (`emergency.json`), business details (`site.config.json`), developer credit (`developer.ts`, fixed on purpose) |
+| `src/lesson` | schema, player, and `resolve.ts`, which works out the picture for any second |
+| `src/engine` | anatomy, materials, labels, camera, the drawing loop |
+| `src/stage` | people, poses and places (`places/*.ts`) |
+| `src/world` | the river landscape, breathing guide, generated sound |
+| `src/narration` | which voice speaks, and how slowly |
+| `src/ui` | pages and controls, `styles.css` |
+| `tools/people` | builds the clothed people from the MakeHuman base mesh |
+| `tests` | `unit` and `e2e` |
+| `android` | the app shell |
+
+**Who is changing what now.** Design of the web and Android screens (`src/ui`, `src/styles`, icons, `docs/design-system.md`, `android/app/src/main/res`) is being redone on a design branch. Stories are on `story/` branches. `src/engine`, `src/stage`, `src/lesson` and `tools/people` are kept by whoever keeps `main`. If you change a file that someone else holds, keep the change small and commit it alone.
+
+More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
+
+## Add a story
+
+1. Pick an `open` topic in [docs/topics](docs/topics/README.md), in order. A topic marked `building` already has someone on a `story/` branch: do not build it again. On 23 December 2026 every topic has a builder, so the useful work is testing, review and polish.
+2. `git switch -c story/<name>`, set the topic to `building` in `docs/topics/state.json`, `npm run specs`, push. That is how others know.
+3. Read the topic's page, [making-a-story](docs/making-a-story.md), [content-format](docs/content-format.md) and one finished source, `tools/content/tension.source.mjs`.
+4. Read every source you will use at its original page. Enter it in `src/content/evidence.json` with what it supports and its limits.
+5. Make the place if none fits, then the script, then `npm run content`.
+6. Register the story in the places that `making-a-story.md` lists.
+7. Look at every scene on a phone-shaped and a wide window. Hold it to the [quality bar](docs/quality-bar.md).
+8. `npm run typecheck`, `npm test`, `npm run build`, `npm run stills -- <its line ids>`, `npm run e2e -- <its suite>`.
+9. Set the topic to `done`, `npm run specs`, commit, push the branch, and say what was not tested.
+
+## Before you say it is finished
+
+- [ ] typecheck, tests and build pass; the browser suites you touched pass
+- [ ] every changed scene was looked at, not only built
+- [ ] every new fact has a source that was opened
+- [ ] documents that the change made wrong are corrected
+- [ ] what was not tested is written down
+
+## If the owner asks you to test
+
+Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what passes with the date, device and commit. For what fails: find the cause, fix it with the smallest change, add a test when one can catch it, and note it there.
+
+## Read next
+
+| For | Read |
+|---|---|
+| what is wanted, and what is done | [requirements](docs/requirements.md), [roadmap and risks](docs/risks-and-roadmap.md) |
+| a topic | [docs/topics](docs/topics/README.md), [research files](docs/research/README.md) |
+| how good it must be | [quality bar](docs/quality-bar.md), [design system](docs/design-system.md) |
+| the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
+| work only a PC or phone can do | [pc-and-phone-work](docs/pc-and-phone-work.md) |
+| tests | [testing](docs/testing.md) |
+| **what nobody has run or looked at yet** | [not-tested](docs/not-tested.md) |

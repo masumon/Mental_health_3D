@@ -51,7 +51,7 @@ export function App() {
           {!help && <a className="sos" href="#/help"><Icon name="together" />সাহায্য</a>}
         </nav>
       </header>
-      {!online && <p className="offline" role="status">এখন offline। আগে খোলা অংশগুলো চলবে।</p>}
+      {!online && <p className="offline" role="status">এখন ইন্টারনেট নেই। আগে খোলা অংশগুলো চলবে।</p>}
       <div id="view" key={path.join('/')}>
         {home ? <Home />
           : page === 'lesson' && arg && TOPICS.some((t) => t.id === arg && t.status !== 'NOT STARTED') ? <LessonPage key={`${arg}/${more ?? ''}`} id={arg} from={more} />
@@ -85,7 +85,7 @@ function Home() {
       <div className="below"><div className="page">
         <ul className="ways">
           <li><a href="#/body"><img src={img('what-1')} alt="" /><span><b>কোথায় কষ্ট?</b>শরীরে ছুঁয়ে দেখান</span></a></li>
-          <li><a href="#/explore"><img src={img('heart-1')} alt="" loading="lazy" /><span><b>নিজে ঘুরে দেখুন</b>মস্তিষ্ক, হৃদপিণ্ড, শ্বাস</span></a></li>
+          <li><a href="#/explore"><img src={img('heart-1')} alt="" loading="lazy" /><span><b>নিজে ঘুরে দেখুন</b>মস্তিষ্ক, হৃৎপিণ্ড, শ্বাস</span></a></li>
         </ul>
         {GROUPS.map((g) => {
           const all = TOPICS.filter((t) => t.group === g.id), ready = all.filter((t) => t.status !== 'NOT STARTED'), later = all.filter((t) => t.status === 'NOT STARTED');
@@ -140,7 +140,7 @@ function About() {
       <ReviewNote />
       {o.name && <><h2>যোগাযোগ</h2><p>{[o.name, o.address, o.phone, o.email, o.website].filter(Boolean).join(', ')}</p></>}
       <h2>গোপনীয়তা</h2>
-      <p>account লাগে না। আপনার নাম, উত্তর বা ব্যবহারের তথ্য সংগ্রহ করা হয় না। শুধু লেখার আকার বা কণ্ঠের মতো পছন্দ, আর কোন পাঠে থেমেছিলেন, আপনার যন্ত্রে থাকে। সংবেদনশীল পাঠের বেলায় সেটুকুও রাখা হয় না।</p>
+      <p>অ্যাকাউন্ট লাগে না। আপনার নাম, উত্তর বা ব্যবহারের তথ্য সংগ্রহ করা হয় না। শুধু লেখার আকার বা কণ্ঠের মতো পছন্দ, আর কোন পাঠে থেমেছিলেন, আপনার যন্ত্রে থাকে। সংবেদনশীল পাঠের বেলায় সেটুকুও রাখা হয় না।</p>
       <h2>নির্মাতা</h2>
       <p><a href={DEVELOPER.url} target="_blank" rel="noreferrer noopener">{DEVELOPER.name} (@{DEVELOPER.handle})</a></p>
       <h2>লাইসেন্স ও কৃতজ্ঞতা</h2>

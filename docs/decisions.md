@@ -16,6 +16,8 @@ Each one can be reversed; the last column says what that costs.
 | 10 | No account, no analytics, no server | Any backend | Sensitive subject, shared phones; nothing to leak, no running cost | medium |
 | 11 | Hide button turns the app into a calendar | Closing the tab | Works in the APK, stops sound at once, leaves nothing odd on screen | low |
 | 12 | "I want to die" is a help page, never a story | A lesson on it | Someone in that moment needs a person, not a plot | none |
+| 13 | Zero cost: free assets, tools and hosting; the APK by direct link | Paid voices, store listing, asset packs | The owner's rule | the owner decides |
+| 14 | Calm parts at about 70 words a minute, pauses counted, in one file | A speed set in each lesson | The owner chose the pace by ear; `src/narration/pace.ts` keeps it for any voice | low |
 
 ## How the engine was chosen
 

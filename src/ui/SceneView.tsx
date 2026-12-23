@@ -132,7 +132,7 @@ export function SceneView(p: Props) {
       )}
       {phase === 'error' && (
         <div className="stage-msg" role="alert">
-          <p>3D দৃশ্য আনা যায়নি। internet সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
+          <p>3D দৃশ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
           <div className="row">
             <button className="btn" onClick={retry}>আবার চেষ্টা</button>
             <button className="btn quiet" onClick={() => setPhase('fallback')}>ছবি দিয়ে দেখুন</button>

@@ -37,7 +37,7 @@ const state = z.strictObject({
 const cue = state.partial().extend({
   stage: stageCue.optional(),
   loop: z.number().int().min(1).max(4).optional(),
-  overlay: z.enum(['emergency']).optional(),
+  overlay: z.enum(['emergency', 'alone']).optional(),
 }).strict();
 const segment = z.strictObject({
   id: z.string(), text: z.string().min(1), start: z.number().min(0), end: z.number().positive(),

@@ -21,14 +21,15 @@
    "lines": [
     "মাথা হালকা লাগে? কিছু মাথায় আসে না?",
     "শ্বাস খুব দ্রুত চললে এমন লাগতে পারে।",
-    "কথা জড়িয়ে গেলে, এক পাশ অবশ হলে বা জ্ঞান হারালে দেরি নয়। আগে ৯৯৯।"
+    "হঠাৎ প্রচণ্ড মাথাব্যথা, কথা জড়ানো, এক পাশ অবশ বা জ্ঞান হারালে দেরি নয়। আগে ৯৯৯।"
    ],
    "evidence": [
     "msd-hyperventilation",
     "yang-2018",
     "nhs-stroke",
     "nhs-chest-pain",
-    "bd-999"
+    "bd-999",
+    "nhs-wales-headache"
    ]
   },
   {
@@ -67,7 +68,7 @@
    "urgent": true,
    "lines": [
     "বুকে চাপ বা ব্যথা হলে দেরি নয়। আগে ৯৯৯।",
-    "শুধু ধড়ফড় করলে, একটু বসুন। ভয় পেলেও হৃদপিণ্ড এমন জোরে চলে।",
+    "শুধু ধড়ফড়? ভয়েও এমন হয়। একটু বসুন। না থামলে বা জ্ঞান হারানোর মতো লাগলে আগে ৯৯৯।",
     "প্রথমবার এমন হলে দেরি না করে ডাক্তার দেখান।"
    ],
    "evidence": [
@@ -75,7 +76,8 @@
     "nhs-chest-pain",
     "mccorry-2007",
     "nice-cg113-public",
-    "bd-999"
+    "bd-999",
+    "nhs-palpitations"
    ]
   },
   {
@@ -87,18 +89,21 @@
    "view": "torso",
    "still": "muscle-3",
    "path": "sympathetic",
-   "scene": "in-body",
-   "urgent": false,
+   "scene": "te-body",
+   "urgent": true,
    "lines": [
     "পেট মোচড়ায়? বমি ভাব হয়?",
     "দুশ্চিন্তায় শরীর হজমের কাজ কমিয়ে দেয়। পেট তাই অস্থির লাগতে পারে।",
-    "বারবার হলে ডাক্তার দেখান। অন্য কারণও থাকতে পারে।"
+    "হঠাৎ তীব্র পেটব্যথা হলে আগে ৯৯৯। গর্ভাবস্থায় বা বারবার হলে ডাক্তার দেখান।"
    ],
    "evidence": [
     "openstax-ans",
     "apa-stress",
-    "nhs-anxiety-fear-panic"
-   ]
+    "nhs-anxiety-fear-panic",
+    "nhs-stomach-ache",
+    "bd-999"
+   ],
+   "story": "tension"
   },
   {
    "id": "shoulders",
@@ -109,7 +114,7 @@
    "view": "shoulders",
    "still": "muscle-1",
    "path": null,
-   "scene": "in-onset",
+   "scene": "te-body",
    "urgent": true,
    "lines": [
     "ঘাড় শক্ত হয়ে আছে? হাত কাঁপে, ঝিনঝিন করে?",
@@ -121,7 +126,8 @@
     "nhs-anxiety-fear-panic",
     "nhs-stroke",
     "bd-999"
-   ]
+   ],
+   "story": "tension"
   }
  ]
 }

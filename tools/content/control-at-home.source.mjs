@@ -160,7 +160,7 @@ export default {
         { text: 'এখনই বিপদ হলে ৯৯৯।', ev: ['bd-999'], cue: { view: 'wide', overlay: 'emergency' } },
         { text: 'নারী ও শিশু নির্যাতনে ১০৯। আইনি সহায়তায় ১৬৬৯৯।', ev: ['bd-109', 'mowca-109', 'bd-16699'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'ভয়, না ঘুমানো বা মন ভার না কাটলে মনের ডাক্তারও দেখান। চিকিৎসা আছে।', ev: ['who-lives-2014', 'who-vaw'], cue: { view: 'face', stage: { glow: [] } } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'talk' } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'talk', overlay: 'alone' } },
       ],
     },
     {

@@ -1,5 +1,24 @@
 # মন ও মস্তিষ্ক 3D
 
+মনের কষ্ট ভেতর থেকে কেমন লাগে, শরীরে তখন কী হয়, আর কখন কার কাছে যাওয়া যায়, তা ছোট ছোট বাংলা 3D গল্পে দেখার app। একই code থেকে ওয়েবসাইট ও Android APK হয়।
+
+**নিজের PC-তে চালাতে:** Node.js 22 আর Git লাগবে। VS Code-এর terminal-এ:
+
+```powershell
+git clone https://github.com/masumon/Mental_health_3D.git
+cd Mental_health_3D
+npm ci
+npm run dev
+```
+
+আগে clone করা থাকলে শুধু `git pull`, তারপর `npm ci`।
+
+**VS Code-এর agent-কে প্রথমে বলুন:** "AGENTS.md পড়ে কাজ শুরু করো।" সেখানে সব নিয়ম, কাজের ধাপ ও ফাইলের ঠিকানা আছে। আসল PC আর ফোনে যা যা করতে হবে, তার তালিকা [এখানে](docs/pc-and-phone-work.md)।
+
+কোনো মনোরোগ বিশেষজ্ঞ এখনো এটি দেখেননি। তাঁর দেখা ও মালিকের চূড়ান্ত অনুমতির আগে এটি সবার জন্য ছাড়া হবে না।
+
+---
+
 Bengali-first 3D lessons on the mind, the brain and the body, for people in Bangladesh. People learn by watching: a story in a familiar place, then a look inside the body, told by a voice. Writing is kept to a few words. One codebase gives a website and an Android APK.
 
 **Status: prototype for review.** Every clinical line is **REVIEW REQUIRED**: no qualified clinician has reviewed it. Not for public release, diagnosis or treatment.
@@ -15,13 +34,14 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Everything feels unreal: Nabila's glass wall, 10 scenes | `#/lesson/unreality` | works, REVIEW REQUIRED |
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
 | Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
+| Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |
 | Free 3D explorer | `#/explore` | works |
 | Quick hide (turns the app into a calendar) | button on every page | works |
 | Recorded Bangladeshi voice | [voice](docs/assets-and-licences.md#voice) | BLOCKED: uses the phone's own Bengali voice |
-| 28 more topics | [roadmap](docs/risks-and-roadmap.md) | NOT STARTED |
+| All other topics | [docs/topics](docs/topics/README.md) | each has a builder on its own branch; all are listed on the home page |
 
 ## Run
 
@@ -38,7 +58,11 @@ npm run apk        # debug APK, see docs/setup-and-release.md
 
 ## Documents
 
-- [Product requirements](docs/product.md)
+- **[AGENTS.md](AGENTS.md): start here**, for people and for coding agents
+- [Requirements and their state](docs/requirements.md), [every topic](docs/topics/README.md), [research files](docs/research/README.md), [quality bar](docs/quality-bar.md)
+- [Work for a real PC or phone](docs/pc-and-phone-work.md)
+- [Content review so far](docs/review/self-review.md) (not by a clinician)
+- [Product rules](docs/product.md)
 - [Architecture](docs/architecture.md) and [decisions](docs/decisions.md)
 - [Design system](docs/design-system.md)
 - [Lesson and content format](docs/content-format.md)

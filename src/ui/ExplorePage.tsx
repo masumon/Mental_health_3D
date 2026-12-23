@@ -14,7 +14,7 @@ const alarm = { heartRate: 124, breathRate: 27, breathDepth: 0.75, tension: 0.8 
 const PRESETS: { id: string; name: string; still: string; state: Omit<SceneState, 'physiology'> }[] = [
   { id: 'body', name: 'পুরো শরীর', still: 'what-1', state: { view: 'person', highlight: [], labels: ['heart-ventricles', 'diaphragm', 'adrenals'], paths: [], cut: 0, parts: { ...all('ghost', ['skin', 'ribcage']), ...all('solid', [...layer('heart'), ...layer('breath'), ...layer('stress'), ...layer('cortex'), ...layer('deep'), 'spine']) } } },
   { id: 'brain', name: 'মস্তিষ্ক', still: 'brain-3', state: { view: 'brain', highlight: [], labels: ['amygdala', 'insula', 'thalamus', 'brainstem'], paths: [], cut: 1, parts: all('solid', [...layer('cortex'), ...layer('deep')]) } },
-  { id: 'heart', name: 'হৃদপিণ্ড', still: 'heart-1', state: { view: 'heart', highlight: [], labels: ['heart-ventricles', 'heart-atria', 'coronary-arteries'], paths: [], cut: 0, parts: all('solid', layer('heart')) } },
+  { id: 'heart', name: 'হৃৎপিণ্ড', still: 'heart-1', state: { view: 'heart', highlight: [], labels: ['heart-ventricles', 'heart-atria', 'coronary-arteries'], paths: [], cut: 0, parts: all('solid', layer('heart')) } },
   { id: 'breath', name: 'শ্বাস', still: 'breath-1', state: { view: 'breathing', highlight: [], labels: ['airways', 'diaphragm'], paths: [], cut: 0, parts: { ...all('ghost', ['skin', 'ribcage']), ...all('solid', layer('breath')) } } },
 ];
 
@@ -54,7 +54,7 @@ export function ExplorePage() {
         <details className="parts"><summary>সব অংশের তালিকা</summary>
           <ul>{PARTS.map((p) => <li key={p.id}><button className="link" onClick={() => select(p.id)}>{p.name}</button></li>)}</ul>
         </details>
-        <p className="fine">আসল মানব anatomy-র তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও scan নয়, এবং মানুষভেদে গঠন আলাদা হয়।</p>
+        <p className="fine">আসল মানব শরীরের তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও স্ক্যান নয়, এবং মানুষভেদে গঠন আলাদা হয়।</p>
       </div>
       {sheet === 'layers' && <LayerSheet parts={state.parts} overrides={overrides} cut={cut ?? state.cut} onChange={setOverrides} onCut={setCut} onReset={() => { setOverrides({}); setCut(null); }} onClose={() => setSheet(null)} />}
       {sheet === 'settings' && <SettingsSheet onClose={() => setSheet(null)} />}

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Node 22 or later. For the APK: Java 21. For the review file: Python 3 with `python-docx` and `pillow`, LibreOffice for the PDF.
+Node 22 or later. For the APK: Java 21 (Android Studio brings its own). For the review file: Python 3 with `python-docx` and `pillow`, LibreOffice for the PDF.
 
 No environment variables are needed to develop. A signed release reads four, never stored in the repository: `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
 
@@ -24,11 +24,14 @@ sudo apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java open
 npm run build && npm run apk
 ```
 
-**Store build** (Gradle 9.6 or later, Android SDK 36, targets API 36):
+**Android Studio or Gradle build** (Android SDK 36, targets API 36; the only way on Windows):
+
+Step by step, for Windows: [pc-and-phone-work](pc-and-phone-work.md#3-build-the-apk-in-android-studio).
 
 ```bash
 npm run build
-gradle -p android assembleDebug      # or bundleRelease with the four variables set
+cd android
+./gradlew assembleDebug      # Windows: .\gradlew.bat assembleDebug; bundleRelease with the four variables set
 ```
 
 To install a debug APK: copy it to the phone, open it, allow installing from that app. A later store version is signed with another key, so the debug one must be removed first.
@@ -38,8 +41,16 @@ To install a debug APK: copy it to the phone, open it, allow installing from tha
 ```bash
 npm run content                          # lessons from their sources
 npm run stills                           # pictures used when 3D is missing
+npm run specs                            # one page per topic
 node tools/review/register.mjs           # evidence register
 python3 tools/review/build.py            # clinical review file
+```
+
+The clothed people and the anatomy are already built and in `public/models`. Only to build them again you need the original downloads, which are not in the repository:
+
+```bash
+node tools/people/build.mjs <folder>        # MakeHuman: base.obj, default.mhskel, default_weights.mhw, t/*.target
+node tools/assets/build-assets.mjs <folder> # BodyParts3D 4.0 pieces
 ```
 
 ## Release checklist

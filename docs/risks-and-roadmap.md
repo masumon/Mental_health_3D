@@ -11,7 +11,7 @@ The repository was empty on 2026-12-22, so there was no earlier code, data or be
 | 1 | A real emergency is taken for panic | low | very high | warning signs spoken early and late, 999 one tap away, first episode means see a doctor | clinician |
 | 2 | The story itself brings on panic | medium | high | content note, stop at any time, straight way to the calm page, reviewer's question 8 | clinician |
 | 3 | A clinical line is wrong | medium | high | sources per line, tests, review before release | clinician |
-| 4 | A helpline changes or closes | medium | high | one file with the date checked; recheck before each release. 16263 was reported closed from November to 10 December 2026 | owner |
+| 4 | A helpline changes or closes | medium | high | one file with the date checked; recheck before each release. 16263 was reported closed from 12 November to 10 December 2026 | owner |
 | 5 | The voice sounds foreign or flat | high | medium | phone voice for now; voice packs swap in later | owner |
 | 6 | Slow or hot on cheap phones | medium | medium | light models, falling resolution, stills; **not measured on a phone** | engineering |
 | 7 | People expect a cure | medium | high | never promised, tested in the words | all |
@@ -34,18 +34,7 @@ The repository was empty on 2026-12-22, so there was no earlier code, data or be
 
 Order from the research. A group starts only when the one before it meets the quality bar. Every story follows the same path: script, sources read again, 3D staging, tests, clinical review.
 
-| Group | Topics | Status |
-|---|---|---|
-| 0 | সবার জন্য ভিত্তি | works, REVIEW REQUIRED |
-| 1 | প্যানিক অ্যাটাক | works, REVIEW REQUIRED |
-| 2 | টেনশন ও দুশ্চিন্তা | works, REVIEW REQUIRED |
-| 2 | সব অবাস্তব লাগা (তৈরি, REVIEW REQUIRED); ঘুম ও বোবায় ধরা (তৈরি, REVIEW REQUIRED); স্বপ্ন ও দুঃস্বপ্ন; মন খারাপ থেকে বিষণ্নতা | IN PROGRESS |
-| 3 | ঘরে নির্যাতন ও নিয়ন্ত্রণ; বিয়ের আগে; বিয়ের পরের প্রথম বছর; গর্ভাবস্থা; সন্তান জন্মের পর; সন্তান না হওয়া, বা হারানো | NOT STARTED |
-| 4 | যাঁদের "পাগল" বলা হয়; খচখচে চিন্তা ও বারবার করা (OCD); ভুলে যাওয়া ও স্মৃতি | NOT STARTED |
-| 5 | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা; কাজের চাপ ও রাগ; দাম্পত্য ও যৌন স্বাস্থ্য (১৮+); আকর্ষণ, ডোপামিন, কর্টিসল | NOT STARTED |
-| 6 | ছোটদের ভয় ও রাগ; কৈশোর: শরীর, মন, পরিচয়; পরীক্ষা ও বুলিং; লোকের সামনে ভয় | NOT STARTED |
-| 7 | মোবাইল ও গেম; পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+); মাদক থেকে ফেরা; অনলাইন জুয়া | NOT STARTED |
-| 8 | বন্যা ও ঘূর্ণিঝড়ের পর; ট্রমার পর; প্রিয়জন হারানো; সন্তান দূরে, মাসিক বন্ধ; বার্ধক্য ও একা লাগা | NOT STARTED |
+The state of every topic, with its specification, is in one place: [topics](topics/README.md).
 
 "Thoughts of wanting to die" stays a help page and is never made into a story.
 
@@ -59,9 +48,9 @@ Order from the research. A group starts only when the one before it meets the qu
 |---|---|---|
 | Hosting | can be free | about 8 MB of static files; any static host. Choosing one is the owner's decision |
 | Server, database, monitoring | none | there are none |
-| Voice | none to a one-time fee | see [voice options](assets-and-licences.md#voice) |
+| Voice | must be none | the owner wants the whole app made at zero cost; see [requirements](requirements.md#voice-when-one-is-cleared) |
 | Clinical review | the reviewer's fee | not estimated |
-| Play Store | Google's registration fee | the owner's account; check the current price |
+| Play Store | not used | it charges a fee; the APK is shared by direct link |
 
 ## Waiting for the owner
 

@@ -1,5 +1,6 @@
 // Shared helpers: serve dist/ and open it in headless Chromium.
-// CHROMIUM_PATH overrides the browser; otherwise the @sparticuz/chromium package is used.
+// CHROMIUM_PATH overrides the browser. On Windows and macOS the installed Chrome, or else Edge, is used;
+// on Linux the @sparticuz/chromium package, which runs there only.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -26,6 +27,10 @@ export async function serve(dir = join(root, 'dist')) {
 
 export async function launch() {
   let executablePath = process.env.CHROMIUM_PATH;
+  if (!executablePath && process.platform !== 'linux') {
+    const own = { headless: true, args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] };
+    return chromium.launch({ ...own, channel: 'chrome' }).catch(() => chromium.launch({ ...own, channel: 'msedge' }));
+  }
   let args = ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
   if (!executablePath) {
     const { default: pkg } = await import('@sparticuz/chromium');

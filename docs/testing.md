@@ -3,8 +3,8 @@
 | What | Command | Covers |
 |---|---|---|
 | Types | `npm run typecheck` | all TypeScript, strict |
-| Unit and content | `npm test` | 41 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures |
-| Browser | `npm run e2e` | 17 suites below. Needs a build first |
+| Unit and content | `npm test` | 77 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures |
+| Browser | `npm run e2e` | the suites below. Needs a build first |
 | Dependencies | `npm audit` | known vulnerabilities |
 | APK | `npm run build && npm run apk` | builds, aligns, signs with a debug key and verifies the signature |
 
@@ -18,6 +18,7 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 | `unreality` | Nabila's story: things in the picture are touched and colour returns |
 | `sleep` | Sohel's story: what a wife says at the bedside, and a day room that is turned into night by touch |
 | `control` | Salma's story: the signs answer, the hide button is in sight, nothing of the visit is stored, and another story's place stays as it was |
+| `nightmares` | Tuli's story: the warning first, then each scene and what she does |
 | `model` | labels, cutaway and layers, touching a part, focus |
 | `body` | "Where does it hurt?" |
 | `voice` | recorded file first, then phone voice, then timed words |
@@ -29,9 +30,9 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 | `failure` | no 3D, lost graphics, missing model |
 | `offline` | works with no network after the first visit |
 
-## Last full run: 2026-12-22
+## Last runs
 
-Types, unit tests, all browser suites, audit and debug APK passed, on Linux with Chromium at phone and desktop sizes and software drawing.
+What has and has not been run on the current code is kept in one place: [not-tested](not-tested.md).
 
 ## GitHub Actions
 
@@ -39,4 +40,4 @@ Types, unit tests, all browser suites, audit and debug APK passed, on Linux with
 
 ## Not tested
 
-Real phones and emulators, Safari, Firefox, TalkBack with a person, frame rate, heat, battery, sound by ear, use by patients or by people who read little. An automated accessibility pass does not prove that people can use it.
+See [not-tested](not-tested.md). An automated accessibility pass does not prove that people can use it.

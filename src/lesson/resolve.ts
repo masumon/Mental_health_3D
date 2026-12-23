@@ -4,7 +4,7 @@ import type { Cue, LessonScene } from './schema';
 
 export interface ResolvedState extends SceneState {
   loop: number | null;
-  overlay: 'emergency' | null;
+  overlay: 'emergency' | 'alone' | null;
   narrow: number;
 }
 
