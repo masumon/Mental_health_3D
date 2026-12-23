@@ -197,12 +197,19 @@
   ]
  },
  {
-  "id": "t41",
+  "id": "caught-between",
   "title": "মাঝখানে আটকে পড়া মানুষ",
-  "line": "",
+  "line": "আনিসের উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "cb-onset-4",
+  "beside": "cb-outside",
+  "group": "home",
+  "feels": [
+   "সবাই আমাকে টানে",
+   "অল্পেই রেগে যাই",
+   "আমার কথা কেউ শোনে না"
+  ]
  },
  {
   "id": "t42",

@@ -18,6 +18,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `caught-between` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |

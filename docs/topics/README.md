@@ -42,11 +42,11 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | being built now, on story/bipolar |
 | [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on story/body-pain |
 | [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
+| [T41](T41.md) | মাঝখানে আটকে পড়া মানুষ | 4 | being built now, on `story/caught-between`: code written, not run yet |
 | T37 | "ভর করা" ও খিঁচুনির মতো কাঁপা | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T41 | মাঝখানে আটকে পড়া মানুষ: স্ত্রী, মা-বাবা ও ভাই-বোনের মাঝে একজন পুরুষ | added later | being built now, on story/caught-between; its outline is not in the research file yet |
 | T42 | ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন | added later | being built now, on story/men-abuse; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 
