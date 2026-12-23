@@ -42,7 +42,7 @@ There is no server and no other API.
 
 | When | Then |
 |---|---|
-| WebGL missing or lost | a still picture for every line (101 in `public/fallback`), voice continues, one button to try 3D again |
+| WebGL missing or lost | a still picture for every line (in `public/fallback`), voice continues, one button to try 3D again |
 | Slow phone | lighter models and effects; the picture lowers its own resolution when frames are late |
 | No Bengali voice | words appear by themselves |
 | Offline | the web app opens from its cache after the first visit; the APK holds everything |

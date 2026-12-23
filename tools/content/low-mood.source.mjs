@@ -81,7 +81,7 @@ export default {
       segments: [
         { text: 'দরজার পাশে ইমরানের সাইকেল। অনেক দিন চলে না।', ev: [] },
         { text: 'ঘুম কম হলে শরীর ভারী হয়।', ev: ['nhs-insomnia'], cue: { view: 'wheel', ease: 4, stage: { stretch: 0.3, glow: ['ghum', 'shorir'] } } },
-        { text: 'তখন পুরোনো কষ্টের স্মৃতি আসে, রোজকার চাপও বেশি লাগে।', ev: ['who-mhgap-dep'], cue: { stage: { stretch: 0.5, glow: ['smriti', 'chap'] } } },
+        { text: 'তখন পুরোনো কষ্টের স্মৃতি আসে, রোজকার চাপও বেশি লাগে।', ev: ['kohler-2015', 'who-mhgap-dep'], cue: { stage: { stretch: 0.5, glow: ['smriti', 'chap'] } } },
         { text: 'মানুষ একা থাকতে চায়। আর একা থাকলে মন আরও নামে।', ev: ['who-mhgap-dep', 'southwark-ba'], cue: { stage: { stretch: 0.7, glow: ['eka'] } } },
         { text: 'একটা টানে আরেকটাকে। চাকা ঘুরতেই থাকে।', ev: ['southwark-ba'], cue: { stage: { stretch: 1, glow: ['chaka'] } } },
         { text: 'মস্তিষ্কেও কোনো একটা জায়গার দোষ নয়। অনেক জায়গার যোগাযোগে বদল দেখা যায়।', ev: ['kaiser-2015'], cue: { ...into('brain', { ...through, cingulate: 'solid', hippocampus: 'solid' }, { ...yard, mood: 0.2, glow: [] }), highlight: ['prefrontal', 'parietal', 'cingulate', 'amygdala'], labels: ['prefrontal', 'cingulate', 'amygdala'], ease: 4 } },
@@ -166,8 +166,8 @@ export default {
         { text: 'কথা বলে করার চিকিৎসা আছে। অনেকের তাতে কষ্ট কমে।', ev: ['who-depression'], cue: { view: 'talk' } },
         { text: 'ওষুধ সবার লাগে না। ডাক্তার দিলে নিয়ম মেনে খাবেন, হঠাৎ বন্ধ করবেন না।', ev: ['who-depression', 'nhs-antidepressant-stop'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আমি ভাবতাম, কাজে মন নেই। বুঝিনি।', ev: [], voice: 'other', who: 'near', cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight', doctor: 'listen' } } } },
-        { text: 'মরে যাওয়ার কথা মাথায় এলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', ease: 5 } },
-        { text: 'সাহায্যের পাতায় ফোন নম্বর আছে। এখনই বিপদ মনে হলে ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'মরে যাওয়ার কথা মাথায় এলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', ease: 5 } },
+        { text: 'সাহায্যের পাতায় ফোন নম্বর আছে। এখনই বিপদ মনে হলে ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
     },
     {
@@ -179,7 +179,7 @@ export default {
         { text: 'তারপর একটা ফোন ধরল।', ev: [], cue: { view: 'out', ease: 5, stage: { ...air, mood: 0.08 } } },
         { text: 'জমিলার উঠানেও রং ফিরছে, একটু একটু করে।', ev: [], cue: { view: 'three', ease: 6, stage: { ...yard, away: [], mood: 0.12, poses: { hero: 'stir', near: 'toRight', by: 'standing' } } } },
         { text: 'সব ঠিক হয়ে যায়নি। কাল আবার ভারী লাগতে পারে।', ev: [], cue: { view: 'call', stage: { ...air, mood: 0.08 } } },
-        { text: 'তবু চাকাটা আজ একটু ধীর। আর সাহায্য আছে।', ev: ['who-depression'], cue: { view: 'cycle', ease: 6, stage: { ...air, mood: 0.03, stretch: 0.12 } } },
+        { text: 'তবু চাকাটা আজ একটু ধীর। আপনি একা নন, সাহায্য আছে।', ev: ['who-depression'], cue: { view: 'cycle', ease: 6, stage: { ...air, mood: 0.03, stretch: 0.12 } } },
       ],
     },
   ],

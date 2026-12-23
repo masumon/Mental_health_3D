@@ -49,7 +49,7 @@ async function worker(n) {
     if (tries > 5) throw new Error(`${job.id} stayed empty`);
     await page.evaluate((s) => { window.__engine.freeze(s, 5); }, job.state);
     await page.waitForTimeout(150);
-    const png = await page.screenshot({ timeout: 90000 });
+    const png = await page.screenshot({ timeout: 240000 });
     webp = await page.evaluate(async (b64) => {
       const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
       const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });

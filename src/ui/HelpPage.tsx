@@ -47,13 +47,15 @@ export function HelpPage({ door }: { door?: string }) {
         {(at === 'talk' || at === 'alone') && helpline('talk').map((h) => <Call key={h.dial} {...h} open={talkOpen()} main={at === 'talk'} />)}
         {at === 'doctor' && helpline('doctor').map((h) => <Call key={h.dial} {...h} main />)}
         {at === 'doctor' && emergency.places.map((p) => <li key={p.name} className="spot"><Icon name="doctor" /><p><b>{p.name}</b><span>{p.detail}</span></p></li>)}
+        {at === 'alone' && helpline('danger').filter((h) => h.dial === '1098').map((h) => <Call key={h.dial} {...h} detail={DOORS.alone.child} />)}
         {at === 'alone' && <li className="spot"><Icon name="doctor" /><p><b>{DOORS.alone.place.name}</b><span>{DOORS.alone.place.detail}</span></p></li>}
       </ul>
       {at === 'danger' && <details open><summary>{DOORS.danger.list.title}</summary><ul>{emergency.dangerSigns.items.map((s) => <li key={s}>{s}</li>)}</ul><p>{DOORS.danger.list.end}</p></details>}
+      {at === 'alone' && <details><summary>{DOORS.alone.list.title}</summary><ul>{DOORS.alone.list.items.map((t) => <li key={t}>{t}</li>)}</ul></details>}
       {at === 'doctor' && <details><summary>{DOORS.doctor.list.title}</summary><ul>{DOORS.doctor.list.items.map((t) => <li key={t}>{t}</li>)}</ul></details>}
       {at === 'talk' && <a className="btn glass" href="#/help/alone">{DOORS.alone.ask}</a>}
       <details className="tiny"><summary>নম্বরগুলো কোথা থেকে</summary>
-        <p>প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই app কাউকে খবর পাঠায় না।</p>
+        <p>প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই অ্যাপ কাউকে খবর পাঠায় না।</p>
         <SourceList ids={ids} />
       </details>
     </main>

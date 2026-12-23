@@ -13,6 +13,9 @@ const USUAL = 2.5, SLOWEST = 0.58, FASTEST = 1.15;
 const words = (s: string) => s.trim().split(/\s+/).length;
 export const sentences = (s: string) => s.match(/[^।?!]+[।?!]*/g)?.map((x) => x.trim()).filter(Boolean) ?? [s];
 
+/** The emergency number is known by its three digits; a device voice would read it as nine hundred and ninety-nine. */
+export const aloud = (s: string) => s.replace(/(?<![০-৯])৯৯৯(?![০-৯])/g, 'নয় নয় নয়');
+
 /** Every phone's voice has its own speed, so this one listens to how long a sentence took and corrects the next. */
 export class Paced implements VoiceProvider {
   private usual = USUAL;
@@ -29,7 +32,7 @@ export class Paced implements VoiceProvider {
       let from = 0;
       const text = parts[i]!, rate = this.rate(pace, o.rate);
       this.voice.speak({
-        ...o, text, rate,
+        ...o, text: aloud(text), rate,
         onStart: () => { if (mine !== this.turn) return; from = this.now(); if (i === 0) o.onStart(); },
         onEnd: () => {
           if (mine !== this.turn) return;

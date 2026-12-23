@@ -78,7 +78,7 @@
      "id": "in-onset-1",
      "text": "রাত। ঢাকার একটা মেস। রাকিব চাকরির পরীক্ষার পড়া পড়ছে।",
      "start": 0,
-     "end": 5.5,
+     "end": 6,
      "evidence": [],
      "cue": {
       "ease": 4
@@ -88,8 +88,8 @@
     {
      "id": "in-onset-2",
      "text": "সব ঠিকঠাকই ছিল। হঠাৎ কলমটা থেমে গেল।",
-     "start": 5.5,
-     "end": 9.5,
+     "start": 6,
+     "end": 10.4,
      "evidence": [
       "nhs-wales-panic"
      ],
@@ -113,9 +113,9 @@
     },
     {
      "id": "in-onset-3",
-     "text": "কী হলো আমার?",
-     "start": 9.5,
-     "end": 12.5,
+     "text": "আবার কী হলো আমার?",
+     "start": 10.4,
+     "end": 13.4,
      "evidence": [
       "nhs-wales-panic"
      ],
@@ -136,8 +136,8 @@
     {
      "id": "in-onset-4",
      "text": "বুক ধড়ফড় করছে। হাত ঘামছে, ঝিনঝিন করছে।",
-     "start": 12.5,
-     "end": 16.8,
+     "start": 13.4,
+     "end": 18.1,
      "evidence": [
       "nhs-anxiety-fear-panic",
       "nhs-wales-panic"
@@ -156,8 +156,8 @@
     {
      "id": "in-onset-5",
      "text": "এই কষ্ট সত্যি। রাকিব ভান করছে না।",
-     "start": 16.8,
-     "end": 20.6,
+     "start": 18.1,
+     "end": 22.2,
      "evidence": [
       "nhs-wales-panic",
       "mccorry-2007"
@@ -170,8 +170,8 @@
     {
      "id": "in-onset-6",
      "text": "প্রথমবার এমন হলে দেরি না করে ডাক্তার দেখান।",
-     "start": 20.6,
-     "end": 25.2,
+     "start": 22.2,
+     "end": 27.2,
      "evidence": [
       "nhs-chest-pain",
       "nice-cg113-public"
@@ -184,9 +184,9 @@
     },
     {
      "id": "in-onset-7",
-     "text": "বুকে চাপ, তীব্র শ্বাসকষ্ট, বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। ৯৯৯ নম্বরে ফোন করুন।",
-     "start": 25.2,
-     "end": 33.6,
+     "text": "বুকে চাপ ধরলে, বুকব্যথা না কমলে, তীব্র শ্বাসকষ্ট হলে বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। এখনই ৯৯৯।",
+     "start": 27.2,
+     "end": 37.8,
      "evidence": [
       "nhs-heart-attack",
       "nhs-chest-pain",
@@ -198,7 +198,7 @@
      "audio": null
     }
    ],
-   "duration": 33.6
+   "duration": 37.8
   },
   {
    "id": "in-body",
@@ -264,7 +264,7 @@
      "id": "in-body-1",
      "text": "চলুন, রাকিবের বুকের ভেতরে যাই।",
      "start": 0,
-     "end": 3.5,
+     "end": 3.8,
      "evidence": [],
      "cue": {
       "view": "torso",
@@ -307,9 +307,9 @@
     },
     {
      "id": "in-body-2",
-     "text": "হৃদপিণ্ড জোরে চলছে। তবু তার নিজের একটা তাল আছে।",
-     "start": 3.5,
-     "end": 8.4,
+     "text": "হৃৎপিণ্ড জোরে চলছে। তবু তার নিজের একটা তাল আছে।",
+     "start": 3.8,
+     "end": 9.2,
      "evidence": [
       "mccorry-2007",
       "openstax-heart"
@@ -352,8 +352,8 @@
     {
      "id": "in-body-3",
      "text": "শরীর ধরে নিয়েছে, সামনে বিপদ। তাই দৌড়ানোর জন্য তৈরি হচ্ছে।",
-     "start": 8.4,
-     "end": 14.3,
+     "start": 9.2,
+     "end": 15.7,
      "evidence": [
       "openstax-ans",
       "mccorry-2007"
@@ -400,8 +400,8 @@
     {
      "id": "in-body-4",
      "text": "শ্বাস ছোট আর দ্রুত। তাতে মাথা হালকা লাগতে পারে, হাত ঝিনঝিন করতে পারে।",
-     "start": 14.3,
-     "end": 21.1,
+     "start": 15.7,
+     "end": 23.1,
      "evidence": [
       "msd-hyperventilation",
       "meuret-ritz-2010"
@@ -445,8 +445,8 @@
     {
      "id": "in-body-5",
      "text": "অথচ ঘরে আগুন লাগেনি। কেউ তাড়াও করছে না।",
-     "start": 21.1,
-     "end": 25.4,
+     "start": 23.1,
+     "end": 27.8,
      "evidence": [
       "nhs-wales-panic"
      ],
@@ -494,7 +494,7 @@
     }
    ],
    "note": "রেখাগুলো স্নায়ুপথের নকশা, সঠিক অবস্থান নয়।",
-   "duration": 25.4
+   "duration": 27.8
   },
   {
    "id": "in-thoughts",
@@ -650,7 +650,7 @@
      "id": "in-thoughts-5",
      "text": "বুকের ধড়ফড় ভয় বাড়ায়। সেই ভয় আবার ধড়ফড় বাড়ায়।",
      "start": 12,
-     "end": 17.5,
+     "end": 18,
      "evidence": [
       "khalsa-2018",
       "ohst-2018"
@@ -702,8 +702,8 @@
     {
      "id": "in-thoughts-6",
      "text": "আগেও তো এমন হয়েছিল। চলে গিয়েছিল।",
-     "start": 17.5,
-     "end": 21.3,
+     "start": 18,
+     "end": 22.2,
      "evidence": [
       "hewitt-2021"
      ],
@@ -772,7 +772,7 @@
     "options": [
      {
       "text": "হার্টে কিছু হয়ে যাচ্ছে",
-      "reply": "এই ভয় অনেকেরই হয়, কারণ বুক সত্যিই জোরে চলে। একবার ডাক্তার দেখিয়ে নিন। তাতে মনে একটা ভরসা থাকে।",
+      "reply": "এই ভয় অনেকেরই হয়, কারণ বুক সত্যিই জোরে চলে। একবার ডাক্তার দেখিয়ে জেনে নিন, হার্টের কোনো কারণ আছে কি না।",
       "evidence": [
        "nice-cg113-public",
        "nhs-chest-pain"
@@ -804,7 +804,7 @@
      }
     ]
    },
-   "duration": 21.3
+   "duration": 22.2
   },
   {
    "id": "in-thinking",
@@ -873,7 +873,7 @@
      "id": "in-thinking-1",
      "text": "কিচ্ছু মাথায় আসছে না।",
      "start": 0,
-     "end": 3,
+     "end": 3.1,
      "evidence": [
       "hewitt-2021"
      ],
@@ -883,8 +883,8 @@
     {
      "id": "in-thinking-2",
      "text": "মস্তিষ্ক বন্ধ হয়ে যায়নি। সে শুধু বিপদ খুঁজতে ব্যস্ত।",
-     "start": 3,
-     "end": 8.5,
+     "start": 3.1,
+     "end": 9.1,
      "evidence": [
       "yang-2018",
       "kyriakoulis-2025"
@@ -939,8 +939,8 @@
     {
      "id": "in-thinking-3",
      "text": "তাই গুছিয়ে ভাবা তখন কঠিন। কঠিন, কিন্তু অসম্ভব নয়।",
-     "start": 8.5,
-     "end": 13.8,
+     "start": 9.1,
+     "end": 14.8,
      "evidence": [
       "yang-2018",
       "ninds-brain"
@@ -959,8 +959,8 @@
     {
      "id": "in-thinking-4",
      "text": "এটা বুদ্ধির অভাব নয়। লম্বা উপদেশ তখন ধরা যায় না, ছোট একটা কথা ধরা যায়।",
-     "start": 13.8,
-     "end": 20.9,
+     "start": 14.8,
+     "end": 22.5,
      "evidence": [
       "yang-2018",
       "mindwell-helper"
@@ -1009,7 +1009,7 @@
     }
    ],
    "note": "ভয়ের সময় মস্তিষ্কের অনেক অংশ একসঙ্গে কাজ করে। এখানে কয়েকটা দেখানো হয়েছে।",
-   "duration": 20.9
+   "duration": 22.5
   },
   {
    "id": "in-companion",
@@ -1089,7 +1089,7 @@
      "id": "in-companion-2",
      "text": "কথাটা বুকে লাগে। ভেতরের কষ্ট তো বাইরে থেকে দেখা যায় না।",
      "start": 3,
-     "end": 8.7,
+     "end": 9.2,
      "evidence": [
       "hewitt-2021",
       "baker-2022"
@@ -1102,8 +1102,8 @@
     {
      "id": "in-companion-3",
      "text": "তানভীর এবার তাকিয়ে দেখল। রাকিবের মুখ ফ্যাকাশে।",
-     "start": 8.7,
-     "end": 13.6,
+     "start": 9.2,
+     "end": 14.6,
      "evidence": [],
      "cue": {
       "view": "mate",
@@ -1118,8 +1118,8 @@
     {
      "id": "in-companion-4",
      "text": "আমি আছি। কোথাও যাচ্ছি না।",
-     "start": 13.6,
-     "end": 16.7,
+     "start": 14.6,
+     "end": 18,
      "evidence": [
       "mindwell-helper"
      ],
@@ -1137,9 +1137,9 @@
     },
     {
      "id": "in-companion-5",
-     "text": "আমার সঙ্গে আস্তে শ্বাস ছাড়।",
-     "start": 16.7,
-     "end": 20,
+     "text": "আমি আস্তে ছাড়ছি। চাইলে আমার সঙ্গে ছাড়।",
+     "start": 18,
+     "end": 22.7,
      "evidence": [
       "mindwell-helper"
      ],
@@ -1167,8 +1167,8 @@
     {
      "id": "in-companion-6",
      "text": "এটুকুই লাগে। শান্ত গলা, ছোট কথা, আর পাশে থাকা।",
-     "start": 20,
-     "end": 24.8,
+     "start": 22.7,
+     "end": 28,
      "evidence": [
       "mindwell-helper"
      ],
@@ -1180,8 +1180,8 @@
     {
      "id": "in-companion-7",
      "text": "কিছু হয় নাই, এত ভীতু কেন, এসব বলবেন না। না জিজ্ঞেস করে গায়ে হাতও দেবেন না।",
-     "start": 24.8,
-     "end": 32.1,
+     "start": 28,
+     "end": 36,
      "evidence": [
       "mindwell-helper"
      ],
@@ -1276,7 +1276,7 @@
      }
     ]
    },
-   "duration": 32.1
+   "duration": 36
   },
   {
    "id": "in-steps",
@@ -1343,7 +1343,7 @@
      "id": "in-steps-1",
      "text": "জায়গাটা নিরাপদ হলে সেখানেই বসুন।",
      "start": 0,
-     "end": 3.8,
+     "end": 4.1,
      "evidence": [
       "nhs-wales-panic"
      ],
@@ -1352,8 +1352,8 @@
     {
      "id": "in-steps-2",
      "text": "পা দুটো মাটিতে চাপ দিন।",
-     "start": 3.8,
-     "end": 6.8,
+     "start": 4.1,
+     "end": 7.3,
      "evidence": [
       "mind-panic-help"
      ],
@@ -1370,8 +1370,8 @@
     {
      "id": "in-steps-3",
      "text": "চারপাশে দেখুন। জানালা, বাতি, বই, বোতল, পাখা।",
-     "start": 6.8,
-     "end": 11.5,
+     "start": 7.3,
+     "end": 12.4,
      "evidence": [
       "nhsinform-grounding"
      ],
@@ -1396,9 +1396,9 @@
     },
     {
      "id": "in-steps-4",
-     "text": "এবার আরামে শ্বাস নিন। আরও আস্তে ছাড়ুন।",
-     "start": 11.5,
-     "end": 15.8,
+     "text": "এবার হালকা করে শ্বাস নিন, বুক ভরে নয়। আস্তে ছাড়ুন।",
+     "start": 12.4,
+     "end": 18.2,
      "evidence": [
       "nhs-breathing"
      ],
@@ -1424,8 +1424,8 @@
     {
      "id": "in-steps-5",
      "text": "মাথা ঘুরলে বা অস্থির লাগলে শ্বাসের দিকে মন দেওয়া থামান।",
-     "start": 15.8,
-     "end": 21.5,
+     "start": 18.2,
+     "end": 24.4,
      "evidence": [
       "meuret-ritz-2010",
       "baker-2022"
@@ -1437,9 +1437,9 @@
     },
     {
      "id": "in-steps-6",
-     "text": "দেখুন, হৃদপিণ্ড আস্তে আস্তে শান্ত হচ্ছে। বেশির ভাগ সময় পাঁচ থেকে বিশ মিনিট লাগে। কারও আরও বেশি।",
-     "start": 21.5,
-     "end": 30.5,
+     "text": "দেখুন, হৃৎপিণ্ড আস্তে আস্তে শান্ত হচ্ছে। বেশির ভাগ সময় পাঁচ থেকে বিশ মিনিট লাগে। কারও আরও বেশি।",
+     "start": 24.4,
+     "end": 34.2,
      "evidence": [
       "nhs-panic-disorder",
       "nhs-wales-panic"
@@ -1493,8 +1493,8 @@
     {
      "id": "in-steps-7",
      "text": "ঘরটা আবার আগের মতো।",
-     "start": 30.5,
-     "end": 33.5,
+     "start": 34.2,
+     "end": 37.2,
      "evidence": [],
      "cue": {
       "view": "wide",
@@ -1594,7 +1594,7 @@
      72
     ]
    },
-   "duration": 33.5
+   "duration": 37.2
   },
   {
    "id": "in-belief",
@@ -1656,15 +1656,15 @@
      "id": "in-belief-1",
      "text": "পরদিন সকাল। মোড়ের চায়ের দোকানে খালার ফোন এল।",
      "start": 0,
-     "end": 4.8,
+     "end": 5.3,
      "evidence": [],
      "audio": null
     },
     {
      "id": "in-belief-2",
-     "text": "বাতাস লাগছে মনে হয়। দোয়া পড়ে দে।",
-     "start": 4.8,
-     "end": 8.7,
+     "text": "বাতাস লাগছে মনে হয়। দোয়া-দরুদ পড়।",
+     "start": 5.3,
+     "end": 9.7,
      "evidence": [],
      "cue": {
       "view": "face"
@@ -1675,8 +1675,8 @@
     {
      "id": "in-belief-3",
      "text": "দোয়া করেন খালা। আজ ডাক্তারও দেখাব।",
-     "start": 8.7,
-     "end": 12.6,
+     "start": 9.7,
+     "end": 14,
      "evidence": [],
      "voice": "other",
      "who": "hero",
@@ -1685,8 +1685,8 @@
     {
      "id": "in-belief-4",
      "text": "দোয়া চলুক, চিকিৎসাও চলুক। একটার জন্য আরেকটা থামাতে হয় না।",
-     "start": 12.6,
-     "end": 18.5,
+     "start": 14,
+     "end": 20.5,
      "evidence": [],
      "cue": {
       "view": "tea"
@@ -1696,8 +1696,8 @@
     {
      "id": "in-belief-5",
      "text": "আমারও হয়েছিল। বাসে।",
-     "start": 18.5,
-     "end": 21.5,
+     "start": 20.5,
+     "end": 23.5,
      "evidence": [],
      "cue": {
       "view": "trio",
@@ -1713,7 +1713,7 @@
      "audio": null
     }
    ],
-   "duration": 21.5
+   "duration": 23.5
   },
   {
    "id": "in-avoid",
@@ -1772,15 +1772,15 @@
      "id": "in-avoid-1",
      "text": "মিতু সেদিন বাসে বাড়ি ফিরছিল।",
      "start": 0,
-     "end": 3.4,
+     "end": 3.7,
      "evidence": [],
      "audio": null
     },
     {
      "id": "in-avoid-2",
      "text": "আমাকে এখনই নামতে হবে।",
-     "start": 3.4,
-     "end": 6.4,
+     "start": 3.7,
+     "end": 6.7,
      "evidence": [
       "baker-2022",
       "mindwell-helper"
@@ -1810,8 +1810,8 @@
     {
      "id": "in-avoid-3",
      "text": "তারপর থেকে সে আর বাসে ওঠেনি।",
-     "start": 6.4,
-     "end": 9.7,
+     "start": 6.7,
+     "end": 10.3,
      "evidence": [
       "nhs-panic-disorder",
       "baker-2022"
@@ -1839,8 +1839,8 @@
     {
      "id": "in-avoid-4",
      "text": "আজ বাস, কাল বাজার, পরশু পরীক্ষা। এড়াতে এড়াতে জীবনটা ছোট হয়ে আসে।",
-     "start": 9.7,
-     "end": 16.3,
+     "start": 10.3,
+     "end": 17.5,
      "evidence": [
       "nhs-wales-panic",
       "nhs-panic-disorder"
@@ -1858,9 +1858,9 @@
     },
     {
      "id": "in-avoid-5",
-     "text": "দোষটা মিতুর নয়। সাহায্য নিলে আবার ফেরা যায়।",
-     "start": 16.3,
-     "end": 21.1,
+     "text": "দোষটা মিতুর নয়। একটু একটু করে আবার ফেরা যায়। সাহায্যও আছে।",
+     "start": 17.5,
+     "end": 24.1,
      "evidence": [
       "nhs-wales-panic",
       "who-anxiety"
@@ -1878,7 +1878,7 @@
      "audio": null
     }
    ],
-   "duration": 21.1
+   "duration": 24.1
   },
   {
    "id": "in-help",
@@ -1934,20 +1934,13 @@
    },
    "segments": [
     {
-     "id": "in-help-1",
-     "text": "রাকিব একা যায়নি। তানভীরও সঙ্গে আছে।",
-     "start": 0,
-     "end": 4,
-     "evidence": [],
-     "audio": null
-    },
-    {
      "id": "in-help-2",
-     "text": "আগে দেখে নিই, অন্য কোনো কারণ আছে কি না।",
-     "start": 4,
-     "end": 8.3,
+     "text": "আগে দেখে নিই, অন্য কারণ আছে কি না। থাইরয়েড, রক্তশূন্যতা, কোনো ওষুধ বা নেশা।",
+     "start": 0,
+     "end": 8,
      "evidence": [
-      "nice-cg113-public"
+      "nice-cg113-public",
+      "nhs-palpitations"
      ],
      "cue": {
       "view": "doctor"
@@ -1959,8 +1952,8 @@
     {
      "id": "in-help-3",
      "text": "এটার নাম প্যানিক অ্যাটাক। এর চিকিৎসা আছে।",
-     "start": 8.3,
-     "end": 12.7,
+     "start": 8,
+     "end": 12.8,
      "evidence": [
       "nice-cg113-public",
       "nhs-panic-disorder",
@@ -1975,9 +1968,9 @@
     },
     {
      "id": "in-help-4",
-     "text": "কথা বলে চিকিৎসা হয়। দরকার হলে ডাক্তার ওষুধও দেন। নিজে নিজে ঘুমের ওষুধ খাবেন না।",
-     "start": 12.7,
-     "end": 20.4,
+     "text": "কথা বলে চিকিৎসা হয়। দরকার হলে ডাক্তার ওষুধও দেন।",
+     "start": 12.8,
+     "end": 18.4,
      "evidence": [
       "nhs-panic-disorder",
       "who-anxiety"
@@ -1988,10 +1981,21 @@
      "audio": null
     },
     {
+     "id": "in-help-4b",
+     "text": "ঘুমের ওষুধ নিজে নিজে শুরু করবেন না। রোজ খেলে হঠাৎ বন্ধও করবেন না।",
+     "start": 18.4,
+     "end": 25.4,
+     "evidence": [
+      "who-anxiety",
+      "nhs-diazepam"
+     ],
+     "audio": null
+    },
+    {
      "id": "in-help-5",
      "text": "বারবার হলে, বা ভয়ে চলাফেরা কমে গেলে দেরি করবেন না। মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী দেখান।",
-     "start": 20.4,
-     "end": 28.8,
+     "start": 25.4,
+     "end": 34.6,
      "evidence": [
       "nhs-wales-panic",
       "nhs-panic-disorder"
@@ -2009,8 +2013,8 @@
     {
      "id": "in-help-6",
      "text": "আর বুকে চাপ, নতুন শ্বাসকষ্ট বা জ্ঞান হারালে আগে হাসপাতাল।",
-     "start": 28.8,
-     "end": 34.6,
+     "start": 34.6,
+     "end": 40.9,
      "evidence": [
       "nhs-chest-pain",
       "nhs-heart-attack",
@@ -2028,7 +2032,7 @@
      "audio": null
     }
    ],
-   "duration": 34.6
+   "duration": 40.9
   },
   {
    "id": "in-close",
@@ -2088,9 +2092,9 @@
    "segments": [
     {
      "id": "in-close-1",
-     "text": "এটাই তাহলে আমার হয়েছিল। এর একটা নাম আছে, সমাধানও আছে।",
+     "text": "এটাই তাহলে আমার হয়েছিল। এর একটা নাম আছে, চিকিৎসাও আছে।",
      "start": 0,
-     "end": 5.5,
+     "end": 6.1,
      "evidence": [
       "nhs-panic-disorder",
       "who-anxiety"
@@ -2102,8 +2106,8 @@
     {
      "id": "in-close-2",
      "text": "ভয়টা সত্যি ছিল। সাহায্যটাও সত্যি।",
-     "start": 5.5,
-     "end": 9.3,
+     "start": 6.1,
+     "end": 10.3,
      "evidence": [
       "nhs-wales-panic"
      ],
@@ -2117,20 +2121,9 @@
       }
      },
      "audio": null
-    },
-    {
-     "id": "in-close-3",
-     "text": "আজ এটুকুই যথেষ্ট।",
-     "start": 9.3,
-     "end": 12.3,
-     "evidence": [],
-     "cue": {
-      "view": "land"
-     },
-     "audio": null
     }
    ],
-   "duration": 12.3
+   "duration": 10.3
   }
  ],
  "casting": {
@@ -2238,5 +2231,5 @@
    "note": "রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 256.3
+ "duration": 282.3
 }

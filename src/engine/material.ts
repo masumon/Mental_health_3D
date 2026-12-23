@@ -100,6 +100,7 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     material.clearcoatRoughness = 0.42;
   }
   material.transparent = true;
+  material.forceSinglePass = true;
   material.defines = {
     ...material.defines,
     MOTION: spec.motion ? MOTION_ID[spec.motion] : 0,

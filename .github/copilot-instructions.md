@@ -1,0 +1,3 @@
+Read `AGENTS.md` at the root of this repository before anything else. It holds the purpose, the owner's rules, what must never be done, the commands and where everything is.
+
+In short: Bengali-first 3D mental health stories for Bangladesh; the 3D picture is the lesson and words are few; zero cost; every fact has a source that was opened; every lesson stays `REVIEW REQUIRED`; nothing is released before a clinician's review and the owner's yes. Stories are edited in `tools/content/*.source.mjs`, never in the generated JSON. Run `npm run typecheck`, `npm test` and `npm run build` before you say something is finished.

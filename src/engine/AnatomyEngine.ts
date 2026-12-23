@@ -90,6 +90,9 @@ export class AnatomyEngine {
   private cut = 0;
   private dirty = true;
   private disposed = false;
+  /** Being made ready behind the loading picture: nothing to draw yet. */
+  private busy = false;
+  private odd = false;
   private still = false;
   private frames = 0;
   private fps = 0;
@@ -113,6 +116,8 @@ export class AnatomyEngine {
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
+    // The studio is only a soft glow from its lamps; plain matt walls give the same light from a far shorter shader.
+    room.traverse((o) => { const m = o as THREE.Mesh, was = m.material as THREE.MeshStandardMaterial | undefined; if (was?.isMeshStandardMaterial) { m.material = new THREE.MeshLambertMaterial({ color: was.color, side: was.side, emissive: was.emissive, emissiveIntensity: was.emissiveIntensity }); was.dispose(); } });
     this.envTarget = pmrem.fromScene(room, 0.04);
     this.scene.environment = this.envTarget.texture;
     this.scene.environmentIntensity = 0.55;
@@ -121,6 +126,8 @@ export class AnatomyEngine {
     const { key, rim } = this;
     key.position.set(0.8, 1.2, 1.6);
     rim.position.set(-1.4, 0.6, -1.2);
+    // Words are drawn apart from the scene; lights count there too, or half the shaders would exist twice.
+    key.layers.enable(OVERLAY); rim.layers.enable(OVERLAY);
     // Lights ride with the camera so the lit side always faces the learner.
     this.camera.add(key, rim, key.target, rim.target);
     key.target.position.set(0, 0, -1);
@@ -183,6 +190,9 @@ export class AnatomyEngine {
       report();
     })]);
     if (this.disposed) return;
+    this.busy = true;
+    try { await this.warm(places[0]); } finally { this.busy = false; }
+    if (this.disposed) return;
     if (this.state) this.applyState(this.state, true);
     this.dirty = true;
     this.complete = (async () => {
@@ -190,9 +200,48 @@ export class AnatomyEngine {
         await new Promise((r) => setTimeout(r, 250));
         if (this.disposed) return;
         await this.stage!.load([id], casting);
+        if (this.disposed) return;
+        await this.warm(id);
+        if (this.disposed) return;
         if (this.state?.stage?.place === id) this.applyState(this.state, true);
       }
     })();
+  }
+
+  /**
+   * Has the graphics chip make everything ready for a place before it is shown: the light around it, every shader that
+   * will be needed, looking inside included, and one drawing too small to see, so that nothing stops when a story plays.
+   */
+  private async warm(place?: PlaceId) {
+    const { renderer: r, stage, scene, camera } = this;
+    const quietly = (run: () => void) => { const was = r.getRenderTarget(); if (this.lens) r.setRenderTarget(this.lens.canvas); run(); r.setRenderTarget(was); };
+    if (place) stage?.prepare(place);
+    const ready: Promise<unknown>[] = [];
+    for (const inside of place ? [false, true] : [false]) quietly(() => { const undo = place && stage ? stage.showAll(place, inside) : null; ready.push(r.compileAsync(scene, camera)); undo?.(); });
+    // A tab in the background may never hear that it is done; the story does not wait for that.
+    await Promise.race([Promise.all(ready), new Promise((ok) => setTimeout(ok, 20000))]);
+    if (this.disposed) return;
+    for (const inside of place ? [false, true] : [false]) quietly(() => {
+      const undo = place && stage ? stage.showAll(place, inside) : null, hidden = [...this.parts.values()].map((p) => p.mesh).filter((m) => !m.visible);
+      if (!inside) for (const m of hidden) m.visible = true;
+      const all = r.getViewport(new THREE.Vector4()), mask = camera.layers.mask;
+      if (this.lens) this.lens.canvas.viewport.set(0, 0, 8, 8); else r.setViewport(0, 0, 8, 8);
+      if (this.lens) r.setRenderTarget(this.lens.canvas);
+      r.shadowMap.needsUpdate = true; r.render(scene, camera);
+      if (this.lens) this.lens.canvas.viewport.set(0, 0, this.lens.canvas.width, this.lens.canvas.height); else r.setViewport(all);
+      camera.layers.mask = mask;
+      for (const m of hidden) m.visible = false;
+      undo?.();
+    });
+    if (this.lens) this.lens.render(scene, camera, 0);
+    // Everything has been asked for; the loading picture stays until the chip has really done it.
+    const gl = r.getContext() as WebGL2RenderingContext, sign = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), since = performance.now();
+    gl.flush();
+    while (sign && !this.disposed && performance.now() - since < 30000 && gl.clientWaitSync(sign, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((ok) => setTimeout(ok, 16));
+    if (sign) gl.deleteSync(sign);
+    // Time spent on getting ready says nothing about how fast the phone draws.
+    this.frames = 0; this.slowSince = 0; this.fpsAt = performance.now();
+    this.dirty = true;
   }
 
   private addPart(spec: PartSpec, source: THREE.Mesh) {
@@ -427,8 +476,9 @@ export class AnatomyEngine {
     mesh.visible = part.alpha > 0.003;
     const opaque = part.alpha === 1 && part.ghost === 0 && part.spec.id !== 'skin';
     if (mesh.material.transparent === opaque) {
+      // Same shader either way, only the way it is laid on the picture changes.
       mesh.material.transparent = !opaque;
-      mesh.material.needsUpdate = true;
+      mesh.material.blending = opaque ? THREE.NoBlending : THREE.NormalBlending;
     }
     mesh.material.depthWrite = part.ghost < 0.5 && part.alpha > 0.5;
     mesh.renderOrder = part.spec.id === 'skin' ? 12 : part.ghost > 0.5 ? 10 : 0;
@@ -438,6 +488,7 @@ export class AnatomyEngine {
   private readonly frame = (now: number) => {
     if (this.disposed) return;
     this.timer.update(now);
+    if (this.busy) return;
     if (this.step(Math.min(this.timer.getDelta(), 0.1))) this.draw();
   };
 
@@ -511,6 +562,10 @@ export class AnatomyEngine {
   }
 
   private draw() {
+    // People move slowly; their shadows may follow at every second picture, which halves that work.
+    const shadow = this.renderer.shadowMap;
+    this.odd = !this.odd;
+    shadow.autoUpdate = false; shadow.needsUpdate = this.still || this.odd;
     if (this.lens) {
       const there = this.stage?.presence ?? 0, inside = this.state?.stage?.inside ?? 0;
       this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
@@ -541,8 +596,8 @@ export class AnatomyEngine {
     this.fpsAt = now;
     if (this.fps < 26 && this.pixelRatio > 0.8) {
       this.slowSince ||= now;
-      if (now - this.slowSince > 2500 && this.lens) {
-        this.lens.dispose(); this.lens = null;
+      if (now - this.slowSince > 2500 && this.lens && !this.lens.light) {
+        this.lens.light = true;
         this.slowSince = 0;
       } else if (now - this.slowSince > 2500) {
         this.pixelRatio = Math.max(0.8, this.pixelRatio * 0.8);

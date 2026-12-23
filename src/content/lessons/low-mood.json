@@ -768,6 +768,7 @@
      "start": 8.4,
      "end": 14.2,
      "evidence": [
+      "kohler-2015",
       "who-mhgap-dep"
      ],
      "cue": {
@@ -1912,6 +1913,7 @@
      ],
      "cue": {
       "view": "pair",
+      "overlay": "alone",
       "ease": 5
      },
      "audio": null
@@ -1927,6 +1929,7 @@
      ],
      "cue": {
       "view": "door",
+      "overlay": "emergency",
       "stage": {
        "glow": [
         "door"
@@ -2106,9 +2109,9 @@
     },
     {
      "id": "lo-close-6",
-     "text": "তবু চাকাটা আজ একটু ধীর। আর সাহায্য আছে।",
+     "text": "তবু চাকাটা আজ একটু ধীর। আপনি একা নন, সাহায্য আছে।",
      "start": 22.3,
-     "end": 26.9,
+     "end": 27.9,
      "evidence": [
       "who-depression"
      ],
@@ -2132,7 +2135,7 @@
      "audio": null
     }
    ],
-   "duration": 26.9
+   "duration": 27.9
   }
  ],
  "casting": {
@@ -2247,5 +2250,5 @@
    "note": "দুই ঘরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 289.3
+ "duration": 290.3
 }

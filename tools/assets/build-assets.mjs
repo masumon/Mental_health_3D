@@ -4,7 +4,7 @@
  * Usage: node tools/assets/build-assets.mjs <dir with atlas.json and body-*.bin>
  *
  * Input buffers: github.com/ashemag/human-atlas public/models (BodyParts3D 4.0
- * repacked, CC BY 4.0). Every change made here is listed in docs/ASSET_REGISTER.md.
+ * repacked, CC BY 4.0). Every change made here is listed in docs/assets-and-licences.md.
  * Steps: select meshes -> merge per teaching structure -> weld -> clip skin ->
  * simplify -> bake vertex ambient occlusion -> quantise -> meshopt compress.
  */

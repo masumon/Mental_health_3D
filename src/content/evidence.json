@@ -97,7 +97,7 @@
    "kind": "reference",
    "url": "https://www.apa.org/topics/stress/body",
    "reviewed": "2024-10-21",
-   "supports": "চাপে পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃদস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
+   "supports": "চাপে পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃৎস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
    "limits": "সাধারণ চাপ নিয়ে লেখা, শুধু প্যানিক নিয়ে নয়"
   },
   {
@@ -216,7 +216,7 @@
    "year": "2022",
    "kind": "textbook",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system",
-   "supports": "মেরুদণ্ড থেকে হৃদপিণ্ড, শ্বাসনালি, পাকস্থলী ও অ্যাড্রিনালে সংকেতের পথ; ভেগাস স্নায়ু; ঘাম",
+   "supports": "মেরুদণ্ড থেকে হৃৎপিণ্ড, শ্বাসনালি, পাকস্থলী ও অ্যাড্রিনালে সংকেতের পথ; ভেগাস স্নায়ু; ঘাম",
    "limits": "পাঠ্যবই"
   },
   {
@@ -278,7 +278,7 @@
    "kind": "official",
    "url": "https://dghs.gov.bd/pages/news/6922dc3e933eb65569e0f3c2",
    "supports": "২৪ ঘণ্টা চিকিৎসকের পরামর্শ; কলের খরচ আছে",
-   "limits": "২০২৬ সালের নভেম্বর থেকে ১০ ডিসেম্বর পর্যন্ত সেবা বন্ধ ছিল বলে প্রথম আলো জানিয়েছে; প্রকাশের আগে আবার যাচাই দরকার"
+   "limits": "১২ নভেম্বর ২০২৬ থেকে বন্ধ ছিল, ১০ ডিসেম্বর আবার চালু হয়েছে বলে প্রথম আলো জানিয়েছে। প্রথম আলো কলটি বিনা খরচের বলেছে, অধিদপ্তরের ২০১৬ সালের পাতায় খরচ লেখা; তাই app বলে, খরচ লাগতে পারে। প্রকাশের আগে আবার যাচাই দরকার"
   },
   {
    "id": "kaan-pete-roi",
@@ -816,6 +816,61 @@
    "limits": "পাতার ফোন নম্বরগুলো যুক্তরাজ্যের; এই app-এ শুধু বাংলাদেশের নম্বর আছে"
   },
   {
+   "id": "nhs-diazepam",
+   "org": "NHS",
+   "title": "Common questions about diazepam",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/medicines/diazepam/common-questions-about-diazepam/",
+   "reviewed": "",
+   "supports": "ঘুম বা উদ্বেগের এই ধরনের ওষুধে অভ্যাস হতে পারে; হঠাৎ বন্ধ করলে বিভ্রান্তি বা খিঁচুনি হতে পারে, আস্তে আস্তে কমালে সেই ঝুঁকি কম",
+   "limits": "পাতাটি একটি ওষুধ নিয়ে, সব ঘুমের ওষুধ নিয়ে নয়। app কোনো ওষুধের নাম বা মাত্রা বলে না"
+  },
+  {
+   "id": "nhs-stomach-ache",
+   "org": "NHS",
+   "title": "Stomach ache",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+   "reviewed": "2026-10-20",
+   "supports": "হঠাৎ শুরু হওয়া তীব্র পেটব্যথায় জরুরি সাহায্য; গর্ভাবস্থায় পেটব্যথায় দ্রুত ডাক্তার",
+   "limits": "৯৯৯ নম্বরটি এই পাতা থেকে নয়, বাংলাদেশের সরকারি পাতা থেকে"
+  },
+  {
+   "id": "nhs-palpitations",
+   "org": "NHS",
+   "title": "Heart palpitations",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+   "reviewed": "2026-03-17",
+   "supports": "বুক ধড়ফড়ের কারণ: পরিশ্রম, কম ঘুম, চাপ, ওষুধ, নেশা, রক্তশূন্যতা, থাইরয়েড, গর্ভাবস্থা, হার্টের ছন্দের সমস্যা; না থামলে বা বুকব্যথা, শ্বাসকষ্ট, জ্ঞান হারানোর ভাব থাকলে জরুরি সাহায্য",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "who-suicide",
+   "org": "WHO",
+   "title": "Suicide: questions and answers",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/suicide",
+   "reviewed": "2026-08-31",
+   "supports": "সরাসরি জিজ্ঞেস করলে ঝুঁকি বাড়ে না; তাৎক্ষণিক বিপদে একা না রাখা; ক্ষতির উপায় নাগালের বাইরে রাখা",
+   "limits": "সব দেশের জন্য সাধারণ পরামর্শ"
+  },
+  {
+   "id": "cdc-sleep",
+   "org": "CDC",
+   "title": "Sleep and health: how much sleep students need",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/healthy-schools/sleep/index.html",
+   "reviewed": "2026-09-10",
+   "supports": "১৩ থেকে ১৮ বছর বয়সে দিনে ৮ থেকে ১০ ঘণ্টা ঘুম",
+   "limits": "যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
    "id": "who-depression",
    "org": "World Health Organization",
    "title": "Depressive disorder (depression)",
@@ -886,6 +941,16 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4456260/",
    "supports": "মস্তিষ্কের কোনো একটা জায়গা নয়, মন দেওয়া, নিজেকে নিয়ে ভাবা ও আবেগের কয়েকটি নেটওয়ার্কের যোগাযোগে দলগত গড় পার্থক্য (৫৫৬ জন বিষণ্ন, ৫১৮ জন তুলনার মানুষ)",
    "limits": "দলের গড়, একজনের পরীক্ষা নয়; কারণ না ফল, তা বলে না"
+  },
+  {
+   "id": "kohler-2015",
+   "org": "Neural Plasticity",
+   "title": "Autobiographical Memory Disturbances in Depression: A Novel Therapeutic Target?",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4561987/",
+   "supports": "বিষণ্নতায় কষ্টের স্মৃতি তাড়াতাড়ি ও বেশি মনে পড়ার ঝোঁক অনেক গবেষণায় পাওয়া",
+   "limits": "বর্ণনামূলক পর্যালোচনা; একটি মেটা-বিশ্লেষণ এই ঝোঁককে পুরো সমর্থন করেনি"
   }
  ]
 }

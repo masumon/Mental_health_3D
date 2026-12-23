@@ -35,12 +35,12 @@ const spots = (place: string) => { const text = readFileSync(`src/stage/places/$
 /** Sentences that tell the story or guide the learner, and state no fact. */
 const NO_FACT: Record<string, string[]> = {
   'panic-attack': ['what-5'],
-  'panic-inside': ['in-onset-1', 'in-body-1', 'in-companion-3', 'in-steps-7', 'in-belief-1', 'in-belief-2', 'in-belief-3', 'in-belief-4', 'in-belief-5', 'in-avoid-1', 'in-help-1', 'in-close-3'],
+  'panic-inside': ['in-onset-1', 'in-body-1', 'in-companion-3', 'in-steps-7', 'in-belief-1', 'in-belief-2', 'in-belief-3', 'in-belief-4', 'in-belief-5', 'in-avoid-1'],
   'sleep-paralysis': ['sl-onset-1', 'sl-switch-1', 'sl-outside-3', 'sl-belief-1', 'sl-why-1', 'sl-room-2', 'sl-worse-3', 'sl-close-5'],
-  'nightmares': ['dr-onset-1', 'dr-onset-2', 'dr-onset-3', 'dr-onset-4', 'dr-onset-5', 'dr-wake-3', 'dr-outside-2', 'dr-outside-3', 'dr-belief-1', 'dr-belief-2', 'dr-rewrite-3', 'dr-worse-1', 'dr-worse-4', 'dr-close-1', 'dr-close-3', 'dr-close-5'],
+  'nightmares': ['dr-onset-1', 'dr-onset-2', 'dr-onset-3', 'dr-onset-4', 'dr-onset-5', 'dr-wake-3', 'dr-outside-3', 'dr-belief-1', 'dr-belief-2', 'dr-rewrite-3', 'dr-worse-1', 'dr-worse-4', 'dr-close-1', 'dr-close-3', 'dr-close-5'],
   'low-mood': ['lo-onset-1', 'lo-onset-2', 'lo-onset-3', 'lo-onset-4', 'lo-onset-5', 'lo-onset-6', 'lo-onset-7', 'lo-thoughts-1', 'lo-thoughts-2', 'lo-thoughts-3', 'lo-wheel-1', 'lo-outside-1', 'lo-outside-2', 'lo-outside-3', 'lo-outside-4', 'lo-belief-1', 'lo-belief-2', 'lo-beside-1', 'lo-beside-2', 'lo-beside-3', 'lo-beside-4', 'lo-act-1', 'lo-help-6', 'lo-close-1', 'lo-close-2', 'lo-close-3', 'lo-close-4', 'lo-close-5'],
   'unreality': ['un-onset-1', 'un-radio-1', 'un-radio-2', 'un-outside-1', 'un-outside-3', 'un-belief-1', 'un-belief-2', 'un-close-4'],
-  'tension': ['te-onset-1', 'te-onset-2', 'te-body-4', 'te-night-3', 'te-belief-1', 'te-walk-5', 'te-close-2', 'te-close-4'],
+  'tension': ['te-onset-1', 'te-onset-2', 'te-body-4', 'te-night-3', 'te-belief-1', 'te-walk-5', 'te-close-2'],
 };
 const HARD = ['রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে', 'মানিয়ে নিন'];
 
@@ -138,7 +138,7 @@ describe('help and calm', () => {
       expect(s.urgent, s.id).toBe(text.includes('৯৯৯'));
       expect(VIEWS[s.view], s.id).toBeTruthy();
       expect(existsSync(`public/fallback/${s.still}.webp`), s.id).toBe(true);
-      expect(inside.scenes.some((x) => x.id === s.scene), s.id).toBe(true);
+      expect([inside, tension].find((l) => l.id === ((s as { story?: string }).story ?? 'panic-inside'))!.scenes.some((x) => x.id === s.scene), s.id).toBe(true);
       expect(s.lines.every((l) => l.length <= 90), s.id).toBe(true);
     }
   });

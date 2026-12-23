@@ -1,6 +1,6 @@
 # Clinical review register
 
-Nothing here has been reviewed by a clinician. Only a qualified reviewer may change a status to PASSED, and their name and date must be recorded.
+Nothing here has been reviewed by a clinician. An AI agent has checked the words against their sources, see [self-review](review/self-review.md); that approves nothing. Only a qualified reviewer may change a status to PASSED, and their name and date must be recorded.
 
 | Item | Version | Clinical | Language | Visual | Reviewer | Date |
 |---|---|---|---|---|---|---|
@@ -9,6 +9,7 @@ Nothing here has been reviewed by a clinician. Only a qualified reviewer may cha
 | Rahima's courtyard (`tension`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Nabila's glass wall (`unreality`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Sohel's dawn (`sleep-paralysis`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Tuli's stairs (`nightmares`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Jamila's yard, Imran's room (`low-mood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Where does it hurt | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

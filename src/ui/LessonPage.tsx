@@ -33,7 +33,7 @@ export function LessonPage({ id, from }: { id: string; from?: string }) {
     return () => { live = false; };
   }, [id, attempt]);
 
-  if (error) return <main className="page" tabIndex={-1}><div role="alert"><h1>পাঠটি আনা যায়নি</h1><p>internet সংযোগ দেখে আবার চেষ্টা করুন।</p><button className="btn" onClick={() => setAttempt((n) => n + 1)}>আবার চেষ্টা</button></div></main>;
+  if (error) return <main className="page" tabIndex={-1}><div role="alert"><h1>পাঠটি আনা যায়নি</h1><p>ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p><button className="btn" onClick={() => setAttempt((n) => n + 1)}>আবার চেষ্টা</button></div></main>;
   if (!lesson) return <main className="page" role="status"><p>পাঠ আসছে…</p></main>;
   return <Stage lesson={lesson} from={from} />;
 }
@@ -78,7 +78,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const playing = snap.status === 'playing';
   const place = scene.state.stage?.place;
   const part = selected && !task ? PART.get(selected) : undefined;
-  const caption = base.overlay === 'emergency' || settings.captions === 'on' || (settings.captions === 'auto' && (!snap.voice || snap.muted));
+  const caption = base.overlay !== null || settings.captions === 'on' || (settings.captions === 'auto' && (!snap.voice || snap.muted));
 
   useEffect(() => {
     let raf = 0;
@@ -181,6 +181,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
             ) : (
               <>
                 {base.overlay === 'emergency' && <a className="btn call" href="tel:999"><Icon name="phone" /> ৯৯৯</a>}
+                {base.overlay === 'alone' && <a className="btn call" href="#/help/alone"><Icon name="together" /> এখনই সাহায্য</a>}
                 {state.loop && <ol className="loop" aria-label="ভয়ের চক্র">{LOOP.map((t, i) => <li key={t} aria-current={state.loop === i + 1 ? 'step' : undefined}>{t}</li>)}</ol>}
                 {caption && <p className="caption" data-voice={segment.voice ?? 'narrator'} aria-live="off">{segment.text}</p>}
                 {snap.status === 'paused' && ready && <p className="rest"><span>থেমে থাকাও ঠিক আছে।</span> <a href="#/calm">একটু শান্ত হই</a> <a href="#/">আজ এটুকুই</a></p>}
@@ -244,7 +245,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
       <h1 ref={top} tabIndex={-1}>আজ এটুকুই যথেষ্ট</h1>
       <ul className="cards">{lesson.summary.map((s) => <li key={s.text}><img src={`${import.meta.env.BASE_URL}fallback/${s.still}.webp`} alt="" loading="lazy" /><span>{s.text}</span></li>)}</ul>
       <div className="row"><a className="btn" href="#/help"><Icon name="together" />সাহায্য নিই</a><a className="btn quiet" href="#/calm"><Icon name="leaf" />একটু শান্ত হই</a><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button></div>
-      <a className="lowline" href="#/help/alone">আর বাঁচতে ইচ্ছে করছে না? এখানে ছুঁন</a>
+      <a className="lowline" href="#/help/alone">আর বাঁচতে ইচ্ছে করছে না? এখানে চাপুন</a>
       <details><summary>কতটা বুঝলাম</summary>
         <p className="fine">এটি শুধু শেখার জন্য। এখান থেকে কোনো রোগ মাপা হয় না, উত্তরও কোথাও রাখা হয় না।</p>
         {lesson.checks.map((c) => {
