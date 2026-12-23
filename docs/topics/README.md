@@ -44,6 +44,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
 | [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
 | [T41](T41.md) | মাঝখানে আটকে পড়া মানুষ | 4 | done |
+| [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
 | T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
@@ -53,7 +54,6 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | T45 | সম্পর্ক ভাঙা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T46 | যে মানুষটা সেবা করে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T47 | ছবি দিয়ে ভয় দেখানো: অনলাইন ব্ল্যাকমেইল | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
-| T48 | আবেগের ঝড়: হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T50 | তালাক বা আলাদা হওয়ার পর | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T51 | তোতলানো ও চুপ হয়ে যাওয়া শিশু | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |

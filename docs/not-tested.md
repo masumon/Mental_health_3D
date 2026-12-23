@@ -91,6 +91,7 @@ Then tell the coding agent:
 | 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
 | 2026-12-23 | `caught-between` | read only, not run | its browser suite `caught-between`, sound, a phone; its still pictures. Look at: the new yard `dori`, the shirt between the two cloths and how the rope tightens, the heads of the standing people against the cloths, all five things within reach of a finger on a phone; the anger lines and the two-week line by a psychiatrist |
 | 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
+| 2026-12-23 | `storm-inside` | read only, not run | its browser suite `storm-inside`, sound, a phone; its still pictures; the new yard `jhor`. Look at: the palm and the rain at full strength, that the soot really hides what is behind the glass and clears again, the mat on its way to the fence and back, that the empty yard is quiet and not frightening; the words by a psychiatrist, since the story names no disorder on purpose |
 
 ## Look here first: the screens
 

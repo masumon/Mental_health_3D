@@ -292,6 +292,21 @@
   ]
  },
  {
+  "id": "storm-inside",
+  "title": "হঠাৎ আবেগের ঝড়, তারপর ফাঁকা",
+  "line": "সাব্বিরের উঠানে কালবৈশাখী",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "ji-thoughts-4",
+  "beside": "ji-stay",
+  "group": "mistaken",
+  "feels": [
+   "ছোট কথায় ফেটে পড়ি",
+   "সবাই আমাকে ছেড়ে যায়",
+   "ভেতরটা ফাঁকা লাগে"
+  ]
+ },
+ {
   "id": "men",
   "title": "পুরুষের চাপ",
   "line": "\"কিছু হয়নি\"",
