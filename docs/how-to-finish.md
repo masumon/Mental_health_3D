@@ -114,6 +114,8 @@ The phone's own Bengali voice speaks now. To put in recordings:
 3. Record each line at the calm pace (about 70 words a minute, pauses counted). One file per line id.
 4. Put the files in `public/voice/` and list them in `src/content/voice-pack.json`. The player takes a recording when there is one and the phone's voice when there is not. No lesson changes.
 
+Voices made free on the PC, the four the owner chose, are job ৯খ of [the PC agent's work list](pc-agent-work-list.md#৯খ-মানুষের-মতো-কণ্ঠ-বানানো); point 1 holds for them too.
+
 ## 6. People and places that look less real than they should
 
 Nobody holds this now. The guides for it are [visual direction](visual-direction.md), [3D technology](3d-technology.md) and [the look of each scene](scene-look/README.md); the order to do it in, true child bodies first, is jobs 3, 4, 6 and 7 of [the PC agent's work list](pc-agent-work-list.md). The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.

@@ -1,5 +1,5 @@
 {
-  "note": "Who speaks with which voice, and how. Who says a line, and whether that is a woman, a man or a child, comes from speakers.json (npm run sheets). People not named here take the voices under anyone. The first voice that is not already telling the story is used. Chosen by measured pitch and clear words, not by ear: listen and change.",
+  "note": "Who speaks with which voice, and how. Who says a line, and whether that is a woman, a man or a child, comes from speakers.json (npm run sheets). People not named here take the voices under anyone. The first voice that is not already telling the story is used. Nina, Omar, girl and boy are the owner's choice, by ear. The others were chosen by measured pitch and clear words: listen and change.",
   "cleared": false,
   "cleared_note": "Stays false until docs/assets-and-licences.md says in writing whose voices these are, that they agreed, and that the owner has accepted it. make.py will not put sound into the app before that.",
   "narrator": {
@@ -19,7 +19,7 @@
     "tuli": ["aliya", "sofia"],
     "mitu": ["sofia", "aliya"],
     "moyna": ["aliya", "sofia"],
-    "tuni": ["sofia"],
+    "tuni": ["girl"],
     "dadi": ["maya"],
     "khala": ["maya"],
     "karim": ["bob", "sam"],
@@ -30,7 +30,7 @@
     "rafi": ["jon", "sam"],
     "rakib": ["omar", "jon"],
     "arif": ["sam", "jon"],
-    "tutul": ["sofia"],
+    "tutul": ["boy"],
     "meem": ["sofia", "aliya"],
     "nusrat": ["aliya", "sofia"],
     "jui": ["aliya", "sofia"],
@@ -60,8 +60,8 @@
   "anyone": {
     "woman": ["sofia", "aliya", "maya", "nina"],
     "man": ["jon", "sam", "bob", "omar"],
-    "girl": ["sofia"],
-    "boy": ["sofia"]
+    "girl": ["girl"],
+    "boy": ["boy"]
   },
   "tones": {
     "guide": {
@@ -107,10 +107,81 @@
       "for": "people talking to each other"
     },
     "child": {
-      "style": "bright and happy",
-      "temp": 0.5,
+      "style": "bright and happy, slowly",
+      "temp": 0.6,
       "tail": 0.25,
-      "for": "a child speaking. The model has no child; this is its highest grown voice, lightly read"
+      "for": "a child speaking; the style comes from children and child_lines below"
     }
+  },
+  "children_note": "A child's voice is made from a grown reader of the model and then made smaller (child.py). No child was recorded. These numbers are the ones the owner heard and chose on 2026-12-23: Tuni for girls, Tutul for boys.",
+  "children": {
+    "girl": {
+      "from": "sofia",
+      "size": 1.15,
+      "temp": 0.6,
+      "styles": {
+        "curious": "shy and curious, light and high, slowly",
+        "hurt": "a small child, a little afraid, soft and high, slowly",
+        "sad": "a small child, sad and quiet, slowly",
+        "excited": "bright and happy, surprised",
+        "happy": "bright and happy, slowly"
+      }
+    },
+    "boy": {
+      "from": "jon",
+      "formants": 1.2,
+      "duration": 1.06,
+      "search": [75, 400],
+      "pitch": { "curious": 226, "hurt": 228, "sad": 210, "excited": 236, "happy": 230 },
+      "temp": 0.6,
+      "styles": {
+        "curious": "a young boy, curious, light and high, very slowly, high voice",
+        "hurt": "a young boy, a little hurt, light, very slowly, high voice",
+        "sad": "a young boy, sad and quiet, very slowly, high voice",
+        "excited": "a young boy, excited and happy, very slowly, high voice",
+        "happy": "a young boy, playful and happy, very slowly, high voice"
+      }
+    }
+  },
+  "child_lines_note": "The mood of each line a child says or thinks. A new line without one is read as curious, and `make.py list` names it.",
+  "child_lines": {
+    "tl-child-2": "hurt",
+    "an-home-4": "sad",
+    "an-close-2": "hurt",
+    "au-onset-2": "curious",
+    "au-full-2": "hurt",
+    "au-close-3": "excited",
+    "cw-thoughts-2": "curious",
+    "cw-outside-2": "sad",
+    "cw-belief-3": "sad",
+    "cf-onset-3": "curious",
+    "cf-cloud-2": "hurt",
+    "cf-cloud-3": "sad",
+    "cf-torch-5": "excited",
+    "cf-gate-2": "curious",
+    "cf-gate-3": "hurt",
+    "cf-wet-2": "sad",
+    "cf-close-3": "happy",
+    "om-morning-3": "curious",
+    "om-close-6": "happy",
+    "qc-onset-2": "happy",
+    "qc-onset-6": "sad",
+    "qc-door-3": "hurt",
+    "qc-door-4": "curious",
+    "qc-boy-5": "excited",
+    "qc-boy-6": "sad",
+    "qc-belief-4": "sad",
+    "qc-wait-3": "curious",
+    "qc-close-3": "happy",
+    "qc-close-4": "curious",
+    "rc-child-4": "sad",
+    "lt-onset-2": "curious",
+    "lt-onset-3": "sad",
+    "lt-marks-3": "hurt",
+    "lt-school-2": "sad",
+    "lt-school-4": "happy",
+    "lt-close-5": "excited",
+    "tw-child-4": "hurt",
+    "wl-child-1": "curious"
   }
 }

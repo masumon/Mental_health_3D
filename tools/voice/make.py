@@ -2,7 +2,7 @@
 
   python tools/voice/make.py get                      fetch the model once (about 1.7 GB)
   python tools/voice/make.py list                     what there is to say, by voice and tone
-  python tools/voice/make.py try --voice nina         a few lines to listen to first
+  python tools/voice/make.py try --voice nina         a few lines to listen to first; girl and boy are the children
   python tools/voice/make.py make [--only low-mood]   speak every line; stop it any time, it goes on where it was
   python tools/voice/make.py redo lo-outside-3 ...    other takes of lines you did not like
   python tools/voice/make.py pack                     put the finished files into the app (only when cleared)
@@ -98,6 +98,15 @@ def for_the_ear(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def reading(id_, voice, tone):
+    """How a line is read: the model's voice, the style, how free, and for a child what makes the voice small."""
+    t, child = CAST["tones"][tone], CAST["children"].get(voice)
+    if not child:
+        return voice, t["style"], t["temp"], None, None
+    mood = CAST["child_lines"].get(id_, "curious")
+    return child["from"], child["styles"][mood], child["temp"], child, mood
+
+
 # ---- speaking, choosing, saving ------------------------------------------------------------------------
 
 def score(x, raw, sr, text):
@@ -126,6 +135,7 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
     import numpy as np
     import soundfile as sf
     import polish
+    from child import shape
     from libra import Libra
     if not (MODEL / "talker.onnx").exists():
         sys.exit("The model is not here yet: python tools/voice/make.py get")
@@ -138,15 +148,19 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
         except ValueError as e:
             print(f"SKIPPED {id_}: {e}")
             continue
-        key = hashlib.sha256(json.dumps([said, voice, t["style"], t["temp"], t["tail"]], ensure_ascii=False).encode()).hexdigest()[:16]
+        reader, style, temp, child, mood = reading(id_, voice, tone)
+        what = [said, reader, style, temp, t["tail"]] + ([child, mood] if child else [])
+        key = hashlib.sha256(json.dumps(what, ensure_ascii=False).encode()).hexdigest()[:16]
         file = out / group / f"{id_}.mp3"
         if not again and done.get(id_, {}).get("key") == key and file.exists():
             continue
         best = None
         for seed in range(first_seed, first_seed + takes):
-            raw = tts.say(said, voice, t["style"], seed, t["temp"])
+            raw = tts.say(said, reader, style, seed, temp)
             if raw is None:
                 continue
+            if child:
+                raw = shape(raw, tts.rate, child, mood)
             x = polish.clean(raw, tts.rate)
             bad, about = score(x, raw, tts.rate, said)
             if ears:
@@ -162,7 +176,7 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
         file.parent.mkdir(parents=True, exist_ok=True)
         # 24 kHz mono at 48 kbit/s: about 0.36 MB a minute.
         sf.write(file, x, tts.rate, format="MP3", bitrate_mode="CONSTANT", compression_level=MP3_48)
-        done[id_] = dict(key=key, group=group, text=text, said=said, voice=voice, tone=tone, seed=seed, bad=round(bad, 2), length=round(len(x) / tts.rate, 2), **about)
+        done[id_] = dict(key=key, group=group, text=text, said=said, voice=voice, tone=tone, mood=mood, seed=seed, bad=round(bad, 2), length=round(len(x) / tts.rate, 2), **about)
         log.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{k}/{len(todo)} {id_} {voice} {tone} take {seed} {about['seconds']} s")
     return done
@@ -225,7 +239,7 @@ def main():
     p.add_argument("do", choices=["get", "list", "try", "make", "redo", "pack"])
     p.add_argument("ids", nargs="*", help="for redo: ids of lines")
     p.add_argument("--only", nargs="*", help="lessons, or calm, help, body")
-    p.add_argument("--voice", help="for try: another voice")
+    p.add_argument("--voice", help="for try: another voice, or girl, boy")
     p.add_argument("--takes", type=int, default=4)
     p.add_argument("--seed", type=int, default=0, help="for redo: first take number, a new one gives new takes")
     p.add_argument("--check", action="store_true", help="also let a speech recogniser compare the takes")
@@ -246,13 +260,17 @@ def main():
                 for_the_ear(x[2])
             except ValueError as e:
                 print(f"{x[1]}: {e}")
+            if x[3] in CAST["children"] and x[1] not in CAST["child_lines"]:
+                print(f"{x[1]}: a child says this; give it a mood under child_lines in cast.json")
         for (v, t), n in sorted(count.items()):
             print(f"{v:6} {t:8} {n}")
         print(f"{len(all_)} lines, {sum(len(x[2]) for x in all_)} letters")
         return
     ears = listener() if a.check else None
     if a.do == "try":
-        some = [x for x in all_ if x[1] in ("calm-1-b", "calm-2-a", "calm-2-b", "help-danger-1", "help-alone-1", "help-alone-2", "breath-out")]
+        grown = ("calm-1-b", "calm-2-a", "calm-2-b", "help-danger-1", "help-alone-1", "help-alone-2", "breath-out")
+        kids = ("cf-onset-3", "cf-cloud-2", "cf-close-3", "om-morning-3", "an-home-4", "om-close-6")  # Tuni, then Tutul
+        some = [x for x in all_ if x[1] in kids and a.voice in (None, x[3]) or x[1] in grown and a.voice not in CAST["children"]]
         speak([(g, i, t, a.voice or v, k) for g, i, t, v, k in some], a.takes, OUT / "try" / (a.voice or "cast"), ears=ears)
     elif a.do == "redo":
         log = OUT / "takes" / "lines.json"

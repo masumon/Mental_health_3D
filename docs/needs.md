@@ -117,6 +117,16 @@ Skill: [polish-scene](../.agents/skills/polish-scene/SKILL.md), নতুন জ
 
 ফোনের নিজের TalkBack, বড় অক্ষর, আর তিনজন মানুষ। PC-তে পর্দা পড়ার জন্য চাইলে [NVDA](https://www.nvaccess.org/download/) (শূন্য খরচ, GPL)।
 
+### কাজ ৯খ: মানুষের মতো কণ্ঠ বানানো
+
+| জিনিস | কেন | খরচ | কীভাবে | আছে কি না |
+|---|---|---|---|---|
+| [Python](https://www.python.org/downloads/) ৩.১০ বা বেশি | কণ্ঠ বানানোর script চলে | শূন্য | site থেকে, "Add to PATH" টিক দিয়ে | `python --version` |
+| `tools/voice/requirements.txt`-এর সাতটা package | কণ্ঠ, পরিষ্কার করা, ছেলেশিশুর গলা (`praat-parselmouth`) | শূন্য | `.venv-voice` বানিয়ে তার ভেতরে `pip install -r tools/voice/requirements.txt` | `python -c "import onnxruntime, parselmouth"` |
+| Libra-TTS model, প্রায় ১.৭ GB | কণ্ঠ এটাই | শূন্য, account লাগে না | `python tools/voice/make.py get` | `voice-build/model` folder |
+
+Graphics card লাগে না। ৮ GB memory। ধাপ, নিয়ম আর কেন এখনো অ্যাপে বসানো যাবে না: [voice-making](voice-making.md)।
+
 ### কাজ ১০: যা এখনো বাদ আছে
 
 শুধু internet আর উৎস খুলে পড়া। Skill: [make-story](../.agents/skills/make-story/SKILL.md)
@@ -128,9 +138,6 @@ Skill: [polish-scene](../.agents/skills/polish-scene/SKILL.md), নতুন জ
 | [Python](https://www.python.org/downloads/) ৩.১০ বা বেশি | পর্যালোচনার Word ফাইল | শূন্য | site থেকে, "Add to PATH" টিক দিয়ে | `python --version` |
 | `python-docx`, `pillow` | ঐ ফাইল লেখে | শূন্য | `python -m pip install python-docx pillow` | `python -c "import docx, PIL"` |
 
-### কণ্ঠ বানানো
-
-আলাদা পাতা, আলাদা শর্ত: [voice-making](voice-making.md)।
 
 ## VS Code extension
 

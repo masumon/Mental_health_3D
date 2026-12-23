@@ -60,7 +60,8 @@ Then tell the coding agent "নির্দেশনা পড়ুন": it sta
 ## Not heard
 
 - [ ] The voice, its pace, and words said wrongly
-- [ ] `tools/voice` over the app's own lines, on Windows, and `pack` into the app; the character voices were chosen by measures, not by ear
+- [ ] `tools/voice` over the app's own lines, on Windows, and `pack` into the app; the voices of grown people other than Nina and Omar were chosen by measures, not by ear
+- [ ] The children's 38 lines (`girl`, `boy`): three were made here as a check, not heard; the owner heard five of Tuni's and five of Tutul's as samples; each line's mood was chosen by an agent
 - [ ] Every sound and the music
 
 ## Not measured
