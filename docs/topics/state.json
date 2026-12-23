@@ -41,7 +41,7 @@
   "T38": {"state": "building", "branch": "a story/ branch", "name": "অটিজম: অন্যভাবে দেখা একটা মন"},
   "T39": {"state": "building", "branch": "a story/ branch", "name": "মন বসে না, স্থির থাকা যায় না (ADHD)"},
   "T40": {"state": "building", "branch": "a story/ branch", "name": "খাওয়া আর শরীর নিয়ে কষ্ট"},
-  "T41": {"state": "building", "branch": "story/caught-between", "name": "মাঝখানে আটকে পড়া মানুষ: স্ত্রী, মা-বাবা ও ভাই-বোনের মাঝে একজন পুরুষ"},
+  "T41": {"state": "done", "in_app": ["caught-between"]},
   "T42": {"state": "building", "branch": "story/men-abuse", "name": "ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন"},
   "T43": {"state": "building", "branch": "`story/epilepsy`: code written, not run yet", "in_app": ["epilepsy"], "name": "মৃগী: খিঁচুনি জিনের আছর নয়"},
   "T44": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "শিখতে দেরি, কথা দেরিতে ফোটে"},

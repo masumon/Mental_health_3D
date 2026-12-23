@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0",
+  "note": "The card a person can hold up to someone at home when saying it is hard. Nothing chosen here is stored or sent. A story whose lesson file is marked sensitive must stand in 'never', because the person at home may be the danger. 'child-fear' stands there because its sentences are about a child, not said by the person who holds the phone. REVIEW REQUIRED.",
+  "never": ["control-at-home", "before-marriage", "child-fear", "first-year", "coming-back", "gambling"],
+  "pick": "কোনটা আপনার সঙ্গে মেলে?",
+  "warn": "যাকে বিশ্বাস করেন, শুধু তাকেই দেখান।",
+  "say": "আমার মনে একটা কষ্ট হচ্ছে। মুখে বলা কঠিন, তাই এটা দেখাচ্ছি।",
+  "real": "এটা ঢং নয়। চোখে দেখা যায় না, কিন্তু কষ্টটা সত্যি।",
+  "askTitle": "আপনি যা করতে পারেন",
+  "asks": [
+    { "icon": "together", "text": "আমার পাশে একটু বসুন।", "evidence": ["mindwell-helper"] },
+    { "icon": "talk", "text": "শেষ পর্যন্ত শুনুন। এখনই উপদেশ নয়।", "evidence": ["nhs-helping-others", "rcpsych-depression"] },
+    { "icon": "heart", "text": "জিজ্ঞেস করুন, কী করলে একটু ভালো লাগবে।", "evidence": ["mind-panic-help"] },
+    { "icon": "doctor", "text": "দরকার হলে আমার সঙ্গে ডাক্তারের কাছে চলুন।", "evidence": ["nhs-helping-others"] }
+  ],
+  "danger": { "text": "আমি মরে যাওয়ার কথা বললে আমাকে একা রাখবেন না।", "link": "তখন কী করবেন", "evidence": ["nhs-suicidal-thoughts", "who-suicide"] },
+  "poster": {
+    "title": "কারও মন ভেঙে গেলে",
+    "steps": [
+      { "icon": "together", "text": "পাশে বসুন।" },
+      { "icon": "talk", "text": "শেষ পর্যন্ত শুনুন। দোষ দেবেন না।" },
+      { "icon": "heart", "text": "জিজ্ঞেস করুন, কী করলে একটু ভালো লাগবে।" },
+      { "icon": "doctor", "text": "দরকার হলে সঙ্গে ডাক্তারের কাছে যান।" }
+    ],
+    "danger": "কেউ মরে যাওয়ার কথা বললে তাকে একা রাখবেন না।"
+  },
+  "not": "এটা রোগনির্ণয় নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।"
+}

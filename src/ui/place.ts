@@ -1,3 +1,5 @@
+import { getSettings } from './settings';
+
 /** Where the person stopped, so nothing has to be sought again. On this device only, and never for a sensitive lesson. */
 const KEY = 'mind3d.place.v1';
 export interface Place { lesson: string; scene: string }
@@ -8,5 +10,5 @@ export function getPlace(): Place | null {
   } catch { return null; }
 }
 export function keepPlace(p: Place | null) {
-  try { if (p) localStorage.setItem(KEY, JSON.stringify(p)); else localStorage.removeItem(KEY); } catch { /* private mode */ }
+  try { if (p && getSettings().keep) localStorage.setItem(KEY, JSON.stringify(p)); else localStorage.removeItem(KEY); } catch { /* private mode */ }
 }
