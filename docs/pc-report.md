@@ -1,0 +1,29 @@
+# What the PC ran, and what waits for it
+
+The meeting place of the cloud agent and the PC agent ([cloud-agent.md](cloud-agent.md)). Newest on top. No personal details: anyone can read this repository.
+
+## Waiting for the PC
+
+The cloud agent adds a line here for each thing to run; the PC agent moves it to its results when done.
+
+- [ ] After the next push: `npm run build`, then `sh tools/e2e-each.sh after-divorce child-away hurt-at-home voice ways body two-mirrors`
+- [ ] `npm run stills` (all): the shader fix of 4d2dae9f changes every scene with the light beam; then `python tools/review/changed.py <copy of the old stills>` and look at the changed ones
+- [ ] Gradle: `cd android`, `.\gradlew.bat assembleDebug`, alone, with nothing else running
+
+## For the owner
+
+- GitHub Actions stays off until the card on the account passes its check (Settings → Billing → Payment information). The plan is Free and nothing is owed. The owner will look later.
+
+## PC results
+
+### 2026-12-24 · Windows 11, Chrome 158 · `feature/work` at 6b3ca8ab
+
+How: one suite at a time, `sh tools/e2e-each.sh <names>`; each log in `test-results/e2e/<name>.txt` (not committed).
+
+- **Passed (68):** every suite except those below.
+- **Fixed on the PC this round:** the player stood still after a question when another step was chosen (7f48ff3f); things to touch fell off a phone screen (cb0a94e3, 6c83243f); the madrasa hostel logged an `add()` error (4aedff80); four tests looked for old words (6b3ca8ab).
+- **Still failing:**
+  - `two-mirrors`: `kapor can be reached at {"x":-2.8,"y":202.5}, the panel starts at 498.5`
+  - `hurt-at-home`: `waiting for getByRole('heading', { name: 'নিজের মাপে' })` after a deep link to `hm-close`
+  - `voice`: `page.waitForFunction: Timeout 20000ms exceeded` at `run.mjs:132` (`window.said.length > 0`)
+- **Not yet rerun after the fixes:** `after-divorce`, `child-away`, `ways`, `body`

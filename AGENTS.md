@@ -2,6 +2,8 @@
 
 For any coding agent, and any person, who opens this repository. Read this page, then the two or three pages it names for your task. If something here disagrees with the code, the code is right: fix this page in the same change.
 
+**The work is split in two (24 December 2026).** A cloud agent (Claude Code on the web) writes code, stories and docs and pushes to `feature/work`; the agent on the owner's PC only pulls, runs the browser suites, stills, build and APK, and writes the results. If you are the cloud agent, read **[docs/cloud-agent.md](docs/cloud-agent.md)** next. Both meet in [docs/pc-report.md](docs/pc-report.md).
+
 **Everything on one page, in Bengali: [docs/start-bn.md](docs/start-bn.md)**: the main need, what is written, what is left and in which order, the technology for each job, how to run and build, what to do when something fails.
 
 ## When the owner says "নির্দেশনা পড়ুন"
@@ -204,7 +206,7 @@ The APK on Windows: `npm run build`, then `cd android`, then `.\gradlew.bat asse
 | `docs` | every guide; `.agents/skills` the short ones for repeated work |
 | `android` | the app shell |
 
-**Who is changing what now.** Nobody else: all finished work is on `main`. The voice (`docs/voice-making.md`, `tools/voice`) is job 9খ of the work list.
+**Who is changing what now.** Two branches only: `main` holds what the PC has tested; `feature/work` is where every change goes first. The cloud agent changes code and docs there ([cloud-agent](docs/cloud-agent.md)); the PC agent tests it and reports in [pc-report](docs/pc-report.md). The voice (`docs/voice-making.md`, `tools/voice`) is job 9খ of the work list.
 
 More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 
