@@ -1,0 +1,2067 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "epilepsy",
+ "version": "0.1.0",
+ "title": "মৃগী: খিঁচুনি জিনের আছর নয়",
+ "subtitle": "টিফিনের মাঠে সজীব",
+ "audience": "যার খিঁচুনি হয়, আর যে সামনে দাঁড়িয়ে ভয় পায়",
+ "ages": [
+  "child",
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এক কিশোর মাঠে পড়ে যায়। খিঁচুনি দেখানো হয় না, শুধু বলা হয়। সে শান্ত হয়ে শুয়ে থাকে। সজীব বানানো চরিত্র।",
+ "objectives": [
+  "খিঁচুনির সময় মাথার ভেতরে কী হয়",
+  "পাশে থাকলে কী করবেন, কী করবেন না",
+  "কখন এখনই ৯৯৯, আর কোন ডাক্তার"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি রোগ ধরে না, ওষুধও বলে না। চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে।",
+ "scenes": [
+  {
+   "id": "ep-onset",
+   "title": "কয়েক সেকেন্ড নেই",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "down",
+      "mate",
+      "teacher",
+      "by",
+      "boy",
+      "girl"
+     ],
+     "poses": {
+      "hero": "awake",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-onset-1",
+     "text": "টিফিনের ঘণ্টা পড়েছে। সজীব আর মনি গাছতলায়।",
+     "start": 0,
+     "end": 5,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-onset-2",
+     "text": "কাল রাতে পড়তে পড়তে ঘুম হয়েছে কম।",
+     "start": 5,
+     "end": 9.3,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-onset-3",
+     "text": "হঠাৎ সজীবের চোখ শূন্যে আটকে গেল।",
+     "start": 9.3,
+     "end": 13.3,
+     "evidence": [
+      "nidirect-epilepsy"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0.5,
+       "poses": {
+        "hero": "absent"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-onset-4",
+     "text": "এই সজীব! শুনছিস?",
+     "start": 13.3,
+     "end": 16.3,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ep-onset-5",
+     "text": "কী হলো? মাঝখানটা তো মনে নেই।",
+     "start": 16.3,
+     "end": 19.9,
+     "evidence": [
+      "epilepsy-action"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0,
+       "thoughts": [
+        "কী হলো?"
+       ],
+       "poses": {
+        "hero": "awake"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ep-onset-6",
+     "text": "স্যার ভাবেন, ও পড়ায় মন দেয় না।",
+     "start": 19.9,
+     "end": 24,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "hold"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 24
+  },
+  {
+   "id": "ep-fall",
+   "title": "মনির চোখে",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "down",
+      "mate",
+      "teacher",
+      "by",
+      "boy",
+      "girl"
+     ],
+     "stretch": 0.6,
+     "poses": {
+      "hero": "strange",
+      "near": "notice"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-fall-1",
+     "text": "অদ্ভুত একটা অনুভূতি। তারপর আর কিছু মনে নেই।",
+     "start": 0,
+     "end": 5,
+     "evidence": [
+      "epilepsy-action"
+     ],
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ep-fall-2",
+     "text": "মনি দেখল, সজীব মাটিতে পড়ে গেছে।",
+     "start": 5,
+     "end": 9,
+     "evidence": [],
+     "cue": {
+      "view": "mate",
+      "stage": {
+       "away": [
+        "hero",
+        "near",
+        "teacher",
+        "by"
+       ],
+       "stretch": 1,
+       "glow": [
+        "wave"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-fall-3",
+     "text": "শরীর শক্ত হয়ে ঝাঁকি খাচ্ছে। ডাকলে সাড়া নেই।",
+     "start": 9,
+     "end": 14.2,
+     "evidence": [
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "hers"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-fall-4",
+     "text": "ও কি মরে যাচ্ছে?",
+     "start": 14.2,
+     "end": 17.2,
+     "evidence": [],
+     "cue": {
+      "view": "mate",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      }
+     },
+     "voice": "companion",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "ep-fall-5",
+     "text": "দেখতে ভয় লাগে। তবু বেশির ভাগ খিঁচুনি কয়েক মিনিটে নিজেই থামে।",
+     "start": 17.2,
+     "end": 23.9,
+     "evidence": [
+      "cdc-seizure-aid",
+      "epilepsy-action"
+     ],
+     "cue": {
+      "view": "down",
+      "ease": 4
+     },
+     "audio": null
+    }
+   ],
+   "note": "এখানে খিঁচুনি দেখানো হয় না। মাটিতে ছড়ানো আলোই ঝড়টার ছবি।",
+   "duration": 23.9
+  },
+  {
+   "id": "ep-brain",
+   "title": "মাথার ভেতরের ঝড়",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "down",
+      "mate",
+      "teacher",
+      "by",
+      "boy",
+      "girl"
+     ],
+     "poses": {
+      "hero": "awake"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-brain-1",
+     "text": "মস্তিষ্কের কোষ সারাক্ষণ ছোট ছোট সংকেত পাঠায়, নিয়ম মেনে।",
+     "start": 0,
+     "end": 6.3,
+     "evidence": [
+      "nidirect-epilepsy"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-brain-2",
+     "text": "হঠাৎ একদল কোষ একসঙ্গে বেশি সংকেত ছাড়ে। যেন ঝড়।",
+     "start": 6.3,
+     "end": 11.8,
+     "evidence": [
+      "who-epilepsy",
+      "epilepsy-action"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "highlight": [
+       "temporal",
+       "motor-sensory"
+      ],
+      "paths": [
+       "threat-network"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-brain-3",
+     "text": "এই অংশ শরীর নাড়ায়। ঝড় এখানে এলে শরীর ঝাঁকি খায়।",
+     "start": 11.8,
+     "end": 17.5,
+     "evidence": [
+      "ninds-brain",
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "highlight": [
+       "motor-sensory"
+      ],
+      "labels": [
+       "motor-sensory"
+      ],
+      "paths": [
+       "motor"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-brain-4",
+     "text": "ঝড় ছোট হলে শুধু একটা অংশও কাঁপতে পারে।",
+     "start": 17.5,
+     "end": 22.1,
+     "evidence": [
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "ghost",
+       "thalamus": "ghost",
+       "hippocampus": "ghost",
+       "amygdala": "ghost",
+       "hypothalamus": "ghost",
+       "pituitary": "ghost",
+       "cingulate": "ghost",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "highlight": [
+       "motor-sensory"
+      ],
+      "paths": [],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-brain-5",
+     "text": "তারপর ঝড় থামে। ঘুম পায়, সব এলোমেলো লাগে।",
+     "start": 22.1,
+     "end": 27,
+     "evidence": [
+      "epilepsy-action"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "tired"
+       }
+      },
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "note": "সরল করা ছবি। ঝড় একটা উপমা। কোথায় শুরু, কত দূর ছড়ায়, তা একেকজনের একেক রকম।",
+   "duration": 27
+  },
+  {
+   "id": "ep-aid",
+   "title": "যিনি জানেন",
+   "beat": "steps",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "crowd",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "hero",
+      "near"
+     ],
+     "stretch": 0.9,
+     "glow": [
+      "wave"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-aid-1",
+     "text": "ভিড় জমে গেল। রুবি আপা হাঁটু গেড়ে বসলেন।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "ep-aid-2",
+     "text": "তাঁরও বুক কাঁপছে। তবু গলা শান্ত।",
+     "start": 4.8,
+     "end": 8.8,
+     "evidence": [
+      "cdc-seizure-aid"
+     ],
+     "cue": {
+      "view": "teacher"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-aid-3",
+     "text": "চেপে ধরবেন না। মুখে কিছু দেবেন না।",
+     "start": 8.8,
+     "end": 13,
+     "evidence": [
+      "nhs-seizure",
+      "cdc-seizure-aid"
+     ],
+     "cue": {
+      "view": "down"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "রুবি আপার সঙ্গে হাত লাগান। একে একে ছুঁয়ে দিন।",
+    "note": "ওষুধ লাগে না, যন্ত্রও লাগে না।",
+    "done": "সজীব নিরাপদ। ঝড়টা নিজেই থামছে।",
+    "cue": {
+     "view": "touch",
+     "physiology": {
+      "heartRate": 72,
+      "breathRate": 13,
+      "breathDepth": 0.45,
+      "tension": 0
+     },
+     "stage": {
+      "away": [
+       "hero",
+       "near",
+       "by",
+       "boy",
+       "girl"
+      ],
+      "stretch": 0,
+      "glow": [],
+      "poses": {
+       "teacher": "kneelCalm",
+       "mate": "standing"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.9
+    },
+    "spots": [
+     {
+      "mark": "bag",
+      "name": "শক্ত বইয়ের ব্যাগ",
+      "reply": "সরে গেল। এখন মাথা ঠুকবে না।",
+      "evidence": [
+       "cdc-seizure-aid"
+      ],
+      "cue": {
+       "view": "down"
+      }
+     },
+     {
+      "mark": "cloth",
+      "name": "ভাঁজ করা ওড়না",
+      "reply": "মাথার নিচে নরম কিছু। এটুকুই অনেক।",
+      "evidence": [
+       "nhs-seizure",
+       "cdc-seizure-aid"
+      ],
+      "cue": {
+       "view": "side"
+      }
+     },
+     {
+      "mark": "clock",
+      "name": "আপার হাতঘড়ি",
+      "reply": "সময় দেখা শুরু। পাঁচ মিনিট পেরোলে ৯৯৯।",
+      "evidence": [
+       "nhs-seizure",
+       "cdc-seizure-aid"
+      ],
+      "cue": {
+       "view": "teacher"
+      }
+     },
+     {
+      "mark": "crowd",
+      "name": "ভিড়",
+      "reply": "সবাই সরে দাঁড়াল। কেউ ভিডিও করছে না।",
+      "evidence": [
+       "cdc-seizure-aid"
+      ],
+      "cue": {
+       "view": "crowd"
+      }
+     }
+    ]
+   },
+   "duration": 13
+  },
+  {
+   "id": "ep-turn",
+   "title": "ঝাঁকি থামলে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "down",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "hero",
+      "near",
+      "by",
+      "boy",
+      "girl"
+     ],
+     "stretch": 0,
+     "poses": {
+      "down": "side",
+      "teacher": "kneelCalm",
+      "mate": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-turn-1",
+     "text": "থামলে আস্তে এক পাশে কাত করুন। গলার বোতাম ঢিলে।",
+     "start": 0,
+     "end": 5.3,
+     "evidence": [
+      "nhs-seizure",
+      "cdc-seizure-aid"
+     ],
+     "audio": null
+    },
+    {
+     "id": "ep-turn-2",
+     "text": "পুরো জ্ঞান না ফেরা পর্যন্ত পানিও নয়। পাশে থাকুন।",
+     "start": 5.3,
+     "end": 10.9,
+     "evidence": [
+      "nhs-seizure",
+      "cdc-seizure-aid"
+     ],
+     "cue": {
+      "view": "side"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-turn-3",
+     "text": "জীবনে প্রথমবার, পাঁচ মিনিটের বেশি, বা পরপর হলে এখনই ৯৯৯।",
+     "start": 10.9,
+     "end": 17.1,
+     "evidence": [
+      "nhs-seizure",
+      "cdc-seizure-aid",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "touch",
+      "overlay": "emergency",
+      "stage": {
+       "glow": [
+        "clock"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-turn-4",
+     "text": "জ্ঞান না ফিরলে, শ্বাসকষ্ট বা বড় চোট হলেও ৯৯৯।",
+     "start": 17.1,
+     "end": 22.4,
+     "evidence": [
+      "nhs-seizure",
+      "cdc-seizure-aid",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "down",
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-turn-5",
+     "text": "পানিতে হলে, গর্ভবতী বা ডায়াবেটিসের রোগীর হলেও দেরি নয়।",
+     "start": 22.4,
+     "end": 28.6,
+     "evidence": [
+      "cdc-seizure-aid",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "touch",
+      "overlay": "emergency"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 28.6
+  },
+  {
+   "id": "ep-belief",
+   "title": "করিম চাচার জুতা",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "by",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "hero",
+      "near",
+      "boy",
+      "girl"
+     ],
+     "stretch": 0.7,
+     "glow": [
+      "wave"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-belief-1",
+     "text": "জিনে ধরেছে! জুতাটা নাকে ধরো!",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "ep-belief-2",
+     "text": "চাচা ওকে ভালোবাসেন বলেই ছুটে এসেছেন।",
+     "start": 3.6,
+     "end": 8,
+     "evidence": [],
+     "cue": {
+      "view": "crowd"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-belief-3",
+     "text": "চট্টগ্রামের এক হাসপাতালে দশ স্বজনের প্রায় ছয়জনও চামড়া শুঁকানোর কথাই বলেছিলেন।",
+     "start": 8,
+     "end": 16.4,
+     "evidence": [
+      "ctg-seizure-attendants"
+     ],
+     "cue": {
+      "view": "sandal",
+      "stage": {
+       "glow": [
+        "sandal"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-belief-4",
+     "text": "জুতার গন্ধে ঝড় থামে না। চামচে দাঁত বা চোয়ালে চোট লাগে।",
+     "start": 16.4,
+     "end": 22.6,
+     "evidence": [
+      "cdc-seizure-aid",
+      "ctg-seizure-attendants"
+     ],
+     "cue": {
+      "view": "sandal"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-belief-5",
+     "text": "মৃগী ছোঁয়াচে নয়। ছুঁয়ে সাহায্য করা যায়।",
+     "start": 22.6,
+     "end": 27.6,
+     "evidence": [
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "down",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "করিম চাচাকে কী বললে ভালো হয়?",
+    "cue": {
+     "view": "by"
+    },
+    "options": [
+     {
+      "text": "আপনি কিছু বোঝেন না, সরেন!",
+      "fits": false,
+      "cue": {
+       "view": "by",
+       "stage": {
+        "stretch": 0.9,
+        "poses": {
+         "by": "wonder"
+        }
+       }
+      },
+      "reply": "চাচা অপমান হলেন। পরের বারও তিনি জুতাই আনবেন।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "চাচা, গামছাটা দিন। মাথার নিচে দিই।",
+      "fits": true,
+      "cue": {
+       "view": "crowd",
+       "stage": {
+        "stretch": 0.2,
+        "poses": {
+         "by": "standing"
+        }
+       }
+      },
+      "reply": "তাঁর হাতে একটা সত্যিকারের কাজ এল।",
+      "evidence": [
+       "nhs-seizure",
+       "cdc-seizure-aid"
+      ]
+     },
+     {
+      "text": "দোয়া করুন চাচা, আমরা হাসপাতালেও নিচ্ছি।",
+      "fits": true,
+      "cue": {
+       "view": "by",
+       "stage": {
+        "stretch": 0.2,
+        "poses": {
+         "by": "standing"
+        }
+       }
+      },
+      "reply": "দোয়া আর চিকিৎসা পাশাপাশি চলে।",
+      "evidence": [
+       "korail-2024",
+       "who-epilepsy"
+      ]
+     },
+     {
+      "text": "ঠিক আছে, আগে কবিরাজ দেখাই।",
+      "fits": false,
+      "cue": {
+       "view": "down",
+       "stage": {
+        "stretch": 0.9
+       }
+      },
+      "reply": "এতে চিকিৎসা পিছিয়ে যায়। প্রথম খিঁচুনিতে আগে হাসপাতাল।",
+      "evidence": [
+       "nhs-seizure",
+       "epilepsy-bd-2020"
+      ]
+     }
+    ]
+   },
+   "duration": 27.6
+  },
+  {
+   "id": "ep-wake",
+   "title": "চোখ খুলে",
+   "beat": "aftermath",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "side",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "hero",
+      "near",
+      "by",
+      "boy",
+      "girl"
+     ],
+     "stretch": 0.3,
+     "pale": 0.4,
+     "poses": {
+      "down": "abed",
+      "teacher": "kneelCalm",
+      "mate": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-wake-1",
+     "text": "আমি মাটিতে কেন?",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "epilepsy-action"
+     ],
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ep-wake-2",
+     "text": "খিঁচুনি হয়েছিল। এখন থেমেছে। আমি আছি।",
+     "start": 3,
+     "end": 7.5,
+     "evidence": [
+      "cdc-seizure-aid"
+     ],
+     "cue": {
+      "view": "teacher"
+     },
+     "voice": "companion",
+     "who": "teacher",
+     "audio": null
+    },
+    {
+     "id": "ep-wake-3",
+     "text": "কারও কাপড় ভিজে যায়। এতে লজ্জার কিছু নেই। ঢেকে দিন।",
+     "start": 7.5,
+     "end": 13.3,
+     "evidence": [
+      "nhs-seizure"
+     ],
+     "cue": {
+      "view": "down"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-wake-4",
+     "text": "সবাই কি দেখেছে?",
+     "start": 13.3,
+     "end": 16.3,
+     "evidence": [],
+     "cue": {
+      "view": "side"
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার বা চেনা কারও কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "হুঁশ ফিরলে মাথা ধরে, ঘুম পায়",
+      "cue": {
+       "view": "side"
+      },
+      "reply": "খিঁচুনির পরে এমন হয়। একটু বিশ্রাম, আর পাশে একজন।",
+      "evidence": [
+       "epilepsy-action"
+      ]
+     },
+     {
+      "text": "কয়েক সেকেন্ড শূন্যে তাকিয়ে থাকে",
+      "cue": {
+       "view": "down"
+      },
+      "reply": "এটাও এক রকম খিঁচুনি হতে পারে। দিনে কতবার, লিখে ডাক্তারকে দেখান।",
+      "evidence": [
+       "nidirect-epilepsy"
+      ]
+     },
+     {
+      "text": "আগে অদ্ভুত একটা অনুভূতি হয়",
+      "cue": {
+       "view": "side"
+      },
+      "reply": "কারও কারও আগাম টের পাওয়া যায়। তখনই নিরাপদ জায়গায় শুয়ে পড়া যায়।",
+      "evidence": [
+       "epilepsy-action"
+      ]
+     },
+     {
+      "text": "আমি শুধু সামনে পড়ে গিয়েছিলাম",
+      "cue": {
+       "view": "mate"
+      },
+      "reply": "ভয় পাওয়াটা স্বাভাবিক। এখন আপনি প্রথম কাজগুলো জানেন।",
+      "evidence": [
+       "cdc-seizure-aid"
+      ]
+     }
+    ]
+   },
+   "duration": 16.3
+  },
+  {
+   "id": "ep-doctor",
+   "title": "ডাক্তারের ঘরে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "sit",
+      "near": "toRight",
+      "doctor": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-doctor-1",
+     "text": "কী দেখেছিলেন? কত মিনিট ছিল?",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [
+      "nhs-seizure"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-2",
+     "text": "লোকে জানলে কী বলবে?",
+     "start": 3.6,
+     "end": 6.6,
+     "evidence": [],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-3",
+     "text": "একবার খিঁচুনি মানেই মৃগী নয়। আরও কারণ থাকে, তাই পরীক্ষা লাগে।",
+     "start": 6.6,
+     "end": 13.3,
+     "evidence": [
+      "who-epilepsy",
+      "epilepsy-action"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-4",
+     "text": "ঠিক ওষুধে দশজনের সাতজন পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন।",
+     "start": 13.3,
+     "end": 19.6,
+     "evidence": [
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-5",
+     "text": "ভালো লাগলেও ডাক্তারকে না বলে ওষুধ বন্ধ নয়।",
+     "start": 19.6,
+     "end": 24.6,
+     "evidence": [
+      "cdc-epilepsy-treatment"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-6",
+     "text": "দেশে এক জরিপে মৃগীর দশজনের প্রায় ছয়জনই চিকিৎসার বাইরে ছিলেন।",
+     "start": 24.6,
+     "end": 31.3,
+     "evidence": [
+      "epilepsy-bd-2020"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-7",
+     "text": "মৃগী ছাড়াও শরীর এভাবে কাঁপতে পারে। সেই গল্প রেহানার।",
+     "start": 31.3,
+     "end": 37.2,
+     "evidence": [
+      "epsoc-fds"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-doctor-8",
+     "text": "স্নায়ুরোগ বিভাগ খুঁজুন। না জানলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।",
+     "start": 37.2,
+     "end": 43.7,
+     "evidence": [
+      "cdc-epilepsy-treatment",
+      "bd-16263"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 43.7
+  },
+  {
+   "id": "ep-class",
+   "title": "ফিরে আসার দিন",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "field",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "down",
+      "mate",
+      "teacher",
+      "by",
+      "girl",
+      "near"
+     ],
+     "stretch": 0.6,
+     "poses": {
+      "hero": "hold"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-class-1",
+     "text": "কেউ একজন মাঠে ওর মতো কেঁপে দেখাল।",
+     "start": 0,
+     "end": 4.1,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "ep-class-2",
+     "text": "আমার সঙ্গে কেউ বসবে না।",
+     "start": 4.1,
+     "end": 7.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "একা থাকি",
+        "আবার হলে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ep-class-3",
+     "text": "মৃগী নিয়ে ভয় আর ভুল ধারণা বহু শতাব্দীর।",
+     "start": 7.3,
+     "end": 12.1,
+     "evidence": [
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-class-4",
+     "text": "আমি বসব। কী করতে হয়, এখন জানি।",
+     "start": 12.1,
+     "end": 16,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "away": [
+        "down",
+        "mate",
+        "teacher",
+        "by",
+        "boy",
+        "girl"
+       ],
+       "stretch": 0.1,
+       "poses": {
+        "hero": "tellLeft",
+        "near": "toRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ep-class-5",
+     "text": "খেলা চলবে। শুধু একা সাঁতার নয়, আর ঘুম যেন কম না হয়।",
+     "start": 16,
+     "end": 21.9,
+     "evidence": [
+      "cdc-epilepsy-safety"
+     ],
+     "cue": {
+      "view": "field"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-class-6",
+     "text": "মন ভার বা একা লাগলে সেটাও ডাক্তারকে বলুন।",
+     "start": 21.9,
+     "end": 26.7,
+     "evidence": [
+      "cdc-epilepsy-safety"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-class-7",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 26.7,
+     "end": 32.8,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "face",
+      "overlay": "alone"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 32.8
+  },
+  {
+   "id": "ep-close",
+   "title": "ঝড়টা সজীব নয়",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tiffin",
+     "away": [
+      "down",
+      "mate",
+      "teacher",
+      "by",
+      "boy",
+      "girl"
+     ],
+     "poses": {
+      "hero": "awake",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ep-close-1",
+     "text": "ঝড় আসে, যায়। সজীব আগের মতোই সজীব।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "ep-close-2",
+     "text": "গোলপোস্টে দাঁড়াব আজ।",
+     "start": 4.3,
+     "end": 7.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tellLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "ep-close-3",
+     "text": "মাথার নিচে নরম কিছু। মুখে কিছু নয়। ঘড়ি দেখা।",
+     "start": 7.3,
+     "end": 12.6,
+     "evidence": [
+      "nhs-seizure",
+      "cdc-seizure-aid"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
+     "id": "ep-close-4",
+     "text": "প্রথমবার, বা পাঁচ মিনিটের বেশি হলে ৯৯৯।",
+     "start": 12.6,
+     "end": 17.2,
+     "evidence": [
+      "nhs-seizure",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "field",
+      "ease": 5,
+      "overlay": "emergency"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 17.2
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "sajib",
+   "near": "jamila"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "খিঁচুনি",
+   "en": "Seizure",
+   "meaning": "মস্তিষ্কের একদল কোষ হঠাৎ একসঙ্গে বেশি সংকেত ছাড়লে যা হয়। কারও শরীর ঝাঁকি খায়, কেউ শুধু শূন্যে তাকিয়ে থাকে।",
+   "evidence": [
+    "who-epilepsy",
+    "nidirect-epilepsy"
+   ]
+  },
+  {
+   "term": "মৃগী",
+   "en": "Epilepsy",
+   "meaning": "মস্তিষ্কের রোগ, যাতে খিঁচুনি বারবার হয়। ছোঁয়াচে নয়। আছে কি না, তা ডাক্তার পরীক্ষা করে বলেন।",
+   "evidence": [
+    "who-epilepsy"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "সামনে কারও খিঁচুনি হচ্ছে। আগে কোনটা?",
+   "options": [
+    "জুতা শুঁকানো",
+    "মাথার নিচে নরম কিছু দেওয়া",
+    "হাত পা চেপে ধরা"
+   ],
+   "answer": 1,
+   "explain": "মাথা বাঁচান, শক্ত জিনিস সরান, সময় দেখুন। মুখে কিছু নয়।",
+   "scene": "ep-aid",
+   "evidence": [
+    "nhs-seizure",
+    "cdc-seizure-aid"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "কখন এখনই ৯৯৯?",
+   "options": [
+    "প্রথমবার হলে বা পাঁচ মিনিট পেরোলে",
+    "পরদিন মাথা ধরলে",
+    "কেউ দেখে ফেললে"
+   ],
+   "answer": 0,
+   "explain": "প্রথম খিঁচুনি, লম্বা খিঁচুনি আর জ্ঞান না ফেরা জরুরি।",
+   "scene": "ep-turn",
+   "evidence": [
+    "nhs-seizure"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "মস্তিষ্কের সংকেতের ঝড়, জিনের আছর নয়।",
+   "still": "ep-brain-2"
+  },
+  {
+   "text": "মাথার নিচে নরম কিছু। মুখে কিছু নয়।",
+   "still": "ep-aid-3"
+  },
+  {
+   "text": "থামলে এক পাশে কাত, আর পাশে থাকা।",
+   "still": "ep-turn-1"
+  },
+  {
+   "text": "প্রথমবার বা পাঁচ মিনিট পেরোলে ৯৯৯।",
+   "still": "ep-turn-3"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "খিঁচুনি অভিনয় করে দেখানো হয় না। মাটির আলো ধীর ও মৃদু, দ্রুত ঝিকিমিকি নেই, আলোয় সংবেদনশীল মানুষের কথা ভেবে। স্নায়ুরোগ বিশেষজ্ঞ তবু দেখবেন।",
+  "প্রথম সাহায্যের ধাপগুলো যুক্তরাজ্যের NHS আর যুক্তরাষ্ট্রের CDC-র পাতা থেকে নেওয়া। স্নায়ুরোগ বিশেষজ্ঞের দেখা বাকি।",
+  "কোনো ওষুধের নাম নেই। সবার খিঁচুনি থামবে, এমন কথা বলা হয়নি।",
+  "জিনের বিশ্বাস সত্যি না মিথ্যা, গল্প তা নিয়ে তর্ক করে না। শুধু বলে, খিঁচুনিতে চিকিৎসা লাগে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "সজীবের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 254.1
+}

@@ -155,6 +155,11 @@ export const POSES = {
   footing: of(stand, { lean: 4, nod: 27, eyes: [0, -16], shoulders: 0.01, worry: 0.3, ease: 0.1, footL: [0.1, 0, 0.05], footR: [-0.1, 0, 0.04] }),
   hearLeft: of(stand, { turn: 14, look: 34, eyes: [7, 0], nod: 3, ease: 0.45, worry: 0.1 }),
   stayRight: of(stand, { lean: 3, turn: -12, look: -26, eyes: [-7, -1], nod: 5, ease: 0.4, worry: 0.15, handR: [-0.13, 0.95, 0.31], palmR: [0.2, 1, 0.1], aimR: [-0.3, 0.1, 1], elbowR: [-0.9, -1, -0.3], curlR: 0.2 }),
+  /** On both knees beside someone on the ground, hands held out over them; and the same with one hand on their shoulder. */
+  kneel: of(stand, { hip: [0, 0.47, 0], lean: 24, nod: 20, eyes: [0, -12], worry: 0.35, ease: 0.15, handL: [0.16, 0.36, 0.42], palmL: [-0.2, -1, 0.1], aimL: [0.1, -0.35, 1], elbowL: [1, -0.1, -0.6], curlL: 0.25, handR: [-0.16, 0.34, 0.4], palmR: [0.2, -1, 0.1], aimR: [-0.1, -0.35, 1], elbowR: [-1, -0.1, -0.6], curlR: 0.25, footL: [0.11, 0, -0.36], footR: [-0.11, 0, -0.36] }),
+  kneelCalm: of(stand, { hip: [0, 0.42, -0.02], lean: 14, nod: 16, eyes: [0, -10], worry: 0.05, ease: 0.45, handL: [0.12, 0.33, 0.42], palmL: [-0.2, -1, 0.1], aimL: [0.1, -0.35, 1], elbowL: [1, -0.1, -0.6], curlL: 0.15, handR: [-0.1, 0.42, 0.2], palmR: [0.1, -1, 0], aimR: [0.4, -0.2, 1], elbowR: [-1, -0.2, -0.6], curlR: 0.3, footL: [0.11, 0, -0.34], footR: [-0.11, 0, -0.34] }),
+  /** Fallen: half on one side, eyes shut, face at rest. How a fit looks is told, not shown. */
+  fallen: of(lie, { roll: 24, eyes: [0, -28], ease: 0.1, nod: 6, handL: [0.24, 0.98, 0.14], palmL: [-0.6, -0.3, -0.6], aimL: [-0.6, 0.6, 0.3], elbowL: [1, -0.6, 0.2], curlL: 0.7, handR: [-0.2, 0.92, 0.17], palmR: [0.6, -0.3, -0.6], aimR: [0.6, 0.6, 0.3], elbowR: [-1, -0.6, 0.2], curlR: 0.7, footL: [0.1, 0.05, 0.02], footR: [-0.1, 0.02, 0] }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];

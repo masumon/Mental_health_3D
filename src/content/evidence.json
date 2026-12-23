@@ -3352,6 +3352,81 @@
    "supports": "২০২৬ সালের জুয়া প্রতিরোধ আইনে অনলাইন জুয়ায় অংশ নেওয়াও শাস্তিযোগ্য",
    "limits": "সংবাদ প্রতিবেদন; কবে থেকে কার্যকর তা লেখা নেই; আইনজীবীর দেখা দরকার",
    "reviewed": "2026-07-01"
+  },
+  {
+   "id": "cdc-seizure-aid",
+   "org": "CDC",
+   "title": "First Aid for Seizures",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+   "reviewed": "2024-05-15",
+   "supports": "শান্ত থাকা, পাশে থাকা, চোট লাগার মতো জিনিস সরানো, মাথার নিচে নরম কিছু, কাত করা, সময় দেখা; চেপে না ধরা, মুখে কিছু না দেওয়া, পুরো হুঁশ না ফেরা পর্যন্ত পানি নয়; কখন জরুরি নম্বর",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের জরুরি সেবার গতি আলাদা"
+  },
+  {
+   "id": "who-epilepsy",
+   "org": "WHO",
+   "title": "Epilepsy: fact sheet",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+   "reviewed": "2024-02-07",
+   "supports": "মস্তিষ্কের একদল কোষের অতিরিক্ত বিদ্যুৎ সংকেত; এক অংশ বা পুরো শরীর নড়তে পারে; একবার খিঁচুনি মানেই মৃগী নয়; ছোঁয়াচে নয়; ঠিক চিকিৎসায় ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন; শতাব্দীর ভয় ও কলঙ্ক",
+   "limits": "৭০% একটা ঊর্ধ্বসীমা, একজন মানুষের জন্য কথা নয়; বহু দেশের গড় ছবি"
+  },
+  {
+   "id": "ctg-seizure-attendants",
+   "org": "Nath DKD, et al. JCMCTA 2024; 35(1): 10-15",
+   "title": "Knowledge, Attitude and Practice about Epilepsy among Attendants of Epilepsy Patients in Bangladesh: A Hospital Based Study",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://www.banglajol.info/index.php/JCMCTA/article/view/83877/54652",
+   "supports": "৩৯০ জন স্বজনের ৪০.৫% জিন বা অশুভ কিছুর কথা ভাবেন; ৫৯.৬% নাকে চামড়ার জিনিস ধরার কথা বলেন; ১১.৬% মুখে চামচ বা কাপড় দেওয়ার কথা বলেন; ৬.৭% ঠিক প্রথম সাহায্য জানেন",
+   "limits": "একটা হাসপাতাল, ২০১৭-১৮; পুরো দেশের হিসাব নয়"
+  },
+  {
+   "id": "epilepsy-action",
+   "org": "Epilepsy Action (UK)",
+   "title": "Seizures",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.epilepsy.org.uk/info/seizures",
+   "supports": "হঠাৎ তীব্র বিদ্যুৎ সংকেত; বেশির ভাগ ছোট, নিজে থামে; আগে অদ্ভুত অনুভূতি হতে পারে; মনে না থাকা; পরে মাথাব্যথা, ঘুম, এলোমেলো লাগা; অন্য কারণও থাকে",
+   "limits": "দাতব্য সংস্থার পাতা; যুক্তরাজ্যের সেবা"
+  },
+  {
+   "id": "nidirect-epilepsy",
+   "org": "nidirect (Northern Ireland)",
+   "title": "Epilepsy",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nidirect.gov.uk/conditions/epilepsy",
+   "reviewed": "2026-02-26",
+   "supports": "মস্তিষ্কের কোষ নিয়মে সংকেত দেয়; শিশুদের কেউ কেউ কয়েক সেকেন্ড শূন্যে তাকিয়ে থাকে",
+   "limits": "সাধারণ মানুষের জন্য ছোট পাতা"
+  },
+  {
+   "id": "cdc-epilepsy-treatment",
+   "org": "CDC",
+   "title": "Treatment of Epilepsy",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/epilepsy/treatment/index.html",
+   "reviewed": "2024-05-15",
+   "supports": "চিকিৎসকের সঙ্গে কথা না বলে ওষুধ বন্ধ না করা; স্নায়ুরোগ বিশেষজ্ঞ; তিনজনের প্রায় দুজনের ওষুধে কাজ হয়",
+   "limits": "যুক্তরাষ্ট্রের; কোন ওষুধ, তা গল্পে বলা হয় না"
+  },
+  {
+   "id": "cdc-epilepsy-safety",
+   "org": "CDC",
+   "title": "Health and Safety Concerns with Epilepsy",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/epilepsy/health-safety-concerns/index.html",
+   "reviewed": "2024-05-15",
+   "supports": "একা সাঁতার নয়; ঘুম কম হলে খিঁচুনি আসতে পারে; ব্যায়াম ভালো; একা লাগা ও মন খারাপ হলে সাহায্য",
+   "limits": "প্রত্যেকের ঝুঁকি আলাদা, ডাক্তার বলবেন"
   }
  ]
 }

@@ -3478,6 +3478,106 @@
    "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-430",
+   "source_key": "CDC-AID",
+   "claim_bn": "খিঁচুনিতে পাশে থাকা, জিনিস সরানো, মাথার নিচে নরম কিছু, কাত করা, সময় দেখা; মুখে কিছু নয়; ৫ মিনিট পেরোলে জরুরি",
+   "source_title": "First Aid for Seizures",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+   "doi": "",
+   "published": "2024-05-15",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাষ্ট্রের",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-431",
+   "source_key": "WHO-EPI",
+   "claim_bn": "অতিরিক্ত বিদ্যুৎ সংকেত থেকে; ছোঁয়াচে নয়; ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন",
+   "source_title": "Epilepsy: fact sheet",
+   "publisher": "WHO",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+   "doi": "",
+   "published": "2024-02-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "ঊর্ধ্বসীমা, একজনের জন্য কথা নয়",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-432",
+   "source_key": "CTG-ATT",
+   "claim_bn": "৩৯০ স্বজনের ৫৯.৬% নাকে চামড়া ধরার কথা বলেন, ৬.৭% ঠিক প্রথম সাহায্য জানেন",
+   "source_title": "Knowledge, Attitude and Practice about Epilepsy among Attendants of Epilepsy Patients in Bangladesh: A Hospital Based Study",
+   "publisher": "JCMCTA 2024; 35(1): 10-15",
+   "url": "https://www.banglajol.info/index.php/JCMCTA/article/view/83877/54652",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটা হাসপাতাল, ২০১৭-১৮",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-433",
+   "source_key": "EPI-ACT",
+   "claim_bn": "বেশির ভাগ খিঁচুনি ছোট ও নিজে থামে; পরে মাথাব্যথা, ঘুম; আগে অদ্ভুত অনুভূতি",
+   "source_title": "Seizures",
+   "publisher": "Epilepsy Action",
+   "url": "https://www.epilepsy.org.uk/info/seizures",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-434",
+   "source_key": "CDC-SAFE",
+   "claim_bn": "একা সাঁতার নয়; কম ঘুমে খিঁচুনি আসতে পারে; মন খারাপ হলে সাহায্য",
+   "source_title": "Health and Safety Concerns with Epilepsy",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/epilepsy/health-safety-concerns/index.html",
+   "doi": "",
+   "published": "2024-05-15",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "ঝুঁকি একেকজনের একেক রকম",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

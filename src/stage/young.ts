@@ -22,6 +22,9 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   jui: { from: 'nabila', look: { young: { size: 0.95, head: 1.04, slim: 0.94 }, tint: { cloth: '#a9c8ff', scarf: '#f4f4ff' } } },
   // The friend who comes and stands beside him.
   himel: { from: 'tanvir', look: { young: { size: 0.95, head: 1.04, slim: 0.93 }, tint: { cloth: '#dcecff' } } },
+  // Thirteen, in the white shirt of a village school; and a girl of his class.
+  sajib: { from: 'rafi', look: { young: { size: 0.92, head: 1.06, slim: 0.88 }, tint: { cloth: '#ffffff', pants: '#5f6f9c' } } },
+  moni: { from: 'mitu', look: { young: { size: 0.92, head: 1.05, slim: 0.92 }, tint: { cloth: '#9fc3ee', scarf: '#ffffff' } } },
   // Nineteen: grown, only thinner.
   sakib: { from: 'imran', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#b8c4d8', pants: '#a8b0b8' } } },
 };
