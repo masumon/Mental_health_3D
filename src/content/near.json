@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "note": "What people beside someone may see, for the page '#/near'. Keys are lesson ids. 'sees' is what shows from outside, 'taken' is what it is often taken for. They are drawn from each story and its sources. REVIEW REQUIRED.",
+  "title": "তার মধ্যে কী দেখছেন?",
+  "lead": "বাইরে থেকে যা ছোট লাগে, ভেতরে তা অনেক বড় হতে পারে।",
+  "stories": {
+    "panic-inside": { "sees": ["হঠাৎ হাঁপায়, ঘামে", "বলে, মরে যাচ্ছি"], "taken": "ঢং নয়", "still": "in-companion-3", "evidence": ["mindwell-helper", "baker-2022"] },
+    "tension": { "sees": ["অল্পতেই রেগে যায়", "রাতে জেগে থাকে"], "taken": "শুধু মেজাজ নয়", "still": "te-outside-1", "evidence": ["nhs-gad"] },
+    "unreality": { "sees": ["ডাকলে দেরিতে সাড়া দেয়", "চোখ এক জায়গায় আটকে থাকে"], "taken": "রাগ বা দেমাগ নয়", "still": "un-outside-2", "evidence": ["mind-dissociation-friends"] },
+    "sleep-paralysis": { "sees": ["ঘুম ভেঙেও নড়তে পারে না", "বলে, বুকে কেউ চেপে বসেছিল"], "taken": "জিনে ধরা নয়", "still": "sl-outside-1", "evidence": ["cleveland-sleep-paralysis"] },
+    "nightmares": { "sees": ["ঘুমের মধ্যে ভয়ে জেগে ওঠে", "ঘুমাতে যেতে চায় না"], "taken": "", "still": "dr-outside-1", "evidence": ["cleveland-nightmare", "nhs-nightmares"] },
+    "low-mood": { "sees": ["চুপচাপ গুটিয়ে থাকে", "কাজে মন নেই, ফোনও ধরে না"], "taken": "অলসতা বা অহংকার নয়", "still": "lo-outside-1", "evidence": ["rcpsych-depression"] },
+    "control-at-home": { "sees": ["কারও সঙ্গে মেশা বন্ধ", "সব কথায় ভয় পায়"], "taken": "দেমাগ নয়", "still": "co-outside-1", "evidence": ["govuk-abuse", "nhs-abuse"] },
+    "before-marriage": { "sees": ["বিয়ের কথায় চুপ হয়ে যায়", "চোখ নামিয়ে রাখে"], "taken": "সব সময় লজ্জা নয়", "still": "bm-outside-1", "evidence": [] },
+    "ocd": { "sees": ["বারবার হাত ধোয়", "একই কথা বারবার জিজ্ঞেস করে"], "taken": "শুধু বেশি পরিষ্কার থাকা নয়", "still": "oc-outside-1", "evidence": ["mind-ocd-friends", "nhs-ocd-symptoms"] },
+    "after-trauma": { "sees": ["হঠাৎ শব্দে চমকে ওঠে", "কথার মাঝে চুপ হয়ে যায়"], "taken": "মন না দেওয়া নয়", "still": "at-outside-1", "evidence": ["mind-ptsd-friends", "nhs-ptsd"] },
+    "children-away": { "sees": ["হঠাৎ মেজাজ বদলায়", "রাতে ঘেমে জেগে ওঠে"], "taken": "শুধু মেজাজ নয়", "still": "ca-outside-1", "evidence": ["nhsw-menopause"] }
+  }
+}
