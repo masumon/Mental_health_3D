@@ -1324,6 +1324,123 @@
    "reviewed": "2026-11-17",
    "supports": "সাবান আর বারবার পানিতে চামড়া শুকিয়ে ফাটতে পারে",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; OCD নিয়ে নয়"
+  },
+  {
+   "id": "nhs-memory-loss",
+   "org": "NHS",
+   "title": "Memory loss (amnesia)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/memory-loss-amnesia/",
+   "reviewed": "2023-10-09",
+   "supports": "ভুলে যাওয়ার সাধারণ কারণ চাপ, উদ্বেগ, মন খারাপ, ঘুমের অভাব ও বয়স; কখনো ডিমেনশিয়া; বারবার হলে বা দিনের কাজে বাধা দিলে ডাক্তার; সঙ্গে কাউকে নেওয়া",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "shields-2017",
+   "org": "Shields et al., Neuroscience & Biobehavioral Reviews",
+   "title": "The effects of acute stress on episodic memory: a meta-analysis and integrative review",
+   "year": "2017",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436944",
+   "supports": "মনে করার ঠিক আগে বা সময়ে চাপ থাকলে মনে করা কঠিন হয়; শেখার আগে বা সময়ের চাপেও সাধারণত ক্ষতি",
+   "limits": "১১৩টি গবেষণা; পরীক্ষাগারের চাপ; শেখার পরের চাপে উল্টো স্মৃতি ভালো হতে পারে; প্রকাশনা পক্ষপাতের কথা আছে"
+  },
+  {
+   "id": "greene-2021",
+   "org": "Greene & Naveh-Benjamin, Memory & Cognition",
+   "title": "The effects of divided attention at encoding on specific and gist-based associative episodic memory",
+   "year": "2021",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216590",
+   "supports": "মনোযোগ ভাগ হয়ে থাকলে নতুন কথা কম মনে থাকে",
+   "limits": "তরুণ শিক্ষার্থীদের ওপর পরীক্ষাগারের গবেষণা; কিছু হিসাব স্পষ্ট নয়"
+  },
+  {
+   "id": "newbury-2021",
+   "org": "Newbury et al., Psychological Bulletin",
+   "title": "Sleep deprivation and memory: meta-analytic reviews of studies on sleep deprivation before and after learning",
+   "year": "2021",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8893218/",
+   "supports": "শেখার আগে বা পরে না ঘুমালে মনে থাকা কমে",
+   "limits": "বেশির ভাগ গবেষণা পুরো রাত না ঘুমানো নিয়ে; প্রকাশনা পক্ষপাত আর ছোট নমুনার কথা আছে"
+  },
+  {
+   "id": "nia-memory",
+   "org": "National Institute on Aging (NIH)",
+   "title": "Memory Problems, Forgetfulness, and Aging",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/memory-problems-forgetfulness-and-aging",
+   "reviewed": "2023-11-22",
+   "supports": "মাঝে মাঝে জিনিস হারানো সাধারণ; একই প্রশ্ন বারবার আর চেনা জায়গায় হারিয়ে যাওয়া দেখানোর লক্ষণ; থাইরয়েড, বি১২, ঘুম ও ওষুধের কারণে ভুলে যাওয়া; বড়ি ও টনিক কেনার আগে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা"
+  },
+  {
+   "id": "nia-memory-guide",
+   "org": "National Institute on Aging (NIH)",
+   "title": "Understanding Memory Loss: What to do when you have trouble remembering",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://order.nia.nih.gov/sites/default/files/2024-08/understanding-memory-loss.pdf",
+   "reviewed": "2024-04",
+   "supports": "রুটিন, তালিকা, ক্যালেন্ডার, জিনিসের একটাই জায়গা; বারবার বিল ভোলা, রান্নার ধাপ অনুসরণে কষ্ট",
+   "limits": "যুক্তরাষ্ট্রের পুস্তিকা"
+  },
+  {
+   "id": "nia-forgetfulness",
+   "org": "National Institute on Aging (NIH)",
+   "title": "Forgetfulness: Knowing When to Ask for Help",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://order.nia.nih.gov/sites/default/files/2021-01/forgetfulness-when-to-ask-for-help.pdf",
+   "reviewed": "2020-12",
+   "supports": "চাপ, উদ্বেগ বা মন খারাপ থেকে হওয়া ভুলে যাওয়া সাধারণত সাময়িক, অনুভূতি কমলে কমে; কিছু কারণের চিকিৎসা আছে",
+   "limits": "যুক্তরাষ্ট্রের পুস্তিকা; ২০২০ সালের"
+  },
+  {
+   "id": "nhs-alzheimers-symptoms",
+   "org": "NHS",
+   "title": "Alzheimer's disease: Symptoms",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/alzheimers-disease/symptoms/",
+   "reviewed": "2024-07-04",
+   "supports": "প্রথম দিকে সাম্প্রতিক কথা ভোলা, একই প্রশ্ন বারবার করা, জিনিস ভুল জায়গায় রাখা; ধীরে ধীরে বাড়ে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; এক ধরনের ডিমেনশিয়া নিয়ে"
+  },
+  {
+   "id": "nccih-dementia",
+   "org": "NCCIH (NIH)",
+   "title": "7 Things To Know About Dietary Supplements for Cognitive Function, Dementia, and Alzheimer's Disease",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://nccih.nih.gov/health/tips/alzheimers",
+   "supports": "কোনো সম্পূরক ডিমেনশিয়া ঠেকায়, এমন সরাসরি প্রমাণ নেই; এর জন্য ডাক্তার দেখানো পিছিয়ে দেওয়া ঠিক নয়",
+   "limits": "পাতায় তারিখ পাওয়া যায়নি; যুক্তরাষ্ট্রের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-wales-confusion",
+   "org": "NHS 111 Wales",
+   "title": "Confusion (delirium)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/Confusion(delirium)/",
+   "reviewed": "2025-10-02",
+   "supports": "হঠাৎ বিভ্রান্তি জরুরি অবস্থা; সংক্রমণ, স্ট্রোক, রক্তে শর্করা কমা, মাথায় আঘাত বা ওষুধ থেকে হতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; জরুরি নম্বর বাংলাদেশের ৯৯৯ দেওয়া হয়েছে"
+  },
+  {
+   "id": "alzheimers-society-say",
+   "org": "Alzheimer's Society",
+   "title": "What not to say to somebody with dementia",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/blog/language-dementia-what-not-to-say",
+   "reviewed": "2026-04-10",
+   "supports": "একই প্রশ্নের উত্তর শান্ত গলায় আবার দেওয়া; বলেছি তো বললে মনে থাকে না, শুধু রোগটা মনে করিয়ে দেয়; মানুষটা ইচ্ছে করে এমন করেন না",
+   "limits": "দাতব্য সংস্থার লেখা, যুক্তরাজ্যের; রোগ ধরা পড়া মানুষের জন্য"
   }
  ]
 }

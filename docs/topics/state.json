@@ -31,7 +31,7 @@
   "T28": {"state": "building", "branch": "a story/ branch, by story builder 8"},
   "T29": {"state": "building", "branch": "a story/ branch, by story builder 8"},
   "T30": {"state": "building", "branch": "a story/ branch, by story builder 4"},
-  "T31": {"state": "building", "branch": "a story/ branch, by story builder 5"},
+  "T31": {"state": "building", "branch": "story/memory: written in full, not yet type-checked, tested or seen"},
   "T32": {"state": "done", "in_app": ["nightmares"]},
   "T33": {"state": "done", "in_app": ["unreality"]},
   "T34": {"state": "building", "branch": "a story/ branch", "name": "খুব উঁচু, খুব নিচু মন (বাইপোলার)"},
