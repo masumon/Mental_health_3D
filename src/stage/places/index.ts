@@ -75,6 +75,8 @@ import { tong } from './stall';
 import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
+import { pukur } from './pukur';
+import { khela, kotha } from './kotha';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -127,6 +129,9 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   dokan,
   khola,
   khabar,
+  pukur,
+  kotha,
+  khela,
   dori,
   karkhana,
   phatok,

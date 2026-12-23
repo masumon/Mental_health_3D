@@ -166,6 +166,15 @@ export const POSES = {
   /** A sheet of paper in both hands, before a class: the eyes hide in it, the knees are close; and later the head is up and the voice comes. */
   paper: of(stand, { lean: 4, nod: 20, eyes: [0, -12], shoulders: 0.034, worry: 0.75, ease: 0, mouth: 0.12, handL: [0.115, 1.03, 0.28], palmL: [-0.8, 0.2, -0.5], aimL: [-0.35, 0.55, 0.8], elbowL: [1, -1, 0], curlL: 0.6, handR: [-0.115, 1.03, 0.28], palmR: [0.8, 0.2, -0.5], aimR: [0.35, 0.55, 0.8], elbowR: [-1, -1, 0], curlR: 0.6, footL: [0.07, 0, 0.01], footR: [-0.07, 0, 0] }),
   recite: of(stand, { nod: 1, look: 3, eyes: [2, 1], shoulders: 0.008, worry: 0.2, ease: 0.25, mouth: 0.4, handL: [0.115, 0.99, 0.28], palmL: [-0.8, 0.2, -0.5], aimL: [-0.35, 0.55, 0.8], elbowL: [1, -1, 0], curlL: 0.6, handR: [-0.115, 0.99, 0.28], palmR: [0.8, 0.2, -0.5], aimR: [0.35, 0.55, 0.8], elbowR: [-1, -1, 0], curlR: 0.6 }),
+  /** Muscle relaxation: fists shut for a few seconds, then everything let go. */
+  tense: of(sit, { nod: 6, eyes: [0, -12], shoulders: 0.045, worry: 0.15, ease: 0.05, handL: [0.12, 0.625, 0.25], handR: [-0.12, 0.625, 0.25], aimL: [-0.12, -0.05, 1], aimR: [0.12, -0.05, 1], curlL: 1, curlR: 1, footL: [0.1, 0, 0.36], footR: [-0.1, 0, 0.36] }),
+  loosen: of(sit, { lean: -1, nod: 9, eyes: [0, -18], shoulders: -0.006, worry: 0, ease: 0.6, handL: [0.13, 0.59, 0.25], handR: [-0.13, 0.59, 0.25], palmL: [0.1, 1, 0.1], palmR: [-0.1, 1, 0.1], aimL: [-0.1, -0.1, 1], aimR: [0.1, -0.1, 1], curlL: 0.28, curlR: 0.28, footL: [0.11, 0, 0.4], footR: [-0.11, 0, 0.4] }),
+  /** Listening with the whole body: hands at rest in the lap, nothing being written. */
+  hear: of(sit, { lean: 7, nod: 4, headTilt: 3, ease: 0.5, handL: [0.05, 0.615, 0.29], handR: [-0.045, 0.63, 0.3], aimL: [-0.85, -0.1, 0.5], aimR: [0.85, -0.1, 0.5], curlL: 0.5, curlR: 0.5 }),
+  /** Showing something with an open hand while explaining. */
+  explain: of(sit, { lean: 6, nod: 5, ease: 0.5, mouth: 0.25, handR: [-0.15, 0.78, 0.33], palmR: [0.25, 1, 0.1], aimR: [-0.2, 0.15, 1], elbowR: [-0.9, -1, -0.2], curlR: 0.2 }),
+  /** A child bent over a low table, both hands busy. */
+  play: of(sit, { lean: 14, nod: 20, eyes: [0, -14], ease: 0.35, handL: [0.12, 0.6, 0.42], handR: [-0.1, 0.6, 0.44], aimL: [-0.25, -0.3, 1], aimR: [0.25, -0.3, 1], curlL: 0.55, curlR: 0.6 }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];

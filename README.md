@@ -55,6 +55,10 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | written, not run yet, REVIEW REQUIRED |
 | After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | written, not run yet, REVIEW REQUIRED |
 | Small children's fear and anger: Tuni's room, 10 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
+| The first visit: behind the counsellor's and the psychiatrist's door, 9 scenes | `#/lesson/first-visit` | written, not run yet, REVIEW REQUIRED |
+| The first few minutes beside someone in distress, 11 scenes | `#/lesson/first-minutes` | written, not run yet, REVIEW REQUIRED |
+| When to see a doctor, and when it cannot wait, 9 scenes | `#/lesson/when-to-go` | written, not run yet, REVIEW REQUIRED |
+| What happens in each kind of treatment, 11 scenes | `#/lesson/therapies` | written, not run yet, REVIEW REQUIRED |
 | Old age and loneliness: Grandfather's yard, 10 scenes | `#/lesson/old-age` | written, not run yet, REVIEW REQUIRED |
 | Coming back from drugs: Shafiq at the bus stand, 10 scenes | `#/lesson/coming-back` | written, not run yet, REVIEW REQUIRED |
 | States called "possession", and fits that look like epilepsy: Rehana's yard, 10 scenes | `#/lesson/jinn-or-fit` | written, not run yet, REVIEW REQUIRED |
@@ -79,8 +83,12 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Fear in front of people: Nusrat, the class and the eyes, 10 scenes | `#/lesson/all-eyes` | written, not run yet, REVIEW REQUIRED |
 | Threatened with a picture online: the cold wind in Lina's window, 10 scenes | `#/lesson/online-threat` | written, not run yet, REVIEW REQUIRED |
 | Slow to learn, late to talk: Roton counts seeds and gets stuck at three, 10 scenes | `#/lesson/slow-learning` | written, not run yet, REVIEW REQUIRED |
+| Things to practise by yourself, 11 scenes | `#/lesson/practice` | written, not run yet, REVIEW REQUIRED |
+| What each person can do, and what mockery does, 11 scenes | `#/lesson/who-helps` | written, not run yet, REVIEW REQUIRED |
+| How getting better really goes, 10 scenes | `#/lesson/recovery` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
+| Practice for good days: letting muscles go, time for worry, before sleep, one small task | `#/practice` | written, not run yet, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |
 | Free 3D explorer | `#/explore` | works |
 | Quick hide (turns the app into a calendar) | button on every page | works |

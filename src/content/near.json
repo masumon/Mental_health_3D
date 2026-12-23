@@ -261,6 +261,24 @@
       "taken": "অলসতা বা মায়ের দোষ নয়",
       "still": "lt-marks-3",
       "evidence": ["rcpsych-slow-learning", "evelina-speech"]
+    },
+    "first-minutes": {
+      "sees": ["হঠাৎ জমে যায়, ডাকলে শোনে না", "কাঁপে, কাঁদে বা চিৎকার করে"],
+      "taken": "ভান নয়",
+      "still": "fm-frozen-2",
+      "evidence": ["mind-ptsd-friends", "who-pfa-2014"]
+    },
+    "when-to-go": {
+      "sees": ["দুই সপ্তাহেও মন ফেরে না", "কাজ, পড়া বা ঘর আটকে গেছে"],
+      "taken": "আর কটা দিন দেখার কথা নয়",
+      "still": "wg-signs-3",
+      "evidence": ["nhs-low-mood", "who-depression"]
+    },
+    "recovery": {
+      "sees": ["ভালো হয়েছিল, আবার গুটিয়ে যাচ্ছে", "ঘুম আর খাওয়া আবার এলোমেলো"],
+      "taken": "চেষ্টার অভাব নয়",
+      "still": "rc-again-2",
+      "evidence": ["nhsborders-relapse", "rethink-recovery"]
     }
   }
 }

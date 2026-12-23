@@ -24,7 +24,7 @@
   "T21": {"state": "done", "in_app": ["after-flood"]},
   "T22": {"state": "done", "in_app": ["after-trauma"]},
   "T23": {"state": "done", "in_app": ["grief"]},
-  "T24": {"state": "help", "in_app": ["#/help/alone"]},
+  "T24": {"state": "help", "in_app": ["#/help/alone", "first-minutes", "when-to-go"]},
   "T25": {"state": "done", "in_app": ["ocd"]},
   "T26": {"state": "done", "in_app": ["all-eyes"]},
   "T27": {"state": "done", "in_app": ["anger"]},
