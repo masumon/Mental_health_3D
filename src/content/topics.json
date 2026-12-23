@@ -373,12 +373,19 @@
   "group": "habit"
  },
  {
-  "id": "t21",
+  "id": "after-flood",
   "title": "বন্যা ও ঘূর্ণিঝড়ের পর",
-  "line": "",
+  "line": "সুফিয়ার উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "af-inside-1",
+  "beside": "af-son",
+  "group": "loss",
+  "feels": [
+   "মেঘ দেখলেই বুক কাঁপে",
+   "ঝড়-বন্যার ভয় যায় না",
+   "আমি বাঁচলাম, ওরা কেন না"
+  ]
  },
  {
   "id": "after-trauma",
