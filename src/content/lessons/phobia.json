@@ -1,0 +1,2865 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "phobia",
+ "version": "0.1.0",
+ "title": "একটা জিনিসের তীব্র ভয়",
+ "subtitle": "তিথি আর লিফট",
+ "audience": "যাঁর লিফট, কুকুর, উচ্চতা, সুচ বা অন্য কিছুতে তীব্র ভয়, আর যিনি তাঁর পাশে থাকেন",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে লিফটে আটকে পড়ার স্মৃতি আর সুচের কথা আছে। সুচ বা রক্ত দেখানো হয় না। অস্বস্তি হলে থামুন, দৃশ্যটা বাদ দিন। তিথি, নাবিলা, তুলি, ফয়সাল বানানো চরিত্র।",
+ "objectives": [
+  "জেনেও ভয় যায় না কেন",
+  "এড়িয়ে গেলে ভয় কীভাবে বড় হয়",
+  "জোর না করে পাশে থাকা",
+  "ছোট ধাপে এগোনো, আর কখন সাহায্য লাগে"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটা কোনো রোগ ধরার পরীক্ষা নয়, চিকিৎসার বদলেও নয়।",
+ "scenes": [
+  {
+   "id": "ph-onset",
+   "title": "পা ওঠে না",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "lift",
+     "away": [],
+     "glow": [],
+     "stretch": 0,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "standing",
+      "near": "stayRight",
+      "by": "rail"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-onset-1",
+     "text": "আজ তিথির চাকরির সাক্ষাৎকার। নয়তলায়।",
+     "start": 0,
+     "end": 4.5,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-onset-2",
+     "text": "লিফটের দরজা খোলে। সবাই উঠে যায়।",
+     "start": 4.5,
+     "end": 8.5,
+     "evidence": [],
+     "cue": {
+      "view": "front",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-onset-3",
+     "text": "তিথির পা ওঠে না।",
+     "start": 8.5,
+     "end": 11.5,
+     "evidence": [],
+     "cue": {
+      "view": "feet",
+      "ease": 4,
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "poses": {
+        "hero": "footing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-onset-4",
+     "text": "ভেতরটা যেন ছোট হয়ে আসছে।",
+     "start": 11.5,
+     "end": 14.9,
+     "evidence": [],
+     "cue": {
+      "view": "front",
+      "ease": 5,
+      "stage": {
+       "stretch": 1,
+       "poses": {
+        "hero": "rooted"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-onset-5",
+     "text": "আটকে গেলে? দম বন্ধ হলে?",
+     "start": 14.9,
+     "end": 18.1,
+     "evidence": [
+      "dailystar-lift-2025"
+     ],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "thoughts": [
+        "আটকে গেলে?",
+        "দম বন্ধ হলে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ph-onset-6",
+     "text": "দরজা বন্ধ হয়। তিথি সরে আসে। আর তখনই স্বস্তি।",
+     "start": 18.1,
+     "end": 23.3,
+     "evidence": [
+      "nhs111w-phobias"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "glow": [
+        "shut"
+       ],
+       "stretch": 0,
+       "thoughts": [],
+       "poses": {
+        "hero": "lost"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.3
+  },
+  {
+   "id": "ph-body",
+   "title": "শরীরে কী হলো",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "lift",
+     "away": [],
+     "glow": [],
+     "stretch": 0.8,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "rooted",
+      "near": "stayRight",
+      "by": "rail"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-body-1",
+     "text": "লিফট দেখামাত্র মস্তিষ্ক ধরে নেয়, সামনে বিপদ।",
+     "start": 0,
+     "end": 5.2,
+     "evidence": [
+      "kyriakoulis-2025",
+      "feinstein-2013",
+      "fanselow-2018"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "labels": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-body-2",
+     "text": "স্নায়ু সারা শরীরে খবর পাঠায়: পালাও।",
+     "start": 5.2,
+     "end": 9.7,
+     "evidence": [
+      "openstax-ans",
+      "statpearls-stress"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "solid",
+       "kidneys": "hidden",
+       "stomach": "ghost",
+       "lungs": "ghost",
+       "bowel": "ghost",
+       "striatum": "hidden",
+       "arm-bones": "ghost"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "adrenals"
+      ],
+      "labels": [],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-body-3",
+     "text": "বুক ধড়ফড় করে।",
+     "start": 9.7,
+     "end": 12.7,
+     "evidence": [
+      "nhs-phobias",
+      "openstax-ans",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-body-4",
+     "text": "হাত কাঁপে, মাথা ঘোরে, বমি আসে।",
+     "start": 12.7,
+     "end": 16.5,
+     "evidence": [
+      "nhs-phobias",
+      "openstax-ans",
+      "openstax-ans-control",
+      "nhs-tremor"
+     ],
+     "cue": {
+      "view": "arms",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "ghost",
+       "shoulder-girdle": "solid",
+       "neck-shoulder-muscles": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "solid"
+      },
+      "highlight": [
+       "neck-shoulder-muscles"
+      ],
+      "labels": [],
+      "paths": [
+       "motor",
+       "sweat"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-body-5",
+     "text": "মনে হয়, এখনই পড়ে যাব। মরে যাব।",
+     "start": 16.5,
+     "end": 20.5,
+     "evidence": [
+      "nhs-phobias"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "stage": {
+       "inside": 0,
+       "away": [],
+       "glow": [],
+       "stretch": 0.8,
+       "mood": 0,
+       "thoughts": [
+        "পড়ে যাব",
+        "মরে যাব"
+       ],
+       "poses": {
+        "hero": "rooted"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ph-body-6",
+     "text": "তিথি জানে, লিফটটা নিরাপদ। শরীর তবু মানে না।",
+     "start": 20.5,
+     "end": 25.5,
+     "evidence": [],
+     "cue": {
+      "view": "front",
+      "ease": 4,
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-body-7",
+     "text": "সরে আসার পরও বুকে চাপ থাকলে শুধু ভয় ভাববেন না। এখনই ৯৯৯।",
+     "start": 25.5,
+     "end": 31.8,
+     "evidence": [
+      "nhs-heart-attack",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "wide",
+      "overlay": "emergency",
+      "stage": {
+       "stretch": 0,
+       "poses": {
+        "hero": "lost"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 31.8
+  },
+  {
+   "id": "ph-memory",
+   "title": "সেই অন্ধকার",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "cabin",
+     "away": [
+      "near"
+     ],
+     "glow": [
+      "f-1"
+     ],
+     "stretch": 0,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-memory-1",
+     "text": "তিন বছর আগে। তিথি একা লিফটে।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-memory-2",
+     "text": "লোডশেডিং।",
+     "start": 3.6,
+     "end": 6.6,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "glow": [
+        "f-1",
+        "dark"
+       ],
+       "stretch": 0.8,
+       "mood": 0.35,
+       "poses": {
+        "hero": "jolt"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-memory-3",
+     "text": "কেউ আছেন?",
+     "start": 6.6,
+     "end": 9.6,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "rooted"
+       },
+       "thoughts": [
+        "কেউ আছেন?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ph-memory-4",
+     "text": "কুড়ি মিনিট পর দরজা খুলেছিল। ভয়টা থেকে গেছে।",
+     "start": 9.6,
+     "end": 14.8,
+     "evidence": [
+      "nhs111w-phobias",
+      "dailystar-lift-2025"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "thoughts": [],
+       "stretch": 0.3,
+       "mood": 0.2,
+       "poses": {
+        "hero": "lost"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-memory-5",
+     "text": "সেই দিনটা এখন প্রতিটা লিফটে এসে দাঁড়ায়।",
+     "start": 14.8,
+     "end": 19.6,
+     "evidence": [],
+     "cue": {
+      "view": "front",
+      "ease": 5,
+      "stage": {
+       "place": "lift",
+       "away": [
+        "two",
+        "one"
+       ],
+       "glow": [],
+       "stretch": 0.8,
+       "mood": 0.2,
+       "thoughts": [],
+       "poses": {
+        "hero": "rooted",
+        "near": "stayRight",
+        "by": "rail"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-memory-6",
+     "text": "সবার এমন ঘটনা থাকে না। কেউ ছোটবেলায় বাড়ির কারও ভয় দেখে শেখে।",
+     "start": 19.6,
+     "end": 26.4,
+     "evidence": [
+      "nhs111w-phobias",
+      "fife-phobias"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-memory-7",
+     "text": "লিফটে বাতাস চলে। আটকালে উদ্ধারের ব্যবস্থাও থাকে।",
+     "start": 26.4,
+     "end": 31.9,
+     "evidence": [
+      "dailystar-lift-2025"
+     ],
+     "cue": {
+      "view": "buttons",
+      "ease": 4,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "place": "cabin",
+       "away": [
+        "near"
+       ],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0,
+       "thoughts": [],
+       "poses": {
+        "hero": "standing"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "লিফটে আটকালে ভেতরের বোতাম টিপে বা ফোনে জানান, উদ্ধারের জন্য অপেক্ষা করুন।",
+   "duration": 31.9
+  },
+  {
+   "id": "ph-avoid",
+   "title": "সিঁড়ি দিয়ে পালানো",
+   "beat": "urge",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "stairs",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "lift",
+     "away": [
+      "near",
+      "by",
+      "two",
+      "one"
+     ],
+     "glow": [
+      "shut",
+      "stairs"
+     ],
+     "stretch": 0,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "lost"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-avoid-1",
+     "text": "তিথি প্রতিবার সিঁড়ি ধরে। সঙ্গে সঙ্গে বুক হালকা।",
+     "start": 0,
+     "end": 5.5,
+     "evidence": [
+      "nhs111w-phobias"
+     ],
+     "audio": null
+    },
+    {
+     "id": "ph-avoid-2",
+     "text": "মস্তিষ্ক তখন একটা ভুল শেখে: পালিয়েই বেঁচেছি।",
+     "start": 5.5,
+     "end": 10.7,
+     "evidence": [
+      "nhs111w-phobias"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "labels": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "near",
+        "by",
+        "two",
+        "one"
+       ],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-avoid-3",
+     "text": "তাই পরের বার ভয়টা আরও বড়।",
+     "start": 10.7,
+     "end": 14.3,
+     "evidence": [
+      "nhs111w-phobias"
+     ],
+     "cue": {
+      "view": "front",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "stage": {
+       "inside": 0,
+       "away": [
+        "near",
+        "by",
+        "two",
+        "one"
+       ],
+       "glow": [],
+       "stretch": 1,
+       "mood": 0,
+       "thoughts": [],
+       "poses": {
+        "hero": "rooted"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-avoid-4",
+     "text": "বান্ধবীর বাসা বারোতলায়, ডাক্তার দশতলায়। যাওয়া হয় না।",
+     "start": 14.3,
+     "end": 20.5,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "mood": 0.3,
+       "stretch": 0.5,
+       "poses": {
+        "hero": "lost"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-avoid-5",
+     "text": "এড়াতে এড়াতে জীবনটাই ছোট হয়ে আসে।",
+     "start": 20.5,
+     "end": 24.8,
+     "evidence": [
+      "nhs111w-phobias",
+      "nhs-phobias"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "glow": [
+        "shut"
+       ],
+       "mood": 0.4
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "এমন ভয় আপনার কিসে?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "কুকুর বা অন্য প্রাণী",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "near",
+         "by",
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0,
+        "mood": 0,
+        "thoughts": [
+         "কামড়াবে?"
+        ],
+        "poses": {
+         "hero": "jolt"
+        }
+       }
+      },
+      "reply": "ভয় কমানো যায়। তবে সত্যি কামড়ালে ১৫ মিনিট সাবান-পানিতে ধুয়ে তখনই হাসপাতাল।",
+      "evidence": [
+       "nhs111w-phobias",
+       "who-rabies"
+      ]
+     },
+     {
+      "text": "উঁচু জায়গা, লিফট, ভিড়",
+      "cue": {
+       "view": "front",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "near",
+         "by",
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0.8,
+        "mood": 0,
+        "thoughts": [],
+        "poses": {
+         "hero": "rooted"
+        }
+       }
+      },
+      "reply": "এগুলো রোজকার পথে পড়ে। তাই এড়াতে এড়াতে অনেক কিছু বাদ পড়ে যায়।",
+      "evidence": [
+       "nhs-phobias",
+       "nhs111w-phobias"
+      ]
+     },
+     {
+      "text": "সুচ বা রক্ত",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "near",
+         "by",
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0,
+        "mood": 0,
+        "thoughts": [],
+        "poses": {
+         "hero": "lost"
+        }
+       }
+      },
+      "reply": "এই ভয়ে কেউ কেউ অজ্ঞান হন। আগে জানালে শুয়ে নেওয়া যায়।",
+      "evidence": [
+       "bii-tension",
+       "nhs-fainting"
+      ]
+     },
+     {
+      "text": "এমন কিছু নেই",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0,
+        "mood": 0,
+        "thoughts": [],
+        "poses": {
+         "hero": "free",
+         "near": "stayRight",
+         "by": "rail"
+        }
+       }
+      },
+      "reply": "তবু পাশের কারও থাকতে পারে। জোর না করে জিজ্ঞেস করুন, কী করলে সুবিধা হয়।",
+      "evidence": [
+       "mind-phobia-friends"
+      ]
+     }
+    ]
+   },
+   "duration": 24.8
+  },
+  {
+   "id": "ph-mock",
+   "title": "এত বড় মেয়ে!",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "front",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "lift",
+     "away": [],
+     "glow": [],
+     "stretch": 0.4,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "rooted",
+      "near": "stayRight",
+      "by": "rail",
+      "two": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-mock-1",
+     "text": "এত বড় মেয়ে, লিফটে ভয়! ভিডিও কর, ভিডিও কর!",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [],
+     "cue": {
+      "view": "laugh"
+     },
+     "voice": "other",
+     "who": "two",
+     "audio": null
+    },
+    {
+     "id": "ph-mock-2",
+     "text": "হাসিটা কানে লাগে। ভয়ের সঙ্গে জোটে লজ্জা।",
+     "start": 5.1,
+     "end": 9.9,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "mood": 0.35,
+       "poses": {
+        "hero": "lost"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-mock-3",
+     "text": "ঠেলে ঢোকাও। একবার ঢুকলেই ভয় ভাঙবে।",
+     "start": 9.9,
+     "end": 14.2,
+     "evidence": [],
+     "cue": {
+      "view": "laugh"
+     },
+     "voice": "other",
+     "who": "two",
+     "audio": null
+    },
+    {
+     "id": "ph-mock-4",
+     "text": "না। জোর করলে বা চমকে দিলে ভয় আরও বাড়তে পারে।",
+     "start": 14.2,
+     "end": 19.5,
+     "evidence": [
+      "mind-phobia-friends"
+     ],
+     "cue": {
+      "view": "front",
+      "ease": 4,
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "stretch": 1,
+       "poses": {
+        "hero": "jolt"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-mock-5",
+     "text": "ভয়টা বিপদের চেয়ে অনেক বড়। তবু কষ্টটা সত্যি।",
+     "start": 19.5,
+     "end": 24.8,
+     "evidence": [
+      "nhs-phobias",
+      "fife-phobias"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "away": [
+        "two",
+        "one"
+       ],
+       "stretch": 0.4,
+       "mood": 0.2,
+       "poses": {
+        "hero": "heed"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 24.8
+  },
+  {
+   "id": "ph-child",
+   "title": "তুলির অন্ধকার",
+   "beat": "aftermath",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khata",
+     "stretch": 0,
+     "glow": [],
+     "poses": {
+      "hero": "startle",
+      "near": "toRight",
+      "by": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-child-1",
+     "text": "তুলির ভয় অন্ধকারে। বড় হওয়ার পথে অনেক ভয় আসে, এটা স্বাভাবিক।",
+     "start": 0,
+     "end": 6.8,
+     "evidence": [
+      "fife-phobias"
+     ],
+     "audio": null
+    },
+    {
+     "id": "ph-child-2",
+     "text": "চুপ কর, নইলে ভূতে ধরবে!",
+     "start": 6.8,
+     "end": 10,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "ph-child-3",
+     "text": "তুলি চুপ করে। ভয়টা চুপ করে না।",
+     "start": 10,
+     "end": 13.9,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "blank"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-child-4",
+     "text": "ভয় লাগছে বুঝি? আমি পাশে বসি।",
+     "start": 13.9,
+     "end": 17.6,
+     "evidence": [
+      "fife-phobias"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "by"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ph-child-5",
+     "text": "আজ দরজা পর্যন্ত, কাল সুইচ পর্যন্ত। ছোট ছোট ধাপ।",
+     "start": 17.6,
+     "end": 23,
+     "evidence": [
+      "fife-phobias"
+     ],
+     "cue": {
+      "view": "near",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-child-6",
+     "text": "শিশু কেঁদে ভয় জানায়। বড়রা লজ্জায় লুকায়।",
+     "start": 23,
+     "end": 28.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 28.1
+  },
+  {
+   "id": "ph-needle",
+   "title": "সুচের আগে একটা কথা",
+   "beat": "prepare",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "stretch": 0,
+     "glow": [],
+     "poses": {
+      "hero": "brace",
+      "doctor": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-needle-1",
+     "text": "ফয়সাল সুচ দেখলেই মাথা ঘুরে পড়ে যায়।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [
+      "bii-tension",
+      "nhs-fainting"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-needle-2",
+     "text": "এই ভয়টা একটু আলাদা। এতে রক্তচাপ হঠাৎ নেমে যেতে পারে।",
+     "start": 4.6,
+     "end": 10.5,
+     "evidence": [
+      "bii-tension"
+     ],
+     "cue": {
+      "view": "talk",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-needle-3",
+     "text": "আগেই বলেছেন, ভালো করেছেন। আপনি শুয়ে নিন।",
+     "start": 10.5,
+     "end": 15.3,
+     "evidence": [
+      "nhs-fainting"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "ph-needle-4",
+     "text": "টিকা বা রক্ত দেওয়ার আগেই জানান। তাহলে পড়ে গিয়ে চোট লাগে না।",
+     "start": 15.3,
+     "end": 22,
+     "evidence": [
+      "nhs-fainting"
+     ],
+     "cue": {
+      "view": "talk",
+      "ease": 4,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "poses": {
+        "hero": "listen"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-needle-5",
+     "text": "শরীর শক্ত করে রক্তচাপ ধরে রাখার একটা কৌশলও আছে। সেটা শিখিয়ে দেন প্রশিক্ষিত কেউ।",
+     "start": 22,
+     "end": 30.4,
+     "evidence": [
+      "bii-tension"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-needle-6",
+     "text": "ভয়ে টিকা বা চিকিৎসা বাদ দেবেন না।",
+     "start": 30.4,
+     "end": 34.6,
+     "evidence": [
+      "nhs-phobias"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "audio": null
+    }
+   ],
+   "note": "কৌশলটার গবেষণা এখানে মাত্র একজনকে নিয়ে। অজ্ঞান হওয়ার অন্য কারণও থাকে, তাই একবার ডাক্তার দেখান।",
+   "duration": 34.6
+  },
+  {
+   "id": "ph-beside",
+   "title": "আপনি যখন চান",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "lift",
+     "away": [
+      "two",
+      "one"
+     ],
+     "glow": [],
+     "stretch": 0.6,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "rooted",
+      "near": "stayRight",
+      "by": "rail"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-beside-1",
+     "text": "পাহারাদার সব দেখেছেন। তিনি হাসেননি।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "cue": {
+      "view": "guard",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-beside-2",
+     "text": "দরজাটা আমি ধরে রাখছি। আপনি যখন চান, তখন।",
+     "start": 4.3,
+     "end": 9,
+     "evidence": [
+      "mind-phobia-friends"
+     ],
+     "cue": {
+      "view": "guard"
+     },
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "ph-beside-3",
+     "text": "আজ না উঠলেও চলবে। আমি সিঁড়িতেই সঙ্গে যাব।",
+     "start": 9,
+     "end": 13.9,
+     "evidence": [
+      "mind-phobia-friends"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "stage": {
+       "stretch": 0.3,
+       "poses": {
+        "hero": "heed"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ph-beside-4",
+     "text": "কেউ টানছে না। শ্বাসটা একটু লম্বা হয়।",
+     "start": 13.9,
+     "end": 18.4,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 8,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "stretch": 0.2
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "বন্ধু বলল, \"আমি লিফটে উঠতে পারি না।\" আপনি কী বলবেন?",
+    "options": [
+     {
+      "text": "কী করলে তোমার সুবিধা হয়?",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0.1,
+        "mood": 0,
+        "thoughts": [],
+        "poses": {
+         "hero": "heed",
+         "near": "stayRight",
+         "by": "rail"
+        }
+       }
+      },
+      "reply": "সে-ই জানে কী লাগবে। জিজ্ঞেস করাটাই সম্মান।",
+      "evidence": [
+       "mind-phobia-friends"
+      ]
+     },
+     {
+      "text": "আরে ধুর, লিফটে আবার ভয় কিসের!",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0.6,
+        "mood": 0.3,
+        "thoughts": [],
+        "poses": {
+         "hero": "lost",
+         "near": "stayRight",
+         "by": "rail"
+        }
+       }
+      },
+      "reply": "এতে ভয় কমে না। পরের বার সে শুধু লুকাবে।",
+      "evidence": [
+       "mind-phobia-friends",
+       "fife-phobias"
+      ]
+     },
+     {
+      "text": "চোখ বন্ধ কর, আমি টেনে তুলছি।",
+      "fits": false,
+      "cue": {
+       "view": "front",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 1,
+        "mood": 0.2,
+        "thoughts": [],
+        "poses": {
+         "hero": "jolt",
+         "near": "stayRight",
+         "by": "rail"
+        }
+       }
+      },
+      "reply": "হঠাৎ জোর করলে ভয় বাড়তে পারে, বিশ্বাসও ভাঙে।",
+      "evidence": [
+       "mind-phobia-friends"
+      ]
+     },
+     {
+      "text": "চাইলে ডাক্তারের কাছে আমিও যাব।",
+      "fits": true,
+      "cue": {
+       "view": "near",
+       "stage": {
+        "place": "lift",
+        "away": [
+         "two",
+         "one"
+        ],
+        "glow": [],
+        "stretch": 0.1,
+        "mood": 0,
+        "thoughts": [],
+        "poses": {
+         "hero": "heed",
+         "near": "stayRight",
+         "by": "rail"
+        }
+       }
+      },
+      "reply": "প্রথম দিনটায় পাশে কেউ থাকলে যাওয়া সহজ হয়।",
+      "evidence": [
+       "mind-phobia-friends",
+       "nhs-helping-others"
+      ]
+     }
+    ]
+   },
+   "duration": 18.4
+  },
+  {
+   "id": "ph-ladder",
+   "title": "ভয়ের সিঁড়ি",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "stairs",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "lift",
+     "away": [
+      "two",
+      "one"
+     ],
+     "glow": [
+      "shut",
+      "stairs"
+     ],
+     "stretch": 0,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "heed",
+      "near": "stayRight",
+      "by": "rail"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-ladder-1",
+     "text": "সেদিন তিথি হেঁটে নয়তলায় উঠেছিল। চাকরিটা হয়েছে।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "ph-ladder-2",
+     "text": "এখন সে থেরাপিস্টের কাছে যায়। লিফটটাকে ভাগ করে নেয় ছোট ছোট ধাপে।",
+     "start": 5.6,
+     "end": 12.6,
+     "evidence": [
+      "nhs-phobias",
+      "nhs111w-phobias",
+      "dailystar-lift-2025"
+     ],
+     "cue": {
+      "view": "front",
+      "ease": 5,
+      "stage": {
+       "place": "lift",
+       "away": [
+        "two",
+        "one"
+       ],
+       "glow": [],
+       "stretch": 0.8,
+       "mood": 0,
+       "thoughts": [],
+       "poses": {
+        "hero": "standing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-ladder-3",
+     "text": "একটা ধাপে থাকে, যতক্ষণ ভয়টা না নামে। তারপর পরেরটা।",
+     "start": 12.6,
+     "end": 18.3,
+     "evidence": [
+      "nhs111w-phobias",
+      "dailystar-lift-2025"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 8,
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-ladder-4",
+     "text": "থাকতে থাকতে মস্তিষ্ক নতুন করে শেখে: এখানে বিপদ নেই।",
+     "start": 18.3,
+     "end": 24,
+     "evidence": [
+      "hauner-2012"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "prefrontal",
+       "cingulate"
+      ],
+      "labels": [
+       "prefrontal"
+      ],
+      "paths": [
+       "top-down"
+      ],
+      "physiology": {
+       "heartRate": 86,
+       "breathRate": 13,
+       "breathDepth": 0.6,
+       "tension": 0.28
+      },
+      "cut": 0,
+      "ease": 8,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "two",
+        "one"
+       ],
+       "glow": [],
+       "stretch": 0,
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-ladder-5",
+     "text": "এক দিনে নয়। এক সপ্তাহ শুধু বোতাম টেপা, সেটাও এগোনো।",
+     "start": 24,
+     "end": 29.8,
+     "evidence": [
+      "nhs111w-phobias"
+     ],
+     "cue": {
+      "view": "front",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "away": [
+        "two",
+        "one"
+       ],
+       "glow": [],
+       "stretch": 0.8,
+       "mood": 0,
+       "thoughts": [],
+       "poses": {
+        "hero": "standing",
+        "near": "stayRight",
+        "by": "rail"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "মস্তিষ্কের কথাটা মাকড়সার ভয়ের মাত্র ১২ জনের গবেষণা থেকে। ছয় মাস পরও সেখানে ভয়ের সাড়া কম ছিল। লিফটের ভয়ে এমন মাপা হয়নি।",
+   "interaction": {
+    "type": "touch",
+    "prompt": "তিথির সঙ্গে ধাপে ধাপে এগোন। পাঁচটা জায়গা ছুঁয়ে দিন।",
+    "note": "ভয় খুব বেশি হলে এটা একা নয়, প্রশিক্ষিত কারও সঙ্গে।",
+    "done": "লিফটটা আগের মাপেই ছিল। এখন তিথির চোখেও।",
+    "cue": {
+     "view": "front",
+     "stage": {
+      "place": "lift",
+      "away": [
+       "near",
+       "two",
+       "one"
+      ],
+      "glow": [],
+      "stretch": 0,
+      "mood": 0,
+      "thoughts": [],
+      "poses": {
+       "hero": "standing",
+       "by": "rail"
+      }
+     }
+    },
+    "from": {
+     "stretch": 1
+    },
+    "spots": [
+     {
+      "mark": "car",
+      "name": "দূর থেকে দেখা",
+      "reply": "শুধু তাকিয়ে থাকা। বুক কাঁপে, তারপর নামে।",
+      "evidence": [
+       "nhs111w-phobias",
+       "dailystar-lift-2025"
+      ],
+      "cue": {
+       "view": "front"
+      }
+     },
+     {
+      "mark": "button",
+      "name": "বোতাম টেপা",
+      "reply": "দরজা খোলে। ওঠা লাগবে না, আজ এটুকুই।",
+      "evidence": [
+       "nhs111w-phobias"
+      ],
+      "cue": {
+       "view": "front"
+      }
+     },
+     {
+      "mark": "sill",
+      "name": "খোলা দরজায় দাঁড়ানো",
+      "reply": "পাহারাদার দরজা ধরে আছেন। যেকোনো সময় ফেরা যায়।",
+      "evidence": [
+       "nhs111w-phobias",
+       "mind-phobia-friends"
+      ],
+      "cue": {
+       "view": "front"
+      }
+     },
+     {
+      "mark": "f-1",
+      "name": "এক তলা",
+      "reply": "এক তলা উঠে নেমে আসা। পরদিন আবার।",
+      "evidence": [
+       "dailystar-lift-2025",
+       "nhs111w-phobias"
+      ],
+      "cue": {
+       "view": "front",
+       "stage": {
+        "glow": [
+         "f-1"
+        ]
+       }
+      }
+     },
+     {
+      "mark": "f-9",
+      "name": "নয়তলা",
+      "reply": "অনেক ছোট ধাপের পরে, একটা বড় ধাপ।",
+      "evidence": [
+       "dailystar-lift-2025",
+       "nhs111w-phobias"
+      ],
+      "cue": {
+       "view": "front",
+       "stage": {
+        "glow": [
+         "f-9"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "duration": 29.8
+  },
+  {
+   "id": "ph-close",
+   "title": "নয়তলার জানালা",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "cabin",
+     "away": [
+      "near"
+     ],
+     "glow": [
+      "f-9"
+     ],
+     "stretch": 0.4,
+     "mood": 0,
+     "thoughts": [],
+     "poses": {
+      "hero": "rooted"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ph-close-1",
+     "text": "দরজা বন্ধ হয়। বুক ধড়ফড় করে। তিথি থাকে।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-close-2",
+     "text": "তিন। চার। পাঁচ।",
+     "start": 4.8,
+     "end": 7.8,
+     "evidence": [],
+     "cue": {
+      "view": "row",
+      "ease": 5
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ph-close-3",
+     "text": "ভয়টা ওঠে। তারপর একটু একটু করে নামে।",
+     "start": 7.8,
+     "end": 12.2,
+     "evidence": [
+      "nhs111w-phobias"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 10,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "stretch": 0,
+       "poses": {
+        "hero": "standing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-close-4",
+     "text": "দরজা খোলে। নিচে পুরো শহর।",
+     "start": 12.2,
+     "end": 15.6,
+     "evidence": [],
+     "cue": {
+      "view": "window",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "open"
+       ],
+       "poses": {
+        "hero": "free"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-close-5",
+     "text": "ভয়টা সঙ্গে ছিল। তবু আমি উঠেছি।",
+     "start": 15.6,
+     "end": 19.5,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ph-close-6",
+     "text": "ভয়ে পড়া, কাজ বা চিকিৎসা আটকে গেলে ডাক্তার বা থেরাপিস্ট দেখান।",
+     "start": 19.5,
+     "end": 26.3,
+     "evidence": [
+      "nhs-phobias",
+      "nhs111w-phobias"
+     ],
+     "cue": {
+      "view": "window",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-close-7",
+     "text": "এই ভয়ের ভালো চিকিৎসা আছে।",
+     "start": 26.3,
+     "end": 29.8,
+     "evidence": [
+      "nhs111w-phobias",
+      "nhs-phobias"
+     ],
+     "cue": {
+      "view": "out",
+      "ease": 7
+     },
+     "audio": null
+    }
+   ],
+   "duration": 29.8
+  }
+ ],
+ "casting": {
+  "lift": {
+   "hero": "tithi",
+   "near": "nabila",
+   "by": "pahara"
+  },
+  "cabin": {
+   "hero": "tithi",
+   "near": "nabila"
+  },
+  "chamber": {
+   "hero": "imran",
+   "near": null
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "ফোবিয়া",
+   "en": "Phobia",
+   "meaning": "একটা জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবনে বাধা দেয়।",
+   "evidence": [
+    "nhs-phobias"
+   ]
+  },
+  {
+   "term": "ভয়ের সিঁড়ি",
+   "en": "Graded exposure",
+   "meaning": "ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। এক ধাপে ভয় নামলে তারপর পরের ধাপ।",
+   "evidence": [
+    "nhs111w-phobias",
+    "dailystar-lift-2025"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "ভয়ের জিনিসটা বারবার এড়িয়ে গেলে কী হয়?",
+   "options": [
+    "ভয় নিজে নিজে চলে যায়",
+    "তখন স্বস্তি লাগে, পরে ভয় বড় হয়",
+    "কিছুই বদলায় না"
+   ],
+   "answer": 1,
+   "explain": "মস্তিষ্ক শেখে, পালিয়েই বেঁচেছি। তাই পরের বার ঘণ্টা আরও জোরে বাজে।",
+   "scene": "ph-avoid",
+   "evidence": [
+    "nhs111w-phobias"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "বন্ধু লিফটে উঠতে ভয় পাচ্ছে। কোনটা ভালো?",
+   "options": [
+    "ঠেলে ঢোকানো",
+    "হেসে উড়িয়ে দেওয়া",
+    "তার গতিতে পাশে থাকা"
+   ],
+   "answer": 2,
+   "explain": "জোর করলে বা চমকে দিলে ভয় বাড়তে পারে।",
+   "scene": "ph-beside",
+   "evidence": [
+    "mind-phobia-friends"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "ভয়টা বিপদের চেয়ে বড়, কষ্টটা তবু সত্যি।",
+   "still": "ph-mock-5"
+  },
+  {
+   "text": "এড়ালে তখন স্বস্তি, পরে ভয় বাড়ে।",
+   "still": "ph-avoid-3"
+  },
+  {
+   "text": "জোর নয়। তার গতিতে, তার পাশে।",
+   "still": "ph-beside-2"
+  },
+  {
+   "text": "ছোট ছোট ধাপে এগোনো যায়।",
+   "still": "ph-close-4"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "সুচ, রক্ত বা প্রাণী ছবিতে দেখানো হয় না, যাতে যাঁর এই ভয় আছে তিনিও দেখতে পারেন।",
+  "রক্তচাপ ধরে রাখার কৌশলটা আছে, শুধু এটুকু বলা হয়েছে; কীভাবে করতে হয় শেখানো হয়নি।",
+  "কুকুরের কামড় আর বুকের চাপকে ভয় বলে উড়িয়ে দেওয়া হয়নি।",
+  "বিশেষজ্ঞ আগে দেখবেন: ভয়ের সিঁড়ি একা কতদূর নিরাপদ, আর সুচের ভয়ের দৃশ্যটা ঠিক আছে কি না।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "তিথি ও লিফটের গল্প, নতুন দুটি জায়গাসহ (লিফটের সামনে, লিফটের ভেতরে)। চালিয়ে দেখা হয়নি।"
+  }
+ ],
+ "duration": 277.3
+}

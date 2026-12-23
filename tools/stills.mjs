@@ -3,6 +3,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer } from 'vite';
+import { MOMENTS, moment } from './content/body.mjs';
 import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
 
 const only = process.argv.slice(2);
@@ -15,6 +16,8 @@ await vite.close();
 const jobs = lessons.flatMap((l) => l.scenes.flatMap((s) => s.segments.map((g, i) => ({ id: g.id, lesson: l.id, state: resolveState(s, i), size: [820, 820] }))));
 const byId = (id) => jobs.find((j) => j.id === id).state;
 jobs.push({ id: 'cover', lesson: 'panic-attack', state: { ...byId('what-3'), labels: [], paths: ['sympathetic'], highlight: [] }, size: [1100, 1100] });
+// The living body by itself, one picture a moment (bs-<moment>). The page about one feeling can show them where 3D cannot run: `stills` in src/content/inside.json.
+for (const id of MOMENTS) jobs.push({ id: `bs-${id}`, lesson: 'panic-attack', state: moment(id), size: [820, 820] });
 const out = join(root, 'public/fallback');
 await mkdir(out, { recursive: true });
 const drawn = await readdir(out);

@@ -1,0 +1,117 @@
+{
+  "note": "Who speaks with which voice, and how. People are the ids in the lessons' casting; roles are the 'who' of a line. The first voice that is not already telling the story is used. Chosen by measured pitch and clear words, not by ear: listen and change.",
+  "cleared": false,
+  "cleared_note": "Stays false until docs/assets-and-licences.md says in writing whose voices these are, that they agreed, and that the owner has accepted it. make.py will not put sound into the app before that.",
+  "narrator": {
+    "female": "nina",
+    "male": "omar",
+    "default": "nina"
+  },
+  "women": ["rahima", "shiuli", "jamila", "tithi", "tania", "nazma", "salma", "nabila", "tuli", "mitu", "moyna", "dadi", "khala", "tuni", "meem", "nusrat", "jui"],
+  "people": {
+    "rahima": ["nina", "sofia"],
+    "shiuli": ["aliya", "nina"],
+    "jamila": ["maya", "sofia"],
+    "tithi": ["aliya", "sofia"],
+    "tania": ["sofia", "aliya"],
+    "nazma": ["nina", "sofia"],
+    "salma": ["sofia", "nina"],
+    "nabila": ["aliya", "sofia"],
+    "tuli": ["aliya", "sofia"],
+    "mitu": ["sofia", "aliya"],
+    "moyna": ["aliya", "sofia"],
+    "tuni": ["sofia"],
+    "dadi": ["maya"],
+    "khala": ["maya"],
+    "karim": ["bob", "sam"],
+    "sohel": ["jon", "sam"],
+    "selim": ["sam", "jon"],
+    "tanvir": ["jon", "sam"],
+    "imran": ["omar", "jon"],
+    "rafi": ["jon", "sam"],
+    "rakib": ["omar", "jon"],
+    "arif": ["sam", "jon"],
+    "tutul": ["sofia"],
+    "meem": ["sofia", "aliya"],
+    "nusrat": ["aliya", "sofia"],
+    "jui": ["aliya", "sofia"],
+    "raju": ["jon"],
+    "arko": ["jon"],
+    "shihab": ["jon"],
+    "nayeem": ["jon", "sam"],
+    "labib": ["jon"],
+    "himel": ["jon", "sam"],
+    "sakib": ["jon", "sam"],
+    "chacha": ["sam", "bob"],
+    "pahara": ["bob", "sam"]
+  },
+  "roles": {
+    "doctor": ["sam", "bob"],
+    "ma": ["maya", "sofia"],
+    "aunt": ["maya", "sofia"],
+    "seller": ["bob", "jon"],
+    "mate": ["jon", "sam"],
+    "friend": ["sofia", "aliya"],
+    "near": ["sofia", "jon"],
+    "default": ["sam", "sofia"],
+    "maa": ["maya", "sofia"],
+    "saas": ["maya", "sofia"],
+    "bou": ["sofia", "aliya"],
+    "bon": ["aliya", "sofia"],
+    "baba": ["sam", "bob"],
+    "son": ["jon", "sam"],
+    "teacher": ["bob", "sam"],
+    "cook": ["maya", "sofia"]
+  },
+  "tones": {
+    "guide": {
+      "style": "calm and soothing, slowly",
+      "temp": 0.5,
+      "tail": 0.35,
+      "for": "the story, the body, what helps"
+    },
+    "tender": {
+      "style": "soft and affectionate, slowly",
+      "temp": 0.5,
+      "tail": 0.5,
+      "for": "a companion, comfort, hope"
+    },
+    "calming": {
+      "style": "calm and soothing, slowly",
+      "temp": 0.5,
+      "tail": 0.9,
+      "for": "the calm page and breathing"
+    },
+    "inner": {
+      "style": "hushed, almost whispering, slowly",
+      "temp": 0.5,
+      "tail": 0.4,
+      "for": "thoughts inside the head"
+    },
+    "steady": {
+      "style": "calm and steady",
+      "temp": 0.45,
+      "tail": 0.2,
+      "for": "danger signs and phone numbers: clear, not slow, never frightened"
+    },
+    "doctor": {
+      "style": "calm and steady, slowly",
+      "temp": 0.5,
+      "tail": 0.35,
+      "for": "the doctor"
+    },
+    "talk": {
+      "style": "warm and gentle",
+      "temp": 0.5,
+      "tail": 0.25,
+      "for": "people talking to each other"
+    },
+    "child": {
+      "style": "bright and happy",
+      "temp": 0.5,
+      "tail": 0.25,
+      "for": "a child speaking. The model has no child; this is its highest grown voice, lightly read"
+    }
+  },
+  "children": ["tuni", "tutul"]
+}

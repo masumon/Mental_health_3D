@@ -1,0 +1,4 @@
+{
+  "names": {"hero": "নাসির", "near": "লায়লা", "doctor": "ডাক্তার", "friend": "রাশেদ, বন্ধু", "aunt": "এক আত্মীয়"},
+  "noFact": ["mh-onset-1", "mh-onset-2", "mh-onset-3", "mh-onset-4", "mh-onset-5", "mh-onset-6", "mh-onset-7", "mh-body-1", "mh-body-2", "mh-body-3", "mh-brain-1", "mh-outside-1", "mh-outside-2", "mh-outside-3", "mh-outside-4", "mh-outside-5", "mh-sign-1", "mh-sign-7", "mh-talk-1", "mh-talk-2", "mh-talk-3", "mh-talk-4", "mh-talk-6", "mh-yes-1", "mh-steps-1", "mh-close-1", "mh-close-2", "mh-close-3", "mh-close-4"]
+}
