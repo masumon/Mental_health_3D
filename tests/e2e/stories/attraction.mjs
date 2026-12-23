@@ -14,8 +14,8 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
     assert.equal(seen, 'visible', `scene ${i} is drawn`);
   }
   for (const [at_, ask, pick, reply, next] of [
-    [3, 'উত্তর না এলে আপনি কী করেন?', 'বারবার ফোন দেখি', /ইশারা পেলেই টান জাগতে পারে/, 'at-brain'],
-    [8, 'আপনি সাদিয়ার জায়গায়। এখন কী বলবেন?', 'ঠিক আছে। সোজা বলার জন্য ধন্যবাদ।', /দুজনের মানই থাকল/, 'at-help'],
+    [3, 'উত্তর না এলে আপনি কী করেন?', 'বারবার ফোন দেখি', /ইশারা পেলেই টান জাগতে পারে/, 'tn-brain'],
+    [8, 'আপনি সাদিয়ার জায়গায়। এখন কী বলবেন?', 'ঠিক আছে। সোজা বলার জন্য ধন্যবাদ।', /দুজনের মানই থাকল/, 'tn-help'],
   ]) {
     await step(p, at_);
     await p.getByText(ask).waitFor({ timeout: 240000 });

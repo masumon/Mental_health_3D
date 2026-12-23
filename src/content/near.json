@@ -163,7 +163,7 @@
     "attraction": {
       "sees": ["আড্ডায় বসেও ফোনের দিকে তাকিয়ে থাকে", "টুং শব্দে চমকে ওঠে, তারপর চুপ"],
       "taken": "শুধু ঢং বা প্রেমের নেশা নয়",
-      "still": "at-seen-2",
+      "still": "tn-seen-2",
       "evidence": ["berridge-robinson-2016", "nhs-helping-others"]
     }
   }

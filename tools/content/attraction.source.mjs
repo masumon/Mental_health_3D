@@ -24,7 +24,7 @@ export default {
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।',
   scenes: [
     {
-      id: 'at-meet', title: 'করিডরে একটা কথা', beat: 'onset', lens: 'inside', setting: 'urban',
+      id: 'tn-meet', title: 'করিডরে একটা কথা', beat: 'onset', lens: 'inside', setting: 'urban',
       state: start('korridor', 'wide', { stretch: 0.1, poses: { hero: 'hearLeft', near: 'stayRight', friend: 'free' } }),
       segments: [
         { text: 'বিশ্ববিদ্যালয়ের করিডর। সাদিয়া আর ফাহাদ কথা বলছে।', ev: [], cue: { ease: 4 } },
@@ -36,7 +36,7 @@ export default {
       ],
     },
     {
-      id: 'at-ting', title: 'টুং', beat: 'body', lens: 'inside', setting: 'urban',
+      id: 'tn-ting', title: 'টুং', beat: 'body', lens: 'inside', setting: 'urban',
       state: start('poth', 'wide', { stretch: 0.35, poses: { hero: 'phone' } }),
       segments: [
         { text: 'সেই রাত। হলের বিছানায় সাদিয়া একা।', ev: [], cue: { ease: 4 } },
@@ -50,7 +50,7 @@ export default {
       note: 'নতুন ভালো লাগায় খিদে বা ঘুম কমতে পারে, আবার না-ও পারে। একেকজনের একেক রকম।',
     },
     {
-      id: 'at-path', title: 'আলো সরে যায়', beat: 'urge', lens: 'inside', setting: 'urban',
+      id: 'tn-path', title: 'আলো সরে যায়', beat: 'urge', lens: 'inside', setting: 'urban',
       state: start('poth', 'path', { stretch: 0.4, poses: { hero: 'phone' } }, { physiology: glad }),
       segments: [
         { text: 'সাদিয়া লিখল, কাল ক্লাসে আসবে?', ev: [], cue: { ease: 4 } },
@@ -73,7 +73,7 @@ export default {
       },
     },
     {
-      id: 'at-brain', title: 'টানটা কোথা থেকে', beat: 'clear-thinking', lens: 'inside', setting: 'any',
+      id: 'tn-brain', title: 'টানটা কোথা থেকে', beat: 'clear-thinking', lens: 'inside', setting: 'any',
       state: start('poth', 'face', { stretch: 0.8, poses: { hero: 'phone' } }, { physiology: uneasy }),
       segments: [
         { text: 'টুং শুনলে মাথার ভেতরে কী হয়?', ev: [], cue: { ease: 4, stage: { glow: ['light'] } } },
@@ -93,7 +93,7 @@ export default {
       note: 'মানুষের মস্তিষ্কের ছবিতে রক্তপ্রবাহ দেখা যায়, ডোপামিন সরাসরি দেখা যায় না। অনেক প্রমাণ প্রাণীর ওপর গবেষণা থেকে।',
     },
     {
-      id: 'at-seen', title: 'পাশে থেকেও নেই', beat: 'aftermath', lens: 'outside', setting: 'urban',
+      id: 'tn-seen', title: 'পাশে থেকেও নেই', beat: 'aftermath', lens: 'outside', setting: 'urban',
       state: start('campus', 'wide', { stretch: 0, poses: { hero: 'phone', near: 'toRight', friend: 'stand' } }, { physiology: uneasy }),
       segments: [
         { text: 'পরদিন। সবাই গল্প করছে, সাদিয়া ফোনে।', ev: [], cue: { ease: 4 } },
@@ -106,7 +106,7 @@ export default {
       note: 'বাড়ির মানুষও এভাবে শুরু করতে পারেন। আগে শুনুন, তারপর কথা।',
     },
     {
-      id: 'at-detox', title: 'সব বন্ধ করলেই ঠিক?', beat: 'belief', lens: 'inside', setting: 'any',
+      id: 'tn-detox', title: 'সব বন্ধ করলেই ঠিক?', beat: 'belief', lens: 'inside', setting: 'any',
       state: start('poth', 'hand', { stretch: 0.8, poses: { hero: 'phone' } }, { physiology: uneasy }),
       segments: [
         { text: 'ফোনে এক ভিডিও বলছে, ডোপামিন ডিটক্স করলেই সব ঠিক।', ev: [], cue: { ease: 4, stage: { glow: ['phone'] } } },
@@ -117,7 +117,7 @@ export default {
       ],
     },
     {
-      id: 'at-steps', title: 'চারটা আলো', beat: 'steps', lens: 'inside', setting: 'any',
+      id: 'tn-steps', title: 'চারটা আলো', beat: 'steps', lens: 'inside', setting: 'any',
       state: start('poth', 'wide', { stretch: 0.9, poses: { hero: 'phone' } }, { physiology: uneasy }),
       segments: [
         { text: 'শোয়ার আগে ফোনটা ঘরের আরেক মাথায় রাখুন।', ev: ['nhs-insomnia'], cue: { ease: 4, stage: { poses: { hero: 'sit' } } } },
@@ -140,7 +140,7 @@ export default {
       },
     },
     {
-      id: 'at-respect', title: 'একটা "না"', beat: 'companion', lens: 'outside', setting: 'urban',
+      id: 'tn-respect', title: 'একটা "না"', beat: 'companion', lens: 'outside', setting: 'urban',
       state: start('korridor', 'pair', { stretch: 0.6, away: ['friend'], poses: { hero: 'hearLeft', near: 'stayRight' } }, { physiology: glad }),
       segments: [
         { text: 'তোমাকে আমার ভালো লাগে।', ev: [], ...me, cue: { ease: 4, view: 'face' } },
@@ -160,7 +160,7 @@ export default {
       },
     },
     {
-      id: 'at-help', title: 'কখন কাউকে বলবেন', beat: 'help', lens: 'outside', setting: 'urban',
+      id: 'tn-help', title: 'কখন কাউকে বলবেন', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide', { poses: { hero: 'sit', near: 'toRight', doctor: 'listen' } }),
       segments: [
         { text: 'দুই সপ্তাহের বেশি মন খারাপ, রোজের কাজ আটকে আছে? ডাক্তার দেখান।', ev: ['nhs-low-mood'], cue: { ease: 4 } },
@@ -175,7 +175,7 @@ export default {
       ],
     },
     {
-      id: 'at-close', title: 'অনেক আলোর একটা', beat: 'hope', lens: 'inside', setting: 'any',
+      id: 'tn-close', title: 'অনেক আলোর একটা', beat: 'hope', lens: 'inside', setting: 'any',
       state: start('poth', 'face', { stretch: 0.1, poses: { hero: 'sit' } }, { physiology: calm }),
       segments: [
         { text: 'আবার রাত। ফোনটা ঘরের আরেক মাথায়।', ev: [], cue: { ease: 4 } },
@@ -194,14 +194,14 @@ export default {
     { term: 'সম্মতি', en: 'Consent', meaning: 'চাপ বা ভয় ছাড়া নিজে থেকে বলা "হ্যাঁ"। চুপ থাকা মানে হ্যাঁ নয়, আর মন যেকোনো সময় বদলানো যায়।', evidence: ['brook-consent'] },
   ],
   checks: [
-    { id: 'q1', question: 'ডোপামিন বেশি কাজ করে কোথায়?', options: ['শুধু সুখে', 'চাওয়া আর এগিয়ে যাওয়ার টানে', 'শুধু প্রেমে'], answer: 1, explain: 'তাই টান থাকে, হাতে পেয়ে তেমন আনন্দ না হলেও।', scene: 'at-brain', evidence: ['berridge-robinson-2016', 'umich-dopamine'] },
-    { id: 'q2', question: 'কেউ ছবি ছড়ানোর ভয় দেখিয়ে টাকা চাইলে?', options: ['টাকা দিয়ে মিটিয়ে ফেলি', 'সব মেসেজ মুছে ফেলি', 'টাকা না দিয়ে প্রমাণ রাখি, কাউকে বলি'], answer: 2, explain: 'টাকা দিলেও হুমকি থামবে, এমন ভরসা নেই। প্রমাণ রাখলে সাহায্য পাওয়া সহজ।', scene: 'at-help', evidence: ['nca-sextortion'] },
+    { id: 'q1', question: 'ডোপামিন বেশি কাজ করে কোথায়?', options: ['শুধু সুখে', 'চাওয়া আর এগিয়ে যাওয়ার টানে', 'শুধু প্রেমে'], answer: 1, explain: 'তাই টান থাকে, হাতে পেয়ে তেমন আনন্দ না হলেও।', scene: 'tn-brain', evidence: ['berridge-robinson-2016', 'umich-dopamine'] },
+    { id: 'q2', question: 'কেউ ছবি ছড়ানোর ভয় দেখিয়ে টাকা চাইলে?', options: ['টাকা দিয়ে মিটিয়ে ফেলি', 'সব মেসেজ মুছে ফেলি', 'টাকা না দিয়ে প্রমাণ রাখি, কাউকে বলি'], answer: 2, explain: 'টাকা দিলেও হুমকি থামবে, এমন ভরসা নেই। প্রমাণ রাখলে সাহায্য পাওয়া সহজ।', scene: 'tn-help', evidence: ['nca-sextortion'] },
   ],
   summary: [
-    { text: 'টান মানেই সুখ নয়, এটা চাওয়ার তাগিদ।', still: 'at-brain-3' },
-    { text: 'উত্তর নেই মানে শুধু উত্তর নেই।', still: 'at-path-7' },
-    { text: 'নিজের চারটা আলো জ্বালিয়ে রাখুন।', still: 'at-close-5' },
-    { text: '"না" মানে না। ছবির হুমকিতে টাকা নয়।', still: 'at-respect-4' },
+    { text: 'টান মানেই সুখ নয়, এটা চাওয়ার তাগিদ।', still: 'tn-brain-3' },
+    { text: 'উত্তর নেই মানে শুধু উত্তর নেই।', still: 'tn-path-7' },
+    { text: 'নিজের চারটা আলো জ্বালিয়ে রাখুন।', still: 'tn-close-5' },
+    { text: '"না" মানে না। ছবির হুমকিতে টাকা নয়।', still: 'tn-respect-4' },
   ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
