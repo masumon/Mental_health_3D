@@ -88,7 +88,7 @@ ${state.legend} Order is the order to build in.
 | Topic | Name | Group | State |
 |---|---|---|---|
 ${topics.map((t) => `| [${t.id}](${t.id}.md) | ${t.name_bn} | ${t.build_step} | ${told(t.id)} |`).join('\n')}
-| T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (\`#/help/alone\`), never a story; its words are in [T00](T00.md) |
+${Object.entries(state).filter(([id, s]) => s.name && !topics.some((t) => t.id === id)).map(([id, s]) => `| ${id} | ${s.name} | added later | ${told(id)}; its outline is not in the research file yet |\n`).join('')}| T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (\`#/help/alone\`), never a story; its words are in [T00](T00.md) |
 
 Before you take an open topic, look at the branches on GitHub (\`git fetch && git branch -r\`), then set its state in \`state.json\` to \`building\` with your branch and push that first.
 `);

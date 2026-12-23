@@ -1,0 +1,2025 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "ocd",
+ "version": "0.1.0",
+ "title": "খচখচে চিন্তা ও বারবার করা (OCD)",
+ "subtitle": "নাঈমের কল",
+ "audience": "যাঁর মনে একই চিন্তা বারবার ফেরে, আর যিনি তাঁর পাশে থাকেন",
+ "ages": [
+  "teen",
+  "adult"
+ ],
+ "contentNote": "এখানে বারবার হাত ধোয়া আর মনের খচখচে ভয় আছে। অস্বস্তি লাগলে থামুন, বা পরে আসুন। নাঈম বানানো চরিত্র।",
+ "objectives": [
+  "খচখচে চিন্তা আর বারবার করার চক্রটা চেনা",
+  "চিন্তা আসা আর মানুষটার চরিত্র যে এক নয়",
+  "কাছের মানুষ কীভাবে পাশে থাকবেন, আর কখন ডাক্তার"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "oc-onset",
+   "title": "কলটা বন্ধ হয় না",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "near"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-onset-1",
+     "text": "ভোর হচ্ছে। ঢাকার এক মেস। নাঈম হাত ধুচ্ছে।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-onset-2",
+     "text": "হাত পরিষ্কার হয়ে গেছে অনেক আগেই।",
+     "start": 4.8,
+     "end": 8.9,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "hands"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-onset-3",
+     "text": "তবু কলটা বন্ধ হয় না।",
+     "start": 8.9,
+     "end": 11.9,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "side",
+      "stage": {
+       "glow": [
+        "tap"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-onset-4",
+     "text": "নাঈম, নামাজের সময় যাচ্ছে।",
+     "start": 11.9,
+     "end": 15.4,
+     "evidence": [],
+     "cue": {
+      "view": "mate",
+      "stage": {
+       "glow": []
+      }
+     },
+     "voice": "other",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "oc-onset-5",
+     "text": "আর একবার। এইবারই শেষ।",
+     "start": 15.4,
+     "end": 18.4,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 88,
+       "breathRate": 17,
+       "breathDepth": 0.45,
+       "tension": 0.3
+      },
+      "ease": 5,
+      "stage": {
+       "thoughts": [
+        "আর একবার"
+       ],
+       "mood": 0.15
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "duration": 18.4
+  },
+  {
+   "id": "oc-body",
+   "title": "হাত জ্বলে, বুক কাঁপে",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "hands",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 88,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "glow": [
+      "hot-hands"
+     ],
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-body-1",
+     "text": "এত পানি আর সাবানে চামড়া শুকিয়ে ফেটে গেছে। জ্বলে।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [
+      "nhs-wales-dermatitis"
+     ],
+     "audio": null
+    },
+    {
+     "id": "oc-body-2",
+     "text": "থামতে গেলেই বুক ধড়ফড়।",
+     "start": 5.6,
+     "end": 8.8,
+     "evidence": [
+      "nhs-ocd-symptoms",
+      "openstax-ans"
+     ],
+     "cue": {
+      "view": "body",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "hot-chest"
+       ],
+       "poses": {
+        "hero": "standing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-body-3",
+     "text": "চলুন, ভেতরে দেখি।",
+     "start": 8.8,
+     "end": 11.8,
+     "evidence": [],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-body-4",
+     "text": "মন বলছে, বিপদ এখনো আছে। শরীর সেটা মেনে তৈরি হয়ে থাকে।",
+     "start": 11.8,
+     "end": 17.8,
+     "evidence": [
+      "openstax-ans",
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "paths": [
+       "sympathetic"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-body-5",
+     "text": "এই অস্বস্তি বানানো নয়। তাই সে আবার কলের কাছে যায়।",
+     "start": 17.8,
+     "end": 23.5,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "side",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "wash"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.5
+  },
+  {
+   "id": "oc-thorn",
+   "title": "ছোট একটা কাঁটা",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "thorn",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 88,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "poses": {
+      "hero": "standing"
+     },
+     "stretch": 0.35,
+     "mood": 0.15
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-thorn-1",
+     "text": "ঠিকমতো হলো তো?",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "ease": 3
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "oc-thorn-2",
+     "text": "ভেতরে যেন একটা কাঁটা ঘুরছে।",
+     "start": 3,
+     "end": 6.6,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "stage": {
+       "stretch": 0.6
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-thorn-3",
+     "text": "ধুলে কাঁটা প্রায় থেমে যায়।",
+     "start": 6.6,
+     "end": 10.2,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "ease": 5,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "stretch": 0.12,
+       "mood": 0,
+       "poses": {
+        "hero": "wash"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-thorn-4",
+     "text": "একটু পরেই আবার ঘোরে।",
+     "start": 10.2,
+     "end": 13.2,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 88,
+       "breathRate": 17,
+       "breathDepth": 0.45,
+       "tension": 0.3
+      },
+      "stage": {
+       "stretch": 0.75,
+       "mood": 0.2,
+       "poses": {
+        "hero": "standing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-thorn-5",
+     "text": "যতবার ধোয়া, কাঁটার পথ তত গভীর।",
+     "start": 13.2,
+     "end": 17.1,
+     "evidence": [
+      "mind-ocd-friends",
+      "cntw-ocd"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "stretch": 1,
+       "mood": 0.3
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "compare",
+    "prompt": "ধোয়ার পরপর আর একটু পরে, দুটো মিলিয়ে দেখুন।",
+    "a": {
+     "label": "ধোয়ার পরপর",
+     "physiology": {
+      "heartRate": 72,
+      "breathRate": 13,
+      "breathDepth": 0.45,
+      "tension": 0
+     }
+    },
+    "b": {
+     "label": "একটু পরে",
+     "physiology": {
+      "heartRate": 98,
+      "breathRate": 19,
+      "breathDepth": 0.55,
+      "tension": 0.3
+     }
+    },
+    "cue": {
+     "view": "thorn",
+     "stage": {
+      "stretch": 0.5,
+      "poses": {
+       "hero": "standing"
+      }
+     }
+    }
+   },
+   "note": "কাঁটা একটা উপমা। হৃৎস্পন্দনের সংখ্যাগুলো শুধু বোঝানোর জন্য নেওয়া উদাহরণ।",
+   "duration": 17.1
+  },
+  {
+   "id": "oc-brain",
+   "title": "বিপদ কেটে যাওয়ার খবর",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 88,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "poses": {
+      "hero": "standing"
+     },
+     "stretch": 0.6
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-brain-1",
+     "text": "চোখ দেখছে, হাত পরিষ্কার।",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "hands"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-brain-2",
+     "text": "মস্তিষ্কে একটা খবর আসার কথা, বিপদ কেটে গেছে।",
+     "start": 3.3,
+     "end": 8.4,
+     "evidence": [
+      "shephard-2021"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0
+      },
+      "cut": 1,
+      "highlight": [
+       "prefrontal"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-brain-3",
+     "text": "গবেষকদের ধারণা, OCD-তে এই খবরটা জোর পায় না।",
+     "start": 8.4,
+     "end": 13.5,
+     "evidence": [
+      "shephard-2021"
+     ],
+     "cue": {
+      "paths": [
+       "threat-network"
+      ],
+      "highlight": [
+       "prefrontal",
+       "amygdala"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-brain-4",
+     "text": "তাই ভয়টা থেকে যায়, আর হাত আবার কলের দিকে যায়।",
+     "start": 13.5,
+     "end": 19,
+     "evidence": [
+      "shephard-2021",
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "brain"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-brain-5",
+     "text": "জোর করে বললেই থামে না। এটা একগুঁয়েমি নয়।",
+     "start": 19,
+     "end": 23.9,
+     "evidence": [
+      "nhs-ocd-symptoms",
+      "nhs-wales-ocd"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.5
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "ছবিটা সরল করা। OCD কেন হয়, তা এখনো পুরোপুরি জানা যায়নি।",
+   "duration": 23.9
+  },
+  {
+   "id": "oc-outside",
+   "title": "বাইরে থেকে",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "door",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 88,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "near"
+     ],
+     "poses": {
+      "hero": "wash"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-outside-1",
+     "text": "তুই তো একটু বেশিই পরিষ্কার!",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "view": "mate"
+     },
+     "voice": "other",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "oc-outside-2",
+     "text": "সবাই হাসে। কেউ কাঁটাটা দেখে না।",
+     "start": 3.6,
+     "end": 7.5,
+     "evidence": [
+      "mind-ocd-friends"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0.7,
+       "mood": 0.15
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-outside-3",
+     "text": "নাঈম পরিষ্কার থাকতে ভালোবাসে বলে ধোয় না। ভয়টা থামাতে ধোয়।",
+     "start": 7.5,
+     "end": 14.1,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "hands"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-outside-4",
+     "text": "লজ্জায় সে কাউকে বলেও না।",
+     "start": 14.1,
+     "end": 17.5,
+     "evidence": [
+      "mind-ocd-friends"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "standing"
+       },
+       "stretch": 0.4
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-outside-5",
+     "text": "কারও ধোয়া। কারও আবার অন্য কিছু।",
+     "start": 17.5,
+     "end": 21.5,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "body"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার কাঁটাটা কোথায় আটকায়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "তালা বা চুলা বারবার দেখা",
+      "cue": {
+       "view": "door",
+       "stage": {
+        "glow": [
+         "door"
+        ],
+        "stretch": 0.4
+       }
+      },
+      "reply": "দু-একবার দেখা স্বাভাবিক। দেখেও মন না মানলে, আর দিন আটকে গেলে, কাউকে বলুন।",
+      "evidence": [
+       "nhs-ocd-symptoms"
+      ]
+     },
+     {
+      "text": "বারবার ধোয়া",
+      "cue": {
+       "view": "hands",
+       "stage": {
+        "glow": [
+         "water"
+        ],
+        "stretch": 0.4
+       }
+      },
+      "reply": "হাত পরিষ্কার, তবু মন মানে না। কষ্টটা হাতে নয়, খচখচে ভয়টায়।",
+      "evidence": [
+       "nhs-ocd-symptoms"
+      ]
+     },
+     {
+      "text": "বারবার গোনা বা সাজানো",
+      "cue": {
+       "view": "side",
+       "stage": {
+        "glow": [
+         "soap"
+        ],
+        "stretch": 0.4
+       }
+      },
+      "reply": "ঠিক না হওয়া পর্যন্ত ছাড়তে না পারা, এটাও একই চক্র হতে পারে।",
+      "evidence": [
+       "nhs-ocd-symptoms"
+      ]
+     },
+     {
+      "text": "অদ্ভুত চিন্তা, বলতে লজ্জা",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "glow": [],
+        "stretch": 0.6
+       }
+      },
+      "reply": "না চাইতেই এমন চিন্তা প্রায় সবার আসে। চিন্তা এলেই আপনি তা করবেন, এমন নয়।",
+      "evidence": [
+       "nhs-ocd-symptoms"
+      ]
+     }
+    ]
+   },
+   "duration": 21.5
+  },
+  {
+   "id": "oc-belief",
+   "title": "ঈমান দুর্বল?",
+   "beat": "belief",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "mat",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "poses": {
+      "hero": "standing"
+     },
+     "glow": [
+      "mat"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-belief-1",
+     "text": "আমার ঈমান দুর্বল, তাই এমন চিন্তা আসে।",
+     "start": 0,
+     "end": 4.5,
+     "evidence": [
+      "chowdhury-2016"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "oc-belief-2",
+     "text": "না। যে মানুষ মন দিয়ে নামাজ পড়তে চায়, তারও এমন হতে পারে।",
+     "start": 4.5,
+     "end": 10.9,
+     "evidence": [
+      "iocdf-islam"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "stretch": 0.4
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-belief-3",
+     "text": "না চাইতেই যে চিন্তা আসে, সেটা আপনার চরিত্র নয়।",
+     "start": 10.9,
+     "end": 16.3,
+     "evidence": [
+      "nhs-ocd-symptoms",
+      "iocdf-islam"
+     ],
+     "cue": {
+      "view": "thorn"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-belief-4",
+     "text": "এমন অনাহূত চিন্তা প্রায় সবার মনেই কখনো না কখনো আসে।",
+     "start": 16.3,
+     "end": 22.1,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "street",
+      "stage": {
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-belief-5",
+     "text": "নামাজও চলবে, চিকিৎসাও চলবে। চাইলে বিশ্বস্ত আলেমের সঙ্গেও কথা বলুন।",
+     "start": 22.1,
+     "end": 29.2,
+     "evidence": [
+      "iocdf-islam"
+     ],
+     "cue": {
+      "view": "mat",
+      "stage": {
+       "glow": [
+        "mat"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 29.2
+  },
+  {
+   "id": "oc-friend",
+   "title": "রাফি পাশে বসল",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 88,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "mate"
+     ],
+     "poses": {
+      "hero": "tired",
+      "near": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-friend-1",
+     "text": "সেদিন রাতে নাঈম রাফিকে সব বলল।",
+     "start": 0,
+     "end": 3.8,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-friend-2",
+     "text": "আমার হাত ঠিকমতো পরিষ্কার হয়েছে তো?",
+     "start": 3.8,
+     "end": 8.1,
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "হয়েছে তো?"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "oc-friend-3",
+     "text": "হয়েছে বললে একটু শান্তি লাগে। একটু পরে আবার জিজ্ঞেস করতে হয়।",
+     "start": 8.1,
+     "end": 14.7,
+     "evidence": [
+      "mind-ocd-friends"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-friend-4",
+     "text": "উত্তরটা আবার দেব না, এতে তোর কষ্ট বাড়ে। কিন্তু আমি পাশে বসছি।",
+     "start": 14.7,
+     "end": 21.4,
+     "evidence": [
+      "mind-ocd-friends"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "thoughts": [],
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "oc-friend-5",
+     "text": "কথাটা দুজনে আগে থেকে ঠিক করে নিলে ভালো। না হলে রাগের মতো শোনায়।",
+     "start": 21.4,
+     "end": 28.3,
+     "evidence": [
+      "mind-ocd-friends"
+     ],
+     "cue": {
+      "view": "pair",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি রাফির জায়গায় হলে কী বলতেন?",
+    "options": [
+     {
+      "text": "হয়েছে রে বাবা, একশোবার বললাম!",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "tired",
+         "near": "shrug"
+        }
+       }
+      },
+      "reply": "রাগও হলো, উত্তরও দেওয়া হলো। কাঁটাটা রয়েই গেল।",
+      "evidence": [
+       "mind-ocd-friends"
+      ]
+     },
+     {
+      "text": "ভয়টা আবার এসেছে, না? আমি আছি।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "toLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "ভয়টাকে নাম দিলেন, উত্তর দিলেন না। সে আর একা নয়।",
+      "evidence": [
+       "mind-ocd-friends"
+      ]
+     },
+     {
+      "text": "সব মনের বানানো, ভাবিস না।",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "tired",
+         "near": "shrug"
+        }
+       }
+      },
+      "reply": "তার কাছে ভয়টা সত্যি। এমন কথায় সে চুপ হয়ে যেতে পারে।",
+      "evidence": [
+       "mind-ocd-friends"
+      ]
+     },
+     {
+      "text": "ডাক্তারের কাছে আমি সঙ্গে যাব?",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "toLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "প্রথমবার যেতে লজ্জা লাগে। পাশে একজন থাকলে পথটা সহজ হয়।",
+      "evidence": [
+       "nhs-wales-ocd",
+       "nhs-helping-others"
+      ]
+     }
+    ]
+   },
+   "duration": 28.3
+  },
+  {
+   "id": "oc-doctor",
+   "title": "ডাক্তারের ঘরে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-doctor-1",
+     "text": "এই কষ্টের একটা নাম আছে, OCD। চিকিৎসাও আছে।",
+     "start": 0,
+     "end": 4.9,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-2",
+     "text": "একে বলে ERP। ভয়টার সামনে একটু একটু করে দাঁড়াবেন, আর বারবার করাটা কমাবেন।",
+     "start": 4.9,
+     "end": 12.7,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-3",
+     "text": "সবচেয়ে কম ভয়টা আগে। প্রশিক্ষিত থেরাপিস্ট পাশে থাকেন।",
+     "start": 12.7,
+     "end": 18.7,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-4",
+     "text": "দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ করতে কয়েক সপ্তাহ লাগে, নিজে বন্ধ করবেন না।",
+     "start": 18.7,
+     "end": 27.3,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-5",
+     "text": "দিনের অনেকটা সময় গেলে, বা পড়া, নামাজ, সম্পর্ক আটকে গেলে দেরি নয়।",
+     "start": 27.3,
+     "end": 34.5,
+     "evidence": [
+      "nhs-ocd-symptoms",
+      "nhs-wales-ocd"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-6",
+     "text": "সাহায্য ছাড়া এটা সাধারণত কমে না।",
+     "start": 34.5,
+     "end": 38.6,
+     "evidence": [
+      "nhs-wales-ocd"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-7",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 38.6,
+     "end": 44.7,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "overlay": "alone"
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-doctor-8",
+     "text": "মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
+     "start": 44.7,
+     "end": 52.5,
+     "evidence": [
+      "nhs-wales-ocd",
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 52.5
+  },
+  {
+   "id": "oc-steps",
+   "title": "কলটা বন্ধ, কাঁটাটা আছে",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 88,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "mate"
+     ],
+     "poses": {
+      "hero": "heed"
+     },
+     "stretch": 0.6
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-steps-1",
+     "text": "কয়েক সপ্তাহ পর। থেরাপিস্টের সঙ্গে ঠিক করা একটা ছোট ধাপ।",
+     "start": 0,
+     "end": 6.2,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-steps-2",
+     "text": "একবার ধোয়া। তারপর কল বন্ধ।",
+     "start": 6.2,
+     "end": 9.8,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "hands",
+      "stage": {
+       "glow": [
+        "tap"
+       ],
+       "poses": {
+        "hero": "standing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-steps-3",
+     "text": "কাঁটাটা জোরে ঘোরে। সে জানে, ঘুরবে।",
+     "start": 9.8,
+     "end": 14,
+     "evidence": [
+      "nhs-ocd-treatment",
+      "cntw-ocd"
+     ],
+     "cue": {
+      "view": "thorn",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "glow": [],
+       "stretch": 0.9
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-steps-4",
+     "text": "কিছু না করলেও অস্বস্তিটা একসময় নামতে থাকে।",
+     "start": 14,
+     "end": 19,
+     "evidence": [
+      "cntw-ocd",
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 12,
+      "stage": {
+       "stretch": 0.4
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-steps-5",
+     "text": "একা একা সব এক দিনে বন্ধ করতে যাবেন না। ছোট ধাপ, পাশে মানুষ।",
+     "start": 19,
+     "end": 25.5,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "heed"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "কাঁটাটা ঘুরুক। আপনি সকালটা ফিরিয়ে আনুন, চারটা জিনিস ছুঁয়ে।",
+    "note": "এটা চিকিৎসার অনুশীলন নয়, শুধু ধারণাটা দেখানো।",
+    "done": "কাঁটাটা একটু আছে। দিনটাও এগোচ্ছে।",
+    "cue": {
+     "view": "wide",
+     "stage": {
+      "away": [
+       "mate"
+      ],
+      "poses": {
+       "hero": "standing",
+       "near": "free"
+      }
+     }
+    },
+    "from": {
+     "stretch": 1,
+     "mood": 0.35,
+     "pale": 0.5
+    },
+    "spots": [
+     {
+      "mark": "tap",
+      "name": "কল",
+      "reply": "কলটা একবারেই বন্ধ হলো।",
+      "evidence": [
+       "nhs-ocd-treatment"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     },
+     {
+      "mark": "towel",
+      "name": "গামছা",
+      "reply": "হাত মোছা হলো। আর ফিরে দেখা নয়।",
+      "evidence": [
+       "nhs-ocd-treatment"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     },
+     {
+      "mark": "near",
+      "name": "রাফি",
+      "reply": "রাফি কিছু জিজ্ঞেস করল না। শুধু পাশে দাঁড়াল।",
+      "evidence": [
+       "mind-ocd-friends"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     },
+     {
+      "mark": "mat",
+      "name": "জায়নামাজ",
+      "reply": "মনে খচখচ আছে। তবু নামাজে দাঁড়ানো যায়।",
+      "evidence": [
+       "iocdf-islam"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     }
+    ]
+   },
+   "duration": 25.5
+  },
+  {
+   "id": "oc-close",
+   "title": "একবারেই হয়",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kol",
+     "away": [
+      "mate"
+     ],
+     "poses": {
+      "hero": "free",
+      "near": "free"
+     },
+     "stretch": 0.12
+    }
+   },
+   "segments": [
+    {
+     "id": "oc-close-1",
+     "text": "কাঁটাটা কোনো কোনো দিন এখনো ঘোরে।",
+     "start": 0,
+     "end": 4,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-close-2",
+     "text": "তবে সেটাই আর ঠিক করে না, নাঈম কী করবে।",
+     "start": 4,
+     "end": 8.6,
+     "evidence": [
+      "nhs-ocd-treatment"
+     ],
+     "cue": {
+      "view": "street",
+      "stage": {
+       "away": [
+        "near",
+        "mate"
+       ],
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oc-close-3",
+     "text": "চল, আজ একসঙ্গে যাই।",
+     "start": 8.6,
+     "end": 11.6,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "mate"
+       ],
+       "poses": {
+        "hero": "heed"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "oc-close-4",
+     "text": "এমন আরও অনেকের হয়। বলা যায়, সাহায্যও আছে।",
+     "start": 11.6,
+     "end": 16.6,
+     "evidence": [
+      "nhs-ocd-treatment",
+      "chowdhury-2016"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "poses": {
+        "hero": "free"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 16.6
+  }
+ ],
+ "casting": {
+  "mess": {
+   "hero": "imran",
+   "mate": null,
+   "near": "rafi"
+  },
+  "chamber": {
+   "hero": "imran",
+   "near": "rafi"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "খচখচে চিন্তা",
+   "en": "Obsession",
+   "meaning": "না চাইতেই বারবার ফিরে আসা চিন্তা, ছবি বা তাড়না, যা অস্বস্তি বা ভয় আনে।",
+   "evidence": [
+    "nhs-ocd-symptoms",
+    "nhs-wales-ocd"
+   ]
+  },
+  {
+   "term": "বারবার করা",
+   "en": "Compulsion",
+   "meaning": "সেই অস্বস্তি থামাতে একই কাজ বারবার করা, হাতে বা মনে মনে।",
+   "evidence": [
+    "nhs-ocd-symptoms",
+    "nhs-wales-ocd"
+   ]
+  },
+  {
+   "term": "ERP",
+   "en": "Exposure and response prevention",
+   "meaning": "থেরাপিস্টের সঙ্গে ধাপে ধাপে ভয়টার সামনে দাঁড়ানো, আর বারবার করাটা কমানো।",
+   "evidence": [
+    "nhs-ocd-treatment"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "প্রিয়জন একই কথা বারবার জিজ্ঞেস করলে কী ভালো?",
+   "options": [
+    "প্রতিবার নিশ্চয়তা দেওয়া",
+    "আগে ঠিক করে নিয়ে উত্তর না দেওয়া, তবে পাশে থাকা",
+    "হেসে উড়িয়ে দেওয়া"
+   ],
+   "answer": 1,
+   "explain": "নিশ্চয়তায় একটু স্বস্তি আসে, পরে চক্রটা বাড়ে।",
+   "scene": "oc-friend",
+   "evidence": [
+    "mind-ocd-friends"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "মনে খারাপ চিন্তা এলে এর মানে কী?",
+   "options": [
+    "মানুষটা খারাপ",
+    "সে কাজটা করবেই",
+    "না চাইতেও এমন চিন্তা প্রায় সবার আসে"
+   ],
+   "answer": 2,
+   "explain": "চিন্তা আসা আর কাজ করা এক নয়।",
+   "scene": "oc-belief",
+   "evidence": [
+    "nhs-ocd-symptoms"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "বারবার করলে স্বস্তি আসে, থাকে না।",
+   "still": "oc-thorn-5"
+  },
+  {
+   "text": "না চাওয়া চিন্তা আপনার চরিত্র নয়।",
+   "still": "oc-belief-3"
+  },
+  {
+   "text": "বারবার উত্তর নয়, পাশে থাকুন।",
+   "still": "oc-friend-4"
+  },
+  {
+   "text": "দিন আটকে গেলে ডাক্তার দেখান। চিকিৎসা আছে।",
+   "still": "oc-doctor-3"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "ERP শুধু ধারণা হিসেবে দেখানো। একা করতে বলা হয় না, প্রশিক্ষিত থেরাপিস্টের কথা কণ্ঠে আছে। কতটুকু দেখানো নিরাপদ, তা বিশেষজ্ঞ দেখবেন।",
+  "নামাজ আর অজুর অংশে ধর্মীয় বিধান বলা হয়নি। একজন আলেমও অংশটা দেখবেন।",
+  "না চাওয়া চিন্তার কোনো ভয়ংকর উদাহরণ দেওয়া হয়নি। ওষুধের নামও নেওয়া হয়নি।",
+  "কাঁটা একটা উপমা। মস্তিষ্কের ব্যাখ্যাকে গবেষকদের ধারণা বলা হয়েছে, নিশ্চিত কারণ নয়।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "নাঈমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 256.5
+}

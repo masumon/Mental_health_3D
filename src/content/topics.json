@@ -98,6 +98,22 @@
   ]
  },
  {
+  "id": "t35",
+  "title": "শরীরে কষ্ট, রিপোর্ট স্বাভাবিক",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mind"
+ },
+ {
+  "id": "t36",
+  "title": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mind"
+ },
+ {
   "id": "control-at-home",
   "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
   "line": "সালমার ঘর",
@@ -122,8 +138,8 @@
   "beside": "bm-outside",
   "group": "home",
   "feels": [
-   "বিয়ের কথায় বুক কাঁপে",
-   "আমার মত কেউ শোনে না",
+   "বিয়ের কথা উঠলে গলা শুকায়",
+   "আমার মত কেউ জিজ্ঞেস করে না",
    "পারব তো, এই ভয়"
   ]
  },
@@ -160,6 +176,22 @@
   "group": "home"
  },
  {
+  "id": "t41",
+  "title": "মাঝখানে আটকে পড়া মানুষ",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "home"
+ },
+ {
+  "id": "t42",
+  "title": "ঘরে অপমানিত মানুষ",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "home"
+ },
+ {
   "id": "t30",
   "title": "কেউ নেই, অথচ কথা শোনা যায়",
   "line": "",
@@ -168,16 +200,38 @@
   "group": "mistaken"
  },
  {
-  "id": "t25",
+  "id": "ocd",
   "title": "খচখচে চিন্তা ও বারবার করা (OCD)",
+  "line": "নাঈমের কল",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "oc-thorn-5",
+  "group": "mistaken",
+  "feels": [
+   "মনে হয় হাত এখনো পরিষ্কার হয়নি",
+   "তালা বা চুলা বারবার দেখতে হয়",
+   "একটা চিন্তা মাথায় খচখচ করে"
+  ]
+ },
+ {
+  "id": "t31",
+  "title": "ভুলে যাওয়া ও স্মৃতি",
   "line": "",
   "area": "mental",
   "status": "NOT STARTED",
   "group": "mistaken"
  },
  {
-  "id": "t31",
-  "title": "ভুলে যাওয়া ও স্মৃতি",
+  "id": "t34",
+  "title": "খুব উঁচু, খুব নিচু মন (বাইপোলার)",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mistaken"
+ },
+ {
+  "id": "t37",
+  "title": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
   "line": "",
   "area": "mental",
   "status": "NOT STARTED",
@@ -249,6 +303,30 @@
   "group": "young"
  },
  {
+  "id": "t38",
+  "title": "অটিজম: অন্যভাবে দেখা একটা মন",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "young"
+ },
+ {
+  "id": "t39",
+  "title": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "young"
+ },
+ {
+  "id": "t40",
+  "title": "খাওয়া আর শরীর নিয়ে কষ্ট",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "young"
+ },
+ {
   "id": "t17",
   "title": "মোবাইল ও গেম",
   "line": "",
@@ -290,12 +368,19 @@
   "group": "loss"
  },
  {
-  "id": "t22",
+  "id": "after-trauma",
   "title": "ট্রমার পর",
-  "line": "",
+  "line": "হাসানের মোড়",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "at-time-3",
+  "beside": "at-outside",
+  "group": "loss",
+  "feels": [
+   "হঠাৎ শব্দে চমকে উঠি",
+   "পুরোনো ভয়ের সময়টা ফিরে আসে",
+   "কিছু জায়গা এড়িয়ে চলি"
+  ]
  },
  {
   "id": "t23",
@@ -306,12 +391,19 @@
   "group": "loss"
  },
  {
-  "id": "t28",
+  "id": "children-away",
   "title": "সন্তান দূরে, মাসিক বন্ধ",
-  "line": "",
+  "line": "হাসিনার বারান্দা",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "ca-onset-2",
+  "beside": "ca-outside",
+  "group": "loss",
+  "feels": [
+   "ঘরটা ফাঁকা লাগে",
+   "হঠাৎ গরম, রাতে ঘাম",
+   "এখন আমার কাজ কী"
+  ]
  },
  {
   "id": "t29",

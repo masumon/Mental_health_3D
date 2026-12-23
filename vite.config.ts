@@ -13,7 +13,7 @@ function offlineCache(): Plugin {
     configResolved(c) { out = c.build.outDir; },
     closeBundle() {
       const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-      const files = walk(out).map((f) => relative(out, f)).filter((f) => f !== 'sw.js');
+      const files = walk(out).map((f) => relative(out, f).replaceAll('\\', '/')).filter((f) => f !== 'sw.js');
       const version = files.reduce((h, f) => h.update(f).update(readFileSync(join(out, f))), createHash('sha256')).digest('hex').slice(0, 12);
       // Models, stills and older font formats are cached when first used, to keep the first visit light.
       const shell = ['./', ...files.filter((f) => !/^(models|fallback)\/|\.woff$|\.map$/.test(f))];

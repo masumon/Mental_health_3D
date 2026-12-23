@@ -20,7 +20,7 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T08](T08.md) | সন্তান জন্মের পর | 3 | being built now, on a story/ branch, by story builder 1 |
 | [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | being built now, on a story/ branch, by story builder 2 |
 | [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | being built now, on a story/ branch, by story builder 4 |
-| [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | being built now, on a story/ branch, by story builder 5 |
+| [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | being built now, on a story/ branch, by story builder 5 |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on a story/ branch, by story builder 5 |
@@ -35,10 +35,19 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T19](T19.md) | মাদক থেকে ফেরা | 7 | being built now, on a story/ branch, by story builder 7 |
 | [T20](T20.md) | অনলাইন জুয়া | 7 | being built now, on a story/ branch, by story builder 7 |
 | [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | being built now, on a story/ branch, by story builder 7 |
-| [T22](T22.md) | ট্রমার পর | 8 | being built now, on a story/ branch, by story builder 7 |
+| [T22](T22.md) | ট্রমার পর | 8 | done |
 | [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
-| [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | being built now, on a story/ branch, by story builder 8 |
+| [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | being built now, on a story/ branch, by story builder 8 |
+| T34 | খুব উঁচু, খুব নিচু মন (বাইপোলার) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T35 | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T36 | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T37 | "ভর করা" ও খিঁচুনির মতো কাঁপা | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| T41 | মাঝখানে আটকে পড়া মানুষ: স্ত্রী, মা-বাবা ও ভাই-বোনের মাঝে একজন পুরুষ | added later | being built now, on story/caught-between; its outline is not in the research file yet |
+| T42 | ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন | added later | being built now, on story/men-abuse; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 
 Before you take an open topic, look at the branches on GitHub (`git fetch && git branch -r`), then set its state in `state.json` to `building` with your branch and push that first.
