@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
   // Hasina's veranda: the empty room grows, and three things touched bring it back.
   const p = await lesson({ id: 'children-away', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

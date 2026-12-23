@@ -26,7 +26,7 @@ export default {
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।',
   scenes: [
     {
-      id: 'bp-onset', title: 'পাখা পাঁচে', beat: 'onset', lens: 'outside', setting: 'urban',
+      id: 'bi-onset', title: 'পাখা পাঁচে', beat: 'onset', lens: 'outside', setting: 'urban',
       state: at('wide', { ...watched, ...up, poses: { hero: 'write', mate: 'tired' } }, { physiology: rising }),
       segments: [
         { text: 'রাত তিনটা। মেসের সবার চোখে ঘুম। তানভীর জেগে।', ev: [], cue: { ease: 4 } },
@@ -39,7 +39,7 @@ export default {
       note: 'রেগুলেটর একটা উপমা। মাথার ভেতরে এমন কোনো চাবি নেই।',
     },
     {
-      id: 'bp-body', title: 'শরীর থামে না', beat: 'body', lens: 'inside', setting: 'any',
+      id: 'bi-body', title: 'শরীর থামে না', beat: 'body', lens: 'inside', setting: 'any',
       state: at('chest', { ...watched, ...up, poses: { hero: 'write', mate: 'tired' } }, { physiology: high }),
       segments: [
         { text: 'কথা দৌড়ায়, পা নাচে, বসে থাকা যায় না।', ev: ['nhs-bipolar'], cue: { ...into('person', person, { ...watched, ...up }), physiology: high, ease: 4 } },
@@ -61,7 +61,7 @@ export default {
       },
     },
     {
-      id: 'bp-thoughts', title: 'ভালোই তো লাগছে!', beat: 'thoughts', lens: 'inside', setting: 'any',
+      id: 'bi-thoughts', title: 'ভালোই তো লাগছে!', beat: 'thoughts', lens: 'inside', setting: 'any',
       state: at('face', { ...alone, ...up, poses: { hero: 'phone' } }, { physiology: high }),
       segments: [
         { text: 'আমার কিছু হয়নি। জীবনে এত ভালো লাগেনি।', ev: [], ...inner, cue: { ease: 4, stage: { thoughts: ['আমি অন্য রকম'] } } },
@@ -72,7 +72,7 @@ export default {
       ],
     },
     {
-      id: 'bp-down', title: 'তারপর শূন্য', beat: 'aftermath', lens: 'inside', setting: 'any',
+      id: 'bi-down', title: 'তারপর শূন্য', beat: 'aftermath', lens: 'inside', setting: 'any',
       state: at('dial', { ...alone, ...up, poses: { hero: 'absent' } }, { physiology: slow }),
       segments: [
         { text: 'তারপর একদিন পাখা থেমে যায়।', ev: [], cue: { view: 'dial', ease: 5, stage: { ...down } } },
@@ -84,7 +84,7 @@ export default {
       ],
     },
     {
-      id: 'bp-outside', title: 'চায়ের দোকানের কথা', beat: 'urge', lens: 'outside', setting: 'urban',
+      id: 'bi-outside', title: 'চায়ের দোকানের কথা', beat: 'urge', lens: 'outside', setting: 'urban',
       state: at('wide', { place: 'tong', away: [], mood: 0, poses: { hero: 'toLeft', near: 'toRight', beside: 'phone' } }),
       segments: [
         { text: 'তানভীরের ভাব বেড়েছে। নেশা ধরল নাকি?', ev: [], voice: 'other', who: 'near', cue: { view: 'from' } },
@@ -95,7 +95,7 @@ export default {
       ],
     },
     {
-      id: 'bp-belief', title: 'মুড তো সবারই বদলায়', beat: 'belief', lens: 'outside', setting: 'rural',
+      id: 'bi-belief', title: 'মুড তো সবারই বদলায়', beat: 'belief', lens: 'outside', setting: 'rural',
       state: at('three', { ...home, mood: 0.25, poses: { hero: 'tired', near: 'toRight', by: 'sit' } }, { physiology: slow }),
       segments: [
         { text: 'ছেলেটার ওপর কিছু একটা ভর করেছে।', ev: [], voice: 'other', who: 'by', cue: { view: 'by' } },
@@ -107,7 +107,7 @@ export default {
       ],
     },
     {
-      id: 'bp-beside', title: 'যে আগে টের পায়', beat: 'companion', lens: 'outside', setting: 'urban',
+      id: 'bi-beside', title: 'যে আগে টের পায়', beat: 'companion', lens: 'outside', setting: 'urban',
       state: at('mate', { ...watched, ...up, poses: { hero: 'write', mate: 'notice' } }, { physiology: high }),
       segments: [
         { text: 'রাকিব সব দেখছে। খাতা, থালা, না ঘুমানো চোখ।', ev: [] },
@@ -126,7 +126,7 @@ export default {
       },
     },
     {
-      id: 'bp-help', title: 'দুই দিকের কথাই বলা', beat: 'help', lens: 'outside', setting: 'any',
+      id: 'bi-help', title: 'দুই দিকের কথাই বলা', beat: 'help', lens: 'outside', setting: 'any',
       state: at('wide', { place: 'chamber', poses: { hero: 'tired', near: 'toRight', doctor: 'listen' } }),
       segments: [
         { text: 'শুধু মন খারাপের কথা নয়, উঁচু দিনগুলোর কথাও বলুন।', ev: ['nimh-bipolar'], ...doctor, cue: { view: 'doctor' } },
@@ -140,7 +140,7 @@ export default {
       note: 'সন্তান নেওয়ার কথা থাকলে বা গর্ভে সন্তান এলে, ওষুধের কথা আগে ডাক্তারকে জানান।',
     },
     {
-      id: 'bp-steady', title: 'যা মাঝখানে ধরে রাখে', beat: 'steps', lens: 'inside', setting: 'urban',
+      id: 'bi-steady', title: 'যা মাঝখানে ধরে রাখে', beat: 'steps', lens: 'inside', setting: 'urban',
       state: at('fan', { ...beside, glow: ['dial-3'], stretch: 0.5, mood: 0, poses: { hero: 'listen', near: 'toRight' } }),
       segments: [
         { text: 'মাস দুই পরে। পাখা কখনো একটু জোরে, কখনো ধীরে।', ev: [] },
@@ -163,7 +163,7 @@ export default {
       },
     },
     {
-      id: 'bp-close', title: 'পাখা তিনে', beat: 'hope', lens: 'inside', setting: 'any',
+      id: 'bi-close', title: 'পাখা তিনে', beat: 'hope', lens: 'inside', setting: 'any',
       state: at('wide', { ...watched, ...level, poses: { hero: 'read', mate: 'phone' } }),
       segments: [
         { text: 'আবার পরীক্ষার রাত। বই খোলা, পাখা তিনে।', ev: [] },
@@ -180,14 +180,14 @@ export default {
     { term: 'আগাম লক্ষণ', en: 'Early warning signs', meaning: 'বড় বদলের আগে যে ছোট বদল আসে, যেমন ঘুম কমে যাওয়া। একেকজনের একেক রকম।', evidence: ['mind-bipolar-friends', 'rcpsych-bipolar'] },
   ],
   checks: [
-    { id: 'q1', question: 'কয়েক রাত প্রায় ঘুম নেই, তবু ক্লান্তি নেই। কী করবেন?', options: ['ভালো লাগছে, তাই চলতে থাকুক', 'আজই কাছের কাউকে ও ডাক্তারকে জানানো', 'পরীক্ষা শেষ হওয়ার অপেক্ষা'], answer: 1, explain: 'উঁচু সময়টা ভালো লাগে বলেই দেরি হয়। কাছের কেউ সঙ্গে থাকলে সহজ।', scene: 'bp-help', evidence: ['rcpsych-bipolar', 'nhs-bipolar'] },
-    { id: 'q2', question: 'পাশের মানুষ কী করলে সাহায্য হয়?', options: ['তর্ক করে ভুল ধরিয়ে দিলে', 'ভালো সময়ে একসঙ্গে পরিকল্পনা করে রাখলে', 'সবাইকে বলে হাসলে'], answer: 1, explain: 'ভালো সময়ে ঠিক করা থাকলে ঝড়ের সময় তর্ক লাগে না।', scene: 'bp-steady', evidence: ['mind-bipolar-friends', 'star-bipolar-2023'] },
+    { id: 'q1', question: 'কয়েক রাত প্রায় ঘুম নেই, তবু ক্লান্তি নেই। কী করবেন?', options: ['ভালো লাগছে, তাই চলতে থাকুক', 'আজই কাছের কাউকে ও ডাক্তারকে জানানো', 'পরীক্ষা শেষ হওয়ার অপেক্ষা'], answer: 1, explain: 'উঁচু সময়টা ভালো লাগে বলেই দেরি হয়। কাছের কেউ সঙ্গে থাকলে সহজ।', scene: 'bi-help', evidence: ['rcpsych-bipolar', 'nhs-bipolar'] },
+    { id: 'q2', question: 'পাশের মানুষ কী করলে সাহায্য হয়?', options: ['তর্ক করে ভুল ধরিয়ে দিলে', 'ভালো সময়ে একসঙ্গে পরিকল্পনা করে রাখলে', 'সবাইকে বলে হাসলে'], answer: 1, explain: 'ভালো সময়ে ঠিক করা থাকলে ঝড়ের সময় তর্ক লাগে না।', scene: 'bi-steady', evidence: ['mind-bipolar-friends', 'star-bipolar-2023'] },
   ],
   summary: [
-    { text: 'মন পাঁচে বা শূন্যে আটকে যেতে পারে।', still: 'bp-onset-6' },
-    { text: 'আগে টের পায় পাশের মানুষ।', still: 'bp-beside-2' },
-    { text: 'দুই দিকের কথাই ডাক্তারকে বলুন।', still: 'bp-help-1' },
-    { text: 'ঘুম, রুটিন আর চিকিৎসা মাঝখানে রাখে।', still: 'bp-close-4' },
+    { text: 'মন পাঁচে বা শূন্যে আটকে যেতে পারে।', still: 'bi-onset-6' },
+    { text: 'আগে টের পায় পাশের মানুষ।', still: 'bi-beside-2' },
+    { text: 'দুই দিকের কথাই ডাক্তারকে বলুন।', still: 'bi-help-1' },
+    { text: 'ঘুম, রুটিন আর চিকিৎসা মাঝখানে রাখে।', still: 'bi-close-4' },
   ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',

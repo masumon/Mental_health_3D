@@ -135,6 +135,7 @@ export default {
         { text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ করতে কয়েক সপ্তাহ লাগে, নিজে বন্ধ করবেন না।', ev: ['nhs-ocd-treatment'], cue: { view: 'face' } },
         { text: 'দিনের অনেকটা সময় গেলে, বা পড়া, নামাজ, সম্পর্ক আটকে গেলে দেরি নয়।', ev: ['nhs-ocd-symptoms', 'nhs-wales-ocd'], cue: { view: 'wide' } },
         { text: 'সাহায্য ছাড়া এটা সাধারণত কমে না।', ev: ['nhs-wales-ocd'], cue: { view: 'pair' } },
+        { id: 'oc-doctor-6b', text: 'অনেকের শুরু হয় কিশোর বা তরুণ বয়সে। শিশু নিজে না-ও বুঝতে পারে, বড়রা খেয়াল করুন।', ev: ['nimh-ocd-2023'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { overlay: 'alone' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-wales-ocd', 'nhs-ocd-treatment'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],
@@ -199,5 +200,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাঈমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাঈমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };
