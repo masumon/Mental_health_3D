@@ -1461,6 +1461,97 @@
    "reviewed": "2023-07-05",
    "supports": "কয়েক দিন নয়, সপ্তাহ বা মাস ধরে মন খারাপ; এটা দুর্বলতার চিহ্ন নয়; দেরি না করে ডাক্তার; কথা বলে চিকিৎসা, জীবনযাপনের বদল, ওষুধ",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-bipolar",
+   "org": "NHS",
+   "title": "Bipolar disorder",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/bipolar-disorder/",
+   "reviewed": "2024-10-28",
+   "supports": "খুব উঁচু ও খুব নিচু মন, কয়েক দিন বা সপ্তাহ ধরে, মাঝে স্বাভাবিক সময়; উঁচু সময়ে শক্তি বেশি, ঘুমের দরকার কম, চিন্তা ও কথা দ্রুত, রাগ, বেহিসাবি খরচ, কখনো এমন কিছু শোনা বা বিশ্বাস করা যা সত্যি নয়; কারণ পুরো জানা নেই; চিকিৎসা আছে; ডাক্তার না বললে ওষুধ বন্ধ নয়; বিপদ হলে জরুরি সাহায্য",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেখানকার সেবার পথ এখানে নেই"
+  },
+  {
+   "id": "nhs-bipolar-living",
+   "org": "NHS",
+   "title": "Living with bipolar disorder",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/bipolar-disorder/living-with/",
+   "supports": "অসুখটা মুছে যায় না, তবে ওষুধ ও কথা বলার চিকিৎসায় সামলানো যায়; রুটিন, ভালো ঘুম, রাতজাগা কাজ এড়ানো; ঘুমের অভাব, চাপ আর খুব ব্যস্ততা পর্ব ডেকে আনতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; পর্যালোচনার তারিখ আবার মেলাতে হবে"
+  },
+  {
+   "id": "rcpsych-bipolar",
+   "org": "Royal College of Psychiatrists",
+   "title": "Bipolar disorder",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/bipolar-disorder",
+   "supports": "সাধারণত ১৫ থেকে ২৫ বছরে শুরু; প্রথমবার নিজে টের না-ও পেতে পারে, বন্ধু ও পরিবার পায়; ঘুমাতে না পারা বা না চাওয়া; হঠাৎ অদ্ভুত সিদ্ধান্ত; না খেলে বা বিপদ হলে দ্রুত সাহায্য; মনের ডায়েরি",
+   "limits": "২০২০ সালের লেখা; যুক্তরাজ্যের রোগীর জন্য"
+  },
+  {
+   "id": "mind-bipolar-friends",
+   "org": "Mind",
+   "title": "Bipolar disorder: helping someone else",
+   "year": "2022",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/bipolar-disorder/for-friends-family/",
+   "supports": "ভালো সময়ে পরিকল্পনা; আগাম লক্ষণ চেনা; বড় পরিকল্পনায় আরেকজনের মত; ঘুম, খাওয়া ও টাকায় হাত লাগানো; সব মন বদলকে অসুখ না ভাবা; নিজের যত্ন",
+   "limits": "দাতব্য সংস্থার লেখা; বছরটা আবার মেলাতে হবে"
+  },
+  {
+   "id": "nimh-bipolar",
+   "org": "National Institute of Mental Health (US)",
+   "title": "Bipolar Disorder",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+   "supports": "বেশির ভাগের কৈশোরের শেষে বা তরুণ বয়সে শুরু; অনেকে শুধু নিচু সময়ে সাহায্য চান, উঁচু সময়টা নজর এড়ায়; শুধু বিষণ্নতার ওষুধ একা দিলে উঁচু পর্ব শুরু হতে পারে; খাওয়া, ঘুম ও চলাফেরায় রুটিন",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা; কারও ওষুধ ঠিক করার জন্য নয়"
+  },
+  {
+   "id": "phillips-2014",
+   "org": "American Journal of Psychiatry (PMC)",
+   "title": "A critical appraisal of neuroimaging studies of bipolar disorder",
+   "year": "2014",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119497/",
+   "supports": "অনুভূতি সামলানোর প্রিফ্রন্টাল অংশের কাজ কম, অ্যামিগডালা ও পুরস্কারের জালের সাড়া বেশি দেখা গেছে",
+   "limits": "ছোট নমুনা, দলের গড়; একজনের অসুখ ধরার উপায় নয়; কোনটা কারণ আর কোনটা ফল, জানা নেই"
+  },
+  {
+   "id": "star-bipolar-2023",
+   "org": "The Daily Star বাংলা",
+   "title": "বাইপোলার ডিজঅর্ডার কী, চিকিৎসায় করণীয়",
+   "year": "2023",
+   "kind": "commentary",
+   "url": "https://bangla.thedailystar.net/life-living/news-507531",
+   "supports": "দেশের মনোরোগ চিকিৎসকের কথা: তর্ক ও কড়া আচরণ না করে খেয়াল রাখা, নিয়মিত খাওয়া ও ঘুমে সাহায্য, ওষুধ শুধু চিকিৎসকের পরামর্শে",
+   "limits": "একজন চিকিৎসকের মত, সংবাদপত্রে; নির্দেশিকা নয়"
+  },
+  {
+   "id": "shohel-2022",
+   "org": "BMC Psychiatry (PMC)",
+   "title": "Shohel et al.: mental health care barriers, Khulna",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9662765/",
+   "supports": "খুলনায় ১৩ জনের সাক্ষাৎকার: লোকে কী নামে ডাকবে, সেই ভয় সেবা নেওয়ার বড় বাধা; অনেক পরিবার আগে ঝাড়ফুঁকে যায়",
+   "limits": "মাত্র ১৩ জন, এক এলাকা"
+  },
+  {
+   "id": "nimh-pathways-2018",
+   "org": "Peer-reviewed (PMC)",
+   "title": "Pathways to psychiatric care in Bangladesh",
+   "year": "2018",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6052552/",
+   "supports": "জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটের ৪০ জন: মাঝামাঝি দেরি এক বছর; ৩০% প্রথমে চিকিৎসক নন এমন কারও কাছে গেছেন",
+   "limits": "মাত্র ৪০ জন, এক হাসপাতাল; সব ধরনের মানসিক অসুখ মিলিয়ে"
   }
  ]
 }
