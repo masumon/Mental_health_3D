@@ -27,7 +27,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** fifty-seven lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** fifty-eight lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
@@ -193,6 +193,7 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 | a topic | [docs/topics](docs/topics/README.md), [research files](docs/research/README.md) |
 | how good it must be | [quality bar](docs/quality-bar.md) |
 | where new code goes | [architecture](docs/architecture.md#where-new-things-go) |
+| which expert looks at what before release | [experts](docs/review/experts.md) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
 | work only a PC or phone can do | [pc-and-phone-work](docs/pc-and-phone-work.md) |
 | making the human-sounding voice free on the PC, and what must be settled before it goes into the app | [voice-making](docs/voice-making.md) |

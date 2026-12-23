@@ -127,6 +127,7 @@ npm run apk        # debug APK, see docs/setup-and-release.md
 - [Lesson and content format](docs/content-format.md)
 - [Assets, voice and licences](docs/assets-and-licences.md), [NOTICE](NOTICE.md)
 - [Evidence register](docs/evidence-register.md)
+- [Which expert should look at what, before release](docs/review/experts.md)
 - [Clinical review register](docs/clinical-review-register.md) and the [file for the reviewer](docs/review/clinical-review.docx)
 - [Tests and results](docs/testing.md)
 - [Setup and release](docs/setup-and-release.md)
