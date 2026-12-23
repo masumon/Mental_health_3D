@@ -181,19 +181,65 @@ const suites = {
     assert.equal(await p.locator('main.calendar').count(), 1, 'an address typed or gone back to stays hidden');
     await p.locator('[aria-current="date"]').dblclick();
     await p.getByRole('heading', { name: 'কথা বলুন' }).waitFor();
-    // Someone who wants to stand by a friend is led to the friend's scene.
+    // Someone who wants to stand by a friend sees what can be seen from outside, and is led to the friend's scene.
     await p.goto(`${site.url}#/`);
     await p.getByRole('link', { name: 'আমি পাশে আছি' }).click();
+    await p.locator('.feels a').first().waitFor();
+    await p.getByRole('link', { name: /এখনই তার খুব খারাপ লাগছে/ }).click();
     await btn(p, START).waitFor();
     assert.equal((await at(p)).scene, 'in-companion');
     // Slow breathing: starts and stops at a tap.
     await p.goto(`${site.url}#/calm`);
     for (let i = 0; i < 8 && !(await btn(p, 'ছন্দ চালান').count()); i++) await btn(p, 'পরেরটা').click();
     await btn(p, 'ছন্দ চালান').click();
-    await p.locator('.guide', { hasText: 'আরামে নিন' }).waitFor();
+    await p.locator('.guide', { hasText: 'হালকা করে নিন' }).waitFor();
     await p.locator('.guide', { hasText: 'ধীরে ছাড়ুন' }).waitFor({ timeout: 9000 });
     await btn(p, 'থামান').click();
     await btn(p, 'ছন্দ চালান').waitFor();
+    clean(p);
+  },
+  async ways() {
+    // The first visit: three steps, each can be passed over, and the choice of silence is kept.
+    const init = () => { if (!sessionStorage.getItem('fresh')) { sessionStorage.setItem('fresh', '1'); localStorage.clear(); } };
+    const p = await open('#/', { init });
+    await btn(p, 'চুপচাপ দেখি').click();
+    await btn(p, 'বড় ও সহজ').click();
+    assert.equal(await p.evaluate(() => document.documentElement.hasAttribute('data-easy')), true);
+    await btn(p, 'এটাই ভালো').click();
+    await btn(p, 'এবার দেখি').click();
+    // By feeling, with nothing named; and the back button of the phone closes a sheet first.
+    await p.getByRole('link', { name: /কেমন লাগছে\?/ }).click();
+    assert.ok((await p.locator('.feels a').count()) > 5);
+    await btn(p, 'আরামের সেটিংস').click();
+    await p.locator('dialog').waitFor();
+    await p.goBack();
+    await p.locator('dialog').waitFor({ state: 'detached' });
+    assert.match(p.url(), /#\/feel$/, 'back closed the sheet and stayed on the page');
+    // A word people really use finds a story. A word nobody knows offers another way instead of an empty page.
+    await p.goto(`${site.url}#/topics`);
+    await p.getByRole('searchbox').fill('জিন');
+    await p.locator('.ways a').first().waitFor();
+    await p.getByRole('searchbox').fill('ক্ষক্ষক্ষ');
+    await p.getByRole('heading', { name: 'এই নামে কিছু পাওয়া গেল না' }).waitFor();
+    // The door for adults asks. Someone younger is shown what is open to them, and nothing about it is stored.
+    await p.goto(`${site.url}#/adults`);
+    await btn(p, '১৮-র কম').click();
+    await p.getByRole('heading', { name: 'এই অংশটা বড়দের' }).waitFor();
+    assert.doesNotMatch(await p.evaluate(() => JSON.stringify(localStorage)), /adult|young|১৮/);
+    // The card for someone at home shows exactly what was touched.
+    await p.goto(`${site.url}#/family/tension`);
+    const said = (await p.locator('.phrases button').first().innerText()).trim();
+    await p.locator('.phrases button').first().click();
+    await btn(p, 'এবার দেখান').click();
+    assert.ok((await p.locator('.mine').innerText()).includes(said));
+    // Taking the traces away needs a second, separate touch, and leaves nothing behind.
+    await btn(p, 'আরামের সেটিংস').click();
+    await btn(p, 'গোপনীয়তা').click();
+    await btn(p, 'ছাপ মুছুন').click();
+    await p.waitForTimeout(500);
+    await btn(p, 'হ্যাঁ, সব মুছুন').click();
+    await p.getByText('মোছা হয়েছে').waitFor();
+    assert.equal(await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('mind3d.')).length), 0);
     clean(p);
   },
   async sound() {
@@ -203,7 +249,7 @@ const suites = {
     await p.locator('main').waitFor();
     await p.waitForTimeout(600);
     assert.equal(await p.evaluate(() => window.ctxs.filter((c) => c.state === 'running').length), 0, 'silent until touched');
-    await p.mouse.click(200, 400);
+    await p.locator('h1').click();
     await p.waitForFunction(() => window.ctxs.some((c) => c.state === 'running'));
     await btn(p, /শব্দ/).first().click();
     clean(p);
@@ -294,7 +340,7 @@ async function access(which) {
       problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
     };
     const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
+    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/feel', '#/near', '#/topics', '#/adults', '#/family', '#/poster', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
       await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
       await check(p, hash);
@@ -316,7 +362,7 @@ async function access(which) {
     await btn(e, 'স্তর বাছাই').click();
     await check(e, 'layers');
     }
-    if (which === 'worlds') for (const world of ['dusk', 'night']) for (const hash of ['#/', '#/calm', '#/help/talk']) {
+    if (which === 'worlds') for (const world of ['dusk', 'night']) for (const hash of ['#/', '#/feel', '#/calm', '#/help/talk']) {
       const w = await open(hash, { context: { bypassCSP: true }, settings: { ...LITE, world } });
       await w.locator('main').waitFor();
       await check(w, `${world} ${hash}`);
