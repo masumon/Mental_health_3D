@@ -35,6 +35,8 @@ Batch several fixes into one round when they can be tested together: each PC run
 
 ## What to do next, in order
 
+The live, ordered list with who holds what is on **[now.md](now.md)**; take your item there and write your row first. The notes below explain the cloud items.
+
 The state on 2026-12-24: 68 browser suites pass on the PC; jobs 1 and 1খ are almost done. Details: [work-log](work-log.md), newest entry.
 
 1. **Browser suites still failing** (latest list in [pc-report](pc-report.md)):

@@ -1,0 +1,68 @@
+# Now: read this first
+
+The live board of this project. **Every agent and every developer reads this page before starting, and updates it before stopping.** It says where the work stands, who is doing what right now, what is next, and what to update at the end. Rules, limits and the Never list are in [AGENTS.md](../AGENTS.md); this page does not repeat them.
+
+> **সংক্ষেপে:** কাজ শুরুর আগে এই পাতা পড়ুন। নিচের "কে কী করছে" ছকে নিজের সারি লিখে push করুন, তারপর কাজ। শেষ হলে "শেষ করার আগে" তালিকা ধরে সব আপডেট করে নিজের সারি মুছুন। একসাথে কয়েকজন কাজ করলে কেউ অন্যের সারির ফাইলে হাত দেবেন না।
+
+## Where it stands (updated 2026-12-24)
+
+- **Branches:** only `main` (what the PC has tested) and `feature/work` (where every change goes first). Both at the same commit after this update.
+- **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC pulls, runs the browser suites, stills, build and APK, and reports ([pc-report](pc-report.md)).
+- **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: 70 passed, 3 failing, 2 not rerun after their fix; details in [pc-report](pc-report.md).
+- **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 half done (25 children built, not yet used). Everything else ☐. [work list](pc-agent-work-list.md)
+- **Nothing is clinically reviewed, nothing is released.**
+
+## Who is doing what right now
+
+Write your row **before** you start, commit and push it at once, so nobody else takes the same job. Remove it when you stop. One job and its files per row.
+
+| Who | Job | Files or folders held | Since | Branch |
+|---|---|---|---|---|
+| *(nobody)* | | | | |
+
+Rules when several work at once:
+
+1. `git pull` before you write your row; if someone holds the files you need, take another job.
+2. Work on `feature/work` only, in small commits. `git pull --rebase` before every push. Never force-push, never push to `main` (only the PC agent fast-forwards `main` when its tests are green).
+3. Generated files (`src/content/lessons/*.json`, `docs/topics/T*.md`, `docs/voice/*`, `docs/evidence-register.md`, stills in `public/fallback/`) are made by one agent at a time: hold them in your row.
+4. Shared pages that everyone edits (this page, [work-log](work-log.md), [not-tested](not-tested.md), [pc-report](pc-report.md)): add your lines, never rewrite another's.
+
+## Next, in order
+
+The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC agent, **O** = the owner.
+
+| # | Who | What | Where to read |
+|---|---|---|---|
+| 1 | P | Rerun `ways`, `body` (fixed, not rerun): `npm run build`, then `sh tools/e2e-each.sh ways body` | [pc-report](pc-report.md) |
+| 2 | C | `two-mirrors`: the mark `kapor` lands at x ≈ -3 on a phone; find why `fitMarks` in `src/engine/AnatomyEngine.ts` stops short | [cloud-agent](cloud-agent.md#what-to-do-next-in-order) |
+| 3 | C | `hurt-at-home`: a deep link to `hm-close` should show which scene opens (the test waits for the heading `নিজের মাপে`); decide app or test, say why | same |
+| 4 | C | `voice`: the stand-in Android voice is never asked to speak within 20 s with `quality: 'off'` | same |
+| 5 | P | All stills again (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
+| 6 | P | The APK alone: `cd android`, `.\gradlew.bat assembleDebug`; then the back button on a phone (O) | [test-on-phone](../.agents/skills/test-on-phone/SKILL.md) |
+| 7 | C | Job 3: take the 25 built children out of `BORROWED` in `src/stage/young.ts`; then P redraws the stills of every lesson with a child | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
+| 8 | P | When 1 to 6 are green: tick jobs 1 and 1খ in the work list, fast-forward `main` | [work list](pc-agent-work-list.md) |
+| 9 | C | Job ১গ, formatting: one commit of its own | [work list ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) |
+| 10 | C | Job ৪, faces: MakeHuman expression units as morph targets (mapping in [cloud-agent](cloud-agent.md#what-to-do-next-in-order)) | [work list ৪](pc-agent-work-list.md#৪-মুখের-ভাব-তারপর-ঠোঁট) |
+| 11 | C, P | Jobs ৫ to ১১ in the work list's order | [work list](pc-agent-work-list.md) |
+| — | O | GitHub Actions is off until the card on the account passes its check (Free plan, nothing owed). Later | [pc-report](pc-report.md#for-the-owner) |
+
+## Before you stop: update these
+
+Do every line that applies, in one commit, then push:
+
+1. **This page:** strike or remove what you finished in "Next", add what you found, change "Where it stands" if a number changed, and **remove your row** from "Who is doing what".
+2. **[work-log](work-log.md):** one entry, newest on top, in its fixed form: what was done, what was run and its result, what was tried and dropped, the next step in one clear line.
+3. **[not-tested](not-tested.md):** everything you changed that nobody has run, seen or heard yet. Tick what you did test, with date, device and commit.
+4. **[pc-report](pc-report.md):** cloud: under "Waiting for the PC", the exact suites, stills or builds to run. PC: the results, with the failing line of each log.
+5. **[work list](pc-agent-work-list.md):** a ☑ with the date only when the job passed [the gate](../AGENTS.md#the-gate-before-a-tick).
+6. **Licences:** any new file from outside in [assets-and-licences](assets-and-licences.md).
+7. `npm run typecheck`, `npm test`, `npm run build` green before the push. Say "not tested" for anything you did not run.
+
+## Tools that save time
+
+| Tool | Does |
+|---|---|
+| `sh tools/e2e-each.sh <names>` | browser suites one at a time; keeps each result in `test-results/e2e-status.txt`, never reruns a passed one; logs in `test-results/e2e/<name>.txt` |
+| `python tools/review/contact.py .` | one contact sheet of stills per story in `test-results/contact` |
+| `python tools/review/changed.py <old stills folder>` | which stills changed after a redraw, in `test-results/changed.txt` |
+| `npm run doctor` | what the PC has and lacks |
