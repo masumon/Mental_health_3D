@@ -169,7 +169,7 @@ export default {
       id: 'hm-help', title: 'কোথায় বলবেন', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide', { away: ['near'] }),
       segments: [
-        { text: 'আমি একা আপনার কথা শুনব। এখানে কেউ হাসবে না।', ev: ['huntley-2019', 'nice-ph50'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'আমি একা আপনার কথা শুনব। এখানে কেউ হাসবে না।', ev: ['huntley-2019'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আঘাত লাগলে দেখান, লুকাবেন না। হাসপাতালের কাগজ নিরাপদ জায়গায় রাখুন।', ev: ['mensadviceline', 'who-lives-2014'], cue: { view: 'talk' } },
         { text: 'মন ভার বা ঘুমের কষ্ট না কমলে মনের ডাক্তার দেখান। চিকিৎসা আছে।', ev: ['nhs-depression', 'nhs-insomnia', 'nimh-men'], cue: { view: 'face' } },
         { text: 'আইনের পরামর্শ বিনা খরচে ১৬৬৯৯ নম্বরে। নারী-পুরুষ সবাই পারেন।', ev: ['bd-16699', 'bd-legal-aid-2000'], cue: { view: 'door', stage: { glow: ['door'] } } },

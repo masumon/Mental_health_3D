@@ -3426,8 +3426,8 @@
   },
   {
    "id": "huntley-2019",
-   "org": "Huntley AL, et al. BMJ Open 2019;9(6)",
-   "title": "Help seeking by male victims of domestic violence and abuse (DVA): a systematic review and qualitative evidence synthesis",
+   "org": "Huntley AL, et al. BMJ Open 2019;9(6):e021960",
+   "title": "Help-seeking by male victims of domestic violence and abuse (DVA): a systematic review and qualitative evidence synthesis",
    "year": "2019",
    "kind": "review",
    "url": "https://core.ac.uk/download/195284995.pdf",
@@ -3446,23 +3446,13 @@
   },
   {
    "id": "karim-2021",
-   "org": "Karim R, et al. PLoS ONE 2021;16(5):e0251574",
-   "title": "Men’s exposure to intimate partner violence in rural Bangladesh",
+   "org": "Karim R, Rahman H, Rahman S, Habib TZ, Swahnberg K. PLoS ONE 2021;16(5):e0251574",
+   "title": "Gender differences in marital violence: A cross-ethnic study among Bengali, Garo, and Santal communities in rural Bangladesh",
    "year": "2021",
    "kind": "study",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133476/",
-   "supports": "২৪টি গ্রামের ৯৬০ জন বিবাহিত পুরুষ: ৯.৭ শতাংশ জীবনে কখনো স্ত্রীর কাছ থেকে মানসিক নির্যাতনের কথা বলেছেন; নারীদের জানানো নির্যাতন এর চেয়ে অনেক বেশি",
-   "limits": "গ্রামগুলো বেছে নেওয়া, সারা দেশের হিসাব নয়; নিজের মুখের কথা, লজ্জায় কম বলা হতে পারে"
-  },
-  {
-   "id": "nice-ph50",
-   "org": "NICE",
-   "title": "Domestic violence and abuse: multi-agency working (PH50)",
-   "year": "2014",
-   "kind": "guideline",
-   "url": "https://www.nice.org.uk/guidance/ph50",
-   "supports": "নির্যাতনের শিকার পুরুষদের জন্যও; একা, গোপনে ও নিরাপদ জায়গায় জিজ্ঞেস করা",
-   "limits": "যুক্তরাজ্যের সেবাদাতাদের জন্য লেখা"
+   "supports": "২৪টি গ্রামের ৯৬০ জন বিবাহিত পুরুষ: ৯.৭ শতাংশ জীবনে কখনো স্ত্রীর কাছ থেকে মানসিক নির্যাতনের কথা বলেছেন; একই গবেষণায় নারীদের ৯৫.৬ শতাংশ স্বামীর কাছ থেকে মানসিক নির্যাতনের কথা বলেছেন",
+   "limits": "গ্রামগুলো বেছে নেওয়া (আটটি করে বাঙালি, গারো ও সাঁওতাল), সারা দেশের হিসাব নয়; নিজের মুখের কথা, লজ্জায় কম বলা হতে পারে"
   },
   {
    "id": "bd-legal-aid-2000",

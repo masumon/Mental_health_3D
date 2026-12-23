@@ -2088,8 +2088,7 @@
      "start": 0,
      "end": 5,
      "evidence": [
-      "huntley-2019",
-      "nice-ph50"
+      "huntley-2019"
      ],
      "cue": {
       "view": "doctor"

@@ -5,7 +5,7 @@
 | **Everything, in order** | `npm run check` | all of the below; `-- quick` leaves out the browser. The output goes to `test-results/check.txt` |
 | Missing pictures | `npm run stills -- --missing` | one still picture for each spoken line; two unit tests ask for them all |
 | Types | `npm run typecheck` | all TypeScript, strict |
-| Unit and content | `npm test` | more than 110 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures |
+| Unit and content | `npm test` | more than 110 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures. `design.test.ts`: contrast of all three looks worked out from the style sheet, the search, which story is offered where, the back button |
 | Browser | `npm run e2e` | the suites below. Needs a build first |
 | Dependencies | `npm audit` | known vulnerabilities |
 | APK | `npm run build && npm run apk` | builds, aligns, signs with a debug key and verifies the signature |
@@ -21,7 +21,8 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 | `voice` | recorded file first, then phone voice, then timed words |
 | `sound` | calm layers mix, duck under speech and stop |
 | `tasks` | breathing, grounding and choices |
-| `quiet` | help pages, calls, the hide button |
+| `quiet` | help pages, calls, the hide button, the way to stand by someone |
+| `ways` | the first visit, by feeling, the search, the door for adults, the family card, the phone's back button, taking the traces away |
 | `access`, `accessLesson`, `accessWorlds` | axe-core WCAG 2.2 AA rules on every page, in all worlds |
 | `reduced` | reduced motion |
 | `failure` | no 3D, lost graphics, missing model |

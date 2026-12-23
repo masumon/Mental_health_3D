@@ -22,9 +22,15 @@ export interface Settings {
   speed: number;
   volume: number;
   muted: boolean;
+  /** Large and simple: bigger words and buttons, no second lines, and pages that read themselves. */
+  easy: boolean;
+  /** The breathing rhythm can also be felt, for those who cannot hear or see it. */
+  buzz: boolean;
+  /** Whether the last scene is remembered. Off for a phone that others also open. */
+  keep: boolean;
 }
 const KEY = 'mind3d.settings.v2';
-const defaults: Settings = { world: 'auto', light: 1, sound: true, nature: 'auto', natureLevel: 0.5, music: true, musicLevel: 0.4, heart: true, pace: 4, quality: 'auto', motion: 'auto', textScale: 1, captions: 'auto', speed: 1, volume: 1, muted: false };
+const defaults: Settings = { world: 'auto', light: 1, sound: true, nature: 'auto', natureLevel: 0.5, music: true, musicLevel: 0.4, heart: true, pace: 4, quality: 'auto', motion: 'auto', textScale: 1, captions: 'auto', speed: 1, volume: 1, muted: false, easy: false, buzz: false, keep: true };
 
 const read = (): Settings => {
   try {
@@ -46,6 +52,12 @@ export function updateSettings(patch: Partial<Settings>) {
   for (const fn of listeners) fn();
 }
 export const getSettings = () => current;
+/** Back to how the app came. Nothing is written, so a cleared phone stays clear. */
+export function forgetSettings() {
+  current = defaults;
+  applyToDocument();
+  for (const fn of listeners) fn();
+}
 /** Left alone, the place follows the clock, and a phone set to dark gets the night. */
 export function pickWorld(s: Settings, hour = new Date().getHours()): WorldName {
   if (s.world !== 'auto') return s.world;
@@ -64,7 +76,8 @@ export function applyToDocument() {
   const world = pickWorld(current);
   document.documentElement.dataset.world = world;
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', BAR[world]);
-  document.documentElement.style.setProperty('--scale', String(current.textScale));
+  document.documentElement.style.setProperty('--scale', String(current.easy ? Math.max(1.3, current.textScale) : current.textScale));
+  document.documentElement.toggleAttribute('data-easy', current.easy);
   document.documentElement.dataset.motion = isReduced(current) ? 'reduced' : 'full';
 }
 const query = () => window.matchMedia('(prefers-reduced-motion: reduce)');

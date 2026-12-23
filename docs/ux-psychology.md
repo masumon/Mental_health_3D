@@ -81,8 +81,8 @@ Shown once, only on `#/`, only when nothing is stored yet.
 |---|---|---|
 | Behind everything | the haor at the present time of day | the app shows itself before it explains itself |
 | Lower third, first | **এখন অস্থির লাগছে**, 64 px, full width | someone may open the app for the first time in the middle of an attack (F1). It must not cost a single answer |
-| Under it | **শুরু করি**, quiet | everyone else |
-| Step 2 | "সাধারণ" or "বড় ও সহজ", then light and sound, each changing the screen at once | choice and control from the start (F3, F4, F14, F15). Three things only. "বড় ও সহজ" makes letters and buttons larger and every page read itself aloud |
+| Under it, side by side | **কণ্ঠসহ দেখি** and **চুপচাপ দেখি**, equal tiles | sound is asked about before there is any, because others may be in the room (F20). Choosing silence turns voice and background off |
+| Step 2 | "সাধারণ" or "বড় ও সহজ", then the light, each changing the screen at once | choice and control from the start (F3, F4, F14, F15). "বড় ও সহজ" makes letters and buttons larger and every page read itself aloud |
 | Step 3 | how the hide button works, with its picture, and what it does not do | an exit nobody was told about does not work (F19) |
 | Every step | "বাদ দিই" | never a gate (F6) |
 
@@ -94,10 +94,12 @@ No account, name, age, or question about how one is. No page dots that say how m
 |---|---|---|---|
 | Upper third | "এখানে কোনো তাড়া নেই", one line under it, and "শুনুন" | heading 31 to 43 px | lowers demand first (F1); voice for those who do not read (F15) |
 | Lower third, first | **এখন অস্থির লাগছে** · আস্তে শ্বাস, নরম কণ্ঠ | 72 px, full width, the only filled button | rule 3 |
-| Under it, side by side | **কেমন লাগছে?** (নিজের জন্য) and **আমি পাশে আছি** (কাউকে বুঝতে) | 2 cards, 84 px or more | the two kinds of visitor: the one who suffers, and the one who is well and wants to understand. Equal, because neither is second |
+| Under it, side by side | **কোথায় কষ্ট?** (`#/body`, touch the body) and **কেমন লাগছে?** (`#/feel`), as pictures | 2 picture tiles, equal | the main focus (item 49): see what is happening inside and why, without knowing a name for it. Touching the place where it feels wrong, or a picture and a voice, needs no reading |
+| Under them | **আমি পাশে আছি** (`#/near`) | one line, 48 px or more | whoever is well and wants to understand someone has a way in without looking for it |
 | Under them, if there is one | "যেখানে থেমেছিলেন" | 48 px, quiet | nothing to remember (F1). Never for a sensitive story |
-| At the fold | one line that no clinician has checked this | small | honest, but not the loudest thing. The full note is in every story and in "পরিচিতি" |
-| Below the fold | ways to look around, as pictures | 2 columns, 3 from 720 px | for the curious. Whoever is in distress never needs to scroll (F16) |
+| Last above the fold | the signs that cannot wait lead to `#/help/danger` | one line | a sign of the body may be an illness of the body. A doctor comes first |
+| Below the fold, last | that no clinician has checked this | small | honest, but not the loudest thing. The full note is in every story and in "পরিচিতি" |
+| Below the fold | "আজ কেমন আছেন?" and ways to look around, as pictures | 2 columns, 3 from 720 px | for the curious, and for whoever comes back. It leads somewhere and is never stored or counted. Whoever is in distress never needs to scroll (F16) |
 
 The long list of topics is not here. It was: seven groups in one scroll, with the way to calm beside it as an equal.
 
@@ -176,6 +178,12 @@ Behind each door the first thing is a number to touch, at least 68 px high, with
 ### Something to show the family (`FamilyPage.tsx`, `#/family`)
 
 Saying it aloud is often the hardest part. First the person touches the sentences that fit, then "এবার দেখান" turns the phone into one calm page in large letters that begins "আমি মুখে বলতে পারছি না, তাই এটা দেখাচ্ছি", with what the person feels and four small things the other one can do. "শুনুন" reads it, for a mother or father who does not read. Nothing is kept. It says that it is no diagnosis, and to show it only to someone trusted.
+
+The card is not offered from the sensitive stories (`never` in `src/content/family.json`): there, the person at home may be the danger.
+
+### A page to print (`PosterPage.tsx`, `#/poster`)
+
+Four pictures with four short lines on how to stand by someone, and the numbers from `emergency.json`. For a school wall, a clinic or a union office. It is reached from "পরিচিতি", and says that no clinician has checked it yet. Nobody should put it up before one has.
 
 ### Comfort settings
 
