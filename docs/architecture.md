@@ -34,7 +34,7 @@ One pattern for each kind. If something fits none of these rows, write the new p
 | **Child or teenager** | a grown figure is borrowed and reshaped in `src/stage/young.ts` (`BORROWED`, `FigureLook.young`). Always clothed | the same `WHO` | by eye, from every side |
 | **Pose** | `src/stage/poses.ts` | its name | by eye |
 | **Source** | the end of `src/content/evidence.json`: what it supports, its limits, the day it was opened | its id in the `ev` of a line | content tests; `npm run register` |
-| **Body part, nerve or hormone** | names and views in `src/content` (anatomy), drawing in `src/engine`; lines carry sources like a story's. The body guide on `feature/body` says more | the anatomy list | content tests |
+| **Body part, nerve or hormone** | names and views in `src/content` (anatomy), drawing in `src/engine`; lines carry sources like a story's. More: [body guide](body-guide.md), [body scene](body-scene.md) | the anatomy list | content tests |
 | **Exercise, therapy, first aid** | the words in `src/content`, the page in `src/ui`, a place in `src/stage/places` if it happens somewhere | a route in `src/ui/App.tsx` | its suite in `tests/e2e/run.mjs` |
 | **Helpline** | only `src/config/emergency.json`, with the official page and the day it was checked | nothing else | `tests/unit/config.test.ts` |
 | **Recorded voice** | `public/voice/`, once it is cleared in writing | `src/content/voice-pack.json`, by line id | `voice` suite |

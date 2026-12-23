@@ -2,9 +2,49 @@
 
 For any coding agent, and any person, who opens this repository. Read this page, then the two or three pages it names for your task. If something here disagrees with the code, the code is right: fix this page in the same change.
 
-**On the owner's PC, work from the ordered list: [the PC agent's work list](docs/pc-agent-work-list.md)** (Bengali). Eleven jobs in order, each with a prompt ready to paste.
+**Everything on one page, in Bengali: [docs/start-bn.md](docs/start-bn.md)**: the main need, what is written, what is left and in which order, the technology for each job, how to run and build, what to do when something fails.
 
-**The guides the owner asked for. Read the first one before any work.**
+## When the owner says "নির্দেশনা পড়ুন"
+
+Those two words are the whole request. Do these steps without asking for a prompt. The same holds for "কাজ শুরু করুন", "চালিয়ে যান" or an empty new chat in this folder.
+
+1. **Read** this page, [start-bn](docs/start-bn.md) and [vision](docs/vision.md).
+2. **Fetch.** `git status` first. If the owner has changes of their own, keep them and say so; never discard or overwrite them. Then `git pull`.
+3. **Look at the PC:** `npm run doctor`. `npm ci` if packages are missing or `package-lock.json` changed.
+4. **Find the place:** the newest entry in [the work log](docs/work-log.md), then the first ☐ in [the work list](docs/pc-agent-work-list.md) (eleven jobs, in order).
+5. **What it needs:** that job in [needs](docs/needs.md). Ask the owner once, in the fixed form given there, for whatever must be installed, connected or accepted. Meanwhile do the part that works without it.
+6. **Say three short lines in Bengali:** what you begin, in which files, what they will be able to see at the end. Then begin; do not wait for an answer.
+7. **Work in this round, again and again:** search for something better than what these pages say → picture before → smallest change → picture after, from the same `shot` → [the gate](#the-gate-before-a-tick) → work log → tick → commit → next job.
+
+**Stop only for:** the form in needs; money, accounts, terms, keys, release; or something only the owner's eye, ear or phone can judge. For the last, ask, and go on with what does not hang on the answer.
+
+**Aim at the highest result, not the first that works.** When two free ways exist, try both on one person or one room and keep the better picture that a cheap phone can still carry.
+
+### The gate before a tick
+
+A job is ticked when all five are true:
+
+1. It was **run**, not only written: `npm run check -- quick` is green.
+2. It was **seen**: before and after side by side, on a phone shape and a wide one.
+3. It meets the job's "শেষ মানে" and the [quality bar](docs/quality-bar.md), and breaks nothing under [Never](#never).
+4. Every new fact has a source that was opened; every new file from outside has its licence in [assets](docs/assets-and-licences.md).
+5. What was not tested is in [not-tested](docs/not-tested.md), and the work log says where to go on.
+
+### Skills
+
+Short guides for work that comes again. Some agents find them by themselves; if yours does not, open the file.
+
+| When | Skill |
+|---|---|
+| a check is red | [fix-checks](.agents/skills/fix-checks/SKILL.md) |
+| a story, or a line in one | [make-story](.agents/skills/make-story/SKILL.md) |
+| a person: child, face, hands, hair, clothes | [make-person](.agents/skills/make-person/SKILL.md) |
+| a place | [make-place](.agents/skills/make-place/SKILL.md) |
+| a scene that looks false | [polish-scene](.agents/skills/polish-scene/SKILL.md) |
+| the body inside | [body](.agents/skills/body/SKILL.md) |
+| a phone, the APK, speed | [test-on-phone](.agents/skills/test-on-phone/SKILL.md) |
+
+## The guides the owner asked for
 
 | Page | Answers |
 |---|---|
@@ -19,6 +59,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [3D technology](docs/3d-technology.md) (Bengali) | real children, lips, cloth, light and speed: what to use, with its licence |
 | [the body guide](docs/body-guide.md) (Bengali) | brain, nerves, hormones, organs and feelings from child to old age: what each does, how it looks and moves, what is sure, simplified or disputed, better free models, the work in order |
 | [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
+| [needs](docs/needs.md) (Bengali) | program, tool, extension, MCP server and skill for each job, why, cost, how to install, how to see whether it is there |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
 
 ## What this is
@@ -27,7 +68,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** sixty-two lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** sixty-two lessons are written, every planned topic. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
@@ -120,11 +161,14 @@ npm ci
 npm run dev
 ```
 
+If the folder is there already: `git pull`, then `npm ci`.
+
 Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev -- --host`, then open the "Network" address.
 
 | Command | Does |
 |---|---|
 | **`npm run check`** | everything below in the right order, in one go; writes `test-results/check.txt`. `npm run check -- quick` leaves out the browser suites. **Start with this** |
+| `npm run doctor` | what this PC has and lacks, and the next job. Changes nothing |
 | `npm run typecheck` | strict TypeScript |
 | `npm test` | words, sources, limits, player, voice pace |
 | `npm run build` | the website in `dist/` |
@@ -134,6 +178,7 @@ Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev
 | `npm run stills -- te-knot-4 te-knot-5` | pictures used when 3D cannot run; `--missing` draws only the new ones, no names draws all |
 | `npm run specs` | topic pages in `docs/topics` |
 | `npm run sheets` | who says each line, a woman or a man, in `docs/voice` |
+| `npm run register` | the evidence register |
 
 On Windows and macOS the browser tests use the Chrome or Edge that is installed. If neither is found, set `CHROMIUM_PATH` to the browser's file. If PowerShell refuses to run `npm`, use `npm.cmd` or a Command Prompt.
 
@@ -154,16 +199,20 @@ The APK on Windows: `npm run build`, then `cd android`, then `.\gradlew.bat asse
 | `src/ui` | pages and controls, `styles.css` |
 | `tools/people` | builds the clothed people from the MakeHuman base mesh |
 | `tests` | `unit` and `e2e` |
+| `tools` | also `doctor.mjs`, `check.mjs`, `stills.mjs`, `docs`, `review`, `assets`, `voice` |
+| `docs` | every guide; `.agents/skills` the short ones for repeated work |
 | `android` | the app shell |
 
-**Who is changing what now.** Design of the web and Android screens (`src/ui`, with its `styles.css`, icons, `docs/design-system.md`, `android/app/src/main/res`) is being redone on a design branch. Stories are on `story/` branches. `src/engine`, `src/stage`, `src/lesson` and `tools/people` are kept by whoever keeps `main`. If you change a file that someone else holds, keep the change small and commit it alone.
+**Who is changing what now.** Nobody else: all finished work is on `main`. Only the voice (`docs/voice-making.md`, `docs/voice`, `tools/voice`) is still being worked on elsewhere; `git pull` before you touch it.
 
 More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 
 ## Add a story
 
-1. Pick an `open` topic in [docs/topics](docs/topics/README.md), in order. A topic marked `building` already has someone on a `story/` branch: do not build it again. On 23 December 2026 every topic up to T51 has a builder, so the useful work is testing, review and polish.
-2. `git switch -c story/<name>`, set the topic to `building` in `docs/topics/state.json`, `npm run specs`, push. That is how others know.
+Every planned topic is written, so testing and polish come first. For a new one, or one [waiting for a reader from that life](docs/how-to-finish.md#1-topics-without-a-story):
+
+1. Enter it in `docs/research/topics.json` and in `docs/topics/state.json`, then `npm run specs`.
+2. `git switch -c story/<name>`.
 3. Read the topic's page, [making-a-story](docs/making-a-story.md), [content-format](docs/content-format.md) and one finished source, `tools/content/tension.source.mjs`.
 4. Read every source you will use at its original page. Enter it in `src/content/evidence.json` with what it supports and its limits.
 5. Make the place if none fits, then the script, then `npm run content`.

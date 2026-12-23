@@ -4,63 +4,63 @@
 
 done = written and on main, still REVIEW REQUIRED; whether it was ever run is in docs/not-tested.md. building = has a builder now, on a branch named story/...; do not start it a second time. open = free to take, in build order. help = a help page, never a story. Order is the order to build in.
 
-| Topic | Name | Group | State |
-|---|---|---|---|
-| [T00](T00.md) | সবার জন্য ভিত্তি | 0 | done |
-| [T01](T01.md) | প্যানিক অ্যাটাক | 1 | done |
-| [T02](T02.md) | টেনশন ও দুশ্চিন্তা | 2 | done |
-| [T33](T33.md) | সব অবাস্তব লাগা | 2 | done |
-| [T03](T03.md) | ঘুম ও বোবায় ধরা | 2 | done |
-| [T32](T32.md) | স্বপ্ন ও দুঃস্বপ্ন | 2 | done |
-| [T04](T04.md) | মন খারাপ থেকে বিষণ্নতা | 2 | done |
-| [T09](T09.md) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | 3 | done |
-| [T05](T05.md) | বিয়ের আগে | 3 | done |
-| [T06](T06.md) | বিয়ের পরের প্রথম বছর | 3 | done |
-| [T07](T07.md) | গর্ভাবস্থা | 3 | done |
-| [T08](T08.md) | সন্তান জন্মের পর | 3 | done |
-| [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | done |
-| [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | done |
-| [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
-| [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
-| [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done |
-| [T27](T27.md) | কাজের চাপ ও রাগ | 5 | done |
-| [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | done |
-| [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | done |
-| [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
-| [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | done |
-| [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done |
-| [T26](T26.md) | লোকের সামনে ভয় | 6 | done |
-| [T17](T17.md) | মোবাইল ও গেম | 7 | done |
-| [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | done |
-| [T19](T19.md) | মাদক থেকে ফেরা | 7 | done |
-| [T20](T20.md) | অনলাইন জুয়া | 7 | done |
-| [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done |
-| [T22](T22.md) | ট্রমার পর | 8 | done |
-| [T23](T23.md) | প্রিয়জন হারানো | 8 | done |
-| [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
-| [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | done |
-| [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | done |
-| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | done |
-| [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | done |
-| [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
-| [T41](T41.md) | মাঝখানে আটকে পড়া মানুষ | 4 | done |
-| [T38](T38.md) | অটিজম: অন্যভাবে গড়া একটা মন | 8 | done |
-| [T45](T45.md) | সম্পর্ক ভাঙা | 4 | done |
-| [T43](T43.md) | মৃগী: খিঁচুনি জিনের আছর নয় | 8 | done |
-| [T42](T42.md) | ঘরে অপমানিত মানুষ | 4 | done |
-| [T39](T39.md) | মন বসে না, স্থির থাকা যায় না (ADHD) | 8 | done |
-| [T40](T40.md) | খাওয়া আর শরীর নিয়ে কষ্ট | 8 | done |
-| [T47](T47.md) | অনলাইনে ছবি দিয়ে ভয় দেখানো | 4 | done |
-| [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | done |
-| [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
-| [T50](T50.md) | তালাক বা আলাদা হওয়ার পর | 4 | done |
-| [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | done |
-| [T46](T46.md) | যে মানুষটা সেবা করে | 8 | done |
-| [T49](T49.md) | শরীরের খবর সবাই নেয় | 8 | done |
-| [T55](T55.md) | স্বামী বিদেশে, ঘরে একা স্ত্রী | 8 | done |
-| T52 | বয়সের আগে বউ: অল্প বয়সে বিয়ে | added later | done; its outline is not in the research file yet |
-| T53 | পড়ার বয়সে কাজ আর দূরে থাকা শিশু | added later | done; its outline is not in the research file yet |
-| T54 | এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে | added later | done; its outline is not in the research file yet |
-| T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
+| Topic | Name | Group | State | In the app |
+|---|---|---|---|---|
+| [T00](T00.md) | সবার জন্য ভিত্তি | 0 | done | `#/`, `#/help`, `#/calm`, `#/body` |
+| [T01](T01.md) | প্যানিক অ্যাটাক | 1 | done | `#/lesson/panic-inside`, `#/lesson/panic-attack` |
+| [T02](T02.md) | টেনশন ও দুশ্চিন্তা | 2 | done | `#/lesson/tension` |
+| [T33](T33.md) | সব অবাস্তব লাগা | 2 | done | `#/lesson/unreality` |
+| [T03](T03.md) | ঘুম ও বোবায় ধরা | 2 | done | `#/lesson/sleep-paralysis` |
+| [T32](T32.md) | স্বপ্ন ও দুঃস্বপ্ন | 2 | done | `#/lesson/nightmares` |
+| [T04](T04.md) | মন খারাপ থেকে বিষণ্নতা | 2 | done | `#/lesson/low-mood` |
+| [T09](T09.md) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | 3 | done | `#/lesson/control-at-home` |
+| [T05](T05.md) | বিয়ের আগে | 3 | done | `#/lesson/before-marriage` |
+| [T06](T06.md) | বিয়ের পরের প্রথম বছর | 3 | done | `#/lesson/first-year` |
+| [T07](T07.md) | গর্ভাবস্থা | 3 | done | `#/lesson/pregnancy` |
+| [T08](T08.md) | সন্তান জন্মের পর | 3 | done | `#/lesson/postpartum` |
+| [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | done | `#/lesson/childless` |
+| [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | done | `#/lesson/voices` |
+| [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done | `#/lesson/ocd` |
+| [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done | `#/lesson/memory` |
+| [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done | `#/lesson/men` |
+| [T27](T27.md) | কাজের চাপ ও রাগ | 5 | done | `#/lesson/anger` |
+| [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | done | `#/lesson/marriage-health` |
+| [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | done | `#/lesson/attraction` |
+| [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done | `#/lesson/child-fear` |
+| [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | done | `#/lesson/two-mirrors` |
+| [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done | `#/lesson/exam-bullying` |
+| [T26](T26.md) | লোকের সামনে ভয় | 6 | done | `#/lesson/all-eyes` |
+| [T17](T17.md) | মোবাইল ও গেম | 7 | done | `#/lesson/one-more` |
+| [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | done | `#/lesson/shame-cycle` |
+| [T19](T19.md) | মাদক থেকে ফেরা | 7 | done | `#/lesson/coming-back` |
+| [T20](T20.md) | অনলাইন জুয়া | 7 | done | `#/lesson/gambling` |
+| [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done | `#/lesson/after-flood` |
+| [T22](T22.md) | ট্রমার পর | 8 | done | `#/lesson/after-trauma` |
+| [T23](T23.md) | প্রিয়জন হারানো | 8 | done | `#/lesson/grief` |
+| [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done | `#/lesson/children-away` |
+| [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | done | `#/lesson/old-age` |
+| [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | done | `#/lesson/bipolar` |
+| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | done | `#/lesson/body-pain` |
+| [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | done | `#/lesson/phobia` |
+| [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done | `#/lesson/jinn-or-fit` |
+| [T41](T41.md) | মাঝখানে আটকে পড়া মানুষ | 4 | done | `#/lesson/caught-between` |
+| [T38](T38.md) | অটিজম: অন্যভাবে গড়া একটা মন | 8 | done | `#/lesson/autism` |
+| [T45](T45.md) | সম্পর্ক ভাঙা | 4 | done | `#/lesson/breakup` |
+| [T43](T43.md) | মৃগী: খিঁচুনি জিনের আছর নয় | 8 | done | `#/lesson/epilepsy` |
+| [T42](T42.md) | ঘরে অপমানিত মানুষ | 4 | done | `#/lesson/hurt-at-home` |
+| [T39](T39.md) | মন বসে না, স্থির থাকা যায় না (ADHD) | 8 | done | `#/lesson/adhd` |
+| [T40](T40.md) | খাওয়া আর শরীর নিয়ে কষ্ট | 8 | done | `#/lesson/food-and-body` |
+| [T47](T47.md) | অনলাইনে ছবি দিয়ে ভয় দেখানো | 4 | done | `#/lesson/online-threat` |
+| [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | done | `#/lesson/slow-learning` |
+| [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done | `#/lesson/storm-inside` |
+| [T50](T50.md) | তালাক বা আলাদা হওয়ার পর | 4 | done | `#/lesson/after-divorce` |
+| [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | done | `#/lesson/quiet-child` |
+| [T46](T46.md) | যে মানুষটা সেবা করে | 8 | done | `#/lesson/carer` |
+| [T49](T49.md) | শরীরের খবর সবাই নেয় | 8 | done | `#/lesson/long-illness` |
+| [T55](T55.md) | স্বামী বিদেশে, ঘরে একা স্ত্রী | 8 | done | `#/lesson/wife-left-home` |
+| T52 | বয়সের আগে বউ: অল্প বয়সে বিয়ে | added later | done; its outline is its story, not the research file | `#/lesson/child-bride` |
+| T53 | পড়ার বয়সে কাজ আর দূরে থাকা শিশু | added later | done; its outline is its story, not the research file | `#/lesson/child-away` |
+| T54 | এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে | added later | done; its outline is its story, not the research file | `#/lesson/two-homes` |
+| T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) | `#/help/alone` |
 
-Before you take an open topic, look at the branches on GitHub (`git fetch && git branch -r`), then set its state in `state.json` to `building` with your branch and push that first.
+Every planned topic is written. Which lives are still missing, and why they wait: [how to finish](../how-to-finish.md#1-topics-without-a-story).

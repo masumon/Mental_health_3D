@@ -4,14 +4,14 @@ One list of everything that is not done, with the steps to do it. Written for th
 
 Checking what is built but never tried is a separate list: [not-tested](not-tested.md). Jobs that need a real PC or phone: [pc-and-phone-work](pc-and-phone-work.md).
 
-**Before starting anything:** `git pull`, then `git fetch && git branch -r`. Someone may have it on a branch already.
+**Before starting anything:** `git pull`. All finished work is on `main`; no other branch holds anything that is needed. What a job needs on the PC: [needs](needs.md).
 
 ## 1. Topics without a story
 
-[The table of topics](topics/README.md) says which are `done`, `building` and `open`. For each that is not done:
+Every planned topic is written: 62 lessons ([the table](topics/README.md)). Still without a story, on purpose, until a reader from that life has been found: Hindu, Buddhist and Christian homes, the hills, a haor, a tea garden, hijra people, Rohingya people. For one of those, or for a topic the owner adds:
 
-1. If a branch `story/<name>` exists, take that branch and finish it. Otherwise make one from `main`.
-2. Read its page `docs/topics/T__.md`. If it has none (T37 to T42 came later; T43 to T53 are named, with one line each, in [gaps](research/gaps.md)), write its outline first in `docs/research/topics.json`, in the shape of its neighbours, from two or more guidelines (WHO, NICE, NHS, DGHS) that you have opened, and add those to `docs/research/source-register.json`. Then `npm run specs`.
+1. Make a branch `story/<name>` from `main`.
+2. Read its page `docs/topics/T__.md`. If it has none, write its outline first in `docs/research/topics.json`, in the shape of its neighbours, from two or more guidelines (WHO, NICE, NHS, DGHS) that you have opened, and add those to `docs/research/source-register.json`. Then `npm run specs`.
 3. Follow [making-a-story](making-a-story.md) from step 1 to 6.
 4. Hold it to [the owner's points and the five promises](review/five-points.md) and add its row there.
 5. `npm run content`, then `npm run check -- quick`, then `npm run e2e -- <lesson id>`. Look at every new picture in `public/fallback/`.
@@ -25,7 +25,7 @@ Some topics need more care than the rest:
 
 ## 2. Gaps in the stories that exist
 
-[five-points](review/five-points.md) lists them by letter. To close one: change the line in `tools/content/<story>.source.mjs` (a new line between two others gets its own `id`, so that nothing else is renumbered), `npm run content`, `npm run build`, `npm run stills -- <the new ids>`, look at the pictures, delete the row.
+Of the hundred weak places found by reading, ninety-nine are closed. One is left for want of a source: how it goes afterwards, in `before-marriage`. They are in [five-points](review/five-points.md#the-owners-points). To close one: change the line in `tools/content/<story>.source.mjs` (a new line between two others gets its own `id`, so that nothing else is renumbered), `npm run content`, `npm run build`, `npm run stills -- <the new ids>`, look at the pictures, delete the row.
 
 ## 2a. Small additions to stories that exist
 
@@ -61,7 +61,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | C3 regional speech, other languages | nobody | open. The text is data, one file per lesson, so a language is another set of files; each waits for a speaker of it |
 | C4 different lives, faiths and places | PC agent, [work list](pc-agent-work-list.md) | part. By a word search over all 62 and the ticks in that list: no main story yet in a Hindu, Buddhist or Christian home, in the hills, a haor, a char or a tea garden, and none about a hijra person; each needs a reader from that life first |
 | C9 who made it, what is checked, reporting a mistake | `main` ("পরিচিতি") | written, not run |
-| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | story builders | written; check each against [the owner's points](review/five-points.md#the-owners-points) |
+| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | the stories, on `main` | written, not run; check each against [the owner's points](review/five-points.md#the-owners-points) |
 
 ## 3. The body and the hormones
 

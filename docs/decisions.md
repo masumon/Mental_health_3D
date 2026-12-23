@@ -25,6 +25,9 @@ Each one can be reversed; the last column says what that costs.
 | 19 | Help and recovery are lessons in a group of their own, watched like stories | Text pages about treatment | The owner's core rule: understand by watching. They can also be opened from the help page at the moment they are needed | low |
 | 20 | Two pictures carry them all: four tangled threads, and pond steps under rising water | A new picture for each therapy; a brain that lights up | Seen again and again, a picture becomes a word. Neither claims to show what happens in the brain | medium |
 | 21 | Practice for good days (`#/practice`) is apart from calm for bad moments (`#/calm`) | One page with everything | In a bad moment a choice is a burden; on a good day it is welcome | low |
+| 22 | The owner says two words, "নির্দেশনা পড়ুন", and the agent finds the next job itself | A prompt to paste for every job | The owner asked for it (55). The prompts stay as a way back | low |
+| 23 | One copy of each skill, in `.agents/skills`, and a table of them in AGENTS.md | A copy for each agent's own folder | Copies drift apart; links between folders break on Windows | low |
+| 24 | MCP servers are described, not switched on in the repository | A file that starts them for everyone | They run code and read the browser; the owner decides, and every job works without them | low |
 
 ## How the engine was chosen
 

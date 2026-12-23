@@ -42,6 +42,7 @@ const FORM = {
 };
 const missing = (map, k) => { if (!map[k]) throw new Error(`no words for ${k}`); return map[k]; };
 const told = (id) => { const s = state[id]; return !s ? 'open' : s.state === 'building' ? `being built now, on ${s.branch}` : s.state; };
+const opened = (id) => (state[id]?.in_app ?? []).map((x) => `\`${x.startsWith('#') ? x : `#/lesson/${x}`}\``).join(', ') || '–';
 
 for (const f of readdirSync(at('topics'))) if (/^T\d\d\.md$/.test(f)) rmSync(at(`topics/${f}`));
 for (const t of topics) {
@@ -87,11 +88,11 @@ writeFileSync(at('topics/README.md'), `# The topics
 
 ${state.legend} Order is the order to build in.
 
-| Topic | Name | Group | State |
-|---|---|---|---|
-${topics.map((t) => `| [${t.id}](${t.id}.md) | ${t.name_bn} | ${t.build_step} | ${told(t.id)} |`).join('\n')}
-${Object.entries(state).filter(([id, s]) => s.name && !topics.some((t) => t.id === id)).map(([id, s]) => `| ${id} | ${s.name} | added later | ${told(id)}; its outline is not in the research file yet |\n`).join('')}| T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (\`#/help/alone\`), never a story; its words are in [T00](T00.md) |
+| Topic | Name | Group | State | In the app |
+|---|---|---|---|---|
+${topics.map((t) => `| [${t.id}](${t.id}.md) | ${t.name_bn} | ${t.build_step} | ${told(t.id)} | ${opened(t.id)} |`).join('\n')}
+${Object.entries(state).filter(([id, s]) => s.name && !topics.some((t) => t.id === id)).map(([id, s]) => `| ${id} | ${s.name} | added later | ${told(id)}; its outline is its story, not the research file | ${opened(id)} |\n`).join('')}| T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (\`#/help/alone\`), never a story; its words are in [T00](T00.md) | \`#/help/alone\` |
 
-Before you take an open topic, look at the branches on GitHub (\`git fetch && git branch -r\`), then set its state in \`state.json\` to \`building\` with your branch and push that first.
+Every planned topic is written. Which lives are still missing, and why they wait: [how to finish](../how-to-finish.md#1-topics-without-a-story).
 `);
 console.log(`${topics.length} specifications`);
