@@ -3269,6 +3269,89 @@
    "reviewed": "2019-11-30",
    "supports": "একটি বিশ্ববিদ্যালয়ের তদন্তে উঠে আসে, হলের র‍্যাগিংয়ে অনেক ছাত্র বিষণ্ন হয়েছেন, পড়াশোনার ক্ষতি হয়েছে",
    "limits": "সংবাদ; নাম না বলা কমিটি সদস্যের কথা, কোনো মাপ নেই; গল্পে প্রতিষ্ঠানের নাম নেই"
+  },
+  {
+   "id": "rcpsych-gambling",
+   "org": "Royal College of Psychiatrists",
+   "title": "Gambling disorder",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/gambling-disorder",
+   "supports": "নিয়ন্ত্রণ হারানো; বেশি খেলে হারানো টাকা ফেরে, এমন ভুল বিশ্বাস; ধার; ঘুম ও খিদে কমা; আত্মহত্যার চিন্তা; লজ্জায় সাহায্য না চাওয়া; কথার চিকিৎসা; পরিবারের জন্যও সাহায্য",
+   "limits": "যুক্তরাজ্যের পাতা; সেবার ব্যবস্থা আলাদা"
+  },
+  {
+   "id": "nhs-gambling",
+   "org": "NHS",
+   "title": "Help for problems with gambling",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/live-well/addiction-support/gambling-addiction/",
+   "supports": "দেনা এড়িয়ে না গিয়ে সামলানো; চাপ ও উদ্বেগে খেলা; আটকানোর উপায়; কথার চিকিৎসা",
+   "limits": "যুক্তরাজ্যের সেবার কথা",
+   "reviewed": "2023-12-08"
+  },
+  {
+   "id": "emghs-family",
+   "org": "NHS East Midlands Gambling Harms Service",
+   "title": "Advice for friends and family",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.eastmidlandsgambling.nhs.uk/help-and-support/advice-friends-and-family",
+   "supports": "চিহ্ন: টাকা উধাও, বিল বাকি, লুকিয়ে ধার; দোষ না দেওয়া; কিছুদিন টাকার ভার নেওয়া; ধার দিলে খেলা বাড়তে পারে; দেনা শোধের পরও ফেরার ঝুঁকি; সন্তানের ওপর চাপ",
+   "limits": "পাতায় তারিখ নেই, সালটা দেখার সাল; টাকার নিয়ন্ত্রণ যেন নির্যাতন না হয়, তা আলাদা করে দেখতে হবে"
+  },
+  {
+   "id": "who-gambling",
+   "org": "WHO",
+   "title": "Gambling: fact sheet",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/gambling",
+   "supports": "বিশ্বে প্রাপ্তবয়স্কদের প্রায় ১.২ শতাংশের জুয়ার আসক্তি; সংসারের দরকারি খরচ সরে যায়; একজনের জন্য গড়ে আরও ছয়জনের ক্ষতি",
+   "limits": "আনুমানিক; বাংলাদেশের আলাদা হিসাব নেই",
+   "reviewed": "2024-12-02"
+  },
+  {
+   "id": "brevers-2013",
+   "org": "Brevers D, Noël X. Socioaffect Neurosci Psychol 3:21592",
+   "title": "Pathological gambling and the loss of willpower: a neurocognitive perspective",
+   "year": "2013",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3960021",
+   "supports": "মাঝে মাঝে পাওয়া পুরস্কারের অভ্যাস সহজে মোছে না; অল্পের জন্য হারলেও পুরস্কারের জায়গা জাগে; সংকেত মন টানে; নিজেকে থামানো দুর্বল হয়",
+   "limits": "পর্যালোচনা প্রবন্ধ, পুরোনো; সবার বেলায় এক নয়"
+  },
+  {
+   "id": "campbell-2008",
+   "org": "Campbell-Meiklejohn DK et al. Biol Psychiatry 63:293-300",
+   "title": "Knowing when to stop: the brain mechanisms of chasing losses",
+   "year": "2008",
+   "kind": "study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17662257/",
+   "supports": "হারানো টাকার পেছনে ছোটা জুয়ার মূল লক্ষণগুলোর একটা; তখন পাওয়ার আশার জায়গাগুলো বেশি কাজ করে",
+   "limits": "সুস্থ মানুষের ওপর ছোট পরীক্ষা; শুধু সারাংশ পড়া"
+  },
+  {
+   "id": "amit-debt-2020",
+   "org": "Amit N et al. Front Psychol 11:1336",
+   "title": "Relationship between debt and depression, anxiety, stress, or suicide ideation in Asia: a systematic review",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7381269",
+   "supports": "এশিয়ার নয়টি গবেষণায় দেনার সঙ্গে মনমরা, উদ্বেগ, চাপ বা আত্মহত্যার চিন্তার যোগ",
+   "limits": "বাংলাদেশের গবেষণা নেই; বেশির ভাগ একবারের জরিপ, তাই দেনাই কারণ এমন বলা যায় না"
+  },
+  {
+   "id": "asianews-gambling-2026",
+   "org": "The Daily Star, Asia News Network",
+   "title": "Bangladesh parliament passes anti-gambling law",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://asianews.network/bangladesh-parliament-passes-anti-gambling-law/",
+   "supports": "২০২৬ সালের জুয়া প্রতিরোধ আইনে অনলাইন জুয়ায় অংশ নেওয়াও শাস্তিযোগ্য",
+   "limits": "সংবাদ প্রতিবেদন; কবে থেকে কার্যকর তা লেখা নেই; আইনজীবীর দেখা দরকার",
+   "reviewed": "2026-07-01"
   }
  ]
 }

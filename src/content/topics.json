@@ -425,12 +425,17 @@
   ]
  },
  {
-  "id": "t20",
+  "id": "gambling",
   "title": "অনলাইন জুয়া",
-  "line": "",
+  "line": "বাবুলের দোকান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "gm-onset-4",
+  "beside": "gm-steps",
+  "group": "habit",
+  "feels": [
+   "আর একবার জিতলেই সব ফেরত"
+  ]
  },
  {
   "id": "after-flood",

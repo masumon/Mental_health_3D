@@ -1,0 +1,2344 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "gambling",
+ "version": "0.1.0",
+ "title": "অনলাইন জুয়া",
+ "subtitle": "বাবুলের দোকান, বন্ধের পর",
+ "audience": "যিনি থামতে চান কিন্তু পারছেন না, আর তাঁর স্ত্রী, স্বামী, মা, বাবা, ভাইবোন, বন্ধু",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "sensitive": true,
+ "contentNote": "এখানে টাকা হারানো, দেনা, কিস্তির চাপ আর বাঁচতে ইচ্ছে না করার কথা আছে। কোনো খেলা, সাইট বা নিয়ম দেখানো হয়নি। বাবুল বানানো চরিত্র।",
+ "objectives": [
+  "হেরেও কেন থামা যায় না",
+  "ঘরের মানুষ কী বলবেন, টাকা কীভাবে সামলাবেন",
+  "দেনার চাপে মন ভাঙলে কখন আজই সাহায্য"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "gm-onset",
+   "title": "একটা নোট ভেসে গেল",
+   "beat": "onset",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "away": [
+      "near",
+      "by"
+     ],
+     "poses": {
+      "hero": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-onset-1",
+     "text": "রাত। বাজারের মুদি দোকান বন্ধ হলো।",
+     "start": 0,
+     "end": 4.1,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-onset-2",
+     "text": "বাবুলের বয়স পঁয়ত্রিশ। হাতে ফোন নিয়ে একা বসেন।",
+     "start": 4.1,
+     "end": 9.6,
+     "evidence": [],
+     "cue": {
+      "view": "hero",
+      "stage": {
+       "poses": {
+        "hero": "gaze"
+       },
+       "glow": [
+        "phone"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-onset-3",
+     "text": "আজ একটা নোট ভেসে গেল।",
+     "start": 9.6,
+     "end": 12.6,
+     "evidence": [],
+     "cue": {
+      "view": "stream",
+      "ease": 5,
+      "stage": {
+       "mood": 0.3,
+       "glow": [
+        "stream"
+       ],
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-onset-4",
+     "text": "সেটা ফেরত আনতে আরেকটা দিলেন। তারপর আরেকটা।",
+     "start": 12.6,
+     "end": 17.5,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "stage": {
+       "mood": 0.55,
+       "glow": [
+        "stream",
+        "throw"
+       ],
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-onset-5",
+     "text": "পেছনের তাক একটু একটু করে খালি হলো।",
+     "start": 17.5,
+     "end": 21.7,
+     "evidence": [
+      "who-gambling"
+     ],
+     "cue": {
+      "view": "shelves",
+      "ease": 6,
+      "stage": {
+       "mood": 0.75,
+       "glow": [
+        "bare"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "স্রোতটা উপমা। টাকা কীভাবে চলে যায়, তা চোখে দেখানোর জন্য।",
+   "duration": 21.7
+  },
+  {
+   "id": "gm-inside",
+   "title": "আর একবার",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.8,
+     "stretch": 0.5,
+     "away": [
+      "near",
+      "by"
+     ],
+     "glow": [
+      "bare",
+      "stream"
+     ],
+     "poses": {
+      "hero": "blank"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-inside-1",
+     "text": "আর একবার জিতলেই সব ফেরত।",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "ease": 5,
+      "stage": {
+       "thoughts": [
+        "আর একবার"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "gm-inside-2",
+     "text": "তারপর আর কোনোদিন না।",
+     "start": 3.3,
+     "end": 6.3,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "thoughts": [
+        "আর একবার",
+        "তারপর শেষ"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "gm-inside-3",
+     "text": "গতকালও এই কথাই বলেছিলেন। তার আগের দিনও।",
+     "start": 6.3,
+     "end": 10.9,
+     "evidence": [],
+     "cue": {
+      "view": "stream",
+      "stage": {
+       "thoughts": [],
+       "glow": [
+        "bare",
+        "stream",
+        "throw"
+       ],
+       "poses": {
+        "hero": "storm"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-inside-4",
+     "text": "লজ্জায় কাউকে বলেন না। লুকানো কথা আরও ভারী হয়।",
+     "start": 10.9,
+     "end": 16.3,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "view": "hero",
+      "stage": {
+       "glow": [
+        "bare",
+        "stream"
+       ],
+       "poses": {
+        "hero": "press"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-inside-5",
+     "text": "পৃথিবীতে একশোজনে একজনের বেশি প্রাপ্তবয়স্ক এতে আটকে আছেন। আপনি একা নন।",
+     "start": 16.3,
+     "end": 23.8,
+     "evidence": [
+      "who-gambling"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6,
+      "stage": {
+       "mood": 0.6,
+       "glow": [
+        "bare"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "বাংলাদেশে কতজন, তার নির্ভরযোগ্য হিসাব এখনো পাওয়া যায়নি।",
+   "duration": 23.8
+  },
+  {
+   "id": "gm-body",
+   "title": "শরীরও জেগে থাকে",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "hands",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.8,
+     "stretch": 0.5,
+     "away": [
+      "near",
+      "by"
+     ],
+     "glow": [
+      "bare",
+      "phone"
+     ],
+     "poses": {
+      "hero": "strange"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-body-1",
+     "text": "হাত ঘামে।",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "openstax-ans"
+     ],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-body-2",
+     "text": "বুক ধড়ফড় করে। শরীর ভাবছে, সামনে বিপদ।",
+     "start": 3,
+     "end": 7.6,
+     "evidence": [
+      "openstax-ans",
+      "nhs-stress"
+     ],
+     "cue": {
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "ghost",
+       "diaphragm": "ghost",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "mood": 0.8,
+       "stretch": 0.5
+      },
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-body-3",
+     "text": "রাত তিনটা। চোখ খোলা। হিসাব ঘোরে মাথায়।",
+     "start": 7.6,
+     "end": 12.2,
+     "evidence": [
+      "rcpsych-gambling",
+      "nhs-insomnia"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "mood": 0.8,
+       "stretch": 0.5,
+       "glow": [
+        "bare"
+       ],
+       "poses": {
+        "hero": "awake"
+       }
+      },
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-body-4",
+     "text": "খিদে কমে, মেজাজ চড়ে। মেয়েটা ভয়ে কাছে আসে না।",
+     "start": 12.2,
+     "end": 17.6,
+     "evidence": [
+      "rcpsych-gambling",
+      "emghs-family"
+     ],
+     "cue": {
+      "view": "hero",
+      "stage": {
+       "poses": {
+        "hero": "cramp"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-body-5",
+     "text": "নতুন বুকের ব্যথা, শ্বাসকষ্ট হলে আগে ডাক্তার। মনের চাপ বলে ধরে নেবেন না।",
+     "start": 17.6,
+     "end": 25.2,
+     "evidence": [
+      "nhs-chest-pain"
+     ],
+     "cue": {
+      "view": "hero",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "mood": 0.6,
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "নিজের বা কাছের কারও মধ্যে এমন কিছু দেখছেন?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "হারানো টাকা তুলতে আবার খেলি",
+      "cue": {
+       "view": "stream",
+       "stage": {
+        "mood": 0.8,
+        "stretch": 0.5,
+        "glow": [
+         "bare",
+         "stream",
+         "throw"
+        ],
+        "poses": {
+         "hero": "storm"
+        }
+       }
+      },
+      "reply": "এই তাড়াটাই ফাঁদ। এটা চেনা, আর এর জন্য সাহায্য আছে।",
+      "evidence": [
+       "rcpsych-gambling",
+       "campbell-2008"
+      ]
+     },
+     {
+      "text": "কত হারিয়েছি, কাউকে বলিনি",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "mood": 0.8,
+        "stretch": 0.5,
+        "glow": [
+         "bare"
+        ],
+        "poses": {
+         "hero": "press"
+        }
+       }
+      },
+      "reply": "লজ্জা অনেককে আটকায়। একজনকে বললেই ভারটা ভাগ হয়।",
+      "evidence": [
+       "rcpsych-gambling"
+      ]
+     },
+     {
+      "text": "ঘরের কেউ টাকার কথা উঠলে চোখ সরায়",
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "mood": 0.5,
+        "away": [
+         "by"
+        ],
+        "glow": [
+         "bare"
+        ],
+        "poses": {
+         "hero": "tired",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "টাকা উধাও, বিল বাকি, চুপচাপ ধার। একটা চিহ্ন দেখে নিশ্চিত হবেন না, শান্ত সময়ে জিজ্ঞেস করুন।",
+      "evidence": [
+       "emghs-family"
+      ]
+     },
+     {
+      "text": "আমার এমন হয় না",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "mood": 0,
+        "stretch": 0,
+        "pale": 0,
+        "stare": 0,
+        "thoughts": [],
+        "away": [
+         "near",
+         "by"
+        ],
+        "glow": [],
+        "poses": {
+         "hero": "sit"
+        }
+       }
+      },
+      "reply": "তাহলে পাশের কারও জন্য দেখুন। একজন আটকালে আরও অনেকে কষ্ট পান।",
+      "evidence": [
+       "who-gambling"
+      ]
+     }
+    ]
+   },
+   "duration": 25.2
+  },
+  {
+   "id": "gm-brain",
+   "title": "মাঝে মাঝে জেতা",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "stream",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.8,
+     "stretch": 0.5,
+     "away": [
+      "near",
+      "by"
+     ],
+     "glow": [
+      "bare",
+      "stream",
+      "back"
+     ],
+     "poses": {
+      "hero": "startle"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-brain-1",
+     "text": "একদিন একটা নোট ফিরে আসে। ঝলমল করে।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [
+      "brevers-2013"
+     ],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-brain-2",
+     "text": "মাথা ওই একটা মনে রাখে। ভেসে যাওয়া একশোটা নয়।",
+     "start": 4.2,
+     "end": 9.5,
+     "evidence": [
+      "brevers-2013"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "bare",
+        "stream",
+        "back"
+       ],
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-brain-3",
+     "text": "মাথার গভীরে পাওয়ার আশার একটা জায়গা আছে।",
+     "start": 9.5,
+     "end": 14.3,
+     "evidence": [
+      "openstax-cns",
+      "brevers-2013"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "mood": 0.8,
+       "stretch": 0.5
+      },
+      "cut": 1,
+      "highlight": [],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-brain-4",
+     "text": "কখন মিলবে জানা নেই, তাই আশাটা নেভে না। অল্পের জন্য হারলেও জ্বলে ওঠে।",
+     "start": 14.3,
+     "end": 21.6,
+     "evidence": [
+      "brevers-2013"
+     ],
+     "cue": {},
+     "audio": null
+    },
+    {
+     "id": "gm-brain-5",
+     "text": "তখন সামনের অংশের \"থামো\" কথাটা চাপা পড়ে।",
+     "start": 21.6,
+     "end": 26.3,
+     "evidence": [
+      "brevers-2013"
+     ],
+     "cue": {
+      "highlight": [
+       "prefrontal"
+      ],
+      "labels": [
+       "prefrontal"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-brain-6",
+     "text": "জেতা ভাগ্যে। দক্ষতায় নয়, আর এবার আমার পালা, এমনও নয়।",
+     "start": 26.3,
+     "end": 32.4,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "view": "stream",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "mood": 0.6,
+       "stretch": 0.2,
+       "away": [
+        "near",
+        "by"
+       ],
+       "glow": [
+        "bare",
+        "stream"
+       ],
+       "poses": {
+        "hero": "tired"
+       }
+      },
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-brain-7",
+     "text": "তাই এটা লোভ বা বোকামি বলে শেষ করা যায় না। মাথাটা আটকে গেছে।",
+     "start": 32.4,
+     "end": 39,
+     "evidence": [
+      "brevers-2013"
+     ],
+     "cue": {
+      "view": "hero",
+      "ease": 5,
+      "stage": {
+       "stretch": 0,
+       "glow": [
+        "bare"
+       ],
+       "poses": {
+        "hero": "ground"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "সরল করা ছবি। আসল মস্তিষ্কে অনেক জায়গা একসঙ্গে কাজ করে।",
+   "duration": 39
+  },
+  {
+   "id": "gm-knock",
+   "title": "কিস্তির দিন",
+   "beat": "urge",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "door",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.7,
+     "stretch": 0.3,
+     "away": [
+      "near",
+      "by"
+     ],
+     "glow": [
+      "bare"
+     ],
+     "poses": {
+      "hero": "tired"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-knock-1",
+     "text": "খেলার টাকা এসেছে ধার থেকে। আজ কিস্তির দিন।",
+     "start": 0,
+     "end": 4.9,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-knock-2",
+     "text": "একই সময়ে, একই টোকা।",
+     "start": 4.9,
+     "end": 7.9,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "stretch": 0.6,
+       "glow": [
+        "bare",
+        "knock"
+       ],
+       "poses": {
+        "hero": "startle"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-knock-3",
+     "text": "টোকা পড়ার আগেই শ্বাস আটকে যায়।",
+     "start": 7.9,
+     "end": 11.9,
+     "evidence": [
+      "openstax-ans",
+      "nhs-stress"
+     ],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "poses": {
+        "hero": "huddle"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-knock-4",
+     "text": "দরজা খুলব না। আলো নেভাই।",
+     "start": 11.9,
+     "end": 15.2,
+     "evidence": [],
+     "cue": {
+      "view": "hero",
+      "stage": {
+       "thoughts": [
+        "আলো নেভাই"
+       ],
+       "poses": {
+        "hero": "huddle"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "gm-knock-5",
+     "text": "দেনার সঙ্গে মনমরা, দুশ্চিন্তা, এমনকি বাঁচতে না চাওয়ার চিন্তাও আসতে দেখা গেছে।",
+     "start": 15.2,
+     "end": 23.4,
+     "evidence": [
+      "amit-debt-2020"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "stage": {
+       "thoughts": [],
+       "glow": [
+        "bare"
+       ],
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-knock-6",
+     "text": "দেনা টাকার হিসাব। আপনার জীবনের দাম নয়।",
+     "start": 23.4,
+     "end": 28,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "hero",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "stretch": 0,
+       "mood": 0.5,
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-knock-7",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 28,
+     "end": 34.1,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "hero",
+      "overlay": "alone"
+     },
+     "audio": null
+    }
+   ],
+   "note": "ধার নেওয়া দোষ নয়। খেলার জন্য ধার, আর সেই ধার লুকানো, চাপটা বাড়ায়।",
+   "duration": 34.1
+  },
+  {
+   "id": "gm-wife",
+   "title": "জমিলা যা দেখেন",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "shelves",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.55,
+     "away": [
+      "by"
+     ],
+     "glow": [
+      "bare"
+     ],
+     "poses": {
+      "hero": "tired",
+      "near": "gaze"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-wife-1",
+     "text": "স্ত্রী এলেন ভাত নিয়ে। দেখলেন, তাক খালি।",
+     "start": 0,
+     "end": 4.7,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-wife-2",
+     "text": "বাবুল চোখ সরালেন।",
+     "start": 4.7,
+     "end": 7.7,
+     "evidence": [
+      "emghs-family"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "press",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-wife-3",
+     "text": "বাইরে থেকে দেখা যায় এটুকুই। টাকা নেই, কথা নেই, রাতে আলো জ্বলে।",
+     "start": 7.7,
+     "end": 14.5,
+     "evidence": [
+      "emghs-family"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-wife-4",
+     "text": "লোকে হাসবে, জুয়াড়ির বউ বলবে। আমার দোষ ছিল?",
+     "start": 14.5,
+     "end": 19.6,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "poses": {
+        "hero": "press",
+        "near": "tired"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "gm-wife-5",
+     "text": "না। দোষ আপনার নয়। একা সামলাতেও হবে না।",
+     "start": 19.6,
+     "end": 24.2,
+     "evidence": [
+      "emghs-family"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [
+        "bare",
+        "near"
+       ],
+       "poses": {
+        "hero": "tired",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "জমিলা কী বললে বাবুল সত্যিটা বলতে পারেন?",
+    "options": [
+     {
+      "text": "সংসারটা শেষ করলে তুমি। মুখ দেখিও না।",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "mood": 0.8,
+        "stretch": 0.5,
+        "away": [
+         "by"
+        ],
+        "glow": [
+         "bare",
+         "stream"
+        ],
+        "poses": {
+         "hero": "huddle",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "রাগ হওয়াটা স্বাভাবিক। তবে দোষ শুনলে মানুষ আরও লুকায়, স্রোত আবার বাড়ে।",
+      "evidence": [
+       "emghs-family"
+      ]
+     },
+     {
+      "text": "কত টাকা, আজ সত্যি বলো। একসঙ্গে শোধ করব। আর একটাকাও ওখানে না।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "mood": 0.2,
+        "stretch": 0,
+        "pale": 0,
+        "stare": 0,
+        "thoughts": [],
+        "away": [
+         "by"
+        ],
+        "glow": [
+         "thin",
+         "near"
+        ],
+        "poses": {
+         "hero": "toLeft",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "মানুষটার পাশে, খেলাটার পাশে নয়। কথাটায় দুটোই আছে।",
+      "evidence": [
+       "emghs-family",
+       "nhs-gambling"
+      ]
+     },
+     {
+      "text": "গয়না বেচে দিচ্ছি। কাউকে বোলো না।",
+      "fits": false,
+      "cue": {
+       "view": "stream",
+       "stage": {
+        "mood": 0.8,
+        "stretch": 0.5,
+        "away": [
+         "by"
+        ],
+        "glow": [
+         "bare",
+         "stream",
+         "throw"
+        ],
+        "poses": {
+         "hero": "storm",
+         "near": "sit"
+        }
+       }
+      },
+      "reply": "হাতে নগদ এলে টানটা ফিরে আসতে পারে। আগে তালিকা, তারপর সরাসরি পাওনাদারকে।",
+      "evidence": [
+       "emghs-family"
+      ]
+     }
+    ]
+   },
+   "duration": 24.2
+  },
+  {
+   "id": "gm-belief",
+   "title": "কপাল খুললে",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "by",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.45,
+     "away": [
+      "near"
+     ],
+     "glow": [
+      "thin"
+     ],
+     "poses": {
+      "hero": "toRight",
+      "by": "stand"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-belief-1",
+     "text": "বন্ধু বলে, কপাল খুললে একদিনেই।",
+     "start": 0,
+     "end": 3.8,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-belief-2",
+     "text": "কপাল খোলার গল্প সবাই বলে। হারার গল্প কেউ বলে না।",
+     "start": 3.8,
+     "end": 9.3,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "mood": 0.6,
+       "glow": [
+        "thin",
+        "stream",
+        "back"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-belief-3",
+     "text": "হারলে বেশি খেলে টাকা ফেরে, এটা ভুল বিশ্বাস।",
+     "start": 9.3,
+     "end": 14.3,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "view": "stream",
+      "stage": {
+       "glow": [
+        "thin",
+        "stream"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-belief-4",
+     "text": "কেউ বলে, এটা শুধু চরিত্রের দোষ। তওবা করলেই হবে।",
+     "start": 14.3,
+     "end": 19.7,
+     "evidence": [],
+     "cue": {
+      "view": "hero",
+      "stage": {
+       "glow": [
+        "thin"
+       ],
+       "poses": {
+        "hero": "tired",
+        "by": "stand"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-belief-5",
+     "text": "তওবা, নামাজ, প্রার্থনা মনকে জোর দেয়। সঙ্গে চিকিৎসাও নিন, দুটোয় বিরোধ নেই।",
+     "start": 19.7,
+     "end": 27.6,
+     "evidence": [
+      "nhs-gambling"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "mood": 0.3,
+       "poses": {
+        "hero": "belly",
+        "by": "stand"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-belief-6",
+     "text": "বাংলাদেশে অনলাইন জুয়া আইনে শাস্তিযোগ্য। তবু চিকিৎসা চাইতে ভয় পাবেন না।",
+     "start": 27.6,
+     "end": 35.2,
+     "evidence": [
+      "asianews-gambling-2026"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "stage": {
+       "away": [
+        "near",
+        "by"
+       ],
+       "poses": {
+        "hero": "ground"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 35.2
+  },
+  {
+   "id": "gm-steps",
+   "title": "স্রোতে পাঁচটা বস্তা",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "hero",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dokan",
+     "mood": 0.4,
+     "away": [
+      "by"
+     ],
+     "glow": [
+      "thin",
+      "stream"
+     ],
+     "poses": {
+      "hero": "ground",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-steps-1",
+     "text": "টান উঠলে আগে একটা ধীর শ্বাস। ফোনটা অন্য ঘরে।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [
+      "nhs-breathing",
+      "nhs-gambling"
+     ],
+     "cue": {
+      "ease": 6,
+      "stage": {
+       "poses": {
+        "hero": "belly",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-steps-2",
+     "text": "টান ঢেউয়ের মতো। ওঠে, আবার নামে। তখন কারও পাশে থাকুন।",
+     "start": 5.1,
+     "end": 11,
+     "evidence": [
+      "nhs-gambling"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-steps-3",
+     "text": "হাত দিয়ে স্রোত ধরা যায় না। বাঁধ দেওয়া যায়।",
+     "start": 11,
+     "end": 16.3,
+     "evidence": [],
+     "cue": {
+      "view": "path",
+      "ease": 5,
+      "stage": {
+       "mood": 0.3
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "পাঁচ জায়গায় ছুঁয়ে স্রোতে বাঁধ দিন।",
+    "note": "কোনটা আগে, তা নিজেরা ঠিক করুন। সব একদিনে নয়।",
+    "done": "মেঝে শুকাল। বাঁধটা রোজ একটু দেখে রাখতে হবে।",
+    "cue": {
+     "view": "path",
+     "physiology": {
+      "heartRate": 72,
+      "breathRate": 13,
+      "breathDepth": 0.45,
+      "tension": 0
+     },
+     "stage": {
+      "mood": 0,
+      "stretch": 0,
+      "pale": 0,
+      "stare": 0,
+      "thoughts": [],
+      "away": [
+       "by"
+      ],
+      "glow": [
+       "thin"
+      ],
+      "poses": {
+       "hero": "notice",
+       "near": "toRight"
+      }
+     }
+    },
+    "from": {
+     "mood": 0.4
+    },
+    "spots": [
+     {
+      "mark": "truth",
+      "name": "একজনকে পুরো সত্যি",
+      "reply": "কত গেছে, কার কাছে ধার। অর্ধেক নয়, পুরোটা। আজই একজনকে।",
+      "evidence": [
+       "emghs-family",
+       "nhs-gambling"
+      ]
+     },
+     {
+      "mark": "money",
+      "name": "টাকার ভার অন্যের হাতে",
+      "reply": "কিছুদিনের জন্য, দুজনের কথায়। খাওয়া বা চিকিৎসার টাকা আটকে রাখা নয়।",
+      "evidence": [
+       "emghs-family"
+      ]
+     },
+     {
+      "mark": "lure",
+      "name": "অ্যাপ মুছে ফেলা",
+      "reply": "অ্যাপ, গ্রুপ, নম্বর সব মুছুন। যে চোখে পড়ে, সে-ই টানে।",
+      "evidence": [
+       "nhs-gambling",
+       "brevers-2013"
+      ]
+     },
+     {
+      "mark": "debts",
+      "name": "দেনার তালিকা",
+      "reply": "খাতায় লিখলে ভয়টা মাপা যায়। আগে জরুরি দেনা। নতুন ধার দিয়ে পুরনো ধার নয়।",
+      "evidence": [
+       "nhs-gambling",
+       "emghs-family"
+      ]
+     },
+     {
+      "mark": "counsel",
+      "name": "কাউন্সেলিং",
+      "reply": "কথার চিকিৎসায় \"আর একবার\" ভাবনাটা চিনতে শেখা যায়।",
+      "evidence": [
+       "rcpsych-gambling",
+       "nhs-gambling"
+      ]
+     }
+    ]
+   },
+   "duration": 16.3
+  },
+  {
+   "id": "gm-help",
+   "title": "কখন, কার কাছে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-help-1",
+     "text": "থামতে চেয়েও পারছেন না, দেনা বাড়ছে, ঘুম নেই। তখনই আসুন।",
+     "start": 0,
+     "end": 6.2,
+     "evidence": [
+      "nhs-gambling",
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-help-2",
+     "text": "লজ্জার কিছু নেই। কত টাকা, কতদিন, খুলে বলুন।",
+     "start": 6.2,
+     "end": 11.2,
+     "evidence": [
+      "rcpsych-gambling"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "gm-help-3",
+     "text": "কথার চিকিৎসা দিয়ে শুরু করি। মনমরা বা উদ্বেগ থাকলে সেটাও দেখি।",
+     "start": 11.2,
+     "end": 17.9,
+     "evidence": [
+      "rcpsych-gambling",
+      "nhs-gambling"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "gm-help-4",
+     "text": "মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
+     "start": 17.9,
+     "end": 25.7,
+     "evidence": [
+      "nhs-gambling"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-help-5",
+     "text": "পরিবারের মানুষও নিজের জন্য আসতে পারেন।",
+     "start": 25.7,
+     "end": 30.3,
+     "evidence": [
+      "rcpsych-gambling",
+      "emghs-family"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [
+        "near"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-help-6",
+     "text": "দেনার চাপে মরে যাওয়ার কথা মাথায় এলে দেরি নয়। আজই, এখনই ৯৯৯।",
+     "start": 30.3,
+     "end": 37,
+     "evidence": [
+      "bd-999",
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "emergency",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-help-7",
+     "text": "কেউ এমন বললে পাশে থাকুন, সরাসরি জিজ্ঞেস করুন, একা রাখবেন না।",
+     "start": 37,
+     "end": 43.6,
+     "evidence": [
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 43.6
+  },
+  {
+   "id": "gm-close",
+   "title": "শাটার উঠল",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khola",
+     "away": [
+      "by"
+     ],
+     "glow": [
+      "thin"
+     ],
+     "poses": {
+      "hero": "sit",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "gm-close-1",
+     "text": "কয়েক মাস পর। সকালে শাটার উঠেছে।",
+     "start": 0,
+     "end": 4,
+     "evidence": [],
+     "cue": {
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-close-2",
+     "text": "তাক পুরো ভরেনি। দেনাও শেষ হয়নি।",
+     "start": 4,
+     "end": 8,
+     "evidence": [],
+     "cue": {
+      "view": "shelves",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-close-3",
+     "text": "টান এখনো আসে। দেনা শোধ হলেও আসতে পারে।",
+     "start": 8,
+     "end": 12.6,
+     "evidence": [
+      "emghs-family"
+     ],
+     "cue": {
+      "view": "hero",
+      "stage": {
+       "poses": {
+        "hero": "belly",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "gm-close-4",
+     "text": "আজ আসেনি। আজকেরটা লিখে রাখলাম।",
+     "start": 12.6,
+     "end": 16.4,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "gaze",
+        "near": "toRight"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "gm-close-5",
+     "text": "চা খাবে? হিসাবটা দুজনে মিলাই।",
+     "start": 16.4,
+     "end": 20.1,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "ease": 6,
+      "stage": {
+       "glow": [
+        "thin",
+        "near"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    }
+   ],
+   "duration": 20.1
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "tanvir",
+   "near": "jamila"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "জুয়ার আসক্তি",
+   "en": "Gambling disorder",
+   "meaning": "ক্ষতি জেনেও খেলা থামাতে না পারা। টাকা, ঘুম, সম্পর্ক, মন সবখানে চাপ পড়ে। চিকিৎসা আছে।",
+   "evidence": [
+    "rcpsych-gambling",
+    "who-gambling"
+   ]
+  },
+  {
+   "term": "হারানো টাকার পেছনে ছোটা",
+   "en": "Chasing losses",
+   "meaning": "হারানো টাকা তুলতে আরও খেলা। এটাই সবচেয়ে চেনা ফাঁদগুলোর একটা।",
+   "evidence": [
+    "rcpsych-gambling",
+    "campbell-2008"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "হেরেও মন কেন আবার খেলতে চায়?",
+   "options": [
+    "মাঝে মাঝে জেতাটা মনকে আটকে রাখে",
+    "এবার জেতার পালা বলে",
+    "মানুষটা লোভী বলে"
+   ],
+   "answer": 0,
+   "explain": "কখন মিলবে জানা না থাকলে আশা নেভে না। আগের হার পরেরবার জেতার সুযোগ বাড়ায় না।",
+   "scene": "gm-brain",
+   "evidence": [
+    "brevers-2013",
+    "rcpsych-gambling"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "ঘরের কেউ আটকে গেলে আগে কী করবেন?",
+   "options": [
+    "চুপচাপ সব দেনা শোধ করে দেবেন",
+    "দোষ না দিয়ে পুরো হিসাবটা একসঙ্গে লিখবেন",
+    "পাড়ায় জানিয়ে লজ্জা দেবেন"
+   ],
+   "answer": 1,
+   "explain": "শান্তভাবে সত্যিটা জানা, কিছুদিন টাকার ভার নেওয়া, আর সাহায্য নেওয়া। লজ্জা দিলে লুকানো বাড়ে।",
+   "scene": "gm-wife",
+   "evidence": [
+    "emghs-family",
+    "nhs-gambling"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "হারানো টাকা তোলার তাড়াই ফাঁদ।",
+   "still": "gm-onset-4"
+  },
+  {
+   "text": "মাঝে মাঝে জেতা মনকে আটকে রাখে।",
+   "still": "gm-brain-2"
+  },
+  {
+   "text": "আজই একজনকে পুরো সত্যি বলুন।",
+   "still": "gm-wife-5"
+  },
+  {
+   "text": "দেনা জীবনের দাম নয়। আজই বলুন।",
+   "still": "gm-knock-6"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "কোনো সাইট, অ্যাপ, খেলা, নিয়ম বা টাকার অঙ্ক দেখানো বা বলা হয়নি। ফোনটা উপুড় হয়ে থাকে।",
+  "দেনা আর আত্মহত্যার চিন্তার অংশ বিশেষজ্ঞ আগে দেখবেন। কোনো উপায়ের কথা নেই।",
+  "টাকার ভার নেওয়া যেন নিয়ন্ত্রণ বা নির্যাতন না হয়, তা বলা আছে; কথাটা যথেষ্ট কি না বিশেষজ্ঞ দেখবেন।",
+  "আইনের কথাটা সংবাদ থেকে নেওয়া। একজন আইনজীবী দেখে ঠিক করবেন।",
+  "বাংলাদেশে কত মানুষ এতে আটকে আছেন, তার নির্ভরযোগ্য হিসাব পাওয়া যায়নি, তাই বিশ্বের হিসাব দেওয়া হয়েছে।",
+  "সেরে ওঠার কোনো কথা দেওয়া হয়নি।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "বাবুলের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 283.2
+}
