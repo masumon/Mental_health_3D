@@ -15,6 +15,8 @@ Read [AGENTS.md](../AGENTS.md) first. Its rules, its **Never** list and the gate
 
 `main` holds only what the PC has tested. Never push to `main` yourself, never force-push, never rewrite history.
 
+> **Changed by the owner, 2026-12-24:** the browser suites and the stills are run in the cloud now, by one cloud test agent (Chromium draws in software there, so speed and the exact look on a phone still need the PC or a phone). The PC keeps the APK and the phone. Where this page says "the PC runs the suites or the stills", read "the cloud test agent".
+
 ## The round
 
 1. `git pull` on `feature/work`. Read the newest part of [pc-report.md](pc-report.md): what passed, what failed and why, with the log lines.

@@ -4,7 +4,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 > **MUST READ FIRST: [docs/now.md](docs/now.md)**: where the work stands, who is doing what right now, the next items in order, and what to update before you stop. Every agent and developer, every time.
 
-**The work is split in two (24 December 2026).** A cloud agent (Claude Code on the web) writes code, stories and docs and pushes to `feature/work`; the agent on the owner's PC only pulls, runs the browser suites, stills, build and APK, and writes the results. If you are the cloud agent, read **[docs/cloud-agent.md](docs/cloud-agent.md)** next. Both meet in [docs/pc-report.md](docs/pc-report.md).
+**The work is split in two (24 December 2026).** A cloud agent (Claude Code on the web) writes code, stories and docs and pushes to `feature/work`; a cloud test agent runs the browser suites and the stills (the owner moved these from the PC on 24 December); the agent on the owner's PC builds the APK, looks at the app on a phone, and writes the results. If you are the cloud agent, read **[docs/cloud-agent.md](docs/cloud-agent.md)** next. Both meet in [docs/pc-report.md](docs/pc-report.md).
 
 **Everything on one page, in Bengali: [docs/start-bn.md](docs/start-bn.md)**: the main need, what is written, what is left and in which order, the technology for each job, how to run and build, what to do when something fails.
 

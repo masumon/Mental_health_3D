@@ -7,7 +7,7 @@ The live board of this project. **Every agent and every developer reads this pag
 ## Where it stands (updated 2026-12-24)
 
 - **Branches:** only `main` (what the PC has tested) and `feature/work` (where every change goes first). Both at the same commit after this update.
-- **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC pulls, runs the browser suites, stills, build and APK, and reports ([pc-report](pc-report.md)).
+- **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC builds the APK and looks at the app on a phone ([pc-report](pc-report.md)). **Changed by the owner, 2026-12-24 05:26: the browser suites and the stills are now run in the cloud too, by the cloud test agent below. PC agent: do not run them again.**
 - **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: 70 passed, 3 failing, 2 not rerun after their fix; details in [pc-report](pc-report.md).
 - **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 half done (25 children built, not yet used). Everything else ☐. [work list](pc-agent-work-list.md)
 - **Nothing is clinically reviewed, nothing is released.**
@@ -27,6 +27,7 @@ Write your row **before** you start, commit and push it at once, so nobody else 
 | Cloud agent | Items 2, 3, 4 and 7 of "Next": the three failing suites, and the 25 children's own bodies | `src/engine/AnatomyEngine.ts`, `src/stage/young.ts`, `src/stage/Stage.ts`, `src/stage/Figure.ts`, `src/ui/LessonPage.tsx`, `src/narration/`, `tests/e2e/run.mjs`, `tests/e2e/stories/{two-mirrors,hurt-at-home}*` | 2026-12-24 05:35 | `feature/work` |
 | Cloud agent (faces) | Job ৪, faces, for **Rakib only**, seen in `panic-inside`; the two known faults of `Figure.ts` from ১খ (agreed: this file is held here, not in the row of the children) | `tools/people/build.mjs`, `src/stage/Figure.ts`, `public/models/people/rakib.glb` | 2026-12-24 05:35 | `feature/work` |
 | Cloud agent 2 | Job ১খ, what is left: proof of the found list, who stands where in each story, the unread places, `styles.css`, content lists, story tests, `tools/review`, `tools/docs`, `tools/assets` | `src/stage/places/*`, `src/ui/styles.css`, `src/ui/{Listen,TopicsPage}.tsx`, `tools/review/`, `tools/stills.mjs`, `tests/unit/` | 2026-12-24 05:35 | `feature/work` |
+| Cloud test agent | Items 1 and 5 of "Next": every browser suite after a change, and the full redraw of the stills | `public/fallback/`; results in `docs/pc-report.md`; no source files | 2026-12-24 05:28 | `feature/work` |
 
 Rules when several work at once:
 
@@ -41,13 +42,13 @@ The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC 
 
 | # | Who | What | Where to read |
 |---|---|---|---|
-| 1 | P | Rerun `ways`, `body` (fixed, not rerun): `npm run build`, then `sh tools/e2e-each.sh ways body` | [pc-report](pc-report.md) |
+| 1 | C (test) | Rerun `ways`, `body` (fixed, not rerun): `npm run build`, then `sh tools/e2e-each.sh ways body` | [pc-report](pc-report.md) |
 | 2 | C | `two-mirrors`: the mark `kapor` lands at x ≈ -3 on a phone; find why `fitMarks` in `src/engine/AnatomyEngine.ts` stops short | [cloud-agent](cloud-agent.md#what-to-do-next-in-order) |
 | 3 | C | `hurt-at-home`: a deep link to `hm-close` should show which scene opens (the test waits for the heading `নিজের মাপে`); decide app or test, say why | same |
 | 4 | C | `voice`: the stand-in Android voice is never asked to speak within 20 s with `quality: 'off'` | same |
-| 5 | P | All stills again (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
+| 5 | C (test) | All stills again, once, after item 7 is in (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
 | 6 | P | The APK alone: `cd android`, `.\gradlew.bat assembleDebug`; then the back button on a phone (O) | [test-on-phone](../.agents/skills/test-on-phone/SKILL.md) |
-| 7 | C | Job 3: take the 25 built children out of `BORROWED` in `src/stage/young.ts`; then P redraws the stills of every lesson with a child | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
+| 7 | C | Job 3: take the 25 built children out of `BORROWED` in `src/stage/young.ts`; then item 5 redraws the stills | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
 | 8 | P | When 1 to 6 are green: tick jobs 1 and 1খ in the work list, fast-forward `main` | [work list](pc-agent-work-list.md) |
 | 9 | C | Job ১গ, formatting: one commit of its own | [work list ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) |
 | 10 | C | Job ৪, faces: MakeHuman expression units as morph targets (mapping in [cloud-agent](cloud-agent.md#what-to-do-next-in-order)) | [work list ৪](pc-agent-work-list.md#৪-মুখের-ভাব-তারপর-ঠোঁট) |
