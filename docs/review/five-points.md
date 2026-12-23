@@ -90,10 +90,10 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `panic-inside` | p | y | y | y | y | y | y | y | p | y | n | p | y | y |
 | `panic-attack` | y | p | n | n | y | p | n | p | n | p | n | y | y | n |
 | `tension` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
-| `unreality` | p | y | p | y | p | y | y | y | p | p | n | y | y | y |
-| `sleep-paralysis` | y | y | p | p | y | y | y | y | p | p | p | y | y | y |
-| `nightmares` | p | y | p | p | y | y | y | y | p | p | p | y | y | y |
-| `before-marriage` | y | y | p | p | y | p | y | y | y | p | y | p | y | y |
+| `unreality` | p | y | p | y | y | y | y | y | p | p | n | y | y | y |
+| `sleep-paralysis` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `nightmares` | p | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `before-marriage` | y | y | y | y | y | p | y | y | y | p | y | p | y | y |
 | `control-at-home` | p | y | y | y | y | y | y | y | y | p | y | p | y | y |
 | `low-mood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `ocd` | p | y | y | y | y | y | y | y | p | y | y | y | y | y |
@@ -104,8 +104,8 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `after-flood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `pregnancy` | y | y | p | y | y | y | y | y | y | p | n | y | y | y |
 | `postpartum` | y | y | y | y | y | y | y | y | p | p | n | y | y | y |
-| `child-fear` | y | y | y | y | p | y | y | y | p | p | y | y | y | y |
-| `old-age` | y | y | y | y | p | y | y | y | p | p | p | y | y | y |
+| `child-fear` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
+| `old-age` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
 | `coming-back` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `first-year` | y | y | y | y | p | y | y | y | y | p | n | y | y | y |
 | `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
@@ -143,15 +143,17 @@ The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
-**The four parts of the main focus (what happens inside, why, how it shows outside, how the family misreads it) are weak here:**
+**The four parts of the main focus (what happens inside, why, how it shows outside, how the family misreads it)** were weak in seven older stories. Closed on 2026-12-23, read and not run:
 
-| Story | What is weak | Smallest thing that would close it |
+| Story | What was weak | What closes it now |
 |---|---|---|
-| `panic-attack` | nobody is seen from outside, and nobody misreads it | keep it as "deeper", and bring the viewer back to Rakib, where both are shown |
-| `unreality` | what the brain and the hormones do | one body scene: alarm on, feeling turned down |
-| `sleep-paralysis`, `nightmares` | how it shows the next day, and what the house makes of it | one line and one pose at breakfast |
-| `before-marriage` | the body is shown, the behaviour hardly, and "she is just being difficult" is not answered | one line of a relative, one answer |
-| `child-fear` | the body is told through a bird, a cloud and an ember, never opened | right for a small child; the grown-up beside the child could be shown the real body |
-| `old-age` | the body behind low mood in old age is said, not shown | leave until the hormones are on `main` |
+| `panic-attack` | nobody is seen from outside, and nobody misreads it | stays a lesson on the body; its last page leads to Rakib's story, where both are shown, and Rakib's last page leads back here |
+| `unreality` | what the brain and the hormones do | `un-radio-2b`, `un-radio-2c`: the alarm in the brain, then adrenaline, before the feelings are turned down |
+| `sleep-paralysis`, `nightmares` | how it shows the next day, and what the house makes of it | `sl-why-0a`, `sl-why-0b`; `dr-worse-2b`, `dr-worse-2c`: dozing by day, "up all night on the phone", "no mind for study", and the answer |
+| `before-marriage` | the behaviour, and "she is just being difficult" | `bm-outside-3b` to `bm-outside-3d`: quiet, pushing her food away, the aunt's word, the answer |
+| `child-fear` | the body is a bird, a cloud and an ember, never opened | right for a small child, so the story stays; its last page leads the grown-up to `#/body/child` |
+| `old-age` | the body behind low mood in old age was said, not shown | `oa-belief-2b`, `oa-belief-2c`, and the last page leads to `#/body/older` |
+
+The way on from a last page is `more` in `src/content/topics.json`; any topic can have one.
 
 **Weak nearly everywhere:** what neglect can lead to, society's part, and how it differs in children and adults. For children, no source was found yet for `panic-inside` and `unreality`: find one, or leave it out. New stories should answer these from the start.

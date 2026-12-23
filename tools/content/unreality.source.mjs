@@ -1,6 +1,7 @@
 // Authoring source: Nabila behind the glass. The pictures carry the story and the voice explains.
 // Script outline: research topic T33. People and lines are composed examples, and the app says so.
 import { back, brain, calm, inner, into, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const tithi = { voice: 'companion', who: 'near' };
 const shiuli = { voice: 'other', who: 'friend' };
@@ -14,7 +15,7 @@ const clear = { stretch: 0, pale: 0, mood: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'unreality',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'সব অবাস্তব লাগা',
   subtitle: 'নাবিলার কাচের দেয়াল',
   audience: 'যাঁর হঠাৎ চারপাশ বা নিজেকে অচেনা লাগে, আর যিনি তাঁর পাশে থাকেন',
@@ -71,7 +72,9 @@ export default {
       segments: [
         { text: 'রেডিও খুব জোরে বাজলে কী করেন?', ev: [] },
         { text: 'আওয়াজ কমিয়ে দেন।', ev: [], cue: { stage: { stretch: 1, pale: 0.6 } } },
-        { text: 'খুব চাপে মনও হয়তো তা-ই করে। ভয় কমাতে গিয়ে সব অনুভূতির আওয়াজ কমিয়ে দেয়।', ev: ['medford-2016', 'nhs-dissociative'], cue: { view: 'glass', stage: { glow: [] } } },
+        { id: 'un-radio-2b', text: 'চাপ বেশি হলে মস্তিষ্ক আগে বিপদের সংকেত দেয়।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', { stage: { glow: [] } }) },
+        { id: 'un-radio-2c', text: 'রক্তে অ্যাড্রিনালিন মেশে। বুক জোরে চলে।', ev: sourcesOf('adrenaline'), cue: moment('adrenaline') },
+        { text: 'খুব চাপে মনও হয়তো তা-ই করে। ভয় কমাতে গিয়ে সব অনুভূতির আওয়াজ কমিয়ে দেয়।', ev: ['medford-2016', 'nhs-dissociative'], cue: leave('glass', { glow: [], stretch: 1, pale: 0.6 }, { body: 'alert' }) },
         { text: 'যাঁদের এমন অনেক দিন ধরে চলে, তাঁদের শরীরের অনুভূতি টের পাওয়ার জায়গাটা কম সাড়া দেয়।', ev: ['medford-2016', 'khalsa-2018'], cue: { ...into('brain', { ...brain, insula: 'solid' }), cut: 1, highlight: ['insula'], labels: ['insula'] } },
         { text: 'সামনের একটা অংশ বেশি সাড়া দেয়, যেন রাশ টেনে ধরে।', ev: ['medford-2016'], cue: { view: 'head', cut: 0, highlight: ['prefrontal'], labels: ['prefrontal'] } },
         { text: 'গবেষণাগুলো ছোট। পুরোটা এখনো জানা যায়নি।', ev: ['medford-2016'], cue: { ...back('radio', { glow: ['radio'], stretch: 0.5, pale: 0.3 }), labels: [] } },
@@ -189,5 +192,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'চাপে মস্তিষ্কের সংকেত আর অ্যাড্রিনালিন এখন শরীরের ভেতরে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

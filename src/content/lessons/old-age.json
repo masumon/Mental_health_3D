@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "old-age",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "একই গল্প তিনবার",
  "subtitle": "দাদুর উঠান",
  "audience": "বয়স্ক মানুষ, আর তাঁর ঘরের সবাই",
@@ -1484,23 +1484,219 @@
      "audio": null
     },
     {
+     "id": "oa-belief-2b",
+     "text": "মন খারাপের রোগে মস্তিষ্কের কয়েকটা জালের যোগাযোগ বদলায়।",
+     "start": 6.4,
+     "end": 12.6,
+     "evidence": [
+      "kaiser-2015"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "amygdala"
+      ],
+      "labels": [
+       "amygdala"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 82.8,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.28
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0.35,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oa-belief-2c",
+     "text": "তাতে শক্তি কমে, ঘুম আর খিদে বদলায়। কারও কর্টিসলও একটু বেশি থাকে, সবার নয়।",
+     "start": 12.6,
+     "end": 20.5,
+     "evidence": [
+      "nhs-depression-symptoms",
+      "stetler-miller-2011"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "solid",
+       "kidneys": "hidden",
+       "stomach": "ghost",
+       "lungs": "ghost",
+       "bowel": "ghost",
+       "striatum": "hidden",
+       "arm-bones": "ghost"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "physiology": {
+       "heartRate": 63.2,
+       "breathRate": 12,
+       "breathDepth": 0.35,
+       "tension": 0.12
+      },
+      "cut": 0,
+      "ease": 10,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "oa-belief-3",
      "text": "অনেকে মন খারাপ বলেন না। চুপ থাকেন, রাগেন, বা শরীরের ব্যথার কথা বলেন।",
-     "start": 6.4,
-     "end": 13.7,
+     "start": 20.5,
+     "end": 27.8,
      "evidence": [
       "nia-depression"
      ],
      "cue": {
-      "view": "body"
+      "view": "body",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 63.2,
+       "breathRate": 12,
+       "breathDepth": 0.35,
+       "tension": 0.12
+      },
+      "stage": {
+       "inside": 0
+      }
      },
      "audio": null
     },
     {
      "id": "oa-belief-4",
      "text": "চিকিৎসা এই বয়সেও কাজ করে।",
-     "start": 13.7,
-     "end": 17.2,
+     "start": 27.8,
+     "end": 31.3,
      "evidence": [
       "nia-depression"
      ],
@@ -1513,7 +1709,7 @@
      "audio": null
     }
    ],
-   "duration": 17.2
+   "duration": 31.3
   },
   {
    "id": "oa-day",
@@ -2193,10 +2389,15 @@
  "publishStatus": "PROTOTYPE",
  "revisions": [
   {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "মন খারাপের রোগে শরীরের ভেতরে কী বদলায়, দুটি ছবি যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।"
+  },
+  {
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "দাদুর গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 283.2
+ "duration": 297.3
 }

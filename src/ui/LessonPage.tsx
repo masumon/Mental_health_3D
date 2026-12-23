@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { PART, loadLesson } from '../content';
+import { PART, TOPICS, loadLesson } from '../content';
 import family from '../content/family.json';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, Physiology } from '../engine/types';
@@ -239,6 +239,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
 function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => void }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const top = useRef<HTMLHeadingElement>(null);
+  const more = TOPICS.find((t) => t.id === lesson.id)?.more;
   useEffect(() => { if (!lesson.sensitive) keepPlace(null); top.current?.focus(); window.scrollTo(0, 0); }, []);
   return (
     <main className="page end" tabIndex={-1}>
@@ -253,6 +254,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
             ? <li><a className="tile" href="#/help/danger"><Icon name="emergency" /><b>এখনই বিপদ হলে</b></a></li>
             : !family.never.includes(lesson.id) && <li><a className="tile" href={`#/family/${lesson.id}`}><Icon name="show" /><b>কাছের মানুষকে দেখাই</b></a></li>}
           <li><a className="tile" href="#/calm"><Icon name="leaf" /><b>একটু শান্ত হই</b></a></li>
+          {more && <li><a className="tile" href={more.to}><Icon name={more.icon} /><b>{more.say}</b></a></li>}
         </ul>
         <p className="row"><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button></p>
       </section>

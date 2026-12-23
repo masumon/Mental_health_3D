@@ -19,7 +19,7 @@ const porch = { away: ['aunt', 'near', 'dress', 'glass'], stretch: 0.6, poses: {
 export default {
   schemaVersion: '1.1.0',
   id: 'before-marriage',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'বিয়ের আগে',
   subtitle: 'তানিয়া, আরিফ আর মাঝখানের দেয়াল',
   audience: 'যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন',
@@ -78,6 +78,9 @@ export default {
         { text: 'মেয়ে আমাদের খুব লাজুক!', ev: [], ...aunt },
         { text: 'বাইরে থেকে দেখা যায় শুধু নিচু চোখ।', ev: [], cue: { view: 'face' } },
         { text: 'প্রশ্নটা কেউ দেখে না।', ev: [], cue: { view: 'body', stage: { mood: 0.15, thoughts: ['আমার মত?'] } } },
+        { id: 'bm-outside-3b', text: 'কদিন ধরে সে কথা কম বলে। ভাতও সরিয়ে রাখে।', ev: [], cue: { view: 'hers', stage: { thoughts: [], poses: { hero: 'wipe', near: 'toLeft' } } } },
+        { id: 'bm-outside-3c', text: 'এত ভাব দেখাস কেন? নখরা রাখ তো।', ev: [], ...aunt, cue: { view: 'aunt' } },
+        { id: 'bm-outside-3d', text: 'এটা নখরা নয়। বড় সিদ্ধান্তের চাপ শরীরেও লাগে, পেটেও।', ev: ['nhs-stress', 'apa-stress'], cue: { view: 'body', stage: { mood: 0.2, thoughts: ['আমার মত?'] } } },
         { text: 'আরিফকে দেখে সবাই বলে, ছেলে কত নিশ্চিন্ত।', ev: [], cue: { view: 'mirror', stage: { mood: 0.1, thoughts: [] } } },
       ],
       interaction: {
@@ -233,5 +236,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.3.0', date: '2026-12-23', note: 'চাপ বাইরে কেমন দেখায় আর তাকে "নখরা" বলার উত্তর যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

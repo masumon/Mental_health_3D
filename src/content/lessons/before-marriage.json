@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "before-marriage",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "বিয়ের আগে",
  "subtitle": "তানিয়া, আরিফ আর মাঝখানের দেয়াল",
  "audience": "যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন",
@@ -953,10 +953,61 @@
      "audio": null
     },
     {
+     "id": "bm-outside-3b",
+     "text": "কদিন ধরে সে কথা কম বলে। ভাতও সরিয়ে রাখে।",
+     "start": 10.5,
+     "end": 15.3,
+     "evidence": [],
+     "cue": {
+      "view": "hers",
+      "stage": {
+       "thoughts": [],
+       "poses": {
+        "hero": "wipe",
+        "near": "toLeft"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-outside-3c",
+     "text": "এত ভাব দেখাস কেন? নখরা রাখ তো।",
+     "start": 15.3,
+     "end": 19.1,
+     "evidence": [],
+     "cue": {
+      "view": "aunt"
+     },
+     "voice": "other",
+     "who": "aunt",
+     "audio": null
+    },
+    {
+     "id": "bm-outside-3d",
+     "text": "এটা নখরা নয়। বড় সিদ্ধান্তের চাপ শরীরেও লাগে, পেটেও।",
+     "start": 19.1,
+     "end": 25,
+     "evidence": [
+      "nhs-stress",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "mood": 0.2,
+       "thoughts": [
+        "আমার মত?"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "bm-outside-4",
      "text": "আরিফকে দেখে সবাই বলে, ছেলে কত নিশ্চিন্ত।",
-     "start": 10.5,
-     "end": 15.2,
+     "start": 25,
+     "end": 29.7,
      "evidence": [],
      "cue": {
       "view": "mirror",
@@ -1063,7 +1114,7 @@
      }
     ]
    },
-   "duration": 15.2
+   "duration": 29.7
   },
   {
    "id": "bm-belief",
@@ -2621,6 +2672,11 @@
  "publishStatus": "PROTOTYPE",
  "revisions": [
   {
+   "version": "0.3.0",
+   "date": "2026-12-23",
+   "note": "চাপ বাইরে কেমন দেখায় আর তাকে \"নখরা\" বলার উত্তর যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।"
+  },
+  {
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।"
@@ -2631,5 +2687,5 @@
    "note": "তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 287.4
+ "duration": 301.9
 }

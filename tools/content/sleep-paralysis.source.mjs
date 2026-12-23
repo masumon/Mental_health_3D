@@ -13,7 +13,7 @@ const asleep = { heartRate: 60, breathRate: 11, breathDepth: 0.45, tension: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'sleep-paralysis',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'ঘুম ও বোবায় ধরা',
   subtitle: 'সোহেলের ভোর',
   audience: 'যাঁর ঘুম ভাঙে কিন্তু শরীর নড়ে না, আর যিনি তাঁর পাশে ঘুমান',
@@ -98,9 +98,11 @@ export default {
     },
     {
       id: 'sl-why', title: 'আমারই কেন?', beat: 'thoughts', lens: 'inside', setting: 'urban',
-      state: start('bela', 'face', { poses: { hero: 'tired' }, stretch: 0.6 }),
+      state: start('bela', 'three', { poses: { hero: 'tired', by: 'sit' }, stretch: 0.6 }),
       segments: [
-        { text: 'আমারই কেন হয়?', ev: [], ...inner },
+        { id: 'sl-why-0a', text: 'সারা দিন ঝিমাস। রাত জেগে মোবাইল দেখিস, না?', ev: [], ...dadi },
+        { id: 'sl-why-0b', text: 'মোবাইল নয়। ভয়ে ঘুমটাই ভেঙে গিয়েছিল। কথাটা সে বলতে পারে না।', ev: [], cue: { view: 'face' } },
+        { text: 'আমারই কেন হয়?', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
         { text: 'শুধু আপনার নয়। জীবনে একবার হলেও অনেকের হয়।', ev: ['cleveland-sleep-paralysis', 'olunu-2018'], cue: { view: 'room', stage: { poses: { hero: 'toLeft' } } } },
         { text: 'রাতের শিফট, কম ঘুম, একেক দিন একেক সময়ে শোয়া। এতে বেশি হয়।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis', 'denis-2018'], cue: { view: 'table', stage: { glow: ['clock'] } } },
         { text: 'দুশ্চিন্তা, প্যানিক বা পুরোনো আঘাতের সঙ্গেও এর যোগ আছে।', ev: ['nhs-sleep-paralysis', 'denis-2018'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } } },
@@ -188,5 +190,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সোহেলের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন কেমন দেখায় আর ঘরের মানুষ কী ভাবেন, সেই দুটি কথা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'সোহেলের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };
