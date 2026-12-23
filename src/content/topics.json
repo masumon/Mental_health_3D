@@ -147,12 +147,18 @@
   "group": "mistaken"
  },
  {
-  "id": "t25",
+  "id": "ocd",
   "title": "খচখচে চিন্তা ও বারবার করা (OCD)",
-  "line": "",
+  "line": "নাঈমের কল",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "oc-thorn-5",
+  "group": "mistaken",
+  "feels": [
+   "বারবার ধুই, তবু মন মানে না",
+   "একই চিন্তা ফিরে ফিরে আসে",
+   "বারবার না দেখলে শান্তি নেই"
+  ]
  },
  {
   "id": "t31",

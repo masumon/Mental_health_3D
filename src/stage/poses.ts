@@ -114,6 +114,9 @@ export const POSES = {
   /** Small before something that goes on for ever; and the same person when it has let go. */
   lost: of(stand, { nod: -9, look: 4, eyes: [2, 6], shoulders: 0.03, worry: 0.85, ease: 0, mouth: 0.3, handL: [0.04, 0.93, 0.2], handR: [-0.04, 0.92, 0.21], palmL: [-0.7, 0, -0.7], palmR: [0.7, 0, -0.7], aimL: [-0.7, 0.4, 0.2], aimR: [0.7, 0.4, 0.2], elbowL: [1, -0.6, 0], elbowR: [-1, -0.6, 0], curlL: 0.6, curlR: 0.6 }),
   free: of(stand, { nod: -4, look: 5, eyes: [2, 3], shoulders: 0, worry: 0, ease: 0.7, handL: [0.25, 0.74, 0.05], handR: [-0.25, 0.74, 0.04] }),
+  /** Washing at a tap: both hands under the water, eyes on them. And the same person turned to someone on the left. */
+  wash: of(stand, { lean: 7, nod: 19, look: 1, eyes: [0, -13], shoulders: 0.014, worry: 0.6, ease: 0, mouth: 0.1, handL: [0.05, 0.9, 0.36], palmL: [-0.9, 0.1, -0.2], aimL: [-0.35, -0.12, 1], elbowL: [1, -0.6, -0.3], curlL: 0.4, handR: [-0.035, 0.915, 0.35], palmR: [0.8, -0.45, -0.1], aimR: [0.55, -0.05, 1], elbowR: [-1, -0.6, -0.3], curlR: 0.35 }),
+  heed: of(stand, { turn: 14, look: 36, eyes: [6, -1], nod: 4, ease: 0.25, worry: 0.15, handL: [0.12, 0.92, 0.22], palmL: [-0.8, 0, -0.5], aimL: [-0.5, -0.1, 1], elbowL: [1, -0.6, -0.4], curlL: 0.45, handR: [-0.1, 0.9, 0.22], palmR: [0.8, 0, -0.5], aimR: [0.5, -0.1, 1], elbowR: [-1, -0.6, -0.4], curlR: 0.45 }),
   /** An easy morning walk. */
   stroll: of(stand, { nod: 1, look: 3, ease: 0.45, walk: 1, handL: [0.24, 0.75, 0.05], handR: [-0.24, 0.75, 0.05] }),
   /** In bed: asleep on the back, awake but unable to move, asleep on one side, and stretched out at ease. */

@@ -15,6 +15,7 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 | `lesson` | play, pause, seek, speed, resume, quiz and end |
 | `story` | Rakib's story from content note to end |
 | `tension` | Rahima's story: every scene drawn, all three choices |
+| `ocd` | Naim's story: every scene drawn, what sticks, what a friend says |
 | `unreality` | Nabila's story: things in the picture are touched and colour returns |
 | `sleep` | Sohel's story: what a wife says at the bedside, and a day room that is turned into night by touch |
 | `nightmares` | Tuli's story: the warning first, then each scene and what she does |

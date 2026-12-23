@@ -869,6 +869,102 @@
    "reviewed": "2026-09-10",
    "supports": "১৩ থেকে ১৮ বছর বয়সে দিনে ৮ থেকে ১০ ঘণ্টা ঘুম",
    "limits": "যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
+   "id": "nhs-ocd-symptoms",
+   "org": "NHS",
+   "title": "Obsessive compulsive disorder (OCD): Symptoms",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/symptoms/",
+   "reviewed": "2023-04-04",
+   "supports": "চিন্তা, ভয় আর বারবার করার চক্র; স্বস্তি অল্প সময়ের; অনাহূত চিন্তা প্রায় সবার আসে, আর তা এলেই মানুষ কাজটা করে না",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-ocd-treatment",
+   "org": "NHS",
+   "title": "Obsessive compulsive disorder (OCD): Treatment",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/",
+   "reviewed": "2023-04-04",
+   "supports": "ERP সহ CBT, সবচেয়ে কম ভয় থেকে শুরু; ওষুধে কাজ হতে ১২ সপ্তাহ পর্যন্ত লাগতে পারে; ডাক্তারকে না বলে বন্ধ নয়",
+   "limits": "যুক্তরাজ্যের সেবার বর্ণনা; বাংলাদেশে প্রশিক্ষিত থেরাপিস্ট কম"
+  },
+  {
+   "id": "nhs-wales-ocd",
+   "org": "NHS 111 Wales",
+   "title": "Obsessive compulsive disorder",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/o/article/obsessivecompulsivedisorder/",
+   "reviewed": "2026-06-25",
+   "supports": "OCD কেন হয় তা স্পষ্ট নয়; ঠিকমতো চিকিৎসা ও সাহায্য ছাড়া কমার সম্ভাবনা কম; কাছের মানুষ কথা তুলতে পারেন",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "mind-ocd-friends",
+   "org": "Mind",
+   "title": "OCD: for friends and family",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/obsessive-compulsive-disorder-ocd/for-friends-and-family/",
+   "reviewed": "2023-10",
+   "supports": "বারবার নিশ্চয়তা দিলে পরে চক্রটা বাড়ে; দুজনে মিলে আগে ঠিক করে নেওয়া; বিচার না করে শোনা; লজ্জা ও একা লাগা",
+   "limits": "দাতব্য সংস্থার পরামর্শপাতা, যুক্তরাজ্যের"
+  },
+  {
+   "id": "cntw-ocd",
+   "org": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "title": "Obsessions and compulsions: self help guide",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://selfhelp.cntw.nhs.uk/self-help-guides/obsessions-and-compulsions/print/555",
+   "supports": "বারবার করলে চক্রটা নিজেকেই জোরালো করে; বারবার না করে থাকলে অস্বস্তি ধীরে ধীরে কমে",
+   "limits": "পাতায় সাল পাওয়া যায়নি; একটি NHS ট্রাস্টের স্বসহায়তা বই"
+  },
+  {
+   "id": "iocdf-islam",
+   "org": "International OCD Foundation",
+   "title": "Islam and OCD",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://iocdf.org/faith-ocd/living-with-ocd-religious-traditions/islam-and-ocd/",
+   "reviewed": "2024-09-12",
+   "supports": "ধর্মীয় খচখচানি ঈমানের সমস্যা নয়, OCD-র; ধর্ম পালন আর চিকিৎসা একসঙ্গে চলে; আলেমের পরামর্শ নেওয়া যায়",
+   "limits": "যুক্তরাষ্ট্রের সংস্থা; ধর্মীয় বিধানের উৎস নয়, আলেমের দেখা দরকার"
+  },
+  {
+   "id": "shephard-2021",
+   "org": "Shephard et al., Molecular Psychiatry",
+   "title": "Toward a neurocircuit-based taxonomy to guide treatment of obsessive-compulsive disorder",
+   "year": "2021",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8260628/",
+   "supports": "বিপদ কেটে যাওয়ার সংকেত দুর্বল থাকতে পারে, কপালের পেছনের নিচের অংশের কাজে",
+   "limits": "গবেষকেরা নিজেরাই একে অনুমাননির্ভর বলেছেন; নিশ্চিত কারণ নয়"
+  },
+  {
+   "id": "chowdhury-2016",
+   "org": "Chowdhury, Mullick, Arafat",
+   "title": "OCD in children and adolescents, BSMMU, Dhaka",
+   "year": "2016",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5192332/",
+   "supports": "বাংলাদেশে OCD দেখা যায়; ৬০ শিশু-কিশোরের মধ্যে নোংরা লাগার ভয় ৬৬.৭%, ধর্মীয় খচখচে চিন্তা ৩০%",
+   "limits": "২০০৯-এর তথ্য, এক হাসপাতাল, ছোট দল; সংখ্যা কণ্ঠে বলা হয় না"
+  },
+  {
+   "id": "nhs-wales-dermatitis",
+   "org": "NHS 111 Wales",
+   "title": "Contact dermatitis",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/contactdermatitis/",
+   "reviewed": "2026-11-17",
+   "supports": "সাবান আর বারবার পানিতে চামড়া শুকিয়ে ফাটতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; OCD নিয়ে নয়"
   }
  ]
 }
