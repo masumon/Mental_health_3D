@@ -3352,6 +3352,96 @@
    "supports": "২০২৬ সালের জুয়া প্রতিরোধ আইনে অনলাইন জুয়ায় অংশ নেওয়াও শাস্তিযোগ্য",
    "limits": "সংবাদ প্রতিবেদন; কবে থেকে কার্যকর তা লেখা নেই; আইনজীবীর দেখা দরকার",
    "reviewed": "2026-07-01"
+  },
+  {
+   "id": "police-pcsw",
+   "org": "বাংলাদেশ পুলিশ",
+   "title": "Police Cyber Support for Women",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://www.police.gov.bd/en/police_cyber_support_for_women",
+   "supports": "সাইবার অপরাধের শিকার নারীকে আইনি পথ, কারিগরি সহায়তা ও নারী কর্মকর্তার পরামর্শ দেওয়া, কাছের থানার সঙ্গে যোগ করিয়ে দেওয়া, পরিচয় গোপন রাখা",
+   "limits": "সেবাটি নারীদের জন্য; কোন সময় খোলা, বা কী কী প্রমাণ লাগে, পাতায় নেই; সেবা কেমন চলে, তা যাচাই হয়নি"
+  },
+  {
+   "id": "cyber-act-2026-25",
+   "org": "বাংলাদেশ সরকার, আইন মন্ত্রণালয় (bdlaws)",
+   "title": "সাইবার সুরক্ষা আইন, ২০২৬, ধারা ২৫",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-1710/section-57966.html",
+   "supports": "এমন ছবি পাঠানো, প্রকাশ, ছড়ানো বা ছড়ানোর হুমকি দেওয়া অপরাধ, সম্পাদনা করা বা কৃত্রিম বুদ্ধিমত্তায় বানানো হলেও; নারী বা আঠারোর কম বয়সীর বিরুদ্ধে হলে সাজা বেশি; আইনে বিষয়বস্তু সরানো বা আটকানোর ক্ষমতাও আছে (ধারা ৮)",
+   "limits": "আইনের পাঠ শুধু; কীভাবে প্রয়োগ হয় তা বলে না; আইন বদলাতে পারে; আইনজীবীর দেখা বাকি"
+  },
+  {
+   "id": "ceop-blackmail",
+   "org": "CEOP Education, National Crime Agency, UK",
+   "title": "Online blackmail",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.ceopeducation.co.uk/11_18/lets-talk-about/sexual-abuse/online-blackmail/",
+   "supports": "যাকে ভয় দেখানো হয় তার দোষ কখনো নয়; আর কিছু না পাঠানো, ব্লক করা, ভরসার বড় কাউকে বলা",
+   "limits": "যুক্তরাজ্যের কিশোরদের জন্য লেখা"
+  },
+  {
+   "id": "unicef-sextortion",
+   "org": "UNICEF",
+   "title": "What is sextortion?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.unicef.org/parenting/child-care/digital-parenting/what-is-sextortion",
+   "supports": "একা চেপে না রাখা, দাবি না মানা, ব্লক করা; বাবা মা শান্ত থাকবেন, দোষ দেবেন না, একসঙ্গে কাজ করবেন; শিশু সহায়তা বা পুলিশ",
+   "limits": "সাধারণ পরামর্শ, গবেষণাপত্র নয়; দেশভেদে সেবা আলাদা"
+  },
+  {
+   "id": "nca-sextortion",
+   "org": "National Crime Agency, UK",
+   "title": "Sextortion",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
+   "supports": "যে কোনো বয়সে হতে পারে, কিশোর ও তরুণ ছেলেরাও ঝুঁকিতে; কথা বন্ধ করা, টাকা না দেওয়া কারণ থামার নিশ্চয়তা নেই ও আরও চাইতে পারে; বার্তা, প্রোফাইল ও লেনদেনের তথ্য রাখা; অ্যাপে ও পুলিশে জানানো",
+   "limits": "যুক্তরাজ্যের পুলিশি অভিজ্ঞতা; বাংলাদেশের আলাদা হিসাব নেই"
+  },
+  {
+   "id": "esafety-sextortion",
+   "org": "eSafety Commissioner, Australia",
+   "title": "How to deal with sextortion",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion",
+   "supports": "টাকা বা আরও ছবি না দেওয়া, ব্লক, বন্ধুদেরও ব্লক করতে বলা, প্রমাণ রাখা, অ্যাকাউন্ট মুছে না ফেলা; টাকা দিয়ে ফেললে দ্রুত ব্যাংককে জানানো; দোষ তার নয়",
+   "limits": "অস্ট্রেলিয়ার নিয়ম; বাংলাদেশে মোবাইল ব্যাংকিং কতটা ফেরাতে পারে জানা নেই"
+  },
+  {
+   "id": "takeitdown-faq",
+   "org": "Take It Down, NCMEC",
+   "title": "Frequently asked questions",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://takeitdown.ncmec.org/faq/",
+   "supports": "আঠারোর আগে তোলা ছবির জন্য বিনা খরচের সেবা, দেশের বাইরে থেকেও; ছবি নিজের যন্ত্রেই থাকে, শুধু একটা চিহ্ন যায়; অংশ নেওয়া অ্যাপ তা খুঁজে সরাতে পারে",
+   "limits": "সব অ্যাপে নয়, গোপন সংকেতে মোড়া বার্তায় কাজ করে না, পুরো মুছে যাওয়ার নিশ্চয়তা দেয় না; পাতা ইংরেজিতে"
+  },
+  {
+   "id": "stopncii-faq",
+   "org": "StopNCII.org, SWGfL",
+   "title": "Frequently asked questions",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://stopncii.org/faq/",
+   "supports": "আঠারো বা তার বেশি বয়সে তোলা ছবির জন্য একই রকম সেবা; ছবি যন্ত্র ছাড়ে না",
+   "limits": "শুধু অংশ নেওয়া অ্যাপে; সম্পাদনা করা কপি নাও মিলতে পারে; গোপন সংকেতে মোড়া বার্তায় নয়"
+  },
+  {
+   "id": "rahman-2023",
+   "org": "Rahman ME et al. Journal of Health, Population and Nutrition 2023;42:119",
+   "title": "Cyber-victimisation, depression and anxiety among university students in Bangladesh",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629170/",
+   "supports": "বাংলাদেশের ৪৯১ জন বিশ্ববিদ্যালয় শিক্ষার্থীর মধ্যে অনলাইন হয়রানি যত বেশি, বিষণ্নতা ও উদ্বেগের লক্ষণ তত বেশি মিলেছে",
+   "limits": "অনলাইনে ফরম পূরণ করা মানুষ, একবারের মাপ, কোনটা কারণ তা বলে না; ছবি দিয়ে ভয় দেখানো আলাদা করে মাপা হয়নি; ছকের কিছু সংখ্যায় অমিল আছে"
   }
  ]
 }

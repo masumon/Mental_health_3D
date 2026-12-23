@@ -47,7 +47,7 @@
   "T44": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "শিখতে দেরি, কথা দেরিতে ফোটে"},
   "T45": {"state": "building", "branch": "a story/ branch, by the second builder of the gaps", "name": "সম্পর্ক ভাঙা"},
   "T46": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "যে মানুষটা সেবা করে"},
-  "T47": {"state": "building", "branch": "a story/ branch, by the second builder of the gaps", "name": "ছবি দিয়ে ভয় দেখানো: অনলাইন ব্ল্যাকমেইল"},
+  "T47": {"state": "done", "in_app": ["online-threat"]},
   "T48": {"state": "building", "branch": "a story/ branch, by the second builder of the gaps", "name": "আবেগের ঝড়: হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা"},
   "T49": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা"},
   "T50": {"state": "building", "branch": "a story/ branch, by the second builder of the gaps", "name": "তালাক বা আলাদা হওয়ার পর"},
