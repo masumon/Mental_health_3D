@@ -6,7 +6,7 @@
   "T03": {"state": "done", "in_app": ["sleep-paralysis"]},
   "T04": {"state": "done", "in_app": ["low-mood"]},
   "T05": {"state": "done", "in_app": ["before-marriage"]},
-  "T06": {"state": "building", "branch": "a story/ branch, by story builder 3"},
+  "T06": {"state": "done", "in_app": ["first-year"]},
   "T07": {"state": "done", "in_app": ["pregnancy"]},
   "T08": {"state": "done", "in_app": ["postpartum"]},
   "T09": {"state": "done", "in_app": ["control-at-home"]},

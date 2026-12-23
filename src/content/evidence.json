@@ -2550,6 +2550,66 @@
    "supports": "দেশে মাদক নেন এমন মানুষ আনুমানিক ৮৩ লাখ",
    "limits": "সংবাদ প্রতিবেদন; তখন জরিপটি প্রকাশিত হয়নি; সবাই আসক্ত, এমন নয়",
    "reviewed": "2025-06-26"
+  },
+  {
+   "id": "walter-2025",
+   "org": "Walter H, Craig ME, Ali M, Faruque S, Saha S. Front Glob Women's Health 6:1679141",
+   "title": "Seeking support: insights into women's mental health help-seeking behavior in Bangladesh",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12627062/",
+   "supports": "জাতীয় জরিপে (BDHS ২০২২) ১৫ থেকে ৪৯ বছরের ১৯,৯৮৭ জন বিবাহিত নারীর ২০.৪ শতাংশের মধ্যে উদ্বেগ বা বিষণ্নতার লক্ষণ; তাঁদের ২০.৫ শতাংশ কোনো সাহায্য চেয়েছেন",
+   "limits": "প্রশ্নমালায় বাছাই (GAD-7 ৬ বা বেশি, PHQ-9 ১০ বা বেশি), রোগনির্ণয় নয়; নিজেদের বলা কথা; নতুন বিয়ে আলাদা করে দেখা হয়নি"
+  },
+  {
+   "id": "gopalakrishnan-2023-mil",
+   "org": "Gopalakrishnan L, Acharya B, Puri M, Diamond-Smith N. SSM Mental Health 3:100193",
+   "title": "A longitudinal study of the role of spousal relationship quality and mother-in-law relationship quality on women's depression in rural Nepal",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://doaj.org/article/bb119df0a55841dc81ec279f6757a431",
+   "supports": "নতুন বিবাহিত ২০০ নারীকে দেড় বছর ধরে দেখা: স্বামী ও শাশুড়ির সঙ্গে সম্পর্ক ভালো হলে বিষণ্নতার লক্ষণ কম",
+   "limits": "নেপালের একটি জেলা; সম্পর্ক দেখায়, কারণ প্রমাণ করে না; সারাংশ পড়ে লেখা"
+  },
+  {
+   "id": "gopalakrishnan-2023-eating",
+   "org": "Gopalakrishnan L, Diamond-Smith N, Acharya B, Puri M, Bertozzi SM. Matern Child Nutr 19(3):e13508",
+   "title": "The relationship between the gendered norm of eating last and mental health of newly married women in Nepal: A longitudinal study",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10262909",
+   "supports": "নতুন বিবাহিত নারীদের মধ্যে যাঁরা সব সময় সবার শেষে খান, তাঁদের বিষণ্নতার লক্ষণ বেশি",
+   "limits": "নেপালের একটি জেলা; সম্পর্ক দেখায়, কারণ প্রমাণ করে না; সংখ্যাটার সীমা চওড়া"
+  },
+  {
+   "id": "hruschka-2022",
+   "org": "Hruschka DJ, Munira S, Jesmin K. Phil Trans R Soc B 378(1868):20210432",
+   "title": "Starting from scratch in a patrilocal society: how women build networks after marriage in rural Bangladesh",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9703222/",
+   "supports": "গ্রামীণ বাংলাদেশে বিয়ের পর অন্য জায়গায় যাওয়া নারীরা প্রায় কোনো কাছের আত্মীয় ছাড়া শুরু করেন, পরে ধীরে নতুন সম্পর্ক গড়েন",
+   "limits": "৪২৪ জন নারী; মানসিক স্বাস্থ্য মাপা হয়নি"
+  },
+  {
+   "id": "van-raalten-2008",
+   "org": "van Raalten TR, Ramsey NF, Duyn J, Jansma JM. PLoS ONE 3(10):e3270",
+   "title": "Practice Induces Function-Specific Changes in Brain Activity",
+   "year": "2008",
+   "kind": "study",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2556384/",
+   "supports": "অভ্যাস করা কাজে, নতুন কাজের তুলনায়, মস্তিষ্কের কিছু অংশের সাড়া কমে; সব অংশে সমান নয়",
+   "limits": "১১ জনের ল্যাব পরীক্ষা; নতুন সংসার নিয়ে নয়"
+  },
+  {
+   "id": "egner-2023",
+   "org": "Egner T. Nature Reviews Psychology 2(11):702-714",
+   "title": "Principles of cognitive control over task focus and task switching",
+   "year": "2023",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409542",
+   "supports": "মন এক কাজ থেকে আরেক কাজে সরালে সময় ও ভুলের খরচ আছে; লক্ষ্য ধরে রাখতে মস্তিষ্কের নিয়ন্ত্রণ লাগে",
+   "limits": "সাধারণ পর্যালোচনা; নতুন সংসার নিয়ে নয়"
   }
  ]
 }

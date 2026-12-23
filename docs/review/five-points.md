@@ -11,9 +11,12 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `sleep-paralysis` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `nightmares` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `before-marriage` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `first-year` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `memory` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `control-at-home` | words ready (`feels`) | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
 | `low-mood` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `control-at-home` | part | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
+| `low-mood` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |

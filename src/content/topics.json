@@ -144,12 +144,19 @@
   ]
  },
  {
-  "id": "t06",
+  "id": "first-year",
   "title": "বিয়ের পরের প্রথম বছর",
-  "line": "",
+  "line": "নতুন রান্নাঘর, নামহীন পাঁচটা বয়াম",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "fy-onset-2",
+  "beside": "fy-call",
+  "group": "home",
+  "feels": [
+   "নতুন ঘরে একা লাগে",
+   "ভুল হলেই সবাই দেখবে",
+   "দুই পক্ষ সামলাতে পারি না"
+  ]
  },
  {
   "id": "pregnancy",
