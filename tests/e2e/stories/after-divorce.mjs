@@ -24,7 +24,7 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
   await step(p, 8); await p.getByText('দেয়ালের দাগ, তাক আর জানালা ছুঁয়ে').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
-  for (const [mark, name] of Object.entries({ square: 'মেয়ের আঁকা ছবি টাঙান', rack: 'নিজের সেলাইয়ের বাক্স', sill: 'একটা চারা রাখুন' })) {
+  for (const [mark, name] of Object.entries({ square: 'মেয়ের আঁকা ছবি টাঙান', rack: 'নিজের সেলাইয়ের বাক্স রাখুন', sill: 'একটা চারা রাখুন, একজনকে ডাকুন' })) {
     if (mark === 'square') {
       const spot = await engine(p, (e, m) => e.screenPoint(m), mark);
       assert.ok(spot.x > canvas.x && spot.x < canvas.x + canvas.width && spot.y > canvas.y && spot.y < panel.y, `${mark} can be reached: ${JSON.stringify(spot)}`);

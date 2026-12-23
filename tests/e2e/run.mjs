@@ -217,6 +217,7 @@ const suites = {
     await btn(p, 'এবার দেখি').click();
     // By feeling, with nothing named; and the back button of the phone closes a sheet first.
     await p.getByRole('link', { name: /কেমন লাগছে\?/ }).click();
+    await p.locator('.feels a').first().waitFor();
     assert.ok((await p.locator('.feels a').count()) > 5);
     await btn(p, 'আরামের সেটিংস').click();
     await p.locator('dialog').waitFor();
@@ -268,7 +269,8 @@ const suites = {
     for (const [name, sees] of [['মাথা', /৯৯৯/], ['শ্বাস', /আস্তে ছাড়ুন/], ['বুক', /বুকে চাপ/], ['পেট', /হজম/], ['কাঁধ, হাত', /কাঁধ দুটো/]]) {
       await btn(p, name).click();
       await p.locator('.heard').getByText(sees).first().waitFor();
-      assert.equal(await p.locator('.then a[href="tel:999"]').count(), name === 'পেট' ? 0 : 1, `${name}: emergency number beside the words`);
+      // Every spot names a danger sign now, the belly too (sudden severe pain: 999 first), since the content review of 35662ee6.
+      assert.equal(await p.locator('.then a[href="tel:999"]').count(), 1, `${name}: emergency number beside the words`);
     }
     // Touching the body itself, not only the buttons. The whole figure comes back when a spot is released.
     await btn(p, 'কাঁধ, হাত').click();
