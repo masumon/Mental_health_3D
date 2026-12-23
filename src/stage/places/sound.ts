@@ -55,4 +55,5 @@ export const SOUND: Record<PlaceId, Nature | null> = {
   chulo: 'off',
   korridor: 'morning',
   poth: 'night',
+  dori: 'night',
 };
