@@ -56,7 +56,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | Part | Holds it now | State |
 |---|---|---|
 | A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `feature/body` | being written |
-| B1 first minutes; B3 who is who and where; B4 medicines in pictures; B5 mistakes to avoid; B6 after getting better; B7 the one who cares; B8 rights | `feature/care` | being written |
+| B1 first minutes; B3 who is who and where; B4 medicines in pictures; B5 mistakes to avoid; B6 after getting better; B7 the one who cares; B8 rights | lessons `first-minutes`, `first-visit`, `when-to-go`, `therapies`, `who-helps`, `recovery` | written, not run. What is left: section 4 |
 | B2 the two emergencies | stories, see 2a | written, not run |
 | C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `main` | in the screens, read and not run. What is left of each: [design for everyone, 7](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it) |
 | C2 cheap phones, no internet; C5 privacy | `main` | offline, private, "হালকা" and "3D ছাড়া" in the settings; the welcome says aloud that nothing leaves the phone; traces can be taken away. Not measured on a phone |
@@ -71,7 +71,41 @@ Branch `feature/body`. Until it is merged, `#/body` answers "where does it hurt?
 
 ## 4. Treatment, counselling, exercises, the part others play
 
-Branch `feature/care`. Until it is merged, `#/calm` has slow breathing and grounding, and `#/help` has the helplines and when to see a doctor. What it must end up showing in 3D: what happens in a first visit, what talking therapy is (CBT, exposure with a therapist, family sessions), what medicine can and cannot do, exercises a person may do alone, and what the family, the doctor and society each do. Rules: an exercise that can stir up distress is only shown as something done with a therapist; no medicine is named as advice.
+Written: the group `care`, seven lessons (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`), three places (`pukur`, `kotha`, `khela`), the page `#/practice`, four addresses on `#/help/doctor`. Nothing of it has been run, and no specialist has read it.
+
+**First, on the PC, in this order:**
+
+1. `npm ci`, `npm run content`, `npm run check`. Repair what types and tests find before anything else.
+2. `npm run stills -- --missing`. The seven lessons and the tiles on the home, topic and "near" pages show empty pictures until this is done.
+3. `npm run e2e -- <id>` for each of the seven, then the suites `quiet` and `access`.
+4. Watch each on a phone with [its picture page](scene-look/care.md) beside you, and go through "Look here first: help and recovery" in [not-tested](not-tested.md).
+
+**Then, what was looked for and not found.** Nothing was put in its place. Open the official page yourself, write the date, add it to `src/content/evidence.json`, and only then the line.
+
+| Missing | Where to look | Where it goes |
+|---|---|---|
+| Which government hospitals have a mental health outdoor, by division | DGHS and each medical college's own `.gov.bd` page, or ask 16263 by phone | `places` in `src/config/emergency.json`, one entry each. If the list passes eight, let the person choose a division first in `HelpPage.tsx` |
+| NIMH outdoor times | The page says 8:00 to 14:30, but has no date and holds figures from 2019, so the app only says to ask first. Confirm by phone | `detail` of the first place |
+| Licensed private treatment centres for addiction | The list is a PDF on the DNC page in the register (`dnc-centres`), not read | A line in `wh-harm` or in `coming-back`: how to see whether a centre has a licence. Not a list of names |
+| How often centres without a licence harm people | DNC, court or research pages | `wh-harm`, one line |
+| How long an ambulance takes in Bangladesh | Research on 999 | `wg-now`. Until then it says: take the vehicle that comes first |
+| What the law says of beating or tying up in the name of treatment | Mental Health Act 2018 and the Penal Code on `bdlaws.minlaw.gov.bd`, read with a lawyer | `wh-harm`, `rc-rights` |
+| Fees of the Dhaka University service, and other universities' services | Each university's own page | the same `places` |
+| 16135 | Seen named elsewhere, never on its owner's own page | nowhere until it is |
+
+**Then, what would make it better:**
+
+| | What | How |
+|---|---|---|
+| 1 | A counsellor who is only a counsellor | `apa` plays her and also the teacher. Make a person with [making-a-story](making-a-story.md), step 3, and cast her in `kotha` |
+| 2 | An imam of his own | `chacha` plays him in `wh-imam`. T37 may have one by then: use the same person |
+| 3 | The outdoor of a government hospital: ticket window, bench, crowd, a volunteer | A new place `outdoor`; then a scene between `fv-where` and `fv-close` in `first-visit`. The real first visit is a queue |
+| 4 | "কী বলবেন, কী বলবেন না" on the end page of every story | One small list per story in `src/content/say.json`, taken from its `beside` scene, shown by `LessonPage.tsx` |
+| 5 | Practices that keep time in the pocket | `navigator.vibrate` at hold and let go in `PracticePage.tsx`, behind the same `buzz` setting as the breath |
+| 6 | Practice for children | A set "ছোটদের জন্য" in `src/content/practice.json`: blow the flower, float like a leaf. Needs a source for children and a child psychologist |
+| 7 | A paper to fill in: my signs, what helps, whom to ring | A page to print like `#/poster`. What is written stays on the screen, never stored |
+
+**Rules that stay:** an exercise that can stir up distress is only shown as something done with a therapist; no medicine is named as advice, and nobody is told to begin, stop or change one; faith is never set against treatment; no lesson promises that someone gets well.
 
 ## 5. The voice
 

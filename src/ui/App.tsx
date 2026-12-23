@@ -17,6 +17,7 @@ import { Icon } from './icons';
 import { LessonPage } from './LessonPage';
 import { isOpen } from './pick';
 import { PosterPage } from './PosterPage';
+import { PracticePage } from './PracticePage';
 import { isNew } from './seen';
 import { updateSettings, useSettings } from './settings';
 import { TopicsPage } from './TopicsPage';
@@ -25,7 +26,7 @@ import { WorldView } from './WorldView';
 
 /** What stands behind a page: the living landscape, a 3D stage that fills the screen, or plain colour. */
 type Place = 'world' | 'stage' | 'page';
-const placeOf = (page?: string): Place => (!page || page === 'calm' || page === 'help' || page === 'safety' ? 'world' : page === 'body' || page === 'lesson' ? 'stage' : 'page');
+const placeOf = (page?: string): Place => (!page || page === 'calm' || page === 'practice' || page === 'help' || page === 'safety' ? 'world' : page === 'body' || page === 'lesson' ? 'stage' : 'page');
 const ISSUES = `${DEVELOPER.url}/Mental_health_3D/issues`;
 
 const route = () => window.location.hash.replace(/^#\/?/, '').split('/');
@@ -75,13 +76,14 @@ export function App() {
           : story ? (story.adultOnly ? <AdultDoor><LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} /></AdultDoor> : <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />)
           : page === 'feel' ? <FeelPage />
           : page === 'near' ? <FeelPage near />
-          : page === 'topics' ? <TopicsPage />
+          : page === 'topics' ? <TopicsPage open={arg} />
           : page === 'adults' ? <AdultDoor><Adults /></AdultDoor>
           : page === 'family' ? <FamilyPage id={arg} />
           : page === 'poster' ? <PosterPage />
           : page === 'explore' ? <ExplorePage />
           : page === 'body' ? <BodyPage />
           : page === 'calm' ? <CalmPage />
+          : page === 'practice' ? <PracticePage id={arg} />
           : help ? <HelpPage door={arg} />
           : page === 'sources' ? <Sources />
           : page === 'about' ? <About />

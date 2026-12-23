@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Icon } from './icons';
 import { Groups, Stories } from './lists';
-import { ADULT, FOR_ALL, find } from './pick';
+import { ADULT, FOR_ALL, find, groupsOf } from './pick';
 
 const last = { group: '' };
 
-/** Every topic for everyone. Grouping keeps a long list easy; the search is for those who know a word. */
-export function TopicsPage() {
-  const [group, setGroup] = useState(last.group);
+/** Every topic for everyone. `#/topics/<group>` opens with that group chosen. Grouping keeps a long list easy; the search is for those who know a word. */
+export function TopicsPage({ open }: { open?: string }) {
+  const [group, setGroup] = useState(() => (open && groupsOf(FOR_ALL).some((g) => g.id === open) ? open : last.group));
   const [text, setText] = useState('');
   const found = find(text);
   const list = text.trim() ? found : found.filter((t) => !group || t.group === group);

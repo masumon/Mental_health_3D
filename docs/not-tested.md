@@ -98,6 +98,7 @@ Then tell the coding agent:
 | 2026-12-23 | `recovery` | read only, not run | its browser suite `recovery`, sound, a phone; its 38 still pictures; a psychiatrist for relapse, a lawyer for the scene on rights |
 | 2026-12-23 | `caught-between` | read only, not run | its browser suite `caught-between`, sound, a phone; its still pictures. Look at: the new yard `dori`, the shirt between the two cloths and how the rope tightens, the heads of the standing people against the cloths, all five things within reach of a finger on a phone; the anger lines and the two-week line by a psychiatrist |
 | 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
+| 2026-12-23 | the page `#/practice`, `#/topics/care`, links from the help and calm pages, four addresses | read only, not run | types, build, `npm test`, suites `quiet` and `access` (both now open them), a phone; the hospital times by phone |
 
 ## Look here first: the screens
 
@@ -116,6 +117,21 @@ Nobody has seen these drawn. The contrast in the tables has been chosen, not mea
 | The poster fits one sheet | print `#/poster` | `@media print` |
 | Splash, icon, one-colour icon, bars | Android 8, 12 and newer | `android/app/src/main/res` |
 | The phone hums with the breath | `#/calm` on a phone, after switching it on | `buzz` in `src/ui/CalmPage.tsx`, `VIBRATE` in the manifest |
+
+## Look here first: help and recovery
+
+| Look at | Where | If it is wrong |
+|---|---|---|
+| The water climbs over the steps and falls, no gap at the edge, the lamps stand on the steps | `pc-onset`, `rc-onset`, `th-ladder` | `LOW`, `HIGH`, `tread` in `src/stage/places/pukur.ts` |
+| Nobody stands or sits in the water | every scene at `pukur` | the spots in `pukur.ts` |
+| Four threads: in one ball, then four neat coils, lying on the table | `fv-room`, `th-onset`, `th-cbt`, `th-close` | `coil`, `tangled` in `src/stage/places/kotha.ts` |
+| Two people on the counsellor's chairs, knees not through the table, both faces seen | `fv-room`, `fv-asked` | chairs and spots in `kotha.ts` |
+| The child on the mat, toys at the right size | `fv-child`, `th-child`, `rc-child` | `khela` in `kotha.ts` |
+| Hands close and open; shoulders rise and fall | `pc-muscle` | `src/stage/people/poses.ts` |
+| Lying on one side looks like rest, not like death | `fm-drunk`, `fm-fit` | the pose, and the light of the scene |
+| The seated circle: nobody inside another | `th-family`, `wh-close` | casting and spots |
+| The flower closes for 5 seconds and opens for 10 | `#/practice/muscle` | `Squeeze` in `src/ui/PracticePage.tsx` |
+| The first door on `#/practice` is not red | `#/practice` | `.doors.soft` in `src/ui/styles.css` |
 
 ## Look here first: `postpartum`
 

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const { accessed, sources } = json('src/content/evidence.json');
-const files = { ...Object.fromEntries(readdirSync(new URL('src/content/lessons', root)).map((f) => [f.replace('.json', ''), `src/content/lessons/${f}`])), body: 'src/content/body.json', 'body-scenes': 'src/content/body-scenes.json', calm: 'src/content/calm.json', help: 'src/content/help.json', emergency: 'src/config/emergency.json', anatomy: 'src/content/anatomy.json' };
+const files = { ...Object.fromEntries(readdirSync(new URL('src/content/lessons', root)).map((f) => [f.replace('.json', ''), `src/content/lessons/${f}`])), body: 'src/content/body.json', 'body-scenes': 'src/content/body-scenes.json', calm: 'src/content/calm.json', 'practice-page': 'src/content/practice.json', help: 'src/content/help.json', emergency: 'src/config/emergency.json', anatomy: 'src/content/anatomy.json' };
 const used = new Map(sources.map((s) => [s.id, []]));
 const walk = (v, where, id) => {
   if (Array.isArray(v)) return v.forEach((x) => walk(x, where, id));

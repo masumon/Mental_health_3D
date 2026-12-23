@@ -11,6 +11,7 @@ import { applyPack, type VoicePack } from '../../src/narration/pack';
 import topicList from '../../src/content/topics.json';
 import body from '../../src/content/body.json';
 import calm from '../../src/content/calm.json';
+import practice from '../../src/content/practice.json';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
 
 
@@ -130,8 +131,21 @@ describe('help and calm', () => {
       expect(s.lines.every((l) => l.length <= 90), s.id).toBe(true);
     }
   });
+  it('rests every practice on known sources, and ends each softly', () => {
+    for (const s of practice.sets) {
+      expect(s.steps.at(-1)!.kind, s.id).toBe('after');
+      for (const x of s.steps) {
+        expect(x.evidence.every((e) => SOURCE.has(e)), x.id).toBe(true);
+        if (x.kind === 'squeeze') expect([(x as { hold?: number }).hold, (x as { let?: number }).let], x.id).toEqual([5, 10]);
+      }
+    }
+    expect(practice.evidence.every((e) => SOURCE.has(e))).toBe(true);
+  });
+  it('gives every place an address from its own page', () => {
+    for (const p of emergency.places) expect(p.evidence.length > 0 && p.evidence.every((e) => SOURCE.has(e)), p.name).toBe(true);
+  });
   it('promises no cure anywhere', () => {
-    for (const w of HARD) expect(JSON.stringify([calm, emergency, topicList])).not.toContain(w);
+    for (const w of HARD) expect(JSON.stringify([calm, practice, emergency, topicList])).not.toContain(w);
   });
 });
 
