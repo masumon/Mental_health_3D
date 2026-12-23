@@ -8,7 +8,6 @@ import { askState, resolveState } from '../lesson/resolve';
 import type { Cue, Lesson } from '../lesson/schema';
 import { hush, say } from '../narration/say';
 import { createVoices, onVoicesChanged } from '../narration/voices';
-import type { PlaceId } from '../stage/places/ids';
 import { SOUND } from '../stage/places/sound';
 import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
 import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, VoiceHelp } from './common';
