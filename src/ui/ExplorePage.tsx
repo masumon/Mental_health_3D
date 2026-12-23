@@ -54,7 +54,7 @@ export function ExplorePage() {
         <details className="parts"><summary>সব অংশের তালিকা</summary>
           <ul>{PARTS.map((p) => <li key={p.id}><button className="link" onClick={() => select(p.id)}>{p.name}</button></li>)}</ul>
         </details>
-        <p className="fine">আসল মানব anatomy-র তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও scan নয়, এবং মানুষভেদে গঠন আলাদা হয়। <b>REVIEW REQUIRED</b></p>
+        <p className="fine">আসল মানব anatomy-র তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও scan নয়, এবং মানুষভেদে গঠন আলাদা হয়।</p>
       </div>
       {sheet === 'layers' && <LayerSheet parts={state.parts} overrides={overrides} cut={cut ?? state.cut} onChange={setOverrides} onCut={setCut} onReset={() => { setOverrides({}); setCut(null); }} onClose={() => setSheet(null)} />}
       {sheet === 'settings' && <SettingsSheet onClose={() => setSheet(null)} />}

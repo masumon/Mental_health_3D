@@ -23,8 +23,9 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   );
 }
 
+/** The one plain notice that no clinician has checked this yet. It comes off only when a named reviewer is in the data. */
 export const ReviewNote = () => (
-  <p className="review"><b>REVIEW REQUIRED</b> বিশেষজ্ঞ চিকিৎসকের পর্যালোচনা এখনো হয়নি। এটি পরীক্ষামূলক সংস্করণ।</p>
+  <p className="review">কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এই app দেখে দেননি। শেখার জন্য দেখুন, চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে নিন।</p>
 );
 
 export const SourceList = ({ ids }: { ids: string[] }) => (

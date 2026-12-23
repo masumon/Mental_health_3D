@@ -57,12 +57,12 @@ export default {
       id: 'sl-switch', title: 'দুইটা সুইচ', beat: 'clear-thinking', lens: 'inside', setting: 'urban',
       state: start('ghor', 'switches', { ...alone, poses: { hero: 'asleep' } }, { physiology: asleep }),
       segments: [
-        { text: 'ঘুমালে মন আর শরীর, দুটো আলোই নেভে।', ev: [] },
+        { text: 'ভাবুন দুটো সুইচ। একটা জাগার, একটা নড়ার। ঘুমালে দুটোই নেভানো।', ev: [] },
         { text: 'স্বপ্নের সময় মস্তিষ্ক হাত-পা ঢিলে করে রাখে, যাতে স্বপ্ন দেখে আমরা উঠে না দৌড়াই।', ev: ['cleveland-sleep-paralysis', 'sharon-2024'], cue: { ...into('person', { ...person, brainstem: 'solid' }, alone), highlight: ['brainstem'], labels: ['brainstem'] } },
-        { text: 'আজ মন আগে জেগেছে। শরীর এখনো ঘুমে।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { ...back('panel', { ...held, stretch: 0.5, glow: ['mind'] }), physiology: rising, labels: [] } },
-        { text: 'মস্তিষ্কের ভয়ের অংশ তখন জেগে ওঠে। গবেষকেরা ভাবেন, ছায়াটা সেখান থেকেই আসে।', ev: ['olunu-2018'], cue: { ...into('brain', { ...brain, amygdala: 'solid' }, alone), cut: 1, highlight: ['amygdala'], labels: ['amygdala'] } },
+        { text: 'আজ জাগার সুইচ আগে জ্বলেছে। নড়ার সুইচ এখনো বন্ধ।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { ...back('panel', { ...held, stretch: 0.5, glow: ['mind'] }), physiology: rising, labels: [] } },
+        { text: 'ভয়ের পথগুলো তখন সজাগ। কিছু গবেষকের ধারণা, ছায়াটা এভাবেই তৈরি হয়।', ev: ['olunu-2018'], cue: { ...into('brain', { ...brain, amygdala: 'solid' }, alone), cut: 1, highlight: ['amygdala'], labels: ['amygdala'] } },
         { text: 'ছায়াটা চোখে দেখা যায়। ঘরে কিন্তু কেউ নেই।', ev: ['nhs-sleep-paralysis', 'olunu-2018'], cue: { ...back('corner', { ...held }), labels: [] } },
-        { text: 'একটু পর শরীরের আলোও জ্বলে। ছায়া মিলিয়ে যায়।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { view: 'panel', physiology: calm, ease: 6, stage: { glow: ['mind', 'body'], stretch: 0, mood: 0, poses: { hero: 'rested' } } } },
+        { text: 'একটু পর নড়ার সুইচও জ্বলে। ছায়া মিলিয়ে যায়।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { view: 'panel', physiology: calm, ease: 6, stage: { glow: ['mind', 'body'], stretch: 0, mood: 0, poses: { hero: 'rested' } } } },
       ],
       note: 'সুইচ দুটো একটা উপমা। ঠিক কেন এমন হয়, তা এখনো পুরো জানা নেই।',
     },
@@ -73,7 +73,7 @@ export default {
         { text: 'ময়না দেখে, সোহেল চুপচাপ শুয়ে। শুধু চোখ দুটো নড়ছে।', ev: ['cleveland-sleep-paralysis', 'olunu-2018'] },
         { text: 'ভেতরে সে চিৎকার করছে। বাইরে কোনো শব্দ নেই।', ev: ['nhs-sleep-paralysis'], cue: { view: 'cheek' } },
         { text: 'এই, শুনছ? আমি ময়না।', ev: [], ...moyna, cue: { view: 'near' } },
-        { text: 'আস্তে ডাকা, কাঁধে একটা হাত। বেশির ভাগ সময় এতেই ঘোর কাটে।', ev: ['cleveland-sleep-paralysis'], cue: { view: 'pair', physiology: calm, ease: 6, stage: { glow: ['shoulder'], poses: { hero: 'rested', near: 'offerRight' } } } },
+        { text: 'আস্তে ডাকা, কাঁধে একটা হাত। অনেক সময় এতেই ঘোর কেটে যায়।', ev: ['cleveland-sleep-paralysis'], cue: { view: 'pair', physiology: calm, ease: 6, stage: { glow: ['shoulder'], poses: { hero: 'rested', near: 'offerRight' } } } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি ময়নার জায়গায় হলে কী করতেন?',
@@ -169,7 +169,7 @@ export default {
     { term: 'স্বপ্নের ঘুম', en: 'REM sleep', meaning: 'ঘুমের যে অংশে স্পষ্ট স্বপ্ন বেশি হয়, আর হাত-পায়ের পেশি ঢিলে থাকে।', evidence: ['cleveland-sleep-paralysis', 'sharon-2024'] },
   ],
   checks: [
-    { id: 'q1', question: 'পাশের মানুষকে বোবায় ধরলে কী করবেন?', options: ['জোরে মারবেন', 'আস্তে ডেকে কাঁধে হাত রাখবেন', 'ধোঁয়া দেবেন'], answer: 1, explain: 'ছোঁয়া আর কথায় বেশির ভাগ সময় ঘোর কেটে যায়।', scene: 'sl-outside', evidence: ['cleveland-sleep-paralysis'] },
+    { id: 'q1', question: 'পাশের মানুষকে বোবায় ধরলে কী করবেন?', options: ['জোরে মারবেন', 'আস্তে ডেকে কাঁধে হাত রাখবেন', 'ধোঁয়া দেবেন'], answer: 1, explain: 'ছোঁয়া আর কথায় অনেক সময় ঘোর কেটে যায়।', scene: 'sl-outside', evidence: ['cleveland-sleep-paralysis'] },
     { id: 'q2', question: 'কোনটা হলে এখনই ৯৯৯?', options: ['একবার বোবায় ধরেছে', 'জাগার পরও এক পাশ অবশ', 'দিনে ঘুম ভালো হয়নি'], answer: 1, explain: 'জাগার পরও এক পাশ অবশ, মুখ বাঁকা বা কথা জড়ানো থাকলে সেটা স্ট্রোক হতে পারে।', scene: 'sl-help', evidence: ['nhs-stroke', 'bd-999'] },
   ],
   summary: [

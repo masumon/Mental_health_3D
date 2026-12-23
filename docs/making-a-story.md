@@ -1,0 +1,36 @@
+# Making a story
+
+For whoever builds the next story. The format is in [content-format.md](content-format.md); this page is how to do it well.
+
+## What a story must do
+
+- The 3D scene is the lesson. A line says only what the picture cannot. Most lines are 4 to 12 words. 9 or 10 scenes, 3 to 4.5 minutes.
+- One person in one real Bangladeshi place, seen from inside and from outside. Before the first body scene the viewer should think "এটা তো আমার কথা".
+- The order that works: what happens (onset), the body, the thoughts in their own words, what the brain does, how others see it, the common belief and its answer, what helps by hand, who sits beside them, when to see a doctor and why not to wait, a quieter ending.
+- One physical thing in the place carries the idea, and the viewer touches it: the kettle in the courtyard, the two switches in the bedroom. It must be made of the place, not a diagram.
+- At least three interactions, of different kinds, one of them a hand on the scene (`touch`).
+- Speech is what people in Bangladesh say. No translated sentences, no counselling jargon, no lecture. English words only where people use them.
+- Never: a cure or a promise, a diagnosis of the viewer, a method of self harm, violence on screen, blame, "মানিয়ে নিন", a composed line shown as a real person's testimony, "chemical imbalance".
+- If low mood, trauma or abuse is in the story, one line opens the way for someone who does not want to live, with evidence `nhs-suicidal-thoughts`.
+- Every fact is read again at its original page, then entered in `evidence.json` with what it supports and its limits. A line without a fact goes in `NO_FACT` in `tests/unit/content.test.ts`.
+- Phone numbers only from `src/config/emergency.json`, and never an hour or price that file does not give.
+
+## The steps
+
+1. `src/stage/places/<place>.ts` only if no place fits; add its id in `ids.ts`, the maker in `index.ts`, its sound in `SOUND` in `LessonPage.tsx`. People already in the cast can play a part through `casting`. A new person goes in `WHO` and in `tools/people/people.mjs`.
+2. `tools/content/<id>.source.mjs`, then `npm run content`. Read `tension.source.mjs` and `sleep-paralysis.source.mjs` first.
+3. `evidence.json`, `topics.json` (ready topics carry the lesson id), `tests/unit/content.test.ts` (import, `NO_FACT`, open list), the name in `tools/stills.mjs` and in `tools/review/build.py`, questions for the expert in `tools/review/questions.json`, one browser check in `tests/e2e/run.mjs`.
+4. `npx tsc --noEmit -p . && npm test && npm run build`.
+5. Look at every scene, close and wide, on a phone-shaped picture too. A face cut by the frame, a hand through a table or two lines that contradict the picture is a fault.
+
+## The places
+
+A place is `({high, u}) => {group, cast, hero, light, shots, marks, warp?, pull?, update, carry?}` (`types.ts`). Build with the kits in `kit.ts` (`box, soft, rod, ring, ball, turned, sheet, pipe, add, merge`), then one `placeMaterial(u, {grain, side, color, roughness})` for each finished group. `Matter` gives the surface: plain, plaster, wood, earth, cloth, leaf, metal, brick, floor, foliage, straw, mud. `outside.ts` has the sky, `ghor.ts` the curtain and the soft light sprite. No point lights: they are slow on phones; use a glow sprite and the place's own sun, sky and ground light.
+
+Shots are `{target, dir, radius, tall?, fov?}`; `tall` is for phones held upright. Marks are named points for the camera's touch targets; a name beginning `hot` is drawn red. `mood` 0..1 takes colour out of the world, `pale` and `stretch` belong to unreality and panic. `carry` lets a place answer to its own touched thing.
+
+Poses are in `poses.ts`. Lying people use `lie` and `roll`. People are always clothed.
+
+## Limits the tests hold
+
+Line 110 characters, thought 18 characters and 4 at once, closing card 60, ids `a-z` and `-`.

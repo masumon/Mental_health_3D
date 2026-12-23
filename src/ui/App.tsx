@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
-import { SOURCES, TOPICS } from '../content';
+import { GROUPS, SOURCES, TOPICS } from '../content';
 import { BodyPage } from './BodyPage';
 import { CalendarPage } from './CalendarPage';
 import { CalmPage } from './CalmPage';
@@ -70,14 +70,12 @@ export function App() {
 
 function Home() {
   const main = TOPICS.find((t) => t.main)!;
-  const deeper = TOPICS.filter((t) => t.status !== 'NOT STARTED' && !t.main);
-  const later = TOPICS.filter((t) => t.status === 'NOT STARTED' && !t.adultOnly);
   const place = getPlace();
   const img = (id: string) => `${import.meta.env.BASE_URL}fallback/${id}.webp`;
   return (
     <main className="home" tabIndex={-1}>
       <section className="arrive">
-        <div className="say"><h1>এখানে কোনো তাড়া নেই</h1></div>
+        <div className="say"><h1>এখানে কোনো তাড়া নেই</h1><ReviewNote /></div>
         <div className="acts">
           <a className="btn big" href="#/calm">এখন অস্থির লাগছে</a>
           <a className="btn glass" href={place ? `#/lesson/${place.lesson}/${place.scene}` : `#/lesson/${main.id}`}><Icon name="play" fill /> {place ? 'যেখানে থেমেছিলেন' : main.line}</a>
@@ -87,12 +85,19 @@ function Home() {
       <div className="below"><div className="page">
         <ul className="ways">
           <li><a href="#/body"><img src={img('what-1')} alt="" /><span><b>কোথায় কষ্ট?</b>শরীরে ছুঁয়ে দেখান</span></a></li>
-          <li><a href={`#/lesson/${main.id}`}><img src={img(main.still!)} alt="" /><span><b>{main.title}</b>{main.line}</span></a></li>
-          {deeper.map((t) => <li key={t.id}><a href={`#/lesson/${t.id}`}><img src={img(t.still!)} alt="" loading="lazy" /><span><b>{t.title}</b>{t.line}</span></a></li>)}
           <li><a href="#/explore"><img src={img('heart-1')} alt="" loading="lazy" /><span><b>নিজে ঘুরে দেখুন</b>মস্তিষ্ক, হৃদপিণ্ড, শ্বাস</span></a></li>
         </ul>
-        <details><summary>আরও যা আসছে</summary><ul>{later.map((t) => <li key={t.id}>{t.title}</li>)}</ul></details>
-        <ReviewNote />
+        {GROUPS.map((g) => {
+          const all = TOPICS.filter((t) => t.group === g.id), ready = all.filter((t) => t.status !== 'NOT STARTED'), later = all.filter((t) => t.status === 'NOT STARTED');
+          return (
+            <section key={g.id} aria-labelledby={`g-${g.id}`}>
+              <h2 id={`g-${g.id}`}>{g.name}</h2>
+              {ready.length > 0 && <ul className="ways even">{ready.map((t) => <li key={t.id}><a href={`#/lesson/${t.id}`}><img src={img(t.still!)} alt="" loading="lazy" /><span><b>{t.title}</b>{t.line}</span></a></li>)}</ul>}
+              {later.length > 0 && <ul className="soon">{later.map((t) => <li key={t.id}><span>{t.title}</span><small>আসছে</small></li>)}</ul>}
+            </section>
+          );
+        })}
+        <p className="fine">বড়দের দুটি বিষয় আলাদা জায়গায় আসবে।</p>
         <Foot />
       </div></div>
     </main>
@@ -109,8 +114,7 @@ const Foot = () => (
 const Sources = () => (
   <main className="page" tabIndex={-1}>
     <h1>সূত্র ও প্রমাণ</h1>
-    <p>প্রতিটি বৈজ্ঞানিক কথার পেছনে এই তালিকার এক বা একাধিক সূত্র আছে। সব সূত্র ২২ ডিসেম্বর ২০২৬ তারিখে পড়া হয়েছে।</p>
-    <ReviewNote />
+    <p>প্রতিটি বৈজ্ঞানিক কথার পেছনে এই তালিকার এক বা একাধিক সূত্র আছে। সব সূত্র ২২ ও ২৩ ডিসেম্বর ২০২৬ তারিখে পড়া হয়েছে।</p>
     <ul className="sources full">
       {SOURCES.map((s) => <li key={s.id}><a href={s.url} target="_blank" rel="noreferrer noopener">{s.org}: {s.title}{s.year && ` (${s.year})`}</a><span>যা সমর্থন করে: {s.supports}</span>{s.limits && <span>সীমাবদ্ধতা: {s.limits}</span>}</li>)}
     </ul>
@@ -123,7 +127,16 @@ function About() {
     <main className="page" tabIndex={-1}>
       <h1>{site.appName}</h1>
       <p className="lead">{site.tagline}</p>
-      <p>এটি শেখার জন্য তৈরি। এটি চিকিৎসা দেয় না, রোগ নির্ণয় করে না, এবং চিকিৎসকের বিকল্প নয়।</p>
+      <p>মনের কষ্ট ভেতর থেকে কেমন লাগে, শরীরে তখন কী হয়, আর কখন কার কাছে যাওয়া যায়, তা এখানে ছোট ছোট 3D গল্পে দেখা যায়। যাঁর কষ্ট হচ্ছে তাঁর জন্য, আর যিনি পাশে আছেন তাঁর জন্যও।</p>
+      <h2>কীভাবে দেখবেন</h2>
+      <ul>
+        <li>একটা গল্প বাছুন, চাইলে হেডফোন দিন। গল্প নিজেই চলে, যেকোনো সময় থামানো যায়।</li>
+        <li>মাঝে মাঝে গল্প থেমে আপনাকে কিছু ছুঁতে বলে। না চাইলে পরের ধাপে যান।</li>
+        <li>খুব অস্থির লাগলে শুরুর পাতার প্রথম বোতামটি চাপুন।</li>
+        <li>কণ্ঠ আপনার ফোনের নিজের বাংলা কণ্ঠ। না থাকলে লেখা দেখা যায়।</li>
+      </ul>
+      <h2>কতটা ভরসা করবেন</h2>
+      <p>চরিত্র আর সংলাপ বানানো, কোনো আসল মানুষের কথা নয়। স্বাস্থ্যের প্রতিটি তথ্যের পাশে মূল সূত্র আছে, গল্পের ভেতরে "আরও" থেকে বা <a href="#/sources">সূত্রের পাতায়</a> দেখা যায়। এটি চিকিৎসা দেয় না, রোগ নির্ণয় করে না, আর চিকিৎসকের বিকল্প নয়।</p>
       <ReviewNote />
       {o.name && <><h2>যোগাযোগ</h2><p>{[o.name, o.address, o.phone, o.email, o.website].filter(Boolean).join(', ')}</p></>}
       <h2>গোপনীয়তা</h2>

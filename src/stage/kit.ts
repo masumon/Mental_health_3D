@@ -94,8 +94,8 @@ export const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(
 export const smooth = (a: number, b: number, x: number) => (a < b ? THREE.MathUtils.smoothstep(x, a, b) : 1 - THREE.MathUtils.smoothstep(x, b, a));
 
 /** Uniforms every surface of a place shares. */
-export interface PlaceUniforms { uDim: { value: number }; uMood: { value: number }; uPale: { value: number }; uGrey: { value: THREE.Color } }
-export const placeUniforms = (): PlaceUniforms => ({ uDim: { value: 0 }, uMood: { value: 0 }, uPale: { value: 0 }, uGrey: { value: new THREE.Color('#27404f') } });
+export interface PlaceUniforms { uDim: { value: number }; uMood: { value: number }; uPale: { value: number }; uGrey: { value: THREE.Color }; uTime: { value: number } }
+export const placeUniforms = (): PlaceUniforms => ({ uDim: { value: 0 }, uMood: { value: 0 }, uPale: { value: 0 }, uGrey: { value: new THREE.Color('#27404f') }, uTime: { value: 0 } });
 /** `uMood` drains colour and light while fear is high; `uPale` washes colour out and leaves the light, as when nothing feels real; `uDim` puts the place away when the lesson goes inside. */
 export const PLACE_TONE = /* glsl */ `
   { float g = dot(gl_FragColor.rgb, vec3(.3,.59,.11));
@@ -153,7 +153,7 @@ export function placeMaterial(u: PlaceUniforms, opt: THREE.MeshStandardMaterialP
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, ...rest });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 grain; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position; vGrain = grain;');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 grain; uniform float uTime; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position; vGrain = grain;\n if (grain.w > 9.5 && grain.w < 10.5) { float gust = .6 + .4 * sin(uTime * .37 + position.x * .2); transformed += vec3(sin(uTime * 1.3 + position.x * 1.9 + position.y), .4 * sin(uTime * 1.9 + position.z * 2.3), cos(uTime * 1.1 + position.z * 1.7)) * .022 * gust + vec3(grain.x, grain.y, -grain.x) * .008 * sin(uTime * 3.1 + grain.z); }');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>\n#define GRAIN ${grain.toFixed(3)}\n${MATTER_HEAD}`)
       .replace('#include <color_fragment>', MATTER_COLOR)

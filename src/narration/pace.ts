@@ -1,0 +1,47 @@
+import type { SpeakOptions, VoiceProvider } from './voices';
+
+/**
+ * How fast people are spoken to. The calm pace was chosen by ear by the project's owner on 23 December 2026:
+ * 33 words in 28 seconds, about 70 words a minute with its pauses. Stories run a little quicker, so a scene still moves.
+ * `words` is words a second while a sentence is being said, `gap` the silence after it in milliseconds.
+ */
+export const PACE = { calm: { words: 1.65, gap: 1250 }, story: { words: 1.95, gap: 850 } } as const;
+export type Pace = keyof typeof PACE;
+
+/** What a phone's Bengali voice does at rate 1, until this phone has been heard. */
+const USUAL = 2.5, SLOWEST = 0.58, FASTEST = 1.15;
+const words = (s: string) => s.trim().split(/\s+/).length;
+export const sentences = (s: string) => s.match(/[^।?!]+[।?!]*/g)?.map((x) => x.trim()).filter(Boolean) ?? [s];
+
+/** Every phone's voice has its own speed, so this one listens to how long a sentence took and corrects the next. */
+export class Paced implements VoiceProvider {
+  private usual = USUAL;
+  private turn = 0;
+  private wait: ReturnType<typeof setTimeout> | undefined;
+  constructor(private readonly voice: VoiceProvider, private readonly now: () => number = () => performance.now()) {}
+  get id() { return this.voice.id; }
+  canSpeak(o: Pick<SpeakOptions, 'audio'>) { return this.voice.canSpeak(o); }
+  rate(pace: Pace, speed: number) { return Math.min(FASTEST, Math.max(SLOWEST, PACE[pace].words / this.usual)) * speed; }
+  speak(o: SpeakOptions) {
+    this.stop();
+    const mine = this.turn, parts = sentences(o.text), pace = o.pace ?? 'story', gap = PACE[pace].gap / Math.max(0.5, o.rate);
+    const say = (i: number) => {
+      let from = 0;
+      const text = parts[i]!, rate = this.rate(pace, o.rate);
+      this.voice.speak({
+        ...o, text, rate,
+        onStart: () => { if (mine !== this.turn) return; from = this.now(); if (i === 0) o.onStart(); },
+        onEnd: () => {
+          if (mine !== this.turn) return;
+          const took = (this.now() - from) / 1000, n = words(text);
+          // Very short sentences are mostly silence at both ends, and say little about speed.
+          if (from && n >= 4 && took > 0.4) this.usual = Math.min(5, Math.max(1.2, this.usual * 0.5 + (n / took / rate) * 0.5));
+          this.wait = setTimeout(() => { if (mine !== this.turn) return; if (i + 1 < parts.length) say(i + 1); else o.onEnd(); }, gap);
+        },
+        onError: () => { if (mine === this.turn) o.onError(); },
+      });
+    };
+    say(0);
+  }
+  stop() { this.turn++; clearTimeout(this.wait); this.voice.stop(); }
+}

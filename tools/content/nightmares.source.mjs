@@ -150,6 +150,7 @@ export default {
         { text: 'পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।', ev: ['nhs-nightmares', 'cleveland-nightmare'], cue: { view: 'talk' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।', ev: ['nhs-nightmares', 'aasm-nightmare-2018'], cue: { view: 'face' } },
         { text: 'নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।', ev: ['nhs-antidepressant-stop'], ...doctor, cue: { view: 'pair' } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair' } },
         { text: 'ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।', ev: ['cleveland-rbd'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],
     },

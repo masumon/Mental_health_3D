@@ -109,7 +109,7 @@ export default {
         { text: 'সেই খবর মস্তিষ্কে পৌঁছায়। ইনসুলাসহ কয়েকটি অংশ শরীরের ভেতরের এই খবর গ্রহণ করে।', ev: ['khalsa-2018'], cue: { loop: 1, paths: ['body-to-brain'], highlight: ['insula'], labels: ['insula'] } },
         { text: 'মনে তখন ভয়ংকর একটা অর্থ আসতে পারে: আমার কি হার্ট অ্যাটাক হচ্ছে, আমি কি মরে যাচ্ছি?', ev: ['ohst-2018', 'nice-cg113-public'], cue: { loop: 2, highlight: ['prefrontal', 'insula'], labels: [] } },
         { text: 'এই চিন্তায় ভয় আরও বাড়ে। মস্তিষ্ক আবার সতর্কসংকেত পাঠায়।', ev: ['ohst-2018', 'kyriakoulis-2025'], cue: { loop: 3, paths: ['body-to-brain', 'sympathetic'], highlight: ['amygdala', 'brainstem'] } },
-        { text: 'তাতে শরীরের অনুভূতি আরও জোরালো হয়, আর চক্রটি ঘুরতে থাকে। চক্রটি চিনতে পারা কাজে লাগে, কারণ এর যেকোনো জায়গায় ভয়টা কমানো যায়।', ev: ['ohst-2018'], cue: { loop: 4, highlight: ['heart-ventricles', 'airways'], labels: [] } },
+        { text: 'তাতে শরীরের অনুভূতি আরও জোরালো হয়, আর চক্রটি ঘুরতে থাকে। চক্রটি চিনতে পারা কাজে লাগে, কারণ এর যেকোনো জায়গায় ভয়টা কমানোর চেষ্টা করা যায়।', ev: ['ohst-2018'], cue: { loop: 4, highlight: ['heart-ventricles', 'airways'], labels: [] } },
       ],
       interaction: { type: 'find', target: 'heart-ventricles', prompt: 'চক্রটি যে অঙ্গের অনুভূতি থেকে শুরু হতে দেখলেন, সেটি স্পর্শ করুন।', success: 'ঠিক। এই পাঠে আমরা হৃদস্পন্দন দিয়ে শুরু করেছি। কারও ক্ষেত্রে শ্বাস বা মাথা ঘোরা দিয়েও শুরু হতে পারে।' },
     },

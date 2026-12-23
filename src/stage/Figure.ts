@@ -201,12 +201,16 @@ export class Figure {
 
   private pose(d: FigureDrive) {
     const p = this.now, u = this.unit, still = d.still, t = d.time + this.seed * 7.3;
-    const wob = (f: number, a: number) => (still ? 0 : Math.sin(t * f + this.seed * 5) * a);
+    // Nobody holds perfectly still, and nobody sways like a clock: the body rests, shifts a little, and rests again.
+    const wob = (f: number, a: number) => (still ? 0 : (0.45 * Math.sin(t * f + this.seed * 5) + 0.8 * settle(t * f * 0.55 + this.seed * 3 + f * 9)) * a * (1 - 0.85 * p.lie));
     const e = new THREE.Euler();
     const q = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(e.set(x * RAD, y * RAD, z * RAD, 'YXZ'));
     this.world.clear();
     const hips = this.bones.get('hips')!;
     hips.position.set(p.hip[0] * u, (p.hip[1] - 0.012 * p.walk * (1 + Math.cos(t * STEP * 2))) * u, p.hip[2] * u);
+    // Standing, the weight goes from one leg to the other now and then; sitting, it only moves on the seat.
+    const upright = THREE.MathUtils.smoothstep(p.hip[1], 0.6, 0.8) * (1 - p.lie) * (1 - Math.min(1, p.walk * 3)) * (1 - this.straight), shift = still ? 0 : settle(t / 6.5 + this.seed * 2.1);
+    hips.position.x += shift * (0.004 + 0.02 * upright) * (1 - p.lie) * u; hips.position.y -= Math.abs(shift) * 0.004 * upright * u;
     // Lying down is standing, laid on the back or the side: front up, head away.
     const roll = p.roll * RAD * (1 - this.straight);
     this.body.rotation.set(-Math.PI / 2 * p.lie, roll * p.lie, 0, 'XYZ');
@@ -214,17 +218,20 @@ export class Figure {
     const shake = still ? 0 : d.tremor;
     const free = 1 - this.straight, m = this.stareMix;
     const lean = (p.lean + wob(0.5, 0.5)) * free, turn = (p.turn + wob(0.37, 0.6)) * free;
-    this.place('hips', q(lean * 0.15, turn * 0.1, 0));
-    this.place('belly', q(lean * 0.55, turn * 0.45, p.tilt * 0.5 * free));
-    const chest = q(lean - d.breath * 1.3 * free, turn, p.tilt * free);
+    this.place('hips', q(lean * 0.15, turn * 0.1 + shift * 1.6 * upright, -shift * 2.4 * upright));
+    this.place('belly', q(lean * 0.55, turn * 0.45, p.tilt * 0.5 * free + shift * 0.6 * upright));
+    const chest = q(lean - d.breath * 1.3 * free, turn, p.tilt * free + shift * 1.5 * upright);
     this.place('chest', chest);
     this.bones.get('chest')!.scale.set(1 + 0.012 * d.breath, 1, 1 + 0.03 * d.breath);
-    const look = (p.look * (1 - m) + this.stareNow * m + wob(0.31, 1.1)) * free;
-    const nod = (p.nod * (1 - m) + 3 * m + wob(0.43, 0.7) + shake * Math.sin(t * 43) * 0.25) * free;
+    // Words are carried by small nods and by the hands.
+    const said = this.talk && !still ? 0.5 + 0.5 * settle(t * 0.9 + this.seed) : 0;
+    const gaze = still ? [0, 0] as const : glance(t + this.seed * 13);
+    const look = (p.look * (1 - m) + this.stareNow * m + wob(0.31, 1.1) + gaze[0] * 0.35 * (1 - m) * (1 - p.lie)) * free;
+    const nod = (p.nod * (1 - m) + 3 * m + wob(0.43, 0.7) + said * (1.7 * Math.sin(t * 2.7) + 0.9 * Math.sin(t * 4.3)) + shake * Math.sin(t * 43) * 0.25) * free;
     this.place('neck', q(lean * 0.6 + nod * 0.35, turn + (look - turn) * 0.45, p.headTilt * 0.4 * free));
-    this.place('head', q(nod, look, p.headTilt * free));
-    const dart = still ? 0 : Math.sin(Math.floor(t * 0.9) * 12.9) * 2.2;
-    for (const s of SIDES) this.place(`eye${s}`, this.world.get('head')!.clone().multiply(q(-p.eyes[1] * (1 - m), p.eyes[0] * (1 - m) + dart, 0)));
+    this.place('head', q(nod, look, p.headTilt * free + wob(0.27, 0.8) - shift * 0.9 * upright));
+    const calm = 1 - 0.65 * m;
+    for (const s of SIDES) this.place(`eye${s}`, this.world.get('head')!.clone().multiply(q(-(p.eyes[1] * (1 - m) + gaze[1] * calm), p.eyes[0] * (1 - m) + gaze[0] * calm, 0)));
     const sat = (1 - THREE.MathUtils.smoothstep(p.hip[1], 0.5, 0.8)) * (1 - p.lie);
     const up = p.shoulders * u + d.breath * 0.004;
     for (const s of SIDES) {
@@ -234,10 +241,11 @@ export class Figure {
       const go = Math.sin(t * STEP + (side > 0 ? 0 : Math.PI)) * p.walk, lift = Math.max(0, Math.cos(t * STEP + (side > 0 ? 0 : Math.PI))) * p.walk;
       const jig = shake * 0.0035 * Math.sin(t * 47 + side);
       const arm = { hand: p[`hand${s}`], palm: p[`palm${s}`], aim: p[`aim${s}`], pole: p[`elbow${s}`] };
+      const word = said * THREE.MathUtils.smoothstep(arm.hand[1], 0.66, 0.78) * (side < 0 ? 1 : 0.45), beatHand = word * 0.014 * Math.sin(t * 2.7 + 0.6);
       const follow = arm.hand[1] > 0.7 && p.hip[1] < 0.6 ? d.breath * 0.006 : 0;
       // Hands on the lap lie on the cloth, whatever its thickness.
       const lap = 0.018 * u * sat * (1 - THREE.MathUtils.smoothstep(arm.hand[1], 0.62, 0.7)) * THREE.MathUtils.smoothstep(arm.hand[2], 0, 0.1);
-      this.limb(`arm${s}`, `fore${s}`, `hand${s}`, v(arm.hand).multiplyScalar(u).add(new THREE.Vector3(jig, jig * 0.7 + 0.02 * go * go + lap, follow - 0.09 * go)), v(arm.pole));
+      this.limb(`arm${s}`, `fore${s}`, `hand${s}`, v(arm.hand).multiplyScalar(u).add(new THREE.Vector3(jig, jig * 0.7 + 0.02 * go * go + lap + beatHand, follow - 0.09 * go + beatHand * 0.6)), v(arm.pole));
       this.hand(s, v(arm.aim).normalize(), v(arm.palm).normalize(), p[`curl${s}`], t, still);
       const foot = p[`foot${s}`];
       const ankle = v(foot).multiplyScalar(u);
@@ -246,9 +254,9 @@ export class Figure {
       // The sole stays flat; toes point a little outwards.
       this.place(`foot${s}`, q(38 * p.lie, side * 6 - Math.atan2(this.ends[`toe${s}`]!.x - this.rest.get(`foot${s}`)!.x, this.ends[`toe${s}`]!.z - this.rest.get(`foot${s}`)!.z) / RAD + side * 6, 0));
     }
-    const beat = (t * 0.21 + this.seed * 0.37) % 1;
-    const blink = still ? 0 : Math.max(0, 1 - Math.abs(beat - 0.5) * 60);
-    const shut = Math.max(blink, THREE.MathUtils.smoothstep(-p.eyes[1] * (1 - m), 18, 27));
+    const blink = still ? 0 : lids(t + this.seed * 4.7);
+    // The lid follows the eye down; it closes only when the eyes do.
+    const down = -p.eyes[1] * (1 - m), shut = Math.max(blink, 0.05 + 0.2 * THREE.MathUtils.smoothstep(down, 2, 16), THREE.MathUtils.smoothstep(down, 18, 27));
     // Lips move in short uneven groups while the person speaks.
     const speak = this.talk && !still ? Math.max(0, Math.sin(t * 11) * 0.5 + Math.sin(t * 17.3) * 0.35 + 0.2) * (Math.sin(t * 2.3) > -0.7 ? 1 : 0.1) : 0;
     const breathe = Math.max(p.mouth * (0.5 + 0.5 * d.breath), speak);
@@ -256,7 +264,7 @@ export class Figure {
     for (const f of this.folds) f.morphTargetInfluences![0] = sat;
     for (const f of this.faces) {
       const i = f.morphTargetDictionary!, w = f.morphTargetInfluences!;
-      w[i.blink!] = shut; w[i.worry!] = p.worry; w[i.ease!] = p.ease; w[i.breath!] = breathe;
+      w[i.blink!] = shut; w[i.worry!] = Math.max(0, p.worry + (still ? 0 : 0.05 * settle(t * 0.23 + 4) + 0.12 * said * Math.sin(t * 1.9))); w[i.ease!] = Math.max(0, p.ease + (still ? 0 : 0.05 * settle(t * 0.19 + 9))); w[i.breath!] = breathe;
     }
   }
 
@@ -303,6 +311,19 @@ export class Figure {
   }
 }
 
+const chance = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+/** Between -1 and 1: rests on a value for most of a step, then eases over to the next. */
+const settle = (x: number) => { const i = Math.floor(x); return (chance(i) + (chance(i + 1) - chance(i)) * THREE.MathUtils.smootherstep(x - i, 0.45, 1)) * 2 - 1; };
+/** Where the eyes jump to, in degrees: they stand still, leap in a twentieth of a second, and stand still again. */
+function glance(t: number): readonly [number, number] {
+  const x = t * 0.85 + 0.35 * Math.sin(t * 0.61), i = Math.floor(x), k = Math.min(1, (x - i) / 0.045), at = (n: number, q: number, a: number) => { const c = chance(n * 3.7 + q) * 2 - 1; return c * Math.abs(c) * a; };
+  return [at(i - 1, 0, 6) * (1 - k) + at(i, 0, 6) * k + Math.sin(t * 9) * 0.06, at(i - 1, 5, 3) * (1 - k) + at(i, 5, 3) * k];
+}
+/** A blink every two to six seconds: quick to close, slower to open, sometimes twice. */
+function lids(t: number): number {
+  const S = 3.9, i = Math.floor(t / S), s = t - i * S, at = 0.3 + chance(i * 1.3) * (S - 1.2), one = (d: number) => (d < 0 || d > 0.3 ? 0 : d < 0.08 ? d / 0.08 : d < 0.12 ? 1 : 1 - (d - 0.12) / 0.18);
+  return Math.max(one(s - at), chance(i * 2.9) > 0.8 ? one(s - at - 0.36) : 0);
+}
 const spin = (axis: THREE.Vector3, a: number) => new THREE.Quaternion().setFromAxisAngle(axis, a);
 /** Thumb to little finger: bend of knuckle and middle joint, open and per unit of curl, and how far the finger closes up to the middle one. */
 const FINGERS: [number, number, number, number, number][] = [[0.02, 0.28, 0.06, 0.6, 0.12], [0.1, 0.92, 0.12, 1.0, 0.5], [0.13, 1.08, 0.16, 1.12, 0], [0.16, 1.16, 0.2, 1.16, 0.55], [0.2, 1.2, 0.2, 1.1, 0.6]];

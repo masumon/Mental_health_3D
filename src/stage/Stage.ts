@@ -227,7 +227,7 @@ export class Stage {
     const t = this.time, k = (now: number, want: number, rate: number) => (instant ? want : damp(now, want, rate, dt));
     this.u.uDim.value = k(this.u.uDim.value, s.inside, 2.4);
     this.u.uMood.value = k(this.u.uMood.value, s.mood, 1.4);
-    this.u.uPale.value = k(this.u.uPale.value, s.pale, 1.1);
+    this.u.uPale.value = k(this.u.uPale.value, s.pale, 1.1); if (moving) this.u.uTime.value = t;
     this.stretch = k(this.stretch, s.stretch, 0.8);
     const l = b.place.light, open = 1 - this.u.uDim.value * 0.75;
     this.sun.intensity = l.sunPower * open * (1 - 0.45 * this.u.uMood.value);

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import emergency from '../config/emergency.json';
 import help from '../content/help.json';
 import { hush, say } from '../narration/say';
-import { ReviewNote, SourceList } from './common';
+import { SourceList } from './common';
 import { Icon } from './icons';
 import { bn } from './settings';
 
@@ -23,8 +23,8 @@ export function HelpPage({ door }: { door?: string }) {
   const at = (['danger', 'talk', 'doctor', 'alone'] as const).find((d) => d === door);
   const [line, setLine] = useState(-1);
   const lines = at ? DOORS[at].lines : [help.ask.text];
-  useEffect(() => { setLine(-1); say(lines.map((text, i) => ({ id: `help-${at ?? 'all'}-${i + 1}`, text })), { line: setLine, done: () => setLine(-1) }); return hush; }, [at]);
-  const ids = useMemo(() => [...emergency.dangerSigns.evidence, E.evidence, ...emergency.helplines.map((h) => h.evidence), ...emergency.places.map((p) => p.evidence)], []);
+  useEffect(() => { setLine(-1); say(lines.map((text, i) => ({ id: `help-${at ?? 'all'}-${i + 1}`, text })), { line: setLine, done: () => setLine(-1) }, 'calm'); return hush; }, [at]);
+  const ids = useMemo(() => [...emergency.dangerSigns.evidence, E.evidence, ...emergency.helplines.map((h) => h.evidence), ...emergency.places.map((p) => p.evidence), ...DOORS.alone.evidence], []);
 
   if (!at) return (
     <main className="help" tabIndex={-1}>
@@ -54,7 +54,7 @@ export function HelpPage({ door }: { door?: string }) {
       {at === 'talk' && <a className="btn glass" href="#/help/alone">{DOORS.alone.ask}</a>}
       <details className="tiny"><summary>নম্বরগুলো কোথা থেকে</summary>
         <p>প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই app কাউকে খবর পাঠায় না।</p>
-        <SourceList ids={ids} /><ReviewNote />
+        <SourceList ids={ids} />
       </details>
     </main>
   );

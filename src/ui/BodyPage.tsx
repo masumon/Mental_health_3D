@@ -47,7 +47,7 @@ export function BodyPage() {
     <main className="lesson where" tabIndex={-1} data-scene="body" data-spot={id ?? ''}>
       <h1 className="sr">কোথায় কষ্ট?</h1>
       <SceneView state={state} motion speed={1} selected={null} isolated={null} overrides={{}} cut={null} still={spot?.still ?? 'what-1'} tools={false} inset={inset} onSelect={touch} engine={engine} beats />
-      <p className="stage-tag">সরল করা দৃশ্য <b>REVIEW REQUIRED</b></p>
+      <p className="stage-tag">সরল করা দৃশ্য</p>
       <div className="over" ref={over}>
         <div className="heard" aria-live="polite">
           {spot ? (spoken ? [spot.lines[line]!] : spot.lines).map((t) => <p key={t}>{t}</p>) : <p>{body.ask.text}</p>}

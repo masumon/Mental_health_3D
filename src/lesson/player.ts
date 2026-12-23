@@ -17,10 +17,10 @@ export interface PlayerSnapshot {
 
 /** Small differences only: a device has one Bengali voice, and it should still sound like a person. */
 export function tone(voice: Segment['voice'], who: string | undefined, speed: number) {
-  if (voice === 'inner') return { rate: speed * 0.94, pitch: 0.9 };
-  if (voice === 'companion') return { rate: speed * 0.92, pitch: 0.84 };
-  if (voice === 'other') return { rate: speed * 0.98, pitch: who === 'hero' || who === 'mate' ? 0.86 : 1.08 };
-  return { rate: speed * 0.95, pitch: 1 };
+  if (voice === 'inner') return { rate: speed * 0.97, pitch: 0.9 };
+  if (voice === 'companion') return { rate: speed * 0.96, pitch: 0.84 };
+  if (voice === 'other') return { rate: speed * 1.03, pitch: who === 'hero' || who === 'mate' ? 0.86 : 1.08 };
+  return { rate: speed, pitch: 1 };
 }
 
 const START_TIMEOUT = 3500;
@@ -160,7 +160,7 @@ export class LessonPlayer {
     const turn = this.turn;
     const mine = (fn: () => void) => () => { if (turn === this.turn) fn(); };
     voice.speak({
-      text: seg.text, audio: seg.audio, ...tone(seg.voice, seg.who, this.snap.speed), volume: this.snap.volume,
+      text: seg.text, audio: seg.audio, ...tone(seg.voice, seg.who, this.snap.speed), ...(seg.audio ? { rate: this.snap.speed } : {}), volume: this.snap.volume,
       onStart: mine(() => { this.started = true; }),
       onEnd: mine(() => { this.spoken = true; }),
       onError: mine(() => this.voiceFailed(voice)),

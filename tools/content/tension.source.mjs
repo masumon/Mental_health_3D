@@ -151,6 +151,7 @@ export default {
         { text: 'এতটা দুশ্চিন্তারও চিকিৎসা আছে। আপনার দোষ নয়।', ev: ['who-anxiety', 'nhs-gad'], ...doctor, cue: { view: 'doctor', stage: { glow: [] } } },
         { text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ওষুধও, ডাক্তারের পরামর্শে।', ev: ['who-anxiety', 'nhs-gad'], cue: { view: 'pair' } },
         { text: 'প্রায় রোজ দুশ্চিন্তা, ঘুম বা কাজ নষ্ট, শরীরের কষ্ট ফিরে ফিরে আসা। এমন হলে দেরি নয়।', ev: ['nhs-gad', 'nice-gad-assess'], cue: { view: 'face' } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-gad'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],
     },

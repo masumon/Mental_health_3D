@@ -116,7 +116,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   for (let i = 0; i <= 8; i++) { const t = i / 8, q = 0.04 + 0.1 * Math.sin(Math.PI * Math.min(1, t * 1.1)); net.push(Array.from({ length: 15 }, (_, j) => { const a = (j / 14) * Math.PI * 2; return [-0.66 + Math.cos(a) * q * (1 + 0.2 * Math.sin(j * 2.4)), 1.98 - t * 0.6, -1.1 + Math.sin(a) * q * (1 + 0.2 * Math.cos(j * 2.4))] as P3; })); }
   k.sheet(net, '#c3d5cf');
   // Two cane stools for the people who sit with him.
-  const mora = (x: number, z: number) => k.turned([[0, 0], [0.17, 0], [0.175, 0.03], [0.11, 0.19], [0.12, 0.22], [0.175, 0.37], [0.18, 0.4], [0, BED]], (p) => (Math.floor(Math.atan2(p.z - z, p.x - x) * 7 + p.y * 9) % 2 ? new THREE.Color('#c29a5e') : new THREE.Color('#a67c48')), { at: [x, 0, z] });
+  const mora = (x: number, z: number) => k.turned([[0, 0], [0.17, 0], [0.175, 0.03], [0.11, 0.19], [0.12, 0.22], [0.175, 0.37], [0.18, 0.4], [0, BED]], (p) => (Math.floor(Math.atan2(p.z - z, p.x - x) * 7 + p.y * 9) % 2 ? new THREE.Color('#c29a5e') : new THREE.Color('#a67c48')), { at: [x, 0, z], of: 'straw' });
   if (!day) mora(1.0, -0.2);
   mora(1.12, 0.62);
 
@@ -181,7 +181,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   box.pipe([[-0.11, 1.44, Z0 + 0.03], [-0.11, 1.6, Z0 + 0.03], [-0.11, 1.64, Z0 + 0.09]], 0.005, '#4c4a46', 8); box.pipe([[0.11, 1.44, Z0 + 0.03], [0.11, 1.6, Z0 + 0.03], [0.11, 1.64, Z0 + 0.09]], 0.005, '#4c4a46', 8);
   box.turned([[0.026, 0], [0.026, 0.05], [0, 0.055]], '#3f3d3a', { at: [-0.11, 1.6, Z0 + 0.09] }); box.turned([[0.026, 0], [0.026, 0.05], [0, 0.055]], '#3f3d3a', { at: [0.11, 1.6, Z0 + 0.09] });
   const plate = new THREE.Mesh(box.merge(), placeMaterial(u, { grain: 0.02 }));
-  const switches = (['মন', 'শরীর'] as const).map((word, i) => {
+  const switches = (['জাগা', 'নড়া'] as const).map((word, i) => {
     const x = i ? 0.11 : -0.11, lever = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.05, 0.02), new THREE.MeshStandardMaterial({ color: '#f7f2e2', roughness: 0.5 }));
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.036, 16, 12), new THREE.MeshBasicMaterial({ color: '#5a5852' })), halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dots, color: '#ffcf7a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
     lever.position.set(x, 1.33, Z0 + 0.056); bulb.position.set(x, 1.565, Z0 + 0.09); halo.position.set(x, 1.56, Z0 + 0.12); halo.scale.setScalar(0.34);

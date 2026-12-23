@@ -15,7 +15,7 @@ export function CalmPage() {
   const step = STEPS[i]!;
   const last = i === STEPS.length - 1;
   const place = getPlace();
-  useEffect(() => { say([{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }]); return hush; }, [step]);
+  useEffect(() => { say([{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }], {}, 'calm'); return hush; }, [step]);
   return (
     <main className="calm" tabIndex={-1} data-step={step.id}>
       {step.kind === 'breath' ? <Breath text={step.text} more={step.more} /> : (
@@ -33,7 +33,7 @@ export function CalmPage() {
           <div className="pair"><button className="btn glass" disabled={i === 0} onClick={() => setI(i - 1)}>আগেরটা</button><button className="btn" onClick={() => setI(i + 1)}>পরেরটা</button></div>
         )}
         <details className="about"><summary>এই ধাপগুলো নিয়ে</summary>
-          <p>এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই app আপনার শ্বাস বা হৃদস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন। <b>REVIEW REQUIRED</b></p>
+          <p>এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই app আপনার শ্বাস বা হৃদস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন।</p>
           <SourceList ids={STEPS.flatMap((s) => s.evidence)} />
         </details>
       </div>
@@ -48,7 +48,7 @@ function Breath({ text, more }: { text: string; more: string }) {
   const [run, setRun] = useState(false);
   const [phase, setPhase] = useState<'in' | 'out'>('out');
   const count = useRef(0);
-  const cue = (inward: boolean) => { if (count.current++ < VOICED * 2) say([{ id: inward ? 'breath-in' : 'breath-out', text: inward ? 'আরামে নিন' : 'ধীরে ছাড়ুন' }]); };
+  const cue = (inward: boolean) => { if (count.current++ < VOICED * 2) say([{ id: inward ? 'breath-in' : 'breath-out', text: inward ? 'আরামে নিন' : 'ধীরে ছাড়ুন' }], {}, 'calm'); };
   useEffect(() => {
     if (!run) { setGuide(null); return; }
     count.current = 0;

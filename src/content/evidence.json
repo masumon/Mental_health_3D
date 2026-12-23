@@ -803,6 +803,17 @@
    "reviewed": "2025-06-12",
    "supports": "ডাক্তারের সঙ্গে কথা না বলে বা হঠাৎ বিষণ্নতার ওষুধ বন্ধ করা যাবে না",
    "limits": ""
+  },
+  {
+   "id": "nhs-suicidal-thoughts",
+   "org": "NHS",
+   "title": "Help for suicidal thoughts",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/",
+   "reviewed": "2024-04-26",
+   "supports": "কাছের কাউকে জানানো, মানুষের সঙ্গে থাকা, শুধু আজকের দিনটা পার করায় মন দেওয়া, এখনই বিপদ হলে জরুরি নম্বর",
+   "limits": "পাতার ফোন নম্বরগুলো যুক্তরাজ্যের; এই app-এ শুধু বাংলাদেশের নম্বর আছে"
   }
  ]
 }

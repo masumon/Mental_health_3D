@@ -73,7 +73,7 @@ export const chamber: PlaceMaker = ({ high, u }) => {
       { id: 'near', who: 'khala', at: [0.66, 0, 0], turn: -4, pose: 'toRight' },
       { id: 'doctor', who: 'daktar', at: [0.3, 0, 1.72], turn: 190, pose: 'listen' },
     ],
-    light: { sun: '#ffe6c2', sunAt: [-4, 3.1, 1.5], sunPower: 3.6, sky: '#dfe8e8', ground: '#a8957a', fill: 1.35 },
+    light: { sun: '#ffe6c2', sunAt: [-4, 3.1, 1.5], sunPower: 4.6, sky: '#e6eded', ground: '#b9a88e', fill: 2.3 },
     shots: {
       wide: { target: [0.3, 0.9, 0.85], dir: [1, 0.24, -0.62], radius: 1.1, fov: 46 },
       talk: { target: [0.2, 0.95, 0.88], dir: [1, 0.16, -0.12], radius: 0.92, fov: 60 },

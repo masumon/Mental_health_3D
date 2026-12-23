@@ -79,24 +79,26 @@ function cap(k, { hex, lift = 0.012, line = 0.06, temple = 0.05, burn = 0.012, b
   const flow = short
     ? (p) => { const down = smooth(0.075, 0.02, Y(p)) * smooth(0.02, 0.05, Z(p)), x = p.x / s - part; return new V(Math.sign(x || 1) * (0.35 + 0.3 * smooth(0.0, 0.05, Math.abs(x))) * (1 - down) + 0.25 * front(p), -1.6 * down + 0.6 * front(p), -1 + 0.55 * down); }
     : (p) => knot.clone().sub(p).setY((knot.y - p.y) * 0.8 - (p.y - e.y > 0.03 * s ? 0 : 0.0)).normalize();
+  // Hair is combed past the ear, never over it.
+  const keep = (p) => !(Math.abs(p.x) / s > (short ? 0.064 : 0.055) && field(p) < (short ? -0.007 : -0.001));
   const edge = (p) => smooth(0.02, 0.0, field(p));
   const fringe = locks(k, shell, short ? {
-    n: 900, wide: 0.0062, seed: 11, swerve: 0.45, flow, dense: (p) => 0.35 + 0.65 * smooth(0.0, 0.05, Y(p)) + 1.6 * edge(p) * smooth(0.0, 0.03, Y(p)),
+    keep, n: 1000, wide: 0.0056, seed: 11, swerve: 0.45, flow, dense: (p) => 0.35 + 0.65 * smooth(0.0, 0.05, Y(p)) + 1.6 * edge(p) * smooth(0.0, 0.03, Y(p)),
     len: (p) => 0.011 + 0.03 * smooth(0.02, 0.09, Y(p)) + 0.012 * front(p), lift: (p, t) => (0.0012 + 0.0065 * smooth(0.03, 0.09, Y(p)) + quiff * 0.22 * front(p)) * t * (1.6 - 0.8 * t),
     tone: (p, r) => mix3(dark, light, 0.12 + 0.5 * r),
   } : {
-    n: 640, wide: 0.0064, seed: 5, swerve: 0.1, flow, steps: 4, dense: (p) => 0.5 + 1.8 * edge(p) * smooth(-0.04, 0.0, Y(p)), len: (p) => 0.05 + 0.03 * smooth(0.0, 0.06, Y(p)), lift: (p, t) => 0.0016 * Math.sin(Math.PI * Math.min(1, t * 1.15)) + 0.0008,
+    keep, n: 760, wide: 0.0058, seed: 5, swerve: 0.07, flow, steps: 6, dense: (p) => 0.5 + 1.8 * edge(p) * smooth(-0.04, 0.0, Y(p)), len: (p) => 0.085 + 0.05 * smooth(0.0, 0.06, Y(p)), lift: (p, t) => 0.0011 * Math.sin(Math.PI * Math.min(1, t * 1.1)) + 0.0006,
     tone: (p, r) => mix3(dark, light, 0.12 + 0.55 * r),
   });
   // Fine short hairs at the very beginning of the hair, on bare skin.
-  const down = locks(k, scalpNear, { n: short ? 240 : 260, wide: 0.007, seed: 3, swerve: 0.5, steps: 2, flow, dense: (p) => (Math.abs(field(p)) < 0.007 && Y(p) > -0.03 && !(Math.abs(p.x) / s > 0.066 && Z(p) > 0.055) ? 1 : 0), len: () => (short ? 0.013 : 0.02), lift: (p, t) => 0.0014 * t, tone: (p, r) => mix3(dark, light, 0.25 * r) });
+  const down = locks(k, scalpNear, { keep, n: short ? 240 : 320, wide: 0.007, seed: 3, swerve: 0.5, steps: 2, flow, dense: (p) => (Math.abs(field(p)) < 0.007 && Y(p) > (short ? 0.014 : -0.03) && !(Math.abs(p.x) / s > 0.066 && Z(p) > 0.055) ? 1 : 0), len: () => (short ? 0.013 : 0.02), lift: (p, t) => 0.0014 * t, tone: (p, r) => mix3(dark, light, 0.25 * r) });
   return k.lighten(shell, 0.5, (p) => field(p) < 0.004).map(() => ({ m: {} })).add(fringe).add(down);
 }
 /**
  * Single locks laid on a surface: each walks over it the way the hair is combed, stands off a little and ends in loose tips.
  * They break up the outline of cap and beard, and the skin shows between them where the hair begins.
  */
-function locks(k, on, { n, len, wide = 0.008, lift, flow, dense = () => 1, tone, seed = 7, swerve = 0.3, steps = 3, shapes = false }) {
+function locks(k, on, { n, len, wide = 0.008, lift, flow, dense = () => 1, tone, seed = 7, swerve = 0.3, steps = 3, shapes = false, keep = () => true }) {
   const { Vector3, vert, Mesh, lerp, H } = k, s = H / 1.6, near = new k.Near(on, 0.012), v = [], f = [];
   let r = seed * 7919; const rnd = () => (r = (r * 48271) % 2147483647) / 2147483647;
   let sum = 0; const e1 = new Vector3(), e2 = new Vector3(), upTo = on.f.map(([a, b, c]) => { const p = on.v[a].p; e1.subVectors(on.v[b].p, p); e2.subVectors(on.v[c].p, p); sum += e1.cross(e2).length() * dense(p); return sum; });
@@ -104,14 +106,15 @@ function locks(k, on, { n, len, wide = 0.008, lift, flow, dense = () => 1, tone,
     const x = rnd() * sum; let lo = 0, hi = upTo.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (upTo[m] < x) lo = m + 1; else hi = m; }
     const [a, b, c] = on.f[lo]; let u = rnd(), w = rnd(); if (u + w > 1) { u = 1 - u; w = 1 - w; }
     const p = on.v[a].p.clone().multiplyScalar(1 - u - w).addScaledVector(on.v[b].p, u).addScaledVector(on.v[c].p, w), from = p.clone(), L = len(from) * (0.7 + 0.6 * rnd()) * s, W = wide * (0.7 + 0.6 * rnd()) * s, turn = (rnd() - 0.5) * 2 * swerve, x0 = 0.02 + rnd() * 0.95, up = 0.6 + 0.8 * rnd(), shade = tone(from, rnd());
-    const d = new Vector3(), side = new Vector3(), base = v.length;
+    const d = new Vector3(), side = new Vector3(), base = v.length; let good = true;
     for (let i = 0; i <= steps; i++) {
       const t = i / steps; if (i) p.addScaledVector(d, L / steps);
       const h = near.find(p), g = h.n; p.addScaledVector(g, -p.clone().sub(h.v.p).dot(g));
-      d.copy(flow(p)); d.addScaledVector(g, -d.dot(g)).normalize(); side.crossVectors(g, d); d.addScaledVector(side, turn).normalize(); side.crossVectors(g, d).normalize();
-      const at = p.clone().addScaledVector(g, s * (0.0006 + lift(from, t) * up)), half = W * 0.5 * (1 - 0.6 * t * t), e = t < 0.45 ? 0.62 + 0.38 * Math.min(1, t * 5) : 1 - ((t - 0.45) / 0.55) * 0.96;
+      if (i && !keep(p)) good = false; d.copy(flow(p)); d.addScaledVector(g, -d.dot(g)).normalize(); side.crossVectors(g, d); d.addScaledVector(side, turn).normalize(); side.crossVectors(g, d).normalize();
+      const at = p.clone().addScaledVector(g, s * (0.0006 + lift(from, t) * up)), half = W * 0.5 * (1 - 0.6 * t * t), e = t < 0.45 ? 0.04 + 0.96 * Math.min(1, t * 4.2) : 1 - ((t - 0.45) / 0.55) * 0.96;
       for (const j of [-1, 1]) v.push({ ...vert(at.clone().addScaledVector(side, half * j), h.v.w, shapes ? h.v.m : {}, shade, [x0 + j * W * 0.36 / s, 0.51 + 0.49 * e]), n: g.clone().addScaledVector(side, j * 0.42).addScaledVector(d, -0.12).normalize() });
     }
+    if (!good) { v.length = base; continue; }
     for (let i = 0; i < steps; i++) { const o = base + i * 2; f.push([o, o + 2, o + 1], [o + 1, o + 2, o + 3]); }
   }
   return new Mesh(v, f);

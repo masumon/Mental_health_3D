@@ -24,13 +24,23 @@ export const PATHS = scenes.paths as unknown as (PathSpec & { name: string })[];
 export const SOURCES = evidence.sources as EvidenceSource[];
 export const SOURCE = new Map(SOURCES.map((s) => [s.id, s]));
 export interface Topic {
-  id: string; title: string; line: string; area: string; status: string;
+  id: string; title: string; line: string; area: string; status: string; group: string;
   /** The first story people are led to, its picture, and the scene for someone who wants to help. */
   main?: boolean; still?: string; beside?: string;
   /** Never listed next to material for teenagers. */
   adultOnly?: boolean;
 }
 export const TOPICS = topics as Topic[];
+/** The order people meet the topics in. The adult group is never named on a page teenagers can open. */
+export const GROUPS = [
+  { id: 'mind', name: 'মন ও ঘুম' },
+  { id: 'home', name: 'ঘর, বিয়ে ও মা হওয়া' },
+  { id: 'mistaken', name: 'যা বুঝতে ভুল হয়' },
+  { id: 'work', name: 'কাজ, টাকা ও সম্পর্ক' },
+  { id: 'young', name: 'ছোটরা ও কৈশোর' },
+  { id: 'habit', name: 'ফোন, নেশা ও জুয়া' },
+  { id: 'loss', name: 'আঘাত, শোক ও বয়স' },
+];
 export const partName = (id: string) => PART.get(id)?.name ?? id;
 
 const loaders = import.meta.glob('./lessons/*.json');

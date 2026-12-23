@@ -123,7 +123,7 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
   group.add(knot.group);
 
   // The watchman's things: a cane stool, a torch beam, one falling leaf.
-  const stool = new THREE.Mesh(new Kit(high).turned([[0, 0], [0.17, 0], [0.18, 0.03], [0.125, 0.2], [0.17, 0.36], [0.18, 0.385], [0.16, 0.41], [0, 0.41]], (p) => mix('#b9925a', '#8a6a3e', 0.5 + 0.5 * Math.sin(Math.atan2(p.x, p.z) * 14 + p.y * 40))).merge(), placeMaterial(u, { grain: 0.05 }));
+  const stool = new THREE.Mesh(new Kit(high).turned([[0, 0], [0.17, 0], [0.18, 0.03], [0.125, 0.2], [0.17, 0.36], [0.18, 0.385], [0.16, 0.41], [0, 0.41]], (p) => mix('#b9925a', '#8a6a3e', 0.5 + 0.5 * Math.sin(Math.atan2(p.x, p.z) * 14 + p.y * 40)), { of: 'straw' }).merge(), placeMaterial(u, { grain: 0.05 }));
   stool.castShadow = true;
   const beam = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1, 24, 1, true).translate(0, -0.5, 0).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uOn: { value: 0 } },

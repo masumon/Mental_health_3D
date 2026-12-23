@@ -1,8 +1,12 @@
+import { Paced, type Pace } from './pace';
+
 /** Narration voices. The lesson player only knows this interface, so a new voice service is one new class. */
 export interface SpeakOptions {
   text: string;
   audio: string | null;
+  /** The speed the person chose, 1 as it is meant to be. Device voices are brought to the pace first. */
   rate: number;
+  pace?: Pace;
   /** 1 is the voice as it is. Device voices use it to tell people in a story apart. */
   pitch: number;
   volume: number;
@@ -117,7 +121,7 @@ class BrowserVoice implements VoiceProvider {
   }
 }
 
-export const createVoices = (): VoiceProvider[] => [new RecordedVoice(), new AndroidVoice(), new BrowserVoice()];
+export const createVoices = (): VoiceProvider[] => [new RecordedVoice(), new Paced(new AndroidVoice()), new Paced(new BrowserVoice())];
 
 /** Browsers fill their voice list late; this fires when it changes. */
 export function onVoicesChanged(fn: () => void): () => void {

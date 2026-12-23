@@ -7,7 +7,8 @@
   "status": "PROTOTYPE",
   "main": true,
   "still": "in-onset-2",
-  "beside": "in-companion"
+  "beside": "in-companion",
+  "group": "mind"
  },
  {
   "id": "panic-attack",
@@ -15,7 +16,8 @@
   "line": "প্যানিকের সময় মস্তিষ্ক ও শরীর",
   "area": "mental",
   "status": "PROTOTYPE",
-  "still": "brain-3"
+  "still": "brain-3",
+  "group": "mind"
  },
  {
   "id": "tension",
@@ -23,7 +25,8 @@
   "line": "রহিমার উঠান",
   "area": "mental",
   "status": "PROTOTYPE",
-  "still": "te-knot-4"
+  "still": "te-knot-4",
+  "group": "mind"
  },
  {
   "id": "unreality",
@@ -32,7 +35,8 @@
   "area": "mental",
   "status": "PROTOTYPE",
   "still": "un-onset-4",
-  "beside": "un-outside"
+  "beside": "un-outside",
+  "group": "mind"
  },
  {
   "id": "sleep-paralysis",
@@ -41,92 +45,114 @@
   "area": "mental",
   "status": "PROTOTYPE",
   "still": "sl-onset-2",
-  "beside": "sl-outside"
+  "beside": "sl-outside",
+  "group": "mind"
  },
- { "id": "nightmares", "title": "স্বপ্ন ও দুঃস্বপ্ন", "line": "তুলির শেষ না হওয়া সিঁড়ি", "area": "mental", "status": "PROTOTYPE", "still": "dr-onset-2", "beside": "dr-outside" },
+ {
+  "id": "nightmares",
+  "title": "স্বপ্ন ও দুঃস্বপ্ন",
+  "line": "তুলির শেষ না হওয়া সিঁড়ি",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "dr-onset-2",
+  "beside": "dr-outside",
+  "group": "mind"
+ },
  {
   "id": "t04",
   "title": "মন খারাপ থেকে বিষণ্নতা",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "mind"
  },
  {
   "id": "t09",
   "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "home"
  },
  {
   "id": "t05",
   "title": "বিয়ের আগে",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "home"
  },
  {
   "id": "t06",
   "title": "বিয়ের পরের প্রথম বছর",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "home"
  },
  {
   "id": "t07",
   "title": "গর্ভাবস্থা",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "home"
  },
  {
   "id": "t08",
   "title": "সন্তান জন্মের পর",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "home"
  },
  {
   "id": "t10",
   "title": "সন্তান না হওয়া, বা হারানো",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "home"
  },
  {
   "id": "t30",
-  "title": "যাঁদের \"পাগল\" বলা হয়",
+  "title": "কেউ নেই, অথচ কথা শোনা যায়",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "mistaken"
  },
  {
   "id": "t25",
   "title": "খচখচে চিন্তা ও বারবার করা (OCD)",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "mistaken"
  },
  {
   "id": "t31",
   "title": "ভুলে যাওয়া ও স্মৃতি",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "mistaken"
  },
  {
   "id": "t11",
   "title": "পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "work"
  },
  {
   "id": "t27",
   "title": "কাজের চাপ ও রাগ",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "work"
  },
  {
   "id": "t12",
@@ -134,49 +160,56 @@
   "line": "",
   "area": "mental",
   "status": "NOT STARTED",
-  "adultOnly": true
+  "adultOnly": true,
+  "group": "adult"
  },
  {
   "id": "t13",
   "title": "আকর্ষণ, ডোপামিন, কর্টিসল",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "work"
  },
  {
   "id": "t14",
   "title": "ছোটদের ভয় ও রাগ",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "young"
  },
  {
   "id": "t15",
   "title": "কৈশোর: শরীর, মন, পরিচয়",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "young"
  },
  {
   "id": "t16",
   "title": "পরীক্ষা ও বুলিং",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "young"
  },
  {
   "id": "t26",
   "title": "লোকের সামনে ভয়",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "young"
  },
  {
   "id": "t17",
   "title": "মোবাইল ও গেম",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "habit"
  },
  {
   "id": "t18",
@@ -184,55 +217,63 @@
   "line": "",
   "area": "mental",
   "status": "NOT STARTED",
-  "adultOnly": true
+  "adultOnly": true,
+  "group": "adult"
  },
  {
   "id": "t19",
   "title": "মাদক থেকে ফেরা",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "habit"
  },
  {
   "id": "t20",
   "title": "অনলাইন জুয়া",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "habit"
  },
  {
   "id": "t21",
   "title": "বন্যা ও ঘূর্ণিঝড়ের পর",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "loss"
  },
  {
   "id": "t22",
   "title": "ট্রমার পর",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "loss"
  },
  {
   "id": "t23",
   "title": "প্রিয়জন হারানো",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "loss"
  },
  {
   "id": "t28",
   "title": "সন্তান দূরে, মাসিক বন্ধ",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "loss"
  },
  {
   "id": "t29",
   "title": "বার্ধক্য ও একা লাগা",
   "line": "",
   "area": "mental",
-  "status": "NOT STARTED"
+  "status": "NOT STARTED",
+  "group": "loss"
  }
 ]

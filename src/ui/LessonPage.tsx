@@ -161,13 +161,14 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
         onReady={() => { setReady(true); if (begun) player.play(); }} />
       <div className="edges" style={{ opacity: state.narrow }} aria-hidden="true" />
       <div className="chapter" key={scene.id} aria-hidden="true">{begun && <span>{scene.title}</span>}</div>
-      <p className="stage-tag">সরল করা দৃশ্য <b>REVIEW REQUIRED</b></p>
+      <p className="stage-tag">সরল করা দৃশ্য</p>
       <div className="over" ref={over} data-intro={!begun}>
         {!begun ? (
           <section className="intro">
             <h2>{lesson.subtitle}</h2>
             <p>{lesson.contentNote}</p>
             <button className="btn big" onClick={start}><Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}</button>
+            {from && <ReviewNote />}
             <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা যায়।</small>
           </section>
         ) : (
@@ -243,6 +244,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
       <h1 ref={top} tabIndex={-1}>আজ এটুকুই যথেষ্ট</h1>
       <ul className="cards">{lesson.summary.map((s) => <li key={s.text}><img src={`${import.meta.env.BASE_URL}fallback/${s.still}.webp`} alt="" loading="lazy" /><span>{s.text}</span></li>)}</ul>
       <div className="row"><a className="btn" href="#/help"><Icon name="together" />সাহায্য নিই</a><a className="btn quiet" href="#/calm"><Icon name="leaf" />একটু শান্ত হই</a><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button></div>
+      <a className="lowline" href="#/help/alone">আর বাঁচতে ইচ্ছে করছে না? এখানে ছুঁন</a>
       <details><summary>কতটা বুঝলাম</summary>
         <p className="fine">এটি শুধু শেখার জন্য। এখান থেকে কোনো রোগ মাপা হয় না, উত্তরও কোথাও রাখা হয় না।</p>
         {lesson.checks.map((c) => {
@@ -263,7 +265,6 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
       <details><summary>শব্দের মানে</summary><dl>{lesson.keyTerms.map((k) => <div key={k.term}><dt>{k.term} <span lang="en">{k.en}</span></dt><dd>{k.meaning}</dd></div>)}</dl></details>
       <details><summary>সূত্র</summary><SourceList ids={lesson.scenes.flatMap((s) => s.segments.flatMap((g) => g.evidence))} /></details>
       <p className="fine">{lesson.disclaimer}</p>
-      <ReviewNote />
     </main>
   );
 }
