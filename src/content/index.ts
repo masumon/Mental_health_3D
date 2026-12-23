@@ -27,6 +27,8 @@ export interface Topic {
   id: string; title: string; line: string; area: string; status: string; group: string;
   /** The first story people are led to, its picture, and the scene for someone who wants to help. */
   main?: boolean; still?: string; beside?: string;
+  /** What it feels like, in people's own words, for those who do not know its name. */
+  feels?: string[];
   /** Never listed next to material for teenagers. */
   adultOnly?: boolean;
 }
