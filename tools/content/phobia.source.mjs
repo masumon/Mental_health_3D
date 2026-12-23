@@ -24,7 +24,7 @@ export default {
   subtitle: 'তিথি আর লিফট',
   audience: 'যাঁর লিফট, কুকুর, উচ্চতা, সুচ বা অন্য কিছুতে তীব্র ভয়, আর যিনি তাঁর পাশে থাকেন',
   ages: ['teen', 'adult', 'older'],
-  contentNote: 'এখানে লিফটে আটকে পড়ার স্মৃতি আর সুচের কথা আছে। সুচ বা রক্ত দেখানো হয় না। অস্বস্তি হলে থামুন, দৃশ্যটা বাদ দিন। তিথি, নাবিলা, তুলি, ফাহাদ বানানো চরিত্র।',
+  contentNote: 'এখানে লিফটে আটকে পড়ার স্মৃতি আর সুচের কথা আছে। সুচ বা রক্ত দেখানো হয় না। অস্বস্তি হলে থামুন, দৃশ্যটা বাদ দিন। তিথি, নাবিলা, তুলি, ফয়সাল বানানো চরিত্র।',
   objectives: ['জেনেও ভয় যায় না কেন', 'এড়িয়ে গেলে ভয় কীভাবে বড় হয়', 'জোর না করে পাশে থাকা', 'ছোট ধাপে এগোনো, আর কখন সাহায্য লাগে'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটা কোনো রোগ ধরার পরীক্ষা নয়, চিকিৎসার বদলেও নয়।',
   scenes: [
@@ -115,7 +115,7 @@ export default {
       id: 'ph-needle', title: 'সুচের আগে একটা কথা', beat: 'prepare', lens: 'outside', setting: 'any',
       state: at('wide', { place: 'chamber', stretch: 0, glow: [], poses: { hero: 'brace', doctor: 'listen' } }, { physiology: rising }),
       segments: [
-        { text: 'ফাহাদ সুচ দেখলেই মাথা ঘুরে পড়ে যায়।', ev: ['bii-tension', 'nhs-fainting'], cue: { view: 'face' } },
+        { text: 'ফয়সাল সুচ দেখলেই মাথা ঘুরে পড়ে যায়।', ev: ['bii-tension', 'nhs-fainting'], cue: { view: 'face' } },
         { text: 'এই ভয়টা একটু আলাদা। এতে রক্তচাপ হঠাৎ নেমে যেতে পারে।', ev: ['bii-tension'], cue: { view: 'talk', ease: 4 } },
         { text: 'আগেই বলেছেন, ভালো করেছেন। আপনি শুয়ে নিন।', ev: ['nhs-fainting'], voice: 'other', who: 'doctor', cue: { view: 'doctor' } },
         { text: 'টিকা বা রক্ত দেওয়ার আগেই জানান। তাহলে পড়ে গিয়ে চোট লাগে না।', ev: ['nhs-fainting'], cue: { view: 'talk', ease: 4, physiology: calm, stage: { poses: { hero: 'listen' } } } },
