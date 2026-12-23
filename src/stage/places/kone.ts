@@ -148,15 +148,15 @@ export const kone: PlaceMaker = ({ high, u }) => {
       { id: 'hero', who: 'tania', at: [0, 0, 0], turn: 0, pose: 'wipe' },
       { id: 'near', who: 'jamila', at: [-0.6, 0, 0], turn: 6, pose: 'toLeft' },
       { id: 'aunt', who: 'khala', at: [-1.26, 0, -0.02], turn: 64, pose: 'wonder' },
-      { id: 'girl', who: 'tuli', at: [-2.02, -0.03, 0.42], turn: 34, pose: 'free' },
+      { id: 'girl', who: 'mim', at: [-2.02, -0.03, 0.42], turn: 34, pose: 'free' },
       // He is here twice: dressing at the mirror, or on the chair by the wall. A lesson shows one of them.
       { id: 'dress', who: 'arif', at: DRESS, turn: 82, pose: 'ready' },
       { id: 'glass', who: 'arif', at: [2 * RIGHT - DRESS[0], 0, DRESS[2]], turn: -82, pose: 'ready', extra: true },
-      { id: 'mate', who: 'arif', at: HIS, turn: -4, pose: 'wipe' },
+      { id: 'mate', who: 'arif', at: HIS, turn: -14, pose: 'wipe' },
     ],
     light: { sun: '#ffe2b4', sunAt: [-1.7, 3.3, 3.9], sunPower: 3.0, sky: '#d2e0df', ground: '#94785a', fill: 1.05, air: 0.85 },
     shots: {
-      both: { target: [0.86, 1.0, 0.0], dir: [0.02, 0.12, 1], radius: 1.32, fov: 46 },
+      both: { target: [0.76, 0.98, 0.0], dir: [0.02, 0.12, 1], radius: 1.56, fov: 46 },
       house: { target: [-0.1, 1.15, -0.2], dir: [-0.16, 0.2, 1], radius: 2.2, fov: 46, tall: [0.6, 1.15, -0.2] },
       hers: { target: [-0.1, 0.92, 0.0], dir: [0.3, 0.14, 1], radius: 0.98, fov: 46, tall: [0.0, 0.9, 0.0] },
       face: { target: [0.0, 1.09, 0.08], dir: [-0.34, 0.02, 1], radius: 0.26, fov: 34 },
@@ -165,7 +165,7 @@ export const kone: PlaceMaker = ({ high, u }) => {
       his: { target: [2.05, 0.96, 0.0], dir: [-0.3, 0.1, 1], radius: 1.0, fov: 46, tall: [2.12, 1.0, 0] },
       mirror: { target: [2.5, 1.32, 0.02], dir: [-0.95, 0.05, 0.62], radius: 0.52, fov: 40 },
       mate: { target: [1.52, 1.16, 0.06], dir: [0.3, 0.03, 1], radius: 0.3, fov: 36 },
-      window: { target: [0.72, 1.1, 0.1], dir: [-0.62, 0.1, 1], radius: 0.8, fov: 44 },
+      window: { target: [0.76, 1.06, 0.1], dir: [-0.16, 0.08, 1], radius: 0.86, fov: 44 },
       touch: { target: [0.84, 1.3, 0.0], dir: [0.02, 0.05, 1], radius: 0.98, fov: 44 },
       mother: { target: [-0.3, 0.96, 0.05], dir: [0.16, 0.08, 1], radius: 0.6, fov: 42 },
       near: { target: [-0.6, 1.08, 0.06], dir: [0.42, 0.03, 1], radius: 0.28, fov: 36 },
@@ -176,14 +176,14 @@ export const kone: PlaceMaker = ({ high, u }) => {
       green: { target: [0.02, 1.46, -1.25], dir: [0.16, 0.05, 1], radius: 0.4, fov: 42 },
     },
     marks: {
-      'hot-throat': [0, 1.02, 0.09], 'hot-belly': [0, 0.77, 0.17], 'hot-palms': [0, 0.72, 0.31],
+      'hot-throat': [0, 1.02, 0.09], 'hot-belly': [0, 0.77, 0.21], 'hot-palms': [0, 0.72, 0.31],
       books: one.books!, money: one.money!, child: one.child!, home: one.home!, work: one.work!,
       window: [WALL, MID, END], tray: [TRAY[0], TRAY[1] + 0.06, TRAY[2]], phone: [-0.8, TRAY[1] + 0.02, TRAY[2] + 0.12], lap: [0, 0.62, 0.28], door: [LEFT, 1.1, 0],
     },
     update(t, dt, moving, stretch, _s, still) {
       const want = 1 - stretch; gap = still ? want : THREE.MathUtils.damp(gap, want, 2, dt);
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
-      const hz = THREE.MathUtils.lerp(SHUT[0], OPEN[0], gap), hy = THREE.MathUtils.lerp(SHUT[1], OPEN[1], gap), on = 1 - 0.85 * u.uDim.value, lit = (0.25 + 0.75 * gap) * on, z = END - hz + 0.02;
+      const hz = THREE.MathUtils.lerp(SHUT[0], OPEN[0], gap), hy = THREE.MathUtils.lerp(SHUT[1], OPEN[1], gap), on = 1 - 0.85 * u.uDim.value, lit = (0.25 + 0.75 * gap) * on, z = END - hz + 0.02, hot = smooth(0.5, 0.95, stretch); // the tea cools while they talk
       hole.uHole.value.set(z, MID, hz, hy);
       jamb.position.set(WALL, MID, z - hz - 0.018); jamb.scale.y = hy * 2 + 0.08;
       sills.forEach((q, i) => { q.position.set(WALL, MID + (i ? 1 : -1) * (hy + 0.018), z - 0.008); q.scale.z = hz * 2 + 0.05; });
@@ -191,7 +191,7 @@ export const kone: PlaceMaker = ({ high, u }) => {
       pools.forEach((q, i) => { q.position.set(WALL + (i ? -1 : 1) * (0.42 + 0.1 * gap), 0.012, z + 0.25); q.scale.set(0.5 + 0.7 * gap, 1, 0.3 + 0.9 * gap); q.material.opacity = 0.4 * gap * on; });
       bloom.position.set(WALL, MID, z); bloom.scale.setScalar(0.3 + 1.1 * gap); bloom.material.opacity = 0.32 * lit;
       motes.forEach((q, i) => { const d = q.userData as { p: number; y: number; z: number; w: number }, c = (d.p + (moving ? t : 3) * 0.035) % 1, x = (i % 2 ? c : 1 - c) * 2 - 1; q.position.set(WALL + x * 0.95, MID + d.y * 1.6 * hy - 0.12 * Math.abs(x) + 0.02 * Math.sin(t * 0.7 + d.w), z + d.z * 1.7 * hz); q.scale.setScalar(0.014 + 0.012 * (d.w / 6)); q.material.opacity = 0.8 * gap * on * (1 - x * x); });
-      steam.forEach((q, i) => { const c = (t * 0.2 + i / 4) % 1; q.position.set(TRAY[0] - 0.09 + (i % 2) * 0.06 + 0.012 * Math.sin(t + i * 2), TRAY[1] + 0.08 + c * 0.2, TRAY[2] - 0.03); q.scale.setScalar(0.04 + 0.07 * c); q.material.opacity = 0.26 * Math.sin(Math.PI * c) * on; });
+      steam.forEach((q, i) => { const c = (t * 0.2 + i / 4) % 1; q.position.set(TRAY[0] - 0.09 + (i % 2) * 0.06 + 0.012 * Math.sin(t + i * 2), TRAY[1] + 0.08 + c * 0.2, TRAY[2] - 0.03); q.scale.setScalar(0.04 + 0.07 * c); q.material.opacity = 0.26 * Math.sin(Math.PI * c) * on * hot; });
     },
   };
 };

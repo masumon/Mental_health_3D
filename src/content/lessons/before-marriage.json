@@ -1726,17 +1726,17 @@
    "segments": [
     {
      "id": "bm-young-1",
-     "text": "তুলি স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।",
+     "text": "মিম স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।",
      "start": 0,
-     "end": 4.8,
+     "end": 4.7,
      "evidence": [],
      "audio": null
     },
     {
      "id": "bm-young-2",
      "text": "মেয়ের ১৮ আর ছেলের ২১ বছরের আগে বিয়ে আইনে নিষেধ।",
-     "start": 4.8,
-     "end": 10.4,
+     "start": 4.7,
+     "end": 10.3,
      "evidence": [
       "bd-child-marriage-2017"
      ],
@@ -1748,8 +1748,8 @@
     {
      "id": "bm-young-3",
      "text": "এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।",
-     "start": 10.4,
-     "end": 16.1,
+     "start": 10.3,
+     "end": 16,
      "evidence": [
       "unicef-bd-child-marriage",
       "burgess-2022"
@@ -1759,8 +1759,8 @@
     {
      "id": "bm-young-4",
      "text": "আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।",
-     "start": 16.1,
-     "end": 21.8,
+     "start": 16,
+     "end": 21.7,
      "evidence": [
       "bd-child-marriage-2017"
      ],
@@ -1772,8 +1772,8 @@
     {
      "id": "bm-young-5",
      "text": "এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।",
-     "start": 21.8,
-     "end": 29.4,
+     "start": 21.7,
+     "end": 29.3,
      "evidence": [
       "bd-child-marriage-2017",
       "bd-1098",
@@ -1787,7 +1787,7 @@
     }
    ],
    "note": "ছোট কারও বিয়ের কথা উঠলে কাজটা তাকে তৈরি করা নয়, থামানো।",
-   "duration": 29.4
+   "duration": 29.3
   },
   {
    "id": "bm-help",
@@ -1870,23 +1870,41 @@
     },
     {
      "id": "bm-help-3",
-     "text": "আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।",
+     "text": "মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
      "start": 11.5,
-     "end": 17.5,
+     "end": 19.3,
      "evidence": [
-      "nhs-suicidal-thoughts"
+      "nhs-gad"
      ],
      "cue": {
-      "view": "pair",
-      "overlay": "alone"
+      "view": "wide"
      },
      "audio": null
     },
     {
      "id": "bm-help-4",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 19.3,
+     "end": 25.4,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone",
+      "stage": {
+       "poses": {
+        "near": "offerRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-help-5",
      "text": "কেউ জোর করে বিয়ে দিতে চাইলে ১০৯। এখনই বিপদ হলে ৯৯৯।",
-     "start": 17.5,
-     "end": 23.3,
+     "start": 25.4,
+     "end": 31.2,
      "evidence": [
       "bd-109",
       "bd-999",
@@ -1904,7 +1922,7 @@
      "audio": null
     }
    ],
-   "duration": 23.3
+   "duration": 31.2
   },
   {
    "id": "bm-close",
@@ -2098,7 +2116,7 @@
   },
   {
    "text": "জোর করলে ১০৯, বিপদে ৯৯৯।",
-   "still": "bm-help-4"
+   "still": "bm-help-5"
   }
  ],
  "sensitive": true,
@@ -2125,5 +2143,5 @@
    "note": "তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 231.7
+ "duration": 239.5
 }

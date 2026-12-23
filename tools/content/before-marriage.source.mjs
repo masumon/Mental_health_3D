@@ -149,7 +149,7 @@ export default {
       id: 'bm-young', title: 'বয়স হয়নি যার', beat: 'prepare', lens: 'outside', setting: 'rural',
       state: start('kone', 'porch', { ...porch }),
       segments: [
-        { text: 'তুলি স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।', ev: [] },
+        { text: 'মিম স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।', ev: [] },
         { text: 'মেয়ের ১৮ আর ছেলের ২১ বছরের আগে বিয়ে আইনে নিষেধ।', ev: ['bd-child-marriage-2017'], cue: { view: 'girl' } },
         { text: 'এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।', ev: ['unicef-bd-child-marriage', 'burgess-2022'] },
         { text: 'আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।', ev: ['bd-child-marriage-2017'], cue: { view: 'porch' } },
@@ -163,7 +163,8 @@ export default {
       segments: [
         { text: 'ভয়ে দিনের পর দিন ঘুম বা খাওয়া বন্ধ থাকলে ডাক্তার দেখান।', ev: ['nhs-stress', 'nhs-gad'] },
         { text: 'হঠাৎ বুক ধড়ফড়, দম আটকে আসে? এর চিকিৎসা আছে।', ev: ['nhs-panic-disorder'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
+        { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-gad'], cue: { view: 'wide' } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { poses: { near: 'offerRight' } } } },
         { text: 'কেউ জোর করে বিয়ে দিতে চাইলে ১০৯। এখনই বিপদ হলে ৯৯৯।', ev: ['bd-109', 'bd-999', 'gov-forced-marriage'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
     },
@@ -190,7 +191,7 @@ export default {
     { text: 'দুই ঘরে একই ভেজা হাত।', still: 'bm-onset-4' },
     { text: 'আগে পাঁচটা কথা।', still: 'bm-talk-3' },
     { text: 'সময় চাওয়া যায়, না-ও বলা যায়।', still: 'bm-mind-3' },
-    { text: 'জোর করলে ১০৯, বিপদে ৯৯৯।', still: 'bm-help-4' },
+    { text: 'জোর করলে ১০৯, বিপদে ৯৯৯।', still: 'bm-help-5' },
   ],
   sensitive: true,
   safetyNotes: [

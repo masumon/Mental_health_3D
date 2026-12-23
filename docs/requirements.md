@@ -26,13 +26,14 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 43.10 | All code finished and pushed; for whatever is not, written steps to finish it | [how to finish](how-to-finish.md) |
 | 43.11 | The agents think as the product's owner and share out the work. Money, accounts, terms and public release stay with the owner | [AGENTS.md](../AGENTS.md) |
 
-## Added after it (44 to 46)
+## Added after it (44 to 47)
 
 | # | Asked | State | Where it is answered |
 |---|---|---|---|
 | 44 | Write code only; run nothing here. The owner runs, tests and fixes on their own PC. Fast, a clear structure, results of the research turned into code, and nothing said so far left out | done, and kept to | `npm run check`, [not-tested](not-tested.md), [architecture](architecture.md), this list |
-| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | open | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt and fatherhood in T25 to T27 and T10 |
+| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | open | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt, going abroad and new fatherhood in T11, temper in T27 |
 | 46 | It is also for people who have no problem themselves: to understand, to notice someone near them, and to know the way out | part | rule 10 in [AGENTS.md](../AGENTS.md), checked in [the owner's points](review/five-points.md#the-owners-points) |
+| 47 | Separate instruction pages, so that the agent on the owner's PC knows the vision, how the finished app must look, and how to draw the right pictures and 3D; the design (UI, UX, accessibility, colour, type, shape) for everyone: not technical, unable to read, educated, child, middle-aged, old | part | branch `docs/vision-and-look` (vision, final result, visual direction, look of each scene, ordered work list) and branch `design/ui-ux` (design and accessibility guide) |
 
 ## Goal (42)
 

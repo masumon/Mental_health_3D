@@ -1326,6 +1326,143 @@
    "limits": "যুক্তরাজ্যের তথ্যপাতা; OCD নিয়ে নয়"
   },
   {
+   "id": "nhs-ptsd",
+   "org": "NHS",
+   "title": "Post-traumatic stress disorder (PTSD): overview",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/overview/",
+   "supports": "ফ্ল্যাশব্যাক, দুঃস্বপ্ন, মনে করিয়ে দেওয়া জিনিস এড়ানো, সারাক্ষণ বিপদ খোঁজা, খিটখিটে মেজাজ, ঘুমের কষ্ট; লক্ষণ থাকলে ডাক্তার দেখানো; বেশির ভাগের কষ্ট কমে, কারও বেশি সময় লাগে",
+   "limits": "যুক্তরাজ্যের মানুষের জন্য লেখা; পাতায় কত সপ্তাহ অপেক্ষা, তা বলা নেই",
+   "reviewed": "2026-04-08"
+  },
+  {
+   "id": "nhs111w-ptsd",
+   "org": "NHS 111 Wales",
+   "title": "Post-traumatic stress disorder (PTSD)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/Encyclopaedia/p/article/posttraumaticstressdisorder(ptsd)",
+   "supports": "প্রায় ৪ সপ্তাহ পরও কষ্ট থাকলে ডাক্তার; স্মৃতি ফেরার সময় ঘাম বা কাঁপুনি; মনোযোগে কষ্ট; হিপোক্যাম্পাস স্মৃতি গুছাতে না পারার ধারণা; অনেক বছর পরেও চিকিৎসায় কাজ হতে পারে",
+   "limits": "যুক্তরাজ্যের পরামর্শ; মস্তিষ্কের অংশটুকু ধারণা হিসেবে বলা",
+   "reviewed": "2025-01-08"
+  },
+  {
+   "id": "who-ptsd",
+   "org": "WHO",
+   "title": "Post-traumatic stress disorder: fact sheet",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/post-traumatic-stress-disorder",
+   "supports": "না চাইতেই ফিরে আসা স্মৃতি, এড়িয়ে চলা, বিপদ না থাকলেও বিপদের বোধ, চমকে ওঠা; জীবনে কখনো হয়েছে আনুমানিক ৩.৯% মানুষের; এক বছরে সর্বোচ্চ ৪০% ভালো হন; কথার চিকিৎসা প্রথম পছন্দ; রোজকার কাজ ধরে রাখা, মদ ও নেশা কমানো; তৈরি হলে তবেই বলা",
+   "limits": "সারা দুনিয়ার গড়; বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "mind-ptsd-friends",
+   "org": "Mind",
+   "title": "PTSD and complex PTSD: for friends and family",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd-and-complex-ptsd/for-friends-and-family/",
+   "supports": "ফ্ল্যাশব্যাকের সময় শান্ত থাকা, আস্তে জানানো, হঠাৎ না নড়া, ধীরে শ্বাস, কাছের জিনিসের বর্ণনা; খুঁটিয়ে বলতে জোর না করা",
+   "limits": "যুক্তরাজ্যের একটি সেবা সংস্থার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "mind-ptsd-self",
+   "org": "Mind",
+   "title": "PTSD and complex PTSD: self-care",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd-and-complex-ptsd/self-care/",
+   "supports": "নিজেকে বলা যে সেই সময়টা পার হয়েছে; কোনো জিনিস ছোঁয়া বা দেখা; চারপাশের জিনিসের নাম বলা; শব্দ বা জায়গা মনে করিয়ে দিতে পারে",
+   "limits": "যুক্তরাজ্যের একটি সেবা সংস্থার পরামর্শ; সবার কাজে লাগে না"
+  },
+  {
+   "id": "nice-ptsd",
+   "org": "NICE",
+   "title": "Post-traumatic stress disorder (NG116): recommendations",
+   "year": "2018",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/ng116/chapter/Recommendations",
+   "supports": "এক মাসের বেশি হলে বড়দের জন্য ট্রমা-কেন্দ্রিক কথার চিকিৎসা, সাধারণত ৮ থেকে ১২ বার",
+   "limits": "যুক্তরাজ্যের চিকিৎসকদের জন্য; বাংলাদেশে কোথায় পাওয়া যায়, তা বলে না"
+  },
+  {
+   "id": "brewin-2018",
+   "org": "Brewin CR. Curr Psychiatry Rep 20(10):87",
+   "title": "Memory and Forgetting",
+   "year": "2018",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132786",
+   "supports": "না চাইতেই ফেরা স্মৃতি এখনই ঘটছে বলে মনে হয়; টুকরো টুকরো, সময়-জায়গার সঙ্গে দুর্বল জোড়া; অ্যামিগডালা বিপদের সাড়া সাজায়; হিপোক্যাম্পাসের কাজ দুর্বল হওয়ার ধারণা",
+   "limits": "পর্যালোচনা; ব্যাখ্যাগুলো নিয়ে গবেষণা চলছে"
+  },
+  {
+   "id": "nhsw-menopause",
+   "org": "NHS 111 Wales",
+   "title": "Menopause and perimenopause",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/Encyclopaedia/m/article/menopauseandperimenopause",
+   "reviewed": "2026-09-23",
+   "supports": "সাধারণত ৪৫ থেকে ৫৫ বছরে, হরমোন কমে; টানা ১২ মাস মাসিক না হওয়া; গরমের ঝলক (হঠাৎ গরম বা ঠান্ডা), রাতের ঘাম, ঘুমের কষ্ট, মন খারাপ, মেজাজ বদল, ভুলে যাওয়া, ধড়ফড়; হালকা কাপড়, ঠান্ডা থাকা, ব্যায়াম, চা ও ঝাল কমানো; ৪৫-এর আগে হলে বা ধড়ফড়ে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের চিকিৎসার ধাপ আলাদা হতে পারে"
+  },
+  {
+   "id": "who-menopause",
+   "org": "WHO",
+   "title": "Menopause",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/menopause",
+   "reviewed": "2024-10-16",
+   "supports": "রোগ নয়, বয়সের স্বাভাবিক অংশ; বেশির ভাগের ৪৫ থেকে ৫৫ বছরে; লক্ষণ একেক জনের একেক রকম, কারও প্রায় নেই; পরিবার ও সমাজ অভিজ্ঞতাকে বদলায়; হরমোনের ও হরমোন ছাড়া উপায় আছে, স্বাস্থ্যকর্মীর সঙ্গে কথা বলে",
+   "limits": "সারা বিশ্বের সাধারণ তথ্যপাতা"
+  },
+  {
+   "id": "nhs-postmeno-bleeding",
+   "org": "NHS",
+   "title": "Postmenopausal bleeding",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+   "reviewed": "2026-09-24",
+   "supports": "মাসিক বন্ধের পর রক্ত গেলে, অল্প বা একবার হলেও, ডাক্তার; বেশির ভাগ কারণ ক্যানসার নয়, তবু পরীক্ষা দরকার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "openstax-heat",
+   "org": "OpenStax",
+   "title": "Anatomy and Physiology 2e, 24.6 Energy and Heat Balance",
+   "year": "2022",
+   "kind": "textbook",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance",
+   "supports": "হাইপোথ্যালামাস শরীরের তাপ ঠিক রাখে; গরমে ত্বকে রক্ত ও ঘাম বাড়ায়, ঠান্ডায় কাঁপুনি আনে",
+   "limits": "সাধারণ পাঠ্যবই; মাসিক বন্ধের গরমের ঝলক নিয়ে কিছু বলে না"
+  },
+  {
+   "id": "nhs-loneliness",
+   "org": "NHS",
+   "title": "Get help with loneliness",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/feeling-lonely/",
+   "reviewed": "2026-07-22",
+   "supports": "একা লাগা প্রায় সবারই কখনো হয়; বড় বদলের পর হতে পারে; কথা বলা, ভালো লাগার দলে যাওয়া, ফোনে যোগাযোগ রাখা; দুই সপ্তাহের বেশি মন খারাপে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; সন্তান দূরে যাওয়ার কথা আলাদা করে নেই"
+  },
+  {
+   "id": "nhs-depression",
+   "org": "NHS",
+   "title": "Depression in adults: overview",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/overview/",
+   "reviewed": "2023-07-05",
+   "supports": "কয়েক দিন নয়, সপ্তাহ বা মাস ধরে মন খারাপ; এটা দুর্বলতার চিহ্ন নয়; দেরি না করে ডাক্তার; কথা বলে চিকিৎসা, জীবনযাপনের বদল, ওষুধ",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
    "id": "nhs-postnatal-depression",
    "org": "NHS",
    "title": "Postnatal depression",
