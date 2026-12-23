@@ -1,0 +1,1979 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "men",
+ "version": "0.1.0",
+ "title": "পুরুষের চাপ",
+ "subtitle": "\"কিছু হয়নি\"",
+ "audience": "যে পুরুষ সব একা বয়ে চলেছেন, আর যাঁরা তাঁকে শুধু চুপ বা রাগী দেখেন",
+ "ages": [
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে চাকরি না হওয়া, দেনা, প্রবাস, নতুন বাবা হওয়া আর বাঁচতে ইচ্ছে না করার কথা আছে। চারজনই বানানো চরিত্র।",
+ "objectives": [
+  "পুরুষের মন খারাপ কেন রাগ বা চুপ থাকার মতো দেখায়",
+  "ভার নামানোর চারটা ছোট কাজ",
+  "কখন ডাক্তার, আর কখন আজই কাউকে বলা"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "mn-onset",
+   "title": "রিফাতের ফোন",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "poses": {
+      "hero": "write"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-onset-1",
+     "text": "রাত। চাকরির পরীক্ষার ফল বেরিয়েছে।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-onset-2",
+     "text": "রিফাতের নাম নেই। এবারও না।",
+     "start": 4.2,
+     "end": 7.7,
+     "evidence": [],
+     "cue": {
+      "view": "desk",
+      "stage": {
+       "poses": {
+        "hero": "phone"
+       },
+       "mood": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-onset-3",
+     "text": "কী রে বাবা, গলাটা এমন কেন?",
+     "start": 7.7,
+     "end": 11.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "call"
+       }
+      }
+     },
+     "voice": "other",
+     "audio": null
+    },
+    {
+     "id": "mn-onset-4",
+     "text": "না মা। কিছু হয়নি।",
+     "start": 11.2,
+     "end": 14.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.3
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "mn-onset-5",
+     "text": "মাকে কী বলব? আর কত বার?",
+     "start": 14.2,
+     "end": 17.4,
+     "evidence": [],
+     "cue": {
+      "view": "chest",
+      "physiology": {
+       "heartRate": 84,
+       "breathRate": 16,
+       "breathDepth": 0.4,
+       "tension": 0.4
+      },
+      "stage": {
+       "poses": {
+        "hero": "blank"
+       },
+       "thoughts": [
+        "এবারও না",
+        "বয়স যাচ্ছে"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "duration": 17.4
+  },
+  {
+   "id": "mn-abroad",
+   "title": "মিজানের ভিডিও কল",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bidesh",
+     "poses": {
+      "hero": "gaze"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-abroad-1",
+     "text": "হাজার মাইল দূরে মিজান। ঘরভরা মানুষ, তবু একা।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-abroad-2",
+     "text": "আব্বু, তুমি কবে আসবা?",
+     "start": 5.1,
+     "end": 8.1,
+     "evidence": [],
+     "cue": {
+      "view": "call",
+      "stage": {
+       "glow": [
+        "phone"
+       ]
+      }
+     },
+     "voice": "other",
+     "audio": null
+    },
+    {
+     "id": "mn-abroad-3",
+     "text": "খুব তাড়াতাড়ি, মা। আমি ভালো আছি। কিছু হয়নি।",
+     "start": 8.1,
+     "end": 13.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": []
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "mn-abroad-4",
+     "text": "ফোন কাটল। ঘরটা চুপ হয়ে গেল।",
+     "start": 13.3,
+     "end": 16.9,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "physiology": {
+       "heartRate": 84,
+       "breathRate": 16,
+       "breathDepth": 0.4,
+       "tension": 0.4
+      },
+      "stage": {
+       "poses": {
+        "hero": "ground"
+       },
+       "stretch": 0.7,
+       "mood": 0.35
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-abroad-5",
+     "text": "বিদেশে টাকা আসে। মনের ভার কমে, এমন নয়। মতলবের এক গবেষণাও তাই বলে।",
+     "start": 16.9,
+     "end": 24,
+     "evidence": [
+      "kuhn-2020"
+     ],
+     "cue": {
+      "view": "picture",
+      "stage": {
+       "glow": [
+        "picture"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "গবেষণাটা এক এলাকার। বিদেশে গেলেই মন খারাপ হয়, এমন প্রমাণ এটা দেয় না।",
+   "duration": 24
+  },
+  {
+   "id": "mn-sack",
+   "title": "কাঁধে একটা বস্তা",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 16,
+     "breathDepth": 0.4,
+     "tension": 0.4
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bojha",
+     "stretch": 0.15,
+     "poses": {
+      "hero": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-sack-1",
+     "text": "জাহাঙ্গীরের দোকান আছে। কিস্তির বইও আছে।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-sack-2",
+     "text": "প্রতিটা \"কিছু হয়নি\" একটা বস্তায় জমে। আর কেউ দেখে না।",
+     "start": 4.6,
+     "end": 10.6,
+     "evidence": [],
+     "cue": {
+      "view": "sack",
+      "stage": {
+       "stretch": 0.5,
+       "glow": [
+        "sack"
+       ],
+       "thoughts": [
+        "কিছু হয়নি"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-sack-3",
+     "text": "চোয়াল শক্ত হয়ে থাকে।",
+     "start": 10.6,
+     "end": 13.7,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "jaw",
+      "stage": {
+       "glow": [
+        "hot-jaw"
+       ],
+       "thoughts": [],
+       "stretch": 0.65
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-sack-4",
+     "text": "বুকে চাপ। রাতে ঘুম ভেঙে যায়।",
+     "start": 13.7,
+     "end": 17.4,
+     "evidence": [
+      "nhs-stress",
+      "nimh-men"
+     ],
+     "cue": {
+      "view": "chest",
+      "stage": {
+       "glow": [
+        "hot-chest"
+       ],
+       "stretch": 0.8
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-sack-5",
+     "text": "আমি থামলে সংসার থামবে।",
+     "start": 17.4,
+     "end": 20.5,
+     "evidence": [],
+     "cue": {
+      "view": "behind",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "lost"
+       },
+       "stretch": 1,
+       "mood": 0.35,
+       "thoughts": [
+        "কিস্তি",
+        "ভাড়া",
+        "স্কুলের বেতন"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার \"কিছু হয়নি\"-র ভেতরে কী আছে?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "টাকা আর দেনা",
+      "cue": {
+       "view": "hero",
+       "stage": {
+        "stretch": 0.8,
+        "thoughts": [
+         "কিস্তি"
+        ]
+       }
+      },
+      "reply": "টাকার টানাটানি আর মন খারাপ একসঙ্গে চলে। এটা আপনার দুর্বলতা নয়।",
+      "evidence": [
+       "james-hawkins-2018",
+       "nhs-money"
+      ]
+     },
+     {
+      "text": "কাজ নেই, বা ফল আসছে না",
+      "cue": {
+       "view": "hero",
+       "stage": {
+        "stretch": 0.8,
+        "thoughts": [
+         "কাজ"
+        ]
+       }
+      },
+      "reply": "ফল একটা পরীক্ষার। আপনার পুরো দাম নয়। একজনকে আজ বলুন।",
+      "evidence": [
+       "nhs-low-mood"
+      ]
+     },
+     {
+      "text": "রাগ হয়, পরে খারাপ লাগে",
+      "cue": {
+       "view": "jaw",
+       "stage": {
+        "stretch": 0.8,
+        "glow": [
+         "hot-jaw"
+        ]
+       }
+      },
+      "reply": "মনের কষ্ট পুরুষের বেলায় রাগ বা খিটখিটে মেজাজ হয়েও আসে।",
+      "evidence": [
+       "nimh-men"
+      ]
+     },
+     {
+      "text": "বুকে হঠাৎ জোর চাপ",
+      "cue": {
+       "view": "chest",
+       "overlay": "emergency",
+       "stage": {
+        "stretch": 0.8,
+        "glow": [
+         "hot-chest"
+        ]
+       }
+      },
+      "reply": "বুকে নতুন চাপ বা ব্যথাকে শুধু টেনশন ধরবেন না। এখনই ৯৯৯।",
+      "evidence": [
+       "nhs-heart-attack",
+       "bd-999"
+      ]
+     }
+    ]
+   },
+   "duration": 20.5
+  },
+  {
+   "id": "mn-father",
+   "title": "রাত তিনটা, নতুন বাবা",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 16,
+     "breathDepth": 0.4,
+     "tension": 0.4
+    },
+    "cut": 0,
+    "stage": {
+     "place": "nishi",
+     "stretch": 0.2,
+     "poses": {
+      "hero": "awake",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-father-1",
+     "text": "কামালের ছেলের বয়স এক মাস। রাত তিনটায় ঘরের ভেতর কান্না।",
+     "start": 0,
+     "end": 6.2,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-father-2",
+     "text": "একটু ধরবে ওকে?",
+     "start": 6.2,
+     "end": 9.2,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "mn-father-3",
+     "text": "সকালে আমার কাজ আছে!",
+     "start": 9.2,
+     "end": 12.2,
+     "evidence": [],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "poses": {
+        "hero": "startle"
+       },
+       "stretch": 0.4
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "mn-father-4",
+     "text": "নাসরিন শুধু রাগটা দেখলেন। তারপর কামাল চুপ।",
+     "start": 12.2,
+     "end": 17.1,
+     "evidence": [
+      "wahid-2021"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "ground",
+        "near": "tired"
+       },
+       "mood": 0.25
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-father-5",
+     "text": "আমি কি ভালো বাবা হতে পারব না?",
+     "start": 17.1,
+     "end": 20.8,
+     "evidence": [
+      "mind-partners"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "পারছি না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "mn-father-6",
+     "text": "সন্তান হওয়ার পর বাবারও মন ভেঙে আসতে পারে। ঘুম কম, খরচ বেশি, দায়িত্ব নতুন।",
+     "start": 20.8,
+     "end": 28.7,
+     "evidence": [
+      "mind-partners"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 28.7
+  },
+  {
+   "id": "mn-brain",
+   "title": "সতর্কতা কমতে চায় না",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "hero",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bojha",
+     "stretch": 0.9,
+     "poses": {
+      "hero": "lost"
+     },
+     "glow": [
+      "hot-chest"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-brain-1",
+     "text": "বিপদ দেখলে শরীর তৈরি হয়। বুক দ্রুত চলে, পেশি শক্ত হয়।",
+     "start": 0,
+     "end": 6.1,
+     "evidence": [
+      "openstax-ans"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "solid",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": [],
+       "stretch": 0
+      },
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "paths": [
+       "sympathetic"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-brain-2",
+     "text": "এই সংকেত মস্তিষ্ক থেকে আসে।",
+     "start": 6.1,
+     "end": 9.7,
+     "evidence": [
+      "openstax-ans",
+      "ninds-brain"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0
+      },
+      "cut": 1,
+      "highlight": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-brain-3",
+     "text": "দেনা বা বেকারত্ব এক দিনে যায় না। তাই সতর্ক থাকাটাও থেকে যায়।",
+     "start": 9.7,
+     "end": 16.4,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "brain",
+      "highlight": [
+       "amygdala",
+       "prefrontal"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-brain-4",
+     "text": "দীর্ঘদিনের চাপে মাথা ধরে, ঘুম আর খিদে বদলায়, মেজাজ চড়ে।",
+     "start": 16.4,
+     "end": 22.7,
+     "evidence": [
+      "apa-stress",
+      "nimh-men"
+     ],
+     "cue": {
+      "view": "network",
+      "highlight": [
+       "cingulate",
+       "prefrontal"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-brain-5",
+     "text": "এটা খারাপ মানুষ হওয়া নয়। এটা অনেক দিনের বোঝা।",
+     "start": 22.7,
+     "end": 28.1,
+     "evidence": [
+      "rcpsych-depression"
+     ],
+     "cue": {
+      "view": "sack",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.9,
+       "poses": {
+        "hero": "standing"
+       },
+       "glow": [
+        "sack"
+       ]
+      },
+      "physiology": {
+       "heartRate": 84,
+       "breathRate": 16,
+       "breathDepth": 0.4,
+       "tension": 0.4
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "ছবিটা সরল করা। রাগ বা মন খারাপ মস্তিষ্কের একটা অংশের কাজ নয়।",
+   "duration": 28.1
+  },
+  {
+   "id": "mn-belief",
+   "title": "পুরুষ মানুষ কাঁদে না",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tong",
+     "away": [
+      "beside"
+     ],
+     "poses": {
+      "hero": "tired",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-belief-1",
+     "text": "মন খারাপ? পুরুষ মানুষের আবার মন খারাপ কী!",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "cue": {
+      "view": "tea"
+     },
+     "voice": "other",
+     "who": "seller",
+     "audio": null
+    },
+    {
+     "id": "mn-belief-2",
+     "text": "সবাই হাসল। জাহাঙ্গীরও হাসলেন।",
+     "start": 4.8,
+     "end": 8.5,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "shrug"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-belief-3",
+     "text": "হাসিটা মুখেই থাকল।",
+     "start": 8.5,
+     "end": 11.5,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tired"
+       },
+       "mood": 0.25
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-belief-4",
+     "text": "পুরুষকেই কর্তা থাকতে হবে, এই ধারণা আর মন খারাপ একসঙ্গে দেখা গেছে। বাংলাদেশের গবেষণাতেই।",
+     "start": 11.5,
+     "end": 20.5,
+     "evidence": [
+      "james-hawkins-2018"
+     ],
+     "cue": {
+      "view": "land"
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-belief-5",
+     "text": "কাঁদলে দায়িত্ব কমে না। একা বইলেও ভার কমে না।",
+     "start": 20.5,
+     "end": 25.7,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "গবেষণাটা দুই এলাকার বিবাহিত পুরুষদের নিয়ে, ২০১১ সালের। কোনটা কারণ, কোনটা ফল, তা এতে বোঝা যায় না।",
+   "duration": 25.7
+  },
+  {
+   "id": "mn-friend",
+   "title": "কেমন আছিস? সত্যি বল",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 16,
+     "breathDepth": 0.4,
+     "tension": 0.4
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ghat",
+     "stretch": 1,
+     "mood": 0.25,
+     "poses": {
+      "hero": "tired",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-friend-1",
+     "text": "সেলিম পাশে এসে বসলেন। কিছুক্ষণ কিছু বললেন না।",
+     "start": 0,
+     "end": 5.2,
+     "evidence": [
+      "rcpsych-depression"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-friend-2",
+     "text": "কেমন আছিস, এটা ভদ্রতার জন্য জিজ্ঞেস করছি না। বল।",
+     "start": 5.2,
+     "end": 10.7,
+     "evidence": [
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "mn-friend-3",
+     "text": "ভালো নেই রে।",
+     "start": 10.7,
+     "end": 13.7,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "mn-friend-4",
+     "text": "তিনটা শব্দ। বস্তাটা মাটিতে নামল।",
+     "start": 13.7,
+     "end": 17.7,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8,
+      "stage": {
+       "stretch": 0.2,
+       "mood": 0.05,
+       "glow": [
+        "sack"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-friend-5",
+     "text": "সমস্যা একই আছে। এখন সেটা দুজনের সামনে।",
+     "start": 17.7,
+     "end": 22.3,
+     "evidence": [
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "বন্ধু বলল, \"ভালো নেই রে।\" আপনি কী বলবেন?",
+    "options": [
+     {
+      "text": "আরে, পুরুষ মানুষ! শক্ত হ।",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 1,
+        "poses": {
+         "hero": "ground"
+        }
+       }
+      },
+      "reply": "বস্তা আবার কাঁধে উঠল। সে হয়তো আর বলবে না।",
+      "evidence": [
+       "rcpsych-depression"
+      ]
+     },
+     {
+      "text": "বল। আমি শুনছি।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.1,
+        "poses": {
+         "hero": "toLeft",
+         "near": "listen"
+        }
+       }
+      },
+      "reply": "এটুকুই অনেক। উপদেশের আগে শোনা।",
+      "evidence": [
+       "rcpsych-depression",
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "আমার অবস্থা তোর চেয়েও খারাপ।",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.8,
+        "poses": {
+         "hero": "ground"
+        }
+       }
+      },
+      "reply": "কথাটা এখন তার থেকে সরে গেল। আগে তার পালা।",
+      "evidence": [
+       "rcpsych-depression"
+      ]
+     },
+     {
+      "text": "বাঁচতে ইচ্ছে করে তো? সোজা করে জিজ্ঞেস করলাম।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "overlay": "alone",
+       "stage": {
+        "stretch": 0.1,
+        "poses": {
+         "hero": "toLeft"
+        }
+       }
+      },
+      "reply": "সরাসরি জিজ্ঞেস করলে ঝুঁকি বাড়ে না। \"না\" বললে একা ছাড়বেন না।",
+      "evidence": [
+       "who-suicide"
+      ]
+     }
+    ]
+   },
+   "duration": 22.3
+  },
+  {
+   "id": "mn-steps",
+   "title": "বস্তাটা খুলি",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "touch",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ghat",
+     "stretch": 0.1,
+     "poses": {
+      "hero": "sit",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-steps-1",
+     "text": "বস্তা খুললে দেখা যায়, ভেতরে আলাদা আলাদা জিনিস।",
+     "start": 0,
+     "end": 5.4,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-steps-2",
+     "text": "দেনাগুলো কাগজে লিখুন। কার কাছে কত, কবে।",
+     "start": 5.4,
+     "end": 10,
+     "evidence": [
+      "nhs-money"
+     ],
+     "cue": {
+      "view": "cloth",
+      "stage": {
+       "glow": [
+        "khata"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-steps-3",
+     "text": "দিনে একবার হাঁটুন। ঘুমের একটা সময় রাখুন।",
+     "start": 10,
+     "end": 14.8,
+     "evidence": [
+      "nhs-money",
+      "nhs-low-mood"
+     ],
+     "cue": {
+      "view": "cloth",
+      "stage": {
+       "glow": [
+        "sandals"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-steps-4",
+     "text": "নেশায় কয়েক ঘণ্টা ভুলে থাকা যায়। পরে মন আরও ভারী হয়।",
+     "start": 14.8,
+     "end": 20.9,
+     "evidence": [
+      "rcpsych-depression"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-steps-5",
+     "text": "রাগটা ঘরে ঢালবেন না। বলুন, আজ আমার মন ভালো নেই।",
+     "start": 20.9,
+     "end": 26.3,
+     "evidence": [
+      "wahid-2021"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "বস্তা থেকে একটা একটা করে নামাই।",
+    "note": "এটা শুধু অভ্যাসগুলো দেখানো। দেনা বা কষ্ট মাপা নয়।",
+    "done": "বস্তা এখনো আছে। তবে হালকা, আর কাঁধে নেই।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "poses": {
+       "hero": "toLeft"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.9,
+     "mood": 0.35,
+     "pale": 0.4
+    },
+    "spots": [
+     {
+      "mark": "near",
+      "name": "বন্ধু",
+      "reply": "একজনকে সত্যিটা বলা হলো।",
+      "evidence": [
+       "nhs-helping-others",
+       "nhs-money"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "khata",
+      "name": "খাতা",
+      "reply": "দেনা এখন কাগজে, শুধু মাথায় নয়।",
+      "evidence": [
+       "nhs-money"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "sandals",
+      "name": "স্যান্ডেল",
+      "reply": "সকালে একটু হাঁটা, রাতে সময়ে ঘুম।",
+      "evidence": [
+       "nhs-money",
+       "nhs-low-mood"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "cups",
+      "name": "দুই কাপ চা",
+      "reply": "প্রতি শুক্রবার একই ঘাট, একই বন্ধু।",
+      "evidence": [
+       "nhs-low-mood"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 26.3
+  },
+  {
+   "id": "mn-doctor",
+   "title": "কথা বলাও চিকিৎসা",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "sit",
+      "near": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-doctor-1",
+     "text": "কদিন ধরে এমন?",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "mn-doctor-2",
+     "text": "দুই মাস।",
+     "start": 3,
+     "end": 6,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "mn-doctor-3",
+     "text": "দুই সপ্তাহের বেশি মন খারাপ, ঘুম বা কাজ আটকালে ডাক্তার দেখান।",
+     "start": 6,
+     "end": 12.6,
+     "evidence": [
+      "nhs-low-mood",
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-doctor-4",
+     "text": "এটা দুর্বলতা নয়। কথা বলে চিকিৎসা আছে, দরকার হলে ওষুধও।",
+     "start": 12.6,
+     "end": 18.7,
+     "evidence": [
+      "nhs-depression",
+      "rcpsych-depression"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "mn-doctor-5",
+     "text": "চুপ থাকলে কষ্ট লুকায়, কমে না। তাই দেরি নয়।",
+     "start": 18.7,
+     "end": 23.8,
+     "evidence": [
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-doctor-6",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 23.8,
+     "end": 29.9,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "overlay": "alone"
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-doctor-7",
+     "text": "মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
+     "start": 29.9,
+     "end": 37.7,
+     "evidence": [
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 37.7
+  },
+  {
+   "id": "mn-close",
+   "title": "মা, মনটা ভালো নেই",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 16,
+     "breathDepth": 0.4,
+     "tension": 0.4
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "mood": 0.15,
+     "poses": {
+      "hero": "call"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "mn-close-1",
+     "text": "মা, চাকরিটা এবারও হয়নি। মনটা ভালো নেই।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "mn-close-2",
+     "text": "রিফাত এই প্রথম সত্যিটা বলল।",
+     "start": 4.6,
+     "end": 8.2,
+     "evidence": [],
+     "cue": {
+      "view": "chest"
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-close-3",
+     "text": "বাড়ি আয় বাবা। ভাত রেঁধে রাখি।",
+     "start": 8.2,
+     "end": 12.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8,
+      "stage": {
+       "mood": 0
+      }
+     },
+     "voice": "other",
+     "audio": null
+    },
+    {
+     "id": "mn-close-4",
+     "text": "চাকরি আজও নেই। তবু বুকটা একটু হালকা।",
+     "start": 12.1,
+     "end": 16.5,
+     "evidence": [],
+     "cue": {
+      "view": "desk",
+      "stage": {
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "mn-close-5",
+     "text": "আপনার পাশের চুপ মানুষটাকে আজ একবার জিজ্ঞেস করুন। সত্যি কেমন আছ?",
+     "start": 16.5,
+     "end": 23.3,
+     "evidence": [
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "glow": [
+        "lamp"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.3
+  }
+ ],
+ "casting": {
+  "tong": {
+   "hero": "karim",
+   "near": "pahara"
+  },
+  "chamber": {
+   "hero": "karim",
+   "near": "pahara"
+  },
+  "nishi": {
+   "hero": "arif",
+   "near": "tania"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "বিষণ্নতা",
+   "en": "Depression",
+   "meaning": "সপ্তাহের পর সপ্তাহ মন খারাপ বা কিছুতে আগ্রহ না থাকা। এটা দুর্বলতা নয়।",
+   "evidence": [
+    "nhs-depression"
+   ]
+  },
+  {
+   "term": "খিটখিটে মেজাজ",
+   "en": "Irritability",
+   "meaning": "অল্প কথায় রাগ উঠে আসা। অনেক সময় এর নিচে মন খারাপ থাকে।",
+   "evidence": [
+    "nimh-men"
+   ]
+  },
+  {
+   "term": "চাপ",
+   "en": "Stress",
+   "meaning": "কঠিন কিছুর সামনে শরীর আর মনের তৈরি হয়ে ওঠা। অনেক দিন চললে ক্লান্ত করে।",
+   "evidence": [
+    "apa-stress"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "পুরুষের মনের কষ্ট বাইরে কেমন দেখাতে পারে?",
+   "options": [
+    "শুধু কান্না",
+    "রাগ, চুপ থাকা, ঘুম কম",
+    "কখনোই দেখা যায় না"
+   ],
+   "answer": 1,
+   "explain": "মন খারাপ সব সময় কান্না হয়ে আসে না। রাগ বা চুপ থাকা হয়েও আসে।",
+   "scene": "mn-father",
+   "evidence": [
+    "nimh-men"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "বন্ধু বলল, ভালো নেই। আগে কী?",
+   "options": [
+    "শক্ত হতে বলা",
+    "নিজের কষ্ট বলা",
+    "মন দিয়ে শোনা"
+   ],
+   "answer": 2,
+   "explain": "আগে শোনা। উপদেশ পরে, যদি সে চায়।",
+   "scene": "mn-friend",
+   "evidence": [
+    "rcpsych-depression"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "\"কিছু হয়নি\" অনেক সময় একটা ভারী বস্তা।",
+   "still": "mn-sack-2"
+  },
+  {
+   "text": "রাগের নিচে মন খারাপ থাকতে পারে।",
+   "still": "mn-father-4"
+  },
+  {
+   "text": "একজনকে সত্যিটা বলুন।",
+   "still": "mn-friend-4"
+  },
+  {
+   "text": "দুই সপ্তাহ পেরোলে ডাক্তার দেখান।",
+   "still": "mn-doctor-1"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "আত্মহত্যার কোনো উপায় বলা বা দেখানো হয়নি। দেনা বা বেকারত্বকে এর একমাত্র কারণ বলা হয়নি।",
+  "রাগকে বোঝানো হয়েছে, ঘরে রাগ ঢালাকে ঠিক বলা হয়নি।",
+  "বুকে হঠাৎ জোর চাপকে মনের চাপ বলে উড়িয়ে দেওয়া হয়নি, ৯৯৯ বলা আছে।",
+  "বস্তা একটা উপমা। কারও কষ্ট এখানে মাপা হয় না।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 254
+}

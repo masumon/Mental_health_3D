@@ -2610,6 +2610,58 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409542",
    "supports": "মন এক কাজ থেকে আরেক কাজে সরালে সময় ও ভুলের খরচ আছে; লক্ষ্য ধরে রাখতে মস্তিষ্কের নিয়ন্ত্রণ লাগে",
    "limits": "সাধারণ পর্যালোচনা; নতুন সংসার নিয়ে নয়"
+  },
+  {
+   "id": "nimh-men",
+   "org": "NIMH",
+   "title": "Men and Mental Health",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/topics/men-and-mental-health",
+   "reviewed": "2024-05-01",
+   "supports": "পুরুষের মনের কষ্ট রাগ, খিটখিটে মেজাজ, ঘুমের সমস্যা, মাথাব্যথা বা হজমের গোলমাল হয়েও আসতে পারে; পুরুষেরা চিকিৎসা কম নেন",
+   "limits": "যুক্তরাষ্ট্রের তথ্য; পাতায় শুধু পর্যালোচনার মাস (মে ২০২৪) দেওয়া"
+  },
+  {
+   "id": "nhs-money",
+   "org": "NHS",
+   "title": "Money worries and mental health",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/lifes-challenges/money-worries-mental-health/",
+   "supports": "টাকার চিন্তায় কাউকে বলা, নির্দিষ্ট সময়ে হিসাব লেখা, ঘুম ও দিনের রুটিন রাখা, বেশি মদ এড়ানো",
+   "limits": "যুক্তরাজ্যের জন্য লেখা; পাতায় পর্যালোচনার তারিখ নেই; বাংলাদেশের ঋণ বা কিস্তির নিয়ম এতে নেই"
+  },
+  {
+   "id": "mind-partners",
+   "org": "Mind",
+   "title": "Partners' mental health (postnatal depression and perinatal mental health)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/postnatal-depression-and-perinatal-mental-health/partners/",
+   "reviewed": "2024-04-01",
+   "supports": "সন্তান জন্মের সময়ে সঙ্গীরও মানসিক সমস্যা হতে পারে; বাড়তি দায়িত্ব, টাকার চাপ ও ঘুমের অভাব এতে যোগ হয়",
+   "limits": "যুক্তরাজ্যের তথ্য; পাতায় শুধু মাস (এপ্রিল ২০২৪) দেওয়া"
+  },
+  {
+   "id": "james-hawkins-2018",
+   "org": "James-Hawkins, Naved, Cheong ও Yount",
+   "title": "Multilevel Influences on Depressive Symptoms among Men in Bangladesh",
+   "year": "2018",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6456076/",
+   "supports": "বাংলাদেশের ১,৪৪৩ জন বিবাহিত পুরুষে (১৮ থেকে ৪৯) টাকার টানাটানি আর পুরুষ-কর্তৃত্বের ধারণার সঙ্গে বিষণ্নতার লক্ষণ বেশি",
+   "limits": "২০১১ সালের তথ্য, ঢাকার শহর ও মতলবের গ্রাম; এক সময়ের মাপ, তাই কারণ প্রমাণ হয় না; মাপার স্কেলের নির্ভরযোগ্যতা কম"
+  },
+  {
+   "id": "kuhn-2020",
+   "org": "Kuhn, Barham, Razzaque ও Turner",
+   "title": "Health and well-being of male international migrants and non-migrants in Bangladesh: A cross-sectional follow-up study",
+   "year": "2020",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7108692/",
+   "supports": "মতলবের প্রবাসী পুরুষদের বিষণ্নতার লক্ষণ গড়ের চেয়ে বেশি, নেতিবাচক অনুভূতিতে সবচেয়ে স্পষ্ট",
+   "limits": "শুধু মতলব; দেশে থাকা পুরুষদের সঙ্গে মোট পার্থক্য সামান্য (p=0.090); কিছু সাক্ষাৎকার ফোনে; এটা রোগ নির্ণয় নয়"
   }
  ]
 }

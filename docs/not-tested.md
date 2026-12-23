@@ -83,6 +83,7 @@ Then tell the coding agent:
 | 2026-12-23 | `old-age` | read only, not run | its browser suite `old-age`, sound, a phone; its still pictures; the yard now and fifty years ago, the five windows that shut and open |
 | 2026-12-23 | `coming-back` | read only, not run | its browser suite `coming-back`, sound, a phone; its still pictures; the bus stand and its touch targets |
 | 2026-12-23 | `first-year` (Tania's first year) | read only, not run | types, unit tests, build, its browser suite `first-year`, sound, a phone; its still pictures. Look at: the five names on the jars from the `touch` view, the shadow on the night wall beside the partition, the hands on the pots, Arif's two places (at the door and at the stove) never both showing. The line between the strain of a new home and abuse by a specialist |
+| 2026-12-23 | `men` | read only, not run | its browser suite `men`, sound, a phone; its still pictures; the sack that grows on his shoulder, the river steps and the shared room abroad |
 
 ## Look here first: `postpartum`
 
