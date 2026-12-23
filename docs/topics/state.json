@@ -29,7 +29,7 @@
   "T26": {"state": "building", "branch": "a story/ branch, by story builder 6"},
   "T27": {"state": "building", "branch": "a story/ branch, by story builder 5"},
   "T28": {"state": "done", "in_app": ["children-away"]},
-  "T29": {"state": "building", "branch": "`story/old-age`: code written, not run yet", "in_app": ["old-age"]},
+  "T29": {"state": "done", "in_app": ["old-age"]},
   "T30": {"state": "building", "branch": "a story/ branch, by story builder 4"},
   "T31": {"state": "done", "in_app": ["memory"]},
   "T32": {"state": "done", "in_app": ["nightmares"]},

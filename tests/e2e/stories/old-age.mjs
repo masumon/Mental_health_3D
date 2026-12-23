@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
   // Grandfather's yard: five windows shut one by one, and four small things touched open them again.
   const p = await lesson({ id: 'old-age', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
