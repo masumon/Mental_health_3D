@@ -59,6 +59,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | The field at tiffin (`epilepsy`), also a neurologist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Two chairs, 18+ (`marriage-health`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Wheel of four rooms, 18+ (`shame-cycle`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Faruk's room (`hurt-at-home`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

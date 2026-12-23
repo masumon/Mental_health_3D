@@ -201,6 +201,12 @@
       "taken": "জিনের আছর বা অমনোযোগ নয়",
       "still": "ep-fall-2",
       "evidence": ["who-epilepsy", "nidirect-epilepsy"]
+    },
+    "hurt-at-home": {
+      "sees": ["ফোন এলেই চমকে ওঠে", "আড্ডায় আর আসে না"],
+      "taken": "হাসির কথা নয়",
+      "still": "hm-mock-5",
+      "evidence": ["govuk-abuse", "mayo-men-abuse"]
     }
   }
 }

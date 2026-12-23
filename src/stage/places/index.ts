@@ -56,6 +56,7 @@ import { sondhya } from './sondhya';
 import { stall } from './stall';
 import { tiffin } from './tiffin';
 import { tong } from './stall';
+import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
 import type { PlaceId } from './ids';
@@ -123,4 +124,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   tiffin,
   mukho,
   chokro,
+  tul,
 };

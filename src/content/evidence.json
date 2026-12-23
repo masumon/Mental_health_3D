@@ -4617,6 +4617,66 @@
    "url": "https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion",
    "supports": "টাকা বা আরও ছবি না দেওয়া; প্রমাণ রাখা, তারপর যোগাযোগ বন্ধ; বিশ্বস্ত কাউকে বলা; নিজের দেশের পুলিশকে জানানো; দোষ ভুক্তভোগীর নয়",
    "limits": "অস্ট্রেলিয়ার সরকারি পাতা; অ্যাকাউন্ট মুছতে মানা করা হয়েছে"
+  },
+  {
+   "id": "coker-2002",
+   "org": "Coker AL, et al. American Journal of Preventive Medicine 2002;23(4):260-268",
+   "title": "Physical and mental health effects of intimate partner violence for men and women",
+   "year": "2002",
+   "kind": "study",
+   "url": "https://uknowledge.uky.edu/crvaw_facpub/211",
+   "supports": "৬,৭৯০ জন নারী ও ৭,১২২ জন পুরুষের জরিপ: সঙ্গীর নির্যাতনের সঙ্গে খারাপ স্বাস্থ্য, বিষণ্নতার লক্ষণ ও দীর্ঘদিনের অসুখের সম্পর্ক, নারী ও পুরুষ দুজনেরই; মানসিক নির্যাতনের সম্পর্ক শারীরিকের চেয়ে জোরালো",
+   "limits": "যুক্তরাষ্ট্রের ১৯৯০-এর দশকের তথ্য; একসঙ্গে দেখা গেছে, কারণ প্রমাণ করে না; বাংলাদেশের নয়"
+  },
+  {
+   "id": "huntley-2019",
+   "org": "Huntley AL, et al. BMJ Open 2019;9(6):e021960",
+   "title": "Help-seeking by male victims of domestic violence and abuse (DVA): a systematic review and qualitative evidence synthesis",
+   "year": "2019",
+   "kind": "review",
+   "url": "https://core.ac.uk/download/195284995.pdf",
+   "supports": "১২টি গবেষণা: পুরুষেরা চুপ থাকেন অবিশ্বাস বা উল্টো দোষ পাওয়ার ভয়ে, পুরুষত্ব কমে যাওয়ার লজ্জায়, সন্তানকে হারানোর ভয়ে; বন্ধু ও পরিবারের পাশে থাকা, গোপনীয়তা ও দোষ না দেওয়া কাজে লাগে",
+   "limits": "বেশির ভাগ গবেষণা ধনী দেশের; বাংলাদেশের পুরুষের কথা নেই; কত জনের এমন হয়, তা বলে না"
+  },
+  {
+   "id": "mensadviceline",
+   "org": "Men's Advice Line (Respect)",
+   "title": "Support for male victims",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://mensadviceline.org.uk/male-victims/support-for-male-victims/",
+   "supports": "সব নির্যাতন শারীরিক নয়; ভয়ে, নিয়ন্ত্রণে বা হুমকিতে থাকা নির্যাতন হতে পারে; পাল্টা আঘাত না করা; নিরাপদ হলে তারিখসহ লিখে রাখা; বিশ্বস্ত কাউকে জানানো; কাগজ ও অল্প টাকা নিরাপদে রাখা; ফোনে চার্জ রাখা; আঘাত লাগলে ডাক্তার দেখানো",
+   "limits": "যুক্তরাজ্যের পরামর্শ, গবেষণা নয়; পাতার নম্বরগুলো বাংলাদেশে চলে না, তাই app-এ দেওয়া হয়নি; পাতায় বছর পাওয়া যায়নি"
+  },
+  {
+   "id": "karim-2021",
+   "org": "Karim R, Rahman H, Rahman S, Habib TZ, Swahnberg K. PLoS ONE 2021;16(5):e0251574",
+   "title": "Gender differences in marital violence: A cross-ethnic study among Bengali, Garo, and Santal communities in rural Bangladesh",
+   "year": "2021",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133476/",
+   "supports": "২৪টি গ্রামের ৯৬০ জন বিবাহিত পুরুষ: ৯.৭ শতাংশ জীবনে কখনো স্ত্রীর কাছ থেকে মানসিক নির্যাতনের কথা বলেছেন; একই গবেষণায় নারীদের ৯৫.৬ শতাংশ স্বামীর কাছ থেকে মানসিক নির্যাতনের কথা বলেছেন",
+   "limits": "গ্রামগুলো বেছে নেওয়া (আটটি করে বাঙালি, গারো ও সাঁওতাল), সারা দেশের হিসাব নয়; নিজের মুখের কথা, লজ্জায় কম বলা হতে পারে"
+  },
+  {
+   "id": "bd-legal-aid-2000",
+   "org": "বাংলাদেশ সরকার, আইন মন্ত্রণালয়",
+   "title": "আইনগত সহায়তা প্রদান আইন, ২০০০",
+   "year": "2000",
+   "kind": "law",
+   "url": "https://bdlaws.minlaw.gov.bd/act-details-834.html",
+   "supports": "যেকোনো আবেদনকারীকে আইনি তথ্য ও পরামর্শ দেওয়া যায়; আইনে নারী-পুরুষ আলাদা করা নেই",
+   "limits": "মামলা চালানোর সহায়তা সবার জন্য নয়, আয়ের শর্ত আছে; আইনটি পরে সংশোধিত হয়েছে (২০২৬ সহ); একজন আইনজীবীর দেখা দরকার"
+  },
+  {
+   "id": "kaan-pete-roi-about",
+   "org": "কান পেতে রই",
+   "title": "Who we are",
+   "year": "",
+   "kind": "service",
+   "url": "https://kaanpeteroi.org/who-we-are/",
+   "supports": "সমাজের যে কেউ কষ্টে থাকলে কথা বলতে পারেন; কথা গোপন থাকে; নাম বলতে হয় না",
+   "limits": "নিজেদের পাতার কথা; জরুরি চিকিৎসা সেবা নয়"
   }
  ]
 }

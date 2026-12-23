@@ -46,6 +46,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 | `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
 | `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
+| `hurt-at-home` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -107,6 +108,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `epilepsy` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `marriage-health` | y | y | y | y | y | y | p | y | y | p | p | y | y | y |
 | `shame-cycle` | y | y | y | y | y | y | p | y | y | p | p | y | y | y |
+| `hurt-at-home` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

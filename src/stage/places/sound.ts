@@ -63,4 +63,5 @@ export const SOUND: Record<PlaceId, Nature | null> = {
   tiffin: 'morning',
   mukho: 'night',
   chokro: 'night',
+  tul: 'night',
 };

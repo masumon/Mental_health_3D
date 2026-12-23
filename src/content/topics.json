@@ -225,12 +225,19 @@
   ]
  },
  {
-  "id": "t42",
+  "id": "hurt-at-home",
   "title": "ঘরে অপমানিত মানুষ",
-  "line": "",
+  "line": "ফারুকের ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "hm-small-3",
+  "beside": "hm-friend",
+  "group": "home",
+  "feels": [
+   "ঘরে নিজেকে ছোট লাগে",
+   "ফোন এলেই ভয় লাগে",
+   "বললে সবাই হাসবে"
+  ]
  },
  {
   "id": "voices",
