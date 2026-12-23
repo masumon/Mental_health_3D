@@ -67,11 +67,13 @@
   "group": "mind"
  },
  {
-  "id": "t09",
+  "id": "control-at-home",
   "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
-  "line": "",
+  "line": "সালমার ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
+  "status": "PROTOTYPE",
+  "still": "co-signs-1",
+  "beside": "co-door",
   "group": "home"
  },
  {

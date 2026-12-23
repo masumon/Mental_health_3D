@@ -1,0 +1,2002 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "control-at-home",
+ "version": "0.1.0",
+ "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
+ "subtitle": "সালমার ঘর",
+ "sensitive": true,
+ "audience": "যিনি নিজের ঘরেই ভয়ে থাকেন, আর যিনি পাশে থাকতে চান",
+ "ages": [
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে ঘরের ভেতরের ভয় আর নিয়ন্ত্রণের কথা আছে, কোনো মারধর দেখানো হয় না। কেউ পাশে থাকলে শব্দ বন্ধ রাখুন, বা পরে দেখুন। সালমা বানানো চরিত্র।",
+ "objectives": [
+  "সংসারের নিয়ম আর নিয়ন্ত্রণের তফাত",
+  "ভয় শরীরে কীভাবে জমে থাকে",
+  "কাকে, কখন, কীভাবে বলা যায়"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আইনের পরামর্শ নয়, আপনার ঝুঁকিও মাপে না। এখনই বিপদ হলে ৯৯৯।",
+ "scenes": [
+  {
+   "id": "co-onset",
+   "title": "পায়ের শব্দ",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "near",
+      "out"
+     ],
+     "poses": {
+      "hero": "tired"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "co-onset-1",
+     "text": "সন্ধ্যা। ভাড়া বাসার একটা ঘর। সালমা একা।",
+     "start": 0,
+     "end": 4.7,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "co-onset-2",
+     "text": "সিঁড়িতে পায়ের শব্দ।",
+     "start": 4.7,
+     "end": 7.7,
+     "evidence": [],
+     "cue": {
+      "view": "steps",
+      "stage": {
+       "glow": [
+        "steps"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-onset-3",
+     "text": "শব্দ শুনেই বোঝার চেষ্টা, আজ মেজাজ কেমন।",
+     "start": 7.7,
+     "end": 12.3,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "hear",
+      "physiology": {
+       "heartRate": 92,
+       "breathRate": 9,
+       "breathDepth": 0.22,
+       "tension": 0.5
+      },
+      "ease": 2,
+      "stage": {
+       "stretch": 0.35,
+       "mood": 0.2,
+       "poses": {
+        "hero": "brace"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-onset-4",
+     "text": "কাঁধ শক্ত। দম আটকে আছে।",
+     "start": 12.3,
+     "end": 15.5,
+     "evidence": [
+      "cleveland-hypervigilance",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-onset-5",
+     "text": "অন্য কারও পা। চলে গেল।",
+     "start": 15.5,
+     "end": 18.6,
+     "evidence": [],
+     "cue": {
+      "view": "steps",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-onset-6",
+     "text": "কাঁধ তবু নামতে সময় নেয়।",
+     "start": 18.6,
+     "end": 22,
+     "evidence": [
+      "cleveland-hypervigilance",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "chest",
+      "physiology": {
+       "heartRate": 84,
+       "breathRate": 17,
+       "breathDepth": 0.34,
+       "tension": 0.35
+      },
+      "ease": 8,
+      "stage": {
+       "stretch": 0.2,
+       "mood": 0.1,
+       "poses": {
+        "hero": "hold"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 22
+  },
+  {
+   "id": "co-body",
+   "title": "যে ঘণ্টা থামে না",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "chest",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 17,
+     "breathDepth": 0.34,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "near",
+      "out"
+     ],
+     "poses": {
+      "hero": "hold"
+     },
+     "stretch": 0.2,
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "co-body-1",
+     "text": "বিপদ এলে শরীর তৈরি হয়। পেশি শক্ত, বুক জোরে।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [
+      "apa-stress",
+      "openstax-ans"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "solid",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "paths": [
+       "sympathetic",
+       "motor"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "co-body-2",
+     "text": "বিপদ কেটে গেলে শরীরের ঘণ্টা থামার কথা।",
+     "start": 5.1,
+     "end": 9.7,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "torso"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-body-3",
+     "text": "কিন্তু বিপদ যখন ঘরেই, ঘণ্টাটা বাজতেই থাকে।",
+     "start": 9.7,
+     "end": 14.6,
+     "evidence": [
+      "cleveland-hypervigilance",
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "cut": 1,
+      "paths": [
+       "threat-network"
+      ],
+      "highlight": [
+       "amygdala",
+       "insula"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "co-body-4",
+     "text": "তাই ছোট শব্দেও চমকানো। রাতে ঘুম আসে না।",
+     "start": 14.6,
+     "end": 19.2,
+     "evidence": [
+      "cleveland-hypervigilance",
+      "who-vaw"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "awake"
+       }
+      },
+      "physiology": {
+       "heartRate": 84,
+       "breathRate": 17,
+       "breathDepth": 0.34,
+       "tension": 0.35
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-body-5",
+     "text": "মাথাব্যথা, মন ভার, কিছুতে মন না বসা। এগুলোও আসতে পারে।",
+     "start": 19.2,
+     "end": 25.2,
+     "evidence": [
+      "who-lives-2014",
+      "who-vaw"
+     ],
+     "cue": {
+      "view": "hear",
+      "stage": {
+       "poses": {
+        "hero": "press"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-body-6",
+     "text": "এটা দুর্বলতা নয়। শরীর আপনাকে বাঁচিয়ে রাখার চেষ্টা করছে।",
+     "start": 25.2,
+     "end": 31.5,
+     "evidence": [
+      "cleveland-hypervigilance"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "hold"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "ঘণ্টা একটা উপমা। ভয় মস্তিষ্কের একটা মাত্র জায়গা থেকে আসে না।",
+   "duration": 31.5
+  },
+  {
+   "id": "co-signs",
+   "title": "ঘরের চিহ্ন",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 17,
+     "breathDepth": 0.34,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "near",
+      "out"
+     ],
+     "poses": {
+      "hero": "tired"
+     },
+     "stretch": 0.5,
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "co-signs-1",
+     "text": "এই ঘরে কেউ কিছু বলে না। তবু ঘরটা অনেক কিছু বলে।",
+     "start": 0,
+     "end": 5.4,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "co-signs-2",
+     "text": "কাকে ফোন করা যাবে, কত টাকা থাকবে, কখন বের হওয়া যাবে।",
+     "start": 5.4,
+     "end": 11.3,
+     "evidence": [
+      "nhs-abuse",
+      "govuk-abuse"
+     ],
+     "cue": {
+      "view": "table",
+      "stage": {
+       "stretch": 0.7
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-signs-3",
+     "text": "সব ঠিক করে আরেকজন।",
+     "start": 11.3,
+     "end": 14.3,
+     "evidence": [
+      "nhs-abuse",
+      "who-vaw"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0.9,
+       "mood": 0.35
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "ঘরের তিনটা চিহ্ন ছুঁয়ে দেখুন।",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "done": "এটা সংসারের নিয়ম নয়। এটা নিয়ন্ত্রণ।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "away": [
+       "near",
+       "out"
+      ],
+      "poses": {
+       "hero": "tired"
+      },
+      "glow": []
+     }
+    },
+    "from": {
+     "stretch": 0.9,
+     "mood": 0.35
+    },
+    "spots": [
+     {
+      "mark": "door",
+      "name": "ছিটকিনি",
+      "reply": "দরজার ছিটকিনি বাইরে। বের হতে অনুমতি লাগে। এটা যত্ন নয়, নিয়ন্ত্রণ।",
+      "evidence": [
+       "govuk-abuse",
+       "bd-dv-act-2010"
+      ],
+      "cue": {
+       "view": "latch"
+      }
+     },
+     {
+      "mark": "tin",
+      "name": "টাকার কৌটা",
+      "reply": "কৌটা খালি। নিজের টাকাও হাতে থাকে না। টাকা আটকে রাখাও নির্যাতন।",
+      "evidence": [
+       "nhs-abuse",
+       "bd-dv-act-2010"
+      ],
+      "cue": {
+       "view": "tin"
+      }
+     },
+     {
+      "mark": "empty",
+      "name": "ফোনের জায়গা",
+      "reply": "ফোনটা এখানে থাকত। কেড়ে নেওয়া বা লুকিয়ে দেখা, দুটোই নিয়ন্ত্রণ।",
+      "evidence": [
+       "nhs-abuse",
+       "govuk-abuse"
+      ],
+      "cue": {
+       "view": "empty"
+      }
+     }
+    ]
+   },
+   "duration": 14.3
+  },
+  {
+   "id": "co-room",
+   "title": "ঘরটা ছোট হয়",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "hear",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 92,
+     "breathRate": 9,
+     "breathDepth": 0.22,
+     "tension": 0.5
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "near",
+      "out"
+     ],
+     "poses": {
+      "hero": "brace"
+     },
+     "glow": [
+      "steps"
+     ],
+     "stretch": 0.25,
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "co-room-1",
+     "text": "আমারই দোষ?",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "ease": 3,
+      "stage": {
+       "stretch": 0.5,
+       "thoughts": [
+        "আমারই দোষ?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "co-room-2",
+     "text": "কাকে বলব?",
+     "start": 3,
+     "end": 6,
+     "evidence": [
+      "bbs-vaw-2024"
+     ],
+     "cue": {
+      "stage": {
+       "stretch": 0.75,
+       "mood": 0.35,
+       "thoughts": [
+        "আমারই দোষ?",
+        "কাকে বলব?"
+       ],
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "co-room-3",
+     "text": "বাচ্চাদের কী হবে?",
+     "start": 6,
+     "end": 9,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 1,
+       "thoughts": [
+        "আমারই দোষ?",
+        "কাকে বলব?",
+        "বাচ্চাদের কী হবে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "co-room-4",
+     "text": "আপনি ছোট হননি। আপনার চারপাশ ছোট করে রাখা হয়েছে।",
+     "start": 9,
+     "end": 14.5,
+     "evidence": [
+      "who-vaw",
+      "govuk-abuse"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [],
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-room-5",
+     "text": "দেশের জরিপে, নির্যাতিত স্ত্রীদের ১০০ জনে ৬৪ জন কাউকে বলেননি।",
+     "start": 14.5,
+     "end": 21.1,
+     "evidence": [
+      "bbs-vaw-2024"
+     ],
+     "cue": {
+      "view": "steps"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-room-6",
+     "text": "চুপ থাকা মানে মেনে নেওয়া নয়। দোষ আপনার নয়।",
+     "start": 21.1,
+     "end": 26.3,
+     "evidence": [
+      "who-lives-2014",
+      "refuge-supporter"
+     ],
+     "cue": {
+      "view": "hear",
+      "physiology": {
+       "heartRate": 84,
+       "breathRate": 17,
+       "breathDepth": 0.34,
+       "tension": 0.35
+      },
+      "ease": 8,
+      "stage": {
+       "stretch": 0.6,
+       "mood": 0.15
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 26.3
+  },
+  {
+   "id": "co-outside",
+   "title": "সিঁড়ির ওপাশ থেকে",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "landing",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "near"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "co-outside-1",
+     "text": "পাশের ঘরের জমিলা সিঁড়িতে থামলেন।",
+     "start": 0,
+     "end": 4.1,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "co-outside-2",
+     "text": "আগে কত হাসত। এখন ডাকলেও সাড়া দেয় না।",
+     "start": 4.1,
+     "end": 8.7,
+     "evidence": [
+      "govuk-abuse",
+      "nhs-abuse"
+     ],
+     "cue": {
+      "view": "outside"
+     },
+     "voice": "companion",
+     "who": "out",
+     "audio": null
+    },
+    {
+     "id": "co-outside-3",
+     "text": "লোকে ভাবে দেমাগ। জমিলার চোখ গেল ছিটকিনিতে।",
+     "start": 8.7,
+     "end": 13.6,
+     "evidence": [
+      "govuk-abuse"
+     ],
+     "cue": {
+      "view": "latch"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-outside-4",
+     "text": "কারও সঙ্গে মেশা বন্ধ, ফোন বন্ধ, সব কথায় ভয়। এগুলো চিহ্ন হতে পারে।",
+     "start": 13.6,
+     "end": 20.8,
+     "evidence": [
+      "govuk-abuse",
+      "nhs-abuse"
+     ],
+     "cue": {
+      "view": "landing"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-outside-5",
+     "text": "তিনি ঠিক করলেন, সালমা যখন একা, তখন আসবেন।",
+     "start": 20.8,
+     "end": 25.6,
+     "evidence": [
+      "who-lives-2014",
+      "ndah-supporter"
+     ],
+     "cue": {
+      "view": "outside"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 25.6
+  },
+  {
+   "id": "co-belief",
+   "title": "লোকে যা বলে",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 17,
+     "breathDepth": 0.34,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "out"
+     ],
+     "poses": {
+      "hero": "tired",
+      "near": "toRight"
+     },
+     "stretch": 0.7,
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "co-belief-1",
+     "text": "সবাই তো বলে, সংসারে এমন হয়ই। ধৈর্য ধরো।",
+     "start": 0,
+     "end": 4.7,
+     "evidence": [],
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "co-belief-2",
+     "text": "না। মার খাওয়া সংসারের নিয়ম নয়।",
+     "start": 4.7,
+     "end": 8.8,
+     "evidence": [
+      "who-lives-2014",
+      "bd-dv-act-2010"
+     ],
+     "cue": {
+      "view": "near",
+      "stage": {
+       "stretch": 0.5
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "co-belief-3",
+     "text": "অপমান, টাকা আটকে রাখা, বের হতে না দেওয়াও নয়।",
+     "start": 8.8,
+     "end": 14.1,
+     "evidence": [
+      "bd-dv-act-2010",
+      "nhs-abuse"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "stretch": 0.4,
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "co-belief-4",
+     "text": "দেশের আইনেও এগুলো পারিবারিক সহিংসতা।",
+     "start": 14.1,
+     "end": 18.5,
+     "evidence": [
+      "bd-dv-act-2010"
+     ],
+     "cue": {
+      "view": "door"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-belief-5",
+     "text": "যে করে, দায় তার। এটা সালমার দোষ নয়।",
+     "start": 18.5,
+     "end": 23,
+     "evidence": [
+      "who-lives-2014",
+      "refuge-supporter"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-belief-6",
+     "text": "এমন যে কারও সঙ্গে হতে পারে, পুরুষের সঙ্গেও।",
+     "start": 23,
+     "end": 28,
+     "evidence": [
+      "nhs-abuse",
+      "mayo-men-abuse",
+      "govuk-abuse"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 28
+  },
+  {
+   "id": "co-door",
+   "title": "দরজাটা একটু খুলল",
+   "beat": "companion",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 17,
+     "breathDepth": 0.34,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "out"
+     ],
+     "poses": {
+      "hero": "hold",
+      "near": "listen"
+     },
+     "stretch": 0.8,
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "co-door-1",
+     "text": "বললে আপনি বিশ্বাস করবেন?",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "co-door-2",
+     "text": "আমি আপনাকে বিশ্বাস করি।",
+     "start": 3.3,
+     "end": 6.5,
+     "evidence": [
+      "womensaid-talk",
+      "refuge-supporter"
+     ],
+     "cue": {
+      "view": "near",
+      "stage": {
+       "poses": {
+        "near": "offerRight",
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "co-door-3",
+     "text": "আপনি যা চান, আমি তাতে সাহায্য করব।",
+     "start": 6.5,
+     "end": 10.7,
+     "evidence": [
+      "who-lives-2014",
+      "nhs-abuse"
+     ],
+     "cue": {
+      "view": "door",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 9,
+      "stage": {
+       "stretch": 0.35,
+       "mood": 0
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "co-door-4",
+     "text": "একজন বিশ্বাস করলেই ঘরটা আর অত ছোট থাকে না।",
+     "start": 10.7,
+     "end": 15.6,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0.15
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি জমিলার জায়গায় হলে কী বলতেন?",
+    "options": [
+     {
+      "text": "আমি শুনছি। দোষ আপনার নয়।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "toLeft",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "বিশ্বাস আর শোনা, দুটোই আগে। খুঁটিয়ে জেরা নয়।",
+      "evidence": [
+       "who-lives-2014",
+       "refuge-supporter"
+      ]
+     },
+     {
+      "text": "দুজনকে বসিয়ে মিটমাট করে দিই?",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.8,
+        "poses": {
+         "hero": "hold",
+         "near": "listen"
+        }
+       }
+      },
+      "reply": "সামনে বসিয়ে কথা তুললে পরে তাঁর বিপদ বাড়তে পারে।",
+      "evidence": [
+       "who-lives-2014",
+       "womensaid-talk"
+      ]
+     },
+     {
+      "text": "আপনি কী চান? আমি আছি।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "tellLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "সিদ্ধান্ত তাঁর হাতে থাকলে তিনি নিজের জোরটা ফিরে পান।",
+      "evidence": [
+       "who-lives-2014",
+       "refuge-supporter"
+      ]
+     },
+     {
+      "text": "আমি গিয়ে ওকে ধরছি!",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.8,
+        "poses": {
+         "hero": "brace",
+         "near": "listen"
+        }
+       }
+      },
+      "reply": "রাগটা বোঝা যায়। কিন্তু এতে সালমার আর আপনার, দুজনেরই বিপদ হতে পারে।",
+      "evidence": [
+       "ndah-supporter",
+       "womensaid-talk"
+      ]
+     }
+    ]
+   },
+   "duration": 15.6
+  },
+  {
+   "id": "co-plan",
+   "title": "নিজের হাতে একটু প্রস্তুতি",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "out"
+     ],
+     "poses": {
+      "hero": "toLeft",
+      "near": "toRight"
+     },
+     "stretch": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "co-plan-1",
+     "text": "কী করবেন, কবে করবেন, সেটা সালমাই ঠিক করবেন।",
+     "start": 0,
+     "end": 5,
+     "evidence": [
+      "who-lives-2014",
+      "nhs-abuse"
+     ],
+     "audio": null
+    },
+    {
+     "id": "co-plan-2",
+     "text": "দরকারে কোথায় যাবেন, কীভাবে যাবেন, আগে ভেবে রাখা।",
+     "start": 5,
+     "end": 10.6,
+     "evidence": [
+      "who-lives-2014",
+      "nhs-abuse"
+     ],
+     "cue": {
+      "view": "door"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-plan-3",
+     "text": "দরকারি কাগজ আর অল্প কিছু টাকা বিশ্বস্ত কারও কাছে।",
+     "start": 10.6,
+     "end": 16.2,
+     "evidence": [
+      "who-lives-2014",
+      "ndah-plan",
+      "refuge-supporter"
+     ],
+     "cue": {
+      "view": "lap",
+      "stage": {
+       "glow": [
+        "packet"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-plan-4",
+     "text": "ঘর ছাড়ার সময়টায় বিপদ বাড়তে পারে। তাই একা নয়, আগে থেকে সাহায্য নিয়ে।",
+     "start": 16.2,
+     "end": 23.9,
+     "evidence": [
+      "ndah-supporter",
+      "ndah-plan",
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-plan-5",
+     "text": "ফোনে কেউ নজর রাখতে পারে। দরকারে অন্য কারও ফোন থেকে কল করুন।",
+     "start": 23.9,
+     "end": 30.4,
+     "evidence": [
+      "ndah-plan",
+      "govuk-abuse"
+     ],
+     "cue": {
+      "view": "empty"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-plan-6",
+     "text": "এই পাতা লুকাতে উপরের ক্যালেন্ডার চিহ্নে চাপ দিন। শুধু ক্যালেন্ডার থাকবে।",
+     "start": 30.4,
+     "end": 38,
+     "evidence": [],
+     "cue": {
+      "view": "table"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "cue": {
+     "view": "pair",
+     "stage": {
+      "glow": [],
+      "poses": {
+       "hero": "toLeft",
+       "near": "toRight"
+      }
+     }
+    },
+    "prompt": "আপনার সেই একজন কে হতে পারেন?",
+    "note": "উত্তরটা মনে মনে রাখুন। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "আপন কেউ",
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "tellLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "এমন কাউকে, যিনি কথাটা ঘরে ফিরিয়ে নিয়ে যাবেন না।",
+      "evidence": [
+       "who-lives-2014",
+       "ndah-plan"
+      ]
+     },
+     {
+      "text": "পাশের ঘরের কেউ",
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "toLeft",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "একটা ইশারা ঠিক করে রাখতে পারেন। সেটা পেলে তিনি ৯৯৯ নম্বরে ফোন করবেন।",
+      "evidence": [
+       "who-lives-2014",
+       "ndah-plan",
+       "bd-999"
+      ]
+     },
+     {
+      "text": "অচেনা কেউ, ফোনে",
+      "cue": {
+       "view": "door",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "toLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "নারী ও শিশু নির্যাতনে ১০৯। আইনি সহায়তায় ১৬৬৯৯।",
+      "evidence": [
+       "bd-109",
+       "bd-16699"
+      ]
+     },
+     {
+      "text": "এখন কেউ নেই",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "stretch": 0.1,
+        "poses": {
+         "hero": "hold"
+        }
+       }
+      },
+      "reply": "আজ না পেলেও ঠিক আছে। আপনাকে বিশ্বাস করার মানুষ আছে, খুঁজতে সময় লাগলেও।",
+      "evidence": [
+       "who-lives-2014"
+      ]
+     }
+    ]
+   },
+   "duration": 38
+  },
+  {
+   "id": "co-help",
+   "title": "কোথায় সাহায্য",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "away": [
+      "near"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "co-help-1",
+     "text": "আঘাত লাগলে হাসপাতালে যান। যেটুকু বলতে চান, সেটুকুই বলুন।",
+     "start": 0,
+     "end": 6.2,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "audio": null
+    },
+    {
+     "id": "co-help-2",
+     "text": "আমি একা আপনার সঙ্গে কথা বলব। তাড়া নেই।",
+     "start": 6.2,
+     "end": 10.8,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "co-help-3",
+     "text": "হাসপাতালের কাগজগুলো নিরাপদ জায়গায় রাখুন। পরে কাজে লাগতে পারে।",
+     "start": 10.8,
+     "end": 17.6,
+     "evidence": [
+      "who-lives-2014",
+      "bd-dv-act-2010"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-help-4",
+     "text": "এখনই বিপদ হলে ৯৯৯।",
+     "start": 17.6,
+     "end": 20.6,
+     "evidence": [
+      "bd-999"
+     ],
+     "cue": {
+      "view": "wide",
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-help-5",
+     "text": "নারী ও শিশু নির্যাতনে ১০৯। আইনি সহায়তায় ১৬৬৯৯।",
+     "start": 20.6,
+     "end": 26.1,
+     "evidence": [
+      "bd-109",
+      "bd-16699"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-help-6",
+     "text": "ভয়, না ঘুমানো বা মন ভার না কাটলে মনের ডাক্তারও দেখান। চিকিৎসা আছে।",
+     "start": 26.1,
+     "end": 33.3,
+     "evidence": [
+      "who-lives-2014",
+      "who-vaw"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-help-7",
+     "text": "আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।",
+     "start": 33.3,
+     "end": 39.3,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 39.3
+  },
+  {
+   "id": "co-close",
+   "title": "একজন জানে",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "steps",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 17,
+     "breathDepth": 0.34,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhara",
+     "away": [
+      "near",
+      "out"
+     ],
+     "glow": [
+      "steps"
+     ],
+     "poses": {
+      "hero": "brace"
+     },
+     "stretch": 0.3
+    }
+   },
+   "segments": [
+    {
+     "id": "co-close-1",
+     "text": "সিঁড়িতে আবার পায়ের শব্দ।",
+     "start": 0,
+     "end": 3.5,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "co-close-2",
+     "text": "কাঁধ আজও শক্ত হয়।",
+     "start": 3.5,
+     "end": 6.5,
+     "evidence": [
+      "cleveland-hypervigilance"
+     ],
+     "cue": {
+      "view": "hear"
+     },
+     "audio": null
+    },
+    {
+     "id": "co-close-3",
+     "text": "তবে আজ একজন জানে। একজন বিশ্বাস করে।",
+     "start": 6.5,
+     "end": 10.8,
+     "evidence": [
+      "who-lives-2014"
+     ],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 9,
+      "stage": {
+       "glow": [],
+       "stretch": 0.1,
+       "poses": {
+        "hero": "hold"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-close-4",
+     "text": "আপনি একা নন। দোষ আপনার নয়। সময়টা আপনার।",
+     "start": 10.8,
+     "end": 15.6,
+     "evidence": [
+      "who-lives-2014",
+      "refuge-supporter"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0,
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-close-5",
+     "text": "আজ এটুকুই যথেষ্ট।",
+     "start": 15.6,
+     "end": 18.6,
+     "evidence": [],
+     "audio": null
+    }
+   ],
+   "duration": 18.6
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "salma",
+   "near": "jamila"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "নিয়ন্ত্রণমূলক আচরণ",
+   "en": "Controlling behaviour",
+   "meaning": "ফোন, টাকা, মানুষ বা চলাফেরা আটকে কাউকে নিজের অধীনে রাখা। এটাও নির্যাতন।",
+   "evidence": [
+    "who-vaw",
+    "govuk-abuse"
+   ]
+  },
+  {
+   "term": "পারিবারিক সহিংসতা",
+   "en": "Domestic violence",
+   "meaning": "পরিবারের কারও হাতে শারীরিক, মানসিক, যৌন বা আর্থিক নির্যাতন।",
+   "evidence": [
+    "bd-dv-act-2010"
+   ]
+  },
+  {
+   "term": "সারাক্ষণ সতর্ক থাকা",
+   "en": "Hypervigilance",
+   "meaning": "বিপদ খুঁজতে খুঁজতে শরীর আর বিশ্রাম পায় না। ছোট শব্দেও চমকে ওঠে।",
+   "evidence": [
+    "cleveland-hypervigilance"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "টাকা আটকে রাখা আর বের হতে না দেওয়া কী?",
+   "options": [
+    "সংসারের নিয়ম",
+    "যত্ন",
+    "নিয়ন্ত্রণ, মানে নির্যাতন"
+   ],
+   "answer": 2,
+   "explain": "গায়ে হাত না তুললেও এগুলো নির্যাতন।",
+   "scene": "co-signs",
+   "evidence": [
+    "bd-dv-act-2010",
+    "nhs-abuse"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "পাশের মানুষটি আগে কী করবেন?",
+   "options": [
+    "দুজনকে বসিয়ে মিটমাট",
+    "তিনি একা থাকলে শোনা, বিশ্বাস করা",
+    "সরাসরি গিয়ে ধরা"
+   ],
+   "answer": 1,
+   "explain": "বিশ্বাস আগে। তারপর তিনি যা চান, তাতে পাশে থাকা।",
+   "scene": "co-door",
+   "evidence": [
+    "who-lives-2014",
+    "womensaid-talk",
+    "refuge-supporter"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "টাকা, ফোন, দরজা আটকানোও নির্যাতন।",
+   "still": "co-signs-2"
+  },
+  {
+   "text": "দোষ আপনার নয়। যে করে, দায় তার।",
+   "still": "co-room-4"
+  },
+  {
+   "text": "বিশ্বস্ত একজনকে বলুন, নিজের সময়ে।",
+   "still": "co-door-3"
+  },
+  {
+   "text": "এখনই বিপদ হলে ৯৯৯। নির্যাতনে ১০৯।",
+   "still": "co-help-4"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়। মারধর দেখানো বা বর্ণনা করা হয় না, নির্যাতনকারীকেও দেখানো হয় না।",
+  "ঘর ছাড়তে বা থাকতে, কোনোটাই বলা হয় না। ছাড়ার সময় ঝুঁকি বাড়তে পারে, সেটা বলা হয়।",
+  "দুজনকে একসঙ্গে বসিয়ে মীমাংসার কথা বলা হয় না।",
+  "এই গল্প কোথায় থামল, ফোনে রাখা হয় না। ব্রাউজারের ইতিহাস আর কলের তালিকা app মুছতে পারে না।",
+  "২০১০ সালের আইনটি নারী ও শিশুর জন্য লেখা। আইনের সব কথা একজন আইনজীবীর দেখা বাকি।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "সালমার গল্পের প্রথম খসড়া। ভাষা, নিরাপত্তা ও আইনের দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 259.2
+}
