@@ -16,17 +16,17 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T09](T09.md) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | 3 | done |
 | [T05](T05.md) | বিয়ের আগে | 3 | done |
 | [T06](T06.md) | বিয়ের পরের প্রথম বছর | 3 | being built now, on a story/ branch, by story builder 3 |
-| [T07](T07.md) | গর্ভাবস্থা | 3 | being built now, on a story/ branch, by story builder 4 |
-| [T08](T08.md) | সন্তান জন্মের পর | 3 | being built now, on a story/ branch, by story builder 1 |
-| [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | being built now, on a story/ branch, by story builder 2 |
+| [T07](T07.md) | গর্ভাবস্থা | 3 | done |
+| [T08](T08.md) | সন্তান জন্মের পর | 3 | done |
+| [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | done |
 | [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | being built now, on a story/ branch, by story builder 4 |
 | [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
-| [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | being built now, on a story/ branch, by story builder 5 |
+| [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on a story/ branch, by story builder 8 |
 | [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on a story/ branch, by story builder 5 |
-| [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | being built now, on a story/ branch, by story builder 6 |
+| [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
 | [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T26](T26.md) | লোকের সামনে ভয় | 6 | being built now, on a story/ branch, by story builder 6 |
@@ -34,15 +34,15 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | being built now, on a story/ branch, by story builder 8 |
 | [T19](T19.md) | মাদক থেকে ফেরা | 7 | being built now, on a story/ branch, by story builder 7 |
 | [T20](T20.md) | অনলাইন জুয়া | 7 | being built now, on a story/ branch, by story builder 7 |
-| [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | being built now, on a story/ branch, by story builder 7 |
+| [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done |
 | [T22](T22.md) | ট্রমার পর | 8 | done |
 | [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | being built now, on a story/ branch, by story builder 8 |
+| [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | being built now, on story/bipolar |
+| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on story/body-pain |
+| [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
 | [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
-| T34 | খুব উঁচু, খুব নিচু মন (বাইপোলার) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T35 | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T36 | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |

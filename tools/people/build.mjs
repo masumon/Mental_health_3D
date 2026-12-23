@@ -62,6 +62,8 @@ function figure(spec) {
     if (rest > 0) build['averagemuscle-averageweight'] = (build['averagemuscle-averageweight'] ?? 0) + rest;
     for (const [k, w] of Object.entries(build)) mix[`universal-${spec.sex}-${age}-${k}`] = w * a;
   }
+  // Anything else about this one body, by the name of its MakeHuman target.
+  Object.assign(mix, spec.shape);
   let raw = mh.shape(mix);
   // Joints come from the untouched hands; the curl is only for the visible surface.
   const J = Object.fromEntries(BONES.map(([n, , b]) => [n, mh.joint(raw, b)]));

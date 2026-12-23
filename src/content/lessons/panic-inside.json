@@ -627,10 +627,34 @@
      "audio": null
     },
     {
+     "id": "in-thoughts-3b",
+     "text": "আমার মাথাটা কি খারাপ হয়ে যাচ্ছে?",
+     "start": 9,
+     "end": 13.1,
+     "evidence": [
+      "cntw-panic-2020"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "storm"
+       },
+       "thoughts": [
+        "মাথা খারাপ?"
+       ],
+       "stretch": 0.9,
+       "glow": []
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
      "id": "in-thoughts-4",
      "text": "মা, আমাকে বাঁচাও।",
-     "start": 9,
-     "end": 12,
+     "start": 13.1,
+     "end": 16.1,
      "evidence": [
       "hewitt-2021"
      ],
@@ -640,6 +664,7 @@
        "poses": {
         "hero": "storm"
        },
+       "thoughts": [],
        "glow": []
       }
      },
@@ -647,10 +672,27 @@
      "audio": null
     },
     {
+     "id": "in-thoughts-4b",
+     "text": "প্যানিকে মাথা খারাপ হয় না। শুধু ভয়টা তা-ই বলে।",
+     "start": 16.1,
+     "end": 21.6,
+     "evidence": [
+      "cntw-panic-2020"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0.6,
+       "mood": 0.5
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "in-thoughts-5",
      "text": "বুকের ধড়ফড় ভয় বাড়ায়। সেই ভয় আবার ধড়ফড় বাড়ায়।",
-     "start": 12,
-     "end": 18,
+     "start": 21.6,
+     "end": 27.6,
      "evidence": [
       "khalsa-2018",
       "ohst-2018"
@@ -702,8 +744,8 @@
     {
      "id": "in-thoughts-6",
      "text": "আগেও তো এমন হয়েছিল। চলে গিয়েছিল।",
-     "start": 18,
-     "end": 22.2,
+     "start": 27.6,
+     "end": 31.8,
      "evidence": [
       "hewitt-2021"
      ],
@@ -804,7 +846,7 @@
      }
     ]
    },
-   "duration": 22.2
+   "duration": 31.8
   },
   {
    "id": "in-thinking",
@@ -1711,9 +1753,23 @@
      "voice": "other",
      "who": "beside",
      "audio": null
+    },
+    {
+     "id": "in-belief-6",
+     "text": "প্যানিক অনেকেরই হয়। অনেকে লজ্জায় বলেন না।",
+     "start": 23.5,
+     "end": 28.5,
+     "evidence": [
+      "cntw-panic-2020",
+      "baker-2022"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
     }
    ],
-   "duration": 23.5
+   "duration": 28.5
   },
   {
    "id": "in-avoid",
@@ -2229,7 +2285,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.1",
+   "date": "2026-12-23",
+   "note": "ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 282.3
+ "duration": 296.9
 }
