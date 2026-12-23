@@ -183,6 +183,12 @@
       "taken": "আরেকটা আসবে, এমন নয়",
       "still": "br-outside-2",
       "evidence": ["kidshelpline-breakup", "ccf-breakup"]
+    },
+    "child-bride": {
+      "sees": ["চুপচাপ, কাজে ভুল হয়", "খায় না, জানালায় তাকিয়ে থাকে"],
+      "taken": "দেমাগ নয়, ভয়",
+      "still": "sf-outside-3",
+      "evidence": ["nhs-child-depression", "burgess-2022"]
     }
   }
 }

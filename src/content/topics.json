@@ -532,6 +532,21 @@
   ]
  },
  {
+  "id": "child-bride",
+  "title": "বয়সের আগে বিয়ে",
+  "line": "শেফালির স্কুলব্যাগ",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "sf-onset-6",
+  "beside": "sf-outside",
+  "group": "young",
+  "feels": [
+   "কেউ ডাকলেই বুক ধক করে",
+   "স্কুলের কথা মনে পড়ে",
+   "এ বাড়িতে আমার কেউ নেই"
+  ]
+ },
+ {
   "id": "breakup",
   "title": "সম্পর্ক ভেঙে গেলে",
   "line": "শাওনের ফোনের আলো",

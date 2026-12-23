@@ -16,6 +16,7 @@ import { campus } from './campus';
 import { chamber } from './chamber';
 import { chhauni } from './chhauni';
 import { chorki } from './chorki';
+import { chula } from './chula';
 import { chulo } from './chulo';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
@@ -32,6 +33,7 @@ import { khata } from './khat';
 import { khola } from './dokan';
 import { kol } from './kol';
 import { kone } from './kone';
+import { maaghor } from './chula';
 import { maath } from './maath';
 import { mess } from './mess';
 import { mor } from './mor';
@@ -109,4 +111,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   chulo,
   chorki,
   hall,
+  chula,
+  maaghor,
 };
