@@ -1,0 +1,2526 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "wife-left-home",
+ "version": "0.1.0",
+ "title": "স্বামী বিদেশে, ঘরে একা",
+ "subtitle": "আসমার দুইটা ঘড়ি",
+ "audience": "প্রবাসীর স্ত্রী, প্রবাসী স্বামী, আর তাঁদের ঘরের ও পাড়ার মানুষ",
+ "ages": [
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে একা লাগা, পাড়ার কথা, মেয়ের জ্বরের রাত আর মন খারাপের কথা আছে। অস্বস্তি লাগলে থামুন, বা পরে আসুন। আসমা বানানো চরিত্র।",
+ "objectives": [
+  "স্বামী দূরে থাকলে মন আর শরীরে কী হতে পারে",
+  "একই রাত দুই দেশ থেকে দেখা",
+  "ঘরের মানুষ কীভাবে পাশে থাকবেন, কখন ডাক্তার"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "wl-onset",
+   "title": "দুইটা ঘড়ি",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "near",
+      "back",
+      "kid",
+      "by"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-onset-1",
+     "text": "আসমার ঘরে দুইটা ঘড়ি।",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-onset-2",
+     "text": "একটা বাড়ির। আরেকটা তিন ঘণ্টা পেছনে।",
+     "start": 3,
+     "end": 7.4,
+     "evidence": [],
+     "cue": {
+      "view": "clocks",
+      "stage": {
+       "glow": [
+        "clocks"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-onset-3",
+     "text": "ওখানে জসিম। চার বছর।",
+     "start": 7.4,
+     "end": 10.4,
+     "evidence": [],
+     "cue": {
+      "view": "shirt",
+      "stage": {
+       "glow": [
+        "shirt"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-onset-4",
+     "text": "মাসের শুরুতে টাকা আসে। মানুষটা আসে না।",
+     "start": 10.4,
+     "end": 15,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "gaze"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-onset-5",
+     "text": "সবাই বলে, ভালোই তো আছ। তবু এত খালি লাগে কেন?",
+     "start": 15,
+     "end": 20.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.15,
+       "poses": {
+        "hero": "blank"
+       }
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    }
+   ],
+   "duration": 20.1
+  },
+  {
+   "id": "wl-load",
+   "title": "ভালো আছি",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "near",
+      "back",
+      "kid",
+      "by"
+     ],
+     "mood": 0.1,
+     "poses": {
+      "hero": "count"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-load-1",
+     "text": "বাজার, স্কুল, ওষুধ, কিস্তি। সব একা।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "thoughts": [
+        "বাজার",
+        "স্কুলের বেতন",
+        "শাশুড়ির ওষুধ",
+        "কিস্তি"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-load-2",
+     "text": "কেমন আছ?",
+     "start": 4.3,
+     "end": 7.3,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "thoughts": [],
+       "glow": [
+        "thread"
+       ],
+       "poses": {
+        "hero": "phone"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "abroad",
+     "audio": null
+    },
+    {
+     "id": "wl-load-3",
+     "text": "ভালো আছি।",
+     "start": 7.3,
+     "end": 10.3,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-load-4",
+     "text": "ফোন রাখলেই ঘরটা আবার চুপ।",
+     "start": 10.3,
+     "end": 13.7,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "ease": 3,
+      "stage": {
+       "glow": [],
+       "mood": 0.25,
+       "poses": {
+        "hero": "ground"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-load-5",
+     "text": "বাংলাদেশ আর ভারতের গবেষণায় অনেক স্ত্রী একা লাগা আর বাড়তি দায়ের কথা বলেছেন।",
+     "start": 13.7,
+     "end": 21.8,
+     "evidence": [
+      "rmmru-2019",
+      "arokkiaraj-2021"
+     ],
+     "cue": {
+      "view": "body"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-load-6",
+     "text": "আবার অনেকে দিনে দিনে শক্তও হন। দুটোই একসঙ্গে সত্যি।",
+     "start": 21.8,
+     "end": 27.5,
+     "evidence": [
+      "uddin-2022",
+      "islam-2025",
+      "west-2020"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.1,
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার কোনটা চেনা লাগে?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "মাথা ধরে, ঘাড় শক্ত",
+      "cue": {
+       "view": "body",
+       "stage": {
+        "glow": [
+         "hot-head",
+         "hot-neck"
+        ],
+        "poses": {
+         "hero": "neck"
+        }
+       }
+      },
+      "reply": "লম্বা চাপে এমন হতে পারে। বারবার হলে ডাক্তার দেখিয়ে নিন।",
+      "evidence": [
+       "apa-stress",
+       "nhs-wales-headache"
+      ]
+     },
+     {
+      "text": "সবাইকে বলি, ভালো আছি",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "hero": "phone"
+        }
+       }
+      },
+      "reply": "এটা বলা সহজ। তবু একজনকে অন্তত সত্যিটা বলা যায়।",
+      "evidence": [
+       "nhs-loneliness",
+       "nhs-low-mood"
+      ]
+     },
+     {
+      "text": "রাতে ঘুম আসে না",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "hero": "awake"
+        }
+       }
+      },
+      "reply": "সামনে আসমার একটা রাত আছে। দেখবেন, শরীরে কী হয়।",
+      "evidence": [
+       "selim-2010"
+      ]
+     },
+     {
+      "text": "কিছুই না",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "hero": "sit"
+        }
+       }
+      },
+      "reply": "সেটাও ঠিক আছে। সবার মন এক রকম হয় না।",
+      "evidence": [
+       "west-2020"
+      ]
+     }
+    ]
+   },
+   "duration": 27.5
+  },
+  {
+   "id": "wl-night",
+   "title": "রাত দুইটা",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "nirjhum"
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-night-1",
+     "text": "রাত দুইটা। পাখির জ্বর।",
+     "start": 0,
+     "end": 3.1,
+     "evidence": [],
+     "cue": {
+      "view": "sleeper"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-night-2",
+     "text": "সন্ধ্যায় ডাক্তার দেখেছেন। তবু মায়ের চোখ লাগে না।",
+     "start": 3.1,
+     "end": 8.7,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-night-3",
+     "text": "ওখানে রাত এগারোটা। ফোন বাজে, কেউ ধরে না।",
+     "start": 8.7,
+     "end": 13.4,
+     "evidence": [],
+     "cue": {
+      "view": "clocks",
+      "stage": {
+       "glow": [
+        "thread",
+        "clock"
+       ],
+       "poses": {
+        "hero": "call"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-night-4",
+     "text": "এত রাতে কাকে ডাকব?",
+     "start": 13.4,
+     "end": 16.4,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "mood": 0.3,
+       "poses": {
+        "hero": "late"
+       }
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-night-5",
+     "text": "ঘুম না হলে মগজ সামনের বিপদকে বড় করে দেখে।",
+     "start": 16.4,
+     "end": 21.3,
+     "evidence": [
+      "goldstein-2013"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "hypothalamus",
+       "amygdala",
+       "insula"
+      ],
+      "labels": [
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 6,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-night-6",
+     "text": "কাঁধ আর ঘাড় শক্ত হয়ে থাকে। মাথা ধরে।",
+     "start": 21.3,
+     "end": 25.9,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "shoulders",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "ghost",
+       "spine": "solid",
+       "ribcage": "ghost",
+       "shoulder-girdle": "solid",
+       "neck-shoulder-muscles": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "ghost"
+      },
+      "highlight": [
+       "neck-shoulder-muscles"
+      ],
+      "labels": [
+       "neck-shoulder-muscles"
+      ],
+      "paths": [
+       "motor"
+      ],
+      "physiology": {
+       "heartRate": 108,
+       "breathRate": 20,
+       "breathDepth": 0.7,
+       "tension": 0.83
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-night-7",
+     "text": "এটা ঢং নয়। মনের চাপ শরীরেও লাগে।",
+     "start": 25.9,
+     "end": 30,
+     "evidence": [
+      "apa-stress",
+      "selim-2010"
+     ],
+     "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "mood": 0.2,
+       "poses": {
+        "hero": "neck"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 30
+  },
+  {
+   "id": "wl-windows",
+   "title": "জানালাগুলো",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "note": "জানালা সত্যি কাছে আসে না। মনে যেমন লাগে, এটা তারই ছবি।",
+   "state": {
+    "view": "house",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "near",
+      "back",
+      "kid",
+      "by"
+     ],
+     "poses": {
+      "hero": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-windows-1",
+     "text": "বাজার থেকে ফিরতে একটু দেরি হলো।",
+     "start": 0,
+     "end": 3.9,
+     "evidence": [],
+     "cue": {
+      "view": "house",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-windows-2",
+     "text": "স্বামী বিদেশে, এত সাজগোজ কার জন্য?",
+     "start": 3.9,
+     "end": 8.1,
+     "evidence": [],
+     "cue": {
+      "view": "windows",
+      "stage": {
+       "glow": [],
+       "stretch": 0.55,
+       "poses": {
+        "hero": "startle"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "para",
+     "audio": null
+    },
+    {
+     "id": "wl-windows-3",
+     "text": "মাসে মাসে টাকা আসে। কষ্ট কিসের?",
+     "start": 8.1,
+     "end": 12,
+     "evidence": [],
+     "cue": {
+      "view": "watched",
+      "stage": {
+       "stretch": 1,
+       "mood": 0.25,
+       "poses": {
+        "hero": "flee"
+       },
+       "thoughts": [
+        "সবাই দেখছে",
+        "আমি কী করলাম?"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "para",
+     "audio": null
+    },
+    {
+     "id": "wl-windows-4",
+     "text": "বাংলাদেশের এক জরিপে, স্বামী দূরে কাজ করেন এমন স্ত্রীদের বেশির ভাগই অপমানের কথা শুনেছেন।",
+     "start": 12,
+     "end": 21,
+     "evidence": [
+      "rmmru-2019"
+     ],
+     "cue": {
+      "view": "watched",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-windows-5",
+     "text": "অন্যেরা বিচার করছে, এমন চাপে শরীরের সাড়া সবচেয়ে বড় হয়।",
+     "start": 21,
+     "end": 27.4,
+     "evidence": [
+      "dickerson-kemeny-2004"
+     ],
+     "cue": {
+      "view": "glands",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "solid",
+       "kidneys": "ghost",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "adrenals"
+      ],
+      "labels": [
+       "adrenals"
+      ],
+      "paths": [
+       "cortisol"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 10,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-windows-6",
+     "text": "বাজারে যাওয়া দোষ নয়। সেজে থাকাও দোষ নয়।",
+     "start": 27.4,
+     "end": 32.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "stretch": 0.5,
+       "mood": 0.1,
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 32.3
+  },
+  {
+   "id": "wl-his",
+   "title": "ওপারের ঘর",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bidesh",
+     "poses": {
+      "hero": "gaze"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-his-1",
+     "text": "একই রাত। এটা জসিমের ঘর।",
+     "start": 0,
+     "end": 3.2,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-his-2",
+     "text": "রাতের কাজ সেরে ফিরে দেখে, চারটা মিসড কল।",
+     "start": 3.2,
+     "end": 7.9,
+     "evidence": [],
+     "cue": {
+      "view": "over",
+      "stage": {
+       "poses": {
+        "hero": "phone"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-his-3",
+     "text": "ভোরে সে ফোন দেয়। আসমা তখন সবে ঘুমিয়েছে।",
+     "start": 7.9,
+     "end": 12.7,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "call"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-his-4",
+     "text": "ধরে না কেন? কোথায় গেল?",
+     "start": 12.7,
+     "end": 15.9,
+     "evidence": [],
+     "cue": {
+      "view": "chest",
+      "stage": {
+       "glow": [
+        "hot-chest"
+       ],
+       "stretch": 0.6,
+       "mood": 0.2,
+       "poses": {
+        "hero": "blank"
+       }
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-his-5",
+     "text": "মতলবের এক গবেষণায় প্রবাসী পুরুষদেরও মন খারাপের লক্ষণ গড়ের চেয়ে বেশি ছিল।",
+     "start": 15.9,
+     "end": 23.8,
+     "evidence": [
+      "kuhn-2020"
+     ],
+     "cue": {
+      "view": "picture",
+      "stage": {
+       "glow": [
+        "picture"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-his-6",
+     "text": "দুজনেই একা। দুজনেই ভাবে, অন্যজন বোঝে না।",
+     "start": 23.8,
+     "end": 28.5,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "ground"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "জসিমের জায়গায় হলে প্রথম কথাটা কী বলতেন?",
+    "options": [
+     {
+      "text": "এতক্ষণ কোথায় ছিলে?",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "stretch": 0.9,
+        "poses": {
+         "hero": "ground"
+        }
+       }
+      },
+      "reply": "জেরা শুনলে মানুষ গুটিয়ে যায়। জ্বরের কথাটা আর বলা হয় না।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "রাতে চারবার ফোন দিয়েছিলে, সব ঠিক আছে?",
+      "fits": true,
+      "cue": {
+       "view": "call",
+       "stage": {
+        "stretch": 0,
+        "mood": 0,
+        "poses": {
+         "hero": "gaze"
+        }
+       }
+      },
+      "reply": "এবার আসমা জ্বরের রাতটার কথা বলতে পারে।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "টাকা তো পাঠাই, আর কী চাও?",
+      "fits": false,
+      "cue": {
+       "view": "chest",
+       "stage": {
+        "stretch": 0.9,
+        "poses": {
+         "hero": "blank"
+        }
+       }
+      },
+      "reply": "টাকা লাগে। একজন শোনার মানুষও লাগে।",
+      "evidence": [
+       "nhs-helping-others",
+       "nhs-loneliness"
+      ]
+     },
+     {
+      "text": "কাল থেকে রোজ একটা সময় ঠিক করি।",
+      "fits": true,
+      "cue": {
+       "view": "picture",
+       "stage": {
+        "stretch": 0,
+        "mood": 0,
+        "glow": [
+         "picture"
+        ],
+        "poses": {
+         "hero": "gaze"
+        }
+       }
+      },
+      "reply": "নেপালের এক গবেষণায় রোজ কথা হওয়া স্ত্রীদের মনের জোর বেশি ছিল।",
+      "evidence": [
+       "aryal-2020"
+      ]
+     }
+    ]
+   },
+   "duration": 28.5
+  },
+  {
+   "id": "wl-inlaw",
+   "title": "ছোঁয়া হয়নি থালাটা",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "back",
+      "kid",
+      "by"
+     ],
+     "poses": {
+      "hero": "blank",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-inlaw-1",
+     "text": "সারা দিন মুখ ভার। টাকার দেমাগ!",
+     "start": 0,
+     "end": 3.8,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-2",
+     "text": "আসমা কিছু বলল না।",
+     "start": 3.8,
+     "end": 6.8,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.2,
+       "poses": {
+        "hero": "ground"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-3",
+     "text": "তখন শাশুড়ির চোখে পড়ল থালাটা। দুপুরের ভাত, ছোঁয়াও হয়নি।",
+     "start": 6.8,
+     "end": 13.2,
+     "evidence": [],
+     "cue": {
+      "view": "rice",
+      "stage": {
+       "glow": [
+        "rice"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-4",
+     "text": "কাল রাতে ঘুমাওনি, না?",
+     "start": 13.2,
+     "end": 16.2,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-5",
+     "text": "পাখির জ্বর ছিল, মা। ওর আব্বুও ফোন ধরেনি।",
+     "start": 16.2,
+     "end": 20.9,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "mood": 0.1,
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-6",
+     "text": "আমারও বুকটা খালি লাগে। ও তো আমার ছেলে।",
+     "start": 20.9,
+     "end": 25.5,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-7",
+     "text": "তুমি একটু শোও। পাখিকে আমি দেখি।",
+     "start": 25.5,
+     "end": 29.4,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "mood": 0
+      }
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "wl-inlaw-8",
+     "text": "নেপালের এক গবেষণায়, পরিবারের ভরসা কম পেলে মন খারাপের লক্ষণ বেশি।",
+     "start": 29.4,
+     "end": 36.4,
+     "evidence": [
+      "sigdel-2025"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 36.4
+  },
+  {
+   "id": "wl-child",
+   "title": "আব্বু কি ফোনের ভেতরে?",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "child",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "near",
+      "back",
+      "by"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-child-1",
+     "text": "আব্বু কি ফোনের ভেতরে থাকে?",
+     "start": 0,
+     "end": 3.5,
+     "evidence": [],
+     "cue": {
+      "view": "kid"
+     },
+     "voice": "other",
+     "who": "kid",
+     "audio": null
+    },
+    {
+     "id": "wl-child-2",
+     "text": "পাখি আজকাল অল্পতেই কাঁদে। মায়ের গা ছাড়ে না।",
+     "start": 3.5,
+     "end": 8.7,
+     "evidence": [
+      "nhs-child-anxiety"
+     ],
+     "cue": {
+      "view": "child",
+      "stage": {
+       "poses": {
+        "hero": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-child-3",
+     "text": "ছোটরা অনেক সময় বলতে পারে না কী লাগছে। আচরণে দেখায়।",
+     "start": 8.7,
+     "end": 14.5,
+     "evidence": [
+      "nhs-child-anxiety"
+     ],
+     "cue": {
+      "view": "child"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-child-4",
+     "text": "আব্বু দূরে কাজ করে। ওই ঘড়িটা আব্বুর।",
+     "start": 14.5,
+     "end": 19,
+     "evidence": [],
+     "cue": {
+      "view": "clocks",
+      "stage": {
+       "glow": [
+        "clock"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-child-5",
+     "text": "সন্ধ্যায় আব্বু ফোন দেবে। আমরা একসঙ্গে কথা বলব।",
+     "start": 19,
+     "end": 24.4,
+     "evidence": [],
+     "cue": {
+      "view": "child",
+      "stage": {
+       "glow": [
+        "thread"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-child-6",
+     "text": "ছোট, সত্যি কথা। আর রোজকার একটা নিয়ম।",
+     "start": 24.4,
+     "end": 28.9,
+     "evidence": [
+      "nhs-child-anxiety",
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-child-7",
+     "text": "অনেক দিন চললে, বা স্কুলে যেতে না চাইলে, ডাক্তারকে জানান।",
+     "start": 28.9,
+     "end": 35.1,
+     "evidence": [
+      "nhs-child-anxiety",
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "kid",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 35.1
+  },
+  {
+   "id": "wl-steps",
+   "title": "একটা একটা করে",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "visit",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "near",
+      "back",
+      "kid"
+     ],
+     "poses": {
+      "hero": "toRight",
+      "by": "tellLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-steps-1",
+     "text": "আমার বরও ওমানে ছিল। আমিও লুকিয়ে কাঁদতাম।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "wl-steps-2",
+     "text": "বিকেলে এসো। চা খেতে খেতে বলো।",
+     "start": 4.8,
+     "end": 8.5,
+     "evidence": [],
+     "cue": {
+      "view": "visit",
+      "stage": {
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "wl-steps-3",
+     "text": "আগে একটা লম্বা শ্বাস। জোর করে নয়, আরাম করে।",
+     "start": 8.5,
+     "end": 13.6,
+     "evidence": [
+      "nhs-breathing"
+     ],
+     "cue": {
+      "view": "lungs",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "ghost",
+       "diaphragm": "solid",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "solid",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "lungs",
+       "diaphragm"
+      ],
+      "labels": [
+       "diaphragm"
+      ],
+      "paths": [
+       "breath-nerve"
+      ],
+      "physiology": {
+       "heartRate": 76,
+       "breathRate": 6,
+       "breathDepth": 0.9,
+       "tension": 0.09
+      },
+      "cut": 0,
+      "ease": 10,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-steps-4",
+     "text": "সব জানালা একবারে বন্ধ হয় না। একটা একটা করে।",
+     "start": 13.6,
+     "end": 18.7,
+     "evidence": [],
+     "cue": {
+      "view": "touch",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "away": [
+        "near",
+        "back",
+        "kid",
+        "by"
+       ],
+       "stretch": 0.9,
+       "mood": 0.2,
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "জানালাগুলো ফেরত পাঠান। চারটা জিনিস ছুঁয়ে দিন।",
+    "done": "জানালাগুলো আবার নিজের দেয়ালে।",
+    "note": "এটা একটা ছবি। আসল জীবনে সময় লাগে, আর তাতে দোষ নেই।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "away": [
+       "near",
+       "back",
+       "kid",
+       "by"
+      ],
+      "glow": [],
+      "poses": {
+       "hero": "sit"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.95,
+     "mood": 0.3
+    },
+    "spots": [
+     {
+      "mark": "clock",
+      "name": "ওপারের ঘড়ি",
+      "reply": "রোজ ফোনের একটা সময় ঠিক করুন। অল্প হোক, মন দিয়ে।",
+      "evidence": [
+       "aryal-2020",
+       "nhs-loneliness"
+      ],
+      "cue": {
+       "view": "touch",
+       "stage": {
+        "glow": [
+         "kept"
+        ]
+       }
+      }
+     },
+     {
+      "mark": "khata",
+      "name": "হিসাবের খাতা",
+      "reply": "ধার আর খরচ দুজনে মিলে লিখুন। একা বইবেন না।",
+      "evidence": [
+       "sigdel-2025"
+      ],
+      "cue": {
+       "view": "touch",
+       "stage": {
+        "glow": [
+         "kept"
+        ]
+       }
+      }
+     },
+     {
+      "mark": "mora",
+      "name": "মোড়া",
+      "reply": "বিশ্বাসের একজনকে ডাকুন। চা খেতে খেতে বলুন।",
+      "evidence": [
+       "nhs-loneliness",
+       "nhs-low-mood"
+      ],
+      "cue": {
+       "view": "touch",
+       "stage": {
+        "glow": [
+         "kept"
+        ]
+       }
+      }
+     },
+     {
+      "mark": "pakha",
+      "name": "হাতপাখা",
+      "reply": "নিজের একটা কাজ রাখুন। শুধু ভালো লাগে বলেই।",
+      "evidence": [
+       "nhs-loneliness"
+      ],
+      "cue": {
+       "view": "touch",
+       "stage": {
+        "glow": [
+         "kept"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "duration": 18.7
+  },
+  {
+   "id": "wl-help",
+   "title": "ডাক্তারের ঘরে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "sit",
+      "near": "toRight",
+      "doctor": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-help-1",
+     "text": "মাথাব্যথা, ক্লান্তি, ঘুম নেই। আগে শরীরটা দেখি।",
+     "start": 0,
+     "end": 5.3,
+     "evidence": [
+      "nhs-iron-anaemia",
+      "nhsw-underactive-thyroid"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "wl-help-2",
+     "text": "রক্ত কম কি না, থাইরয়েড ঠিক কি না, পরীক্ষায় জানা যায়।",
+     "start": 5.3,
+     "end": 11.4,
+     "evidence": [
+      "nhs-iron-anaemia",
+      "nhsw-underactive-thyroid"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "wl-help-3",
+     "text": "হঠাৎ প্রচণ্ড মাথাব্যথা, শরীর অবশ বা কথা জড়ালে ৯৯৯ নম্বরে ফোন করুন।",
+     "start": 11.4,
+     "end": 18.6,
+     "evidence": [
+      "nhs-wales-headache",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "face",
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-help-4",
+     "text": "দুই সপ্তাহের বেশি মন খারাপ, বা কিছুই ভালো না লাগা। দেরি না করে ডাক্তারকে বলুন।",
+     "start": 18.6,
+     "end": 26.8,
+     "evidence": [
+      "nhs-low-mood",
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-help-5",
+     "text": "কথা বলে চিকিৎসা আছে। দরকার হলে ওষুধও, সব বুঝিয়ে।",
+     "start": 26.8,
+     "end": 32.4,
+     "evidence": [
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "wl-help-6",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 32.4,
+     "end": 38.5,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-help-7",
+     "text": "মারধর, বের হতে না দেওয়া, টাকা আটকে চাপ দেওয়া। এগুলো নির্যাতন। ফোন করুন ১০৯।",
+     "start": 38.5,
+     "end": 46.6,
+     "evidence": [
+      "govuk-abuse",
+      "bd-dv-act-2010",
+      "bd-109"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-help-8",
+     "text": "আপনি চাইলে, সঙ্গে একজনকে নিয়ে আসুন।",
+     "start": 46.6,
+     "end": 51,
+     "evidence": [
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    }
+   ],
+   "duration": 51
+  },
+  {
+   "id": "wl-return",
+   "title": "তুমি শেখাও",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dughori",
+     "away": [
+      "near",
+      "kid",
+      "by"
+     ],
+     "poses": {
+      "hero": "toLeft",
+      "back": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "wl-return-1",
+     "text": "জসিম ফিরল। দেয়ালের শার্টটা আজ তার গায়ে।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-return-2",
+     "text": "এখন থেকে হিসাব আমি দেখব।",
+     "start": 4.8,
+     "end": 8.1,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "back",
+     "audio": null
+    },
+    {
+     "id": "wl-return-3",
+     "text": "এত দিন বাজার, ব্যাংক, ঘর তোলা, সব সামলেছে আসমা।",
+     "start": 8.1,
+     "end": 13.5,
+     "evidence": [
+      "uddin-2022"
+     ],
+     "cue": {
+      "view": "money",
+      "stage": {
+       "glow": [
+        "khata"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-return-4",
+     "text": "একসঙ্গে দেখি?",
+     "start": 13.5,
+     "end": 16.5,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "tellLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "wl-return-5",
+     "text": "ঠিক আছে। তুমি শেখাও, আমি শিখি।",
+     "start": 16.5,
+     "end": 20.3,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [
+        "kept"
+       ]
+      }
+     },
+     "voice": "companion",
+     "who": "back",
+     "audio": null
+    },
+    {
+     "id": "wl-return-6",
+     "text": "ফেরার পরও সময় লাগে। দুজনকে দুজনের নতুন করে চিনতে হয়।",
+     "start": 20.3,
+     "end": 26.3,
+     "evidence": [],
+     "cue": {
+      "view": "clocks"
+     },
+     "audio": null
+    },
+    {
+     "id": "wl-return-7",
+     "text": "আপনার ঘরেও দুইটা ঘড়ি থাকলে জানবেন, আপনি একা নন।",
+     "start": 26.3,
+     "end": 31.8,
+     "evidence": [
+      "nhs-loneliness",
+      "rmmru-2019"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 31.8
+  }
+ ],
+ "casting": {
+  "bidesh": {
+   "hero": "jasim"
+  },
+  "chamber": {
+   "hero": "asma",
+   "near": "shashuri"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "একা লাগা",
+   "en": "Loneliness",
+   "meaning": "কাছের মানুষের অভাব মনে হওয়া। ভরা ঘরেও হতে পারে, আর এটা রোগের নাম নয়।",
+   "evidence": [
+    "nhs-loneliness"
+   ]
+  },
+  {
+   "term": "কর্টিসল",
+   "en": "Cortisol",
+   "meaning": "চাপের সময় বাড়া একটা হরমোন। অন্যেরা বিচার করছে, এমন চাপে সাড়া সবচেয়ে বড়।",
+   "evidence": [
+    "dickerson-kemeny-2004",
+    "statpearls-cortisol"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "প্রবাসীর স্ত্রী সারা দিন চুপ। ঘরের মানুষ কী করবেন?",
+   "options": [
+    "দেমাগ ভেবে দূরে থাকবেন",
+    "জিজ্ঞেস করবেন, একটু কাজ হাতে নেবেন",
+    "পাড়ায় বলবেন"
+   ],
+   "answer": 1,
+   "explain": "মন দিয়ে শোনা আর ছোট কাজে হাত লাগানো, দুটোই পাশে থাকা।",
+   "scene": "wl-inlaw",
+   "evidence": [
+    "nhs-helping-others",
+    "sigdel-2025"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "বারবার মাথাব্যথা আর ক্লান্তি। আগে কী?",
+   "options": [
+    "মনের চাপ ভেবে সয়ে যাওয়া",
+    "রোজ ব্যথার ওষুধ",
+    "ডাক্তার দেখানো"
+   ],
+   "answer": 2,
+   "explain": "রক্ত কম থাকা বা থাইরয়েডেও এমন হতে পারে। তাই আগে শরীর দেখা।",
+   "scene": "wl-help",
+   "evidence": [
+    "nhs-iron-anaemia",
+    "nhsw-underactive-thyroid",
+    "nhs-wales-headache"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "টাকা এলেও একা লাগতে পারে। এটা ঢং নয়।",
+   "still": "wl-onset-4"
+  },
+  {
+   "text": "রোজ ফোনের একটা সময় ঠিক করুন।",
+   "still": "wl-night-3"
+  },
+  {
+   "text": "দেমাগ নয়। জিজ্ঞেস করুন, একটু কাজ হাতে নিন।",
+   "still": "wl-inlaw-7"
+  },
+  {
+   "text": "দুই সপ্তাহের বেশি মন খারাপে ডাক্তার।",
+   "still": "wl-help-4"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "গবেষণার ফল মিশ্র। সব প্রবাসীর স্ত্রী ভেঙে পড়েন, এমন কথা বলা হয় না।",
+  "নেপাল, ভারত ও পাকিস্তানের গবেষণা বাংলাদেশের মাপ নয়। যেখানে ব্যবহার হয়েছে, সূত্রে লেখা আছে।",
+  "মাথাব্যথা ও ক্লান্তিকে মনের চাপ বলে সরিয়ে রাখা হয় না। আগে ডাক্তার।",
+  "স্বামীর সন্দেহ বা ঘরে আটকে রাখাকে ভালোবাসা বলে দেখানো হয় না।",
+  "জানালা কাছে আসা উপমা, আর সেটা পর্দায় লেখা থাকে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "আসমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি। অপমানের কথার সংখ্যাটা (প্রায় ৮৯%) খবরের কাগজ থেকে পাওয়া, মূল প্রতিবেদনের টেবিল ৫.১.১ দেখা যায়নি, তাই পর্দায় বলা হয় না।"
+  }
+ ],
+ "duration": 311.4
+}

@@ -50,7 +50,7 @@ One or two lines, or one short scene, is enough. Whoever next touches that story
 | "ধাতু ক্ষয়" | T12 (18+) | Fear built by hoardings and quacks |
 | Grief that does not move after many months | T23 | Now a condition of its own in ICD-11 (BD-202) |
 | Someone in the family died by suicide | T23, `#/help/alone` | Blame and silence, never the way it happened |
-| Migrant workers and those they left | T11, T28 | Debt, shame, one phone call a week |
+| Migrant workers and those they left | T11, T28, **T55** | Debt, shame, one phone call a week. The wife who stays: `wife-left-home`, written |
 | People who had to flee, Rohingya people | T21, T22 | Needs someone from the community to read it first |
 | Hearing or seeing things after no sleep, fever or drugs | T30, T19 | A doctor first |
 | Short, understandable distress after a change | T00, T04 | "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" |

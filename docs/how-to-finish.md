@@ -41,7 +41,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03, T02 | written: pills in `sleep-paralysis` (`sl-worse-4`), `after-flood`, `two-homes`, `therapies`; painkillers in `tension` (`te-belief-4`); jarda, gul, cigarettes in `tension` (`te-belief-4b`, `-4c`). No source of ours is about jarda or gul themselves: look for one from Bangladesh |
 | 7 | Hair pulling, skin picking, never throwing away | T25 | written, two lines: `oc-outside-5b`, `-5c` in `ocd` |
 | 8 | Mood before the period | T15, T28 | written in `two-mirrors` (`kb-steps-2`, `-3`) and in `#/inside` (`cycle`) |
-| 9 | Those a migrant worker leaves behind | T11, T28 | one line in `men` (`mn-abroad-3b`). A wife's own story at home is being written; the one study we opened from Matlab ([West 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7440486)) found no clear difference in depression, so nothing on screen says there is one |
+| 9 | Those a migrant worker leaves behind | T11, T28 | one line in `men` (`mn-abroad-3b`). A wife's own story at home is written: `wife-left-home` (T55); the one study we opened from Matlab ([West 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7440486)) found no clear difference in depression, so nothing on screen says there is one |
 | 10 | Fear of going out at all | T36, T01 | written: `ph-avoid-4b` in `phobia`; `panic-attack` (`help-3`) |
 | 11 | People who had to flee, Rohingya people | T21, T22 | open; someone from the community reads it first |
 | 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | written: `lo-thoughts-6b` in `low-mood` |
@@ -61,7 +61,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | C3 regional speech, other languages | nobody | open. The text is data, one file per lesson, so a language is another set of files; each waits for a speaker of it |
 | C4 different lives, faiths and places | story builders | part; check the cast when all stories are in |
 | C9 who made it, what is checked, reporting a mistake | `main` ("পরিচিতি") | written, not run |
-| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | story builders | being written; check each against [the owner's points](review/five-points.md#the-owners-points) |
+| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | story builders | written; check each against [the owner's points](review/five-points.md#the-owners-points) |
 
 ## 3. The body and the hormones
 
