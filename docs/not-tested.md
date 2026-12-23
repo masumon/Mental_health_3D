@@ -34,6 +34,7 @@ Then tell the coding agent:
 ## Not run
 
 - [ ] **`npm run e2e` on the current code.** The words of the help, the alarm lines and the start notice have changed since, so a suite may fail on an old sentence rather than on a fault
+- [ ] Everything on `feature/body`: types, build, the unit tests "what is happening inside" and the living body, the browser suite `inside`, and `npm run content` with `sign()` and `journey()`. Only the syntax of the tool scripts and the links between the data files were checked
 - [ ] Anything on Windows or macOS: `npm ci`, tests, build, browser suites with the installed Chrome or Edge
 - [ ] The Gradle build, in Android Studio or with `gradlew`. `android/app/build.gradle` has only been read, never executed
 - [ ] The app on any phone or emulator, and Android's own Bengali voice through `MindVoice`
@@ -47,6 +48,8 @@ Then tell the coding agent:
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
 - [ ] The living body (`src/content/body-scenes.json`): lungs, bowel, striatum and arm bones are shapes drawn in code and have never been seen. The order to look in is at the end of [body-scene](body-scene.md)
+- [ ] `#/inside` and all 54 pages at `#/body/<id>`: the picture under each step, whether the words cover it on a small phone, the alarm signs that come first, the age buttons, the voice moving the steps on
+- [ ] The `bs-…` still of each body moment: not drawn yet, older stills stand in
 - [ ] Start page and end page of each story after the text changes
 - [ ] The lines added to older stories, with the picture under each: `in-thoughts-3b`, `in-thoughts-4b`, `in-belief-6`, `te-outside-5`, `te-help-5b`, `un-help-5b`, `sl-help-5a`, `dr-wake-5`, `dr-help-4b`, `lo-help-2b`, `lo-help-5b`, `oc-doctor-6b`, `at-help-3b`, `co-help-3b`
 - [ ] TalkBack with a person

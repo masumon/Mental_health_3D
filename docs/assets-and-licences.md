@@ -7,12 +7,15 @@ The credits people see are in the app under "পরিচিতি" and in [NOTI
 | Brain, heart, lungs, skeleton, skin | `public/models/brain*.glb`, `body*.glb` | BodyParts3D 4.0 | CC BY 4.0 | yes, with credit | in use |
 | Twenty-six people | `public/models/people/*.glb` | MakeHuman base mesh, clothes, hair | CC0 1.0 | yes | in use |
 | One still for every spoken line | `public/fallback/*.webp` | rendered from the two above | CC BY 4.0 applies to anatomy | yes, with credit | in use |
+| Lungs, bowel, striatum, arm bones (simplified) | `src/engine/forms.ts` | this project | owner's | yes | in use until real ones are put in, see the [body guide](body-guide.md) |
 | Places, water, boat, plants | code | this project | owner's | yes | in use |
 | River, rain, birds, night, music, heartbeat | code | this project | owner's | yes | in use |
 | Fonts | npm packages | Noto Sans Bengali, Baloo Da 2 | OFL 1.1 | yes | in use |
 | Libraries | npm packages | React, Three.js, three-mesh-bvh, Zod | MIT | yes | in use |
 
 Which BodyParts3D pieces make each part, and triangle counts: `tools/assets/build-report.json`.
+
+Better free anatomy models, with licences read at their own pages, are in the [body guide](body-guide.md), §১৪. None has been downloaded.
 
 **Code licence: not chosen.** Until the owner chooses one, all rights are reserved even though the repository can be read by anyone.
 

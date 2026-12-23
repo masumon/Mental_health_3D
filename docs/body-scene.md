@@ -43,6 +43,27 @@ const picture = moment('belly-knot', 'child'); // the same picture, as state for
 
 For attraction and craving use `fond`, `pull`, `cortisol` and `second-look`. Dopamine is drawn as wanting, not as pleasure, and nothing says that love is a hormone.
 
+## A feeling, a road, a doctor
+
+`src/content/inside.json` holds 31 feelings (`sign`), 23 roads through the body (`journey`: worry, being judged, low mood, craving, attraction, a memory, a dream, settling, the stages of life, the way back) and 20 physical causes. Every step names a moment above and its sources. The app shows them at `#/inside` (all feelings by place) and `#/body/<id>` (one, step by step). A story uses the same steps:
+
+```js
+import { sign, journey, doctorOf } from './body.mjs';
+
+segments: [
+  ...sign('dizzy', { only: ['messenger', 'organ', 'feel'], age: 'teen' }),
+  ...journey('craving'),
+]
+const { first, alarms, ev } = doctorOf('chest-tight'); // what goes to a doctor first, and what is an emergency
+```
+
+- Step kinds: `off` what set it off, `brain`, `messenger`, `organ`, `feel`, `shows` what others see, `passes`, `now` what to do, `body` a physical cause, `time`.
+- A sign with `check: true` (chest, breath, numbness and the like) shows the alarm signs and 999 before any explanation. Never change that order.
+- To add a feeling, copy the nearest one in `inside.json`. Fill `sure` and `unsure`, `family` and `doctor`, and give each step its `evidence`. Then `npm run content && npm test`.
+- Still pictures: `npm run stills -- --missing` also draws `bs-<moment>`. Once they exist, point `stills` in `inside.json` at them.
+
+What is known, what is disputed and what to build next: [the body guide](body-guide.md).
+
 ## Where it lives
 
 | File | What is in it |
@@ -50,6 +71,8 @@ For attraction and craving use `fond`, `pull`, `cortisol` and `second-look`. Dop
 | `src/content/body-scenes.json` | looks, bodies (heart, breath, tension), moments, ages, messengers. Change pictures here. |
 | `src/body/picture.mjs` | turns a name into a full picture. The app and the story tools both use it, so they cannot differ. |
 | `tools/content/body.mjs` | the helpers above |
+| `src/content/inside.json` | the feelings, roads and physical causes |
+| `src/ui/InsidePage.tsx`, `InsideList.tsx`, `frames.ts` | the two pages that show them |
 | `src/content/scenes.json` | camera views and the paths of nerves and hormones |
 | `src/content/anatomy.json` | every part: name, colour, surface, movement, source |
 | `src/engine/forms.ts` | lungs, bowel, striatum and arm bones, drawn in code inside the real skeleton |
