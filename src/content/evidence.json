@@ -1021,7 +1021,7 @@
    "kind": "reference",
    "url": "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
    "reviewed": "2026-06-18",
-   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক",
+   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক; সহিংসতার ঘরে বড় হওয়া শিশুর আচরণ ও আবেগের সমস্যা হতে পারে",
    "limits": "শুধু নারীদের নিয়ে; সম্পর্ক দেখায়, প্রত্যেকের ক্ষেত্রে এমন হবেই বলে না"
   },
   {
@@ -1472,6 +1472,50 @@
    "reviewed": "2020-02",
    "supports": "\"পাগল হয়ে যাচ্ছি\" ভাবনাটা প্যানিকে আসে, কিন্তু প্যানিকের কারণে তা হয় না; প্যানিক অ্যাটাক অনেকেরই হয়",
    "limits": "রোগীদের জন্য লেখা সহায়িকা, গবেষণা নয়; কতজনের হয় তার সংখ্যা দেয় না"
+  },
+  {
+   "id": "nhs-child-anxiety",
+   "org": "NHS",
+   "title": "Anxiety in children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-in-children/",
+   "reviewed": "2026-08-05",
+   "supports": "ছোট শিশু অনেক সময় বুঝতে বা বলতে পারে না কী লাগছে; খিটখিটে, কান্না, গা ঘেঁষে থাকা, রাতে জাগা, বিছানা ভেজানো; বেশি বা অনেক দিন চললে ডাক্তার",
+   "limits": "বাবা-মায়ের জন্য সাধারণ পরামর্শ; রোগ নির্ণয়ের তালিকা নয়"
+  },
+  {
+   "id": "nhs-child-depression",
+   "org": "NHS",
+   "title": "Depression in children and teenagers",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/children-depressed-signs/",
+   "reviewed": "2023-05-16",
+   "supports": "শিশু ও কিশোরের বিষণ্নতায় মন খারাপের সঙ্গে সারাক্ষণ খিটখিটে ভাব, আগ্রহ কমা, ক্লান্তি থাকতে পারে",
+   "limits": "পাতাটির পরের পর্যালোচনার তারিখ (মে ২০২৬) পেরিয়ে গেছে; খিটখিটে ভাব মানেই বিষণ্নতা নয়"
+  },
+  {
+   "id": "nhs-ptsd-children",
+   "org": "NHS",
+   "title": "Symptoms: post-traumatic stress disorder (PTSD), section on children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/symptoms/",
+   "reviewed": "2026-04-08",
+   "supports": "শিশুরা খেলায় ঘটনাটা ফিরিয়ে আনতে পারে, বিছানা ভেজাতে পারে, একা ঘুমাতে না চাইতে পারে, পেটব্যথা ও মাথাব্যথা হতে পারে",
+   "limits": "সব শিশুর এক রকম হয় না"
+  },
+  {
+   "id": "nimh-ocd-2023",
+   "org": "NIMH",
+   "title": "Obsessive-Compulsive Disorder: When Unwanted Thoughts or Repetitive Behaviors Take Over",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over",
+   "reviewed": "2023",
+   "supports": "সাধারণত শৈশবের শেষ থেকে তরুণ বয়সের মধ্যে শুরু; শিশু নিজের আচরণ অস্বাভাবিক বলে না-ও বুঝতে পারে, সাধারণত বাবা-মা বা শিক্ষক খেয়াল করেন",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ পুস্তিকা; ছাপার বছর পাতায় আবার মিলিয়ে নেওয়া দরকার"
   }
  ]
 }
