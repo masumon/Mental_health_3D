@@ -16,7 +16,7 @@ const glands = { ...person, ...all(CORTEX, 'ghost'), hypothalamus: 'solid', pitu
 export default {
   schemaVersion: '1.1.0',
   id: 'childless',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'সন্তান না হওয়া, বা হারানো',
   subtitle: 'শাহিদার কাঁথা',
   audience: 'যাঁরা সন্তান চেয়ে পাননি বা হারিয়েছেন, আর যাঁরা তাঁদের পাশে থাকেন',
@@ -158,6 +158,7 @@ export default {
         { text: 'কখনো কারণ খুঁজে পাওয়া যায় না। চিকিৎসাও সব সময় সফল হয় না।', ev: ['nhs-infertility'], ...doctor, cue: { view: 'talk' } },
         { text: 'গর্ভের সন্তান হারানোর পর বেশি রক্ত, তীব্র ব্যথা বা জ্বর হলে এখনই হাসপাতাল। দরকারে ৯৯৯।', ev: ['hse-miscarriage', 'govscot-miscarriage', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
         { text: 'মন দুই সপ্তাহের বেশি ভার থাকলে মনের ডাক্তারও। কাউন্সেলিং কারও কারও কাজে লেগেছে।', ev: ['nhs-grief', 'hexi-counselling'], cue: { view: 'pair', stage: { glow: [], poses: { near: 'offerRight', hero: 'toLeft' } } } },
+        { id: 'ch-help-6b', text: 'মন ভার চেপে রাখলে দুজনের সম্পর্কেও টান পড়তে পারে।', ev: ['who-depression'], cue: { view: 'talk' } },
         { text: 'কোথায় যাবেন বুঝতে না পারলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'], cue: { view: 'wide' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'talk', overlay: 'alone' } },
       ],
@@ -200,5 +201,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শাহিদা ও মামুনের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শাহিদা ও মামুনের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: ch-help-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

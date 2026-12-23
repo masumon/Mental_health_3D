@@ -17,7 +17,7 @@ const joined = { away: [], stretch: 0.7, poses: { hero: 'call', maa: 'call' } };
 export default {
   schemaVersion: '1.1.0',
   id: 'first-year',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'বিয়ের পরের প্রথম বছর',
   subtitle: 'তানিয়ার নতুন রান্নাঘর, নামহীন পাঁচটা বয়াম',
   audience: 'যাঁর নতুন বিয়ে হয়েছে, তাঁর স্বামী, শাশুড়ি, মা, আর যাঁরা নতুন কাউকে ঘরে আনছেন',
@@ -163,9 +163,11 @@ export default {
       state: start('chamber', 'wide'),
       segments: [
         { text: 'দুই সপ্তাহের বেশি প্রায় রোজ মন খারাপ থাকলে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'who-depression'] },
+        { id: 'fy-help-1b', text: 'মন ভার থেকে গেলে সংসার, পড়া, আপনজনের সঙ্গেও টান পড়ে। তাই আগে বলা ভালো।', ev: ['who-depression'], cue: { view: 'face' } },
         { text: 'কথা বলে চিকিৎসা আছে। দরকার হলে ওষুধও আছে।', ev: ['who-depression'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আগে একা কথা বলতে চাইলে ডাক্তারকে সেটা বলুন।', ev: ['who-lives-2014'], cue: { view: 'face' } },
         { text: 'মাঝখানে চাপে থাকা আরিফও নিজের জন্য আসতে পারে।', ev: ['nhs-stress', 'nhs-gad'], cue: { view: 'pair' } },
+        { id: 'fy-help-4b', text: 'আইনে আঠারোর আগে মেয়ে অপ্রাপ্তবয়স্ক, বিয়ে হলেও। তার জন্য ১০৯৮, দিনরাত, বিনা খরচে।', ev: ['bd-child-marriage-2017', 'bd-1098'], cue: { view: 'door' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-gad'], cue: { view: 'wide' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { poses: { near: 'offerRight' } } } },
         { text: 'ভয় দেখানো, মার বা ঘরে আটকে রাখা হলে ১০৯। এখনই বিপদ হলে ৯৯৯।', ev: ['bd-109', 'bd-999', 'bd-dv-act-2010'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
@@ -208,5 +210,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তানিয়ার প্রথম বছরের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি। ছবি এখনো তোলা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তানিয়ার প্রথম বছরের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি। ছবি এখনো তোলা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: fy-help-4b, fy-help-1b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

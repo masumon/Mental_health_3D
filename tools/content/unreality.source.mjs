@@ -15,7 +15,7 @@ const clear = { stretch: 0, pale: 0, mood: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'unreality',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'সব অবাস্তব লাগা',
   subtitle: 'নাবিলার কাচের দেয়াল',
   audience: 'যাঁর হঠাৎ চারপাশ বা নিজেকে অচেনা লাগে, আর যিনি তাঁর পাশে থাকেন',
@@ -106,6 +106,7 @@ export default {
       segments: [
         { text: 'মা রে, ওর ওপর কিছু ভর করেনি তো?', ev: [], ...seller },
         { text: 'চাচা মায়া থেকেই বলছেন। চোখ দুটো দেখলে ভয় লাগারই কথা।', ev: [], cue: { view: 'group' } },
+        { id: 'un-belief-2b', text: 'বোঝানো কঠিন। লোকে মাথা খারাপ ভাববে, এই ভয়ও থাকে। তাই না হেসে শুনুন।', ev: ['patientinfo-dpdr'], cue: { view: 'group' } },
         { text: 'তবে এর চেনা কারণ আছে। রাত জাগা, প্রচণ্ড চাপ, ভয়, পুরোনো কোনো আঘাত।', ev: ['cleveland-dpdr', 'msd-dpdr', 'sleep-dissociation-2015'], cue: { view: 'face' } },
         { text: 'দোয়া মনকে শান্ত করলে পড়ুন। সঙ্গে ঘুম, আর বারবার হলে ডাক্তারও লাগবে।', ev: ['nhs-dissociative', 'sleep-dissociation-2015'], cue: { view: 'pair', stage: { poses: { near: 'toRight', hero: 'toLeft' } } } },
       ],
@@ -154,6 +155,7 @@ export default {
         { text: 'কথা বলে এর চিকিৎসা হয়। অনেকেই ভালো হয়েছেন।', ev: ['nhs-dissociative', 'msd-dpdr'], ...doctor, cue: { view: 'doctor' } },
         { id: 'un-help-3b', text: 'কিশোরদেরও হয়। ওরা বলে, আমি যেন কাচের ওপারে। বাইরে থেকে শুধু অন্যমনস্ক দেখায়।', ev: ['childline-unreal', 'childmind-dissociation'], cue: { view: 'face' } },
         { text: 'বারবার হলে, অনেকক্ষণ থাকলে, বা পড়া, কাজ, মেলামেশা কঠিন হলে দেরি নয়।', ev: ['nhs-dissociative', 'cleveland-dpdr'], cue: { view: 'face' } },
+        { id: 'un-help-4b', text: 'কারও কারও এটা অনেক দিন থেকে যায়। তাই একা চেপে রাখবেন না।', ev: ['patientinfo-dpdr'], cue: { view: 'pair' } },
         { text: 'পেছনে প্যানিক, পুরোনো আঘাত বা শরীরের অসুখ থাকতে পারে। তাই ফেলে রাখবেন না।', ev: ['hunter-2004', 'cleveland-dpdr', 'msd-dpdr'], cue: { view: 'pair' } },
         { id: 'un-help-5b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-dissociative'], cue: { view: 'wide' } },
         { text: 'হঠাৎ কথা জড়ানো, শরীরের এক পাশ অবশ, বা প্রথমবার খিঁচুনি হলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'nhs-seizure', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
@@ -193,5 +195,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'চাপে মস্তিষ্কের সংকেত আর অ্যাড্রিনালিন এখন শরীরের ভেতরে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'কিশোর বয়সে কেমন হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'চাপে মস্তিষ্কের সংকেত আর অ্যাড্রিনালিন এখন শরীরের ভেতরে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'কিশোর বয়সে কেমন হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: un-belief-2b, un-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

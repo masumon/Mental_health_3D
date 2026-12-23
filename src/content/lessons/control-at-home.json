@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "control-at-home",
- "version": "0.1.1",
+ "version": "0.2.0",
  "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
  "subtitle": "সালমার ঘর",
  "sensitive": true,
@@ -1167,10 +1167,23 @@
      "audio": null
     },
     {
+     "id": "co-belief-4b",
+     "text": "কেন হয়? অনেক সমাজে ধরে নেওয়া হয়, পুরুষের কথাই শেষ কথা। এই ধারণা ঝুঁকি বাড়ায়।",
+     "start": 18.5,
+     "end": 27,
+     "evidence": [
+      "who-vaw"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
      "id": "co-belief-5",
      "text": "যে করে, দায় তার। এটা সালমার দোষ নয়।",
-     "start": 18.5,
-     "end": 23,
+     "start": 27,
+     "end": 31.5,
      "evidence": [
       "who-lives-2014",
       "refuge-supporter"
@@ -1183,8 +1196,8 @@
     {
      "id": "co-belief-6",
      "text": "এমন যে কারও সঙ্গে হতে পারে, পুরুষের সঙ্গেও।",
-     "start": 23,
-     "end": 28,
+     "start": 31.5,
+     "end": 36.5,
      "evidence": [
       "nhs-abuse",
       "mayo-men-abuse",
@@ -1196,7 +1209,7 @@
      "audio": null
     }
    ],
-   "duration": 28
+   "duration": 36.5
   },
   {
    "id": "co-door",
@@ -1852,10 +1865,23 @@
      "audio": null
     },
     {
+     "id": "co-help-6b",
+     "text": "সামলে ওঠা সোজা পথ নয়। কোনো দিন জোর লাগে, কোনো দিন ভার। পাশে মানুষ থাকলে সহজ হয়।",
+     "start": 39.8,
+     "end": 48.3,
+     "evidence": [
+      "qld-recovery"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
      "id": "co-help-7",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 39.8,
-     "end": 45.9,
+     "start": 48.3,
+     "end": 54.4,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -1866,7 +1892,7 @@
      "audio": null
     }
    ],
-   "duration": 45.9
+   "duration": 54.4
   },
   {
    "id": "co-close",
@@ -2144,7 +2170,12 @@
    "version": "0.2.1",
    "date": "2026-12-23",
    "note": "ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "দুর্বল জায়গায় নতুন কথা যোগ: co-belief-4b, co-help-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 265.6
+ "duration": 282.6
 }

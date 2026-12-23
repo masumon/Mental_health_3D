@@ -17,7 +17,7 @@ const empty = { away: ['hero'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'marriage-health',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'দাম্পত্য ও যৌন স্বাস্থ্য (১৮+)',
   subtitle: 'মাঝখানের চুপ',
   audience: 'প্রাপ্তবয়স্ক মানুষ, যাঁদের ঘরে একটা কথা না বলা রয়ে গেছে',
@@ -86,6 +86,7 @@ export default {
         { text: 'নাসির ভাবে, ও আমাকে ছোট করে দেখে।', ev: [], cue: { view: 'his' } },
         { text: 'কী রে, সুখবর কবে?', ev: [], voice: 'other', who: 'aunt', cue: { view: 'wide', stage: { mood: 0.35 } } },
         { text: 'আত্মীয়ের কাছে ওটা ঠাট্টা। এই ঘরে সেটা আরেকটা চাপ।', ev: [], cue: { view: 'gap' } },
+        { id: 'mh-outside-4b', text: 'সন্তানের কথা জিজ্ঞেস না করলেও চলে। জিজ্ঞেস করুন, "তোমরা কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'wide' } },
         { text: 'একজন শুধু খেয়াল করল। বন্ধু রাশেদ।', ev: [], cue: { view: 'his', stage: { mood: 0.2 } } },
         { text: 'তোকে কদিন চুপচাপ দেখি। শুনব? কাউকে বলব না।', ev: ['nhs-helping-others'], ...friend },
         { text: 'ঠাট্টা নয়, উপদেশও নয়। একটা প্রশ্ন।', ev: ['nhs-helping-others'], cue: { view: 'wide', stage: { mood: 0.1, stretch: 0.9 } } },
@@ -213,5 +214,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই চেয়ারের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই চেয়ারের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: mh-outside-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -14,7 +14,7 @@ const beside = { away: ['door', 'ma'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'memory',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'ভুলে যাওয়া ও স্মৃতি',
   subtitle: 'ফারহানার রান্নাঘর',
   audience: 'যিনি আজকাল অনেক কিছু ভুলে যান, আর যাঁর ঘরে কেউ ভুলে যাচ্ছেন',
@@ -97,6 +97,7 @@ export default {
         { text: 'খেয়েছে মা। দাদি প্রশ্নটা আজ চারবার করলেন।', ev: ['nia-memory', 'nhs-alzheimers-symptoms'], cue: { view: 'three' } },
         { text: 'বয়স হলে মানুষ ভোলে। দেখানোর কী আছে?', ev: [], ...mother, cue: { view: 'ma' } },
         { text: 'এই কথাটা অর্ধেক ঠিক। বারবার একই প্রশ্ন, চেনা পথ হারানো, এগুলো দেখাতে হয়।', ev: ['nia-memory', 'nhs-memory-loss'], cue: { view: 'three', stage: { glow: ['ma'] } } },
+        { id: 'me-belief-4b', text: 'ভরসার পড়শি আর দোকানিকে জানিয়ে রাখুন। একা পথে দেখলে তাঁরা যেন ফোন করেন।', ev: ['alz-walking'], cue: { view: 'wide' } },
         { text: 'আবার ভুলে যাওয়া মানেই বড় রোগ, সেটাও নয়।', ev: ['nhs-memory-loss'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'wonder' } } } },
         { text: 'চাপ, কম ঘুম, দুশ্চিন্তা, মন খারাপেও মানুষ ভোলে।', ev: ['nhs-memory-loss'], cue: { view: 'wide', stage: { glow: ['khata'] } } },
       ],
@@ -197,5 +198,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'হঠাৎ এলোমেলো হওয়ার কারণ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'আগে দেখানোর লাভ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'হঠাৎ এলোমেলো হওয়ার কারণ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'আগে দেখানোর লাভ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: me-belief-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

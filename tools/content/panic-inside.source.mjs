@@ -8,7 +8,7 @@ const tanvir = { voice: 'companion', who: 'near' };
 export default {
   schemaVersion: '1.1.0',
   id: 'panic-inside',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'প্যানিক অ্যাটাক',
   subtitle: 'রাকিবের এক রাত',
   audience: 'যাঁর এমন হয়, আর যিনি তাঁর পাশে থাকেন',
@@ -127,6 +127,7 @@ export default {
         { text: 'দোয়া চলুক, চিকিৎসাও চলুক। একটার জন্য আরেকটা থামাতে হয় না।', ev: [], cue: { view: 'tea' } },
         { text: 'আমারও হয়েছিল। বাসে।', ev: [], voice: 'other', who: 'beside', cue: { view: 'trio', stage: { poses: { hero: 'toRight', beside: 'tellLeft' } } } },
         { id: 'in-belief-6', text: 'প্যানিক অনেকেরই হয়। অনেকে লজ্জায় বলেন না।', ev: ['cntw-panic-2020', 'baker-2022'], cue: { view: 'wide' } },
+        { id: 'in-belief-7', text: 'কেউ নিজের কথা খুলে বললে অন্যের লজ্জাও কমে। হাসবেন না, পাশে বসে শুনুন।', ev: ['lancet-stigma-2022'], cue: { view: 'trio' } },
       ],
     },
     {
@@ -147,8 +148,10 @@ export default {
         null,
         { text: 'আগে দেখে নিই, অন্য কারণ আছে কি না। থাইরয়েড, রক্তশূন্যতা, কোনো ওষুধ বা নেশা।', ev: ['nice-cg113-public', 'nhs-palpitations'], voice: 'other', who: 'doctor', cue: { view: 'doctor' } },
         { text: 'এটার নাম প্যানিক অ্যাটাক। এর চিকিৎসা আছে।', ev: ['nice-cg113-public', 'nhs-panic-disorder', 'who-anxiety'], voice: 'other', who: 'doctor', cue: { view: 'talk' } },
+        { id: 'in-help-3c', text: 'কেন শুরু হয়, পুরো জানা নেই। কখনো স্পষ্ট কারণ ছাড়াই আসে। এটা দুর্বলতা নয়।', ev: ['nhs-wales-panic'], voice: 'other', who: 'doctor', cue: { view: 'doctor' } },
         { id: 'in-help-3b', text: 'ছোটদেরও হয়। বুক ধড়ফড় করে, মাথা ঘোরে, শ্বাস নিতে কষ্ট হয়। ওরা শুধু বলে, খারাপ লাগছে।', ev: ['cdc-child-anxiety', 'nhs-child-anxiety'], cue: { view: 'face' } },
         { text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ডাক্তার ওষুধও দেন।', ev: ['nhs-panic-disorder', 'who-anxiety'], cue: { view: 'pair' } },
+        { id: 'in-help-4c', text: 'চিকিৎসার লক্ষ্য দুটো। অ্যাটাক কমানো, আর কষ্টটা হালকা করা।', ev: ['nhs-wales-panic'], cue: { view: 'pair' } },
         { id: 'in-help-4b', text: 'ঘুমের ওষুধ নিজে নিজে শুরু করবেন না। রোজ খেলে হঠাৎ বন্ধও করবেন না।', ev: ['who-anxiety', 'nhs-diazepam'] },
         { text: 'বারবার হলে, বা ভয়ে চলাফেরা কমে গেলে দেরি করবেন না। মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী দেখান।', ev: ['nhs-wales-panic', 'nhs-panic-disorder'], cue: { view: 'face', stage: { poses: { hero: 'toLeft' } } } },
         { text: 'আর বুকে চাপ, নতুন শ্বাসকষ্ট বা জ্ঞান হারালে আগে হাসপাতাল।', ev: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
@@ -189,5 +192,7 @@ export default {
   publishStatus: 'PROTOTYPE',
   revisions: [
     { version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া, লেখা বেশি ছিল।' },
-    { version: '0.2.0', date: '2026-12-23', note: 'রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ছোটদের প্যানিক কেমন, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+    { version: '0.2.0', date: '2026-12-23', note: 'রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ছোটদের প্যানিক কেমন, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' },
+    { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: in-belief-7, in-help-3c, in-help-4c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' },
+  ],
 };

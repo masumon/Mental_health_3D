@@ -14,7 +14,7 @@ const inbody = { ...person, ...all(CORTEX, 'ghost'), ...all(HEART, 'solid'), hyp
 export default {
   schemaVersion: '1.1.0',
   id: 'children-away',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'সন্তান দূরে, মাসিক বন্ধ',
   subtitle: 'হাসিনার বারান্দা',
   audience: 'মাঝবয়সী নারী, আর তাঁর স্বামী ও সন্তান',
@@ -146,9 +146,11 @@ export default {
       segments: [
         { text: 'গরম, ঘুম, মন, সবটাই বলুন। এতে লজ্জার কিছু নেই।', ev: ['nhsw-menopause'], ...doctor, cue: { view: 'doctor' } },
         { text: 'উপায় কয়েক রকম। কোনটা আপনার জন্য ঠিক, দেখে বলব।', ev: ['nhsw-menopause', 'who-menopause'], ...doctor, cue: { view: 'talk' } },
+        { id: 'ca-help-2b', text: 'হরমোন দিয়ে হয়, হরমোন ছাড়াও হয়। আপনার আগের অসুখ আর আপনার ইচ্ছা, দুটোই দেখব।', ev: ['who-menopause'], ...doctor, cue: { view: 'doctor' } },
         { text: 'মাসিক পুরো এক বছর বন্ধ থাকার পর আবার রক্ত গেলে, একবার হলেও তাড়াতাড়ি দেখান।', ev: ['nhs-postmeno-bleeding', 'nhsw-menopause'], cue: { view: 'face' } },
         { text: 'বেশির ভাগ সময় বড় কিছু নয়। তবু পরীক্ষাটা দরকার।', ev: ['nhs-postmeno-bleeding'], cue: { view: 'pair' } },
         { text: '৪৫ বছরের আগে মাসিক বন্ধ হলেও ডাক্তারকে জানান।', ev: ['nhsw-menopause'], cue: { view: 'talk' } },
+        { id: 'ca-help-5b', text: 'লজ্জায় চেপে রাখবেন না। এই বয়সে হাড় দুর্বল হতে পারে, হৃদ্‌রোগের ঝুঁকিও বাড়ে।', ev: ['who-menopause'], cue: { view: 'face' } },
         { text: 'দুই সপ্তাহ ধরে প্রায় সারা দিন মন খারাপ, বা কিছুই ভালো না লাগা। এটাও বলার মতো কষ্ট।', ev: ['who-depression'], cue: { view: 'face' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
         { text: 'স্ত্রীরোগের ডাক্তার, বা কাছের স্বাস্থ্যকেন্দ্র দিয়ে শুরু করুন।', ev: ['who-menopause'], cue: { view: 'door', stage: { glow: ['door'] } } },
@@ -190,5 +192,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসিনার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসিনার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: ca-help-2b, ca-help-5b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

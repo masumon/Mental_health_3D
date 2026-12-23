@@ -16,7 +16,7 @@ const empty = { away: ['hero'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'shame-cycle',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+)',
   subtitle: 'চার ঘরের চাকা',
   audience: 'প্রাপ্তবয়স্ক মানুষ, যাঁরা একটা অভ্যাস নিয়ে একা একা লজ্জায় আছেন',
@@ -168,6 +168,7 @@ export default {
         { text: 'মন খারাপ আর দুশ্চিন্তার খবরও নিই। কখনো শিকড়টা সেখানে।', ev: ['nm-pornography-2026', 'who-depression'], ...doctor, cue: { view: 'doctor' } },
         { text: 'চিকিৎসা মূলত কথা বলে। টান চেনা, আর নতুন পথ শেখা।', ev: ['nm-pornography-2026'], ...doctor },
         { text: 'সংসারে জানাজানি হলে সঙ্গীর কষ্টটাও সত্যি। দুজনে মিলেও সাহায্য নেওয়া যায়।', ev: ['nm-pornography-2026', 'relate-porn'], cue: { view: 'wide' } },
+        { id: 'sc-help-6b', text: 'বাড়ির মানুষ জানলে গালি নয়। লজ্জা বাড়লে চাকাটাই আবার ঘোরে।', ev: ['nm-pornography-2026'], cue: { view: 'wheel' } },
         { text: 'মনোরোগ বিশেষজ্ঞ বা ক্লিনিক্যাল সাইকোলজিস্ট দেখান। গোপন ওষুধ নয়।', ev: ['nm-pornography-2026', 'tbs-street-cure-2022'], cue: { view: 'doctor' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'wide', overlay: 'alone' } },
       ],
@@ -210,5 +211,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চার ঘরের চাকার গল্পের প্রথম খসড়া। ভাষা, চিকিৎসা ও আইনের দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চার ঘরের চাকার গল্পের প্রথম খসড়া। ভাষা, চিকিৎসা ও আইনের দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: sc-help-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

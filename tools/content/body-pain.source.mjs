@@ -18,7 +18,7 @@ const at = (view, stage, rest = {}) => { const { place, ...s } = stage; return s
 export default {
   schemaVersion: '1.1.0',
   id: 'body-pain',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'শরীরে কষ্ট, রিপোর্ট স্বাভাবিক',
   subtitle: 'করিমের রেডিও',
   audience: 'যাঁর কষ্ট পরীক্ষায় ধরা পড়ে না, যাঁর মাথায় রোগের ভয় ঘোরে, আর যিনি তাঁর ঘরের মানুষ',
@@ -65,6 +65,7 @@ export default {
         { text: 'রিপোর্ট তো ভালো। কিছু হয় নাই তোমার!', ev: [], voice: 'other', who: 'by', cue: { view: 'by' } },
         { text: 'কাজ ফাঁকি দেওয়ার বাহানা।', ev: [], voice: 'other', who: 'by', cue: { view: 'three', stage: { poses: { hero: 'startle', near: 'toRight', by: 'shrug' } } } },
         { text: 'কথাটা ব্যথার ওপর আরেকটা ব্যথা।', ev: [], cue: { view: 'face', ease: 4, stage: { poses: { hero: 'blank', near: 'toRight', by: 'standing' }, mood: 0.4 } } },
+        { id: 'bp-outside-3b', text: 'মাঠে, হাটে, কাজের জায়গাতেও হেসে উড়িয়ে দেবেন না। জিজ্ঞেস করুন, "কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'three' } },
         { text: 'করিম আর কাউকে বলেন না। দোকান থেকে বড়ি এনে খান।', ev: [], cue: { view: 'wide', ease: 5, stage: { ...alone, glow: ['file'], stretch: 0, mood: 0.4, poses: { hero: 'absent' } } } },
       ],
     },
@@ -196,5 +197,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'করিম ও রাফির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'করিম ও রাফির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: bp-outside-3b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

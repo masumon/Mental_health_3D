@@ -15,7 +15,7 @@ const slow = { heartRate: 58, breathRate: 11, breathDepth: 0.35, tension: 0.1 };
 export default {
   schemaVersion: '1.1.0',
   id: 'food-and-body',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'খাবার যখন ভারী লাগে',
   subtitle: 'জারার থালার পাথর',
   audience: 'খাওয়া বা শরীর নিয়ে যাঁর কষ্ট, তাঁর মা, বাবা, আত্মীয় আর বন্ধু',
@@ -111,6 +111,7 @@ export default {
         { text: 'দোয়া মনে শান্তি দেয়। চলুক। পাশে ডাক্তারও লাগবে।', ev: ['nimh-eating'], cue: { view: 'over', stage: { poses: { hero: 'notice', by: 'toLeft' } } } },
         { text: 'এসব শখ। ইচ্ছা করলেই ঠিক হয়।', ev: [], ...father, cue: { view: 'father' } },
         { text: 'শখ নয়, ইচ্ছাও নয়। এটা অসুখ, আর এর চিকিৎসা আছে।', ev: ['nimh-eating'], cue: { view: 'face', stage: { poses: { hero: 'tired', by: 'sit' } } } },
+        { id: 'fb-belief-4b', text: 'শুধু কিশোরী মেয়ের নয়। ছেলেদের হয়, বড়দেরও হয়।', ev: ['nimh-eating'], cue: { view: 'over' } },
         { text: 'ফোনের ছবি দেখে নিজেকে মাপলে নিজের শরীর নিয়ে কষ্ট বাড়তে পারে।', ev: ['hhs-social-2023'], cue: { view: 'plate' } },
         { text: 'গায়ের রং কোনো দোষ নয়। শরীর কারও মন্তব্যের জিনিস নয়।', ev: [], cue: { view: 'hers', ease: 5 } },
       ],
@@ -205,5 +206,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'জারার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'জারার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: fb-belief-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

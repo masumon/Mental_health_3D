@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "postpartum",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "সন্তান জন্মের পর",
  "subtitle": "যে আলো শুধু বাচ্চার গায়ে পড়ে",
  "audience": "নতুন মা ও বাবা, আর যাঁরা তাঁদের ঘরে থাকেন",
@@ -1163,6 +1163,19 @@
       }
      },
      "audio": null
+    },
+    {
+     "id": "pp-belief-7",
+     "text": "হাসি নয়, খোঁটা নয়। ঘরের কাজে হাত লাগান। তাঁকে একটু ঘুমাতে দিন।",
+     "start": 29.8,
+     "end": 36.7,
+     "evidence": [
+      "nhs-postnatal-depression"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
     }
    ],
    "interaction": {
@@ -1275,7 +1288,7 @@
      }
     ]
    },
-   "duration": 29.8
+   "duration": 36.7
   },
   {
    "id": "pp-father",
@@ -1828,10 +1841,23 @@
      "audio": null
     },
     {
+     "id": "pp-help-2c",
+     "text": "কিশোরী মায়েদের এটা আরও বেশি দেখা যায়। ভরসার মানুষ পাশে থাকাটাই বড় সুরক্ষা।",
+     "start": 24.9,
+     "end": 33,
+     "evidence": [
+      "epa-teen-parents-2024"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
      "id": "pp-help-3",
      "text": "কথা বলে করার চিকিৎসা আছে। কোথাও কোথাও প্রশিক্ষণ পাওয়া স্বাস্থ্যকর্মী ঘরে এসেও করেন।",
-     "start": 24.9,
-     "end": 33.6,
+     "start": 33,
+     "end": 41.7,
      "evidence": [
       "nhs-postnatal-depression",
       "eappen-2018"
@@ -1844,8 +1870,8 @@
     {
      "id": "pp-help-4",
      "text": "ওষুধ লাগলে বলব। বুকের দুধ খাওয়ান, সেটা জানাবেন। নিজে শুরু বা বন্ধ করবেন না।",
-     "start": 33.6,
-     "end": 41.6,
+     "start": 41.7,
+     "end": 49.7,
      "evidence": [
       "nhs-postnatal-depression",
       "womenshealth-ppd",
@@ -1861,8 +1887,8 @@
     {
      "id": "pp-help-5",
      "text": "আমি ভাবতাম, ও শুধু ক্লান্ত। আমিও ভালো ছিলাম না।",
-     "start": 41.6,
-     "end": 47,
+     "start": 49.7,
+     "end": 55.1,
      "evidence": [],
      "cue": {
       "view": "pair",
@@ -1881,8 +1907,8 @@
     {
      "id": "pp-help-6",
      "text": "ঠিক সাহায্য পেলে বেশির ভাগ মা আবার ভালো বোধ করেন। কয়েক মাস লাগতে পারে।",
-     "start": 47,
-     "end": 54.6,
+     "start": 55.1,
+     "end": 62.7,
      "evidence": [
       "nhs-postnatal-depression"
      ],
@@ -1894,8 +1920,8 @@
     {
      "id": "pp-help-7",
      "text": "মরে যাওয়ার কথা মাথায় এলে আজই কাউকে বলুন। একা থাকবেন না।",
-     "start": 54.6,
-     "end": 60.9,
+     "start": 62.7,
+     "end": 69,
      "evidence": [
       "nhs-suicidal-thoughts",
       "nhs-postnatal-depression"
@@ -1908,7 +1934,7 @@
      "audio": null
     }
    ],
-   "duration": 60.9
+   "duration": 69
   },
   {
    "id": "pp-urgent",
@@ -2376,7 +2402,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "ফেলে রাখলে কী হতে পারে, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-23",
+   "note": "দুর্বল জায়গায় নতুন কথা যোগ: pp-help-2c, pp-belief-7। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 335.6
+ "duration": 350.6
 }

@@ -12,7 +12,7 @@ const clear = { mood: 0, stretch: 0, pale: 0, stare: 0, thoughts: [] };
 export default {
   schemaVersion: '1.1.0',
   id: 'coming-back',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'মাদক থেকে ফেরা',
   subtitle: 'শফিক আর তাঁর মা',
   audience: 'যিনি ছাড়তে চান কিন্তু পারছেন না, আর তাঁর মা, বাবা, ভাইবোন, বন্ধু',
@@ -156,6 +156,7 @@ export default {
         { text: 'চিকিৎসা আছে। কারও কাউন্সেলিং, কারও ওষুধও লাগে, আমার দেখাশোনায়।', ev: ['nida-treatment', 'nhs-drug-help'], ...doctor, cue: { view: 'doctor' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-drug-help'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'যত আগে, তত ভালো। শরীর, কাজ, সম্পর্ক বাঁচানোর সুযোগ থাকে।', ev: ['nida-misuse'], cue: { view: 'pair', stage: { glow: [] } } },
+        { id: 'cb-help-4b', text: 'কিশোর বয়সে মস্তিষ্ক তখনও গড়ছে। তখন শুরু হলে আসক্তির ঝুঁকি বেশি।', ev: ['nida-teen-brain'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
       ],
     },
@@ -195,5 +196,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শফিকের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শফিকের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: cb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

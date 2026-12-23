@@ -20,7 +20,7 @@ const sister = { away: ['mate'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'voices',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'কেউ নেই, অথচ কথা শোনা যায়',
   subtitle: 'বাদলের দোকান',
   audience: 'যিনি এমন কিছু শোনেন যা অন্যরা শোনে না, আর তাঁর পরিবার, বন্ধু, পাড়ার মানুষ',
@@ -145,6 +145,7 @@ export default {
       segments: [
         { text: 'বাদল, আপনার কথা আগে আপনার মুখেই শুনি।', ev: ['nimh-psychosis'], ...doctor, cue: { view: 'doctor' } },
         { text: 'ডাক্তার শরীরও দেখেন। না ঘুমালে, নেশায় বা অন্য অসুখেও এমন হয়।', ev: ['nimh-psychosis'], cue: { view: 'talk' } },
+        { id: 'vo-doctor-2c', text: 'বেশির ভাগের শুরু কিশোর বয়সের শেষে বা বিশের কোঠায়। ছেলেদের একটু আগে।', ev: ['who-schizophrenia'], cue: { view: 'pair' } },
         { id: 'vo-doctor-2b', text: 'জ্বর খুব বেশি হলেও মানুষ যা নেই তা দেখতে বা শুনতে পারে। তখনও দেরি নয়, আজই ডাক্তার।', ev: ['nhs-hallucinations'], cue: { view: 'doctor' } },
         { text: 'তাড়াতাড়ি চিকিৎসা শুরু হলে সাধারণত বেশি কাজে দেয়।', ev: ['nhs-psychosis', 'nimh-psychosis'], cue: { view: 'pair' } },
         { text: 'ওষুধ, কথা বলে চিকিৎসা, পরিবারকে নিয়ে বসা। একসঙ্গে চলে।', ev: ['who-schizophrenia', 'nhs-psychosis'], cue: { view: 'talk' } },
@@ -240,5 +241,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'বাদলের গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'জ্বরে এমন হওয়ার কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'বাদলের গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'জ্বরে এমন হওয়ার কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: vo-doctor-2c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

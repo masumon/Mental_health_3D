@@ -16,7 +16,7 @@ const asleep = { heartRate: 60, breathRate: 11, breathDepth: 0.45, tension: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'nightmares',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'স্বপ্ন ও দুঃস্বপ্ন',
   subtitle: 'তুলির শেষ না হওয়া সিঁড়ি',
   audience: 'যাঁর দুঃস্বপ্নে ঘুম ভাঙে, আর যিনি তাঁর পাশে ঘুমান',
@@ -150,9 +150,12 @@ export default {
       state: start('chamber', 'wide'),
       segments: [
         { text: 'দুঃস্বপ্ন নিয়মিত এলে, আর ঘুম বা দিন নষ্ট করলে ডাক্তার দেখান।', ev: ['nhs-nightmares', 'cleveland-nightmare'] },
+        { id: 'dr-help-1b', text: 'ফেলে রাখলে দিনে ঝিমুনি আসে, পড়া আর মেজাজ নষ্ট হয়, শুতেও ভয় লাগে।', ev: ['mayo-nightmare'], cue: { view: 'face' } },
         { text: 'কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।', ev: ['nhs-nightmares'], ...doctor, cue: { view: 'doctor' } },
         { text: 'পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।', ev: ['nhs-nightmares', 'cleveland-nightmare'], cue: { view: 'talk' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।', ev: ['nhs-nightmares', 'aasm-nightmare-2018'], cue: { view: 'face' } },
+        { id: 'dr-help-4c', text: 'ছোটদের দুঃস্বপ্ন অনেক সময় তিন থেকে ছয় বছরে শুরু হয়। বয়সের সঙ্গে কমে আসে।', ev: ['mayo-nightmare'], cue: { view: 'talk' } },
+        { id: 'dr-help-4d', text: 'শিশু ভয় পেয়ে জাগলে পাশে থাকুন। দিনে বুঝিয়ে বলুন, স্বপ্নটা সত্যি নয়।', ev: ['cleveland-child-nightmares'], cue: { view: 'pair' } },
         { id: 'dr-help-4b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-nightmares'], cue: { view: 'wide' } },
         { text: 'নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।', ev: ['nhs-antidepressant-stop'], ...doctor, cue: { view: 'pair' } },
         { text: 'ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।', ev: ['cleveland-rbd'], cue: { view: 'door', stage: { glow: ['door'] } } },
@@ -194,5 +197,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন ঝিমানো আর ঘরের মানুষের ভুল বোঝা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন ঝিমানো আর ঘরের মানুষের ভুল বোঝা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: dr-help-1b, dr-help-4c, dr-help-4d। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -18,7 +18,7 @@ const braced = { ...person, ...all(CORTEX, 'solid'), amygdala: 'solid', hypothal
 export default {
   schemaVersion: '1.1.0',
   id: 'control-at-home',
-  version: '0.1.1',
+  version: '0.2.0',
   title: 'ঘরে নির্যাতন ও নিয়ন্ত্রণ',
   subtitle: 'সালমার ঘর',
   sensitive: true,
@@ -105,6 +105,7 @@ export default {
         { text: 'না। মার খাওয়া সংসারের নিয়ম নয়।', ev: ['who-lives-2014', 'bd-dv-act-2010'], ...jamila, cue: { view: 'near', stage: { stretch: 0.5 } } },
         { text: 'অপমান, টাকা আটকে রাখা, বের হতে না দেওয়াও নয়।', ev: ['bd-dv-act-2010', 'nhs-abuse'], ...jamila, cue: { view: 'pair', stage: { stretch: 0.4, poses: { hero: 'toLeft' } } } },
         { text: 'দেশের আইনেও এগুলো পারিবারিক সহিংসতা।', ev: ['bd-dv-act-2010'], cue: { view: 'door' } },
+        { id: 'co-belief-4b', text: 'কেন হয়? অনেক সমাজে ধরে নেওয়া হয়, পুরুষের কথাই শেষ কথা। এই ধারণা ঝুঁকি বাড়ায়।', ev: ['who-vaw'], cue: { view: 'near' } },
         { text: 'যে করে, দায় তার। এটা সালমার দোষ নয়।', ev: ['who-lives-2014', 'refuge-supporter'], cue: { view: 'face' } },
         { text: 'এমন যে কারও সঙ্গে হতে পারে, পুরুষের সঙ্গেও।', ev: ['nhs-abuse', 'mayo-men-abuse', 'govuk-abuse'], cue: { view: 'pair' } },
       ],
@@ -161,6 +162,7 @@ export default {
         { text: 'এখনই বিপদ হলে ৯৯৯।', ev: ['bd-999'], cue: { view: 'wide', overlay: 'emergency' } },
         { text: 'নারী ও শিশু নির্যাতনে ১০৯। আইনি সহায়তায় ১৬৬৯৯।', ev: ['bd-109', 'mowca-109', 'bd-16699'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'ভয়, না ঘুমানো বা মন ভার না কাটলে মনের ডাক্তারও দেখান। চিকিৎসা আছে।', ev: ['who-lives-2014', 'who-vaw'], cue: { view: 'face', stage: { glow: [] } } },
+        { id: 'co-help-6b', text: 'সামলে ওঠা সোজা পথ নয়। কোনো দিন জোর লাগে, কোনো দিন ভার। পাশে মানুষ থাকলে সহজ হয়।', ev: ['qld-recovery'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'talk', overlay: 'alone' } },
       ],
     },
@@ -203,5 +205,7 @@ export default {
   publishStatus: 'PROTOTYPE',
   revisions: [
     { version: '0.1.0', date: '2026-12-23', note: 'সালমার গল্পের প্রথম খসড়া। ভাষা, নিরাপত্তা ও আইনের দিক বিশেষজ্ঞ দেখেননি।' },
-    { version: '0.1.1', date: '2026-12-23', note: 'সব সূত্র মূল পাতায় আবার মিলিয়ে দেখা। প্রতিবেশীকে ইশারার বদলে আগে বলে রাখার কথা, WHO-র বইয়ে যেমন আছে। ১০৯-এর "শিশু" কথাটার জন্য মন্ত্রণালয়ের সূত্র যোগ।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+    { version: '0.1.1', date: '2026-12-23', note: 'সব সূত্র মূল পাতায় আবার মিলিয়ে দেখা। প্রতিবেশীকে ইশারার বদলে আগে বলে রাখার কথা, WHO-র বইয়ে যেমন আছে। ১০৯-এর "শিশু" কথাটার জন্য মন্ত্রণালয়ের সূত্র যোগ।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' },
+    { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: co-belief-4b, co-help-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' },
+  ],
 };

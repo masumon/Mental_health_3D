@@ -8,7 +8,7 @@ const teen = { age: 'teen' };
 const two = { away: ['near', 'baba', 'atithi'] }, home = { away: ['baba', 'atithi'] }, visit = { away: ['near', 'baba'] }, talk = { away: ['by', 'baba'] }, bus = { away: ['near', 'boy', 'reader', 'girl'] };
 
 export default {
-  schemaVersion: '1.1.0', id: 'two-mirrors', version: '0.1.0',
+  schemaVersion: '1.1.0', id: 'two-mirrors', version: '0.2.0',
   title: 'দুই আয়না', subtitle: 'কৈশোরে শরীর আর মন, রাজু ও মীমের চোখে',
   audience: '১০ থেকে ১৯ বছরের ছেলেমেয়ে, তাদের মা-বাবা, আর যাঁদের ঘরে এই বয়সের কেউ আছে',
   ages: ['teen', 'adult'],
@@ -159,6 +159,7 @@ export default {
         { text: 'এক-দুই ঘণ্টা পরপর প্যাড ভিজে যায়? সাত দিনের বেশি চলে? খুব ব্যথা? দেখিয়ে নাও।', ev: ['nhs-heavy-periods'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আট বছরের আগে শুরু হলে, বা পনেরোতেও শুরু না হলে ডাক্তার দেখাও।', ev: ['nhs-puberty'], ...doctor, cue: { view: 'talk' } },
         { text: 'প্রায় কিছুই খাচ্ছ না, বা মন খারাপ দুই সপ্তাহের বেশি? দেরি না করে বলো।', ev: ['nhs-eating', 'nhs-low-mood', 'nhs-child-depression'], cue: { view: 'face' } },
+        { id: 'kb-help-3b', text: 'এ বয়সের মনের কষ্ট ফেলে রাখলে বড় হয়েও তার ছাপ থাকতে পারে।', ev: ['who-adolescent-2025'], cue: { view: 'pair' } },
         { text: 'মনোবিজ্ঞানী, কাছের হাসপাতালের ডাক্তার বা কৈশোরবান্ধব কর্নার দিয়ে শুরু করা যায়।', ev: ['unicef-bd-afhs-2021', 'nhs-child-depression'], cue: { view: 'pair' } },
         { text: 'কারও ছোঁয়া বা কথায় খারাপ লাগলে, সেটা তোমার দোষ নয়। বিশ্বাসের একজনকে বলো।', ev: ['bd-1098', 'stopbullying-kids'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'বিয়ের চাপ এলেও ফোন করা যায়। ১০৯৮, শিশুদের জন্য, দিনরাত, বিনা খরচে।', ev: ['bd-1098', 'bd-child-marriage-2017'], cue: { ease: 4 } },
@@ -205,5 +206,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রাজু ও মীমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রাজু ও মীমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: kb-help-3b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "unreality",
- "version": "0.3.0",
+ "version": "0.4.0",
  "title": "সব অবাস্তব লাগা",
  "subtitle": "নাবিলার কাচের দেয়াল",
  "audience": "যাঁর হঠাৎ চারপাশ বা নিজেকে অচেনা লাগে, আর যিনি তাঁর পাশে থাকেন",
@@ -1309,10 +1309,23 @@
      "audio": null
     },
     {
+     "id": "un-belief-2b",
+     "text": "বোঝানো কঠিন। লোকে মাথা খারাপ ভাববে, এই ভয়ও থাকে। তাই না হেসে শুনুন।",
+     "start": 9.9,
+     "end": 17.2,
+     "evidence": [
+      "patientinfo-dpdr"
+     ],
+     "cue": {
+      "view": "group"
+     },
+     "audio": null
+    },
+    {
      "id": "un-belief-3",
      "text": "তবে এর চেনা কারণ আছে। রাত জাগা, প্রচণ্ড চাপ, ভয়, পুরোনো কোনো আঘাত।",
-     "start": 9.9,
-     "end": 17.1,
+     "start": 17.2,
+     "end": 24.4,
      "evidence": [
       "cleveland-dpdr",
       "msd-dpdr",
@@ -1326,8 +1339,8 @@
     {
      "id": "un-belief-4",
      "text": "দোয়া মনকে শান্ত করলে পড়ুন। সঙ্গে ঘুম, আর বারবার হলে ডাক্তারও লাগবে।",
-     "start": 17.1,
-     "end": 24.5,
+     "start": 24.4,
+     "end": 31.8,
      "evidence": [
       "nhs-dissociative",
       "sleep-dissociation-2015"
@@ -1344,7 +1357,7 @@
      "audio": null
     }
    ],
-   "duration": 24.5
+   "duration": 31.8
   },
   {
    "id": "un-ground",
@@ -1888,10 +1901,23 @@
      "audio": null
     },
     {
+     "id": "un-help-4b",
+     "text": "কারও কারও এটা অনেক দিন থেকে যায়। তাই একা চেপে রাখবেন না।",
+     "start": 27.3,
+     "end": 33.6,
+     "evidence": [
+      "patientinfo-dpdr"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
      "id": "un-help-5",
      "text": "পেছনে প্যানিক, পুরোনো আঘাত বা শরীরের অসুখ থাকতে পারে। তাই ফেলে রাখবেন না।",
-     "start": 27.3,
-     "end": 35,
+     "start": 33.6,
+     "end": 41.3,
      "evidence": [
       "hunter-2004",
       "cleveland-dpdr",
@@ -1905,8 +1931,8 @@
     {
      "id": "un-help-5b",
      "text": "মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
-     "start": 35,
-     "end": 42.8,
+     "start": 41.3,
+     "end": 49.1,
      "evidence": [
       "nhs-dissociative"
      ],
@@ -1918,8 +1944,8 @@
     {
      "id": "un-help-6",
      "text": "হঠাৎ কথা জড়ানো, শরীরের এক পাশ অবশ, বা প্রথমবার খিঁচুনি হলে এখনই ৯৯৯।",
-     "start": 42.8,
-     "end": 50.2,
+     "start": 49.1,
+     "end": 56.5,
      "evidence": [
       "nhs-stroke",
       "nhs-seizure",
@@ -1937,7 +1963,7 @@
      "audio": null
     }
    ],
-   "duration": 50.2
+   "duration": 56.5
   },
   {
    "id": "un-close",
@@ -2183,7 +2209,12 @@
    "version": "0.3.0",
    "date": "2026-12-23",
    "note": "কিশোর বয়সে কেমন হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.4.0",
+   "date": "2026-12-23",
+   "note": "দুর্বল জায়গায় নতুন কথা যোগ: un-belief-2b, un-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 255.8
+ "duration": 269.4
 }

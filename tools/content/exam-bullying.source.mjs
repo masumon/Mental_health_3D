@@ -9,7 +9,7 @@ const alone = { away: ['near', 'by'] }, withBaba = { away: ['by'] }, atDoor = { 
 const facing = { away: ['near', 'teacher'] }, beside = { away: ['teacher'] };
 
 export default {
-  schemaVersion: '1.1.0', id: 'exam-bullying', version: '0.1.0',
+  schemaVersion: '1.1.0', id: 'exam-bullying', version: '0.2.0',
   title: 'সাদা পাতার দেয়াল', subtitle: 'পরীক্ষার ভয় আর বুলিং, অর্কের চোখে',
   audience: '১০ থেকে ১৭ বছরের ছেলেমেয়ে, তাদের বাবা-মা, বন্ধু আর শিক্ষক',
   ages: ['teen'],
@@ -154,6 +154,7 @@ export default {
         { text: 'তাহলে মনোবিজ্ঞানী, মনোরোগ বিশেষজ্ঞ বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করো।', ev: ['nhs-exam-stress', 'nhs-child-anxiety-disorders'], cue: { view: 'talk' } },
         { text: 'কথা বলার চিকিৎসায় ভয়কে ছোট ছোট ভাগে সামলানো শেখা যায়।', ev: ['nhs-child-anxiety-disorders'], ...doctor, cue: { view: 'pair' } },
         { text: 'কেউ কষ্ট দিলে বা ভয় দেখালে ১০৯৮। শিশুদের জন্য, দিনরাত।', ev: ['bd-1098'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { id: 'eb-help-4b', text: 'চুপ করে সয়ে গেলে পড়া আর মন দুটোই ভাঙতে পারে। বড় হয়েও রেশ থাকতে পারে।', ev: ['stopbullying-effects'], cue: { view: 'face' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
         { text: 'এখনই বিপদ হলে পাশের মানুষকে ডাকো, আর ফোন করো ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { overlay: 'emergency' } },
         { text: 'রেজাল্টের আগেই বলা ভালো। তখন পাশে মানুষ থাকে।', ev: ['nhs-suicidal-thoughts', 'nhs-exam-stress'], cue: { view: 'face' } },
@@ -197,5 +198,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'অর্কের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'অর্কের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: eb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

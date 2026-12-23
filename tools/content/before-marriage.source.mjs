@@ -19,7 +19,7 @@ const porch = { away: ['aunt', 'near', 'dress', 'glass'], stretch: 0.6, poses: {
 export default {
   schemaVersion: '1.1.0',
   id: 'before-marriage',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'বিয়ের আগে',
   subtitle: 'তানিয়া, আরিফ আর মাঝখানের দেয়াল',
   audience: 'যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন',
@@ -194,6 +194,7 @@ export default {
       segments: [
         { text: 'ভয়ে দিনের পর দিন ঘুম বা খাওয়া বন্ধ থাকলে ডাক্তার দেখান।', ev: ['nhs-stress', 'nhs-gad'] },
         { text: 'হঠাৎ বুক ধড়ফড়, দম আটকে আসে? এর চিকিৎসা আছে।', ev: ['nhs-panic-disorder'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'bm-help-2b', text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ওষুধও, ডাক্তারের পরামর্শে।', ev: ['nhs-gad'], cue: { view: 'pair' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-gad'], cue: { view: 'wide' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { poses: { near: 'offerRight' } } } },
         { text: 'কেউ জোর করে বিয়ে দিতে চাইলে ১০৯। এখনই বিপদ হলে ৯৯৯।', ev: ['bd-109', 'bd-999', 'gov-forced-marriage'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
@@ -236,5 +237,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.3.0', date: '2026-12-23', note: 'চাপ বাইরে কেমন দেখায় আর তাকে "নখরা" বলার উত্তর যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.3.0', date: '2026-12-23', note: 'চাপ বাইরে কেমন দেখায় আর তাকে "নখরা" বলার উত্তর যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: bm-help-2b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

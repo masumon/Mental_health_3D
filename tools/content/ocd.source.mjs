@@ -13,7 +13,7 @@ const atDoor = { away: ['near'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'ocd',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'খচখচে চিন্তা ও বারবার করা (OCD)',
   subtitle: 'নাঈমের কল',
   audience: 'যাঁর মনে একই চিন্তা বারবার ফেরে, আর যিনি তাঁর পাশে থাকেন',
@@ -79,6 +79,7 @@ export default {
       segments: [
         { text: 'তুই তো একটু বেশিই পরিষ্কার!', ev: [], ...waiting, cue: { view: 'mate' } },
         { text: 'সবাই হাসে। কেউ কাঁটাটা দেখে না।', ev: ['mind-ocd-friends'], cue: { view: 'wide', stage: { stretch: 0.7, mood: 0.15 } } },
+        { id: 'oc-outside-2b', text: 'ঠাট্টা নয়। জিজ্ঞেস করুন, "ভেতরে কী চলছে?" তারপর শুনুন।', ev: ['mind-ocd-friends'], cue: { view: 'door' } },
         { text: 'নাঈম পরিষ্কার থাকতে ভালোবাসে বলে ধোয় না। ভয়টা থামাতে ধোয়।', ev: ['nhs-ocd-symptoms'], cue: { view: 'hands' } },
         { text: 'লজ্জায় সে কাউকে বলেও না।', ev: ['mind-ocd-friends'], cue: { view: 'face', stage: { poses: { hero: 'standing' }, stretch: 0.4 } } },
         { text: 'কারও ধোয়া। কারও আবার অন্য কিছু।', ev: ['nhs-ocd-symptoms'], cue: { view: 'body' } },
@@ -132,6 +133,7 @@ export default {
       state: start('chamber', 'wide'),
       segments: [
         { text: 'এই কষ্টের একটা নাম আছে, OCD। চিকিৎসাও আছে।', ev: ['nhs-ocd-treatment'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'oc-doctor-1b', text: 'কেন হয়, পুরো জানা নেই। এটা চরিত্রের দোষ নয়।', ev: ['nhs-wales-ocd', 'nhs-ocd-symptoms'], ...doctor, cue: { view: 'doctor' } },
         { text: 'একে বলে ERP। ভয়টার সামনে একটু একটু করে দাঁড়াবেন, আর বারবার করাটা কমাবেন।', ev: ['nhs-ocd-treatment'], ...doctor, cue: { view: 'talk' } },
         { text: 'সবচেয়ে কম ভয়টা আগে। প্রশিক্ষিত থেরাপিস্ট পাশে থাকেন।', ev: ['nhs-ocd-treatment'], cue: { view: 'pair' } },
         { text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ করতে কয়েক সপ্তাহ লাগে, নিজে বন্ধ করবেন না।', ev: ['nhs-ocd-treatment'], cue: { view: 'face' } },
@@ -202,5 +204,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাঈমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'চুল ছেঁড়া, চামড়া খোঁটা আর জিনিস জমানোর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাঈমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'চুল ছেঁড়া, চামড়া খোঁটা আর জিনিস জমানোর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: oc-doctor-1b, oc-outside-2b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

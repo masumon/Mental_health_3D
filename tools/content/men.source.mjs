@@ -14,7 +14,7 @@ const alone = { away: ['near', 'mate'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'men',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'পুরুষের চাপ',
   subtitle: '"কিছু হয়নি"',
   audience: 'যে পুরুষ সব একা বয়ে চলেছেন, আর যাঁরা তাঁকে শুধু চুপ বা রাগী দেখেন',
@@ -100,6 +100,8 @@ export default {
         { text: 'সবাই হাসল। জাহাঙ্গীরও হাসলেন।', ev: [], cue: { view: 'pair', stage: { poses: { hero: 'shrug' } } } },
         { text: 'হাসিটা মুখেই থাকল।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'tired' }, mood: 0.25 } } },
         { text: 'পুরুষকেই কর্তা থাকতে হবে, এই ধারণা আর মন খারাপ একসঙ্গে দেখা গেছে। বাংলাদেশের গবেষণাতেই।', ev: ['james-hawkins-2018'], cue: { view: 'land' } },
+        { id: 'mn-belief-4b', text: 'ছোটবেলাতেই শেখানো হয়, ছেলেরা কাঁদে না। বড় হয়ে তাই সাহায্য চাইতেও আটকায়।', ev: ['apa-boys-2019'], cue: { view: 'pair' } },
+        { id: 'mn-belief-4c', text: 'আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন।', ev: ['apa-boys-2019'], cue: { view: 'wide' } },
         { text: 'কাঁদলে দায়িত্ব কমে না। একা বইলেও ভার কমে না।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'sit' } } } },
       ],
       note: 'গবেষণাটা দুই এলাকার বিবাহিত পুরুষদের নিয়ে, ২০১১ সালের। কোনটা কারণ, কোনটা ফল, তা এতে বোঝা যায় না।',
@@ -198,5 +200,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দেশে যিনি একা থাকেন, তাঁর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দেশে যিনি একা থাকেন, তাঁর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: mn-belief-4b, mn-belief-4c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

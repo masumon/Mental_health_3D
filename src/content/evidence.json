@@ -20,7 +20,7 @@
    "kind": "guideline",
    "url": "https://111.wales.nhs.uk/Encyclopaedia/p/article/panicdisorder?locale=en",
    "reviewed": "2026-12-14",
-   "supports": "প্যানিক অ্যাটাক ও প্যানিক ডিসঅর্ডারের পার্থক্য; সাধারণত ৫ থেকে ২০ মিনিট; স্পষ্ট কারণ ছাড়াও হতে পারে; অ্যাটাকের সময় করণীয়; চিকিৎসার পথ",
+   "supports": "প্যানিক অ্যাটাক ও প্যানিক ডিসঅর্ডারের পার্থক্য; সাধারণত ৫ থেকে ২০ মিনিট; স্পষ্ট কারণ ছাড়াও হতে পারে; অ্যাটাকের সময় করণীয়; চিকিৎসার পথ; কারণ পুরো জানা নেই; চিকিৎসার লক্ষ্য অ্যাটাক কমানো ও কষ্ট হালকা করা; সাহায্য না নিলে বাড়তে পারে",
    "limits": "পাতাটিতে গভীর শ্বাস নিতে বলা হয়েছে এবং একটি সম্ভাব্য কারণ হিসেবে 'chemical imbalance' লেখা আছে। এই পাঠ দুটির কোনোটিই নেয়নি, কারণ clinical review register-এ লেখা আছে"
   },
   {
@@ -1021,7 +1021,7 @@
    "kind": "reference",
    "url": "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
    "reviewed": "2026-06-18",
-   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক; সহিংসতার ঘরে বড় হওয়া শিশুর আচরণ ও আবেগের সমস্যা হতে পারে",
+   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক; সহিংসতার ঘরে বড় হওয়া শিশুর আচরণ ও আবেগের সমস্যা হতে পারে; পুরুষের বিশেষ অধিকার ধরে নেওয়া সমাজের রীতি ও সম্পর্কে পুরুষের নিয়ন্ত্রণ ঝুঁকি বাড়ায়",
    "limits": "শুধু নারীদের নিয়ে; সম্পর্ক দেখায়, প্রত্যেকের ক্ষেত্রে এমন হবেই বলে না"
   },
   {
@@ -1154,7 +1154,7 @@
    "year": "2026",
    "kind": "guideline",
    "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
-   "supports": "প্রায় রোজ, দিনের বেশির ভাগ সময়, অন্তত দুই সপ্তাহ; ঘুম, খিদে, শক্তি ও আত্মসম্মান কমা; সামাজিক, মানসিক ও শারীরিক কারণ মিলে হয়; যে কারও হতে পারে; কথার চিকিৎসা আগে, হালকা বিষণ্নতায় ওষুধ লাগে না; মদ ও নেশা একে বাড়ায়; চলাফেরা, যোগাযোগ, নিয়মিত খাওয়া-ঘুম",
+   "supports": "প্রায় রোজ, দিনের বেশির ভাগ সময়, অন্তত দুই সপ্তাহ; ঘুম, খিদে, শক্তি ও আত্মসম্মান কমা; সামাজিক, মানসিক ও শারীরিক কারণ মিলে হয়; যে কারও হতে পারে; কথার চিকিৎসা আগে, হালকা বিষণ্নতায় ওষুধ লাগে না; মদ ও নেশা একে বাড়ায়; চলাফেরা, যোগাযোগ, নিয়মিত খাওয়া-ঘুম; সম্পর্ক, পড়া ও কাজ, জীবনের সব দিকেই ছাপ পড়তে পারে; অপমান চিকিৎসার পথের একটা বাধা",
    "limits": "সাধারণ তথ্যপত্র, একজনের রোগ নির্ণয়ের জন্য নয়"
   },
   {
@@ -1364,7 +1364,7 @@
    "year": "2026",
    "kind": "guideline",
    "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd-and-complex-ptsd/for-friends-and-family/",
-   "supports": "ফ্ল্যাশব্যাকের সময় শান্ত থাকা, আস্তে জানানো, হঠাৎ না নড়া, ধীরে শ্বাস, কাছের জিনিসের বর্ণনা; খুঁটিয়ে বলতে জোর না করা",
+   "supports": "ফ্ল্যাশব্যাকের সময় শান্ত থাকা, আস্তে জানানো, হঠাৎ না নড়া, ধীরে শ্বাস, কাছের জিনিসের বর্ণনা; খুঁটিয়ে বলতে জোর না করা; চমকে না দেওয়া; \"আরও খারাপ হতে পারত\" না বলা",
    "limits": "যুক্তরাজ্যের একটি সেবা সংস্থার পরামর্শ, গবেষণাপত্র নয়"
   },
   {
@@ -1416,7 +1416,7 @@
    "kind": "guideline",
    "url": "https://www.who.int/news-room/fact-sheets/detail/menopause",
    "reviewed": "2024-10-16",
-   "supports": "রোগ নয়, বয়সের স্বাভাবিক অংশ; বেশির ভাগের ৪৫ থেকে ৫৫ বছরে; লক্ষণ একেক জনের একেক রকম, কারও প্রায় নেই; পরিবার ও সমাজ অভিজ্ঞতাকে বদলায়; হরমোনের ও হরমোন ছাড়া উপায় আছে, স্বাস্থ্যকর্মীর সঙ্গে কথা বলে",
+   "supports": "রোগ নয়, বয়সের স্বাভাবিক অংশ; বেশির ভাগের ৪৫ থেকে ৫৫ বছরে; লক্ষণ একেক জনের একেক রকম, কারও প্রায় নেই; পরিবার ও সমাজ অভিজ্ঞতাকে বদলায়; হরমোনের ও হরমোন ছাড়া উপায় আছে, স্বাস্থ্যকর্মীর সঙ্গে কথা বলে; হাড়ের ঘনত্ব কমে, হৃদ্‌রোগের ঝুঁকি বাড়ে; অনেকে লজ্জায় সাহায্য চান না",
    "limits": "সারা বিশ্বের সাধারণ তথ্যপাতা"
   },
   {
@@ -1459,7 +1459,7 @@
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/overview/",
    "reviewed": "2023-07-05",
-   "supports": "কয়েক দিন নয়, সপ্তাহ বা মাস ধরে মন খারাপ; এটা দুর্বলতার চিহ্ন নয়; দেরি না করে ডাক্তার; কথা বলে চিকিৎসা, জীবনযাপনের বদল, ওষুধ",
+   "supports": "কয়েক দিন নয়, সপ্তাহ বা মাস ধরে মন খারাপ; এটা দুর্বলতার চিহ্ন নয়; দেরি না করে ডাক্তার; কথা বলে চিকিৎসা, জীবনযাপনের বদল, ওষুধ; ঠিক চিকিৎসা ও পাশে মানুষ পেলে বেশির ভাগ মানুষ পুরো সেরে ওঠেন",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
   },
   {
@@ -2312,7 +2312,7 @@
    "kind": "guideline",
    "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-of-older-adults",
    "reviewed": "2026-07-20",
-   "supports": "একা থাকা ও একা লাগা প্রায় চারভাগের একভাগ বয়স্ক মানুষকে ছোঁয়; প্রিয়জন হারানো, আয় ও কাজের উদ্দেশ্য কমা; অর্থপূর্ণ সামাজিক কাজে মন ভালো হয়; যত্নকারীরও সহায়তা দরকার",
+   "supports": "একা থাকা ও একা লাগা প্রায় চারভাগের একভাগ বয়স্ক মানুষকে ছোঁয়; প্রিয়জন হারানো, আয় ও কাজের উদ্দেশ্য কমা; অর্থপূর্ণ সামাজিক কাজে মন ভালো হয়; যত্নকারীরও সহায়তা দরকার; বন্ধু হয়ে পাশে যাওয়ার উদ্যোগ ও পাড়ার দলের কথা; বয়স নিয়ে অবহেলা মনের ক্ষতি করে",
    "limits": "সারা বিশ্বের গড় কথা, বাংলাদেশের আলাদা হিসাব নয়"
   },
   {
@@ -3891,9 +3891,9 @@
    "title": "Schizophrenia, fact sheet",
    "year": "2026",
    "kind": "official",
-   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/schizophrenia",
-   "supports": "অন্তত এক তৃতীয়াংশের লক্ষণ পুরোপুরি চলে যায়; অপমান ও বৈষম্য চিকিৎসা, শিক্ষা, কাজের পথ আটকায়; ওষুধ, পরিবারকে নিয়ে কাজ, কথা বলে চিকিৎসা, কাজে ফেরার সহায়তা",
-   "limits": "চীনা ভাষার পাতা পড়া হয়েছে, ইংরেজি পাতার সঙ্গে মেলানো বাকি"
+   "url": "https://www.who.int/news-room/fact-sheets/detail/schizophrenia",
+   "supports": "অন্তত এক তৃতীয়াংশের লক্ষণ পুরোপুরি চলে যায়; অপমান ও বৈষম্য চিকিৎসা, শিক্ষা, কাজের পথ আটকায়; ওষুধ, পরিবারকে নিয়ে কাজ, কথা বলে চিকিৎসা, কাজে ফেরার সহায়তা; সবচেয়ে বেশি শুরু কৈশোরের শেষে ও বিশের কোঠায়, পুরুষের একটু আগে",
+   "limits": "শুরুর বয়স ও অপমানের কথা ইংরেজি পাতায় মেলানো (১১ সেপ্টেম্বর ২০২৬-এর পাতা); বাকিটা একই পাতার চীনা সংস্করণে পড়া"
   },
   {
    "id": "mind-voices",
@@ -7010,6 +7010,138 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12798458/",
    "supports": "২৫৫ জনের ২৩.৫%-এর বাছাইয়ে বিষণ্নতার লক্ষণ; পরিবারের ধার ও পরিবারের মানসিক ভরসা না থাকার সঙ্গে সম্পর্ক",
    "limits": "নেপাল; একবারের জরিপ; বাছাই মানেই রোগ নয়"
+  },
+  {
+   "id": "apa-boys-2019",
+   "org": "American Psychological Association",
+   "title": "A Closer Look at the APA Guidelines for Psychological Practice with Boys and Men",
+   "year": "2019",
+   "kind": "guideline",
+   "url": "https://www.apa.org/news/apa/2019/boys-men-look",
+   "reviewed": "2026-12-23",
+   "supports": "ছোটবেলা থেকে ছেলেদের শেখানো হয় আবেগ দেখানো দুর্বলতা; যাঁরা অনুভূতি চেপে রাখতে শেখেন, তাঁরা সাহায্য চাইতে কম রাজি হন",
+   "limits": "যুক্তরাষ্ট্রের পেশাদার সংগঠনের ব্যাখ্যা; বাংলাদেশের ছেলেদের গবেষণা নয়"
+  },
+  {
+   "id": "rcn-conflict",
+   "org": "Raising Children Network, Australia",
+   "title": "Conflict management for parents",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/grown-ups/looking-after-yourself/communication-conflict/conflict-management-for-parents",
+   "reviewed": "2026-12-23",
+   "supports": "ঘরের বড়দের বারবার ঝগড়ায় শিশু দুঃখ, ভয়, দুশ্চিন্তা পেতে পারে, চুপ হতে পারে, ঘুম ও খাওয়া কমতে পারে; শিশুর সামনে নয়; বলা যে ঝগড়াটা তাকে নিয়ে নয়",
+   "limits": "মা-বাবার ঝগড়া নিয়ে লেখা; অস্ট্রেলিয়ার পাতা"
+  },
+  {
+   "id": "mayo-nightmare",
+   "org": "Mayo Clinic",
+   "title": "Nightmare disorder: symptoms and causes",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mayoclinic.org/diseases-conditions/nightmare-disorder/symptoms-causes/syc-20353515",
+   "reviewed": "2026-12-23",
+   "supports": "কারণ পুরো জানা নেই, উদ্বেগের সঙ্গে যোগ আছে; সাধারণত ৩ থেকে ৬ বছরে শুরু, বয়সের সঙ্গে কমে; দিনে ঘুম পাওয়া, স্কুল বা কাজে অসুবিধা, মেজাজের সমস্যা, শুতে যাওয়ার ভয়",
+   "limits": "ঘন ঘন দুঃস্বপ্নের অসুখ নিয়ে লেখা, এক রাতের স্বপ্ন নিয়ে নয়"
+  },
+  {
+   "id": "cleveland-child-nightmares",
+   "org": "Cleveland Clinic",
+   "title": "Nightmares in children",
+   "year": "2022",
+   "kind": "guideline",
+   "url": "https://health.clevelandclinic.org/nightmares-in-children",
+   "reviewed": "2026-12-23",
+   "supports": "শান্ত না হওয়া পর্যন্ত শিশুর ঘরে থাকা যায়; দিনের বেলা মনে করিয়ে দেওয়া যে স্বপ্ন সত্যি নয়; পড়া বা বন্ধুত্ব নষ্ট হলে ডাক্তার",
+   "limits": "হাসপাতালের সাধারণ পরামর্শের পাতা"
+  },
+  {
+   "id": "patientinfo-dpdr",
+   "org": "Patient.info",
+   "title": "Depersonalisation",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://patient.info/mental-health/depersonalisation",
+   "reviewed": "2026-12-23",
+   "supports": "অন্যকে বোঝানো কঠিন, মাথা খারাপ ভাবার ভয় থাকে; অনেকের লম্বা সময় থাকে; কথা বলে চিকিৎসায় কাজ হয়, ফল অনেক সময় ভালো",
+   "limits": "যুক্তরাজ্যের পাতা, ২৭ জুলাই ২০২৩"
+  },
+  {
+   "id": "epa-teen-parents-2024",
+   "org": "European Academy of Paediatrics ও ECPCP, Frontiers in Pediatrics",
+   "title": "Adolescent parents: position paper",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11306122",
+   "reviewed": "2026-12-23",
+   "supports": "কিশোরী মায়েদের প্রসবের পরের বিষণ্নতা বেশি দেখা যায়; পাশে সহায়তার মানুষ থাকা বড় সুরক্ষা",
+   "limits": "ইউরোপের অবস্থানপত্র; সংখ্যাগুলো পর্দায় বলা হয়নি; বাংলাদেশের হিসাব নয়"
+  },
+  {
+   "id": "qld-recovery",
+   "org": "Queensland Government",
+   "title": "Help to recover and heal after domestic and family violence",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.qld.gov.au/community/getting-support-health-social-issue/support-victims-abuse/need-to-know/how-can-i-stay-safe/recovery-and-healing/help-to-recover-and-heal-after-domestic-and-family-violence",
+   "reviewed": "2026-12-23",
+   "supports": "সামলে ওঠা সময় নেয়, পথটা সোজা নয়; কোনো দিন জোর লাগে, কোনো দিন ভেঙে আসে; পাশে মানুষ থাকলে সাহায্য হয়",
+   "limits": "অস্ট্রেলিয়ার সরকারি পাতা; পাতায় তারিখ নেই, ২০২৬-এ দেখা"
+  },
+  {
+   "id": "alz-walking",
+   "org": "Alzheimer's Society",
+   "title": "Supporting a person with dementia who walks about",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/supporting-person-dementia-who-walks-about",
+   "reviewed": "2026-12-23",
+   "supports": "ভরসা থাকলে পড়শি ও দোকানিকে জানানো, একা দেখলে ফোন করতে বলা; আগে মানুষটার মত নেওয়া; সঙ্গে নাম-নম্বর রাখা",
+   "limits": "পাতায় তারিখ নেই; ২০২৬-এ দেখা; যুক্তরাজ্যের পরামর্শ"
+  },
+  {
+   "id": "stopbullying-effects",
+   "org": "StopBullying.gov",
+   "title": "Effects of Bullying",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.stopbullying.gov/bullying/effects",
+   "reviewed": "2026-12-23",
+   "supports": "উৎপীড়নের শিকার শিশুর বিষণ্নতা, উদ্বেগ, শরীরের কষ্ট, পড়ায় পিছিয়ে যাওয়া; বড় হয়েও থেকে যেতে পারে",
+   "limits": "যুক্তরাষ্ট্রের পাতা; সবার এমন হবে বলে না"
+  },
+  {
+   "id": "who-adolescent-2025",
+   "org": "World Health Organization",
+   "title": "Mental health of adolescents",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health",
+   "reviewed": "2026-12-23",
+   "supports": "কিশোর বয়সের মানসিক কষ্টে সাহায্য না পেলে তার ফল বড় বয়সেও থাকে; অপমানের ভয়ে সাহায্য চাওয়া কমে",
+   "limits": "সারা বিশ্বের সাধারণ তথ্যপাতা"
+  },
+  {
+   "id": "nida-teen-brain",
+   "org": "NIDA",
+   "title": "The Adolescent Brain and Substance Use",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://nida.nih.gov/research-topics/adolescent-brain-substance-use",
+   "reviewed": "2026-12-23",
+   "supports": "কিশোর বয়সে নেশা মস্তিষ্কের বেড়ে ওঠায় বড় ছাপ ফেলতে পারে; আগে শুরু করলে পরে নেশার অসুখের সম্ভাবনা বাড়ে",
+   "limits": "যুক্তরাষ্ট্রের গবেষণা; সবার এমন হবে বলে না"
+  },
+  {
+   "id": "gho-families",
+   "org": "Gambling Help Online, Australia",
+   "title": "Support young people in gambling families",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.gamblinghelponline.org.au/support-yourself-or-others/understanding-gambling/support-young-people-gambling-families",
+   "reviewed": "2026-12-23",
+   "supports": "মা-বাবার জুয়ায় সন্তান ভরসা হারাতে, নিজেকে দোষ দিতে, গুটিয়ে যেতে, পড়ায় পিছিয়ে যেতে পারে; বলা যে দায় তার নয়",
+   "limits": "পাতায় তারিখ নেই; ২০২৬-এ দেখা"
   }
  ]
 }

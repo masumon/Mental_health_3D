@@ -18,7 +18,7 @@ const day = { hero: 'rakib', near: 'tanvir', friend: null };
 export default {
   schemaVersion: '1.1.0',
   id: 'breakup',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'সম্পর্ক ভেঙে গেলে',
   subtitle: 'শাওনের ফোনের আলো',
   audience: 'যার সম্পর্ক ভেঙেছে, আর তার বন্ধু ও পরিবার',
@@ -157,6 +157,7 @@ export default {
         { text: 'প্রথম দিকে মন ভারী থাকাই স্বাভাবিক। সময়ের সঙ্গে হালকা হয়।', ev: ['kidshelpline-breakup', 'brook-breakup'] },
         { text: 'কিন্তু প্রায় রোজ, দিনের বেশির ভাগ সময়, দুই সপ্তাহ ধরে মন ভার? তখন দেখাতে হয়।', ev: ['who-depression', 'nhs-low-mood'], ...doctor, cue: { view: 'doctor' } },
         { text: 'পড়া, খাওয়া, ঘুম থেমে গেলে দুই সপ্তাহও বসে থাকবেন না।', ev: ['ccf-breakup', 'nhs-depression-symptoms'], ...doctor, cue: { view: 'talk' } },
+        { id: 'br-help-3b', text: 'মন ভার থেকে গেলে পড়া আর বন্ধুত্বেও টান পড়ে।', ev: ['who-depression'], cue: { view: 'pair' } },
         { text: 'কথা বলার চিকিৎসা আছে। বিষণ্নতা দুর্বলতা নয়।', ev: ['who-depression', 'rcpsych-depression'], cue: { view: 'pair', stage: { poses: { near: 'offerRight', hero: 'toLeft' } } } },
         { text: 'বুকে তীব্র চাপ, শ্বাসকষ্ট বা জ্ঞান হারানোর ভাব হলে এখনই হাসপাতাল। দরকারে ৯৯৯।', ev: ['nhs-chest-pain', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
         { text: 'কথা বলার মানুষ না পেলে কান পেতে রই, বেলা ৩টা থেকে রাত ৩টা। ০৯৬১২-১১৯৯১১।', ev: ['kaan-pete-roi'], cue: { view: 'pair', stage: { glow: [] } } },
@@ -202,5 +203,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শাওন ও তারেকের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শাওন ও তারেকের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: br-help-3b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

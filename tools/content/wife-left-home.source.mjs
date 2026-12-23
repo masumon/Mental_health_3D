@@ -22,7 +22,7 @@ const home = { away: ['near', 'kid', 'by'], poses: { hero: 'toLeft', back: 'toRi
 export default {
   schemaVersion: '1.1.0',
   id: 'wife-left-home',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'স্বামী বিদেশে, ঘরে একা',
   subtitle: 'আসমার দুইটা ঘড়ি',
   audience: 'প্রবাসীর স্ত্রী, প্রবাসী স্বামী, আর তাঁদের ঘরের ও পাড়ার মানুষ',
@@ -169,7 +169,9 @@ export default {
         { text: 'রক্ত কম কি না, থাইরয়েড ঠিক কি না, পরীক্ষায় জানা যায়।', ev: ['nhs-iron-anaemia', 'nhsw-underactive-thyroid'], ...doctor, cue: { view: 'talk' } },
         { text: 'হঠাৎ প্রচণ্ড মাথাব্যথা, শরীর অবশ বা কথা জড়ালে ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-wales-headache', 'bd-999'], cue: { view: 'face', overlay: 'emergency' } },
         { text: 'দুই সপ্তাহের বেশি মন খারাপ, বা কিছুই ভালো না লাগা। দেরি না করে ডাক্তারকে বলুন।', ev: ['nhs-low-mood', 'nhs-depression'], cue: { view: 'pair' } },
+        { id: 'wl-help-4b', text: 'মন ভার থেকে গেলে ঘর, কাজ আর দূরের মানুষটার সঙ্গেও টান পড়ে।', ev: ['who-depression'], cue: { view: 'face' } },
         { text: 'কথা বলে চিকিৎসা আছে। দরকার হলে ওষুধও, সব বুঝিয়ে।', ev: ['nhs-depression'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'wl-help-5b', text: 'ঠিক চিকিৎসা আর পাশে মানুষ পেলে বেশির ভাগ মানুষের মন আবার ভালো হয়।', ev: ['nhs-depression'], cue: { view: 'pair' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
         { text: 'মারধর, বের হতে না দেওয়া, টাকা আটকে চাপ দেওয়া। এগুলো নির্যাতন। ফোন করুন ১০৯।', ev: ['govuk-abuse', 'bd-dv-act-2010', 'bd-109'], cue: { view: 'face' } },
         { text: 'আপনি চাইলে, সঙ্গে একজনকে নিয়ে আসুন।', ev: ['nhs-helping-others'], ...doctor, cue: { view: 'door', stage: { glow: ['door'] } } },
@@ -214,5 +216,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আসমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি। অপমানের কথার সংখ্যাটা (প্রায় ৮৯%) খবরের কাগজ থেকে পাওয়া, মূল প্রতিবেদনের টেবিল ৫.১.১ দেখা যায়নি, তাই পর্দায় বলা হয় না।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আসমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি। অপমানের কথার সংখ্যাটা (প্রায় ৮৯%) খবরের কাগজ থেকে পাওয়া, মূল প্রতিবেদনের টেবিল ৫.১.১ দেখা যায়নি, তাই পর্দায় বলা হয় না।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: wl-help-5b, wl-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

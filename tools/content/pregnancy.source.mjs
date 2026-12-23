@@ -17,7 +17,7 @@ const both = { away: ['lying', 'sleeper'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'pregnancy',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'গর্ভাবস্থা',
   subtitle: 'নাজমার ঘর',
   audience: 'যিনি মা হতে চলেছেন, আর যাঁরা তাঁর স্বামী, শাশুড়ি, মা, বোন',
@@ -170,6 +170,7 @@ export default {
         { text: 'গর্ভাবস্থায় মনের কষ্ট হয় অনেকের। এর চিকিৎসা আছে।', ev: ['who-maternal-mind'], cue: { view: 'pair' } },
         { text: 'রোজ কান্না, কিছুই ভালো না লাগা, ভয়ে দিন আটকে গেলে দেরি নয়।', ev: ['nhs-preg-mind', 'nhs-preg-tired', 'nhs-gad'], cue: { view: 'face' } },
         { id: 'pr-help-3b', text: 'তীব্র কষ্ট ফেলে রাখলে মায়ের বিপদ হতে পারে। তাই লজ্জা নয়, এই চেকআপেই বলুন।', ev: ['who-perinatal', 'who-maternal-mind'], cue: { view: 'pair' } },
+        { id: 'pr-help-3c', text: 'মা নিজেই কিশোরী হলে শরীরের ঝুঁকি বেশি। তাঁকে একা চেকআপে পাঠাবেন না।', ev: ['who-adolescent-pregnancy'], cue: { view: 'face' } },
         { text: 'কথা বলে চিকিৎসা আছে। ওষুধ লাগলে ডাক্তার বুঝে দেন।', ev: ['nhs-preg-mind'], cue: { view: 'talk' } },
         { text: 'নিজে নিজে ওষুধ শুরু করবেন না। চলতি ওষুধ হঠাৎ বন্ধও নয়।', ev: ['nhs-preg-mind'], cue: { view: 'doctor' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts', 'who-maternal-mind'], cue: { view: 'pair', overlay: 'alone' } },
@@ -223,5 +224,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাজমার গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হতে পারে, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাজমার গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হতে পারে, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: pr-help-3c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

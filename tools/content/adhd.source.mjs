@@ -10,7 +10,7 @@ const doctor = { voice: 'other', who: 'doctor' };
 export default {
   schemaVersion: '1.1.0',
   id: 'adhd',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'মন যখন ঘুড়ির মতো উড়ে যায় (ADHD)',
   subtitle: 'লামিয়ার ঘুড়ি',
   audience: 'যাঁর মন এক জায়গায় থাকে না, তাঁর মা, বাবা, শিক্ষক আর বন্ধু',
@@ -138,6 +138,7 @@ export default {
         { text: 'নতুন চিন্তা, কৌতূহল, বিপদে ঠান্ডা মাথা: অনেকে নিজের এই দিকগুলোর কথা বলেন।', ev: ['rcpsych-adhd'], cue: { view: 'window' } },
         { text: 'ভালোটুকু তখনই বলুন। "প্রথম লাইনটা সুন্দর হয়েছে।"', ev: ['nhs-adhd-young', 'nimh-adhd', 'cdc-adhd-class'], cue: { view: 'page', stage: { stretch: 0.12, poses: { hero: 'write' } } } },
         { text: 'বাড়ির কাজ কী, আমি লিখে দেব। তুই ব্যাগে লাগিয়ে রাখিস।', ev: ['nhs-adhd-young'], ...friend, cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'toRight' } } } },
+        { id: 'ad-strength-6b', text: 'ঘরেও তা-ই। একবারে একটা কথা বলুন। বড় কাজটা ছোট ছোট ভাগে দিন।', ev: ['nhs-adhd-young'], cue: { view: 'page' } },
       ],
     },
     {
@@ -196,5 +197,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'লামিয়ার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'লামিয়ার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ঘরের মানুষ কী করবেন, তা যোগ: ad-strength-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

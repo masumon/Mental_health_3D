@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "panic-inside",
- "version": "0.3.0",
+ "version": "0.4.0",
  "title": "প্যানিক অ্যাটাক",
  "subtitle": "রাকিবের এক রাত",
  "audience": "যাঁর এমন হয়, আর যিনি তাঁর পাশে থাকেন",
@@ -1938,9 +1938,22 @@
       "view": "wide"
      },
      "audio": null
+    },
+    {
+     "id": "in-belief-7",
+     "text": "কেউ নিজের কথা খুলে বললে অন্যের লজ্জাও কমে। হাসবেন না, পাশে বসে শুনুন।",
+     "start": 28.5,
+     "end": 35.9,
+     "evidence": [
+      "lancet-stigma-2022"
+     ],
+     "cue": {
+      "view": "trio"
+     },
+     "audio": null
     }
    ],
-   "duration": 28.5
+   "duration": 35.9
   },
   {
    "id": "in-avoid",
@@ -2212,10 +2225,25 @@
      "audio": null
     },
     {
+     "id": "in-help-3c",
+     "text": "কেন শুরু হয়, পুরো জানা নেই। কখনো স্পষ্ট কারণ ছাড়াই আসে। এটা দুর্বলতা নয়।",
+     "start": 12.8,
+     "end": 20.7,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
      "id": "in-help-3b",
      "text": "ছোটদেরও হয়। বুক ধড়ফড় করে, মাথা ঘোরে, শ্বাস নিতে কষ্ট হয়। ওরা শুধু বলে, খারাপ লাগছে।",
-     "start": 12.8,
-     "end": 21.8,
+     "start": 20.7,
+     "end": 29.7,
      "evidence": [
       "cdc-child-anxiety",
       "nhs-child-anxiety"
@@ -2228,8 +2256,8 @@
     {
      "id": "in-help-4",
      "text": "কথা বলে চিকিৎসা হয়। দরকার হলে ডাক্তার ওষুধও দেন।",
-     "start": 21.8,
-     "end": 27.4,
+     "start": 29.7,
+     "end": 35.3,
      "evidence": [
       "nhs-panic-disorder",
       "who-anxiety"
@@ -2240,10 +2268,23 @@
      "audio": null
     },
     {
+     "id": "in-help-4c",
+     "text": "চিকিৎসার লক্ষ্য দুটো। অ্যাটাক কমানো, আর কষ্টটা হালকা করা।",
+     "start": 35.3,
+     "end": 41.6,
+     "evidence": [
+      "nhs-wales-panic"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
      "id": "in-help-4b",
      "text": "ঘুমের ওষুধ নিজে নিজে শুরু করবেন না। রোজ খেলে হঠাৎ বন্ধও করবেন না।",
-     "start": 27.4,
-     "end": 34.4,
+     "start": 41.6,
+     "end": 48.6,
      "evidence": [
       "who-anxiety",
       "nhs-diazepam"
@@ -2253,8 +2294,8 @@
     {
      "id": "in-help-5",
      "text": "বারবার হলে, বা ভয়ে চলাফেরা কমে গেলে দেরি করবেন না। মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী দেখান।",
-     "start": 34.4,
-     "end": 43.6,
+     "start": 48.6,
+     "end": 57.8,
      "evidence": [
       "nhs-wales-panic",
       "nhs-panic-disorder"
@@ -2272,8 +2313,8 @@
     {
      "id": "in-help-6",
      "text": "আর বুকে চাপ, নতুন শ্বাসকষ্ট বা জ্ঞান হারালে আগে হাসপাতাল।",
-     "start": 43.6,
-     "end": 49.9,
+     "start": 57.8,
+     "end": 64.1,
      "evidence": [
       "nhs-chest-pain",
       "nhs-heart-attack",
@@ -2291,7 +2332,7 @@
      "audio": null
     }
    ],
-   "duration": 49.9
+   "duration": 64.1
   },
   {
    "id": "in-close",
@@ -2507,7 +2548,12 @@
    "version": "0.3.0",
    "date": "2026-12-23",
    "note": "ছোটদের প্যানিক কেমন, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.4.0",
+   "date": "2026-12-23",
+   "note": "দুর্বল জায়গায় নতুন কথা যোগ: in-belief-7, in-help-3c, in-help-4c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 305.9
+ "duration": 327.5
 }

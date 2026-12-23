@@ -87,69 +87,76 @@ D, E, G, H and I (the fear of losing one's mind, that it happens to many, what n
 
 ## The owner's points
 
-What item [43](../requirements.md#the-owners-own-words-43) asks of every problem, and the main focus, item [49](../../AGENTS.md#the-main-focus-49). Read from the scripts by an AI agent, not watched. **y** = shown. **p** = there, but weak or only said. **n** = missing.
+What item [43](../requirements.md#the-owners-own-words-43) asks of every problem, and the main focus, item [49](../../AGENTS.md#the-main-focus-49). Read from the scripts by an AI agent, not watched. **y** = shown or said in the story, with a source where one is needed. **p** = there, but weak or only said. **n** = missing. **–** = does not belong in this story; the reason is under the table. A **y** says the point is there, not that the picture works or that a clinician agrees.
 
 | Story | Why, how | Feels inside | What others say | Behaviour | Body, brain, hormones | Right care | Family | Doctor | Society | Neglect | Adults and children | Recovery | When, emergency | For one who is well |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `panic-inside` | p | y | y | y | y | y | y | y | p | y | y | p | y | y |
-| `panic-attack` | y | p | n | n | y | p | n | p | n | p | n | y | y | n |
-| `tension` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
-| `unreality` | p | y | p | y | y | y | y | y | p | p | y | y | y | y |
-| `sleep-paralysis` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
-| `nightmares` | p | y | y | y | y | y | y | y | p | p | p | y | y | y |
-| `before-marriage` | y | y | y | y | y | p | y | y | y | p | y | p | y | y |
-| `control-at-home` | p | y | y | y | y | y | y | y | y | p | y | p | y | y |
+| `panic-inside` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `panic-attack` | y | – | – | – | y | – | – | – | – | – | – | y | y | – |
+| `tension` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `unreality` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `sleep-paralysis` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `nightmares` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `before-marriage` | y | y | y | y | y | y | y | y | y | y | y | p | y | y |
+| `control-at-home` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `low-mood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
-| `ocd` | p | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `after-trauma` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `children-away` | y | y | y | y | y | p | y | y | y | p | y | y | y | y |
-| `childless` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
-| `memory` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
+| `ocd` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `after-trauma` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `children-away` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `childless` | y | y | y | y | y | y | y | y | y | y | – | y | y | y |
+| `memory` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `after-flood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
-| `pregnancy` | y | y | p | y | y | y | y | y | y | y | n | y | y | y |
-| `postpartum` | y | y | y | y | y | y | y | y | p | y | n | y | y | y |
-| `child-fear` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `old-age` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
-| `coming-back` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `first-year` | y | y | y | y | p | y | y | y | y | p | n | y | y | y |
-| `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
-| `jinn-or-fit` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
-| `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
-| `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
-| `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
-| `anger` | y | y | y | y | y | y | y | p | y | y | y | y | y | y |
-| `body-pain` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `autism` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
-| `breakup` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
-| `child-bride` | y | y | y | y | y | y | y | y | y | y | y | p | y | y |
-| `voices` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `epilepsy` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `marriage-health` | y | y | y | y | y | y | p | y | y | p | p | y | y | y |
-| `shame-cycle` | y | y | y | y | y | y | p | y | y | p | p | y | y | y |
-| `hurt-at-home` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
-| `grief` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
-| `food-and-body` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `adhd` | y | y | y | y | y | y | p | y | p | y | y | y | y | y |
+| `pregnancy` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `postpartum` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `child-fear` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `old-age` | y | y | y | y | y | y | y | y | y | y | – | y | y | y |
+| `coming-back` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `first-year` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `men` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `jinn-or-fit` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `bipolar` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `exam-bullying` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `gambling` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `caught-between` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `anger` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `body-pain` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `autism` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `breakup` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `child-bride` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `voices` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `epilepsy` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `marriage-health` | y | y | y | y | y | y | y | y | y | y | – | y | y | y |
+| `shame-cycle` | y | y | y | y | y | y | y | y | y | y | – | y | y | y |
+| `hurt-at-home` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `grief` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `food-and-body` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `adhd` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `child-away` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
-| `attraction` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `attraction` | y | y | y | y | y | y | y | y | y | – | – | y | y | y |
 | `phobia` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
-| `all-eyes` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `online-threat` | y | y | y | y | y | y | y | p | y | y | y | y | y | y |
-| `slow-learning` | y | y | y | y | y | y | y | y | y | y | y | y | p | y |
-| `storm-inside` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
-| `after-divorce` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
-| `quiet-child` | y | y | y | y | y | y | y | y | y | p | y | p | y | y |
+| `all-eyes` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `online-threat` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `slow-learning` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `storm-inside` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `after-divorce` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `quiet-child` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `two-homes` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
-| `one-more` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `carer` | y | y | y | y | y | y | y | y | y | y | n | y | y | y |
-| `two-mirrors` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
-| `long-illness` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
-| `wife-left-home` | y | y | y | y | y | y | y | y | y | p | y | p | y | y |
+| `one-more` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `carer` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `two-mirrors` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `long-illness` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `wife-left-home` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 
 The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 
-In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
+In `control-at-home` the one near is the neighbour, because the family is where the harm is.
+
+**What does not belong (–), and why:**
+
+- `panic-attack`: a lesson on the body, with no person in it. Feelings, what others say, behaviour, family, society, doctor, neglect and ages are in Rakib's story (`panic-inside`), and each of the two leads to the other.
+- `childless`, `marriage-health`, `shame-cycle`, `attraction`, *adults and children*: told for adults, and `shame-cycle` and `marriage-health` stay behind the 18+ door. Nothing about a child is added to them.
+- `old-age`, *adults and children*: it is about one age by its nature.
+- `attraction`, *neglect*: liking someone is not an illness, so there is nothing to leave untreated. When low mood follows, `tn-help-1` says when to see a doctor.
 
 **The four parts of the main focus (what happens inside, why, how it shows outside, how the family misreads it)** were weak in seven older stories. Closed on 2026-12-23, read and not run:
 
@@ -166,4 +173,15 @@ The way on from a last page is `more` in `src/content/topics.json`; any topic ca
 
 **What neglect leads to, and how it looks in the young:** ten stories gained one line each on 2026-12-23, read and not run. Neglect: `pp-help-2b`, `pr-help-3b`, `at-help-2c`, `oa-help-6b`, `me-doctor-4b`, `an-help-3d`, `cf-doctor-3b`, `te-help-4b`. The young: `un-help-3b`, `in-help-3b`. Each says only what its source says; where a source is silent on neglect (long worry, panic), nothing is claimed.
 
-**Still weak:** what neglect leads to, society's part, and how it differs in children and adults, wherever the table shows **p** or **n**. New stories should answer these from the start. No source, no line.
+**The weak marks, closed on 2026-12-23** (41 new lines in 29 stories, read and not run; each line's source is in the [evidence register](../evidence-register.md)):
+
+- Why, and the body: `in-help-3c`, `oc-doctor-1b`, `co-belief-4b`, `mn-belief-4b`, `vo-doctor-2c`, `cb-help-4b`, `ca-help-2b`. Where medicine does not know the cause, the line says so.
+- What the family does: `mn-belief-4c`, `aj-family-4b`, `dr-help-4d`, `mh-outside-4b`, `sc-help-6b`, `gm-help-5b`, `ad-strength-6b`, `at-belief-5`.
+- What others do: `in-belief-7`, `oc-outside-2b`, `un-belief-2b`, `te-belief-2b`, `pp-belief-7`, `me-belief-4b`, `oa-help-8b`, `bp-outside-3b`.
+- What neglect leads to: `un-help-4b`, `dr-help-1b`, `fy-help-1b`, `ca-help-5b`, `ch-help-6b`, `br-help-3b`, `eb-help-4b`, `kb-help-3b`, `wl-help-4b`. Always "can", never "will".
+- Ages: `pr-help-3c`, `pp-help-2c`, `fy-help-4b`, `dr-help-4c`, `fb-belief-4b`.
+- Care and recovery: `in-help-4c`, `bm-help-2b`, `co-help-6b`, `wl-help-5b`.
+
+The other marks changed after a second reading, because the line was already there: for example `cg-brother-7b`, `jf-belief-5`, `jf-outside-6`, `bi-outside-5`, `bi-steady-3`, `au-belief-4`, `ep-doctor-3b`, `hm-family-6`, `hm-body-6`, `ae-class-6`, `ji-plan-4`, `ji-help-4`, `qc-belief-2`, `lg-ask-7`, `mh-help-3`, `aj-help-4`, `mn-doctor-5`, `sl-worse-2`, `lt-small-3`, `fy-body-4`, `dr-belief-4`.
+
+**Still weak:** `before-marriage`, *recovery*. The story ends while the two are still talking, and no source was found that says how such a worry goes after the wedding, so nothing is claimed. New stories should answer all fourteen points from the start. No source, no line.

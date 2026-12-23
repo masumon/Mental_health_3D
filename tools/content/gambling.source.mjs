@@ -12,7 +12,7 @@ const clear = { mood: 0, stretch: 0, pale: 0, stare: 0, thoughts: [] };
 export default {
   schemaVersion: '1.1.0',
   id: 'gambling',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'অনলাইন জুয়া',
   subtitle: 'বাবুলের দোকান, বন্ধের পর',
   audience: 'যিনি থামতে চান কিন্তু পারছেন না, আর তাঁর স্ত্রী, স্বামী, মা, বাবা, ভাইবোন, বন্ধু',
@@ -158,6 +158,7 @@ export default {
         { text: 'কথার চিকিৎসা দিয়ে শুরু করি। মনমরা বা উদ্বেগ থাকলে সেটাও দেখি।', ev: ['rcpsych-gambling', 'nhs-gambling'], ...doctor, cue: { view: 'doctor' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-gambling'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'পরিবারের মানুষও নিজের জন্য আসতে পারেন।', ev: ['rcpsych-gambling', 'emghs-family'], cue: { view: 'pair', stage: { glow: ['near'] } } },
+        { id: 'gm-help-5b', text: 'সন্তান চুপচাপ হয়ে যায়, নিজেকে দোষ দেয়। ওকে বলুন, এতে ওর কোনো দায় নেই।', ev: ['gho-families'], cue: { view: 'pair' } },
         { text: 'দেনার চাপে মরে যাওয়ার কথা মাথায় এলে দেরি নয়। আজই, এখনই ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'emergency', stage: { glow: [] } } },
         { text: 'কেউ এমন বললে পাশে থাকুন, সরাসরি জিজ্ঞেস করুন, একা রাখবেন না।', ev: ['nhs-helping-others'], cue: { view: 'pair', overlay: 'alone' } },
       ],
@@ -200,5 +201,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'বাবুলের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'বাবুলের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: gm-help-5b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

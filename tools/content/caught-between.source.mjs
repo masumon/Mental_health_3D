@@ -23,7 +23,7 @@ const braced = { ...person, ...all(CORTEX, 'solid'), amygdala: 'solid', hypothal
 export default {
   schemaVersion: '1.1.0',
   id: 'caught-between',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'মাঝখানে আটকে পড়া মানুষ',
   subtitle: 'আনিসের উঠান, একটা বাঁশ আর একটা শার্ট',
   audience: 'যে পুরুষ সবার মাঝখানে দাঁড়িয়ে আছেন, আর তাঁর স্ত্রী, মা, বাবা, ভাইবোন ও বন্ধু',
@@ -164,6 +164,7 @@ export default {
         { text: 'তোরা দুজন ঠিক কর। আমি শুনব।', ev: [], ...ma, cue: { view: 'ma', stage: { stretch: 0.4 } } },
         { text: 'আগে মায়ের কাছে একটু বসো। তারপর আমরা দুজন হাঁটব।', ev: [], ...bou, cue: { view: 'bou', stage: { stretch: 0.25 } } },
         { text: 'এই মাসে আমার টিউশনির টাকায় চলবে, ভাইয়া।', ev: [], ...bon, cue: { view: 'bon' } },
+        { id: 'aj-family-4b', text: 'ঘরের ছোটরাও টের পায়। ঝগড়া ওদের সামনে নয়। বলুন, এতে ওদের কোনো দোষ নেই।', ev: ['rcn-conflict'], cue: { view: 'family' } },
         { text: 'সব ঘরে এত সহজে হয় না। শুরুটা শোনা দিয়ে হতে পারে।', ev: ['nhs-helping-others'], cue: { view: 'family', ease: 5, stage: { stretch: 0.12, poses: { hero: 'notice' } } } },
       ],
       interaction: {
@@ -226,5 +227,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আনিসের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আনিসের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: aj-family-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };
