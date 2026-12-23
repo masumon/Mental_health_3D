@@ -19,7 +19,7 @@ const stay = ({ place, ...s }) => s;
 export default {
   schemaVersion: '1.1.0',
   id: 'phobia',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'একটা জিনিসের তীব্র ভয়',
   subtitle: 'তিথি আর লিফট',
   audience: 'যাঁর লিফট, কুকুর, উচ্চতা, সুচ বা অন্য কিছুতে তীব্র ভয়, আর যিনি তাঁর পাশে থাকেন',
@@ -75,6 +75,7 @@ export default {
         { text: 'মস্তিষ্ক তখন একটা ভুল শেখে: পালিয়েই বেঁচেছি।', ev: ['nhs111w-phobias'], cue: moment('alarm-brain', { stage: stay(alone) }) },
         { text: 'তাই পরের বার ভয়টা আরও বড়।', ev: ['nhs111w-phobias'], cue: leave('front', { ...stay(alone), stretch: 1, poses: { hero: 'rooted' } }, { body: 'alarm' }) },
         { text: 'বান্ধবীর বাসা বারোতলায়, ডাক্তার দশতলায়। যাওয়া হয় না।', ev: [], cue: { view: 'face', ease: 4, stage: { mood: 0.3, stretch: 0.5, poses: { hero: 'lost' } } } },
+        { id: 'ph-avoid-4b', text: 'কারও ভয় বাস, বাজার বা ভিড়ে। শেষে ঘর থেকেই বের হওয়া হয় না। এরও চিকিৎসা আছে।', ev: ['nhs-agoraphobia'], cue: { view: 'front' } },
         { text: 'এড়াতে এড়াতে জীবনটাই ছোট হয়ে আসে।', ev: ['nhs111w-phobias', 'nhs-phobias'], cue: { view: 'wide', ease: 6, physiology: calm, stage: { glow: ['shut'], mood: 0.4 } } },
       ],
       interaction: {
@@ -207,5 +208,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তিথি ও লিফটের গল্প, নতুন দুটি জায়গাসহ (লিফটের সামনে, লিফটের ভেতরে)। চালিয়ে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তিথি ও লিফটের গল্প, নতুন দুটি জায়গাসহ (লিফটের সামনে, লিফটের ভেতরে)। চালিয়ে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ঘর থেকে বের হওয়ার ভয়ের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

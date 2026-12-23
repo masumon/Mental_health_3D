@@ -34,18 +34,18 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | | What | Where | State |
 |---|---|---|---|
 | **1, emergency** | A new mother suddenly confused, sleepless, hearing or believing strange things: hospital today, not "আছর" | T08 | written: `pp-urgent` in `postpartum`. To be looked at, and read by a psychiatrist |
-| **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written in both: `old-age` (`oa-help-4`) and `memory` (its help scene, with 999). `memory` does not yet say **why** (infection, medicine): one line |
+| **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written: `oa-help-4` in `old-age`; `me-doctor-5b` (why) and `me-doctor-6` (999) in `memory` |
 | 3 | Child who cannot leave the mother; the school gate | T14 | open |
 | 4 | Bed-wetting: never the child's fault, never punishment | T14 | open |
-| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | open in `child-fear`; T27 is being written |
-| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03 | open in `sleep-paralysis`; T19 is being written |
-| 7 | Hair pulling, skin picking, never throwing away | T25 | open |
-| 8 | Mood before the period | T15, T28 | open in `children-away`; T15 is being written |
-| 9 | Those a migrant worker leaves behind | T11, T28 | open in `children-away`; T11 is being written |
-| 10 | Fear of going out at all | T36, T01 | open in `panic-inside`; T36 is being written |
+| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | written: `an-help-3b`, `-3c` in `anger`, and the added scenes of `child-fear` |
+| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03, T02 | written: pills in `sleep-paralysis` (`sl-worse-4`), `after-flood`, `two-homes`, `therapies`; painkillers in `tension` (`te-belief-4`); jarda, gul, cigarettes in `tension` (`te-belief-4b`, `-4c`). No source of ours is about jarda or gul themselves: look for one from Bangladesh |
+| 7 | Hair pulling, skin picking, never throwing away | T25 | written, two lines: `oc-outside-5b`, `-5c` in `ocd` |
+| 8 | Mood before the period | T15, T28 | written in `two-mirrors` (`kb-steps-2`, `-3`) and in `#/inside` (`cycle`) |
+| 9 | Those a migrant worker leaves behind | T11, T28 | one line in `men` (`mn-abroad-3b`). A wife's own story at home is not written; the one study we opened from Matlab ([West 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7440486)) found no clear difference in depression, so nothing on screen says there is one |
+| 10 | Fear of going out at all | T36, T01 | written: `ph-avoid-4b` in `phobia`; `panic-attack` (`help-3`) |
 | 11 | People who had to flee, Rohingya people | T21, T22 | open; someone from the community reads it first |
-| 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | open |
-| 13 | Needles and blood (T36); skin colour at more length (T15; T40 has it); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
+| 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | written: `lo-thoughts-6b` in `low-mood` |
+| 13 | Needles and blood; skin colour; "ধাতু ক্ষয়"; a death by suicide in the family; hearing things after fever, no sleep or drugs | T36, T15, T40, T12, T23, T30 | written: `phobia`, `two-mirrors` and `food-and-body`, `marriage-health`, `grief`, `voices` (`vo-doctor-2`, `-2b`) |
 
 ## 2b. Additions not placed yet
 

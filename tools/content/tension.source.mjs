@@ -12,7 +12,7 @@ const tight = { ...person, ...all(CORTEX, 'solid'), stomach: 'solid', adrenals: 
 export default {
   schemaVersion: '1.1.0',
   id: 'tension',
-  version: '0.1.0',
+  version: '0.3.0',
   title: 'টেনশন ও দুশ্চিন্তা',
   subtitle: 'রহিমার উঠান',
   audience: 'যাঁর মাথায় চিন্তা থামে না, আর যিনি তাঁর ঘরের মানুষ',
@@ -109,6 +109,8 @@ export default {
         { text: 'থাকে। আবার চলেও যায়।', ev: ['nhs-gad'], cue: { view: 'hens' } },
         { text: 'মাসের পর মাস না থামলে, আর ঘুম, খাওয়া, কাজ নষ্ট হলে, তখন সাহায্য লাগে।', ev: ['nice-gad-assess', 'nhs-gad'], cue: { view: 'three', stage: { stretch: 1 } } },
         { text: 'শুধু মাথাব্যথার বড়ি খেয়ে গেলে আসল কষ্টটা থেকে যায়। বেশি বড়িতে মাথাও ধরে।', ev: ['nhs-wales-headache'], cue: { view: 'body', stage: { poses: { hero: 'press' }, glow: ['hot-head'] } } },
+        { id: 'te-belief-4b', text: 'জর্দা, গুল বা সিগারেটে একটু আরাম লাগে। নেশাটা নামলেই অস্থিরতা ফিরে আসে।', ev: ['nhs-smoking-stress', 'cdc-smokeless'], cue: { view: 'by' } },
+        { id: 'te-belief-4c', text: 'ছাড়তে পারলে দুশ্চিন্তা কমে বলেই দেখা গেছে। মনের ওষুধ চললে আগে ডাক্তারকে জানান।', ev: ['nhs-stopping-smoking'], cue: { view: 'three' } },
       ],
     },
     {
@@ -191,5 +193,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'জর্দা, গুল ও সিগারেটের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };
