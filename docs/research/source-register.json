@@ -5047,6 +5047,146 @@
    "app_use_bn": "তোতলানো ও চুপ হয়ে যাওয়া শিশু",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-470",
+   "source_key": "OWH-CARE",
+   "claim_bn": "সেবাকারীর চাপের চিহ্ন, ঝুঁকি, নিজের পরীক্ষা বাদ পড়া",
+   "source_title": "Caregiver stress",
+   "publisher": "Office on Women's Health, US",
+   "url": "https://www.womenshealth.gov/a-z-topics/caregiver-stress",
+   "doi": "",
+   "published": "2026-05-04",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাষ্ট্রের",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-471",
+   "source_key": "NIDIRECT-CARE",
+   "claim_bn": "ডাক্তারকে জানানো যে সেবা করেন; রাতে অন্য কেউ থাকা",
+   "source_title": "Looking after yourself as a carer",
+   "publisher": "nidirect",
+   "url": "https://nidirect.gov.uk/articles/looking-after-yourself-carer",
+   "doi": "",
+   "published": "2025-08-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "উত্তর আয়ারল্যান্ডের",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-472",
+   "source_key": "MIND-CARE",
+   "claim_bn": "বিরতিতে অপরাধবোধ, রাগ; নিজের সময় চাওয়া স্বার্থপরতা নয়",
+   "source_title": "How can supporting someone else affect my mental health?",
+   "publisher": "Mind",
+   "url": "https://www.mind.org.uk/information-support/helping-someone-else/carers-friends-family-coping-support/your-mental-health/",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-473",
+   "source_key": "ALZ-CARE",
+   "claim_bn": "রাগ ও অপরাধবোধ সাধারণ; মেজাজ হারালে সরে শান্ত হওয়া",
+   "source_title": "Behaviour that challenges: looking after yourself",
+   "publisher": "Alzheimer's Society",
+   "url": "https://www.alzheimers.org.uk/behaviour-challenges-looking-after-yourself",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "স্মৃতিভ্রংশের সেবাকারীদের জন্য",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-474",
+   "source_key": "FCA-ANGER",
+   "claim_bn": "নিয়ন্ত্রণ হারানোর আগে ঘর থেকে সরে যাওয়া",
+   "source_title": "Dementia, Caregiving, and Controlling Frustration",
+   "publisher": "Family Caregiver Alliance",
+   "url": "https://www.caregiver.org/node/239",
+   "doi": "",
+   "published": "2026-10-02",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "স্মৃতিভ্রংশের সেবাকারীদের জন্য",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-475",
+   "source_key": "KORAIL-CARE",
+   "claim_bn": "সেবা বেশি পড়ে স্ত্রী, মেয়ে, ছেলের বউ ও বোনের ওপর; রাগ ও অপরাধবোধ",
+   "source_title": "Palliative care in the Korail slum, Dhaka",
+   "publisher": "Palliative Care and Social Practice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081719",
+   "doi": "",
+   "published": "2022-05",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "১৯ জনের সাক্ষাৎকার",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-476",
+   "source_key": "BD-CARE-75",
+   "claim_bn": "৭৫ সেবাকারীর ৫০.৬% এর বোঝা মাঝারি থেকে বেশি; ৬৬.৭% নারী",
+   "source_title": "Burden of care, dementia and Parkinson's disease, Dhaka and Jashore",
+   "publisher": "PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12056365/",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "ছোট নমুনা",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

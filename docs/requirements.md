@@ -58,7 +58,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Where, or what is missing |
 |---|---|---|---|
-| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | part | in all 58 written stories; holds for every new one |
+| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | part | in all 60 written stories; holds for every new one |
 | 1 | Built new, as a website and an APK from one codebase | done | never run on a real phone |
 | 2 | Natural Bangladeshi voice, woman and man, that calms | part | phone's own voice now; places for recordings are ready |
 | 3 | Bengali type, colours and layout that feel comfortable | done | [design system](design-system.md) |
@@ -71,18 +71,18 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Topics |
 |---|---|---|---|
-| 8 | Panic attack first, then all the others | part | 58 lessons on `main`; T15, T46 and T49 are being written, see [topics](topics/README.md) |
+| 8 | Panic attack first, then all the others | part | 60 lessons on `main`; T49 is being written, see [topics](topics/README.md) |
 | 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | part | every written story; [the owner's points](review/five-points.md#the-owners-points) shows where it is weak |
 | 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
-| 11 | All ages from childhood on, girls and boys | part | T14, T16, T17, T26, T29, T31, T38, T39, T44, T51 to T53 written; T15 (growing up) is being written |
+| 11 | All ages from childhood on, girls and boys | part | T14 to T16, T17, T26, T29, T31, T38, T39, T44, T51 to T53 written |
 | 12 | Addiction: phone, pornography, drugs | done | T17 `one-more`, T18 `shame-cycle` (18+), T19 `coming-back`, T20 `gambling` |
 | 13 | Social and family trouble, trauma | done | T06, T09, T21, T22, T41, T42, T47, T50, T54 |
 | 14 | Superstition and belief in the supernatural, answered with respect | part | in every story; T03, T30, T37 and T43 above all |
 | 15 | Before marriage, settling after it, married life and its strain | done | T05, T06, T12 (18+), T41, T42, T50, T54 |
 | 16 | Pregnancy and its fears | done | T07, T08, T10 |
 | 17 | Sexual and psychological matters, as education, 18+ | done | T12 `marriage-health`, T18 `shame-cycle` |
-| 18 | The mental health of women in Bangladesh | done | T02, T06 to T10, T28, T47, T50, T52, T54; adolescent girls come with T15 |
-| 19 | Moving from one stage of life to the next, and preparing for it | part | T05, T06, T08, T28, T29 written; T15 is being written |
+| 18 | The mental health of women in Bangladesh | done | T02, T06 to T10, T28, T47, T50, T52, T54, and T15 for adolescent girls |
+| 19 | Moving from one stage of life to the next, and preparing for it | part | T05, T06, T08, T15, T28, T29 written |
 | 20 | Attraction, dopamine, cortisol | done | T13 `attraction`; the hormones themselves at `#/inside` |
 | 21 | For each: what it is, what happens when, what helps, what does not | done | every written story |
 | 22 | Told in scenes and dialogue, by category, never only in text | done | every written story |

@@ -310,6 +310,12 @@
       "still": "om-morning-5",
       "evidence": ["raisingchildren-gaming", "who-gaming"]
     },
+    "carer": {
+      "sees": ["সবার কাজ করে, নিজের চা ঠান্ডা হয়ে যায়", "ছোট কথায় রেগে যায়, পরে কষ্ট পায়"],
+      "taken": "আলসেমি বা বদমেজাজ নয়, আর \"সে তো বাড়িতেই থাকে\" নয়",
+      "still": "cg-onset-6",
+      "evidence": ["owh-caregiver", "alz-carers"]
+    },
     "two-mirrors": {
       "sees": ["হঠাৎ রেগে যায়, দরজা বন্ধ করে থাকে", "আয়না বা ছবি নিয়ে মন খারাপ করে"],
       "taken": "বেয়াদবি নয়",

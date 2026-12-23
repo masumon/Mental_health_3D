@@ -62,6 +62,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `quiet-child` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `two-homes` | yes, by `feels` | words to a child, and asking what each one needs; no breathing | yes, brain, heart, throat and sleep | yes | now yes, family yes (all four sides), when yes, where yes |
 | `one-more` | yes, by `feels` | yes, door after door closes and the room comes back | yes, the pull, the late brake, neck, eyes and the night signal | yes | now yes, family yes, when yes, where yes |
+| `carer` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `two-mirrors` | yes, by `feels` | yes, the river in the glass grows calm with the breath and with four things | yes, the signal from the brain, the late brake, the voice, the skin, the period | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
@@ -141,6 +142,8 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `one-more` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
 
 The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
+| `carer` | y | y | y | y | y | y | y | y | y | y | n | y | y | y |
+| `two-mirrors` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

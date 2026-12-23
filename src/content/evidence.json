@@ -6245,6 +6245,119 @@
    "limits": "সামাজিক মাধ্যম নিয়ে লেখা, গেম নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
   },
   {
+   "id": "owh-caregiver",
+   "org": "Office on Women's Health, US",
+   "title": "Caregiver stress",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.womenshealth.gov/a-z-topics/caregiver-stress",
+   "reviewed": "2026-05-04",
+   "supports": "সেবাকারীর চাপের চিহ্ন: সহজে রাগ, ঘুম বেশি বা কম, মাথা ও শরীর ব্যথা; লম্বা চাপে বিষণ্নতা, উদ্বেগ ও অসুখের ঝুঁকি; বেশির ভাগ সেবাকারী নারী; নিজের পরীক্ষা বাদ পড়ে; ডাক্তারকে জানানো যে তিনি সেবা করেন",
+   "limits": "যুক্তরাষ্ট্রের জন্য লেখা"
+  },
+  {
+   "id": "medline-caregiver",
+   "org": "MedlinePlus",
+   "title": "Caregiver Health",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://medlineplus.gov/caregiverhealth.html",
+   "supports": "সেবাকারীর চাপের চিহ্ন ও ঝুঁকি; কাজের তালিকা থেকে অন্যদের বেছে নিতে দেওয়া; নিজের ঘুম ও ডাক্তার দেখানো",
+   "limits": "যুক্তরাষ্ট্রের জন্য লেখা; পাতায় দেখা তারিখ আবার মেলানো দরকার"
+  },
+  {
+   "id": "nidirect-carer",
+   "org": "nidirect, Northern Ireland",
+   "title": "Looking after yourself as a carer",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://nidirect.gov.uk/articles/looking-after-yourself-carer",
+   "reviewed": "2025-08-07",
+   "supports": "নিজের জন্য সময়; ডাক্তারকে জানানো যে আপনি সেবা করেন; রাতে অন্য কেউ থাকলে পুরো ঘুম",
+   "limits": "উত্তর আয়ারল্যান্ডের সেবা; বাংলাদেশে রাতের সেবাকর্মী পাওয়ার পথ আলাদা"
+  },
+  {
+   "id": "mind-carers-mind",
+   "org": "Mind",
+   "title": "How can supporting someone else affect my mental health?",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/helping-someone-else/carers-friends-family-coping-support/your-mental-health/",
+   "supports": "বিরতি চাইলে অপরাধবোধ হতে পারে; রাগ হতে পারে, যাঁর সেবা করছেন তাঁর ওপরও; ঘুমের ক্ষতি",
+   "limits": "যুক্তরাজ্যের; পাতার তারিখ আবার মেলানো দরকার"
+  },
+  {
+   "id": "mind-carers-support",
+   "org": "Mind",
+   "title": "Support for you as a carer",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/helping-someone-else/carers-friends-family-coping-support/support-for-you/",
+   "supports": "নিজের জন্য সময় চাওয়া স্বার্থপরতা নয়; বিরতি নেওয়া; অন্য সেবাকারীদের সঙ্গে কথা",
+   "limits": "সেবার অংশ যুক্তরাজ্যের; পাতার তারিখ আবার মেলানো দরকার"
+  },
+  {
+   "id": "alz-carers",
+   "org": "Alzheimer's Society",
+   "title": "Caring for a person with dementia: looking after yourself",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.alzheimers.org.uk/get-support/help-dementia-care/caring-for-person-dementia",
+   "supports": "অপরাধবোধ, রাগ ও হতাশা সেবাকারীদের সাধারণ অনুভূতি; অন্যদের জানানো তাঁরা কী করতে পারেন, যেমন ওষুধ আনা; নিয়মিত বিরতি",
+   "limits": "স্মৃতিভ্রংশের রোগীর সেবাকারীদের জন্য লেখা; পাতার নাম ও তারিখ আবার মেলানো দরকার"
+  },
+  {
+   "id": "alz-behaviour",
+   "org": "Alzheimer's Society",
+   "title": "Behaviour that challenges: looking after yourself",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.alzheimers.org.uk/behaviour-challenges-looking-after-yourself",
+   "supports": "মেজাজ হারালে নিজেকে দোষী না ভাবার চেষ্টা; একটু সরে শান্ত হওয়া; কাউকে বলা",
+   "limits": "স্মৃতিভ্রংশের রোগীর সেবাকারীদের জন্য লেখা; পাতায় তারিখ নেই"
+  },
+  {
+   "id": "fca-frustration",
+   "org": "Family Caregiver Alliance",
+   "title": "Dementia, Caregiving, and Controlling Frustration",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.caregiver.org/node/239",
+   "reviewed": "2026-10-02",
+   "supports": "নিয়ন্ত্রণ হারানোর আগে ঘর থেকে একটু সরে যাওয়া, গভীর শ্বাস, বন্ধুকে ফোন, প্রার্থনা; সাহায্য চাওয়া ও নেওয়া",
+   "limits": "যুক্তরাষ্ট্রের সংগঠন, স্মৃতিভ্রংশের সেবাকারীদের জন্য"
+  },
+  {
+   "id": "korail-carers-2022",
+   "org": "Palliative Care and Social Practice",
+   "title": "Palliative care in the Korail slum, Dhaka: interviews with patients and family carers",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081719",
+   "supports": "৯ জন সেবাকারীর বেশির ভাগ স্ত্রী, মেয়ে, ছেলের বউ বা বোন; রাগ, বিরক্তি ও অপরাধবোধ; নিজের জন্য সময় নেই; প্রশিক্ষণ পাওয়া সহকারী এলে উপকার",
+   "limits": "১৯ জনের সাক্ষাৎকার, এক বস্তিতে; সংখ্যা সারা দেশের নয়; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "bd-carers-2025",
+   "org": "PMC12056365",
+   "title": "Caregivers of people with dementia and Parkinson's disease in Dhaka and Jashore: burden of care",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12056365/",
+   "supports": "৭৫ জন সেবাকারী: অর্ধেকের বোঝা মাঝারি থেকে বেশি (৫০.৬%); তিনজনে দুজন নারী; ৪০% স্বামী বা স্ত্রী, ৩৬% ছেলে, ২৪% মেয়ে",
+   "limits": "ছোট নমুনা, দুই জেলা; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "bmjopen-hcw-2024",
+   "org": "BMJ Open",
+   "title": "Anxiety, depression and burnout among doctors and nurses in four hospitals in Bangladesh during COVID-19",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10921535/",
+   "supports": "জুন থেকে আগস্ট ২০২১, চার হাসপাতালে ২,৭০৫ জন উত্তর দেন; জায়গা ভেদে প্রায় ৫২ থেকে ৬৮ শতাংশের দুশ্চিন্তার লক্ষণ, ৩৯ থেকে ৫৪ শতাংশের বিষণ্নতার লক্ষণ",
+   "limits": "এক সময়ের অনলাইন জরিপ, ইংরেজি প্রশ্ন; মহামারির আগের হিসাব নেই; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
    "id": "raisingchildren-puberty",
    "org": "Raising Children Network (Australia)",
    "title": "Physical changes in puberty: girls and boys",
