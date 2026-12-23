@@ -52,6 +52,9 @@ for (const [b, list] of Object.entries(mh.weights)) { const n = follow(b); for (
 for (const m of weights) { let s = 0; for (const w of m.values()) s += w; if (s) for (const [k, w] of m) m.set(k, w / s); }
 const deltas = Object.fromEntries(Object.entries(FACE).map(([k, mix]) => [k, mh.delta(mix)]));
 
+/** How much of a body is a child's: lighter lips and finer brows, as in docs/3d-technology.md §1 step 7. */
+const kid = (spec) => (spec.age.baby ?? 0) + (spec.age.child ?? 0);
+
 function figure(spec) {
   const race = { caucasian: 0.5, asian: 0.27, african: 0.23 };
   const mix = {};
@@ -65,6 +68,11 @@ function figure(spec) {
   // Anything else about this one body, by the name of its MakeHuman target.
   Object.assign(mix, spec.shape);
   let raw = mh.shape(mix);
+  // A child stands as tall as the WHO median for that age (spec.tall, metres): the whole body is scaled, so its proportions stay a child's.
+  if (spec.tall) {
+    const floor = Math.min(...raw.map((p) => p[1])), f = spec.tall / (mh.joint(raw, 'head', 'tail').y - floor);
+    raw = raw.map(([x, y, z]) => [x * f, floor + (y - floor) * f, z * f]);
+  }
   // Joints come from the untouched hands; the curl is only for the visible surface.
   const J = Object.fromEntries(BONES.map(([n, , b]) => [n, mh.joint(raw, b)]));
   for (const s of SIDES) { J[`tip${s}`] = mh.joint(raw, `finger3-3.${s}`, 'tail'); J[`toe${s}`] = mh.joint(raw, `toe2-1.${s}`); }
@@ -296,7 +304,7 @@ async function write(name, spec) {
       .setAttribute('TEXCOORD_0', acc('VEC2', Float32Array, m.v.flatMap((v) => (v.a || v.b ? (v.a ?? v.b).map((x) => x / 4 + 0.5) : v.u ?? [0, 1]).map(clamp01))))
       .setAttribute('JOINTS_0', acc('VEC4', Uint8Array, four(0)))
       .setAttribute('WEIGHTS_0', acc('VEC4', Float32Array, four(1)))
-      .setMaterial(doc.createMaterial(part).setDoubleSided(!!given.both).setExtras(part === 'skin' ? { brow: rgb(spec.hairColor), thick: spec.brow ?? 1, age: spec.age.old ?? 0, lip: spec.sex === 'female' ? 0.9 : 0.3 } 
+      .setMaterial(doc.createMaterial(part).setDoubleSided(!!given.both).setExtras(part === 'skin' ? { brow: rgb(spec.hairColor), thick: (spec.brow ?? 1) * (1 - 0.35 * kid(spec)), age: spec.age.old ?? 0, lip: (spec.sex === 'female' ? 0.9 : 0.3) * (1 - 0.6 * kid(spec)) } 
       : given.look ? { ...given.look, band: given.look.band ? rgb(given.look.band) : null, extra: given.look.extra ? rgb(given.look.extra) : null } : {}));
     if (given.look) prim.setAttribute('TEXCOORD_1', acc('VEC2', Float32Array, m.v.flatMap((v) => [clamp01((v.e ?? 1) * 2), v.q ?? 0])));
     const shapes = Object.keys(FACE).filter((k) => m.v.some((v) => v.m[k]));

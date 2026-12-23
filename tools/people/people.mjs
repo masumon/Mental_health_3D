@@ -195,6 +195,24 @@ function kameez({ skin, dress, band, pants, orna, ornaBand, hair, braid = true, 
     };
   };
 }
+/** A girl's frock to the knee with sleeves, and pyjama trousers under it: no orna, which a child of seven does not wear. */
+function frock({ skin, dress, band, pants, hair, print = { kind: 'block', wide: 0.04 } }) {
+  return (k, f) => {
+    const { J, H, knee, ankle, waist } = k, neck = ringNeck(k, 0.1, 0.07, -0.012), hem = knee + 0.02;
+    const c = top(k, { hem, neck, sleeve: 1.3, off: 0.008, body: 0.02, arm: 0.008, flare: 0.16, shoulder: 0.5 }).paint(cloth(k, dress));
+    const legs = trousers(k, { end: ankle + 0.02, off: 0.022, cuff: 0.01, from: waist - 0.02 }).paint(cloth(k, pants));
+    const y = J.eyeL.y / (H / 1.6), z = J.eyeL.z / (H / 1.6);
+    const lean = (t) => (t < 0.35 ? new Map([['head', 1 - t], ['neck', t]]) : new Map([['neck', Math.max(0, 0.65 - t)], ['chest', 1 - Math.max(0, 0.65 - t)]]));
+    const hairs = [cap(k, { hex: hair, lift: 0.02, line: 0.066, burn: 0.03 })];
+    // Two short plaits behind the ears.
+    for (const side of [-1, 1]) hairs.push(rope(k, [[side * 0.06, y, z - 0.12], [side * 0.07, y - 0.05, z - 0.13], [side * 0.072, y - 0.12, z - 0.12], [side * 0.07, y - 0.2, z - 0.1]], (t) => 0.018 * (1 - 0.5 * t) * Math.min(1, t * 6 + 0.3), hair, lean));
+    return {
+      skin: skinPart(k, skin, (p, v) => (k.limb(v) || k.sleeve(p, v) > 0 ? k.sleeve(p, v) < 1.2 : p.y > ankle + 0.06 && neck(p) < -0.03 === false && p.y < J.neck.y + 0.02 && neck(p) > 0.05 && (v.w.get('head') ?? 0) < 0.3)),
+      cloth: { mesh: c, both: true, how: { thick: 0.008, grip: 0.15 }, look: { ...print, band } }, pants: { mesh: legs.add(sandals(k, '#c0603a')), both: true, look: { kind: 'plain', wide: 0.02 }, tuck: hem - 0.01 },
+      hair: { keep: 1, mesh: eyesHair(k, f, null, ...hairs), both: true }, eye: { mesh: f.eye },
+    };
+  };
+}
 function shirt({ skin, dress, pants, hair, sleeve = 1.75, collar: folded = true, fold = true, lungi = null, long = false, beard = null, full = 0.004, capHat = null, coat = null, line = 0.066, quiff = 0.014, tip = '#33261f', shoe = '#2c2622', print = {} }) {
   return (k, f) => {
     const collar = folded && !long, { J, ankle, knee, waist } = k, tee = !collar && !long, neck = ringNeck(k, tee ? 0.092 : 0.076, tee ? 0.074 : 0.062, tee ? -0.01 : 0.0), hem = long ? knee + 0.0 : J.hips.y - (tee ? 0.075 : 0.06);
@@ -373,6 +391,36 @@ export const PEOPLE = {
   arif: { sex: 'male', age: { young: 0.96, old: 0.04 }, build: { 'averagemuscle-averageweight': 0.45, 'averagemuscle-minweight': 0.3 }, hairColor: '#18110d', brow: 1.4, dress: lighter(shirt({ skin: SKIN.warm, dress: '#8fa9b8', pants: '#4a4640', hair: '#18110d', sleeve: 1.88, shoe: 'sandal', quiff: 0.012 }), KEEP) },
   salma: { sex: 'female', age: { young: 0.93, old: 0.07 }, build: { 'averagemuscle-minweight': 0.5 }, hairColor: '#1a120e', dress: lighter(kameez({ skin: SKIN.warm, dress: '#5b7a94', band: '#c9b48c', pants: '#cfc6b2', orna: '#a7b0a0', ornaBand: '#6f8a92', hair: '#1a120e', braid: false }), KEEP) },
   shashuri: { sex: 'female', age: { young: 0.34, old: 0.66 }, build: { 'averagemuscle-averageweight': 0.95 }, hairColor: '#5d544e', dress: lighter(veiled(saree({ skin: SKIN.warm, dress: '#5b7d62', band: '#d2925a', blouse: '#7a4a3a', hair: '#5d544e', tip: '#a39b93', full: true }), { dress: '#5b7d62', band: '#d2925a' }), KEEP) },
+  // Seven, her own child's body from MakeHuman's CC0 child shape; not a grown woman made small (src/stage/young.ts).
+  // Ages mix as MakeHuman does (apps/human.py): age = (years - 1) / 48; baby = 1 - 5.333 age; child peaks at ten.
+  tuni: { tall: 1.208, sex: 'female', age: { child: 0.667, baby: 0.333 }, build: {}, hairColor: '#17100d', dress: lighter(frock({ skin: SKIN.warm, dress: '#e8826e', band: '#ffd9b0', pants: '#f4e7cf', hair: '#17100d' }), KEEP) },
+  // Eight, in his white school shirt with short sleeves.
+  tutul: { tall: 1.273, sex: 'male', age: { child: 0.778, baby: 0.222 }, build: {}, hairColor: '#16100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#f4f4ef', pants: '#4f5f8f', hair: '#16100d', sleeve: 1.25, line: 0.06, quiff: 0.008 }), KEEP) },
+  // Heights are the WHO median for each age and sex (WHO growth reference 2007, height-for-age SD0; under five: WHO child growth standards).
+  // Children and young people with bodies of their own, ages mixed as MakeHuman does (apps/human.py). Colours follow the tints they wore before.
+  meem: { tall: 1.617, sex: 'female', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#b9d8ff', band: '#ffffff', pants: '#ffffff', orna: '#ffffff', hair: '#17100d', print: { kind: 'plain', wide: 0.02 } }), KEEP) }, // 15
+  raju: { tall: 1.69, sex: 'male', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#ffe0a8', pants: '#4a4f5c', hair: '#16100d' }), KEEP) }, // 15
+  arko: { tall: 1.69, sex: 'male', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#fff4e2', pants: '#8f9cc0', hair: '#16100d' }), KEEP) }, // 15
+  nusrat: { tall: 1.617, sex: 'female', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#a9c8ff', band: '#f4f4ff', pants: '#f4f4ff', orna: '#f4f4ff', hair: '#17100d', print: { kind: 'plain', wide: 0.02 } }), KEEP) }, // 15
+  shihab: { tall: 1.69, sex: 'male', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#e8ecff', pants: '#4a4f66', hair: '#16100d' }), KEEP) }, // 15
+  nayeem: { tall: 1.69, sex: 'male', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#fff1d6', pants: '#4f4a44', hair: '#16100d' }), KEEP) }, // 15
+  labib: { tall: 1.69, sex: 'male', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#e4ffe9', pants: '#44504a', hair: '#16100d' }), KEEP) }, // 15
+  jui: { tall: 1.617, sex: 'female', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#a9c8ff', band: '#f4f4ff', pants: '#f4f4ff', orna: '#f4f4ff', hair: '#17100d', print: { kind: 'plain', wide: 0.02 } }), KEEP) }, // 15
+  himel: { tall: 1.69, sex: 'male', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#dcecff', pants: '#3f4656', hair: '#16100d' }), KEEP) }, // 15
+  sajib: { tall: 1.56, sex: 'male', age: {child: 0.8, young: 0.2}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#ffffff', pants: '#5f6f9c', hair: '#16100d' }), KEEP) }, // 13
+  moni: { tall: 1.564, sex: 'female', age: {child: 0.8, young: 0.2}, build: {}, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#9fc3ee', band: '#ffffff', pants: '#ffffff', orna: '#ffffff', hair: '#17100d', print: { kind: 'plain', wide: 0.02 } }), KEEP) }, // 13
+  roton: { tall: 1.217, sex: 'male', age: {baby: 0.333, child: 0.667}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#ffe08a', pants: '#8a7a6a', hair: '#16100d', sleeve: 1.25, quiff: 0.008 }), KEEP) }, // 7
+  chotoroton: { tall: 0.961, sex: 'male', age: {baby: 0.778, child: 0.222}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#ffc9a0', pants: '#7e9ab0', hair: '#16100d', sleeve: 1.25, quiff: 0.008 }), KEEP) }, // 3
+  jhumur: { tall: 1.386, sex: 'female', age: {child: 1.0}, build: {}, hairColor: '#17100d', dress: lighter(frock({ skin: SKIN.warm, dress: '#a8dcd0', band: '#f7e3b8', pants: '#f7e3b8', hair: '#17100d' }), KEEP) }, // 10
+  toya: { tall: 1.208, sex: 'female', age: {baby: 0.333, child: 0.667}, build: {}, hairColor: '#17100d', dress: lighter(frock({ skin: SKIN.warm, dress: '#a9c8f2', band: '#ffffff', pants: '#ffffff', hair: '#17100d' }), KEEP) }, // 7
+  samir: { tall: 1.273, sex: 'male', age: {baby: 0.222, child: 0.778}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#f7f7ff', pants: '#5f7fa8', hair: '#16100d', sleeve: 1.25, quiff: 0.008 }), KEEP) }, // 8
+  shefali: { tall: 1.617, sex: 'female', age: {child: 0.667, young: 0.333}, build: {}, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#ffd2a0', band: '#fff0d8', pants: '#fff0d8', orna: '#fff0d8', hair: '#17100d', print: { kind: 'plain', wide: 0.02 } }), KEEP) }, // 15
+  parul: { tall: 1.512, sex: 'female', age: {child: 0.867, young: 0.133}, build: {}, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#ffd9c0', band: '#ffe9d0', pants: '#ffe9d0', orna: '#ffe9d0', hair: '#17100d', print: { kind: 'plain', wide: 0.02 } }), KEEP) }, // 12
+  yusuf: { tall: 1.326, sex: 'male', age: {baby: 0.111, child: 0.889}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#fffbe8', pants: '#6a6458', hair: '#16100d', sleeve: 1.25, quiff: 0.008 }), KEEP) }, // 9
+  titli: { tall: 1.266, sex: 'female', age: {baby: 0.222, child: 0.778}, build: {}, hairColor: '#17100d', dress: lighter(frock({ skin: SKIN.warm, dress: '#a9d8ff', band: '#dff0ff', pants: '#dff0ff', hair: '#17100d' }), KEEP) }, // 8
+  jhuma: { tall: 1.386, sex: 'female', age: {child: 1.0}, build: {}, hairColor: '#17100d', dress: lighter(frock({ skin: SKIN.warm, dress: '#ffe3a0', band: '#fff0d0', pants: '#fff0d0', hair: '#17100d' }), KEEP) }, // 10
+  shanto: { tall: 1.16, sex: 'male', age: {baby: 0.444, child: 0.556}, build: {}, hairColor: '#17100d', dress: lighter(shirt({ skin: SKIN.warm, dress: '#c9f0d0', pants: '#5a6a7a', hair: '#16100d', sleeve: 1.25, quiff: 0.008 }), KEEP) }, // 6
+  pakhi: { tall: 1.096, sex: 'female', age: {baby: 0.556, child: 0.444}, build: {}, hairColor: '#17100d', dress: lighter(frock({ skin: SKIN.warm, dress: '#ffd27a', band: '#ffe8b8', pants: '#ffe8b8', hair: '#17100d' }), KEEP) }, // 5
   mim: { sex: 'female', age: { child: 0.78, young: 0.22 }, build: { 'averagemuscle-minweight': 0.6 }, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#3f6ea6', band: '#eef0ea', pants: '#eef0ea', orna: '#eef0ea', ornaBand: '#dfe3df', hair: '#17100d', print: { kind: 'plain', wide: 0.02 }, body: 0.03, broad: 0.11 }), KEEP) },
   nazma: { sex: 'female', age: { young: 1 }, build: { 'averagemuscle-averageweight': 0.6 }, shape: { 'stomach-pregnant-incr': 0.85 }, hairColor: '#1a110d', dress: lighter(saree({ skin: SKIN.warm, dress: '#a94f45', band: '#e8c680', blouse: '#6d3340', hair: '#1a110d', tip: '#3a2a22', full: true }), KEEP) },
   selim: { sex: 'male', age: { young: 0.94, old: 0.06 }, build: { 'averagemuscle-minweight': 0.4 }, hairColor: '#17100d', brow: 1.3, dress: lighter(shirt({ skin: SKIN.deep, dress: '#6f8f9f', lungi: ['#3f6f5e', '#d9cfae', '#274a3f'], hair: '#17100d', sleeve: 0.66, shoe: 'sandal', quiff: 0.012 }), KEEP) },

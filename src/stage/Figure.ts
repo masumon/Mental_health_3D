@@ -151,6 +151,11 @@ export class Figure {
     if (instant) this.now = structuredClone(this.goal);
   }
 
+  /** A child with a body of their own sits on the same chair as a grown person: the hips go up to its seat and the legs hang. Grown people are left as they are. */
+  private chairLift(sat: number, hip: number) {
+    return this.unit < 0.9 ? sat * THREE.MathUtils.smoothstep(hip, 0.3, 0.42) * 0.47 * (1 - this.unit) : 0;
+  }
+
   settle() {
     this.now = structuredClone(this.goal) as Pose;
     this.xray = this.xrayGoal;
@@ -249,7 +254,7 @@ export class Figure {
     this.body.rotation.set(-Math.PI / 2 * p.lie, roll * p.lie, 0, 'XYZ');
     this.body.position.y = p.lie * u * (0.105 + 0.085 * Math.abs(Math.sin(roll)));
     // Chairs are made for grown people: someone small sits as high as they do, and their feet reach the floor only if the legs are long enough.
-    const sat = (1 - THREE.MathUtils.smoothstep(p.hip[1], 0.5, 0.8)) * (1 - p.lie), raise = sat * 0.47 * u * (1 / this.young.size - 1), reach = raise * THREE.MathUtils.smoothstep(this.young.size, 0.8, 0.92);
+    const sat = (1 - THREE.MathUtils.smoothstep(p.hip[1], 0.5, 0.8)) * (1 - p.lie), raise = sat * 0.47 * u * (1 / this.young.size - 1) + this.chairLift(sat, p.hip[1]), reach = raise * THREE.MathUtils.smoothstep(this.young.size, 0.8, 0.92);
     this.body.position.y += raise;
     const shake = still ? 0 : d.tremor;
     const free = 1 - this.straight, m = this.stareMix;
