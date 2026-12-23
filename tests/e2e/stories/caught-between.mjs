@@ -13,9 +13,9 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
   }
   for (const [at_, ask, pick, reply, next] of [
-    [6, 'চেনা কারও মধ্যে কোনটা দেখেছেন?', 'অল্পেই রেগে যান', /ভয় লাগলে আগে নিজে নিরাপদ/, 'cb-belief'],
-    [8, 'আনিস কী বলতে পারেন?', 'লিপি রাজি না', /দোষটা লিপির ঘাড়ে গেল/, 'cb-family'],
-    [9, 'ভাই বা বোন হলে কোনটা বলবেন?', 'তোমাকে আগের মতো লাগছে না', /দোষ দেওয়া নেই, খেয়াল আছে/, 'cb-help'],
+    [6, 'চেনা কারও মধ্যে কোনটা দেখেছেন?', 'অল্পেই রেগে যান', /ভয় লাগলে আগে নিজে নিরাপদ/, 'aj-belief'],
+    [8, 'আনিস কী বলতে পারেন?', 'লিপি রাজি না', /দোষটা লিপির ঘাড়ে গেল/, 'aj-family'],
+    [9, 'ভাই বা বোন হলে কোনটা বলবেন?', 'তোমাকে আগের মতো লাগছে না', /দোষ দেওয়া নেই, খেয়াল আছে/, 'aj-help'],
   ]) {
     await step(p, at_);
     await p.getByText(ask).waitFor({ timeout: 240000 });
@@ -38,6 +38,6 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   }
   await p.getByText('তবে দড়িটা একটু ঢিলা হলো').waitFor();
   await p.locator('.ask .btn').last().click();
-  assert.equal((await at(p)).scene, 'cb-snap');
+  assert.equal((await at(p)).scene, 'aj-snap');
   clean(p);
 };

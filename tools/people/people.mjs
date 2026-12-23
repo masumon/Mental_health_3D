@@ -330,6 +330,24 @@ const veiled = (inner, { dress, band = dress, front = -0.05, low = -0.2 }) => (k
   return parts;
 };
 const lighter = (dress, keep) => (k, f) => { const parts = { ...dress(k, f), lash: { mesh: f.hair, both: true, keep: 1 } }; for (const [n, p] of Object.entries(parts)) p.keep ??= keep[n] ?? keep.all; return parts; };
+/** A white prayer cap: a low round of cloth that sits on the hair and moves with the head. */
+const topi = (inner, hex = '#f3efe4') => (k, f) => {
+  const parts = inner(k, f), { J, H, vert, sheet, smooth, lerp, rgb, mix3, Vector3 } = k, s = H / 1.6, e = J.eyeL, cz = e.z - 0.088 * s, A = 72, white = rgb(hex), seam = rgb('#cfc8b6'), on = new Map([['head', 1]]);
+  const pts = [...k.body.v.filter((v) => (v.w.get('head') ?? 0) > 0.6), ...parts.hair.mesh.v].map((v) => v.p), low = 0.056 * s, high = 0.108 * s;
+  // The band follows the head at the height where it sits; the crown closes over it, just clear of the hair.
+  let r = Array.from({ length: A }, (_, j) => { const a = (j / A) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a); let m = 0; for (const p of pts) if (p.y > e.y + low - 0.012 * s) m = Math.max(m, p.x * x + (p.z - cz) * z); return m + 0.004 * s; });
+  for (let q = 0; q < 4; q++) { const o = r.slice(); r = o.map((v, j) => Math.max(v, (o[(j + 1) % A] + o[(j + A - 1) % A]) / 2)); }
+  let top = 0; for (const p of pts) top = Math.max(top, p.y);
+  const roof = Math.max(top + 0.005 * s, e.y + high), M = 16;
+  const m = sheet(Array.from({ length: M }, (_, i) => Array.from({ length: A + 1 }, (_, j) => {
+    const a = (j / A) * Math.PI * 2, up = Math.min(1, i / 8), over = Math.max(0, (i - 8) / (M - 9)), wide = lerp(1, 0.02, over) * (1 - 0.03 * up), y = i <= 8 ? lerp(e.y + low, roof - 0.014 * s, up) : roof - 0.014 * s * (over < 1 ? (1 - over) ** 2 : 0);
+    return vert(new Vector3(Math.sin(a) * r[j % A] * wide, y, cz + Math.cos(a) * r[j % A] * wide), on, {}, mix3(white, seam, (i === 1 || i === 7 ? 0.7 : 0) + 0.18 * smooth(0.6, 1, Math.sin(a * 24) * (i > 8 ? 1 : 0))));
+  })));
+  // The front of every triangle has to look outwards.
+  const n = m.normals(), mid = m.v[4 * (A + 1)]; if (n[4 * (A + 1)].dot(new Vector3(mid.p.x, 0, mid.p.z - cz)) < 0) m.flip();
+  parts.topi = { mesh: m, both: true, keep: 1 };
+  return parts;
+};
 const KEEP = { skin: 0.55, cloth: 9000, scarf: 5000, pants: 5000, coat: 7000, hair: 0.75, eye: 0.6, all: 0.6 }; // a share, or a number of triangles
 
 export const PEOPLE = {
@@ -358,5 +376,9 @@ export const PEOPLE = {
   mim: { sex: 'female', age: { child: 0.78, young: 0.22 }, build: { 'averagemuscle-minweight': 0.6 }, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#3f6ea6', band: '#eef0ea', pants: '#eef0ea', orna: '#eef0ea', ornaBand: '#dfe3df', hair: '#17100d', print: { kind: 'plain', wide: 0.02 }, body: 0.03, broad: 0.11 }), KEEP) },
   nazma: { sex: 'female', age: { young: 1 }, build: { 'averagemuscle-averageweight': 0.6 }, shape: { 'stomach-pregnant-incr': 0.85 }, hairColor: '#1a110d', dress: lighter(saree({ skin: SKIN.warm, dress: '#a94f45', band: '#e8c680', blouse: '#6d3340', hair: '#1a110d', tip: '#3a2a22', full: true }), KEEP) },
   selim: { sex: 'male', age: { young: 0.94, old: 0.06 }, build: { 'averagemuscle-minweight': 0.4 }, hairColor: '#17100d', brow: 1.3, dress: lighter(shirt({ skin: SKIN.deep, dress: '#6f8f9f', lungi: ['#3f6f5e', '#d9cfae', '#274a3f'], hair: '#17100d', sleeve: 0.66, shoe: 'sandal', quiff: 0.012 }), KEEP) },
+  // Badol is shown the way his sister knows him: thin and tired, never dirty or torn.
+  badol: { sex: 'male', age: { young: 0.97, old: 0.03 }, build: { 'averagemuscle-minweight': 0.95 }, hairColor: '#17110e', brow: 1.3, dress: lighter(shirt({ skin: SKIN.warm, dress: '#8a9a78', pants: '#4c4a4c', hair: '#17110e', beard: '#2a211c', full: 0.0035, sleeve: 1.2, shoe: 'sandal', quiff: 0.02 }), KEEP) },
+  laboni: { sex: 'female', age: { young: 1 }, build: { 'averagemuscle-minweight': 0.62 }, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#2f7f86', band: '#efc27a', pants: '#e9dcc2', orna: '#e08a55', hair: '#17100d' }), KEEP) },
+  imam: { sex: 'male', age: { young: 0.4, old: 0.6 }, build: { 'averagemuscle-averageweight': 0.7 }, hairColor: '#4a423d', brow: 1.3, dress: lighter(topi(shirt({ skin: SKIN.warm, dress: '#eeeadd', fold: false, long: true, pants: '#e2ddcd', hair: '#4a423d', tip: '#8f867e', beard: '#6b625b', full: 0.011, shoe: 'sandal', quiff: 0.003, sleeve: 1.88 })), KEEP) },
   daktar: { sex: 'female', age: { young: 0.72, old: 0.28 }, build: { 'averagemuscle-minweight': 0.4 }, hairColor: '#201713', dress: lighter(coat(saree({ skin: SKIN.light, dress: '#5f7f9a', band: '#d8c9a4', blouse: '#48657d', hair: '#201713', tip: '#463730' })), KEEP) },
 };

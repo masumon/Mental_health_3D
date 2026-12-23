@@ -1,0 +1,43 @@
+{
+ "names": {
+  "hero": "বাদল",
+  "near": "পাশের জন (লাবনী বা ইমাম সাহেব)",
+  "mate": "সোহেল",
+  "gone": "সোহেল",
+  "friend": "সোহেল",
+  "guest": "দোকানের একজন",
+  "by": "চাচা",
+  "doctor": "ডাক্তার"
+ },
+ "noFact": [
+  "vo-onset-1",
+  "vo-onset-2",
+  "vo-onset-3",
+  "vo-onset-4",
+  "vo-onset-5",
+  "vo-onset-6",
+  "vo-sounds-1",
+  "vo-sounds-2",
+  "vo-sounds-3",
+  "vo-sounds-4",
+  "vo-body-1",
+  "vo-body-2",
+  "vo-outside-1",
+  "vo-outside-2",
+  "vo-outside-3",
+  "vo-outside-4",
+  "vo-belief-1",
+  "vo-belief-2",
+  "vo-belief-6",
+  "vo-sister-1",
+  "vo-sister-2",
+  "vo-sister-3",
+  "vo-family-1",
+  "vo-family-3",
+  "vo-family-4",
+  "vo-steps-1",
+  "vo-close-2",
+  "vo-close-3",
+  "vo-close-4"
+ ]
+}

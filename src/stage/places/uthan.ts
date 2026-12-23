@@ -3,6 +3,7 @@ import { Kit, hut, mix, palm, placeMaterial, seeded, smooth, tree, grass, type P
 import { isStanding } from '../poses';
 import { chicken, type Chicken } from './hens';
 import { fields, sky } from './outside';
+import { radio } from './radio';
 import { threads } from './threads';
 import type { PlaceMaker } from './types';
 
@@ -110,6 +111,9 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
   group.add(book, phone);
   const REST = new THREE.Vector3(0.29, 0.418, 0.04), LAP = new THREE.Vector3(0, 0.715, 0.315), HERS = new THREE.Vector3(0.6, 0.845, 0.335);
   book.position.copy(REST);
+  // Karim's afternoon: a radio that is well inside but stuck at its loudest, and a thick file of reports in place of the passbook.
+  const set = radio(u, high), file = night ? null : reports(u);
+  if (file) { set.group.position.set(-0.52, 0.41, -0.04); set.group.scale.setScalar(1.3); set.group.rotation.y = 0.32; file.position.copy(REST); group.add(set.group, file); }
 
   const knot = threads([
     { mark: 'thread-money', color: '#e0503f', seed: 1.3, from: [0.29, 0.43, 0.04] },
@@ -161,23 +165,29 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
       hens: { target: [1.05, 0.22, 1.32], dir: [-0.4, 0.5, 1], radius: 0.5, fov: 44 },
       guard: { target: [1.36, 1.12, 1.05], dir: [-0.16, 0.02, 1], radius: 0.7, fov: 44 },
       watch: { target: [0.66, 0.98, 0.5], dir: [-0.24, 0.1, 1], radius: 1.05, fov: 48, tall: [0.72, 1.0, 0.5] },
+      radio: { target: [-0.5, 0.55, 0], dir: [0.45, 0.3, 1], radius: 0.27, fov: 38 },
+      file: { target: [0.1, 0.64, 0.16], dir: [0.3, 0.62, 1], radius: 0.36, fov: 40 },
+      turn: { target: [0.46, 0.74, 0.08], dir: [0.14, 0.2, 1], radius: 1.16, fov: 58 },
       sky: { target: [1.1, 1.75, 3.1], dir: [-0.24, -0.16, -1], radius: 1.45, fov: 56 },
     },
     marks: {
       'hot-head': [0, 1.22, 0.1], 'hot-neck': [0.0, 1.03, -0.03], 'hot-belly': [0, 0.76, 0.16],
       'thread-money': [0.29, 0.45, 0.04], 'thread-son': [-0.29, 0.45, 0.06], 'thread-illness': [0, 0.9, 0.16],
-      pot: [sx, 0.5, sz], book: [0, 0.75, 0.3], phone: [-0.29, 0.45, 0.06], leaf: [1.7, 1.4, 1.25], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28], near: [0.6, 0.98, 0.1], door: [1.55, 1.1, -1.0],
+      pot: [sx, 0.5, sz], book: [0, 0.75, 0.3], phone: [-0.29, 0.45, 0.06], leaf: [1.7, 1.4, 1.25], radio: [-0.5, 0.56, 0.02], file: [0.29, 0.47, 0.06], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28], near: [0.6, 0.98, 0.1], door: [1.55, 1.1, -1.0],
     },
     update(t, dt, moving, stretch, s, still) {
       const k = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt));
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
-      knot.update(t, stretch, s.glow.find((g) => g.startsWith('thread-')) ?? null, k);
+      const played = !night && s.glow.includes('radio'), told = played || (!night && s.glow.includes('file'));
+      if (file) { set.group.visible = told; if (told) set.update(moving ? t : 1.3, stretch, played); file.visible = told; book.visible = !told; phone.visible = !told; }
+      knot.update(t, told ? 0 : stretch, s.glow.find((g) => g.startsWith('thread-')) ?? null, k);
       hang.forEach((c, i) => { c.rotation.x = 0.012 * Math.sin(t * 0.9 + i); });
       const away = s.away, p = s.poses;
       const goal = p.hero === 'count' ? LAP : p.near === 'read' && !away.includes('near') ? HERS : REST;
       if (still) book.position.copy(goal); else book.position.lerp(goal, 1 - Math.exp(-dt * 5));
       const held = THREE.MathUtils.clamp((book.position.y - REST.y) / 0.28, 0, 1);
       book.rotation.set(0.62 * held, 0.5 * (1 - held), 0);
+      if (file) { file.position.copy(book.position); file.position.y += 0.012; file.rotation.copy(book.rotation); }
       if (!night) {
         boil = k(boil, s.glow.includes('pot') ? 1 : 0, 1.6);
         foam.visible = boil > 0.02; (foam.userData.set as (b: number, t: number) => void)(boil, t);
@@ -269,6 +279,16 @@ function passbook(u: PlaceUniforms) {
   const b = new THREE.Mesh(k.merge(), placeMaterial(u, { grain: 0.02, side: THREE.DoubleSide }));
   b.rotation.order = 'YXZ'; b.castShadow = true;
   return b;
+}
+/** Years of test reports in one cardboard file, tied with a tape. */
+function reports(u: PlaceUniforms) {
+  const k = new Kit(true), r = seeded(9);
+  k.soft([0.25, 0.006, 0.32], 0.002, '#7d9a86').soft([0.25, 0.006, 0.32], 0.002, '#8aa892', { at: [0, 0.058, 0], turn: [0, 1.5, 1.2] });
+  for (let i = 0; i < 13; i++) k.box([0.22, 0.0022, 0.295], i % 3 ? '#f4ecd8' : '#e3ecef', { at: [(r() - 0.5) * 0.016, 0.007 + i * 0.0037, (r() - 0.5) * 0.02], turn: [0, (r() - 0.5) * 5, 0] });
+  k.box([0.012, 0.064, 0.326], '#b5485a', { at: [0.05, 0.029, 0] }).box([0.09, 0.002, 0.05], '#f3ead6', { at: [-0.045, 0.0625, -0.09], turn: [0, 1.5, 1.2] });
+  const f = new THREE.Mesh(k.merge(), placeMaterial(u, { grain: 0.04, side: THREE.DoubleSide }));
+  f.rotation.order = 'YXZ'; f.castShadow = f.receiveShadow = true;
+  return f;
 }
 function lantern(u: PlaceUniforms) {
   const k = new Kit(true), g = new THREE.Group();
