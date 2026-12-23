@@ -88,7 +88,9 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | How getting better really goes, 10 scenes | `#/lesson/recovery` | written, not run yet, REVIEW REQUIRED |
 | Feelings that arrive at full strength, then emptiness: the nor'wester in Sabbir's yard, 10 scenes | `#/lesson/storm-inside` | written, not run yet, REVIEW REQUIRED |
 | After divorce or separation: Mousumi's room with half its things gone, 11 scenes | `#/lesson/after-divorce` | written, not run yet, REVIEW REQUIRED |
-| The one who cares for everyone: Halima and the tea that goes cold, 10 scenes | `#/lesson/carer` | written, not run yet, REVIEW REQUIRED |
+| Silent at school, or words that stick: Toya, Samir and the paper birds, 10 scenes | `#/lesson/quiet-child` | written, not run yet, REVIEW REQUIRED |
+| A husband marries again, seen by all four sides: Sajeda, Kajol, Motin and ten-year-old Jhuma, one yard with two doors, 10 scenes | `#/lesson/two-homes` | written, not run yet, REVIEW REQUIRED |
+| Phone and games: Sakib, the mosquito net and the doors, 10 scenes | `#/lesson/one-more` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Practice for good days: letting muscles go, time for worry, before sleep, one small task | `#/practice` | written, not run yet, REVIEW REQUIRED |
@@ -97,7 +99,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Quick hide (turns the app into a calendar) | button on every page | works |
 | Recorded Bangladeshi voice | [voice](docs/assets-and-licences.md#voice) | BLOCKED: uses the phone's own Bengali voice |
 | All other topics | [docs/topics](docs/topics/README.md) | each has a builder on its own branch; all are listed on the home page |
-| Silent at school, or words that stick: Toya, Samir and the paper birds, 10 scenes | `#/lesson/quiet-child` | written, not run yet, REVIEW REQUIRED |
+| The one who cares for everyone: Halima and the tea that goes cold, 10 scenes | `#/lesson/carer` | written, not run yet, REVIEW REQUIRED |
 
 ## Run
 
@@ -126,6 +128,7 @@ npm run apk        # debug APK, see docs/setup-and-release.md
 - [Lesson and content format](docs/content-format.md)
 - [Assets, voice and licences](docs/assets-and-licences.md), [NOTICE](NOTICE.md)
 - [Evidence register](docs/evidence-register.md)
+- [Which expert should look at what, before release](docs/review/experts.md)
 - [Clinical review register](docs/clinical-review-register.md) and the [file for the reviewer](docs/review/clinical-review.docx)
 - [Tests and results](docs/testing.md)
 - [Setup and release](docs/setup-and-release.md)

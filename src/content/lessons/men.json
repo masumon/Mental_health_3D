@@ -1263,7 +1263,7 @@
     },
     "cut": 0,
     "stage": {
-     "place": "ghat",
+     "place": "bottola",
      "stretch": 1,
      "mood": 0.25,
      "poses": {
@@ -1275,9 +1275,9 @@
    "segments": [
     {
      "id": "mn-friend-1",
-     "text": "সেলিম পাশে এসে বসলেন। কিছুক্ষণ কিছু বললেন না।",
+     "text": "বটতলা। সেলিম পাশে এসে বসলেন। কিছুক্ষণ কিছু বললেন না।",
      "start": 0,
-     "end": 5.2,
+     "end": 5.8,
      "evidence": [
       "rcpsych-depression"
      ],
@@ -1289,8 +1289,8 @@
     {
      "id": "mn-friend-2",
      "text": "কেমন আছিস, এটা ভদ্রতার জন্য জিজ্ঞেস করছি না। বল।",
-     "start": 5.2,
-     "end": 10.7,
+     "start": 5.8,
+     "end": 11.3,
      "evidence": [
       "nhs-helping-others"
      ],
@@ -1304,8 +1304,8 @@
     {
      "id": "mn-friend-3",
      "text": "ভালো নেই রে।",
-     "start": 10.7,
-     "end": 13.7,
+     "start": 11.3,
+     "end": 14.3,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -1322,8 +1322,8 @@
     {
      "id": "mn-friend-4",
      "text": "তিনটা শব্দ। বস্তাটা মাটিতে নামল।",
-     "start": 13.7,
-     "end": 17.7,
+     "start": 14.3,
+     "end": 18.3,
      "evidence": [],
      "cue": {
       "view": "wide",
@@ -1347,8 +1347,8 @@
     {
      "id": "mn-friend-5",
      "text": "সমস্যা একই আছে। এখন সেটা দুজনের সামনে।",
-     "start": 17.7,
-     "end": 22.3,
+     "start": 18.3,
+     "end": 22.9,
      "evidence": [
       "nhs-helping-others"
      ],
@@ -1438,7 +1438,7 @@
      }
     ]
    },
-   "duration": 22.3
+   "duration": 22.9
   },
   {
    "id": "mn-steps",
@@ -1498,7 +1498,7 @@
     },
     "cut": 0,
     "stage": {
-     "place": "ghat",
+     "place": "bottola",
      "stretch": 0.1,
      "poses": {
       "hero": "sit",
@@ -1642,7 +1642,7 @@
      {
       "mark": "cups",
       "name": "দুই কাপ চা",
-      "reply": "প্রতি শুক্রবার একই ঘাট, একই বন্ধু।",
+      "reply": "প্রতি শুক্রবার একই বটতলা, একই বন্ধু।",
       "evidence": [
        "nhs-low-mood"
       ],
@@ -2092,5 +2092,5 @@
    "note": "চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 254
+ "duration": 254.6
 }

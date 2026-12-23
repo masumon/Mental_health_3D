@@ -503,12 +503,19 @@
   ]
  },
  {
-  "id": "t17",
+  "id": "one-more",
   "title": "মোবাইল ও গেম",
-  "line": "",
+  "line": "আর একটা, তারপর ঘুমাব",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "om-night-1",
+  "beside": "om-mother",
+  "group": "habit",
+  "feels": [
+   "হাত থেকে ফোন নামে না",
+   "রাত জেগে গেম খেলি",
+   "আর একটা বলে থামতে পারি না"
+  ]
  },
  {
   "id": "shame-cycle",
@@ -810,6 +817,21 @@
    "রাতে বাড়ির কথা মনে পড়ে",
    "কাঁথার নিচে একা কাঁদি",
    "গলায় একটা দলা আটকে থাকে"
+  ]
+ },
+ {
+  "id": "two-homes",
+  "title": "স্বামীর দ্বিতীয় বিয়ে",
+  "line": "এক উঠান, দুই দরজা",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "tw-onset-5",
+  "beside": "tw-child",
+  "group": "home",
+  "feels": [
+   "আমার কী কম ছিল?",
+   "দুই ঘরের মাঝখানে আটকে আছি",
+   "এ বাড়িতে আমার জায়গা নেই"
   ]
  },
  {

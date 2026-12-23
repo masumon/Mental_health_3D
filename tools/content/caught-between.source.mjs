@@ -1,4 +1,4 @@
-// Authoring source: Anis between his mother and his wife. One clothesline, two sides, and his own shirt pinned in the middle.
+// Authoring source: Anis between his mother and his wife. One bamboo pole, two sides, and his own shirt pressed in the middle.
 // Script outline: research topic T41. People and lines are composed examples, and the app says so.
 import { all, back, brain, calm, CORTEX, high, inner, into, person, rising, start } from './shared.mjs';
 
@@ -11,7 +11,7 @@ const lipi = { voice: 'other', who: 'beside' };
 const tuhin = { voice: 'companion', who: 'near' };
 const anis = { voice: 'other', who: 'hero' };
 const doctor = { voice: 'other', who: 'doctor' };
-/** Who is not in the yard. The wife stands on her side of the line, or sits next to him; never both. */
+/** Who is not in the yard. The wife stands on her side of the pole, or sits next to him; never both. */
 const only = { away: ['ma', 'bou', 'baba', 'bon', 'near', 'beside'] };
 const house = { away: ['near', 'beside'] };
 const three = { away: ['near', 'beside', 'bon'] };
@@ -25,7 +25,7 @@ export default {
   id: 'caught-between',
   version: '0.1.0',
   title: 'মাঝখানে আটকে পড়া মানুষ',
-  subtitle: 'আনিসের উঠান, একটা দড়ি আর একটা শার্ট',
+  subtitle: 'আনিসের উঠান, একটা বাঁশ আর একটা শার্ট',
   audience: 'যে পুরুষ সবার মাঝখানে দাঁড়িয়ে আছেন, আর তাঁর স্ত্রী, মা, বাবা, ভাইবোন ও বন্ধু',
   ages: ['adult', 'older'],
   contentNote: 'এখানে ঘরের টানাপোড়েন, চুপ হয়ে যাওয়া আর রাগের কথা আছে। মারধর দেখানো হয় না। অস্বস্তি লাগলে থামুন, বা পরে আসুন। আনিস ও তাঁর পরিবার বানানো চরিত্র।',
@@ -34,31 +34,31 @@ export default {
   scenes: [
     {
       id: 'aj-onset', title: 'একসঙ্গে তিন ডাক', beat: 'onset', lens: 'inside', setting: 'rural',
-      state: start('dori', 'wide', { ...three, stretch: 0.1 }),
+      state: start('bansh', 'wide', { ...three, stretch: 0.1 }),
       segments: [
         { text: 'সন্ধ্যা। আনিস কাজ থেকে ফিরলেন। পুরো ঘরের খরচ তাঁর কাঁধে।', ev: [], cue: { ease: 4 } },
         { text: 'বাবা, আগে আমার কথাটা শোন।', ev: [], ...ma, cue: { view: 'ma', stage: { stretch: 0.4 } } },
         { text: 'আজও কি আমার কথা শোনার সময় হবে না?', ev: [], ...bou, cue: { view: 'bou', stage: { stretch: 0.75 } } },
-        { text: 'একজনের দিকে তাকালে আরেকজন কষ্ট পায়।', ev: ['gram-2018'], cue: { view: 'rope', ease: 5, stage: { stretch: 1 } } },
+        { text: 'একজনের দিকে তাকালে আরেকজন কষ্ট পায়।', ev: ['gram-2018'], cue: { view: 'rack', ease: 5, stage: { stretch: 1 } } },
         { text: 'আমিও যে ক্লান্ত, কাকে বলি?', ev: [], ...inner, cue: { view: 'face', physiology: worn, stage: { mood: 0.2, thoughts: ['আমিও ক্লান্ত'], poses: { hero: 'tired' } } } },
       ],
     },
     {
       id: 'aj-twice', title: 'একই সন্ধ্যা, দুই দরজা', beat: 'thoughts', lens: 'outside', setting: 'rural',
-      state: start('dori', 'bou', { ...wife, stretch: 0.6, mood: 0.1, glow: ['gitbou'], poses: { hero: 'ground', bou: 'wonder' } }),
+      state: start('bansh', 'bou', { ...wife, stretch: 0.6, mood: 0.1, glow: ['gitbou'], poses: { hero: 'ground', bou: 'wonder' } }),
       segments: [
         { text: 'একই সন্ধ্যা। এবার স্ত্রী লিপির চোখে।', ev: [] },
         { text: 'সারা দিন অপেক্ষা করলাম। ও চুপ করে পাশ কাটিয়ে গেল।', ev: [], voice: 'inner', who: 'bou' },
         { text: 'এ বাড়িতে আমার নিজের মানুষ তো একজনই।', ev: [], voice: 'inner', who: 'bou', cue: { view: 'wide', ease: 5 } },
         { text: 'আর মায়ের চোখে।', ev: [], cue: { view: 'ma', stage: { ...mother, glow: ['gitma'], poses: { hero: 'ground', ma: 'wonder' } } } },
         { text: 'আগে ফিরেই আমার পাশে বসত। ছেলেটাকে কি হারিয়ে ফেলছি?', ev: [], voice: 'inner', who: 'ma' },
-        { text: 'দুজনের ভয় একটাই। একা হয়ে যাওয়া।', ev: [], cue: { view: 'rope', ease: 5, stage: { away: ['baba', 'bon', 'near', 'beside'], glow: ['gitma', 'gitbou'] } } },
+        { text: 'দুজনের ভয় একটাই। একা হয়ে যাওয়া।', ev: [], cue: { view: 'rack', ease: 5, stage: { away: ['baba', 'bon', 'near', 'beside'], glow: ['gitma', 'gitbou'] } } },
       ],
       note: 'কেউ এখানে খারাপ মানুষ নন। একই সন্ধ্যা দুজনের কাছে দুই রকম।',
     },
     {
       id: 'aj-body', title: 'না বলা কথা শরীরে', beat: 'body', lens: 'inside', setting: 'rural',
-      state: start('dori', 'body', { ...only, stretch: 1, mood: 0.15, glow: ['hot-neck', 'hot-belly'], poses: { hero: 'neck' } }, { physiology: worn }),
+      state: start('bansh', 'body', { ...only, stretch: 1, mood: 0.15, glow: ['hot-neck', 'hot-belly'], poses: { hero: 'neck' } }, { physiology: worn }),
       segments: [
         { text: 'ঘাড় শক্ত। মাথা ধরা। পেটে মোচড়।', ev: ['nhs-stress', 'nimh-men'] },
         { text: 'চাপে হৃৎপিণ্ড জোরে চলে, পেশি শক্ত হয়।', ev: ['apa-stress'], cue: { ...into('person', braced, { glow: [] }), physiology: rising, paths: ['sympathetic', 'motor'] } },
@@ -68,16 +68,16 @@ export default {
       ],
     },
     {
-      id: 'aj-rope', title: 'দড়িটা কে টানছে?', beat: 'urge', lens: 'inside', setting: 'rural',
-      state: start('dori', 'shirt', { ...only, stretch: 1, mood: 0.2, glow: ['shirt'], poses: { hero: 'ground' } }, { physiology: worn }),
+      id: 'aj-rope', title: 'বাঁশটা কার ভারে নুয়ে?', beat: 'urge', lens: 'inside', setting: 'rural',
+      state: start('bansh', 'shirt', { ...only, stretch: 1, mood: 0.2, glow: ['shirt'], poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
-        { text: 'মাঝখানে তাঁর নিজের শার্ট। দুই হাতা দুই দিকে টানা।', ev: [] },
+        { text: 'মাঝখানে তাঁর নিজের শার্ট। দুই পাশের চাপে কুঁচকে গেছে।', ev: [] },
         { text: 'কেউ শত্রু নয়। সবারই একটা ভয় আছে।', ev: ['gram-2018'], cue: { view: 'touch', stage: { glow: [] } } },
       ],
       interaction: {
         type: 'touch', prompt: 'উঠানের জিনিসগুলো ছুঁয়ে দেখুন। কার ভয় কী?',
-        done: 'টান পুরো যায়নি। তবে দড়িটা একটু ঢিলা হলো।',
-        note: 'দড়ির টান এখানে একটা উপমা।',
+        done: 'ভার পুরো যায়নি। তবে বাঁশটা একটু সোজা হলো।',
+        note: 'বাঁশের ভার এখানে একটা উপমা।',
         cue: { view: 'touch', stage: { poses: { hero: 'around' }, glow: [] } },
         from: { stretch: 1, mood: 0.2 },
         spots: [
@@ -91,7 +91,7 @@ export default {
     },
     {
       id: 'aj-snap', title: 'একটা ছোট প্রশ্ন', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
-      state: start('dori', 'baba', { away: ['ma', 'bou', 'bon', 'near', 'beside'], stretch: 0.8, mood: 0.2 }, { physiology: worn }),
+      state: start('bansh', 'baba', { away: ['ma', 'bou', 'bon', 'near', 'beside'], stretch: 0.8, mood: 0.2 }, { physiology: worn }),
       segments: [
         { text: 'কাল জমির কাগজে সই দিবি। কথা হয়ে গেছে।', ev: [], ...baba },
         { text: 'তাঁর জীবনের সিদ্ধান্ত। তিনি জানলেন সবার শেষে।', ev: [], cue: { view: 'face', stage: { thoughts: ['আমার মত কোথায়?'], poses: { hero: 'blank' } } } },
@@ -105,7 +105,7 @@ export default {
     },
     {
       id: 'aj-outside', title: 'বিয়ের পর বদলে গেছে', beat: 'aftermath', lens: 'outside', setting: 'rural',
-      state: start('dori', 'family', { ...house, stretch: 0.9, mood: 0.2, poses: { hero: 'ground' } }, { physiology: worn }),
+      state: start('bansh', 'family', { ...house, stretch: 0.9, mood: 0.2, poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
         { text: 'বিয়ের পর ভাইয়া বদলে গেছে।', ev: [], ...bon, cue: { view: 'bon' } },
         { text: 'এখন বউয়ের কথায় ওঠে বসে।', ev: [], ...baba, cue: { view: 'baba' } },
@@ -138,7 +138,7 @@ export default {
     },
     {
       id: 'aj-say', title: 'নিজের কথা নিজের মুখে', beat: 'steps', lens: 'inside', setting: 'rural',
-      state: start('dori', 'pair', { ...couple, stretch: 0.7, poses: { hero: 'toLeft' } }),
+      state: start('bansh', 'pair', { ...couple, stretch: 0.7, poses: { hero: 'toLeft' } }),
       segments: [
         { text: 'পরদিন, শান্ত একটা সময়ে।', ev: ['relate-family'] },
         { text: 'কাল চেঁচানোটা আমার ভুল ছিল।', ev: [], ...anis, cue: { view: 'face' } },
@@ -158,7 +158,7 @@ export default {
     },
     {
       id: 'aj-family', title: 'সবাই একটু করে ছাড়লে', beat: 'companion', lens: 'outside', setting: 'rural',
-      state: start('dori', 'family', { ...house, stretch: 0.6 }),
+      state: start('bansh', 'family', { ...house, stretch: 0.6 }),
       segments: [
         { text: 'কাগজ থাক। আগে তোর কথাটা বল।', ev: [], ...baba, cue: { view: 'baba' } },
         { text: 'তোরা দুজন ঠিক কর। আমি শুনব।', ev: [], ...ma, cue: { view: 'ma', stage: { stretch: 0.4 } } },
@@ -171,7 +171,7 @@ export default {
         options: [
           { text: 'তোমাকে আগের মতো লাগছে না। কী হয়েছে?', fits: true, cue: { view: 'face', stage: { poses: { hero: 'notice' }, stretch: 0.1 } }, reply: 'এতে দোষ দেওয়া নেই, খেয়াল আছে। মুখ খোলা সহজ হয়।', evidence: ['nhs-helping-others'] },
           { text: 'এখন না বললেও চলবে। আমি আছি।', fits: true, cue: { view: 'wide', stage: { poses: { hero: 'sit' }, stretch: 0.1 } }, reply: 'চাপ না দিয়ে পাশে থাকা। এটাও সাহায্য।', evidence: ['nhs-helping-others'] },
-          { text: 'আমি, না ও? একজনকে বেছে নাও।', fits: false, cue: { view: 'rope', stage: { poses: { hero: 'ground' }, stretch: 1 } }, reply: 'টান আরও বাড়ল। কাউকে না হারিয়েও সমস্যার কথা বলা যায়।', evidence: ['usu-inlaws'] },
+          { text: 'আমি, না ও? একজনকে বেছে নাও।', fits: false, cue: { view: 'rack', stage: { poses: { hero: 'ground' }, stretch: 1 } }, reply: 'চাপ আরও বাড়ল। কাউকে না হারিয়েও সমস্যার কথা বলা যায়।', evidence: ['usu-inlaws'] },
           { text: 'সব সংসারেই এমন হয়। এত ভাবো কেন?', fits: false, cue: { view: 'face', stage: { poses: { hero: 'blank' }, stretch: 0.6 } }, reply: 'কষ্টটা ছোট হয়ে গেল। মানুষটা আরও চুপ হয়ে যেতে পারেন।', evidence: ['nhs-helping-others'] },
         ],
       },
@@ -190,10 +190,10 @@ export default {
       ],
     },
     {
-      id: 'aj-close', title: 'শার্টটা ঢিলা হলো', beat: 'hope', lens: 'inside', setting: 'rural',
-      state: start('dori', 'family', { ...house, stretch: 0.2, poses: { hero: 'sit' } }),
+      id: 'aj-close', title: 'শার্টটা আবার মেলে গেল', beat: 'hope', lens: 'inside', setting: 'rural',
+      state: start('bansh', 'family', { ...house, stretch: 0.2, poses: { hero: 'sit' } }),
       segments: [
-        { text: 'কয়েক সপ্তাহ পর। মতের অমিল আছে, টানটা কমেছে।', ev: [], cue: { ease: 5 } },
+        { text: 'কয়েক সপ্তাহ পর। মতের অমিল আছে, চাপটা কমেছে।', ev: [], cue: { ease: 5 } },
         { text: 'সবাইকে খুশি রাখা একা তাঁর কাজ নয়।', ev: [], cue: { view: 'shirt', ease: 5, stage: { stretch: 0 } } },
         { text: 'আনিস, তুই কেমন আছিস?', ev: [], ...ma, cue: { view: 'ma' } },
         { text: 'ঘরের চুপচাপ মানুষটাকে আজ এই কথাটাই জিজ্ঞেস করুন।', ev: ['nhs-helping-others'], cue: { view: 'face', physiology: calm, stage: { poses: { hero: 'notice' } } } },
@@ -222,7 +222,7 @@ export default {
     'রাগের কারণ বোঝানো হয়, রাগ দিয়ে কাউকে কষ্ট দেওয়া সমর্থন করা হয় না।',
     'সংসারে থাকা, আলাদা হওয়া বা সম্পর্ক রাখা নিয়ে কোনো পরামর্শ নেই।',
     'বাংলাদেশে মা ও স্ত্রীর মাঝে আটকে পড়া পুরুষদের নিয়ে সরাসরি গবেষণা পাওয়া যায়নি। কাছের তথ্য নেপালের একটা ছোট গবেষণার।',
-    'দড়ির টান উপমা, আর সেটা পর্দায় লেখা থাকে।',
+    'বাঁশের ভার উপমা, আর সেটা পর্দায় লেখা থাকে। উঠানে কোনো দড়ি নেই, ইচ্ছে করেই।',
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',

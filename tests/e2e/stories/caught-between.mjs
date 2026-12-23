@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
-  // Anis's yard: the shirt is pulled from both sides, and five things touched say what each person is afraid of.
+  // Anis's yard: the shirt is pressed from both sides, and five things touched say what each person is afraid of.
   const p = await lesson({ id: 'caught-between', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
@@ -36,7 +36,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
     await until(p, (e) => !e.cameraState().moving);
   }
-  await p.getByText('তবে দড়িটা একটু ঢিলা হলো').waitFor();
+  await p.getByText('তবে বাঁশটা একটু সোজা হলো').waitFor();
   await p.locator('.ask .btn').last().click();
   assert.equal((await at(p)).scene, 'aj-snap');
   clean(p);

@@ -298,6 +298,18 @@
       "still": "qc-door-3",
       "evidence": ["nhs-selective-mutism", "nhs-stammering"]
     },
+    "two-homes": {
+      "sees": ["চুপ হয়ে গেছে, ঠিকমতো খায় না, ঘুমায় না", "সন্তানকে দিয়ে দুই ঘরে কথা পাঠায়"],
+      "taken": "শুধু হিংসা নয়",
+      "still": "tw-first-3",
+      "evidence": ["nhs-low-mood", "youngminds-separation"]
+    },
+    "one-more": {
+      "sees": ["সারা রাত ফোন, সারা দিন ঘুম", "বন্ধু, পড়া, খেলা সব কমে গেছে"],
+      "taken": "অলস নয়",
+      "still": "om-morning-5",
+      "evidence": ["raisingchildren-gaming", "who-gaming"]
+    },
     "carer": {
       "sees": ["সবার কাজ করে, নিজের চা ঠান্ডা হয়ে যায়", "ছোট কথায় রেগে যায়, পরে কষ্ট পায়"],
       "taken": "আলসেমি বা বদমেজাজ নয়, আর \"সে তো বাড়িতেই থাকে\" নয়",

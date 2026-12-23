@@ -122,7 +122,7 @@ Nobody holds this now. The guides for it are [visual direction](visual-direction
 
 | What | How |
 |---|---|
-| A clinical review | Give a psychiatrist or clinical psychologist the finished app and [the review file](review/clinical-review.docx). The review file was last made for the first six lessons; make it again before giving it (`python tools/review/build.py`; the packages it needs are named at its top). Their remarks go line by line into the [clinical register](clinical-review-register.md), with their name and the date |
+| A clinical review | [Who should look at which story](review/experts.md). Give a psychiatrist or clinical psychologist the finished app and [the review file](review/clinical-review.docx). The review file was last made for the first six lessons; make it again before giving it (`python tools/review/build.py`; the packages it needs are named at its top). Their remarks go line by line into the [clinical register](clinical-review-register.md), with their name and the date |
 | GitHub Actions | It is off because the account has a billing problem. GitHub > Settings > Billing shows it. The app can be built on a PC without it |
 | Release key, app id, web address, licence of the code | [setup-and-release](setup-and-release.md) |
 | The final yes | After the review, in writing |

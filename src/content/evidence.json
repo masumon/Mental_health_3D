@@ -6127,6 +6127,124 @@
    "limits": "সংবাদপত্রের লেখা, কয়েকজনের কথা; পাতায় তারিখ দেখা যায়নি"
   },
   {
+   "id": "bahari-2021",
+   "org": "Bahari ও সহকর্মীরা, BMC Pregnancy and Childbirth",
+   "title": "Psychological impact of polygamous marriage on women and children: a systematic review and meta-analysis",
+   "year": "2021",
+   "kind": "systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8667458/",
+   "supports": "২৪টি গবেষণা: একাধিক স্ত্রীর সংসারে নারীদের মধ্যে বিষণ্নতা বেশি পাওয়া গেছে (অডস অনুপাত ২.২৫, ব্যাপ্তি ১.২০ থেকে ৪.২০); উদ্বেগে স্পষ্ট পার্থক্য পাওয়া যায়নি; শিশুদের কষ্টের সূচক দুটি গবেষণায় বেশি",
+   "limits": "বাংলাদেশের কোনো গবেষণা নেই; এক সময়ের জরিপ, তাই কারণ প্রমাণ করে না; ব্যাপ্তি চওড়া, তাই গল্পে কোনো সংখ্যা বলা হয়নি",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "naseer-2021",
+   "org": "Naseer, Farooq ও Malik, ASEAN Journal of Psychiatry",
+   "title": "Causes and consequences of polygamy: an understanding of coping strategies by co-wives in polygamous marriage",
+   "year": "2021",
+   "kind": "study",
+   "url": "https://www.aseanjournalofpsychiatry.org/articles/causes-and-consequences-of-polygamy-an-understanding-of-coping-strategies-by-cowives-in-polygamous-marriage-79225.html",
+   "supports": "পাকিস্তানের পাঞ্জাবে ১১ জন স্ত্রীর সাক্ষাৎকার: প্রথম স্ত্রীরা একা কান্না, একা লাগা, সন্তানের খরচ কমার কথা বলেছেন; দ্বিতীয় স্ত্রীরা হিংসা, অনিশ্চয়তা, একা লাগা, প্রথম স্ত্রী ও শ্বশুরবাড়ির সমালোচনার কথা বলেছেন",
+   "limits": "মাত্র ১১ জন, চেনাজানার সূত্রে বাছাই; স্বামীদের কথা প্রায় নেই; বাংলাদেশের নয়",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "mflo-1961",
+   "org": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয় (bdlaws)",
+   "title": "The Muslim Family Laws Ordinance, 1961",
+   "year": "1961",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-print-305.html",
+   "supports": "ধারা ৬: বিয়ে থাকা অবস্থায় আরেক বিয়ের আগে সালিশি পরিষদের লিখিত অনুমতি; আবেদনে কারণ ও বর্তমান স্ত্রীর সম্মতি নেওয়া হয়েছে কি না; অনুমতি ছাড়া করলে পুরো দেনমোহর তখনই পরিশোধ, আর অভিযোগে দোষী হলে এক বছর পর্যন্ত বিনাশ্রম কারাদণ্ড বা দশ হাজার টাকা পর্যন্ত জরিমানা বা দুটোই। ধারা ৯: ঠিকমতো বা সমানভাবে ভরণপোষণ না দিলে স্ত্রী চেয়ারম্যানের কাছে আবেদন করতে পারেন",
+   "limits": "শুধু মুসলিম বিয়ের জন্য; আইনি পরামর্শ নয়; হাইকোর্টের সাম্প্রতিক রায়ের পর আপিল আছে কি না, জানা নেই। একজন আইনজীবীকে মেলাতে হবে",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "youngminds-separation",
+   "org": "YoungMinds",
+   "title": "Divorce and separation: a guide for parents",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://www.youngminds.org.uk/parent/a-z-guide/divorce/",
+   "supports": "অনেক শিশু ভাবে, তার জন্যই এমন হলো; স্পষ্ট করে বলা যে দোষ তার নয়; সন্তানের সামনে অন্যজনের নিন্দা না করা; শিশু নিজেকে মাঝখানে মনে করে; রোজকার নিয়ম আর একা সময় দেওয়া; রাগের নিচে কষ্ট থাকতে পারে",
+   "limits": "যুক্তরাজ্যের; মা-বাবার আলাদা হওয়া নিয়ে, দ্বিতীয় বিয়ে নিয়ে নয়",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "aacap-divorce",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Children and Divorce",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-and-Divorce-1.aspx",
+   "supports": "শিশু প্রায়ই ভাবে, ঝগড়ার কারণ সে নিজে; কোনো এক পক্ষ বেছে নিতে চাপ দিলে বিশেষভাবে ক্ষতি হতে পারে; সান্ত্বনার জন্য সন্তানের ওপর ভর করলে তার চাপ বাড়ে; কষ্টের চিহ্ন থাকলে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের; বিবাহবিচ্ছেদ নিয়ে, দ্বিতীয় বিয়ে নিয়ে নয়",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "who-gaming",
+   "org": "World Health Organization",
+   "title": "Gaming disorder: frequently asked questions",
+   "year": "2020",
+   "kind": "official",
+   "url": "https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder",
+   "supports": "খেলা থামাতে না পারা, সবকিছুর আগে খেলা, ক্ষতি হলেও চালিয়ে যাওয়া, সাধারণত অন্তত ১২ মাস; যারা খেলে তাদের অল্প অংশের এই সমস্যা; সময় আর শরীর, মন ও সম্পর্কের বদল খেয়াল রাখা",
+   "limits": "পাতায় প্রকাশের তারিখ স্পষ্ট নেই, সাল মিলিয়ে নিতে হবে; বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "lebourgeois-2017",
+   "org": "LeBourgeois, Hale, Chang, Akacem, Montgomery-Downs, Buxton",
+   "title": "Digital Media and Sleep in Childhood and Adolescence, Pediatrics 140(Suppl 2):S92-S96",
+   "year": "2017",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5658795",
+   "supports": "পর্দার আলো মেলাটোনিন কমায়; বেশি পর্দার সঙ্গে দেরিতে শোয়া ও কম ঘুমের সম্পর্ক; শোবার ঘরে যন্ত্র না রাখা",
+   "limits": "বেশির ভাগ গবেষণা একসময়ের জরিপ, তাই কোনটা কারণ আর কোনটা ফল সব সময় বলা যায় না"
+  },
+  {
+   "id": "youngminds-gaming",
+   "org": "YoungMinds",
+   "title": "Gaming: a guide for parents",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.youngminds.org.uk/parent/a-z-guide/gaming",
+   "reviewed": "2026-08",
+   "supports": "গেমে আরাম, বন্ধু ও আত্মবিশ্বাস মিলতে পারে; কী খেলে, কী ভালো লাগে জিজ্ঞেস করা; সীমা একসঙ্গে ঠিক করা; ধাপের শেষে থামা; থামাতে কষ্ট, ঘুম কমা খেয়াল করা",
+   "limits": "যুক্তরাজ্যের সংস্থার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "raisingchildren-gaming",
+   "org": "Raising Children Network (Australia)",
+   "title": "Video gaming problems and addiction: pre-teens and teenagers",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/teens/entertainment-technology/gaming-gambling/video-gaming-problems-addiction-pre-teens-teenagers",
+   "reviewed": "2024-03-15",
+   "supports": "চাপ, মন খারাপ বা একঘেয়েমি সামলাতে গেম; গুটিয়ে যাওয়া, পড়া খারাপ হওয়া, লুকানো, থামতে কষ্ট; শান্তভাবে সামনাসামনি কথা; পরিবারের সবার পর্দাছাড়া সময়; অন্য কাজ ও শখ; না হলে ডাক্তার, মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞ",
+   "limits": "অস্ট্রেলিয়ার সেবা ধরে লেখা"
+  },
+  {
+   "id": "cleveland-eye-strain",
+   "org": "Cleveland Clinic",
+   "title": "Computer vision syndrome (digital eye strain)",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://my.clevelandclinic.org/health/diseases/24802-computer-vision-syndrome",
+   "reviewed": "2025-12-19",
+   "supports": "পর্দায় তাকালে পলক কম পড়ে, চোখ শুকায়, ঝাপসা দেখা, মাথাব্যথা; ঘাড়, কাঁধ, পিঠ শক্ত; ২০-২০-২০ নিয়ম; স্থায়ী ক্ষতি হয় না",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা; চোখের অন্য রোগ আছে কি না, ডাক্তার দেখেন"
+  },
+  {
+   "id": "apa-youth-social-2024",
+   "org": "American Psychological Association",
+   "title": "Potential risks of content, features, and functions: The science of how social media affects youth",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.apa.org/topics/social-media-internet/youth-social-media-2024",
+   "supports": "শেষহীন স্ক্রল কিশোরদের জন্য বেশি ঝুঁকির, কারণ নিজেকে থামানোর ক্ষমতা তখনো সীমিত; নোটিফিকেশন মন টানে; রাতের সীমা না থাকায় ঘুম কমে",
+   "limits": "সামাজিক মাধ্যম নিয়ে লেখা, গেম নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
    "id": "owh-caregiver",
    "org": "Office on Women's Health, US",
    "title": "Caregiver stress",

@@ -30,7 +30,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done |
 | [T26](T26.md) | লোকের সামনে ভয় | 6 | done |
-| [T17](T17.md) | মোবাইল ও গেম | 7 | being built now, on a story/ branch, by story builder 6 |
+| [T17](T17.md) | মোবাইল ও গেম | 7 | done |
 | [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | done |
 | [T19](T19.md) | মাদক থেকে ফেরা | 7 | done |
 | [T20](T20.md) | অনলাইন জুয়া | 7 | done |
@@ -54,9 +54,12 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | done |
 | [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
 | [T50](T50.md) | তালাক বা আলাদা হওয়ার পর | 4 | done |
-| [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | being built now, on `story/quiet-child`: code written, not run yet |
+| [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | done |
 | [T46](T46.md) | যে মানুষটা সেবা করে | 8 | being built now, on `story/carer`: code written, not run yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
+| T52 | বয়সের আগে বউ: অল্প বয়সে বিয়ে | added later | done; its outline is not in the research file yet |
+| T53 | পড়ার বয়সে কাজ আর দূরে থাকা শিশু | added later | done; its outline is not in the research file yet |
+| T54 | এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে | added later | done; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 
 Before you take an open topic, look at the branches on GitHub (`git fetch && git branch -r`), then set its state in `state.json` to `building` with your branch and push that first.

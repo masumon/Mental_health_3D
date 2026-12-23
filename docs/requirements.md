@@ -58,7 +58,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Where, or what is missing |
 |---|---|---|---|
-| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | part | in all 55 written stories; holds for every new one |
+| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | part | in all 58 written stories; holds for every new one |
 | 1 | Built new, as a website and an APK from one codebase | done | never run on a real phone |
 | 2 | Natural Bangladeshi voice, woman and man, that calms | part | phone's own voice now; places for recordings are ready |
 | 3 | Bengali type, colours and layout that feel comfortable | done | [design system](design-system.md) |
@@ -71,7 +71,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Topics |
 |---|---|---|---|
-| 8 | Panic attack first, then all the others | part | 55 lessons on `main`; the rest have a builder each, see [topics](topics/README.md) |
+| 8 | Panic attack first, then all the others | part | 58 lessons on `main`; the rest have a builder each, see [topics](topics/README.md) |
 | 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | part | every written story; [the owner's points](review/five-points.md#the-owners-points) shows where it is weak |
 | 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
 | 11 | All ages from childhood on, girls and boys | part | T14, T29, T31 written; T15 to T17, T26, T38, T39, T44, T51 on branches |
@@ -96,7 +96,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 |---|---|---|---|
 | 23 | Wide research, and a plan of what goes where | done | [research](research/README.md) |
 | 24 | A finished version to try | part | the owner builds it on the PC (40); all topics not yet |
-| 25 | A professional's review first, then the owner's final yes; no release before | owner | [clinical register](clinical-review-register.md) |
+| 25 | A professional's review first, then the owner's final yes; no release before | owner | [who looks at what](review/experts.md), [clinical register](clinical-review-register.md) |
 | 29 | Bangladesh first, international later | done | |
 | 30 | What is irrelevant or unproven is left out, with the reason | done | [roadmap](risks-and-roadmap.md#roadmap) |
 | 31 | People, places and movement more real, alive and professional, in old stories too | part | 26 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). A pass over all finished stories has **no owner yet** |

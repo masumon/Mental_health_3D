@@ -17,7 +17,7 @@
   "T14": {"state": "done", "in_app": ["child-fear"]},
   "T15": {"state": "building", "branch": "a story/ branch, by story builder 6"},
   "T16": {"state": "done", "in_app": ["exam-bullying"]},
-  "T17": {"state": "building", "branch": "a story/ branch, by story builder 6"},
+  "T17": {"state": "done", "in_app": ["one-more"]},
   "T18": {"state": "done", "in_app": ["shame-cycle"]},
   "T19": {"state": "done", "in_app": ["coming-back"]},
   "T20": {"state": "done", "in_app": ["gambling"]},
@@ -51,7 +51,8 @@
   "T48": {"state": "done", "in_app": ["storm-inside"]},
   "T49": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা"},
   "T50": {"state": "done", "in_app": ["after-divorce"]},
-  "T51": {"state": "building", "branch": "`story/quiet-child`: code written, not run yet", "in_app": ["quiet-child"], "name": "তোতলানো ও চুপ হয়ে যাওয়া শিশু"},
-  "T52": {"state": "done", "in_app": ["child-bride"]},
-  "T53": {"state": "done", "in_app": ["child-away"]}
+  "T51": {"state": "done", "in_app": ["quiet-child"]},
+  "T52": {"state": "done", "in_app": ["child-bride"], "name": "বয়সের আগে বউ: অল্প বয়সে বিয়ে"},
+  "T53": {"state": "done", "in_app": ["child-away"], "name": "পড়ার বয়সে কাজ আর দূরে থাকা শিশু"},
+  "T54": {"state": "done", "in_app": ["two-homes"], "name": "এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে"}
 }

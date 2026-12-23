@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "before-marriage",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "বিয়ের আগে",
  "subtitle": "তানিয়া, আরিফ আর মাঝখানের দেয়াল",
  "audience": "যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন",
@@ -9,7 +9,7 @@
   "teen",
   "adult"
  ],
- "contentNote": "বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। তানিয়া ও আরিফ বানানো চরিত্র।",
+ "contentNote": "বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। বিয়ে হয়নি বলে খোঁটা শোনার দৃশ্যও আছে। তানিয়া, আরিফ, মাসুদ ও কেয়া বানানো চরিত্র।",
  "objectives": [
   "বিয়ের কথা উঠলে শরীরে কী হয়",
   "আগে কোন পাঁচটা কথা বলা যায়",
@@ -1269,6 +1269,327 @@
    "duration": 25.9
   },
   {
+   "id": "bm-asked",
+   "title": "তোরটা কবে?",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "biye",
+     "away": [
+      "near"
+     ],
+     "glow": [
+      "nuri"
+     ],
+     "poses": {
+      "hero": "heed"
+     },
+     "stretch": 0
+    }
+   },
+   "segments": [
+    {
+     "id": "bm-asked-1",
+     "text": "আরেক বিয়েবাড়ি। আরিফের চাচাতো ভাই মাসুদ এখনো বিয়ে করেনি।",
+     "start": 0,
+     "end": 6.4,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bm-asked-2",
+     "text": "কী রে, তোরটা কবে?",
+     "start": 6.4,
+     "end": 9.4,
+     "evidence": [],
+     "cue": {
+      "view": "aunt",
+      "ease": 4,
+      "stage": {
+       "stretch": 0.15
+      }
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "bm-asked-3",
+     "text": "চাকরি তো আছে। সমস্যাটা কী?",
+     "start": 9.4,
+     "end": 12.9,
+     "evidence": [],
+     "cue": {
+      "view": "two",
+      "ease": 4,
+      "stage": {
+       "stretch": 0.3
+      }
+     },
+     "voice": "other",
+     "who": "two",
+     "audio": null
+    },
+    {
+     "id": "bm-asked-4",
+     "text": "প্রতিটা প্রশ্নে থালায় একটা করে পাথর।",
+     "start": 12.9,
+     "end": 17.4,
+     "evidence": [],
+     "cue": {
+      "view": "nuri",
+      "ease": 5,
+      "stage": {
+       "stretch": 0.6
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-asked-5",
+     "text": "যে বলে, সে একবার বলে। যে শোনে, সে সারা সন্ধ্যা শোনে।",
+     "start": 17.4,
+     "end": 23.2,
+     "evidence": [],
+     "cue": {
+      "view": "nuri",
+      "stage": {
+       "stretch": 1
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-asked-6",
+     "text": "মাসুদ হাসে। কিন্তু পেট মোচড়ায়, খাবার আর নামে না।",
+     "start": 23.2,
+     "end": 28.8,
+     "evidence": [
+      "nhs-stress",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "mood": 0.2,
+       "thoughts": [
+        "আমার কী দোষ?"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-asked-7",
+     "text": "ছেলে বলে কেউ ভাবে না, তারও লাগে।",
+     "start": 28.8,
+     "end": 32.8,
+     "evidence": [],
+     "cue": {
+      "view": "front",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-asked-8",
+     "text": "আমাকেও আজ সবাই এই একটা কথাই জিজ্ঞেস করেছে।",
+     "start": 32.8,
+     "end": 37.7,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "stage": {
+       "away": [],
+       "poses": {
+        "hero": "heed",
+        "near": "hearLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bm-asked-9",
+     "text": "বিয়ে না হওয়া কোনো দোষ নয়, কোনো অসুখও নয়।",
+     "start": 37.7,
+     "end": 42.8,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "mood": 0.05
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-asked-10",
+     "text": "সময় হলে জানাব, খালা। মিষ্টিটা দারুণ হয়েছে।",
+     "start": 42.8,
+     "end": 47.9,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "stage": {
+       "stretch": 0.6,
+       "mood": 0
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "মাসুদ আর কেয়ার পাশে দাঁড়িয়ে আপনি কী বলবেন?",
+    "cue": {
+     "view": "pair",
+     "stage": {
+      "away": [],
+      "glow": [
+       "nuri"
+      ],
+      "poses": {
+       "hero": "heed",
+       "near": "hearLeft"
+      },
+      "stretch": 0.6,
+      "thoughts": []
+     }
+    },
+    "options": [
+     {
+      "text": "আর দেরি করলে কেউ পাবি না।",
+      "fits": false,
+      "cue": {
+       "view": "nuri",
+       "stage": {
+        "stretch": 1,
+        "mood": 0.2
+       }
+      },
+      "reply": "আরও পাথর পড়ে। কথাটা তারা আগেই অনেকবার শুনেছে।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "কাজ কেমন চলছে? অনেক দিন গল্প হয় না।",
+      "fits": true,
+      "cue": {
+       "view": "nuri",
+       "stage": {
+        "stretch": 0.15,
+        "mood": 0
+       }
+      },
+      "reply": "পাথর নামতে থাকে। বিয়ের খবর নয়, মানুষটার খবর নেওয়া হলো।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "আমি তো ভালোর জন্যই বলি।",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "stretch": 0.85,
+        "mood": 0.2
+       }
+      },
+      "reply": "মায়া থেকে বলা কথাও বারবার শুনলে ভারী হয়।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "খালা, আগে ওদের একটু খেতে দিন।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0,
+        "mood": 0
+       }
+      },
+      "reply": "পাশে দাঁড়াতে এতটুকুই লাগে।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     }
+    ]
+   },
+   "duration": 47.9
+  },
+  {
    "id": "bm-talk",
    "title": "দেয়ালে একটা জানালা",
    "beat": "steps",
@@ -2200,6 +2521,10 @@
   "chamber": {
    "hero": "tania",
    "near": "jamila"
+  },
+  "biye": {
+   "hero": "masud",
+   "near": "keya"
   }
  },
  "keyTerms": [
@@ -2260,6 +2585,10 @@
    "still": "bm-onset-4"
   },
   {
+   "text": "একই প্রশ্ন, থালা ভরা পাথর।",
+   "still": "bm-asked-5"
+  },
+  {
    "text": "আগে পাঁচটা কথা।",
    "still": "bm-talk-3"
   },
@@ -2276,6 +2605,7 @@
  "safetyNotes": [
   "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
   "দুই পরিবারের কাউকে খারাপ মানুষ করে দেখানো হয়নি। দেখতে আসার রীতি বা ধর্ম নিয়ে কোনো ঠাট্টা নেই।",
+  "বিয়ে না হওয়া নিয়ে খোঁটার দৃশ্যে (bm-asked) কোনো সংখ্যা নেই, কারণ বাংলাদেশের ভালো কোনো গবেষণা পাওয়া যায়নি। কথাগুলো অনুভূতি হিসেবে লেখা।",
   "কিশোরী চরিত্রটি শুধু বারান্দায় দাঁড়িয়ে দেখে। তার বিয়ের কোনো প্রস্তুতি দেখানো বা শেখানো হয়নি।",
   "যৌতুক ও বাল্যবিবাহের আইনের দুটি কথা আইনের পাতা পড়ে লেখা, আইনজীবী দেখেননি। বিশেষ বিধানের কথাটা আগে দেখবেন।",
   "মনের অসুখের কথা অন্য পরিবারকে কীভাবে, কতটা বলা হবে, তা বিশেষজ্ঞ আগে দেখবেন। গবেষণাগুলো ভারতের।"
@@ -2291,10 +2621,15 @@
  "publishStatus": "PROTOTYPE",
  "revisions": [
   {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।"
+  },
+  {
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 239.5
+ "duration": 287.4
 }
