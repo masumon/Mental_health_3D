@@ -151,6 +151,7 @@ export default {
         { text: 'কথা বলে এর চিকিৎসা হয়। অনেকেই ভালো হয়েছেন।', ev: ['nhs-dissociative', 'msd-dpdr'], ...doctor, cue: { view: 'doctor' } },
         { text: 'বারবার হলে, অনেকক্ষণ থাকলে, বা পড়া, কাজ, মেলামেশা কঠিন হলে দেরি নয়।', ev: ['nhs-dissociative', 'cleveland-dpdr'], cue: { view: 'face' } },
         { text: 'পেছনে প্যানিক, পুরোনো আঘাত বা শরীরের অসুখ থাকতে পারে। তাই ফেলে রাখবেন না।', ev: ['hunter-2004', 'cleveland-dpdr', 'msd-dpdr'], cue: { view: 'pair' } },
+        { id: 'un-help-5b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-dissociative'], cue: { view: 'wide' } },
         { text: 'হঠাৎ কথা জড়ানো, শরীরের এক পাশ অবশ, বা প্রথমবার খিঁচুনি হলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'nhs-seizure', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
     },
@@ -188,5 +189,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

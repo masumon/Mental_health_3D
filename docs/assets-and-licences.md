@@ -5,7 +5,7 @@ The credits people see are in the app under "পরিচিতি" and in [NOTI
 | Asset | Files | Source | Licence | Commercial use | State |
 |---|---|---|---|---|---|
 | Brain, heart, lungs, skeleton, skin | `public/models/brain*.glb`, `body*.glb` | BodyParts3D 4.0 | CC BY 4.0 | yes, with credit | in use |
-| Twenty-four people | `public/models/people/*.glb` | MakeHuman base mesh, clothes, hair | CC0 1.0 | yes | in use |
+| Twenty-six people | `public/models/people/*.glb` | MakeHuman base mesh, clothes, hair | CC0 1.0 | yes | in use |
 | One still for every spoken line | `public/fallback/*.webp` | rendered from the two above | CC BY 4.0 applies to anatomy | yes, with credit | in use |
 | Places, water, boat, plants | code | this project | owner's | yes | in use |
 | River, rain, birds, night, music, heartbeat | code | this project | owner's | yes | in use |

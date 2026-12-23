@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, btn, engine, until, step, clean, ready }) => {
+export default async ({ lesson, btn, engine, until, step, clean, ready, LITE }) => {
   // Hasan's junction: the five things of this moment can be reached by touch, and each one brings colour back.
   const p = await lesson({ id: 'after-trauma', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
