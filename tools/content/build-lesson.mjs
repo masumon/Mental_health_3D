@@ -4,12 +4,12 @@
 // When a voice speaks, the player follows the voice and these times only pace the silent mode.
 import { readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const round = (n) => Math.round(n * 10) / 10;
 for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
-  const { default: src } = await import(join(here, file));
+  const { default: src } = await import(pathToFileURL(join(here, file)).href);
   const lesson = {
     ...src,
     scenes: src.scenes.map((scene) => {
