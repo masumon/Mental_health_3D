@@ -2281,6 +2281,91 @@
    "reviewed": "2026-12-15",
    "supports": "দেরি না করে আগে সাহায্য নিলে সত্যিকার তফাত হতে পারে; ডাক্তার, শিশু মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞের কাছে পাঠানোর কথা বলা",
    "limits": "শিশুর বেড়ে ওঠা নিয়ে লেখা, শুধু ভয় নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
+   "id": "nhs-exam-stress",
+   "org": "NHS",
+   "title": "Help your child beat exam stress",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-beat-exam-stress/",
+   "reviewed": "2023-03-08",
+   "supports": "পরীক্ষায় ভয় লাগা স্বাভাবিক; দুশ্চিন্তা, পেট ও মাথা ব্যথা, ঘুমের কষ্ট, খিটখিটে ভাব, খাওয়া কমা-বাড়া; কিশোরদের ৮ থেকে ১০ ঘণ্টা ঘুম, শোয়ার আধা ঘণ্টা আগে থামা; সারা রাত পড়া সাধারণত ভালো নয়; চাপের বেশির ভাগ পরিবার থেকে; শোনা, সমালোচনা না করা; ফেল মানে সব শেষ নয়; তীব্র বা টানা হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "childline-exams",
+   "org": "Childline, NSPCC",
+   "title": "Preparing for exams",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.childline.org.uk/info-advice/school-college-and-work/school-college/preparing-exams/",
+   "supports": "যে প্রশ্ন ভালো পারো সেটা দিয়ে শুরু; আটকে গেলে অন্য প্রশ্নে যাওয়া; কলম ও দরকারি জিনিস সঙ্গে রাখা; সারা রাত পড়ার চেয়ে রাতের ঘুম বেশি কাজের; বেশি চাপ লাগলে লম্বা গভীর শ্বাস",
+   "limits": "যুক্তরাজ্যের ছেলেমেয়েদের জন্য লেখা; পাতায় পর্যালোচনার তারিখ নেই"
+  },
+  {
+   "id": "stopbullying-kids",
+   "org": "StopBullying.gov, US Department of Health and Human Services",
+   "title": "What Kids Can Do",
+   "year": "2022",
+   "kind": "official",
+   "url": "https://www.stopbullying.gov/kids/what-you-can-do",
+   "reviewed": "2022-03-08",
+   "supports": "নিরাপদ না লাগলে সরে যাওয়া, পাল্টা মারামারি নয়; বিশ্বাসের বড় কাউকে বলা, মনে চেপে না রাখা; অন্যের সঙ্গে হলে বড়কে জানানো, পাশে বসা, সঙ্গে নেওয়া",
+   "limits": "যুক্তরাষ্ট্রের ছেলেমেয়েদের জন্য লেখা"
+  },
+  {
+   "id": "childline-bullying",
+   "org": "Childline, NSPCC",
+   "title": "Bullying",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://childline.org.uk/bullying",
+   "supports": "কবে কী হলো লিখে রাখা, অনলাইনের বার্তার ছবি রাখা; বিশ্বাসের শিক্ষককে দেখানো, স্কুলের দায়িত্ব আছে; বাজে বার্তার উত্তর না দেওয়া",
+   "limits": "যুক্তরাজ্যের জন্য লেখা; পাতায় পর্যালোচনার তারিখ নেই"
+  },
+  {
+   "id": "hasan-2026",
+   "org": "Hasan, Uddin, Younos, Mukta",
+   "title": "Gender and spatial variation of loneliness among adolescents in three South Asian countries, BMC Public Health 26:669",
+   "year": "2026",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12918254/",
+   "supports": "বাংলাদেশসহ তিন দেশের স্কুলপড়ুয়াদের মধ্যে যারা বুলিংয়ের শিকার, তারা বেশি একা বোধ করার কথা বলেছে",
+   "limits": "২০০৯ থেকে ২০১৪ সালের তথ্য; শুধু স্কুলপড়ুয়া; তিন দেশ একসঙ্গে; সম্পর্ক দেখায়, কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "bdnews24-ssc-2026",
+   "org": "bdnews24.com",
+   "title": "SSC and equivalent results 2026",
+   "year": "2026",
+   "kind": "commentary",
+   "url": "https://bdnews24.com/education/e81d570bcef3",
+   "reviewed": "2026-08-10",
+   "supports": "২০২৬ সালের এসএসসি ও সমমানে ৬,৯০,৬০৮ জন পাস করেনি",
+   "limits": "সংবাদ, শিক্ষা বোর্ডের পাতা নয়; সংখ্যাটা প্রতিবছর বদলায়, নতুন ফল এলে লাইনটাও বদলাতে হবে"
+  },
+  {
+   "id": "prothomalo-reexam-2026",
+   "org": "Prothom Alo English",
+   "title": "SSC and HSC re-examination proposal",
+   "year": "2026",
+   "kind": "commentary",
+   "url": "https://en.prothomalo.com/youth/education/qr5ikvqnr2",
+   "reviewed": "2026-10-13",
+   "supports": "যারা পাস করেনি তারা এখন পরের বছর আবার পরীক্ষায় বসে",
+   "limits": "সংবাদ; তিন মাসের মধ্যে আবার পরীক্ষার কথা তখনো শুধু প্রস্তাব"
+  },
+  {
+   "id": "dailystar-ragging-2019",
+   "org": "The Daily Star",
+   "title": "Ragging took heavy toll on Buet students",
+   "year": "2019",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/backpage/news/ragging-took-heavy-toll-buet-students-1833673",
+   "reviewed": "2019-11-30",
+   "supports": "একটি বিশ্ববিদ্যালয়ের তদন্তে উঠে আসে, হলের র‍্যাগিংয়ে অনেক ছাত্র বিষণ্ন হয়েছেন, পড়াশোনার ক্ষতি হয়েছে",
+   "limits": "সংবাদ; নাম না বলা কমিটি সদস্যের কথা, কোনো মাপ নেই; গল্পে প্রতিষ্ঠানের নাম নেই"
   }
  ]
 }

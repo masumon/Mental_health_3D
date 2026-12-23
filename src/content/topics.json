@@ -321,12 +321,19 @@
   "group": "young"
  },
  {
-  "id": "t16",
-  "title": "পরীক্ষা ও বুলিং",
-  "line": "",
+  "id": "exam-bullying",
+  "title": "পরীক্ষার ভয় ও বুলিং",
+  "line": "সাদা পাতার দেয়াল",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "eb-page-4",
+  "beside": "eb-father",
+  "group": "young",
+  "feels": [
+   "পরীক্ষার আগে মাথা ফাঁকা লাগে",
+   "স্কুলে আমাকে নিয়ে হাসে",
+   "ফেল করলে সব শেষ মনে হয়"
+  ]
  },
  {
   "id": "t26",
