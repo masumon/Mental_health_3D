@@ -44,6 +44,9 @@ export const kone: PlaceMaker = ({ high, u }) => {
   chair(k, [-2.86, -0.03, -0.72], 14, '#a8433a', 'plastic'); chair(k, [-2.24, -0.03, -0.82], -6, '#a8433a', 'plastic'); chair(k, [-2.98, -0.03, 0.12], 62, WOOD, 'wood');
   k.soft([0.5, 0.03, 0.36], 0.008, grain, { at: [-2.36, 0.4, -0.18] }); for (const x of [-0.2, 0.2]) for (const z of [-0.13, 0.13]) k.box([0.035, 0.4, 0.035], WOOD, { at: [-2.36 + x, 0.19, -0.18 + z] });
   k.sheet([0, 1, 2, 3, 4].map((i) => Array.from({ length: 9 }, (_, j) => { const x = (j / 8 - 0.5) * 0.56, z = (i / 4 - 0.5) * 0.42, d = Math.max(0, Math.abs(x) - 0.25, Math.abs(z) - 0.18); return [-2.36 + x, 0.421 - d * 1.6, -0.18 + z] as P3; })), (p) => (Math.abs(p.z + 0.18) > 0.15 ? new THREE.Color('#c65a4a') : new THREE.Color('#f0e8d2')));
+  // A school bag and two exercise books that the girl next door has put down on the wooden chair.
+  k.soft([0.3, 0.36, 0.13], 0.05, (p) => (p.y > 0.66 ? new THREE.Color('#3f6d8f') : new THREE.Color('#355a78')), { at: [-3.0, 0.61, 0.08], turn: [-10, 62, 0], of: 'cloth' }).soft([0.22, 0.17, 0.05], 0.022, '#4a7d9f', { at: [-2.93, 0.56, 0.12], turn: [-10, 62, 0], of: 'cloth' }).pipe([[-3.03, 0.78, 0.02], [-3.02, 0.84, 0.05], [-2.99, 0.84, 0.1], [-2.97, 0.78, 0.13]], 0.009, '#2c4a62', 10);
+  for (const [i, c] of ['#d9a24e', '#5f8f6a'].entries()) k.box([0.17, 0.012, 0.23], c, { at: [-2.36, 0.432 + i * 0.013, -0.14], turn: [0, 18 + i * 16, 0] });
   // Tin over both, slanting to the back; rafters show where it is cut.
   const tin: P3[][] = []; for (let i = 0; i <= 3; i++) tin.push(Array.from({ length: 151 }, (_, j) => [-3.55 + j * 0.0291, 2.86 - i * 0.24 + (j % 4 < 2 ? 0.018 : -0.006), 0.42 - i * 0.78] as P3));
   k.sheet(tin, (p) => mix('#a2aca9', '#a5653f', 0.62 * smooth(0.45, 0.85, 0.5 + 0.5 * Math.sin(p.x * 2.4 + 1) * Math.sin(p.z * 3.7))), { of: 'metal' });
@@ -78,7 +81,7 @@ export const kone: PlaceMaker = ({ high, u }) => {
   for (const [x, z] of [[-0.13, -0.05], [-0.05, -0.1], [-0.135, 0.055], [-0.055, 0.0]] as const) cup(k, [TRAY[0] + x, TRAY[1] + 0.012, TRAY[2] + z]);
   k.turned([[0, 0], [0.04, 0], [0.075, 0.035], [0.078, 0.038], [0.07, 0.036], [0, 0.03]], '#f2efe4', { at: [TRAY[0] + 0.085, TRAY[1] + 0.012, TRAY[2] - 0.045] });
   for (let i = 0; i < (high ? 46 : 20); i++) { const a = r() * 6.28, d = 0.045 * Math.sqrt(r()), q = r() * 3.14; k.pipe([[-0.02, 0, 0], [0, 0.006, 0.006], [0.02, 0, 0]].map(([x, y, z]) => [TRAY[0] + 0.085 + Math.cos(a) * d + Math.cos(q) * x! - Math.sin(q) * z!, TRAY[1] + 0.046 + (1 - d / 0.05) * 0.014 * r() + y!, TRAY[2] - 0.045 + Math.sin(a) * d + Math.sin(q) * x! + Math.cos(q) * z!] as P3), 0.0021, r() < 0.12 ? '#9a5c2e' : '#e9cf9a', 4); }
-  for (let i = 0; i < 3; i++) k.soft([0.15, 0.013, 0.085], 0.006, (p) => (Math.floor((p.x + 5) * 62) % 3 === 0 || Math.floor((p.z + 5) * 62) % 3 === 0 ? new THREE.Color('#b5342f') : new THREE.Color('#efe3cb')), { at: [TRAY[0] + 0.07, TRAY[1] + 0.022 + i * 0.012, TRAY[2] + 0.085], turn: [0, 4 + i * 2, 0] });
+  for (let i = 0; i < 3; i++) { const q = i * 0.013, rows: P3[][] = []; for (let a = 0; a <= 30; a++) rows.push(Array.from({ length: 49 }, (_, b) => { const e = Math.max(0, Math.abs(a / 15 - 1) - 0.86, Math.abs(b / 24 - 1) - 0.92) / 0.14; return [TRAY[0] + 0.07 + (b / 48 - 0.5) * (0.155 - i * 0.004), TRAY[1] + 0.03 + q - 0.011 * e * e + 0.0012 * Math.sin(b * 0.5 + i * 2), TRAY[2] + 0.085 + (a / 30 - 0.5) * (0.092 - i * 0.003)] as P3; })); const stripe = (v: number) => ((v % 8) + 8) % 8 < 2; k.sheet(rows, (p) => { const b = Math.round(((p.x - TRAY[0] - 0.07) / 0.155 + 0.5) * 48), a = Math.round(((p.z - TRAY[2] - 0.085) / 0.092 + 0.5) * 30), n = +stripe(a) + +stripe(b); return new THREE.Color(n === 2 ? '#8f2424' : n ? '#cf5a50' : '#f3e6d0'); }); }
   // On her wall: a calendar, bangles on a nail, a comb and a small mirror.
   k.box([0.3, 0.4, 0.008], (p) => (p.y > 1.55 ? mix('#4f8a5c', '#8fb46a', smooth(1.55, 1.72, p.y)) : new THREE.Color('#f1ead6')), { at: [-0.68, 1.5, BACK + 0.05] }); for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) k.box([0.02, 0.018, 0.003], j === 5 ? '#b9584a' : '#8a918f', { at: [-0.79 + j * 0.037, 1.5 - i * 0.042, BACK + 0.056] });
 
@@ -109,7 +112,7 @@ export const kone: PlaceMaker = ({ high, u }) => {
   wall.box([HALF, 2.62, END - BACK], lime, { at: [WALL - HALF / 2, 1.31, (END + BACK) / 2], of: 'plaster' }).box([HALF, 2.62, END - BACK], wash, { at: [WALL + HALF / 2, 1.31, (END + BACK) / 2], of: 'plaster' });
   wall.box([HALF * 2 + 0.002, 2.62, 0.02], '#a25a43', { at: [WALL, 1.31, END], of: 'brick' }); for (const y of [0.06, 0.62, 1.72]) wall.box([0.03, 0.06, END - BACK], TIMBER, { at: [WALL - HALF - 0.012, y, (END + BACK) / 2], of: 'wood' }); for (const z of [-0.95, 0.58]) wall.box([0.03, 2.62, 0.07], TIMBER, { at: [WALL - HALF - 0.012, 1.31, z], of: 'wood' });
   const stuff = placeMaterial(u, { grain: 0.07, side: THREE.DoubleSide }), base = stuff.onBeforeCompile;
-  stuff.onBeforeCompile = (s, x) => { base.call(stuff, s, x); Object.assign(s.uniforms, hole); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uHole;').replace('#include <color_fragment>', '#include <color_fragment>\n if (abs(vAt.z - uHole.x) < uHole.z && abs(vAt.y - uHole.y) < uHole.w) discard;'); };
+  stuff.onBeforeCompile = (s, x) => { base.call(stuff, s, x); Object.assign(s.uniforms, hole); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uHole;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n if (abs(vAt.z - uHole.x) < uHole.z && abs(vAt.y - uHole.y) < uHole.w) discard;'); };
   stuff.customProgramCacheKey = () => 'place-kone-wall';
   const between = new THREE.Mesh(wall.merge(), stuff); between.receiveShadow = true; between.frustumCulled = false; group.add(between);
   const bar = (long: 'y' | 'z') => { const g = new Kit(high).box(long === 'y' ? [HALF * 2 + 0.06, 1, 0.045] : [HALF * 2 + 0.06, 0.045, 1], '#9a6b45', { of: 'wood' }).merge(), q = new THREE.Mesh(g, solid.material); q.castShadow = q.receiveShadow = true; group.add(q); return q; };
@@ -145,7 +148,7 @@ export const kone: PlaceMaker = ({ high, u }) => {
       { id: 'hero', who: 'tania', at: [0, 0, 0], turn: 0, pose: 'wipe' },
       { id: 'near', who: 'jamila', at: [-0.6, 0, 0], turn: 6, pose: 'toLeft' },
       { id: 'aunt', who: 'khala', at: [-1.26, 0, -0.02], turn: 64, pose: 'wonder' },
-      { id: 'girl', who: 'tuli', at: [-2.02, -0.03, 0.42], turn: 12, pose: 'lost' },
+      { id: 'girl', who: 'tuli', at: [-2.02, -0.03, 0.42], turn: 34, pose: 'free' },
       // He is here twice: dressing at the mirror, or on the chair by the wall. A lesson shows one of them.
       { id: 'dress', who: 'arif', at: DRESS, turn: 82, pose: 'ready' },
       { id: 'glass', who: 'arif', at: [2 * RIGHT - DRESS[0], 0, DRESS[2]], turn: -82, pose: 'ready', extra: true },
@@ -156,21 +159,21 @@ export const kone: PlaceMaker = ({ high, u }) => {
       both: { target: [0.86, 1.0, 0.0], dir: [0.02, 0.12, 1], radius: 1.32, fov: 46 },
       house: { target: [-0.1, 1.15, -0.2], dir: [-0.16, 0.2, 1], radius: 2.2, fov: 46, tall: [0.6, 1.15, -0.2] },
       hers: { target: [-0.1, 0.92, 0.0], dir: [0.3, 0.14, 1], radius: 0.98, fov: 46, tall: [0.0, 0.9, 0.0] },
-      face: { target: [0.0, 1.13, 0.06], dir: [-0.34, 0.02, 1], radius: 0.26, fov: 34 },
+      face: { target: [0.0, 1.09, 0.08], dir: [-0.34, 0.02, 1], radius: 0.26, fov: 34 },
       body: { target: [0.0, 0.94, 0.08], dir: [-0.3, 0.06, 1], radius: 0.42, fov: 38 },
       palms: { target: [0.0, 0.72, 0.27], dir: [0.12, 0.62, 1], radius: 0.24, fov: 36 },
       his: { target: [2.05, 0.96, 0.0], dir: [-0.3, 0.1, 1], radius: 1.0, fov: 46, tall: [2.12, 1.0, 0] },
       mirror: { target: [2.5, 1.32, 0.02], dir: [-0.95, 0.05, 0.62], radius: 0.52, fov: 40 },
-      mate: { target: [1.52, 1.2, 0.06], dir: [0.3, 0.03, 1], radius: 0.3, fov: 36 },
+      mate: { target: [1.52, 1.16, 0.06], dir: [0.3, 0.03, 1], radius: 0.3, fov: 36 },
       window: { target: [0.72, 1.1, 0.1], dir: [-0.62, 0.1, 1], radius: 0.8, fov: 44 },
       touch: { target: [0.84, 1.3, 0.0], dir: [0.02, 0.05, 1], radius: 0.98, fov: 44 },
       mother: { target: [-0.3, 0.96, 0.05], dir: [0.16, 0.08, 1], radius: 0.6, fov: 42 },
-      near: { target: [-0.6, 1.12, 0.06], dir: [0.42, 0.03, 1], radius: 0.28, fov: 36 },
+      near: { target: [-0.6, 1.08, 0.06], dir: [0.42, 0.03, 1], radius: 0.28, fov: 36 },
       aunt: { target: [-0.62, 1.12, 0.02], dir: [0.34, 0.08, 1], radius: 0.92, fov: 46, tall: [-0.62, 1.1, 0.0] },
       tray: { target: [-1.0, 0.56, 0.5], dir: [0.24, 0.62, 1], radius: 0.36, fov: 40 },
-      porch: { target: [-2.4, 0.85, -0.2], dir: [0.24, 0.2, 1], radius: 1.05, fov: 46, tall: [-2.2, 0.88, 0] },
+      porch: { target: [-2.3, 0.85, 0.3], dir: [0.24, 0.2, 1], radius: 1.05, fov: 46, tall: [-2.1, 0.88, 0.3] },
       girl: { target: [-2.02, 1.2, 0.45], dir: [0.3, 0.02, 1], radius: 0.42, fov: 38 },
-      green: { target: [0.02, 1.36, -1.2], dir: [0.1, 0.02, 1], radius: 0.7, fov: 42 },
+      green: { target: [0.02, 1.46, -1.25], dir: [0.16, 0.05, 1], radius: 0.4, fov: 42 },
     },
     marks: {
       'hot-throat': [0, 1.02, 0.09], 'hot-belly': [0, 0.77, 0.17], 'hot-palms': [0, 0.72, 0.31],
