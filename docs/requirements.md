@@ -1,0 +1,66 @@
+# Requirements and their state
+
+Everything the owner has asked for, in one list. Update the state in the same change that alters it. The original brief is [here](brief/master-instruction-bn.md), in Bengali; where this list is newer or stricter, this list wins.
+
+**done** = built and checked here. **part** = begun. **open** = not begun. **owner** = waits for the owner. "Done" never means clinically reviewed.
+
+## Core
+
+| # | Wanted | State | Where, or what is missing |
+|---|---|---|---|
+| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | done for 6 stories | holds for every new one |
+| 1 | Built new, as a website and an APK from one codebase | done | never run on a real phone |
+| 2 | Natural Bangladeshi voice, woman and man, that calms | part | phone's own voice now; places for recordings are ready |
+| 3 | Bengali type, colours and layout that feel comfortable | done | [design system](design-system.md) |
+| 4 | A living 3D world, as if it happens before your eyes | part | see 31 |
+| 5 | Light, colour, sound, pace, text size and motion can be changed | done | settings page |
+| 6 | Never boring | part | short scenes and things to touch; not tried with real people |
+| 7 | Soothing sounds, optional headphone tone | done | tone is off, labelled experimental, claims nothing |
+
+## Content
+
+| # | Wanted | State | Topics |
+|---|---|---|---|
+| 8 | Panic attack first, then all the others | part | 6 stories done, see [topics](topics/README.md) |
+| 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | done for 6 | every story |
+| 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
+| 11 | All ages from childhood on, girls and boys | part | T14 to T16, T26, T17, T29, T31 |
+| 12 | Addiction: phone, pornography, drugs | open | T17, T18, T19, T20 |
+| 13 | Social and family trouble, trauma | part | T09, T06, T21, T22 |
+| 14 | Superstition and belief in the supernatural, answered with respect | part | in every story; T03, T30 |
+| 15 | Before marriage, settling after it, married life and its strain | part | T05, T06, T12 |
+| 16 | Pregnancy and its fears | part | T07, T08, T10 |
+| 17 | Sexual and psychological matters, as education, 18+ | open | T12, T18 |
+| 18 | The mental health of women in Bangladesh | part | T02, T06 to T10, T28 |
+| 19 | Moving from one stage of life to the next, and preparing for it | part | T05, T06, T08, T15, T28, T29 |
+| 20 | Attraction, dopamine, cortisol | open | T13 |
+| 21 | For each: what it is, what happens when, what helps, what does not | done for 6 | every story |
+| 22 | Told in scenes and dialogue, by category, never only in text | done for 6 | every story |
+| 26 | Memory, dreams, real and unreal, hearing what is not there | part | T33 and T32 done, T30, T31 |
+| 27 | What people dismissed as "mad" really need | part | T30 |
+| 28 | When to see a doctor, and why not to neglect it | done for 6 | every story, help page |
+
+## Research, review and release
+
+| # | Wanted | State | Where |
+|---|---|---|---|
+| 23 | Wide research, and a plan of what goes where | done | [research](research/README.md) |
+| 24 | A finished version to try | part | review builds so far; all topics not yet |
+| 25 | A professional's review first, then the owner's final yes; no release before | owner | [clinical register](clinical-review-register.md) |
+| 29 | Bangladesh first, international later | done | |
+| 30 | What is irrelevant or unproven is left out, with the reason | done | [roadmap](risks-and-roadmap.md#roadmap) |
+| 31 | People, places and movement more real, alive and professional, in old stories too | part | 19 people rebuilt; [quality bar](quality-bar.md) says what is still short |
+| 32 | A strict check of bugs, clinical and narrative faults | part | [self-review](review/self-review.md); not by a clinician |
+| 33 | The expert sees the finished app at the very end | owner | |
+| 34 | All topics visible in the app, unfinished ones marked | done | home page |
+| 35 | Free voices first | part | |
+| 36 | A voice that sounds like a real person: tender, clear, soft, unhurried; no mechanical tone; never a copy of someone's voice | open | needs a cleared voice |
+| 37 | Zero cost in total | done so far | no paid tool, asset or service is used |
+| 38 | Calm parts at about 70 words a minute, pauses counted, whichever voice speaks | done | `src/narration/pace.ts`, tested |
+| 39 | Professional polish throughout | part | [quality bar](quality-bar.md) |
+| 40 | All code is written and pushed here; the owner tests, runs and builds on their own PC. The repository alone tells an agent everything | done | [AGENTS.md](../AGENTS.md), [not-tested](not-tested.md) |
+| 41 | Web and Android design grounded in psychology, researched first: what goes where and why, for every button, card and grid | part | on the design branch, [design system](design-system.md) |
+
+## Voice, when one is cleared
+
+A recording may be bundled only when all three are in writing: the licence covers an app that teenagers may use, the speaker has agreed, and it costs nothing. The script must have passed the clinical review first, because each change means recording again. The best free path is two volunteers, a woman and a man, who sign a consent form. Files go in `public/voice/` and are listed by line id in `src/content/voice-pack.json`; no lesson changes.
