@@ -86,6 +86,8 @@ import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
 import { ayna, bichana } from './ayna';
+import { chador } from './chador';
+import { iskul } from './iskul';
 import { nouka } from './nouka';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
@@ -180,6 +182,8 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   moshari,
   dupur,
   ayna,
+  iskul,
+  chador,
   bichana,
   nouka,
 };

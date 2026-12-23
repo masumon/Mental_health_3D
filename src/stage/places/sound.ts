@@ -5,6 +5,8 @@ import type { PlaceId } from './ids';
 export const SOUND: Record<PlaceId, Nature | null> = {
   mess: 'night',
   tong: 'morning',
+  iskul: 'morning',
+  chador: 'morning',
   stall: 'morning',
   chamber: 'off',
   bus: 'off',

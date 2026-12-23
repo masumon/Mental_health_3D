@@ -6363,6 +6363,39 @@
    "reviewed": "2022-06-03",
    "supports": "ঢাকায় ৮০৫ জন ১৩ থেকে ৩৫ বছরের মেয়ে ও নারীর জরিপ; ছয় মাসে ৬৩.৪% কোনো না কোনো হয়রানির শিকার; ২৯.৪% ভয়ে থাকেন; ২০.৪% বাস বা ট্রেনে ওঠা ছেড়েছেন",
    "limits": "সংবাদপত্রের খবর; কীভাবে বাছাই করা হয়েছে লেখা নেই, সমকক্ষ পর্যালোচনা হয়নি; শুধু ঢাকা, তাই গল্পে সংখ্যা বলা হয়নি"
+  },
+  {
+   "id": "nhs-bedwetting",
+   "org": "NHS",
+   "title": "Bedwetting in children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/bedwetting/",
+   "reviewed": "2026-11-11",
+   "supports": "বিছানা ভেজানোর কারণ: ঘুমে চাপ টের না পাওয়া, রাতে বেশি প্রস্রাব, ঘরে বা স্কুলে চাপ; ডায়াবেটিস বা কোষ্ঠকাঠিন্যও হতে পারে; শাস্তি নয়, এটা শিশুর দোষ নয়, শাস্তিতে বাড়তে পারে; দিনে পানি, শোয়ার আগে টয়লেট, রাতের আলো, চাদর বদলাতে সাহায্যের জন্য বাহবা; বেশির ভাগ সময়ের সঙ্গে কমে; চেষ্টায় না কমলে বা ৬ মাসের বেশি শুকনো থাকার পর আবার হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "raisingchildren-separation",
+   "org": "Raising Children Network (Australia)",
+   "title": "Separation anxiety in children",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/school-age/health-daily-care/school-age-mental-health-concerns/separation-anxiety",
+   "reviewed": "2025-03-31",
+   "supports": "মা-বাবা থেকে দূরে থাকার ভয়: কান্না, আঁকড়ে ধরা, স্কুলে যেতে না চাওয়া, শরীর খারাপ লাগা; কখন যাচ্ছেন ও কখন ফিরবেন বলা; বিদায় ছোট, মুখ হাসি; স্কুলকে জানানো; অল্প সময় দিয়ে শুরু; বকাঝকা নয়; তীব্র ও দীর্ঘ হলে বিশেষজ্ঞ",
+   "limits": "অস্ট্রেলিয়ার মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "raisingchildren-lies",
+   "org": "Raising Children Network (Australia)",
+   "title": "Children and lying: why do kids lie and what to do about it",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/preschoolers/behaviour/common-concerns/lies",
+   "reviewed": "2025-03-31",
+   "supports": "ঝামেলা এড়াতে শিশু মিথ্যা বলে; মিথ্যাবাদী বলে ডাকা নয়; সত্যি বললে প্রশংসা; বুলিং বা নির্যাতনের শিকার শিশু শাস্তির ভয়ে লুকাতে পারে, তাকে বলতে হবে সে নিরাপদ থাকবে; ঘন ঘন মিথ্যার সঙ্গে চুরি, আগুন দেওয়া, প্রাণীকে কষ্ট দেওয়া থাকলে সাহায্য",
+   "limits": "অস্ট্রেলিয়ার মা-বাবার জন্য লেখা"
   }
  ]
 }

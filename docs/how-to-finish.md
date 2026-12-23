@@ -35,9 +35,9 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 |---|---|---|---|
 | **1, emergency** | A new mother suddenly confused, sleepless, hearing or believing strange things: hospital today, not "আছর" | T08 | written: `pp-urgent` in `postpartum`. To be looked at, and read by a psychiatrist |
 | **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written in both: `old-age` (`oa-help-4`) and `memory` (its help scene, with 999). `memory` does not yet say **why** (infection, medicine): one line |
-| 3 | Child who cannot leave the mother; the school gate | T14 | open |
-| 4 | Bed-wetting: never the child's fault, never punishment | T14 | open |
-| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | open in `child-fear`; T27 is being written |
+| 3 | Child who cannot leave the mother; the school gate | T14 | in `child-fear`, scene `cf-gate` |
+| 4 | Bed-wetting: never the child's fault, never punishment | T14 | in `child-fear`, scene `cf-wet` |
+| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | in `child-fear` (`cf-anger-3b`, `cf-anger-3c`, `cf-doctor-5d`); T27 is being written |
 | 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03 | open in `sleep-paralysis`; T19 is being written |
 | 7 | Hair pulling, skin picking, never throwing away | T25 | open |
 | 8 | Mood before the period | T15, T28 | open in `children-away`; T15 is being written |
