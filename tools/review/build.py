@@ -21,15 +21,9 @@ order = list(evidence)
 FONT, INK, SOFT = 'Noto Sans Bengali', RGBColor(0x1f, 0x2d, 0x33), RGBColor(0x5b, 0x6b, 0x70)
 DIGITS = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
 bn = lambda v: str(v).translate(DIGITS)
+STORIES = [t['id'] for t in load('src/content/topics.json') if (ROOT / f'src/content/lessons/{t["id"]}.json').exists()]
+NAMES = {s: load(f'tools/content/{s}.meta.json')['names'] for s in STORIES}
 VOICE = {None: 'বর্ণনা', 'inner': 'মনের কথা', 'other': 'সংলাপ', 'companion': 'পাশের মানুষ'}
-WHO = {
-    'panic-inside': {'mate': 'তানভীর', 'near': 'তানভীর', 'hero': 'রাকিব', 'doctor': 'ডাক্তার', 'beside': 'দোকানের চাচা'},
-    'tension': {'near': 'শিউলি', 'by': 'করিম', 'hero': 'রহিমা', 'doctor': 'ডাক্তার', 'guard': 'পাহারাদার'},
-    'unreality': {'hero': 'নাবিলা', 'near': 'তিথি', 'friend': 'শিউলি', 'doctor': 'ডাক্তার'},
-    'nightmares': {'hero': 'তুলি', 'near': 'মিতু', 'by': 'খালা', 'doctor': 'ডাক্তার'},
-    'control-at-home': {'hero': 'সালমা', 'near': 'জমিলা', 'out': 'জমিলা', 'doctor': 'ডাক্তার'},
-    'sleep-paralysis': {'hero': 'সোহেল', 'near': 'ময়না', 'by': 'দাদি', 'doctor': 'ডাক্তার'},
-}
 used: set[str] = set()
 lines = flagged = 0
 
@@ -121,7 +115,7 @@ def lesson(name):
         t = grid(COLS, HEADS)
         for g in s['segments']:
             who = VOICE[g.get('voice')]
-            if g.get('who') in WHO.get(name, {}): who += f', {WHO[name][g["who"]]}'
+            if g.get('who') in NAMES[name]: who += f', {NAMES[name][g["who"]]}'
             says(t, g['id'], g['text'], g['evidence'], who, g['id'])
         if s.get('note'): says(t, f'{s["id"]}-note', s['note'], [], 'পর্দার ছোট লেখা')
         i = s.get('interaction')
@@ -145,7 +139,7 @@ doc.add_heading('মন ও মস্তিষ্ক 3D: বিশেষজ্�
 para(doc, 'এই app এখনো প্রকাশ করা হয়নি। কোনো বিশেষজ্ঞ এর কথা বা দৃশ্য দেখেননি। আপনার মতামত আর তারপর মালিকের অনুমতি ছাড়া এটি মানুষের হাতে যাবে না।', bold=True)
 para(doc, 'app কী করে: বাংলাদেশের মানুষকে 3D দৃশ্য আর বাংলা কণ্ঠে মনের কষ্ট বুঝতে সাহায্য করে। রোগ নির্ণয় করে না, চিকিৎসা দেয় না, সারিয়ে তোলার কথা বলে না।')
 para(doc, 'কীভাবে দেখবেন')
-for x in ('আগে app বা ওয়েবের পাতায় রাকিব, রহিমা, নাবিলা আর সোহেলের গল্প একবার করে দেখুন, তারপর এই ফাইল।', 'প্রতিটি কথার পাশে একটা ঘর আছে। ঠিক থাকলে টিক দিন। বদলাতে হলে আপনার ভাষায় লিখুন।', 'হলুদ ঘর মানে কথাটার পেছনে সূত্র নেই। সেগুলো আগে দেখুন।', 'রাকিব, তানভীর, মিতু, খালা, চাচা, রহিমা, শিউলি, করিম, নাবিলা, তিথি, সালমা ও জমিলা বানানো চরিত্র। কোনো আসল মানুষের কথা এখানে নেই।'):
+for x in ('আগে app বা ওয়েবের পাতায় সব গল্প একবার করে দেখুন, তারপর এই ফাইল।', 'প্রতিটি কথার পাশে একটা ঘর আছে। ঠিক থাকলে টিক দিন। বদলাতে হলে আপনার ভাষায় লিখুন।', 'হলুদ ঘর মানে কথাটার পেছনে সূত্র নেই। সেগুলো আগে দেখুন।', 'গল্পের সব মানুষ বানানো চরিত্র। কোনো আসল মানুষের কথা এখানে নেই।'):
     doc.add_paragraph(style='List Bullet').add_run(x)
 summary = para(doc, ''); doc.add_heading('আগে এই প্রশ্নগুলো', 1)
 qs = json.loads((Path(__file__).parent / 'questions.json').read_text('utf8'))
@@ -153,12 +147,7 @@ t = grid([14, 125, 48, 80], ['', 'প্রশ্ন', 'কোথায়', '�
 for q in qs:
     c = row(t); para(c[0], bn(q['id'][1:]), bold=True); para(c[1], q['ask']); para(c[2], q['where'], soft=True, size=8); c[3].add_paragraph(); c[3].add_paragraph()
 
-lesson('panic-inside')
-lesson('tension')
-lesson('unreality')
-lesson('sleep-paralysis')
-lesson('nightmares')
-lesson('control-at-home')
+for name in STORIES: lesson(name)
 
 # ---------- shared pages
 doc.add_page_break(); doc.add_heading('সব পাঠের সঙ্গে থাকা পাতা', 1)
@@ -177,7 +166,7 @@ for name, d in h['doors'].items():
 for x in [em['emergency'], *em['helplines']]: says(t, x['dial'], f'{x["name"]}: {x["number"]}\n{x["detail"]} {x.get("note", "")}', [x['evidence']], f'নম্বর, {bn(em["verified"])} তারিখে মেলানো')
 for x in em['places']: says(t, 'place', f'{x["name"]}\n{x["detail"]}', [x['evidence']], 'ঠিকানা')
 
-lesson('panic-attack')
+for name in STORIES: lesson(name)
 
 # ---------- sources and decision
 doc.add_page_break(); doc.add_heading('সূত্রের তালিকা', 1)

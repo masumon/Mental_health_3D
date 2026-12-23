@@ -10,6 +10,20 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 **State:** six stories work. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
+## The core goal
+
+*This is an agent's summary of what the owner has said. The owner has seen it and has not yet confirmed it; their word replaces it.*
+
+**Nobody should suffer quietly and alone.** For someone in distress the app does five things, in this order:
+
+1. **Lets them in** by what they feel ("বুক ধড়ফড়", "ঘুম আসে না"), without knowing any illness by name.
+2. **Calms first.** If it hurts right now: one touch, a soft voice, slow breath, before any story.
+3. **Lets them see themselves**: someone like them in 3D, then inside the body and the brain.
+4. **Lets them understand**: I am not mad, I am not alone, there is help. Never "you will be cured".
+5. **Shows the way**: what to do now, what to show the family, when and where to get help. Beliefs about jinn, evil eye and "madness" are answered without belittling faith.
+
+Every story is held to these five: [how the finished ones do, and what is missing](docs/review/five-points.md).
+
 ## Rules the owner set
 
 1. **3D is the lesson.** People understand by watching. As few words as possible, on screen and spoken. Show the outside and the inside of the person.

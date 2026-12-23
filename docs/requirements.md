@@ -4,6 +4,20 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 
 **done** = built and checked here. **part** = begun. **open** = not begun. **owner** = waits for the owner. "Done" never means clinically reviewed.
 
+## Goal (42)
+
+*This is an agent's summary of what the owner has said. The owner has seen it and has not yet confirmed it; their word replaces it.*
+
+**Nobody should suffer quietly and alone.** For someone in distress the app does five things, in this order:
+
+1. **Lets them in** by what they feel ("বুক ধড়ফড়", "ঘুম আসে না"), without knowing any illness by name.
+2. **Calms first.** If it hurts right now: one touch, a soft voice, slow breath, before any story.
+3. **Lets them see themselves**: someone like them in 3D, then inside the body and the brain.
+4. **Lets them understand**: I am not mad, I am not alone, there is help. Never "you will be cured".
+5. **Shows the way**: what to do now, what to show the family, when and where to get help. Beliefs about jinn, evil eye and "madness" are answered without belittling faith.
+
+Every story is held to these five: [how the finished ones do, and what is missing](review/five-points.md).
+
 ## Core
 
 | # | Wanted | State | Where, or what is missing |
