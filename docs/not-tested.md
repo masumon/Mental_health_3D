@@ -52,3 +52,4 @@ When something passes, write the date, device and commit beside it. When it fail
 | 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 48 still pictures looked at | its browser suite `before-marriage`, sound, a phone; the law lines by a lawyer |
 | 2026-12-23 | `control-at-home` (Salma) | types, unit tests, build | its browser suite `control-at-home`, sound, a phone; the law and safety lines by a lawyer and a women's support organisation |
 | 2026-12-23 | `low-mood` | types, unit tests, build | its browser suite `low-mood`, sound, a phone |
+| 2026-12-23 | `children-away` (Hasina's veranda) | read through only: the owner runs everything on their own computer | types, unit tests, build, every scene by eye, still pictures (`npm run stills -- --missing`), its browser suite `children-away`, sound, a phone |

@@ -306,12 +306,19 @@
   "group": "loss"
  },
  {
-  "id": "t28",
+  "id": "children-away",
   "title": "সন্তান দূরে, মাসিক বন্ধ",
-  "line": "",
+  "line": "হাসিনার বারান্দা",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "ca-onset-2",
+  "beside": "ca-outside",
+  "group": "loss",
+  "feels": [
+   "ঘরটা ফাঁকা লাগে",
+   "হঠাৎ গরম, রাতে ঘাম",
+   "এখন আমার কাজ কী"
+  ]
  },
  {
   "id": "t29",
