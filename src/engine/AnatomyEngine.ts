@@ -7,6 +7,7 @@ import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { LabelLayer } from './labels';
 import { buildForm } from './forms';
 import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
+import { frameMarks } from './frameMarks';
 import { FlowPath } from './paths';
 import { Lens, OVERLAY } from './lens';
 import { LAID, Stage } from '../stage/Stage';
@@ -412,46 +413,16 @@ export class AnatomyEngine {
 
   /**
    * On a narrow screen a shot can leave a thing to touch just past the edge, or under the words. Then the camera moves
-   * sideways towards the middle of those things and steps back, a little at a time, until each one is in the open part
-   * of the picture. `target` is moved in place; the new distance is returned.
+   * sideways and steps back, no more than it must, until each one is in the open part of the picture. `target` is moved
+   * in place; the new distance is returned.
    */
   private fitMarks(target: THREE.Vector3, dir: THREE.Vector3, fov: number, distance: number) {
     const ids = this.touchKey ? this.touchKey.split(',') : [];
     const at = ids.map((id) => this.stage?.spot(id)).filter((v): v is THREE.Vector3 => !!v);
-    if (!at.length) return distance;
-    const cam = this.camera.clone(), h = (this.o.canvas.parentElement ?? this.o.canvas).clientHeight || 1;
-    cam.fov = fov;
-    cam.updateProjectionMatrix();
+    const h = (this.o.canvas.parentElement ?? this.o.canvas).clientHeight || 1;
     // The words cover `inset` pixels at the bottom; the view offset already lifts the picture by half of that.
-    const low = -1 + (2 * this.inset) / h + 0.08, side = 0.86, top = 0.9, p = new THREE.Vector3(), right = new THREE.Vector3();
-    let d = distance;
-    for (let i = 0; i < 24; i++) {
-      cam.position.copy(dir).setLength(d).add(target);
-      cam.lookAt(target);
-      cam.updateMatrixWorld();
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      // A thing behind the camera projects to the wrong side of the picture: count it as far off, on both sides.
-      let behind = false;
-      for (const v of at) {
-        if (p.copy(v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near) { behind = true; continue; }
-        p.copy(v).project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
-      }
-      if (behind) { d = Math.min(d * 1.12, FAR_FOR_TOUCH); continue; }
-      if (x0 >= -side && x1 <= side && y0 >= low && y1 <= top) break;
-      const cx = (x0 + x1) / 2;
-      if (Math.abs(cx) > 0.04) {
-        right.setFromMatrixColumn(cam.matrixWorld, 0);
-        const halfW = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * cam.aspect * d;
-        target.addScaledVector(right, cx * halfW * 0.6);
-      }
-      const cy = (y0 + y1) / 2 - (low + top) / 2;
-      if (Math.abs(cy) > 0.04) {
-        const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
-        target.addScaledVector(up, cy * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * d * 0.6);
-      }
-      if (x1 - x0 > 2 * side * 0.95 || y1 - y0 > (top - low) * 0.95 || y0 < low || y1 > top || i > 4) d = Math.min(d * 1.06, FAR_FOR_TOUCH);
-    }
-    return d;
+    const words = h > this.inset ? Math.min(0.8, this.inset / h) : 0;
+    return frameMarks(target, dir, at, fov, this.camera.aspect, { side: 0.86, low: -0.92 + words, top: 0.9 - words }, distance, FAR_FOR_TOUCH);
   }
 
   private setView(id: string, instant: boolean) {
