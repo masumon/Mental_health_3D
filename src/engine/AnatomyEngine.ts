@@ -80,6 +80,7 @@ export class AnatomyEngine {
   private reduced: boolean;
   private viewId = '';
   private placeId = '';
+  private touchKey = '';
   private inset = 0;
   private tween: { fromT: THREE.Vector3; fromO: THREE.Spherical; toT: THREE.Vector3; toO: THREE.Spherical; fromF: number; toF: number; t: number } | null = null;
   private heartPhase = 0;
@@ -296,7 +297,11 @@ export class AnatomyEngine {
     this.placeId = place;
     if (this.stage?.laid()) this.body.quaternion.copy(LAID); else this.body.quaternion.identity();
     this.body.updateMatrixWorld();
-    if (moved || state.view !== this.viewId) this.setView(state.view, instant || (moved && !!place));
+    // When the things to touch light up, the view widens until every one of them can be reached.
+    const touchKey = state.stage?.touch?.join() ?? '';
+    const asked = touchKey !== '' && this.touchKey === '';
+    this.touchKey = touchKey;
+    if (moved || state.view !== this.viewId || asked) this.setView(state.view, instant || (moved && !!place));
     if (instant) this.settle();
     this.dirty = true;
   }
@@ -400,6 +405,44 @@ export class AnatomyEngine {
     return { fov: THREE.MathUtils.radToDeg(half) * 2, distance: Math.min(near * 1.2, Math.max(near * 0.9, want / Math.sin(seen))) };
   }
 
+  /**
+   * On a narrow screen a shot can leave a thing to touch just past the edge, or under the words. Then the camera moves
+   * sideways towards the middle of those things and steps back, a little at a time, until each one is in the open part
+   * of the picture. `target` is moved in place; the new distance is returned.
+   */
+  private fitMarks(target: THREE.Vector3, dir: THREE.Vector3, fov: number, distance: number) {
+    const ids = this.touchKey ? this.touchKey.split(',') : [];
+    const at = ids.map((id) => this.stage?.spot(id)).filter((v): v is THREE.Vector3 => !!v);
+    if (!at.length) return distance;
+    const cam = this.camera.clone(), h = (this.o.canvas.parentElement ?? this.o.canvas).clientHeight || 1;
+    cam.fov = fov;
+    cam.updateProjectionMatrix();
+    // The words cover `inset` pixels at the bottom; the view offset already lifts the picture by half of that.
+    const low = -1 + (2 * this.inset) / h + 0.08, side = 0.86, top = 0.9, p = new THREE.Vector3(), right = new THREE.Vector3();
+    let d = distance;
+    for (let i = 0; i < 24; i++) {
+      cam.position.copy(dir).setLength(d).add(target);
+      cam.lookAt(target);
+      cam.updateMatrixWorld();
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const v of at) { p.copy(v).project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      if (x0 >= -side && x1 <= side && y0 >= low && y1 <= top) break;
+      const cx = (x0 + x1) / 2;
+      if (Math.abs(cx) > 0.04) {
+        right.setFromMatrixColumn(cam.matrixWorld, 0);
+        const halfW = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * cam.aspect * d;
+        target.addScaledVector(right, cx * halfW * 0.6);
+      }
+      const cy = (y0 + y1) / 2 - (low + top) / 2;
+      if (Math.abs(cy) > 0.04) {
+        const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+        target.addScaledVector(up, cy * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * d * 0.6);
+      }
+      if (x1 - x0 > 2 * side * 0.95 || y1 - y0 > (top - low) * 0.95 || y0 < low || y1 > top || i > 4) d = Math.min(d * 1.06, this.controls.maxDistance);
+    }
+    return d;
+  }
+
   private setView(id: string, instant: boolean) {
     const shot = this.stage?.shot(id, undefined, this.camera.aspect < 1);
     const view = this.o.views[id];
@@ -407,7 +450,8 @@ export class AnatomyEngine {
     this.viewId = id;
     if (shot) {
       const f = this.fitShot(shot.radius, shot.fov);
-      return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, f.distance);
+      const d = this.fitMarks(shot.target, shot.dir, f.fov, f.distance);
+      return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, d);
     }
     if (!view) return;
     const target = new THREE.Vector3(...view.target).applyQuaternion(this.body.quaternion), dir = new THREE.Vector3(...view.dir).applyQuaternion(this.body.quaternion);
