@@ -58,4 +58,9 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   emon: { from: 'tanvir', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#cfe3b4', pants: '#8c8a86' } } },
   // About fifty, a tailor who lost his right leg below the knee.
   hashem: { from: 'pahara', look: { lost: 'R', tint: { cloth: '#cfe0ff', pants: '#b9b4c4' } } },
+  // Twenty-nine, her husband has worked abroad for four years; he, their girl of five, and a neighbour who has been through it.
+  asma: { from: 'salma', look: { tint: { cloth: '#ffd0b4', scarf: '#ffe7c2' } } },
+  jasim: { from: 'badol', look: { tint: { cloth: '#a9c4e4' } } },
+  pakhi: { from: 'tuli', look: { young: { size: 0.66, head: 1.28, slim: 0.85 }, tint: { cloth: '#ffd27a', scarf: '#ffe8b8' } } },
+  bilkis: { from: 'jamila', look: { tint: { cloth: '#c4e0c0' } } },
 };

@@ -93,6 +93,7 @@ import { ayna, bichana } from './ayna';
 import { chador } from './chador';
 import { iskul } from './iskul';
 import { nouka } from './nouka';
+import { dughori, nirjhum } from './dughori';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -196,4 +197,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   chador,
   bichana,
   nouka,
+  dughori,
+  nirjhum,
 };

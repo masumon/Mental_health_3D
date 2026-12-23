@@ -327,6 +327,12 @@
       "taken": "অবহেলা বা অলসতা নয়, আর \"এমন অসুখে মন তো খারাপ হবেই\" বলেও শেষ নয়",
       "still": "lg-onset-6",
       "evidence": ["rcpsych-physical", "duk-burnout"]
+    },
+    "wife-left-home": {
+      "sees": ["ফোনে বলে ভালো আছি, রেখে চুপ হয়ে যায়", "রাতে জেগে থাকে, মাথা ধরে"],
+      "taken": "দেমাগ নয়, আর \"টাকা তো আসে\" বলেও শেষ নয়",
+      "still": "wl-inlaw-3",
+      "evidence": ["rmmru-2019", "nhs-loneliness"]
     }
   }
 }

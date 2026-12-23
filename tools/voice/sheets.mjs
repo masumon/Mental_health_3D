@@ -35,6 +35,7 @@ for (const [id, file] of makers) {
 const HEARD = {
   'marriage-health': { near: 'woman', aunt: 'woman', friend: 'man', doctor: 'man' },
   'shame-cycle': { mate: 'man', friend: 'man', doctor: 'man' },
+  'wife-left-home': { abroad: 'man', para: 'woman' },
   'old-age': { son: 'man' }, 'one-more': { bhai: 'boy' },
 };
 

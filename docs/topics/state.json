@@ -54,5 +54,6 @@
   "T51": {"state": "done", "in_app": ["quiet-child"]},
   "T52": {"state": "done", "in_app": ["child-bride"], "name": "বয়সের আগে বউ: অল্প বয়সে বিয়ে"},
   "T53": {"state": "done", "in_app": ["child-away"], "name": "পড়ার বয়সে কাজ আর দূরে থাকা শিশু"},
-  "T54": {"state": "done", "in_app": ["two-homes"], "name": "এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে"}
+  "T54": {"state": "done", "in_app": ["two-homes"], "name": "এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে"},
+  "T55": {"state": "done", "in_app": ["wife-left-home"], "name": "স্বামী বিদেশে, ঘরে একা স্ত্রী"}
 }

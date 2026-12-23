@@ -57,6 +57,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | done |
 | [T46](T46.md) | যে মানুষটা সেবা করে | 8 | done |
 | [T49](T49.md) | শরীরের খবর সবাই নেয় | 8 | done |
+| [T55](T55.md) | স্বামী বিদেশে, ঘরে একা স্ত্রী | 8 | done |
 | T52 | বয়সের আগে বউ: অল্প বয়সে বিয়ে | added later | done; its outline is not in the research file yet |
 | T53 | পড়ার বয়সে কাজ আর দূরে থাকা শিশু | added later | done; its outline is not in the research file yet |
 | T54 | এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে | added later | done; its outline is not in the research file yet |

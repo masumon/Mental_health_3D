@@ -63,7 +63,11 @@
   "masud": "man",
   "keya": "woman",
   "emon": "man",
-  "hashem": "man"
+  "hashem": "man",
+  "asma": "woman",
+  "jasim": "man",
+  "pakhi": "girl",
+  "bilkis": "woman"
  },
  "hero": {
   "adhd": "meem",
@@ -125,7 +129,8 @@
   "unreality": "nabila",
   "voices": "badol",
   "when-to-go": "rahima",
-  "who-helps": "rahima"
+  "who-helps": "rahima",
+  "wife-left-home": "asma"
  },
  "lines": {
   "ad-onset-2": "tania",
@@ -953,6 +958,30 @@
   "wh-carer-1": "shiuli",
   "wh-carer-3": "khala",
   "wh-society-1": "rakib",
-  "wh-society-4": "tanvir"
+  "wh-society-4": "tanvir",
+  "wl-onset-5": "asma",
+  "wl-load-2": "man",
+  "wl-load-3": "asma",
+  "wl-night-4": "asma",
+  "wl-windows-2": "woman",
+  "wl-windows-3": "woman",
+  "wl-his-4": "jasim",
+  "wl-inlaw-1": "shashuri",
+  "wl-inlaw-4": "shashuri",
+  "wl-inlaw-5": "asma",
+  "wl-inlaw-6": "shashuri",
+  "wl-inlaw-7": "shashuri",
+  "wl-child-1": "pakhi",
+  "wl-child-4": "asma",
+  "wl-child-5": "asma",
+  "wl-steps-1": "bilkis",
+  "wl-steps-2": "bilkis",
+  "wl-help-1": "daktar",
+  "wl-help-2": "daktar",
+  "wl-help-5": "daktar",
+  "wl-help-8": "daktar",
+  "wl-return-2": "jasim",
+  "wl-return-4": "asma",
+  "wl-return-5": "jasim"
  }
 }

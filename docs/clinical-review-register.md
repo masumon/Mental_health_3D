@@ -84,6 +84,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | The sick room by day and by night, and the hospital ward (`carer`), also someone who has cared for a relative for years, and a nurse | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Raju and Meem at two mirrors (`two-mirrors`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The tailor's shop by day and by night, and the dialysis room (`long-illness`), also a person who has lost a limb, a person on dialysis, and a disability organisation | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Asma, two clocks and the windows that come close (`wife-left-home`), also a wife of a migrant worker, and a migrant | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 
