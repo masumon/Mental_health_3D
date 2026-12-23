@@ -1,4 +1,4 @@
 {
-  "names": {"hero": "আনিস", "ma": "মা", "bou": "লিপি", "beside": "লিপি", "baba": "বাবা", "bon": "রুনা", "near": "তুহিন", "seller": "চায়ের দোকানি", "doctor": "ডাক্তার"},
+  "names": {"hero": "আনিস", "ma": "মা", "bou": "লিপি", "beside": "লিপি", "baba": "বাবা", "bon": "মুন্নি", "near": "তুহিন", "seller": "চায়ের দোকানি", "doctor": "ডাক্তার"},
   "noFact": ["cb-onset-1", "cb-onset-2", "cb-onset-3", "cb-onset-5", "cb-twice-1", "cb-twice-2", "cb-twice-3", "cb-twice-4", "cb-twice-5", "cb-twice-6", "cb-rope-1", "cb-snap-1", "cb-snap-2", "cb-snap-3", "cb-snap-4", "cb-snap-5", "cb-outside-1", "cb-outside-2", "cb-outside-3", "cb-outside-4", "cb-belief-1", "cb-belief-2", "cb-belief-4", "cb-belief-5", "cb-say-2", "cb-say-3", "cb-say-4", "cb-family-1", "cb-family-2", "cb-family-3", "cb-family-4", "cb-close-1", "cb-close-2", "cb-close-3"]
 }
