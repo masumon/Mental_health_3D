@@ -4049,6 +4049,90 @@
    "reviewed": "2024-05-15",
    "supports": "একা সাঁতার নয়; ঘুম কম হলে খিঁচুনি আসতে পারে; ব্যায়াম ভালো; একা লাগা ও মন খারাপ হলে সাহায্য",
    "limits": "প্রত্যেকের ঝুঁকি আলাদা, ডাক্তার বলবেন"
+  },
+  {
+   "id": "rcpsych-slow-learning",
+   "org": "Royal College of Psychiatrists (UK)",
+   "title": "The child with general learning disability: for parents and carers",
+   "year": "2015",
+   "kind": "institution",
+   "url": "https://www.rcpsych.ac.uk/mental-health/parents-and-young-people/information-for-parents-and-carers/the-child-with-general-learning-disability-for-parents-and-carers",
+   "supports": "শেখা চলতে থাকে, শুধু ধীরে; মানসিক রোগ নয়; কারণ অনেক সময় অজানা; তুলনায় শিশু দুঃখ পায়, নিজেকে খারাপ ভাবে; আগে চেনা দরকার",
+   "limits": "জুলাই ২০১৫-র পাতা; যুক্তরাজ্যের সেবা"
+  },
+  {
+   "id": "nhs-learning-disability",
+   "org": "NHS",
+   "title": "Learning disabilities",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/learning-disabilities/",
+   "reviewed": "2025-09-24",
+   "supports": "সারা জীবন নতুন জিনিস শেখার ধরনে প্রভাব; কারণ সব সময় জানা যায় না; অনেকে কাজ করেন, সম্পর্ক গড়েন; সাহায্যের দরকার একেকজনের একেক রকম",
+   "limits": "যুক্তরাজ্যের সেবা"
+  },
+  {
+   "id": "aap-language-delay",
+   "org": "American Academy of Pediatrics, HealthyChildren.org",
+   "title": "Language Delays in Toddlers: Information for Parents",
+   "year": "2021",
+   "kind": "guideline",
+   "url": "https://healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx",
+   "reviewed": "2021-04-30",
+   "supports": "কথার দেরি কখনো সাময়িক; কানের পরীক্ষা ও স্পিচ থেরাপিস্ট; কানে কম শোনা, বিকাশের দেরি বা অটিজমের ইশারা হতে পারে; আগে সাহায্যে তফাত; আগে পারা জিনিস হারালে ডাক্তারকে বলা; ইশারা ও শব্দে উৎসাহ",
+   "limits": "যুক্তরাষ্ট্রের; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "evelina-speech",
+   "org": "Evelina London (NHS)",
+   "title": "When to be concerned: community speech and language therapy",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.evelinalondon.nhs.uk/our-services/community/community-speech-and-language-therapy/when-to-be-concerned.aspx",
+   "supports": "১ বছরে শব্দে সাড়া না দিলে কানের পরীক্ষা; ২ বছরে শব্দ বলার চেষ্টা না করা; ৩ বছরে শুধু এক-দুই শব্দের কথা; যেকোনো বয়সে তোতলালে পাঠানো",
+   "limits": "এক হাসপাতালের সেবার পাতা; তারিখ লেখা নেই, দেখা হয়েছে ২৩ ডিসেম্বর ২০২৬"
+  },
+  {
+   "id": "nhs-learn-to-talk",
+   "org": "NHS",
+   "title": "Help your baby learn to talk",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/baby/babys-development/play-and-learning/help-your-baby-learn-to-talk/",
+   "reviewed": "2023-04-26",
+   "supports": "নাম ধরে দেখানো, ছড়া ও গান, বারবার বলা, ভুল কথায় বকা নয়, উত্তরের জন্য সময়; চিন্তা হলে ডাক্তার ও স্পিচ থেরাপি",
+   "limits": "পরের পর্যালোচনার তারিখ (এপ্রিল ২০২৬) পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-build-sentences",
+   "org": "NHS, Best Start in Life",
+   "title": "Chatting and building sentences: 2 to 3 years",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/best-start-in-life/toddler/learning-to-talk/chatting-and-building-sentences-2-to-3-years/",
+   "supports": "শিশুর এক শব্দকে ছোট পুরো বাক্যে ফিরিয়ে বলা; ভুল না ধরা",
+   "limits": "২ থেকে ৩ বছরের জন্য লেখা; তারিখ লেখা নেই"
+  },
+  {
+   "id": "rcn-small-steps",
+   "org": "Raising Children Network (Australia)",
+   "title": "Teaching skills to children with disability",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://raisingchildren.net.au/disability/school-play-work/learning-behaviour/teaching-skills-to-children-with-disability",
+   "supports": "কাজ ছোট ধাপে ভাগ করা, একবারে এক ধাপ, করে দেখানো, বারবার সুযোগ, প্রশংসা",
+   "limits": "অস্ট্রেলিয়ার মা-বাবার জন্য লেখা; কোন শিশুর কতটা কাজে লাগবে, তা বলে না"
+  },
+  {
+   "id": "bd-ndd-caregivers",
+   "org": "Tasnim A, et al. Cureus 2024; 16(9): e68640",
+   "title": "Quality of Life, Coping Strategies, and Psychosocial Support Status of Caregivers Having Children With Neurodevelopmental Disabilities: A Cross-Sectional Study From Bangladesh",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11451428/",
+   "doi": "10.7759/cureus.68640",
+   "supports": "শিশু বিকাশ কেন্দ্রে আসা ৯০৬ অভিভাবকের ৭৮.৮% মাঝারি চাপে; ৭৭.৬% স্বামী বা স্ত্রীর সাহায্য পান",
+   "limits": "২০১৯ সালে কেন্দ্রে আসা মানুষ; যারা আসতে পারেন না, তাঁদের কথা নেই"
   }
  ]
 }

@@ -44,6 +44,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
 | `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
 | `epilepsy` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `slow-learning` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

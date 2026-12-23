@@ -44,7 +44,7 @@
   "T41": {"state": "done", "in_app": ["caught-between"]},
   "T42": {"state": "building", "branch": "story/men-abuse", "name": "ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন"},
   "T43": {"state": "building", "branch": "`story/epilepsy`: code written, not run yet", "in_app": ["epilepsy"], "name": "মৃগী: খিঁচুনি জিনের আছর নয়"},
-  "T44": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "শিখতে দেরি, কথা দেরিতে ফোটে"},
+  "T44": {"state": "building", "branch": "`story/slow-learning`: code written, not run yet", "in_app": ["slow-learning"], "name": "শিখতে দেরি, কথা দেরিতে ফোটে"},
   "T45": {"state": "done", "in_app": ["breakup"]},
   "T46": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "যে মানুষটা সেবা করে"},
   "T47": {"state": "building", "branch": "a story/ branch, by the second builder of the gaps", "name": "ছবি দিয়ে ভয় দেখানো: অনলাইন ব্ল্যাকমেইল"},

@@ -118,7 +118,7 @@ export default {
         { text: 'না। শেখার গতি ধীর হওয়া মানসিক রোগ নয়।', ev: ['rcpsych-slow-learning'], ...doctor, cue: { view: 'talk' } },
         { text: 'সবার সমান হবে, এ কথা দিতে পারি না। তবে ও শিখবে, নিজের গতিতে।', ev: ['rcpsych-slow-learning'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কথার জন্য আছেন স্পিচ থেরাপিস্ট।', ev: ['aap-language-delay', 'nhs-learn-to-talk'], cue: { view: 'face' } },
-        { text: 'বড় সরকারি হাসপাতালে শিশু বিকাশ কেন্দ্র আছে কি না, জিজ্ঞেস করুন।', ev: ['ds-bikash'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'বড় সরকারি হাসপাতালে শিশু বিকাশ কেন্দ্র আছে কি না, জিজ্ঞেস করুন।', ev: ['ds-bikash'], cue: { view: 'door' } },
         { text: 'কোথায় যাবেন না জানলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'], cue: { view: 'door' } },
       ],
     },
