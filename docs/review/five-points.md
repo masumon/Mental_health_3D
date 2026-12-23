@@ -14,6 +14,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `control-at-home` | part | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
 | `low-mood` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
 
 ## Gaps
 

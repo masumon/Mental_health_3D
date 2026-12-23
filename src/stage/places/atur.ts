@@ -4,7 +4,7 @@ import type { PoseId } from '../poses';
 import { city } from './city';
 import { softDot } from './ghor';
 import { sky } from './outside';
-import type { PlaceMaker, Shot } from './types';
+import type { PlaceMaker } from './types';
 
 const X0 = -1.5, X1 = 2.05, Z0 = -1.42, Z1 = 2.5, H = 2.45, BED = 0.45;
 /** The window over the bed, the way out on the left, and what the room holds. */
@@ -22,26 +22,6 @@ const ARMS: Partial<Record<PoseId, readonly [P3, P3, P3]>> = {
   cradleStand: [[-0.215, 1.095, 0.195], [0.225, 1.175, 0.115], [-0.1, 1, 0.5]],
 };
 const COT: readonly [P3, P3, P3] = [[-0.98, BED + 0.09, -0.12], [-0.53, BED + 0.115, -0.2], [0, 1, 0.12]];
-
-const SHOTS: Record<string, Shot> = {
-  wide: { target: [0.18, 0.84, 0.05], tall: [0.02, 0.82, 0.05], dir: [-0.1, 0.2, 1], radius: 1.14, fov: 50 },
-  room: { target: [0.3, 0.8, -0.1], tall: [0.2, 0.78, -0.1], dir: [-0.42, 0.34, 1], radius: 1.32, fov: 52 },
-  face: { target: [0, 1.16, 0.08], dir: [-0.3, 0.02, 1], radius: 0.25, fov: 34 },
-  lap: { target: [0.02, 0.94, 0.14], dir: [-0.12, 0.2, 1], radius: 0.4, fov: 38 },
-  baby: { target: [0.08, 0.79, 0.2], dir: [0.05, 0.75, 1], radius: 0.23, fov: 36 },
-  three: { target: [0.02, 0.98, 0.1], tall: [-0.1, 0.98, 0.1], dir: [0.1, 0.14, 1], radius: 1.02, fov: 48 },
-  by: { target: [-0.74, 1.4, 0.36], dir: [0.62, 0.02, 1], radius: 0.32, fov: 36 },
-  pair: { target: [0.32, 0.98, 0.08], dir: [-0.08, 0.1, 1], radius: 0.6, fov: 42 },
-  near: { target: [0.64, 1.2, 0.06], dir: [-0.36, 0.02, 1], radius: 0.29, fov: 36 },
-  held: { target: [0.64, 0.98, 0.14], dir: [-0.2, 0.18, 1], radius: 0.42, fov: 40 },
-  alone: { target: [1.3, 0.72, -0.5], tall: [1.3, 0.72, -0.5], dir: [-0.5, 0.16, 1], radius: 0.7, fov: 44 },
-  bed: { target: [0.1, 0.62, -0.5], tall: [0.24, 0.62, -0.45], dir: [0.1, 0.62, 1], radius: 0.92, fov: 48 },
-  sleep: { target: [0.62, 0.58, -0.74], dir: [-0.16, 0.62, 1], radius: 0.34, fov: 38 },
-  lamp: { target: [1.3, 0.95, 0.42], dir: [-0.5, 0.16, 1], radius: 0.42, fov: 40 },
-  touch: { target: [0.2, 0.62, 0.02], tall: [0.2, 0.62, 0.02], dir: [0.04, 0.5, 1], radius: 1.2, fov: 50 },
-  mora: { target: [0.4, 0.82, 0.4], dir: [-0.4, 0.14, 1], radius: 0.74, fov: 44 },
-  washing: { target: [-0.7, 0.86, 0.2], dir: [0.3, 0.2, 1], radius: 0.8, fov: 46 },
-};
 
 /**
  * One rented room by the garment factories, twenty-one days after a birth: at three in the night, with a lamp that is
@@ -142,7 +122,25 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
     light: day
       ? { sun: '#ffe9c2', sunAt: [-1.7, 2.7, 2.5], sunPower: 3.3, sky: '#d3dfe2', ground: '#a08a74', fill: 1.35, air: 0.8 }
       : { sun: '#ffcf8f', sunAt: [0.4 + BEAM.x * 2.7, 0.7 + BEAM.y * 2.7, BEAM.z * 2.7], sunPower: 4.6, sky: '#7f93cf', ground: '#4a4560', fill: 1.75, air: 0.42 },
-    shots: SHOTS,
+    shots: {
+      wide: { target: [0.18, 0.84, 0.05], tall: [0.02, 0.82, 0.05], dir: [-0.1, 0.2, 1], radius: 1.14, fov: 50 },
+      room: { target: [0.3, 0.8, -0.1], tall: [0.2, 0.78, -0.1], dir: [-0.42, 0.34, 1], radius: 1.32, fov: 52 },
+      face: { target: [0, 1.16, 0.08], dir: [-0.3, 0.02, 1], radius: 0.25, fov: 34 },
+      lap: { target: [0.02, 0.94, 0.14], dir: [-0.12, 0.2, 1], radius: 0.4, fov: 38 },
+      baby: { target: [0.08, 0.79, 0.2], dir: [0.05, 0.75, 1], radius: 0.23, fov: 36 },
+      three: { target: [0.02, 0.98, 0.1], tall: [-0.1, 0.98, 0.1], dir: [0.1, 0.14, 1], radius: 1.02, fov: 48 },
+      by: { target: [-0.74, 1.4, 0.36], dir: [0.62, 0.02, 1], radius: 0.32, fov: 36 },
+      pair: { target: [0.32, 0.98, 0.08], dir: [-0.08, 0.1, 1], radius: 0.6, fov: 42 },
+      near: { target: [0.64, 1.2, 0.06], dir: [-0.36, 0.02, 1], radius: 0.29, fov: 36 },
+      held: { target: [0.64, 0.98, 0.14], dir: [-0.2, 0.18, 1], radius: 0.42, fov: 40 },
+      alone: { target: [1.3, 0.72, -0.5], tall: [1.3, 0.72, -0.5], dir: [-0.5, 0.16, 1], radius: 0.7, fov: 44 },
+      bed: { target: [0.1, 0.62, -0.5], tall: [0.24, 0.62, -0.45], dir: [0.1, 0.62, 1], radius: 0.92, fov: 48 },
+      sleep: { target: [0.62, 0.58, -0.74], dir: [-0.16, 0.62, 1], radius: 0.34, fov: 38 },
+      lamp: { target: [1.3, 0.95, 0.42], dir: [-0.5, 0.16, 1], radius: 0.42, fov: 40 },
+      touch: { target: [0.2, 0.62, 0.02], tall: [0.2, 0.62, 0.02], dir: [0.04, 0.5, 1], radius: 1.2, fov: 50 },
+      mora: { target: [0.4, 0.82, 0.4], dir: [-0.4, 0.14, 1], radius: 0.74, fov: 44 },
+      washing: { target: [-0.7, 0.86, 0.2], dir: [0.3, 0.2, 1], radius: 0.8, fov: 46 },
+    },
     marks: { ghum: [PILLOW[0], BED + 0.12, PILLOW[2]], khabar: [PLATE[0], PLATE[1] + 0.05, PLATE[2]], kaj: [PAIL[0], 0.3, PAIL[2]], kotha: [MORA[0], 0.42, MORA[2]], baby: [0.1, 0.84, 0.2], near: [0.64, 1.12, 0.1], lamp: [TABLE[0] - 0.05, 1.2, TABLE[2]] },
     update(t, dt, moving, stretch, s, still) {
       const to = (now: number, goal: number, rate: number) => (still ? goal : THREE.MathUtils.damp(now, goal, rate, dt)), dim = 1 - u.uDim.value;

@@ -53,3 +53,19 @@ When something passes, write the date, device and commit beside it. When it fail
 | 2026-12-23 | `control-at-home` (Salma) | types, unit tests, build | its browser suite `control-at-home`, sound, a phone; the law and safety lines by a lawyer and a women's support organisation |
 | 2026-12-23 | `low-mood` | types, unit tests, build | its browser suite `low-mood`, sound, a phone |
 | 2026-12-23 | `ocd` | types, unit tests, build | its browser suite `ocd`, sound, a phone; the lines on prayer and faith by a religious scholar |
+| 2026-12-23 | `postpartum` | read only: **types, tests, build and pictures were not run** (owner's wish) | everything: see "Look here first" below |
+
+### Look here first: `postpartum`
+
+New code that nobody has seen drawn. `npm run check`, then open `#/lesson/postpartum`, and look at these:
+
+| Look at | Where | If it is wrong |
+|---|---|---|
+| The baby lies in the arms, no hand goes through it, its face is up | `pp-body-2`, `pp-lamp-2` (Rafiq), `pp-onset-3` (standing) | `ARMS` in `src/stage/places/atur.ts` (feet, head, which way it faces) and `HOLDING` in `src/stage/poses.ts` |
+| At first the lamp holds only the baby; after four touches it holds the mother too | `pp-lamp`, the touch | `hole`, `BEAM` and `mask` in `atur.ts`. With low quality there are no shadows, and only the cone of light shows it |
+| Najma asleep under the quilt, her head on the pillow | `pp-lamp-3`, `pp-close-1` | `LIE`, `PILLOW` and `spread` in `atur.ts` |
+| Rafiq in the corner is not inside the wall or the table | `pp-father-1` | the `far` entry in `cast` |
+| The four things can be touched on an upright phone and are not under the panel | `pp-lamp` | the `touch` shot in `atur.ts` |
+| Faces are not lost in the dark | every night scene | `light` in `atur.ts`: `fill` first |
+
+`low-mood`: 19 of its pictures are in `public/fallback`; `npm run stills -- --missing` draws the rest, and all of `postpartum`.
