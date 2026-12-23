@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, engine, step, clean, ready }) => {
+export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   // The first visit: behind the counsellor's and the psychiatrist's door. Every scene is drawn, and what can be touched answers.
   const p = await lesson({ id: 'first-visit', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
