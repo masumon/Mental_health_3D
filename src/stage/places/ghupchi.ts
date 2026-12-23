@@ -16,7 +16,7 @@ const PHONE: P3 = [0.4, MAT + 0.085, 0.3];
 
 /** Where a tag is tied, counted from the top, when the wheel has turned by `a`. */
 const knot = (i: number, a: number) => { const q = Math.PI / 2 - (i / TAGS.length) * Math.PI * 2 - a; return [HUB[0] + Math.cos(q) * KNOT, HUB[1] + Math.sin(q) * KNOT] as const; };
-const HANG = 0.052;
+const HANG = 0.052, rest = (i: number): P3 => { const [x, y] = knot(i, 0); return [x, y - HANG, HUB[2] + 0.09]; };
 
 /**
  * One rented room high up in Dhaka, with everything a man of twenty-eight owns in it: at dusk, when nothing has been
@@ -190,11 +190,11 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
       pair: { target: [0.27, 0.64, 0.16], dir: [0.1, 0.12, 1], radius: 0.62, fov: 42 },
       near: { target: [0.52, 0.92, 0.08], dir: [-0.4, 0.02, 1], radius: 0.28, fov: 36 },
       sun: { target: [1.82, 0.82, 0.14], dir: [0.1, 0.12, 1], radius: 0.72, fov: 42 },
-      lit: { target: [1.78, 1.12, 0.36], dir: [0.6, 0.04, 1], radius: 0.28, fov: 36 },
+      lit: { target: [1.74, 1.12, 0.3], dir: [1, 0.05, 0.62], radius: 0.28, fov: 36 },
       out: { target: [3.0, 0.98, 0.5], dir: [1, 0.06, 0.55], radius: 0.78, fov: 46 },
       call: { target: [3.06, 1.14, 0.52], dir: [1, 0.02, 0.5], radius: 0.28, fov: 36 },
     },
-    marks: { ...Object.fromEntries(TAGS.map(([id], i) => { const [x, y] = knot(i, 0); return [`tag-${id}`, [x, y - HANG, HUB[2] + 0.09] as P3]; })), phone: [PHONE[0], PHONE[1], PHONE[2] + 0.03], plates: [-0.42, 0.06, 0.92], cycle: [1.7, 0.75, 0.05], door: [X1, 1.1, dzm], near: [0.52, 0.72, 0.2] },
+    marks: { 'tag-ghum': rest(0), 'tag-shorir': rest(1), 'tag-smriti': rest(2), 'tag-chap': rest(3), 'tag-eka': rest(4), phone: [PHONE[0], PHONE[1], PHONE[2] + 0.03], plates: [-0.42, 0.06, 0.92], cycle: [1.7, 0.75, 0.05], door: [X1, 1.1, dzm], near: [0.52, 0.72, 0.2] },
     update(t, dt, moving, stretch, s, still) {
       const to = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt)), dim = 1 - u.uDim.value;
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;

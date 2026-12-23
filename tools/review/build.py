@@ -27,6 +27,7 @@ WHO = {
     'tension': {'near': 'শিউলি', 'by': 'করিম', 'hero': 'রহিমা', 'doctor': 'ডাক্তার', 'guard': 'পাহারাদার'},
     'unreality': {'hero': 'নাবিলা', 'near': 'তিথি', 'friend': 'শিউলি', 'doctor': 'ডাক্তার'},
     'nightmares': {'hero': 'তুলি', 'near': 'মিতু', 'by': 'খালা', 'doctor': 'ডাক্তার'},
+    'low-mood': {'hero': 'জমিলা বা ইমরান', 'near': 'পাশের মানুষ', 'by': 'শাশুড়ি', 'seller': 'চায়ের দোকানদার', 'doctor': 'ডাক্তার'},
     'sleep-paralysis': {'hero': 'সোহেল', 'near': 'ময়না', 'by': 'দাদি', 'doctor': 'ডাক্তার'},
 }
 used: set[str] = set()
@@ -157,6 +158,7 @@ lesson('tension')
 lesson('unreality')
 lesson('sleep-paralysis')
 lesson('nightmares')
+lesson('low-mood')
 
 # ---------- shared pages
 doc.add_page_break(); doc.add_heading('সব পাঠের সঙ্গে থাকা পাতা', 1)

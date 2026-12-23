@@ -8,7 +8,7 @@ import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
 const only = process.argv.slice(2);
 const vite = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 const { resolveState } = await vite.ssrLoadModule('/src/lesson/resolve.ts');
-const names = ['panic-attack', 'panic-inside', 'tension', 'unreality', 'sleep-paralysis', 'nightmares'];
+const names = ['panic-attack', 'panic-inside', 'tension', 'unreality', 'sleep-paralysis', 'nightmares', 'low-mood'];
 const lessons = await Promise.all(names.map(async (n) => JSON.parse(await readFile(join(root, `src/content/lessons/${n}.json`), 'utf8'))));
 await vite.close();
 
