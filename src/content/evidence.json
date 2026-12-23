@@ -5932,6 +5932,156 @@
    "url": "https://www.who.int/docs/default-source/mental-health/special-initiative/who-special-initiative-country-report---bangladesh---2020.pdf",
    "supports": "দেশে ৫৬টি সরকারি হাসপাতালে মানসিক রোগের বহির্বিভাগ; চিকিৎসা দরকার এমন প্রাপ্তবয়স্কদের ৯২ শতাংশের মতো চিকিৎসা পান না; লজ্জা, যাতায়াতের খরচ ও \"ভূতের আছর\" ভাবা বড় বাধা; অনেকে আগে ওঝা-কবিরাজের কাছে যান",
    "limits": "২০২০ সালের হিসাব; কোন ৫৬টি হাসপাতাল, তার তালিকা এখানে নেই"
+  },
+  {
+   "id": "nhs-mood-swings-empty",
+   "org": "NHS",
+   "title": "Symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/symptoms/",
+   "supports": "অল্প সময়ে মেজাজের বড় ওঠানামা, দীর্ঘদিনের ফাঁকা লাগা, দরকারের সময় সবাই ছেড়ে যাবে এই ভয় ও তার থেকে রাগ, মানুষকে হয় পুরো ভালো নয় পুরো খারাপ মনে হওয়া",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; গল্প সেই রোগের নাম বলে না, আর এমন হওয়া মানেই সেই রোগ নয়; যুক্তরাজ্যের পাঠকের জন্য"
+  },
+  {
+   "id": "nhs-mood-causes",
+   "org": "NHS",
+   "title": "Causes",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/causes/",
+   "supports": "একটা কারণ নেই, কয়েকটা জিনিস মিলে হয়: জন্মগত ঝোঁক, পরিবার, ছোটবেলার লম্বা ভয় বা কষ্ট",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; পাতার মস্তিষ্কের রাসায়নিকের কথাটা অনুমান হিসেবে লেখা, তাই গল্পে নেওয়া হয়নি; ছোটবেলার নির্যাতনের কথা পাতায় আছে, গল্পে বিস্তারিত নেই"
+  },
+  {
+   "id": "camhs-regulation",
+   "org": "Manchester University NHS Foundation Trust, CAMHS",
+   "title": "Emotional regulation",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mft.nhs.uk/camhs/advice/emotional-regulation",
+   "supports": "কারও অনুভূতি কয়েক সেকেন্ডে শূন্য থেকে একশোতে ওঠে; অনুভূতির নাম দেওয়া, ঘটনা মিলিয়ে দেখা, তাগিদটা চিনে ধীর শ্বাসে পার হতে দেওয়া, উল্টো কাজ করা, পরে ফিরে দেখা",
+   "limits": "যুক্তরাজ্যের কিশোর সেবার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "mind-managing-anger",
+   "org": "Mind",
+   "title": "Managing anger",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/managing-anger/",
+   "supports": "সাড়া দিতে একটু দেরি করা, ধীরে শ্বাস, সরে যাওয়া, ফোন বা কম্পিউটার থেকে ওঠা, সামলে নিয়ে আবার কথায় ফেরা",
+   "limits": "যুক্তরাজ্যের একটি দাতব্য সংস্থার সাধারণ পরামর্শ"
+  },
+  {
+   "id": "mind-friends-limits",
+   "org": "Mind",
+   "title": "For friends and family",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/borderline-personality-disorder-bpd/for-friends-and-family/",
+   "supports": "গরম মুহূর্তে তর্ক না করা, একটু সরে গিয়ে ফেরা, শান্ত সময়ে পরিষ্কার সীমা ঠিক করা, কী হলে শুরু হয় তা চেনা, নিজের যত্ন নেওয়া",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা, নাম গল্পে নেই; পরামর্শ, পরীক্ষা করা ফল নয়"
+  },
+  {
+   "id": "burklund-2014",
+   "org": "Burklund LJ, Creswell JD, Irwin MR, Lieberman MD. Frontiers in Psychology 2014;5:221",
+   "title": "The common and distinct neural bases of affect labeling and reappraisal in healthy adults",
+   "year": "2014",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970015/",
+   "supports": "নিজের অনুভূতির নাম বললে কষ্ট কিছুটা কমেছে, অ্যামিগডালার সাড়া কমেছে, সামনের অংশ বেশি জেগেছে",
+   "limits": "মাত্র ৩৯ জন সুস্থ মানুষ, বয়স ৫৫ থেকে ৭৫, বেশির ভাগ নারী; ছবি দেখে মাপা, সত্যিকারের ঝগড়ায় নয়"
+  },
+  {
+   "id": "miller-2020-empty",
+   "org": "Miller CE, Townsend ML, Day NJS, Grenyer BFS. PLoS ONE 2020;15(7):e0233970",
+   "title": "Measuring the shadows: A systematic review of chronic emptiness …",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329066/",
+   "supports": "৯৯টি গবেষণা মিলিয়ে: ফাঁকা লাগা মানে নিজের থেকে ও অন্যদের থেকে বিচ্ছিন্ন বোধ; বোঝা ও মাপা কঠিন, গবেষণা কম",
+   "limits": "একটি নির্দিষ্ট রোগের মানুষদের নিয়ে; সবার বেলায় খাটে কি না জানা নেই"
+  },
+  {
+   "id": "nice-talk-team",
+   "org": "NICE, UK",
+   "title": "What treatment should I be offered?",
+   "year": "2009",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/cg78/ifp/chapter/What-treatment-should-I-be-offered-for-borderline-personality-disorder",
+   "supports": "কথা বলে চিকিৎসা, একটি দলের সঙ্গে; সাধারণত এক বছর বা বেশি সময় লাগতে পারে",
+   "limits": "একটি নির্দিষ্ট রোগের নির্দেশিকা; বাংলাদেশে এমন সেবা কোথায় আছে, আলাদা করে দেখা বাকি"
+  },
+  {
+   "id": "nhs-thyroid-over",
+   "org": "NHS",
+   "title": "Overactive thyroid (hyperthyroidism): Symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/",
+   "supports": "থাইরয়েড বেশি চললে অস্থিরতা, খিটখিটে মেজাজ, মেজাজের ওঠানামা, ঘুমের কষ্ট, বুক ধড়ফড়; রক্ত পরীক্ষায় বোঝা যায়",
+   "limits": "অনেকের এসব লক্ষণ থাইরয়েড ছাড়াও হয়"
+  },
+  {
+   "id": "healthdirect-divorce",
+   "org": "Healthdirect Australia",
+   "title": "Coping with divorce or breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.healthdirect.gov.au/coping-with-divorce-or-breakup",
+   "supports": "শরীর ও মনে জোরালো সাড়া স্বাভাবিক, ঘুমের কষ্টও; যা হাতে আছে তা দিয়ে শুরু, সাহায্য চাওয়া, যোগাযোগ রাখা, চেপে না রাখা, সময় লাগে; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার; সন্তানকে বলা যে তার দোষ নয়, সে সব সময় ভালোবাসার, দিক বাছতে না বলা",
+   "limits": "অস্ট্রেলিয়ার সরকারি স্বাস্থ্যসেবার সাধারণ পরামর্শ, গবেষণাপত্র নয়; আইন ও পরিবারের গড়ন বাংলাদেশের মতো নয়"
+  },
+  {
+   "id": "better-health-children",
+   "org": "Better Health Channel, Victoria State Government",
+   "title": "Family breakups - supporting children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/family-breakups-supporting-children",
+   "supports": "তাদের দোষ নয়, দুজনেই ভালোবাসেন, এ কথা বারবার বলা; সন্তানকে দিয়ে অন্যজনের খোঁজ নেওয়া নয়, বড়দের রাগে না টানা; নিয়মিত রুটিন; কষ্টের চিহ্ন দুঃস্বপ্ন, জেদ, স্কুলে সমস্যা, খাওয়া, মাথাব্যথা, বিছানা ভেজানো",
+   "limits": "অস্ট্রেলিয়ার একটি রাজ্যের সরকারি পাতা, গবেষণাপত্র নয়; ঘরে নির্যাতন থাকলে দুই বাড়ির নিয়ম আলাদা করে ভাবতে হয়"
+  },
+  {
+   "id": "sbarra-2015",
+   "org": "Sbarra DA. Psychosomatic Medicine 2015;77(3):227-236",
+   "title": "Divorce and Health: Current Trends and Future Directions",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4397145/",
+   "supports": "গড়ে স্বাস্থ্যের ঝুঁকির সঙ্গে সম্পর্ক আছে, তবু বেশির ভাগ মানুষ সামলে ওঠেন; ১০ থেকে ১৫ শতাংশের বড় কষ্ট থাকে; দশ সপ্তাহের পরও ঘুমের সমস্যা থাকলে সেটা গুরুত্বপূর্ণ",
+   "limits": "বেশির ভাগ গবেষণা পশ্চিমা দেশের; তালাকই কারণ কি না প্রমাণিত নয়"
+  },
+  {
+   "id": "oliffe-2022",
+   "org": "Oliffe JL, Kelly MT, Gonzalez Montaner G, et al. Qualitative Health Research 2022;32(10):1464-1476",
+   "title": "Mapping Men’s Mental Health Help-Seeking After an Intimate Partner Relationship Break-Up",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9411703/",
+   "supports": "পুরুষেরা বাইরে কষ্ট লুকাতে পারেন, কারও কারও বিচারের ভয় ছিল; ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন",
+   "limits": "মাত্র ৪৭ জন, কানাডা ও অস্ট্রেলিয়ার; সাক্ষাৎকার, কত জনের এমন হয় তা মাপে না"
+  },
+  {
+   "id": "nahar-2020",
+   "org": "Nahar JS, Algin S, Sajib MWH, Ahmed S, Arafat SMY. International Journal of Social Psychiatry 2020;66(5):485-488",
+   "title": "Depressive and anxiety disorders among single mothers in Dhaka",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://journals.sagepub.com/doi/10.1177/0020764020920671",
+   "supports": "২০১৬ থেকে ১৭ সালে ঢাকার ১৫৬ জন একা মায়ের ৪৮.৮ শতাংশের বিষণ্নতা বা দুশ্চিন্তার রোগ পাওয়া গেছে",
+   "limits": "শুধু সারাংশ পড়া হয়েছে; বেছে নেওয়া নমুনা, কত জন তালাকপ্রাপ্ত তা বলা নেই; কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "daily-star-single-mothers",
+   "org": "The Daily Star, Bangladesh",
+   "title": "The hidden struggles of single mothers in Dhaka",
+   "year": "2025",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/opinion/views/news/the-hidden-struggles-single-mothers-dhaka-3972751",
+   "supports": "ঢাকার ৯ জন একা মায়ের কথায় আত্মীয়দের প্রশ্ন, আর প্রতিবেশীদের নিজের সন্তানকে মিশতে না দেওয়া",
+   "limits": "মতামত লেখা, মাত্র ৯ জন মধ্যবিত্ত মা; সবার কথা নয়"
   }
  ]
 }

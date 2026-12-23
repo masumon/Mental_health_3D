@@ -79,6 +79,8 @@ import { pukur } from './pukur';
 import { khela, kotha } from './kotha';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
+import { jhor } from './jhor';
+import { adha } from './adha';
 
 /** Every place and what builds it. A new place is one import line, one line here, one in ids.ts and one in sound.ts. */
 export const PLACES: Record<PlaceId, PlaceMaker> = {
@@ -162,4 +164,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   biye,
   janala,
   matirghor,
+  jhor,
+  adha,
 };

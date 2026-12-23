@@ -32,6 +32,8 @@ const OWN = new Set([
   'cloud',
   'ember',
   'bell',
+  'hollow',
+  'wet',
   'sounds',
   'whisper',
   'shut',

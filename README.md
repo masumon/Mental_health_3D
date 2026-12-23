@@ -86,6 +86,8 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Things to practise by yourself, 11 scenes | `#/lesson/practice` | written, not run yet, REVIEW REQUIRED |
 | What each person can do, and what mockery does, 11 scenes | `#/lesson/who-helps` | written, not run yet, REVIEW REQUIRED |
 | How getting better really goes, 10 scenes | `#/lesson/recovery` | written, not run yet, REVIEW REQUIRED |
+| Feelings that arrive at full strength, then emptiness: the nor'wester in Sabbir's yard, 10 scenes | `#/lesson/storm-inside` | written, not run yet, REVIEW REQUIRED |
+| After divorce or separation: Mousumi's room with half its things gone, 11 scenes | `#/lesson/after-divorce` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Practice for good days: letting muscles go, time for worry, before sleep, one small task | `#/practice` | written, not run yet, REVIEW REQUIRED |

@@ -52,10 +52,10 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T40](T40.md) | খাওয়া আর শরীর নিয়ে কষ্ট | 8 | done |
 | [T47](T47.md) | অনলাইনে ছবি দিয়ে ভয় দেখানো | 4 | done |
 | [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | done |
+| [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
+| [T50](T50.md) | তালাক বা আলাদা হওয়ার পর | 4 | done |
 | T46 | যে মানুষটা সেবা করে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T48 | আবেগের ঝড়: হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T50 | তালাক বা আলাদা হওয়ার পর | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T51 | তোতলানো ও চুপ হয়ে যাওয়া শিশু | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 

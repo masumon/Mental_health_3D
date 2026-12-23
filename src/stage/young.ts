@@ -38,4 +38,6 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   yusuf: { from: 'sohel', look: { young: { size: 0.79, head: 1.18, slim: 0.83 }, tint: { cloth: '#fffbe8' } } },
   // Grown, but not built yet: the teacher who walks the row at night.
   hujur: { from: 'imam', look: { tint: { cloth: '#dfeaf4' } } },
+  // Eight, a girl whose parents now live in two houses.
+  titli: { from: 'tuli', look: { young: { size: 0.76, head: 1.2, slim: 0.85 }, tint: { cloth: '#a9d8ff', scarf: '#dff0ff' } } },
 };
