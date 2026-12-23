@@ -49,7 +49,9 @@ export default {
         { text: 'আমি মরে যাচ্ছি।', ev: ['ohst-2018', 'nhs-wales-panic'], ...inner, cue: { stage: { thoughts: ['মরে যাচ্ছি'] } } },
         { text: 'দম বন্ধ হয়ে যাচ্ছে।', ev: ['nhs-anxiety-fear-panic', 'baker-2022'], ...inner, cue: { stage: { thoughts: ['মরে যাচ্ছি', 'দম বন্ধ'], stretch: 0.5 } } },
         { text: 'এখান থেকে পালাতে হবে।', ev: ['baker-2022', 'mindwell-helper'], ...inner, cue: { view: 'door', narrow: 0.4, stage: { poses: { hero: 'flee' }, thoughts: [], stretch: 1, mood: 0.7, glow: ['door'] } } },
-        { text: 'মা, আমাকে বাঁচাও।', ev: ['hewitt-2021'], ...inner, cue: { view: 'back', stage: { poses: { hero: 'storm' }, glow: [] } } },
+        { id: 'in-thoughts-3b', text: 'আমার মাথাটা কি খারাপ হয়ে যাচ্ছে?', ev: ['cntw-panic-2020'], ...inner, cue: { view: 'face', stage: { poses: { hero: 'storm' }, thoughts: ['মাথা খারাপ?'], stretch: 0.9, glow: [] } } },
+        { text: 'মা, আমাকে বাঁচাও।', ev: ['hewitt-2021'], ...inner, cue: { view: 'back', stage: { poses: { hero: 'storm' }, thoughts: [], glow: [] } } },
+        { id: 'in-thoughts-4b', text: 'প্যানিকে মাথা খারাপ হয় না। শুধু ভয়টা তা-ই বলে।', ev: ['cntw-panic-2020'], cue: { view: 'face', stage: { stretch: 0.6, mood: 0.5 } } },
         { text: 'বুকের ধড়ফড় ভয় বাড়ায়। সেই ভয় আবার ধড়ফড় বাড়ায়।', ev: ['khalsa-2018', 'ohst-2018'], cue: { ...into('person', through), paths: ['body-to-brain', 'sympathetic'], narrow: 0.1 } },
         { text: 'আগেও তো এমন হয়েছিল। চলে গিয়েছিল।', ev: ['hewitt-2021'], ...inner, cue: { ...back('face', { mood: 0.3, stretch: 0.35, glow: ['lamp'], thoughts: ['চলে গিয়েছিল'] }), physiology: rising, ease: 8 } },
       ],
@@ -124,6 +126,7 @@ export default {
         { text: 'দোয়া করেন খালা। আজ ডাক্তারও দেখাব।', ev: [], voice: 'other', who: 'hero' },
         { text: 'দোয়া চলুক, চিকিৎসাও চলুক। একটার জন্য আরেকটা থামাতে হয় না।', ev: [], cue: { view: 'tea' } },
         { text: 'আমারও হয়েছিল। বাসে।', ev: [], voice: 'other', who: 'beside', cue: { view: 'trio', stage: { poses: { hero: 'toRight', beside: 'tellLeft' } } } },
+        { id: 'in-belief-6', text: 'প্যানিক অনেকেরই হয়। অনেকে লজ্জায় বলেন না।', ev: ['cntw-panic-2020', 'baker-2022'], cue: { view: 'wide' } },
       ],
     },
     {
@@ -185,6 +188,5 @@ export default {
   publishStatus: 'PROTOTYPE',
   revisions: [
     { version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া, লেখা বেশি ছিল।' },
-    { version: '0.2.0', date: '2026-12-23', note: 'রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' },
-  ],
+    { version: '0.2.0', date: '2026-12-23', note: 'রাকিবের গল্প হিসেবে নতুন করে সাজানো। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

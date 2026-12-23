@@ -16,6 +16,8 @@ export const STEP = 4.1;
 export interface FigureLook {
   /** Colour multipliers per part, so one figure can be several people. */
   tint?: Partial<Record<'cloth' | 'pants' | 'scarf' | 'hair' | 'skin', string>>;
+  /** Someone younger than the figure they borrow: the whole person smaller, the head less so, the trunk and arms slimmer. */
+  young?: { size: number; head: number; slim: number };
 }
 export interface FigureDrive { breath: number; tremor: number; time: number; still: boolean; }
 
@@ -49,6 +51,7 @@ export class Figure {
   fade = 0;
   fadeNow = 0;
   private readonly unit: number;
+  private readonly young: NonNullable<FigureLook['young']>;
   private readonly seed: number;
   /** 0..1: colour drained from the person, for days when the world looks unreal. */
   drain = 0;
@@ -65,6 +68,7 @@ export class Figure {
     const scene = cloneRig(gltf.scene) as THREE.Group;
     this.body = scene;
     this.seed = seed;
+    this.young = look.young ?? { size: 1, head: 1, slim: 1 };
     this.now = structuredClone(POSES[pose]);
     this.goal = POSES[pose];
     scene.traverse((o) => {
@@ -102,6 +106,10 @@ export class Figure {
       return o;
     };
     this.held = { phone: lay([0.145, 0.009, 0.07], '#20282c', 0.75, 0.024, 0), pen: lay([0.15, 0.008, 0.008], '#3a5f9a', 0.72, 0.03, -0.9), torch: lay([0.19, 0.036, 0.036], '#a9b0ae', 0.85, 0.03, 0) };
+    // Set last, so that every length above is that of the grown figure. The head gives back what the slimmer chest would take from it.
+    const { size, head, slim } = this.young;
+    this.bones.get('head')!.scale.set(head / slim, head, head / slim);
+    this.root.scale.setScalar(size);
     this.root.add(scene);
   }
 
@@ -125,11 +133,11 @@ export class Figure {
     return ends;
   }
 
-  /** Eye height and forward offset for a pose, in the figure's own space. */
+  /** Eye height and forward offset for a pose, in metres from the figure's own feet. */
   eyeAt(): THREE.Vector3 {
     this.root.updateMatrixWorld(true);
     const a = this.bones.get('eyeL')!.getWorldPosition(new THREE.Vector3());
-    return this.root.worldToLocal(a.add(this.bones.get('eyeR')!.getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5));
+    return this.root.worldToLocal(a.add(this.bones.get('eyeR')!.getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5)).multiplyScalar(this.young.size);
   }
 
   setPose(id: PoseId, instant: boolean) {
@@ -236,6 +244,9 @@ export class Figure {
     const roll = p.roll * RAD * (1 - this.straight);
     this.body.rotation.set(-Math.PI / 2 * p.lie, roll * p.lie, 0, 'XYZ');
     this.body.position.y = p.lie * u * (0.105 + 0.085 * Math.abs(Math.sin(roll)));
+    // Chairs are made for grown people: someone small sits as high as they do, and their feet reach the floor only if the legs are long enough.
+    const sat = (1 - THREE.MathUtils.smoothstep(p.hip[1], 0.5, 0.8)) * (1 - p.lie), raise = sat * 0.47 * u * (1 / this.young.size - 1), reach = raise * THREE.MathUtils.smoothstep(this.young.size, 0.8, 0.92);
+    this.body.position.y += raise;
     const shake = still ? 0 : d.tremor;
     const free = 1 - this.straight, m = this.stareMix;
     const lean = (p.lean + wob(0.5, 0.5)) * free, turn = (p.turn + wob(0.37, 0.6)) * free;
@@ -243,7 +254,7 @@ export class Figure {
     this.place('belly', q(lean * 0.55, turn * 0.45, p.tilt * 0.5 * free + shift * 0.6 * upright));
     const chest = q(lean - d.breath * 1.3 * free, turn, p.tilt * free + shift * 1.5 * upright);
     this.place('chest', chest);
-    this.bones.get('chest')!.scale.set(1 + 0.012 * d.breath, 1, 1 + 0.03 * d.breath);
+    this.bones.get('chest')!.scale.set(this.young.slim * (1 + 0.012 * d.breath), 1, this.young.slim * (1 + 0.03 * d.breath));
     // Words are carried by small nods and by the hands.
     const said = this.talk && !still ? 0.5 + 0.5 * settle(t * 0.9 + this.seed) : 0;
     const gaze = still ? [0, 0] as const : glance(t + this.seed * 13);
@@ -253,7 +264,6 @@ export class Figure {
     this.place('head', q(nod, look, p.headTilt * free + wob(0.27, 0.8) - shift * 0.9 * upright));
     const calm = 1 - 0.65 * m;
     for (const s of SIDES) this.place(`eye${s}`, this.world.get('head')!.clone().multiply(q(-(p.eyes[1] * (1 - m) + gaze[1] * calm), p.eyes[0] * (1 - m) + gaze[0] * calm, 0)));
-    const sat = (1 - THREE.MathUtils.smoothstep(p.hip[1], 0.5, 0.8)) * (1 - p.lie);
     const up = p.shoulders * u + d.breath * 0.004;
     for (const s of SIDES) {
       const side = s === 'L' ? 1 : -1;
@@ -270,7 +280,7 @@ export class Figure {
       this.hand(s, v(arm.aim).normalize(), v(arm.palm).normalize(), p[`curl${s}`], t, still);
       const foot = p[`foot${s}`];
       const ankle = v(foot).multiplyScalar(u);
-      ankle.y += this.rest.get(`foot${s}`)!.y + 0.055 * lift; ankle.z += 0.14 * go;
+      ankle.y += this.rest.get(`foot${s}`)!.y + 0.055 * lift - reach; ankle.z += 0.14 * go;
       this.limb(`thigh${s}`, `shin${s}`, `foot${s}`, ankle, new THREE.Vector3(side * 0.12, 0.4, 1));
       // The sole stays flat; toes point a little outwards.
       this.place(`foot${s}`, q(38 * p.lie, side * 6 - Math.atan2(this.ends[`toe${s}`]!.x - this.rest.get(`foot${s}`)!.x, this.ends[`toe${s}`]!.z - this.rest.get(`foot${s}`)!.z) / RAD + side * 6, 0));

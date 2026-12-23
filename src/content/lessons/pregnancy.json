@@ -1,0 +1,2309 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "pregnancy",
+ "version": "0.1.0",
+ "title": "গর্ভাবস্থা",
+ "subtitle": "নাজমার ঘর",
+ "audience": "যিনি মা হতে চলেছেন, আর যাঁরা তাঁর স্বামী, শাশুড়ি, মা, বোন",
+ "ages": [
+  "teen",
+  "adult"
+ ],
+ "contentNote": "গর্ভাবস্থার ভয় আর জরুরি লক্ষণের কথা আছে। প্রসব বা রক্ত দেখানো হয় না। নাজমা ও সেলিম বানানো চরিত্র।",
+ "objectives": [
+  "গর্ভাবস্থায় মন কেন দোলে",
+  "আগে থেকে কী কী ঠিক রাখবেন",
+  "কোন লক্ষণে তখনই হাসপাতাল"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না। জরুরি লক্ষণের তালিকা একজন প্রসূতি চিকিৎসক এখনো মেলাননি।",
+ "scenes": [
+  {
+   "id": "pr-onset",
+   "title": "টিনের চালে বৃষ্টি",
+   "beat": "onset",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "hero",
+      "near"
+     ],
+     "stretch": 0
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-onset-1",
+     "text": "রাত দুইটা। টিনের চালে বৃষ্টি।",
+     "start": 0,
+     "end": 3.7,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-onset-2",
+     "text": "নাজমা পাশ ফিরে শুয়ে আছে। ঘুম আসে না।",
+     "start": 3.7,
+     "end": 8.2,
+     "evidence": [],
+     "cue": {
+      "view": "lying"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-onset-3",
+     "text": "তার প্রথম সন্তান আসছে।",
+     "start": 8.2,
+     "end": 11.3,
+     "evidence": [],
+     "cue": {
+      "view": "cheek"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-onset-4",
+     "text": "সে উঠে বসে। হাতটা পেটের ওপর।",
+     "start": 11.3,
+     "end": 14.9,
+     "evidence": [],
+     "cue": {
+      "view": "seat",
+      "stage": {
+       "away": [
+        "lying",
+        "near"
+       ],
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-onset-5",
+     "text": "চালে একটা ফুটো। টুপ করে এক ফোঁটা পানি পড়ে।",
+     "start": 14.9,
+     "end": 19.9,
+     "evidence": [],
+     "cue": {
+      "view": "leak",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 19.9
+  },
+  {
+   "id": "pr-body",
+   "title": "শরীরে নতুন মানুষ",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "seat",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "lying",
+      "near"
+     ],
+     "poses": {
+      "hero": "tired"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-body-1",
+     "text": "বমি ভাব। সারা দিন ক্লান্তি।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [
+      "nhs-preg-tired",
+      "nhs-preg-vomit"
+     ],
+     "audio": null
+    },
+    {
+     "id": "pr-body-2",
+     "text": "রাতে ঘুম ভাঙে। অদ্ভুত স্বপ্নও আসে।",
+     "start": 3.6,
+     "end": 7.8,
+     "evidence": [
+      "nhs-preg-tired"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-body-3",
+     "text": "চলুন, আলতো করে ভেতরে যাই।",
+     "start": 7.8,
+     "end": 11.2,
+     "evidence": [],
+     "cue": {
+      "view": "belly",
+      "ease": 6,
+      "stage": {
+       "inside": 1,
+       "glow": [
+        "belly"
+       ],
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-body-4",
+     "text": "ছোট্ট একটা হৃদয়। মায়ের হৃদয়ের চেয়ে দ্রুত চলে।",
+     "start": 11.2,
+     "end": 16.8,
+     "evidence": [
+      "leeds-fetal-heart"
+     ],
+     "audio": null
+    },
+    {
+     "id": "pr-body-5",
+     "text": "চব্বিশ সপ্তাহের কাছাকাছি সে মায়ের বুকের শব্দ শুনতে পায়।",
+     "start": 16.8,
+     "end": 23.1,
+     "evidence": [
+      "nhsinform-weeks"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": [
+        "belly"
+       ]
+      },
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-body-6",
+     "text": "পানিও পেটে না থাকলে, বা মাথা ঘুরে পড়ার মতো হলে আজই ডাক্তার।",
+     "start": 23.1,
+     "end": 29.7,
+     "evidence": [
+      "nhs-preg-vomit"
+     ],
+     "cue": {
+      "view": "seat",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "glow": [],
+       "poses": {
+        "hero": "tired"
+       }
+      },
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার শরীর এখন কী বলছে?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "cue": {
+     "view": "seat",
+     "stage": {
+      "poses": {
+       "hero": "belly"
+      }
+     }
+    },
+    "options": [
+     {
+      "text": "বমি লাগে",
+      "cue": {
+       "view": "seat",
+       "stage": {
+        "poses": {
+         "hero": "tired"
+        }
+       }
+      },
+      "reply": "অনেকেরই লাগে। বেশির ভাগের ১৬ থেকে ২০ সপ্তাহে কমে।",
+      "evidence": [
+       "nhs-preg-vomit"
+      ]
+     },
+     {
+      "text": "ঘুম হয় না",
+      "cue": {
+       "view": "face"
+      },
+      "reply": "পাশ ফিরে শোয়া সবচেয়ে নিরাপদ। পেটের নিচে একটা বালিশ দিয়ে দেখুন।",
+      "evidence": [
+       "nhs-preg-tired"
+      ]
+     },
+     {
+      "text": "কান্না পায়",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "mood": 0.15
+       }
+      },
+      "reply": "শরীর বদলালে মনও দোলে। রোজ এমন হলে ডাক্তারকে বলুন।",
+      "evidence": [
+       "nhs-preg-tired",
+       "nhs-preg-mind"
+      ]
+     },
+     {
+      "text": "তেমন কিছু না",
+      "cue": {
+       "view": "belly"
+      },
+      "reply": "সবার এক রকম হয় না। সেটাও ঠিক আছে।",
+      "evidence": [
+       "nhs-preg-tired"
+      ]
+     }
+    ]
+   },
+   "duration": 29.7
+  },
+  {
+   "id": "pr-drops",
+   "title": "একটা একটা ফোঁটা",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "leak",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "lying",
+      "near"
+     ],
+     "poses": {
+      "hero": "belly"
+     },
+     "stretch": 0,
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-drops-1",
+     "text": "বাচ্চা ঠিক আছে তো?",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "stretch": 0.34,
+       "thoughts": [
+        "ঠিক আছে তো?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "pr-drops-2",
+     "text": "প্রসবের দিন কী হবে?",
+     "start": 3,
+     "end": 6,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0.67,
+       "thoughts": [
+        "ঠিক আছে তো?",
+        "কী হবে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "pr-drops-3",
+     "text": "মেয়ে হলে সবাই কী বলবে?",
+     "start": 6,
+     "end": 9.2,
+     "evidence": [],
+     "cue": {
+      "view": "leak",
+      "stage": {
+       "stretch": 1,
+       "mood": 0.25,
+       "thoughts": [
+        "ঠিক আছে তো?",
+        "কী হবে?",
+        "কী বলবে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "pr-drops-4",
+     "text": "এক ফোঁটায় বাটি ভরে না। অনেক ফোঁটায় ভরে।",
+     "start": 9.2,
+     "end": 14,
+     "evidence": [],
+     "cue": {
+      "view": "pot",
+      "ease": 5,
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-drops-5",
+     "text": "গর্ভাবস্থায় এমন ভয় অনেক মায়ের মনে আসে।",
+     "start": 14,
+     "end": 18.8,
+     "evidence": [
+      "nhs-preg-mind",
+      "nasreen-2011"
+     ],
+     "cue": {
+      "view": "seat"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-drops-6",
+     "text": "ভয় পাওয়া মানে খারাপ মা হওয়া নয়।",
+     "start": 18.8,
+     "end": 23.1,
+     "evidence": [
+      "nhs-preg-mind"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.05
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.1
+  },
+  {
+   "id": "pr-brain",
+   "title": "মন কেন দোলে",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "belly",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 84,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "lying",
+      "near"
+     ],
+     "poses": {
+      "hero": "belly"
+     },
+     "stretch": 1,
+     "inside": 1,
+     "glow": [
+      "belly"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-brain-1",
+     "text": "গর্ভফুল থেকে হরমোন আসে। নাম ইস্ট্রোজেন আর প্রোজেস্টেরন।",
+     "start": 0,
+     "end": 6.1,
+     "evidence": [
+      "oregon-pregnancy"
+     ],
+     "audio": null
+    },
+    {
+     "id": "pr-brain-2",
+     "text": "মস্তিষ্কের নিচের ছোট্ট এই গ্রন্থিও বড় হয়। হরমোন বাড়ায়।",
+     "start": 6.1,
+     "end": 12.5,
+     "evidence": [
+      "oregon-pregnancy"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "cut": 0.7,
+      "highlight": [
+       "pituitary"
+      ],
+      "labels": [
+       "pituitary"
+      ],
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-brain-3",
+     "text": "শরীরে রক্ত বাড়ে। মায়ের হৃদয়ও একটু জোরে চলে।",
+     "start": 12.5,
+     "end": 17.8,
+     "evidence": [
+      "oregon-pregnancy"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": [
+        "belly"
+       ]
+      },
+      "cut": 0,
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-brain-4",
+     "text": "হরমোনের এই বদলে ক্লান্তি আসে, বমি লাগে, অল্পতেই কান্না পায়।",
+     "start": 17.8,
+     "end": 24.4,
+     "evidence": [
+      "nhs-preg-tired"
+     ],
+     "cue": {
+      "view": "torso",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "highlight": [
+       "stomach"
+      ],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-brain-5",
+     "text": "ঘুম কম হলে মস্তিষ্ক খারাপটাই আগে আঁচ করে।",
+     "start": 24.4,
+     "end": 29.2,
+     "evidence": [
+      "goldstein-2013"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "cut": 1,
+      "paths": [
+       "threat-network"
+      ],
+      "highlight": [
+       "amygdala",
+       "insula"
+      ],
+      "labels": [
+       "amygdala"
+      ],
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-brain-6",
+     "text": "হরমোন, কম ঘুম, দুশ্চিন্তা। তিনটা ফোঁটা একসঙ্গে পড়ে।",
+     "start": 29.2,
+     "end": 35,
+     "evidence": [
+      "mind-perinatal",
+      "nhs-preg-tired"
+     ],
+     "cue": {
+      "view": "leak",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "glow": [],
+       "stretch": 1
+      },
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-brain-7",
+     "text": "কোনোটা একা দায়ী নয়। আপনিও দায়ী নন।",
+     "start": 35,
+     "end": 39.5,
+     "evidence": [
+      "mind-perinatal"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    }
+   ],
+   "note": "মস্তিষ্কের ছবিটা একটা ধারণা, আপনার মস্তিষ্কের ছবি নয়।",
+   "duration": 39.5
+  },
+  {
+   "id": "pr-outside",
+   "title": "সবাই দেখে শুধু কান্না",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "lying",
+      "sleeper"
+     ],
+     "stretch": 1,
+     "mood": 0.15,
+     "poses": {
+      "hero": "belly",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-outside-1",
+     "text": "আজকাল অল্পতেই কাঁদো!",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "pr-outside-2",
+     "text": "সেলিম কান্নাটা দেখেছে। ভয়টা দেখেনি।",
+     "start": 3,
+     "end": 7.4,
+     "evidence": [],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-outside-3",
+     "text": "বললে সবাই হাসবে।",
+     "start": 7.4,
+     "end": 10.4,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "mood": 0.25,
+       "thoughts": [
+        "সবাই হাসবে"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "pr-outside-4",
+     "text": "তাই নাজমা চুপ করে থাকে। বাটিটা ভরতে থাকে।",
+     "start": 10.4,
+     "end": 15.2,
+     "evidence": [],
+     "cue": {
+      "view": "leak",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি সেলিমের জায়গায় হলে কী বলতেন?",
+    "cue": {
+     "view": "pair",
+     "stage": {
+      "away": [
+       "lying",
+       "sleeper"
+      ],
+      "thoughts": [],
+      "poses": {
+       "hero": "belly",
+       "near": "toRight"
+      }
+     }
+    },
+    "options": [
+     {
+      "text": "এত ভাবো কেন?",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "mood": 0.3
+       }
+      },
+      "reply": "নাজমা ভাবে, ভয়টাই দোষ। আর বলে না।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "কী ভয় লাগছে, আমাকে বলো।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "mood": 0,
+        "stretch": 0.6,
+        "poses": {
+         "hero": "tellLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "প্রশ্নটাই দরজা খুলে দেয়। এবার শুধু শুনুন।",
+      "evidence": [
+       "nhs-helping-others",
+       "nhs-preg-mind"
+      ]
+     },
+     {
+      "text": "সব মেয়েরই তো হয়।",
+      "fits": false,
+      "cue": {
+       "view": "belly",
+       "stage": {
+        "mood": 0.3
+       }
+      },
+      "reply": "কথাটা সত্যি হলেও এই মেয়েটা একা হয়ে যায়।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "কাল চেকআপে আমিও যাব।",
+      "fits": true,
+      "cue": {
+       "view": "near",
+       "stage": {
+        "mood": 0,
+        "stretch": 0.5,
+        "poses": {
+         "hero": "toLeft",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "পাশে থাকা কাজে দেয়। গ্রামের মায়েদের গবেষণাতেও তা-ই দেখা গেছে।",
+      "evidence": [
+       "nasreen-2011",
+       "nhs-helping-others"
+      ]
+     }
+    ]
+   },
+   "duration": 15.2
+  },
+  {
+   "id": "pr-belief",
+   "title": "মুরব্বির কথা",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "sokal",
+     "stretch": 1,
+     "poses": {
+      "hero": "toRight",
+      "near": "toRight",
+      "by": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-belief-1",
+     "text": "সকাল। বৃষ্টি ধুয়ে গেছে।",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-belief-2",
+     "text": "গ্রহণের সময় বের হয়ো না, মা।",
+     "start": 3.3,
+     "end": 7,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "pr-belief-3",
+     "text": "কথাটায় মায়া আছে। তবে গ্রহণে পেটের বাচ্চার ক্ষতি হয় না।",
+     "start": 7,
+     "end": 13.3,
+     "evidence": [
+      "nasa-eclipse"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-belief-4",
+     "text": "খালি চোখে সূর্যের দিকে তাকাবেন না। সেটা সবার জন্য।",
+     "start": 13.3,
+     "end": 18.9,
+     "evidence": [
+      "nasa-eclipse"
+     ],
+     "cue": {
+      "view": "door"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-belief-5",
+     "text": "কেউ বলেন, বেশি খেলে বাচ্চা বড় হয়ে যাবে।",
+     "start": 18.9,
+     "end": 23.7,
+     "evidence": [
+      "rangdin-food"
+     ],
+     "cue": {
+      "view": "by"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-belief-6",
+     "text": "পেট ভরে খাওয়া দরকার। কম খেলে বাচ্চা কম ওজনের হতে পারে।",
+     "start": 23.7,
+     "end": 29.8,
+     "evidence": [
+      "who-preg-food"
+     ],
+     "cue": {
+      "view": "belly",
+      "stage": {
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-belief-7",
+     "text": "ছেলে না মেয়ে, সেটা কেউ ঠিক করে না। মা-ও না, বাবা-ও না।",
+     "start": 29.8,
+     "end": 35.9,
+     "evidence": [
+      "thetech-sex"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-belief-8",
+     "text": "মুরব্বির যত্নটা নিন। খাওয়া আর চিকিৎসা ডাক্তারের সঙ্গে মিলিয়ে নিন।",
+     "start": 35.9,
+     "end": 43.1,
+     "evidence": [
+      "who-preg-food",
+      "who-anc-2016"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "poses": {
+        "hero": "toRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 43.1
+  },
+  {
+   "id": "pr-say",
+   "title": "ভয়টা মুখে আনা",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "lying",
+      "sleeper"
+     ],
+     "stretch": 1,
+     "mood": 0.15,
+     "poses": {
+      "hero": "belly",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-say-1",
+     "text": "আবার রাত। আবার বৃষ্টি। এবার নাজমা বলে ফেলে।",
+     "start": 0,
+     "end": 5,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "pr-say-2",
+     "text": "আমার ভয় করে। মেয়ে হলে তুমি মন খারাপ করবে?",
+     "start": 5,
+     "end": 10,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tellLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "pr-say-3",
+     "text": "ছেলে হোক, মেয়ে হোক, আমাদের সন্তান।",
+     "start": 10,
+     "end": 14.3,
+     "evidence": [],
+     "cue": {
+      "view": "near",
+      "stage": {
+       "mood": 0,
+       "stretch": 0.6,
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "pr-say-4",
+     "text": "ভয়টা মুখে আনলে মনের ভার একটু নামে।",
+     "start": 14.3,
+     "end": 18.6,
+     "evidence": [
+      "nhs-preg-mind"
+     ],
+     "cue": {
+      "view": "pot",
+      "ease": 6,
+      "stage": {
+       "stretch": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-say-5",
+     "text": "এবার আস্তে শ্বাস ছাড়ি। জোর করে নয়।",
+     "start": 18.6,
+     "end": 23,
+     "evidence": [
+      "nhs-breathing"
+     ],
+     "cue": {
+      "view": "breathing",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "highlight": [
+       "diaphragm"
+      ],
+      "labels": [
+       "diaphragm"
+      ],
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "settle",
+    "prompt": "নাজমার সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।",
+    "cue": {
+     "view": "person",
+     "parts": {
+      "prefrontal": "solid",
+      "motor-sensory": "solid",
+      "parietal": "solid",
+      "temporal": "solid",
+      "occipital": "solid",
+      "corpus-callosum": "hidden",
+      "thalamus": "hidden",
+      "hippocampus": "hidden",
+      "amygdala": "hidden",
+      "hypothalamus": "hidden",
+      "pituitary": "hidden",
+      "cingulate": "hidden",
+      "heart-ventricles": "solid",
+      "heart-atria": "solid",
+      "coronary-arteries": "solid",
+      "great-arteries": "solid",
+      "pulmonary-arteries": "solid",
+      "great-veins": "solid",
+      "insula": "hidden",
+      "brainstem": "solid",
+      "cerebellum": "solid",
+      "airways": "solid",
+      "diaphragm": "ghost",
+      "spine": "ghost",
+      "adrenals": "hidden",
+      "stomach": "hidden",
+      "skin": "hidden",
+      "ribcage": "hidden"
+     },
+     "stage": {
+      "inside": 1,
+      "thoughts": [],
+      "stretch": 0.1
+     },
+     "highlight": [],
+     "labels": []
+    },
+    "done": "বৃষ্টি এখনো আছে। বুকটা একটু হালকা।",
+    "note": "ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না। মাথা ঘুরলে থামুন, নিজের মতো শ্বাস নিন।",
+    "rates": [
+     98,
+     92,
+     86,
+     80,
+     76
+    ]
+   },
+   "duration": 23
+  },
+  {
+   "id": "pr-ready",
+   "title": "আগে থেকে ঠিক রাখা",
+   "beat": "prepare",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "ready",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "sokal",
+     "stretch": 1,
+     "away": [
+      "by"
+     ],
+     "poses": {
+      "hero": "belly",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-ready-1",
+     "text": "কোথায় যাব, কীভাবে যাব, কে সঙ্গে থাকবে। আগেই ঠিক করুন।",
+     "start": 0,
+     "end": 6,
+     "evidence": [
+      "who-birth-plan",
+      "dghs-danger"
+     ],
+     "audio": null
+    },
+    {
+     "id": "pr-ready-2",
+     "text": "প্রসবের সময় নিজের পছন্দের একজন পাশে থাকা ভালো।",
+     "start": 6,
+     "end": 11.4,
+     "evidence": [
+      "who-companion"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-ready-3",
+     "text": "কী হবে তা জানা যায় না। কী করব, তা ঠিক রাখা যায়।",
+     "start": 11.4,
+     "end": 17,
+     "evidence": [],
+     "cue": {
+      "view": "things"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "ছয়টা জিনিস ছুঁয়ে দিন। একে একে সব তৈরি হবে।",
+    "done": "সব হাতের কাছে। ভ্যানটাও দরজায়।",
+    "note": "আপনার এলাকার হাসপাতাল আর গাড়ির নম্বর আজই লিখে রাখুন।",
+    "cue": {
+     "view": "ready",
+     "stage": {
+      "away": [
+       "by"
+      ],
+      "poses": {
+       "hero": "belly",
+       "near": "toRight"
+      }
+     }
+    },
+    "from": {
+     "stretch": 1
+    },
+    "spots": [
+     {
+      "mark": "card",
+      "name": "চেকআপের কার্ড",
+      "reply": "কমপক্ষে চারবার চেকআপ। কার্ডটা সঙ্গে রাখুন।",
+      "evidence": [
+       "dghs-danger",
+       "who-anc-2016"
+      ],
+      "cue": {
+       "view": "things"
+      }
+     },
+     {
+      "mark": "bank",
+      "name": "টাকা",
+      "reply": "কত খরচ হতে পারে, জেনে একটু একটু করে জমান।",
+      "evidence": [
+       "who-birth-plan"
+      ],
+      "cue": {
+       "view": "things"
+      }
+     },
+     {
+      "mark": "phone",
+      "name": "ফোন নম্বর",
+      "reply": "হাসপাতাল, স্বাস্থ্যকর্মী আর গাড়ির নম্বর লিখে রাখুন।",
+      "evidence": [
+       "who-birth-plan"
+      ],
+      "cue": {
+       "view": "things"
+      }
+     },
+     {
+      "mark": "bag",
+      "name": "ব্যাগ",
+      "reply": "বাচ্চাকে মোছা আর জড়ানোর পরিষ্কার কাপড়।",
+      "evidence": [
+       "who-birth-plan"
+      ],
+      "cue": {
+       "view": "ready"
+      }
+     },
+     {
+      "mark": "van",
+      "name": "গাড়ি",
+      "reply": "কার গাড়ি, আগে বলে রাখুন। রাতেও যেন আসে।",
+      "evidence": [
+       "who-birth-plan",
+       "dghs-danger"
+      ],
+      "cue": {
+       "view": "ready"
+      }
+     },
+     {
+      "mark": "near",
+      "name": "সঙ্গের মানুষ",
+      "reply": "প্রসবের সময় কে পাশে থাকবে, আগেই ঠিক করে রাখুন।",
+      "evidence": [
+       "who-companion",
+       "who-birth-plan"
+      ],
+      "cue": {
+       "view": "ready"
+      }
+     }
+    ]
+   },
+   "duration": 17
+  },
+  {
+   "id": "pr-help",
+   "title": "মনের কথাও ডাক্তারকে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-help-1",
+     "text": "প্রেশার মাপি। আপনার মনের খবরটাও বলুন।",
+     "start": 0,
+     "end": 4.5,
+     "evidence": [
+      "nhs-preg-mind"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "pr-help-2",
+     "text": "গর্ভাবস্থায় মনের কষ্ট হয় অনেকের। এর চিকিৎসা আছে।",
+     "start": 4.5,
+     "end": 10.1,
+     "evidence": [
+      "who-maternal-mind"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-help-3",
+     "text": "রোজ কান্না, কিছুই ভালো না লাগা, ভয়ে দিন আটকে গেলে দেরি নয়।",
+     "start": 10.1,
+     "end": 16.7,
+     "evidence": [
+      "nhs-preg-mind",
+      "nhs-preg-tired",
+      "nhs-gad"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-help-4",
+     "text": "কথা বলে চিকিৎসা আছে। ওষুধ লাগলে ডাক্তার বুঝে দেন।",
+     "start": 16.7,
+     "end": 22.3,
+     "evidence": [
+      "nhs-preg-mind"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-help-5",
+     "text": "নিজে নিজে ওষুধ শুরু করবেন না। চলতি ওষুধ হঠাৎ বন্ধও নয়।",
+     "start": 22.3,
+     "end": 28.4,
+     "evidence": [
+      "nhs-preg-mind"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-help-6",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 28.4,
+     "end": 34.5,
+     "evidence": [
+      "nhs-suicidal-thoughts",
+      "who-maternal-mind"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 34.5
+  },
+  {
+   "id": "pr-danger",
+   "title": "এই লক্ষণে তখনই হাসপাতাল",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "sokal",
+     "stretch": 0,
+     "away": [
+      "by"
+     ],
+     "poses": {
+      "hero": "belly",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-danger-1",
+     "text": "কয়েকটা লক্ষণ মনের ভয় নয়। তখন অপেক্ষা নয়।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [
+      "cdc-maternal",
+      "dghs-danger"
+     ],
+     "audio": null
+    },
+    {
+     "id": "pr-danger-2",
+     "text": "রক্ত যাওয়া বা পানি ভাঙা। খিঁচুনি। তীব্র মাথাব্যথা। চোখে ঝাপসা দেখা।",
+     "start": 5.1,
+     "end": 12.4,
+     "evidence": [
+      "dghs-danger",
+      "cdc-maternal"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-danger-3",
+     "text": "জ্বর। বুকে ব্যথা। শ্বাসকষ্ট। পেটে তীব্র ব্যথা। মুখ, হাত ফুলে যাওয়া।",
+     "start": 12.4,
+     "end": 19.7,
+     "evidence": [
+      "cdc-maternal",
+      "dghs-danger"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-danger-4",
+     "text": "বাচ্চার নড়াচড়া কমে গেলে বা থেমে গেলে কাল নয়, এখনই।",
+     "start": 19.7,
+     "end": 25.6,
+     "evidence": [
+      "nhs-baby-moves"
+     ],
+     "cue": {
+      "view": "belly"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-danger-5",
+     "text": "সোজা হাসপাতাল। গাড়ি না পেলে ফোন করুন ৯৯৯।",
+     "start": 25.6,
+     "end": 30.5,
+     "evidence": [
+      "dghs-danger",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "door",
+      "overlay": "emergency",
+      "stage": {
+       "glow": [
+        "van"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "এসব লক্ষণে জীবনের ঝুঁকি থাকতে পারে। কারও অনুমতি বা সকালের জন্য অপেক্ষা নয়।",
+   "duration": 30.5
+  },
+  {
+   "id": "pr-close",
+   "title": "ফোঁটা পড়বে, বাটি খালি হবে",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "leak",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "brishti",
+     "away": [
+      "lying",
+      "sleeper"
+     ],
+     "stretch": 0,
+     "poses": {
+      "hero": "toLeft",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pr-close-1",
+     "text": "চালের ফুটো এখনো আছে। বাটিটা এখন দুজনে খালি করে।",
+     "start": 0,
+     "end": 5.4,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-close-2",
+     "text": "ভয় পুরো যায়নি। নাজমা এখন একা নয়।",
+     "start": 5.4,
+     "end": 9.7,
+     "evidence": [],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-close-3",
+     "text": "এমন লাগলে আপনি দুর্বল নন। আপনি একা নন। সাহায্য আছে।",
+     "start": 9.7,
+     "end": 15.4,
+     "evidence": [
+      "nhs-preg-mind",
+      "who-maternal-mind"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-close-4",
+     "text": "আজ একজনকে বলুন, আপনার ভয়টা কী।",
+     "start": 15.4,
+     "end": 19.3,
+     "evidence": [
+      "nhs-preg-mind"
+     ],
+     "cue": {
+      "view": "belly",
+      "ease": 6,
+      "stage": {
+       "glow": [
+        "belly"
+       ],
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 19.3
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "nazma",
+   "near": "selim"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "গর্ভফুল",
+   "en": "Placenta",
+   "meaning": "জরায়ুর ভেতরে মা আর বাচ্চার মাঝের অংশ। এখান থেকে গর্ভাবস্থার হরমোনও আসে।",
+   "evidence": [
+    "oregon-pregnancy"
+   ]
+  },
+  {
+   "term": "প্রোজেস্টেরন",
+   "en": "Progesterone",
+   "meaning": "গর্ভাবস্থায় যে হরমোনগুলো অনেক বাড়ে, তার একটা।",
+   "evidence": [
+    "oregon-pregnancy"
+   ]
+  },
+  {
+   "term": "গর্ভকালীন চেকআপ",
+   "en": "Antenatal care",
+   "meaning": "প্রসবের আগে মা ও বাচ্চার নিয়মিত পরীক্ষা। শরীরের সঙ্গে মনেরও।",
+   "evidence": [
+    "who-anc-2016",
+    "dghs-danger"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "গর্ভাবস্থায় মন দোলে কেন?",
+   "options": [
+    "মা দুর্বল বলে",
+    "হরমোন, কম ঘুম আর চিন্তা মিলে",
+    "শুধু হরমোনের জন্য"
+   ],
+   "answer": 1,
+   "explain": "কোনোটা একা দায়ী নয়। মা-ও দায়ী নন।",
+   "scene": "pr-brain",
+   "evidence": [
+    "mind-perinatal",
+    "nhs-preg-tired"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "সন্ধ্যা থেকে বাচ্চার নড়াচড়া কম। কী করবেন?",
+   "options": [
+    "কাল সকাল পর্যন্ত দেখব",
+    "এখনই হাসপাতালে যাব",
+    "মিষ্টি খেয়ে শুয়ে পড়ব"
+   ],
+   "answer": 1,
+   "explain": "নড়াচড়া কমলে পরের দিনের জন্য অপেক্ষা নয়।",
+   "scene": "pr-danger",
+   "evidence": [
+    "nhs-baby-moves"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "ভয় পাওয়া মানে খারাপ মা হওয়া নয়।",
+   "still": "pr-drops-6"
+  },
+  {
+   "text": "ভয়টা মুখে বলুন।",
+   "still": "pr-say-3"
+  },
+  {
+   "text": "গাড়ি, টাকা, সঙ্গী আগে ঠিক রাখুন।",
+   "still": "pr-ready-1"
+  },
+  {
+   "text": "রক্ত, খিঁচুনি, নড়াচড়া কমা: এখনই হাসপাতাল।",
+   "still": "pr-danger-5"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "জরুরি লক্ষণের তালিকা সরকারি ও আন্তর্জাতিক পাতা থেকে নেওয়া। কেউ দেখার আগে একজন প্রসূতি চিকিৎসক সরকারি তালিকার সঙ্গে মেলাবেন।",
+  "পেটের ভেতরের দৃশ্য একটা আলো আর ছায়া। বাচ্চার আসল চেহারা বা মাপ নয়।",
+  "শাশুড়ি বা স্বামীকে খারাপ মানুষ করে দেখানো হয়নি। বিশ্বাস নিয়ে কোনো ঠাট্টা নেই।",
+  "যাঁর সন্তান হারানোর কষ্ট আছে, তাঁর জন্য এই গল্প ভারী হতে পারে। সেটা বিশেষজ্ঞ আগে দেখবেন।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "নাজমার গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 294.8
+}
