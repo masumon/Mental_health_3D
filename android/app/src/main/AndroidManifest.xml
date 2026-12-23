@@ -4,6 +4,8 @@
     <!-- WebView can refuse https addresses without this permission, even for files inside the APK.
          MainActivity refuses every request that is not one of those files. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The soft touch in the breathing rhythm. It is off until the person turns it on, and Android asks nothing for it. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature android:glEsVersion="0x00030000" android:required="false" />
 
     <!-- Lets the app find the phone's text-to-speech engine on Android 11 and later. -->
