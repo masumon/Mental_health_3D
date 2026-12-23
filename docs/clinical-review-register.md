@@ -63,7 +63,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | NHS mentions clonazepam; WHO advises against benzodiazepines for anxiety | no drug is named; do not take sleeping pills by yourself | dosing and choice belong to the doctor |
 | One study of imams in Bangladesh | "prayer and treatment together" is given as advice, not as a finding | the study does not test it |
 | NICE counts worry from six months on | "month after month, nearly every day" | nobody should count days before asking for help |
-| The field at tiffin (`epilepsy`), also a neurologist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The field at tiffin (`epilepsy`), also a neurologist | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Two chairs, 18+ (`marriage-health`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Wheel of four rooms, 18+ (`shame-cycle`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Faruk's room (`hurt-at-home`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
@@ -75,13 +75,13 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | Tithi before the lift (`phobia`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Nusrat before the class, and a wedding evening (`all-eyes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The cold wind in Lina's window (`online-threat`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| The clay veranda (`slow-learning`), also a paediatrician and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The clay veranda (`slow-learning`), also a paediatrician and a speech therapist | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The nor'wester in Sabbir's yard (`storm-inside`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Mousumi's half empty room (`after-divorce`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| The classroom bench and the front room (`quiet-child`), also a child psychiatrist and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The classroom bench and the front room (`quiet-child`), also a child psychiatrist and a speech therapist | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | One yard, two doors: a second marriage from all sides (`two-homes`); a lawyer reads `tw-belief` too | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Sakib and the phone at two in the morning (`one-more`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| The sick room by day and by night, and the hospital ward (`carer`), also someone who has cared for a relative for years, and a nurse | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The sick room by day and by night, and the hospital ward (`carer`), also someone who has cared for a relative for years, and a nurse | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Raju and Meem at two mirrors (`two-mirrors`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The tailor's shop by day and by night, and the dialysis room (`long-illness`), also a person who has lost a limb, a person on dialysis, and a disability organisation | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 

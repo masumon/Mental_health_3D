@@ -20,7 +20,7 @@ const without = (...here) => ['hero', 'near', 'up', 'mate', 'teacher', 'came', '
 export default {
   schemaVersion: '1.1.0',
   id: 'quiet-child',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'কথা থেমে যায়, কথা আটকায়',
   subtitle: 'তোয়া, সামির ও কাগজের পাখি',
   audience: 'যে শিশু ঘরে কথা বলে কিন্তু স্কুলে পারে না, যে শিশু তোতলায়, আর তাদের মা-বাবা, নানি, শিক্ষক ও বন্ধু',
@@ -157,6 +157,7 @@ export default {
       segments: [
         { text: 'স্কুলে এক মাসের বেশি চুপ? নতুন স্কুলে দুই মাস? ডাক্তারকে বলুন।', ev: ['nhs-selective-mutism'] },
         { text: 'তোতলালে, যে বয়সেই হোক, স্পিচ থেরাপিস্ট।', ev: ['evelina-speech'], cue: { view: 'near' } },
+        { id: 'qc-when-2b', text: 'বড়রাও তোতলান। আটকে গেলে কথাটা তাঁকেই শেষ করতে দিন।', ev: ['nhs-stammering', 'nhs-stammering-care'], cue: { view: 'three' } },
         { text: 'আগে কথা বলত, এখন সব জায়গায় কমে গেছে? দেরি করবেন না।', ev: ['cdc-lost-skills'], cue: { view: 'body' } },
         { text: 'হঠাৎ কথা জড়ালে বা মুখ বেঁকে গেলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'bd-999'], cue: { view: 'three', overlay: 'emergency' } },
         { text: 'স্পিচ থেরাপি দেশের সব জায়গায় নেই। কোথায় যাবেন, জানতে ১৬২৬৩।', ev: ['ds-speech', 'bd-16263'], cue: { view: 'by' } },
@@ -210,5 +211,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তোয়া ও সামিরের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তোয়া ও সামিরের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বড়দের তোতলানো নিয়ে এক লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
 };

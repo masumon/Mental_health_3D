@@ -20,7 +20,7 @@ const pupils = ['down', 'mate', 'teacher', 'boy', 'girl'];
 export default {
   schemaVersion: '1.1.0',
   id: 'slow-learning',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'শিখতে দেরি, কথা দেরিতে ফোটে',
   subtitle: 'রতনের ছোট চারা',
   audience: 'যে শিশুর শিখতে বা কথা বলতে দেরি হয়, তার মা-বাবা, দাদি আর শিক্ষক',
@@ -164,6 +164,8 @@ export default {
         { text: 'রতন, আগে বইটা খোলো। শুধু এটুকু।', ev: ['rcn-small-steps'], ...teacher, cue: { view: 'by', physiology: calm, stage: { stretch: 0.1, thoughts: [] } } },
         { text: 'আমার কাছে বিচি আছে। চল, একসঙ্গে গুনি।', ev: [], ...friend, cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight' } } } },
         { text: 'মারলে শেখা হয় না। দেশে স্কুলে মারা আইনে নিষেধ।', ev: ['endcp-bd', 'arnsten-2009'], cue: { view: 'field' } },
+        { id: 'lt-school-5b', text: 'কেউ সব বোঝে, শুধু পড়তে গেলে অক্ষর আটকায়। এর নাম ডিসলেক্সিয়া। বুদ্ধির সঙ্গে সম্পর্ক নেই।', ev: ['nhs-dyslexia'], cue: { view: 'near' } },
+        { id: 'lt-school-5c', text: 'আগে চোখ আর কান দেখান। তারপর শিক্ষকের সঙ্গে বসুন।', ev: ['nhs-dyslexia'], cue: { view: 'by' } },
         { text: 'অনেকে বড় হয়ে কাজ করেন, সংসার করেন। কারও সাহায্য বেশি লাগে।', ev: ['nhs-learning-disability'], cue: { view: 'wide' } },
       ],
       interaction: { type: 'compare', prompt: 'দুভাবে বললে ভেতরে কেমন লাগে, মিলিয়ে দেখুন।', a: { label: 'পাঁচটা কাজ একসঙ্গে, ধমকে', physiology: rising }, b: { label: 'একটা কাজ, আস্তে', physiology: calm }, cue: { view: 'face' } },
@@ -207,5 +209,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রতনের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রতনের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'শুধু পড়তে কষ্ট হওয়া (ডিসলেক্সিয়া) নিয়ে দুই লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
 };

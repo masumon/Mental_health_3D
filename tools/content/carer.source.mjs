@@ -22,7 +22,7 @@ const nightWithout = (...here) => ['hero', 'mother', 'up', 'asleep'].filter((id)
 export default {
   schemaVersion: '1.1.0',
   id: 'carer',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'যে মানুষটা সেবা করে',
   subtitle: 'হালিমার জুড়িয়ে যাওয়া চা',
   audience: 'যিনি বছরের পর বছর ঘরের কারও সেবা করছেন, আর তাঁর ভাই-বোন, স্বামী, প্রতিবেশী; নার্স ও ডাক্তার',
@@ -68,6 +68,7 @@ export default {
         { text: 'পরিষ্কার চাদরটা নিজে থেকে পরিষ্কার হয়নি।', ev: [], cue: { view: 'mother', stage: { stretch: 0.9, thoughts: [] } } },
         { text: 'সেবার কাজ বেশি পড়ে মেয়ে, বউ আর বোনের ঘাড়ে।', ev: ['korail-carers-2022', 'bd-carers-2025', 'owh-caregiver'], cue: { view: 'sill' } },
         { text: 'তবে অনেক স্বামী আর ছেলেও সেবা করেন। তাঁরাও ক্লান্ত হন।', ev: ['bd-carers-2025'], cue: { view: 'three' } },
+        { id: 'cg-brother-7b', text: 'কোথাও সেবা করে একটা শিশুও। তার স্কুল আর খেলা যেন না হারায়। একজন শিক্ষককে জানান।', ev: ['nhs-young-carers'], cue: { view: 'wide' } },
       ],
       interaction: { type: 'compare', prompt: 'একই ঘর। যে এক বেলা আসে, আর যে রোজ থাকে, দুজনের ভেতরটা মিলিয়ে দেখুন।', a: { label: 'এক বেলার অতিথি', physiology: calm }, b: { label: 'রোজকার সেবাকারী', physiology: rising }, cue: { view: 'body' } },
       note: 'মিনিটের স্পন্দনগুলো শুধু বোঝানোর জন্য নেওয়া উদাহরণ।',
@@ -129,6 +130,7 @@ export default {
         { text: 'প্রেসার বেশি হলে সাধারণত টের পাওয়া যায় না। তাই মাপতে হয়।', ev: ['nhs-high-bp'], cue: { view: 'pair', stage: { glow: ['pressure'] } } },
         { text: 'ডাক্তারকে বলুন, আপনি ঘরে কারও সেবা করেন।', ev: ['owh-caregiver', 'nidirect-carer'], cue: { stage: { glow: [] } } },
         { text: 'দুই সপ্তাহের বেশি মন খারাপ, কিছুই ভালো না লাগা? তখনও ডাক্তার দেখান।', ev: ['nhs-low-mood'] },
+        { id: 'cg-doctor-6b', text: 'একদিন সেবা থামে। তখন শোক, ফাঁকা লাগা, এমনকি স্বস্তিও আসতে পারে। এতে দোষ নেই।', ev: ['mariecurie-after-caring'], cue: { view: 'pair' } },
         { text: 'নিজের বা যাঁর সেবা করেন তাঁর ক্ষতি করে ফেলার ভয় হলে এখনই ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { overlay: 'emergency' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { overlay: 'alone' } },
       ],
@@ -219,5 +221,5 @@ export default {
   casting: { chamber: { hero: 'rahima', near: 'khala' } },
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া: সেবাকারীর ক্লান্তি, রাগ ও কাজ ভাগ।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া: সেবাকারীর ক্লান্তি, রাগ ও কাজ ভাগ।' }, { version: '0.2.0', date: '2026-12-23', note: 'ছোট সেবাকারী আর সেবা শেষ হওয়ার পরের কথা নিয়ে দুই লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
 };

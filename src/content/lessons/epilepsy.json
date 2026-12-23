@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "epilepsy",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "মৃগী: খিঁচুনি জিনের আছর নয়",
  "subtitle": "টিফিনের মাঠে সজীব",
  "audience": "যার খিঁচুনি হয়, আর যে সামনে দাঁড়িয়ে ভয় পায়",
@@ -1562,10 +1562,25 @@
      "audio": null
     },
     {
+     "id": "ep-doctor-3b",
+     "text": "জ্বরেও ছোট শিশুর খিঁচুনি হতে পারে। তাতেই মৃগী হয় না। যত্ন একই, সেদিনই ডাক্তার।",
+     "start": 13.3,
+     "end": 21.6,
+     "evidence": [
+      "cuh-febrile"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
      "id": "ep-doctor-4",
      "text": "ঠিক ওষুধে দশজনের সাতজন পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন।",
-     "start": 13.3,
-     "end": 19.6,
+     "start": 21.6,
+     "end": 27.9,
      "evidence": [
       "who-epilepsy"
      ],
@@ -1579,8 +1594,8 @@
     {
      "id": "ep-doctor-5",
      "text": "ভালো লাগলেও ডাক্তারকে না বলে ওষুধ বন্ধ নয়।",
-     "start": 19.6,
-     "end": 24.6,
+     "start": 27.9,
+     "end": 32.9,
      "evidence": [
       "cdc-epilepsy-treatment"
      ],
@@ -1590,10 +1605,23 @@
      "audio": null
     },
     {
+     "id": "ep-doctor-5b",
+     "text": "মৃগী নিয়েও মা হওয়া যায়। সন্তান চাইলে আগে ডাক্তারকে বলুন, ওষুধ নিজে বন্ধ নয়।",
+     "start": 32.9,
+     "end": 41.2,
+     "evidence": [
+      "royalfree-epilepsy-pregnancy"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
      "id": "ep-doctor-6",
      "text": "দেশে এক জরিপে মৃগীর দশজনের প্রায় ছয়জনই চিকিৎসার বাইরে ছিলেন।",
-     "start": 24.6,
-     "end": 31.3,
+     "start": 41.2,
+     "end": 47.9,
      "evidence": [
       "epilepsy-bd-2020"
      ],
@@ -1605,8 +1633,8 @@
     {
      "id": "ep-doctor-7",
      "text": "মৃগী ছাড়াও শরীর এভাবে কাঁপতে পারে। সেই গল্প রেহানার।",
-     "start": 31.3,
-     "end": 37.2,
+     "start": 47.9,
+     "end": 53.8,
      "evidence": [
       "epsoc-fds"
      ],
@@ -1618,8 +1646,8 @@
     {
      "id": "ep-doctor-8",
      "text": "স্নায়ুরোগ বিভাগ খুঁজুন। না জানলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।",
-     "start": 37.2,
-     "end": 43.7,
+     "start": 53.8,
+     "end": 60.3,
      "evidence": [
       "cdc-epilepsy-treatment",
       "bd-16263"
@@ -1635,7 +1663,7 @@
      "audio": null
     }
    ],
-   "duration": 43.7
+   "duration": 60.3
   },
   {
    "id": "ep-class",
@@ -1801,10 +1829,23 @@
      "audio": null
     },
     {
+     "id": "ep-class-5b",
+     "text": "পুকুরঘাটে বা চুলার পাশে একা নয়। কেউ কাছে থাকলে ডোবা আর পোড়া অনেকটাই এড়ানো যায়।",
+     "start": 21.9,
+     "end": 30.5,
+     "evidence": [
+      "who-epilepsy"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
      "id": "ep-class-6",
      "text": "মন ভার বা একা লাগলে সেটাও ডাক্তারকে বলুন।",
-     "start": 21.9,
-     "end": 26.7,
+     "start": 30.5,
+     "end": 35.3,
      "evidence": [
       "cdc-epilepsy-safety"
      ],
@@ -1816,8 +1857,8 @@
     {
      "id": "ep-class-7",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 26.7,
-     "end": 32.8,
+     "start": 35.3,
+     "end": 41.4,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -1828,7 +1869,7 @@
      "audio": null
     }
    ],
-   "duration": 32.8
+   "duration": 41.4
   },
   {
    "id": "ep-close",
@@ -2061,7 +2102,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "সজীবের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "জ্বরের খিঁচুনি, মা হওয়া আর আগুন ও পানির পাশে থাকা নিয়ে তিন লাইন যোগ। চালিয়ে দেখা হয়নি।"
   }
  ],
- "duration": 254.1
+ "duration": 279.3
 }
