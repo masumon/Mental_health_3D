@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -82,6 +83,7 @@ public final class MainActivity extends Activity {
     web.setWebViewClient(new Client());
     web.addJavascriptInterface(voice, "MindVoice");
     voice.attach(web);
+    web.addJavascriptInterface(new Shell(this, root), "MindShell");
     root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     if (saved == null || web.restoreState(saved) == null) web.loadUrl(BASE + "index.html");
   }
@@ -95,6 +97,9 @@ public final class MainActivity extends Activity {
   @Override
   protected void onPause() {
     super.onPause();
+    // Before Android 13 only a window marked secure leaves no picture in the list of recent apps.
+    // It is marked just while the app is left, so that a screenshot of a page someone wants to show still works.
+    if (Build.VERSION.SDK_INT < 33) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
     voice.stop();
     if (web != null) web.onPause();
   }
@@ -102,6 +107,7 @@ public final class MainActivity extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
+    if (Build.VERSION.SDK_INT < 33) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
     if (web != null) web.onResume();
   }
 

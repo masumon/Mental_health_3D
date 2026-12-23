@@ -1,16 +1,32 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import emergency from '../config/emergency.json';
 import { Icon } from './icons';
 import { Stories } from './lists';
-import { ADULT, OPEN } from './pick';
+import { Listen } from './Listen';
+import type { Topic } from '../content';
+import { ADULT, isOpen, OPEN } from './pick';
 
 /** What the person said, until the app is closed. Never stored: on a shared phone the next person is asked again. */
 let age: 'adult' | 'young' | null = null;
+
+const ASK = ['আপনার বয়স কত? সামনের কথাগুলো শুধু বড়দের জন্য।', 'আঠারো বা তার বেশি।', 'আঠারোর কম।'].map((text, i) => ({ id: `ui-age-${i}`, text }));
+
+/** A list that can also be heard: each story is named and lit in turn. */
+function Aloud({ of, say, id }: { of: Topic[]; say: string; id: string }) {
+  const [now, setNow] = useState(-1);
+  return <>
+    <Listen lines={[{ id: `ui-${id}-0`, text: say }, ...of.filter(isOpen).map((t) => ({ id: `ui-topic-${t.id}`, text: `${t.title}। ${t.line}` }))]} onLine={setNow} />
+    <Stories of={of} now={now - 1} />
+  </>;
+}
 
 /** Stands in front of everything for adults, a direct link to a story too. It is a question, not a proof. */
 export function AdultDoor({ children }: { children: ReactNode }) {
   const [is, setIs] = useState(age);
   const answer = (a: 'adult' | 'young' | null) => { age = a; setIs(a); };
+  const [now, setNow] = useState(-1);
+  // A story typed in by its address brings a dark stage with it. The question before it is an ordinary page.
+  useEffect(() => { if (is !== 'adult') document.documentElement.dataset.place = 'page'; }, [is]);
   if (is === 'adult') return <>{children}</>;
   if (is === 'young') {
     const child = emergency.helplines.find((h) => h.dial === '1098');
@@ -19,7 +35,7 @@ export function AdultDoor({ children }: { children: ReactNode }) {
       <main className="page list" tabIndex={-1}>
         <h1>এই অংশটা বড়দের</h1>
         <p className="lead">এগুলো আপনার জন্য খোলা আছে।</p>
-        <Stories of={young} />
+        <Aloud of={young} say="এই অংশটা বড়দের। এগুলো আপনার জন্য খোলা আছে।" id="young" />
         {child && <ul className="calls"><li><a className="call-card" href={`tel:${child.dial}`}><Icon name="phone" /><span><b>{child.number}</b><span>{child.name}</span></span></a><p>কেউ কষ্ট দিলে, ভয় দেখালে বা জোর করলে। {child.detail}</p></li></ul>}
         <p><button className="link" onClick={() => answer(null)}>ভুল চেপেছি</button></p>
       </main>
@@ -29,9 +45,10 @@ export function AdultDoor({ children }: { children: ReactNode }) {
     <main className="page" tabIndex={-1}>
       <h1>আপনার বয়স কত?</h1>
       <p className="lead">সামনের কথাগুলো শুধু বড়দের জন্য।</p>
+      <Listen lines={ASK} onLine={setNow} />
       <div className="two">
-        <button className="btn quiet" onClick={() => answer('adult')}>১৮ বা তার বেশি</button>
-        <button className="btn quiet" onClick={() => answer('young')}>১৮-র কম</button>
+        <button className="btn quiet" data-now={now === 1} onClick={() => answer('adult')}>১৮ বা তার বেশি</button>
+        <button className="btn quiet" data-now={now === 2} onClick={() => answer('young')}>১৮-র কম</button>
       </div>
       <p className="fine">উত্তরটা কোথাও রাখা হয় না। আমরা যাচাই করতে পারি না, তাই সত্যিটা বলবেন।</p>
     </main>
@@ -42,7 +59,7 @@ export const Adults = () => (
   <main className="page list" tabIndex={-1}>
     <h1>বড়দের জন্য</h1>
     <p className="lead">লজ্জার কিছু নেই। এখানে যা দেখবেন, তা কেউ জানবে না।</p>
-    <Stories of={ADULT} />
+    <Aloud of={ADULT} say="লজ্জার কিছু নেই। এখানে যা দেখবেন, তা কেউ জানবে না।" id="adults" />
     <p className="fine">আশেপাশে কেউ থাকলে ওপরের ক্যালেন্ডার চিহ্ন ছুঁলেই পাতা লুকায়। ফোনের ব্রাউজারের ইতিহাস আলাদা মুছতে হয়।</p>
   </main>
 );

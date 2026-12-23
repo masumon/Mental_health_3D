@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import calm from '../content/calm.json';
 import { hush, say } from '../narration/say';
 import { setGuide } from '../world/guide';
+import { Again } from './Again';
 import { SourceList } from './common';
 import { getPlace } from './place';
 import { bn, updateSettings, useSettings, type Settings } from './settings';
+import { live } from './spoken';
+import { steady } from './twice';
 
 const STEPS = calm.steps;
 const PACES: { value: Settings['pace']; label: string }[] = [{ value: 4, label: 'আরামের গতি' }, { value: 5, label: 'আরও ধীর' }, { value: 0, label: 'নিজের গতি' }];
@@ -12,14 +15,17 @@ const PACES: { value: Settings['pace']; label: string }[] = [{ value: 4, label: 
 /** For someone unsettled right now: one thing at a time, spoken, no choices to make first, and a way out on every step. */
 export function CalmPage() {
   const [i, setI] = useState(0);
+  const [once] = useState(() => steady());
+  const to = (n: number) => once(() => setI(n));
   const step = STEPS[i]!;
+  const lines = [{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }];
   const last = i === STEPS.length - 1;
   const place = getPlace();
-  useEffect(() => { say([{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }], {}, 'calm'); return hush; }, [step]);
+  useEffect(() => { say(lines, {}, 'calm'); return hush; }, [step]);
   return (
     <main className="calm" tabIndex={-1} data-step={step.id}>
-      {step.kind === 'breath' ? <Breath text={step.text} more={step.more} onSkip={() => setI(i + 1)} /> : (
-        <div className="say rise" key={step.id} aria-live="polite"><h1>{step.text}</h1><p>{step.more}</p></div>
+      {step.kind === 'breath' ? <Breath text={step.text} more={step.more} onSkip={() => to(i + 1)} /> : (
+        <div className="say" aria-live={live()}><h1 className="rise" key={`${step.id}-a`}>{step.text}</h1><p className="rise" key={`${step.id}-b`}>{step.more}</p><Again lines={lines} /></div>
       )}
       <div className="acts">
         {i === 0 && <p className="first">বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে <a href="#/help/danger">আগে জরুরি সাহায্য</a></p>}
@@ -27,10 +33,10 @@ export function CalmPage() {
         {last ? (
           <>
             <a className="btn" href={place ? `#/lesson/${place.lesson}/${place.scene}` : '#/'}>{place ? 'যেখানে ছিলেন, সেখানে' : 'শেষ করুন'}</a>
-            <div className="pair"><button className="btn glass" onClick={() => setI(0)}>আবার শুরু</button><a className="btn glass" href="#/help/talk">কারও সঙ্গে কথা বলুন</a></div>
+            <div className="pair"><button className="btn glass" onClick={() => to(0)}>আবার শুরু</button><a className="btn glass" href="#/help/talk">কারও সঙ্গে কথা বলুন</a></div>
           </>
         ) : (
-          <div className="pair"><button className="btn glass" disabled={i === 0} onClick={() => setI(i - 1)}>আগেরটা</button><button className="btn" onClick={() => setI(i + 1)}>পরেরটা</button></div>
+          <div className="pair"><button className="btn glass" disabled={i === 0} onClick={() => to(i - 1)}>আগেরটা</button><button className="btn" onClick={() => to(i + 1)}>পরেরটা</button></div>
         )}
         <details className="about"><summary>এই ধাপগুলো নিয়ে</summary>
           {last && <p><a href="#/practice">ভালো দিনের জন্য আরও চর্চা</a></p>}

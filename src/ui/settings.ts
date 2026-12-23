@@ -70,12 +70,20 @@ export function soundWish(s = current): SoundWish {
   const own: Nature = s.nature !== 'auto' ? s.nature : world === 'night' ? 'night' : world === 'dusk' ? 'river' : 'morning';
   return { nature: s.sound ? own : 'off', music: s.sound && s.music, natureLevel: s.natureLevel, musicLevel: s.musicLevel, heart: s.sound && s.heart };
 }
+declare global {
+  interface Window {
+    /** The Android shell. Only looks go through it: the colour behind the clock and the phone's own buttons. */
+    MindShell?: { bars(colour: string): void };
+  }
+}
 const BAR: Record<WorldName, string> = { dawn: '#eef2eb', dusk: '#2b2839', night: '#14232b' };
 
 export function applyToDocument() {
   const world = pickWorld(current);
   document.documentElement.dataset.world = world;
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', BAR[world]);
+  // In the app the phone's own bars take the same colour. An older shell has no such door, and its bars stay dark.
+  window.MindShell?.bars(BAR[world]);
   document.documentElement.style.setProperty('--scale', String(current.easy ? Math.max(1.3, current.textScale) : current.textScale));
   document.documentElement.toggleAttribute('data-easy', current.easy);
   document.documentElement.dataset.motion = isReduced(current) ? 'reduced' : 'full';

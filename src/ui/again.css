@@ -1,0 +1,6 @@
+/* The way to hear a page again, and the mark on whatever is being read aloud. */
+.again { justify-self: center; display: inline-grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: rgb(var(--veil) / 0.9); color: var(--accent); cursor: pointer; }
+.again svg { width: 26px; height: 26px; }
+:is(.doors a, .calls li, .ways a, .cards li)[data-now='true'] { box-shadow: 0 0 0 3px var(--accent); }
+.poster li[data-now='true'] { box-shadow: 0 0 0 3px #37685b; border-radius: 14px; }
+@media print { .poster li { box-shadow: none !important; } }

@@ -4,6 +4,7 @@ import type { Cue, Interaction } from '../lesson/schema';
 import { hush, say, type Line } from '../narration/say';
 import { Icon } from './icons';
 import { bn, useSettings } from './settings';
+import { live } from './spoken';
 
 interface Props {
   id: string;
@@ -11,6 +12,9 @@ interface Props {
   /** For "find": what the learner touched. */
   found: 'no' | 'yes' | 'wrong';
   foundName?: string;
+  /** For "find": the parts named in the picture, so that each can be chosen without touching the picture. */
+  parts?: { id: string; name: string }[];
+  onFind?: (id: string) => void;
   /** For "touch": the latest thing touched in the picture. */
   touched: { mark: string } | null;
   onCue: (c: Cue | undefined) => void;
@@ -19,7 +23,7 @@ interface Props {
 }
 
 /** A question is asked aloud and answered by touch. The picture answers first, the voice second, writing last. */
-export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext }: Props) {
+export function Ask({ id, task, found, foundName, parts = [], onFind, touched, onCue, onBody, onNext }: Props) {
   const { captions } = useSettings();
   const [lit, setLit] = useState(-1);
   const [picked, setPicked] = useState<number | null>(null);
@@ -47,6 +51,7 @@ export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext
   };
   useEffect(() => { if (touched) feel(touched.mark); }, [touched]);
   useEffect(() => { if (task.type === 'find' && found === 'yes') speak([{ id: `${id}-done`, text: task.success }]); }, [found]);
+  useEffect(() => { if (task.type === 'find' && found === 'wrong' && foundName) speak([{ id: `${id}-wrong`, text: `এটি ${foundName}। আবার চেষ্টা করুন।` }]); }, [found, foundName]);
 
   const pick = (i: number) => {
     setPicked(i); setLit(-1);
@@ -66,7 +71,7 @@ export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext
       if (n === task.rates.length - 1) speak([{ id: `${id}-done`, text: task.done }]);
     };
     return (
-      <section className="ask" aria-live="polite">
+      <section className="ask" aria-live={live()}>
         <p>{end ? task.done : task.prompt}</p>
         {end ? <button className="btn" onClick={onNext}>এগিয়ে যাই</button> : (
           <>
@@ -80,7 +85,7 @@ export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext
   }
   if (task.type === 'recognise' || task.type === 'say') {
     return (
-      <section className="ask" aria-live="polite">
+      <section className="ask" aria-live={live()}>
         <p>{reply && words ? reply.reply : task.prompt}</p>
         <div className="picks" data-kind={task.type}>
           {options.map((o, i) => (
@@ -97,7 +102,7 @@ export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext
   if (task.type === 'touch') {
     const all = felt.length === task.spots.length;
     return (
-      <section className="ask" aria-live="polite">
+      <section className="ask" aria-live={live()}>
         <p>{picked === null ? task.prompt : all && !words ? task.done : words ? `${task.spots[picked]!.reply}${all ? ` ${task.done}` : ''}` : task.prompt}</p>
         <div className="picks" data-kind="touch">
           {task.spots.map((s) => <button key={s.mark} aria-pressed={felt.includes(s.mark)} onClick={() => feel(s.mark)}>{s.name}</button>)}
@@ -109,7 +114,7 @@ export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext
   }
   if (task.type === 'compare') {
     return (
-      <section className="ask" aria-live="polite">
+      <section className="ask" aria-live={live()}>
         <p>{task.prompt}</p>
         <div className="picks">
           {[task.a, task.b].map((o, i) => <button key={o.label} aria-pressed={side === i} onClick={() => { setSide(i); onBody(o.physiology); }}>{o.label}: {bn(o.physiology.heartRate)}</button>)}
@@ -119,9 +124,10 @@ export function Ask({ id, task, found, foundName, touched, onCue, onBody, onNext
     );
   }
   return (
-    <section className="ask" aria-live="polite">
+    <section className="ask" aria-live={live()}>
       <p>{found === 'yes' ? task.success : task.prompt}</p>
-      {found === 'wrong' && <p className="hint">এটি {foundName}। আবার চেষ্টা করুন, পাশের নামগুলোও ছোঁয়া যায়।</p>}
+      {found === 'wrong' && <p className="hint">এটি {foundName}। আবার চেষ্টা করুন।</p>}
+      {found !== 'yes' && parts.length > 0 && <div className="picks" data-kind="touch">{parts.map((o) => <button key={o.id} onClick={() => onFind?.(o.id)}>{o.name}</button>)}</div>}
       <button className="btn" onClick={onNext}>{found === 'yes' ? 'এগিয়ে যাই' : 'এড়িয়ে যাই'}</button>
     </section>
   );

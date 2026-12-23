@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import emergency from '../config/emergency.json';
 import help from '../content/help.json';
 import { hush, say } from '../narration/say';
+import { Again } from './Again';
 import { SourceList } from './common';
 import { Icon } from './icons';
 import { bn } from './settings';
@@ -11,42 +12,52 @@ const E = emergency.emergency;
 const helpline = (door: string) => emergency.helplines.filter((h) => h.door === door);
 const DOORS = help.doors;
 
-const Call = ({ name, number, dial, detail, note, main, open }: { name: string; number: string; dial: string; detail: string; note?: string; main?: boolean; open?: boolean }) => (
-  <li>
+const Call = ({ name, number, dial, detail, note, main, open, now }: { now?: boolean; name: string; number: string; dial: string; detail: string; note?: string; main?: boolean; open?: boolean }) => (
+  <li data-now={now}>
     <a className={main ? 'call-card main' : 'call-card'} href={`tel:${dial}`}><Icon name="phone" /><span><b>{number}</b><span>{name}</span></span></a>
     <p>{detail}{open !== undefined && <b className="open"> {open ? 'এখন খোলা।' : 'এখন বন্ধ, বেলা ৩টায় খুলবে।'}</b>}{note && <small>{note}</small>}</p>
   </li>
 );
 
+const ASKS = [
+  { href: '#/help/danger', icon: 'emergency', text: 'এখনই বিপদ' },
+  { href: '#/help/alone', icon: 'together', text: DOORS.alone.ask },
+  { href: '#/help/talk', icon: 'talk', text: 'কারও সঙ্গে কথা বলতে চাই' },
+  { href: '#/help/doctor', icon: 'doctor', text: 'ডাক্তার দেখাতে চাই' },
+  { href: '#/family', icon: 'show', text: 'কাছের মানুষকে দেখাতে চাই' },
+];
+
 /** Five doors first, then one thing behind each. Every number was read on its owner's own page on the date shown. */
 export function HelpPage({ door }: { door?: string }) {
   const at = (['danger', 'talk', 'doctor', 'alone'] as const).find((d) => d === door);
   const [line, setLine] = useState(-1);
-  const lines = at ? DOORS[at].lines : [help.ask.text];
-  useEffect(() => { setLine(-1); say(lines.map((text, i) => ({ id: `help-${at ?? 'all'}-${i + 1}`, text })), { line: setLine, done: () => setLine(-1) }, 'calm'); return hush; }, [at]);
+  const texts = at ? DOORS[at].lines : [help.ask.text, ...ASKS.map((a) => a.text)];
+  const own = at === 'talk' || at === 'doctor' ? helpline(at) : [];
+  // Whoever cannot read hears which number is which, and sees it lit while it is named.
+  const lines = [...texts.map((text, i) => ({ id: `help-${at ?? 'all'}-${i + 1}`, text })), ...own.map((h) => ({ id: `ui-help-${h.dial}`, text: `${h.name}। ${h.detail}` }))];
+  const lit = (dial: string) => line >= 0 && lines[line]?.id === `ui-help-${dial}`;
+  useEffect(() => { setLine(-1); say(lines, { line: setLine, done: () => setLine(-1) }, 'calm'); return hush; }, [at]);
   const ids = useMemo(() => [...emergency.dangerSigns.evidence, E.evidence, ...emergency.helplines.map((h) => h.evidence), ...emergency.places.flatMap((p) => p.evidence), ...DOORS.alone.evidence], []);
 
   if (!at) return (
     <main className="help" tabIndex={-1}>
       <h1>{help.ask.text}</h1>
+      <Again lines={lines} onLine={setLine} />
       <nav className="doors" aria-label="কোন সাহায্য">
-        <a href="#/help/danger"><Icon name="emergency" /><b>এখনই বিপদ</b></a>
-        <a href="#/help/alone"><Icon name="together" /><b>{DOORS.alone.ask}</b></a>
-        <a href="#/help/talk"><Icon name="talk" /><b>কারও সঙ্গে কথা বলতে চাই</b></a>
-        <a href="#/help/doctor"><Icon name="doctor" /><b>ডাক্তার দেখাতে চাই</b></a>
-        <a href="#/family"><Icon name="show" /><b>কাছের মানুষকে দেখাতে চাই</b></a>
+        {ASKS.map((a, i) => <a key={a.href} href={a.href} data-now={line === i + 1}><Icon name={a.icon} /><b>{a.text}</b></a>)}
       </nav>
     </main>
   );
   return (
     <main className="help" tabIndex={-1} data-door={at}>
       <h1>{DOORS[at].title}</h1>
-      {at === 'alone' && <p className="lead">{lines.slice(1).map((t, i) => <span key={t} data-now={line === i + 1}>{t}</span>)}</p>}
+      <Again lines={lines} onLine={setLine} />
+      {at === 'alone' && <p className="lead">{texts.slice(1).map((t, i) => <span key={t} data-now={line === i + 1}>{t}</span>)}</p>}
       <ul className="calls">
         {(at === 'danger' || at === 'alone') && <Call {...E} main />}
         {at === 'danger' && helpline('danger').map((h) => <Call key={h.dial} {...h} />)}
-        {(at === 'talk' || at === 'alone') && helpline('talk').map((h) => <Call key={h.dial} {...h} open={talkOpen()} main={at === 'talk'} />)}
-        {at === 'doctor' && helpline('doctor').map((h) => <Call key={h.dial} {...h} main />)}
+        {(at === 'talk' || at === 'alone') && helpline('talk').map((h) => <Call key={h.dial} {...h} open={talkOpen()} now={lit(h.dial)} main={at === 'talk'} />)}
+        {at === 'doctor' && helpline('doctor').map((h) => <Call key={h.dial} {...h} now={lit(h.dial)} main />)}
         {at === 'doctor' && emergency.places.map((p) => <li key={p.name} className="spot"><Icon name="doctor" /><p><b>{p.name}</b><span>{p.detail}</span></p></li>)}
         {at === 'alone' && helpline('danger').filter((h) => h.dial === '1098').map((h) => <Call key={h.dial} {...h} detail={DOORS.alone.child} />)}
         {at === 'alone' && <li className="spot"><Icon name="doctor" /><p><b>{DOORS.alone.place.name}</b><span>{DOORS.alone.place.detail}</span></p></li>}

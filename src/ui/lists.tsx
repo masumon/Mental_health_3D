@@ -18,11 +18,11 @@ export function Groups({ of, at, onPick }: { of: Topic[]; at: string; onPick: (i
 }
 
 /** Ready stories as pictures, then what is still being made as one quiet line each. */
-export function Stories({ of }: { of: Topic[] }) {
+export function Stories({ of, now }: { of: Topic[]; now?: number }) {
   const ready = of.filter(isOpen), later = of.filter((t) => !isOpen(t));
   return (
     <>
-      {ready.length > 0 && <ul className="ways even">{ready.map((t) => <li key={t.id}><a href={`#/lesson/${t.id}`}>{t.still && <img src={picture(t.still)} alt="" loading="lazy" />}<span><b>{t.title}</b><i>{t.line}</i></span></a></li>)}</ul>}
+      {ready.length > 0 && <ul className="ways even">{ready.map((t, i) => <li key={t.id}><a data-now={now === i} href={`#/lesson/${t.id}`}>{t.still && <img src={picture(t.still)} alt="" loading="lazy" />}<span><b>{t.title}</b><i>{t.line}</i></span></a></li>)}</ul>}
       {later.length > 0 && <ul className="soon">{later.map((t) => <li key={t.id}><span>{t.title}</span><small>আসছে</small></li>)}</ul>}
     </>
   );

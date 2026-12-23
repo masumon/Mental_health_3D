@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
 import { SOURCES, TOPICS } from '../content';
@@ -56,6 +56,15 @@ export function App() {
   // A story sets its own place: its last page is a plain one.
   useEffect(() => { if (page !== 'lesson') document.documentElement.dataset.place = place; }, [place, page]);
   const story = page === 'lesson' && arg ? TOPICS.find((t) => t.id === arg && isOpen(t)) : undefined;
+  // After a step to another page the reading starts at its heading. Without this a screen reader is left on a button that is gone.
+  const came = useRef(false);
+  useEffect(() => {
+    if (!came.current) { came.current = true; return; }
+    const h = document.querySelector<HTMLElement>('main h1');
+    if (!h || h.closest('main')!.contains(document.activeElement)) return;
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }, [path, fresh, hidden]);
   if (hidden || page === 'calendar') return <CalendarPage />;
   return (
     <>

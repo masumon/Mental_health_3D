@@ -1,18 +1,23 @@
+import { useState } from 'react';
 import emergency from '../config/emergency.json';
 import family from '../content/family.json';
 import { SourceList } from './common';
 import { Icon } from './icons';
+import { Listen } from './Listen';
 
 const talk = emergency.helplines.filter((h) => h.door === 'talk');
 
 /** One page for a wall in a school, a clinic or a union office. It names no illness. Printing it hides everything else. */
 export function PosterPage() {
   const p = family.poster;
+  const [now, setNow] = useState(-1);
+  const lines = [p.title, ...p.steps.map((s) => s.text), p.danger].map((text, i) => ({ id: `ui-poster-${i}`, text }));
   return (
     <main className="page" tabIndex={-1}>
+      <Listen lines={lines} onLine={setNow} />
       <section className="poster" aria-labelledby="poster">
         <h1 id="poster">{p.title}</h1>
-        <ol>{p.steps.map((s) => <li key={s.text}><Icon name={s.icon} /><b>{s.text}</b></li>)}</ol>
+        <ol>{p.steps.map((s, i) => <li key={s.text} data-now={now === i + 1}><Icon name={s.icon} /><b>{s.text}</b></li>)}</ol>
         <p className="last">{p.danger}</p>
         <p className="numbers"><span><b>{emergency.emergency.number}</b> {emergency.emergency.name}</span>{talk.map((h) => <span key={h.dial}><b>{h.number}</b> {h.name}. {h.detail}</span>)}</p>
         <small>নম্বর মিলিয়ে দেখা: {new Date(emergency.verified).toLocaleDateString('bn-BD', { dateStyle: 'long' })}। কোনো বিশেষজ্ঞ এখনো এই পাতা দেখে দেননি।</small>
