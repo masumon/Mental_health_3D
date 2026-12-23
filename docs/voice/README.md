@@ -9,7 +9,7 @@
 - **ছোটদের কথা:** কোনো শিশুর গলা রেকর্ড করা হবে না। একজন নারী হালকা গলায় পড়বেন, নকল না করে।
 - **গতি:** মিনিটে প্রায় ৭০ শব্দ, থামাসহ। বিপদের কথা ধীরে টানবেন না, স্পষ্ট করে।
 
-সব মিলিয়ে ৪৬৭৭টি লাইন: নারীর গলায় ২৪৫৭, পুরুষের গলায় ২২২০।
+সব মিলিয়ে ৪৬৮৮টি লাইন: নারীর গলায় ২৪৬৫, পুরুষের গলায় ২২২৩।
 
 | তালিকা | বিষয় | নারী | পুরুষ |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | [`anger`](anger.csv) | কাজের চাপ ও রাগ | ৬ | ৭৩ |
 | [`attraction`](attraction.csv) | আকর্ষণ, ডোপামিন, কর্টিসল | ৮৬ | ২ |
 | [`autism`](autism.csv) | অটিজম: জগৎটা যখন বেশি জোরে | ৬ | ৬৬ |
-| [`before-marriage`](before-marriage.csv) | বিয়ের আগে | ৯০ | ৩ |
+| [`before-marriage`](before-marriage.csv) | বিয়ের আগে | ৯৩ | ৩ |
 | [`bipolar`](bipolar.csv) | খুব উঁচু, খুব নিচু মন | ৫ | ৭৩ |
 | [`body-pain`](body-pain.csv) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | ৪ | ৭০ |
 | [`breakup`](breakup.csv) | সম্পর্ক ভেঙে গেলে | ২ | ৭৬ |
@@ -50,9 +50,9 @@
 | [`marriage-health`](marriage-health.csv) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | ৭ | ৮১ |
 | [`memory`](memory.csv) | ভুলে যাওয়া ও স্মৃতি | ৭২ | ৪ |
 | [`men`](men.csv) | পুরুষের চাপ | ৩ | ৭৪ |
-| [`nightmares`](nightmares.csv) | স্বপ্ন ও দুঃস্বপ্ন | ৭৩ | ০ |
+| [`nightmares`](nightmares.csv) | স্বপ্ন ও দুঃস্বপ্ন | ৭৫ | ০ |
 | [`ocd`](ocd.csv) | খচখচে চিন্তা ও বারবার করা (OCD) | ২ | ৭৬ |
-| [`old-age`](old-age.csv) | একই গল্প তিনবার | ৬ | ৮০ |
+| [`old-age`](old-age.csv) | একই গল্প তিনবার | ৬ | ৮২ |
 | [`one-more`](one-more.csv) | আর একটা, তারপর ঘুমাব | ৭ | ৭৬ |
 | [`online-threat`](online-threat.csv) | ছবি দিয়ে কেউ ভয় দেখালে | ৭৯ | ০ |
 | [`panic-attack`](panic-attack.csv) | প্যানিক অ্যাটাক | ৫০ | ০ |
@@ -64,14 +64,14 @@
 | [`quiet-child`](quiet-child.csv) | কথা থেমে যায়, কথা আটকায় | ৮৩ | ১ |
 | [`recovery`](recovery.csv) | সেরে ওঠা আসলে কেমন | ৪৯ | ২ |
 | [`shame-cycle`](shame-cycle.csv) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | ০ | ৮৬ |
-| [`sleep-paralysis`](sleep-paralysis.csv) | ঘুম ও বোবায় ধরা | ৬ | ৬৫ |
+| [`sleep-paralysis`](sleep-paralysis.csv) | ঘুম ও বোবায় ধরা | ৭ | ৬৬ |
 | [`slow-learning`](slow-learning.csv) | শিখতে দেরি, কথা দেরিতে ফোটে | ১৬ | ৬৬ |
 | [`storm-inside`](storm-inside.csv) | হঠাৎ আবেগের ঝড়, তারপর ফাঁকা | ৩ | ৭০ |
 | [`tension`](tension.csv) | টেনশন ও দুশ্চিন্তা | ৭৭ | ৩ |
 | [`therapies`](therapies.csv) | কোন চিকিৎসায় কী হয় | ৭ | ৬৫ |
 | [`two-homes`](two-homes.csv) | এক উঠান, দুই দরজা | ৮৬ | ২ |
 | [`two-mirrors`](two-mirrors.csv) | দুই আয়না | ১৩ | ৭৬ |
-| [`unreality`](unreality.csv) | সব অবাস্তব লাগা | ৭০ | ১ |
+| [`unreality`](unreality.csv) | সব অবাস্তব লাগা | ৭২ | ১ |
 | [`voices`](voices.csv) | কেউ নেই, অথচ কথা শোনা যায় | ২ | ৯৩ |
 | [`when-to-go`](when-to-go.csv) | কখন আর দেরি নয় | ৫৬ | ১ |
 | [`who-helps`](who-helps.csv) | কে কী করতে পারেন | ৫৫ | ৫ |

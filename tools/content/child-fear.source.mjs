@@ -1,5 +1,5 @@
 // Topic T14, docs/topics/T14.md: a small child's fear and anger, watched together with a grown-up.
-// The body is never opened here. A bird, a cloud, an ember and a little guard show what a seven year old can point at.
+// The body is never opened here; the grown-up finds the real one from the last page (`more` in topics.json). A bird, a cloud, an ember and a little guard show what a seven year old can point at.
 import { back, calm, high, rising, start } from './shared.mjs';
 
 const tuni = { voice: 'inner', who: 'hero' };

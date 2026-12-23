@@ -1,6 +1,7 @@
 // Authoring source: Grandfather's yard. The pictures carry the story and the voice explains.
 // Script outline: research topic T29. People and lines are composed examples, and the app says so.
 import { all, back, brain, calm, CORTEX, inner, into, start } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const low = { heartRate: 70, breathRate: 13, breathDepth: 0.36, tension: 0.15 };
 const uneasy = { heartRate: 88, breathRate: 17, breathDepth: 0.42, tension: 0.3 };
@@ -14,7 +15,7 @@ const two = { away: ['by'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'old-age',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'একই গল্প তিনবার',
   subtitle: 'দাদুর উঠান',
   audience: 'বয়স্ক মানুষ, আর তাঁর ঘরের সবাই',
@@ -128,7 +129,9 @@ export default {
       segments: [
         { text: 'বয়স হলে মন খারাপ থাকবেই।', ev: [], ...runa },
         { text: 'থাকবেই, এমন নয়।', ev: ['nia-depression'], cue: { view: 'face', stage: { poses: { hero: 'notice', by: 'standing' } } } },
-        { text: 'অনেকে মন খারাপ বলেন না। চুপ থাকেন, রাগেন, বা শরীরের ব্যথার কথা বলেন।', ev: ['nia-depression'], cue: { view: 'body' } },
+        { id: 'oa-belief-2b', text: 'মন খারাপের রোগে মস্তিষ্কের কয়েকটা জালের যোগাযোগ বদলায়।', ev: ['kaiser-2015'], cue: moment('thinking-dims', { age: 'older' }) },
+        { id: 'oa-belief-2c', text: 'তাতে শক্তি কমে, ঘুম আর খিদে বদলায়। কারও কর্টিসলও একটু বেশি থাকে, সবার নয়।', ev: ['nhs-depression-symptoms', 'stetler-miller-2011'], cue: moment('low-energy', { age: 'older' }) },
+        { text: 'অনেকে মন খারাপ বলেন না। চুপ থাকেন, রাগেন, বা শরীরের ব্যথার কথা বলেন।', ev: ['nia-depression'], cue: leave('body', {}, { age: 'older', body: 'low' }) },
         { text: 'চিকিৎসা এই বয়সেও কাজ করে।', ev: ['nia-depression'], cue: { view: 'over', stage: { mood: 0 } } },
       ],
     },
@@ -207,5 +210,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দাদুর গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'মন খারাপের রোগে শরীরের ভেতরে কী বদলায়, দুটি ছবি যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'দাদুর গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
 };
