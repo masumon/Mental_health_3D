@@ -44,7 +44,7 @@
   "T41": {"state": "done", "in_app": ["caught-between"]},
   "T42": {"state": "done", "in_app": ["hurt-at-home"]},
   "T43": {"state": "done", "in_app": ["epilepsy"]},
-  "T44": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "শিখতে দেরি, কথা দেরিতে ফোটে"},
+  "T44": {"state": "done", "in_app": ["slow-learning"]},
   "T45": {"state": "done", "in_app": ["breakup"]},
   "T46": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "যে মানুষটা সেবা করে"},
   "T47": {"state": "done", "in_app": ["online-threat"]},

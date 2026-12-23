@@ -255,6 +255,12 @@
       "taken": "শুধু ফোনের নেশা নয়",
       "still": "ot-outside-1",
       "evidence": ["unicef-sextortion", "rahman-2023"]
+    },
+    "slow-learning": {
+      "sees": ["একই জিনিস বারবার শিখেও আটকে যায়", "বয়স বাড়ছে, কথা এক-দুই শব্দে থেমে আছে"],
+      "taken": "অলসতা বা মায়ের দোষ নয়",
+      "still": "lt-marks-3",
+      "evidence": ["rcpsych-slow-learning", "evelina-speech"]
     }
   }
 }

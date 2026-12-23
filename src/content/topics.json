@@ -631,6 +631,21 @@
   ]
  },
  {
+  "id": "slow-learning",
+  "title": "শিখতে বা কথা বলতে দেরি",
+  "line": "শাওনের ছোট চারা",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "lt-onset-5",
+  "beside": "lt-hands",
+  "group": "young",
+  "feels": [
+   "সবাই পারে, আমি আটকে যাই",
+   "শিশুর কথা ফুটছে না",
+   "লোকে বলে মায়ের দোষ"
+  ]
+ },
+ {
   "id": "child-bride",
   "title": "বয়সের আগে বিয়ে",
   "line": "শেফালির স্কুলব্যাগ",

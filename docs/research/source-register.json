@@ -4547,6 +4547,106 @@
    "app_use_bn": "একা চেপে রাখার ভার",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-435",
+   "source_key": "RCP-GLD",
+   "claim_bn": "শেখা চলতে থাকে, ধীরে; মানসিক রোগ নয়; কারণ অনেক সময় অজানা",
+   "source_title": "The child with general learning disability: for parents and carers",
+   "publisher": "Royal College of Psychiatrists",
+   "url": "https://www.rcpsych.ac.uk/mental-health/parents-and-young-people/information-for-parents-and-carers/the-child-with-general-learning-disability-for-parents-and-carers",
+   "doi": "",
+   "published": "2015-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের, পুরোনো",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-436",
+   "source_key": "AAP-LANG",
+   "claim_bn": "কানের পরীক্ষা, স্পিচ থেরাপি; আগে সাহায্যে তফাত; অটিজমের ইশারা হতে পারে",
+   "source_title": "Language Delays in Toddlers: Information for Parents",
+   "publisher": "American Academy of Pediatrics",
+   "url": "https://healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx",
+   "doi": "",
+   "published": "2021-04-30",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাষ্ট্রের",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-437",
+   "source_key": "EVE-SLT",
+   "claim_bn": "এক, দুই ও তিন বছরে কখন দেখাতে হবে",
+   "source_title": "When to be concerned: community speech and language therapy",
+   "publisher": "Evelina London (NHS)",
+   "url": "https://www.evelinalondon.nhs.uk/our-services/community/community-speech-and-language-therapy/when-to-be-concerned.aspx",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "এক হাসপাতালের পাতা",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-438",
+   "source_key": "BD-NDD",
+   "claim_bn": "৯০৬ অভিভাবকের ৭৮.৮% মাঝারি চাপে",
+   "source_title": "Quality of Life, Coping Strategies, and Psychosocial Support Status of Caregivers Having Children With Neurodevelopmental Disabilities",
+   "publisher": "Cureus 2024; 16(9): e68640",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11451428/",
+   "doi": "10.7759/cureus.68640",
+   "published": "2024-09-04",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "কেন্দ্রে আসা মানুষ, ২০১৯",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-439",
+   "source_key": "RCN-STEP",
+   "claim_bn": "ছোট ধাপ, করে দেখানো, বারবার, প্রশংসা",
+   "source_title": "Teaching skills to children with disability",
+   "publisher": "Raising Children Network",
+   "url": "https://raisingchildren.net.au/disability/school-play-work/learning-behaviour/teaching-skills-to-children-with-disability",
+   "doi": "",
+   "published": "2025-12-22",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "অস্ট্রেলিয়ার",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

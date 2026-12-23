@@ -48,6 +48,7 @@ import { korridor } from './poth';
 import { lift } from './lift';
 import { maaghor } from './chula';
 import { maath } from './maath';
+import { matirghor } from './matirghor';
 import { meje } from './meje';
 import { meramat } from './bazar';
 import { mess } from './mess';
@@ -155,4 +156,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   klas,
   biye,
   janala,
+  matirghor,
 };

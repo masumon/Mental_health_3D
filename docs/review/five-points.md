@@ -55,6 +55,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `phobia` | yes, by `feels` | yes; the power cut is dark but silent and short, no needle, blood or animal is shown | yes; inside: network, person, heart, arms, brain | yes: force does not break a fear, avoiding feeds it; a bite and pressure in the chest are never called fear | now yes, family yes, when yes, where yes |
 | `all-eyes` | yes, by `feels` | yes, a long breath in which the eyes grow small | yes, nerves, hands, throat and brain | yes | now yes, family yes, when yes, where yes |
 | `online-threat` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `slow-learning` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -125,6 +126,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `phobia` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `all-eyes` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `online-threat` | y | y | y | y | y | y | y | p | y | y | y | y | y | y |
+| `slow-learning` | y | y | y | y | y | y | y | y | y | y | y | y | p | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

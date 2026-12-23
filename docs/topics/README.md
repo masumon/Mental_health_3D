@@ -51,7 +51,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T39](T39.md) | মন বসে না, স্থির থাকা যায় না (ADHD) | 8 | done |
 | [T40](T40.md) | খাওয়া আর শরীর নিয়ে কষ্ট | 8 | done |
 | [T47](T47.md) | অনলাইনে ছবি দিয়ে ভয় দেখানো | 4 | done |
-| T44 | শিখতে দেরি, কথা দেরিতে ফোটে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
+| [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | done |
 | T46 | যে মানুষটা সেবা করে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T48 | আবেগের ঝড়: হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
