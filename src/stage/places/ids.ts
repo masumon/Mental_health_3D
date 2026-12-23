@@ -90,6 +90,9 @@ export const PLACE_IDS = [
   'duighor',
   'moshari',
   'dupur',
+  'ayna',
+  'bichana',
+  'nouka',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 

@@ -309,6 +309,12 @@
       "taken": "অলস নয়",
       "still": "om-morning-5",
       "evidence": ["raisingchildren-gaming", "who-gaming"]
+    },
+    "two-mirrors": {
+      "sees": ["হঠাৎ রেগে যায়, দরজা বন্ধ করে থাকে", "আয়না বা ছবি নিয়ে মন খারাপ করে"],
+      "taken": "বেয়াদবি নয়",
+      "still": "kb-looks-1",
+      "evidence": ["raisingchildren-puberty", "nimh-teen-brain", "unicef-body-image"]
     }
   }
 }

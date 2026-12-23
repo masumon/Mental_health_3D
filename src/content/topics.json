@@ -406,12 +406,19 @@
   ]
  },
  {
-  "id": "t15",
-  "title": "কৈশোর: শরীর, মন, পরিচয়",
-  "line": "",
+  "id": "two-mirrors",
+  "title": "কৈশোর: শরীর ও মন",
+  "line": "আমি কি স্বাভাবিক?",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "kb-voice-5",
+  "beside": "kb-mother",
+  "group": "young",
+  "feels": [
+   "শরীর বদলে যাচ্ছে, লজ্জা লাগে",
+   "আমি কি স্বাভাবিক?",
+   "চেহারা নিয়ে কথা শুনতে হয়"
+  ]
  },
  {
   "id": "exam-bullying",

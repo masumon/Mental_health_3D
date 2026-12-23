@@ -6243,6 +6243,126 @@
    "url": "https://www.apa.org/topics/social-media-internet/youth-social-media-2024",
    "supports": "শেষহীন স্ক্রল কিশোরদের জন্য বেশি ঝুঁকির, কারণ নিজেকে থামানোর ক্ষমতা তখনো সীমিত; নোটিফিকেশন মন টানে; রাতের সীমা না থাকায় ঘুম কমে",
    "limits": "সামাজিক মাধ্যম নিয়ে লেখা, গেম নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
+   "id": "raisingchildren-puberty",
+   "org": "Raising Children Network (Australia)",
+   "title": "Physical changes in puberty: girls and boys",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/physical-changes-in-puberty",
+   "reviewed": "2026-09-02",
+   "supports": "মস্তিষ্কের বদলে হরমোন বের হতে শুরু করলে বয়ঃসন্ধি শুরু; সাধারণ সীমা মেয়েদের ৮ থেকে ১৩, ছেলেদের ৯ থেকে ১৪; লম্বা হওয়া, ঘাম, ত্বকে তেল ও ব্রণ; স্বরযন্ত্র বড় হয়ে গলা ভাঙা ও ভারী হওয়া; রাতে দেরিতে ঘুম; এগুলো বড় হওয়ার চিহ্ন; মা-বাবার কথা বলা",
+   "limits": "অস্ট্রেলিয়ার অভিভাবকদের জন্য লেখা; বাংলাদেশের আলাদা বয়সের হিসাব নয়"
+  },
+  {
+   "id": "nhs-puberty",
+   "org": "NHS",
+   "title": "Early or delayed puberty",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/early-or-delayed-puberty/",
+   "reviewed": "2026-04-02",
+   "supports": "সাধারণত ৮ থেকে ১৪ বছরে শুরু; ৮ বছরের আগে শুরু হলে বা ১৫ বছরেও শুরু না হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের নির্দেশিকা; দেশের ডাক্তারের কাছে সীমা মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "nhs-heavy-periods",
+   "org": "NHS",
+   "title": "Heavy periods",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/heavy-periods/",
+   "reviewed": "2024-09-19",
+   "supports": "এক থেকে দুই ঘণ্টা পরপর প্যাড বদলানো, সাত দিনের বেশি, বড় জমাট রক্ত, কাপড়ে লেগে যাওয়া, ক্লান্তি বা শ্বাস ছোট লাগা; জীবনে বাধা দিলে বা তীব্র ব্যথা হলে ডাক্তার",
+   "limits": "সব বয়সের জন্য লেখা, শুধু কিশোরীদের জন্য নয়"
+  },
+  {
+   "id": "nhs-wales-periods",
+   "org": "NHS 111 Wales",
+   "title": "Periods",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/periods/",
+   "reviewed": "2025-04-02",
+   "supports": "সাধারণত ১২ বছরের কাছাকাছি শুরু; ২ থেকে ৭ দিন থাকে; পেটব্যথা সাধারণ; ব্যায়াম কাজে লাগতে পারে; তীব্র ব্যথা বা বেশি রক্তে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্য"
+  },
+  {
+   "id": "unicef-bd-periods-2022",
+   "org": "UNICEF Bangladesh",
+   "title": "School girls in Bangladesh learn that periods are nothing to be ashamed of",
+   "year": "2022",
+   "kind": "official",
+   "url": "https://www.unicef.org/bangladesh/en/stories/school-girls-bangladesh-learn-periods-are-nothing-be-ashamed",
+   "reviewed": "2022-06-09",
+   "supports": "মাসিক স্বাভাবিক, লুকানো বা লজ্জার কিছু নয়; প্রায় এক-তৃতীয়াংশ মেয়ে মাসিকে স্কুলে যায় না; প্রথমবারের আগে শুনেছিল প্রায় অর্ধেক; কাপড় ভালো করে না ধুলে ও না শুকালে সংক্রমণ হতে পারে",
+   "limits": "সংবাদগল্প; হিসাবগুলো ২০১৮ সালের জরিপের"
+  },
+  {
+   "id": "unicef-bd-afhs-2021",
+   "org": "UNICEF",
+   "title": "The pursuit of adolescent-friendly mental health services in Bangladesh",
+   "year": "2021",
+   "kind": "official",
+   "url": "https://www.unicef.org/stories/pursuit-of-adolescent-friendly-mental-health-bangladesh",
+   "reviewed": "2021-09-23",
+   "supports": "সরকারি স্বাস্থ্যকেন্দ্রে ১০ থেকে ১৯ বছরের জন্য কৈশোরবান্ধব সেবা; মাসিক ও বয়ঃসন্ধির তথ্য, মনের সহায়তা, পরামর্শ",
+   "limits": "২০২১ সালের লেখা; কোন কেন্দ্র এখন খোলা, প্রকাশের আগে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "nhs-pmdd",
+   "org": "NHS",
+   "title": "PMDD (premenstrual dysphoric disorder)",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/",
+   "reviewed": "2026-08-20",
+   "supports": "মাসিকের এক-দুই সপ্তাহ আগে তীব্র মন খারাপ, শুরু হওয়ার কদিন পরে কমে; অন্তত দুই মাসিকের ডায়েরি; ডাক্তার",
+   "limits": "গল্পের মীমের এই সমস্যা আছে, এমন বলা হয়নি"
+  },
+  {
+   "id": "nhsinform-pms",
+   "org": "NHS inform (Scotland)",
+   "title": "Premenstrual syndrome (PMS): girls and young women",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhsinform.scot/healthy-living/womens-health/girls-and-young-women-puberty-to-around-25/periods-and-menstrual-health/premenstrual-syndrome-pms/",
+   "reviewed": "2023-02-28",
+   "supports": "মেজাজ ওঠানামা, মন খারাপ, উদ্বেগ, খিটখিটে ভাব, ক্লান্তি; মাসিক শুরু হলে সাধারণত কমে, কদিনে চলে যায়; হালকা ব্যায়াম, ঘুম, ডায়েরি; রোজকার জীবনে বাধা দিলে ডাক্তার",
+   "limits": "স্কটল্যান্ডের তথ্য"
+  },
+  {
+   "id": "youngminds-body-image",
+   "org": "YoungMinds",
+   "title": "Body image: a guide for young people",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.youngminds.org.uk/young-person/coping-with-life/body-image/",
+   "reviewed": "2026-05",
+   "supports": "ওজন, খাবার বা চেহারা নিয়ে কথা ঠাট্টা বা উপকার করতে বললেও মনে থেকে যায়; ছবি প্রায়ই বদলানো বা সাজানো; বন্ধু, বিশ্বাসের বড় কেউ বা স্বাস্থ্যকর্মীকে বলা",
+   "limits": "যুক্তরাজ্যের সংস্থার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "unicef-body-image",
+   "org": "UNICEF (interview with Dr Lisa Damour)",
+   "title": "Helping teens with body image",
+   "year": "তারিখ নেই",
+   "kind": "commentary",
+   "url": "https://www.unicef.org/parenting/mental-health/teens-body-image",
+   "supports": "অনলাইনের অনেক ছবি স্বাভাবিক নয়, তুলনাও ন্যায্য নয়; বড়রা চেহারা বা ওজন নিয়ে মন্তব্য করলে খারাপ হতে পারে; মানুষটা কেমন, সেদিকে মন দেওয়া; খাবার বাদ দিলে খেয়াল করা, দরকারে ডাক্তার",
+   "limits": "বিশেষজ্ঞের সাক্ষাৎকার; পাতায় তারিখ নেই"
+  },
+  {
+   "id": "aachol-transport-2022",
+   "org": "Aachol Foundation, reported by Dhaka Tribune",
+   "title": "Survey of women on public transport in Dhaka",
+   "year": "2022",
+   "kind": "commentary",
+   "url": "https://www.dhakatribune.com/amp/bangladesh/289151/study-nearly-47%25-of-women-on-public-transport",
+   "reviewed": "2022-06-03",
+   "supports": "ঢাকায় ৮০৫ জন ১৩ থেকে ৩৫ বছরের মেয়ে ও নারীর জরিপ; ছয় মাসে ৬৩.৪% কোনো না কোনো হয়রানির শিকার; ২৯.৪% ভয়ে থাকেন; ২০.৪% বাস বা ট্রেনে ওঠা ছেড়েছেন",
+   "limits": "সংবাদপত্রের খবর; কীভাবে বাছাই করা হয়েছে লেখা নেই, সমকক্ষ পর্যালোচনা হয়নি; শুধু ঢাকা, তাই গল্পে সংখ্যা বলা হয়নি"
   }
  ]
 }
