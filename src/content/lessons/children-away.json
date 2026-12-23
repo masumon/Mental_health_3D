@@ -1,0 +1,1919 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "children-away",
+ "version": "0.1.0",
+ "title": "সন্তান দূরে, মাসিক বন্ধ",
+ "subtitle": "হাসিনার বারান্দা",
+ "audience": "মাঝবয়সী নারী, আর তাঁর স্বামী ও সন্তান",
+ "ages": [
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে ফাঁকা ঘর, গরমের ঝলক, ঘুমহীন রাত আর মাসিক বন্ধ হওয়ার কথা আছে। অস্বস্তি লাগলে থামুন, বা পরে আসুন। হাসিনা বানানো চরিত্র।",
+ "objectives": [
+  "মাসিক বন্ধের সময় শরীর, ঘুম আর মনে কী হতে পারে",
+  "ফাঁকা দিনগুলো একটু একটু করে ভরা",
+  "কোন লক্ষণে দেরি না করে ডাক্তার"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "ca-onset",
+   "title": "একটা প্লেট",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "near",
+      "by"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-onset-1",
+     "text": "বিকেল। হাসিনা এতক্ষণে ভাত নিয়ে বসলেন।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-onset-2",
+     "text": "একসময় চারটা প্লেট নামত।",
+     "start": 4.6,
+     "end": 7.9,
+     "evidence": [],
+     "cue": {
+      "view": "plate",
+      "stage": {
+       "glow": [
+        "plates"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-onset-3",
+     "text": "ছেলে এখন ঢাকায়। মেয়ের বিয়ে হয়ে গেছে।",
+     "start": 7.9,
+     "end": 12.6,
+     "evidence": [],
+     "cue": {
+      "view": "rack",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-onset-4",
+     "text": "আজ একটাই।",
+     "start": 12.6,
+     "end": 15.6,
+     "evidence": [],
+     "cue": {
+      "view": "plate"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-onset-5",
+     "text": "এখন আমার কাজ কী?",
+     "start": 15.6,
+     "end": 18.6,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 76,
+       "breathRate": 14,
+       "breathDepth": 0.38,
+       "tension": 0.2
+      },
+      "stage": {
+       "thoughts": [
+        "আমার কাজ কী?"
+       ],
+       "mood": 0.2,
+       "stretch": 0.25,
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "duration": 18.6
+  },
+  {
+   "id": "ca-rooms",
+   "title": "ঘরটা বড় হচ্ছে",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "room",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0.25,
+     "mood": 0.2,
+     "poses": {
+      "hero": "gaze"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-rooms-1",
+     "text": "বিছানা দুটো তিনি রোজ ঝাড়েন। কেউ শোয় না।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "ca-rooms-2",
+     "text": "দরজায় পেনসিলের দাগ। কে কতটা লম্বা হলো।",
+     "start": 4.8,
+     "end": 9.4,
+     "evidence": [],
+     "cue": {
+      "view": "heights",
+      "stage": {
+       "glow": [
+        "heights"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-rooms-3",
+     "text": "ঘরটা যেন রোজ একটু করে বড় হয়।",
+     "start": 9.4,
+     "end": 13.2,
+     "evidence": [],
+     "cue": {
+      "view": "empty",
+      "stage": {
+       "stretch": 1,
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-rooms-4",
+     "text": "ফোন করব? ওরা তো ব্যস্ত।",
+     "start": 13.2,
+     "end": 16.4,
+     "evidence": [],
+     "cue": {
+      "view": "bench",
+      "stage": {
+       "glow": [
+        "phone"
+       ],
+       "thoughts": [
+        "ওরা তো ব্যস্ত"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ca-rooms-5",
+     "text": "সন্তান দূরে গেলে এমন একা লাগতেই পারে। এতে লজ্জার কিছু নেই।",
+     "start": 16.4,
+     "end": 22.8,
+     "evidence": [
+      "nhs-loneliness"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "thoughts": [],
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 22.8
+  },
+  {
+   "id": "ca-heat",
+   "title": "হঠাৎ গরম",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "body",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 94,
+     "breathRate": 17,
+     "breathDepth": 0.5,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "ease": 4,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0.3,
+     "mood": 0.1,
+     "glow": [
+      "hot-chest"
+     ],
+     "poses": {
+      "hero": "startle"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-heat-1",
+     "text": "হঠাৎ বুক থেকে মুখ পর্যন্ত গরম উঠে এল।",
+     "start": 0,
+     "end": 4.5,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "hot-chest",
+        "hot-neck",
+        "hot-face"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-2",
+     "text": "পাখা ছাড়লেন।",
+     "start": 4.5,
+     "end": 7.5,
+     "evidence": [],
+     "cue": {
+      "view": "fan",
+      "stage": {
+       "glow": [
+        "fan",
+        "hot-face"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-3",
+     "text": "একটু পরেই শীত। পাখা বন্ধ।",
+     "start": 7.5,
+     "end": 10.9,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "wide",
+      "physiology": {
+       "heartRate": 76,
+       "breathRate": 14,
+       "breathDepth": 0.38,
+       "tension": 0.2
+      },
+      "ease": 8,
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-4",
+     "text": "চলুন, ভেতরে দেখি।",
+     "start": 10.9,
+     "end": 13.9,
+     "evidence": [],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "solid",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-5",
+     "text": "মস্তিষ্কের এই ছোট জায়গাটা শরীরের তাপ সামলায়।",
+     "start": 13.9,
+     "end": 19.2,
+     "evidence": [
+      "openstax-heat"
+     ],
+     "cue": {
+      "view": "network",
+      "highlight": [
+       "hypothalamus"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-6",
+     "text": "মাসিক বন্ধের বয়সে হরমোন কমে। তখন কারও কারও এমন গরমের ঝলক আসে।",
+     "start": 19.2,
+     "end": 25.9,
+     "evidence": [
+      "nhsw-menopause",
+      "who-menopause"
+     ],
+     "cue": {
+      "view": "upper",
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 17,
+       "breathDepth": 0.5,
+       "tension": 0.2
+      },
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-7",
+     "text": "বুকও ধড়ফড় করতে পারে। করলে ডাক্তারকে জানান।",
+     "start": 25.9,
+     "end": 31,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "heart",
+      "highlight": [
+       "heart-ventricles"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-8",
+     "text": "বুকে ব্যথা না কমলে, বা শ্বাস আটকে এলে, এটা ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।",
+     "start": 31,
+     "end": 39.6,
+     "evidence": [
+      "nhs-chest-pain",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "glow": [],
+       "poses": {
+        "hero": "sit"
+       }
+      },
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 10,
+      "overlay": "emergency"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার কোনটা চেনা লাগে?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "হঠাৎ গরম",
+      "cue": {
+       "view": "body",
+       "physiology": {
+        "heartRate": 94,
+        "breathRate": 17,
+        "breathDepth": 0.5,
+        "tension": 0.2
+       },
+       "ease": 4,
+       "stage": {
+        "glow": [
+         "hot-chest",
+         "hot-neck",
+         "hot-face"
+        ],
+        "poses": {
+         "hero": "startle"
+        }
+       }
+      },
+      "reply": "হালকা কাপড় আর ঠান্ডা জায়গা কাজে লাগে। বেশি কষ্ট হলে ডাক্তার আছেন।",
+      "evidence": [
+       "nhsw-menopause"
+      ]
+     },
+     {
+      "text": "রাতে ঘুম ভাঙা",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "hero": "awake"
+        }
+       }
+      },
+      "reply": "এই বয়সে অনেকেরই হয়। সামনে হাসিনার একটা রাত আছে।",
+      "evidence": [
+       "nhsw-menopause",
+       "who-menopause"
+      ]
+     },
+     {
+      "text": "কথা ভুলে যাওয়া",
+      "cue": {
+       "view": "bench",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "hero": "gaze"
+        }
+       }
+      },
+      "reply": "মনে রাখতে কষ্ট হওয়াও এ সময়ের একটা চেনা লক্ষণ। কাজ আটকে গেলে দেখিয়ে নিন।",
+      "evidence": [
+       "nhsw-menopause"
+      ]
+     },
+     {
+      "text": "কিছুই না",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "hero": "sit"
+        }
+       }
+      },
+      "reply": "সেটাও ঠিক আছে। কারও কারও প্রায় কিছুই হয় না।",
+      "evidence": [
+       "who-menopause"
+      ]
+     }
+    ]
+   },
+   "duration": 39.6
+  },
+  {
+   "id": "ca-night",
+   "title": "রাত তিনটা",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "nishi",
+     "away": [
+      "near"
+     ],
+     "stretch": 0.5,
+     "mood": 0.25
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-night-1",
+     "text": "রাত তিনটা। গা ঘেমে ঘুম ভেঙে গেছে।",
+     "start": 0,
+     "end": 4.1,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "hot-neck"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-night-2",
+     "text": "আজও ঘুমটা হলো না।",
+     "start": 4.1,
+     "end": 7.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "thoughts": [
+        "আজও না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "ca-night-3",
+     "text": "ঘুম কম হলে মন সামান্য কথাতেও বেশি নড়ে ওঠে।",
+     "start": 7.1,
+     "end": 12.1,
+     "evidence": [
+      "goldstein-2013"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "highlight": [
+       "amygdala"
+      ],
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "ease": 10
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-night-4",
+     "text": "হরমোনের বদল, ভাঙা ঘুম, ফাঁকা ঘর। তিনটা একসঙ্গে এলে মন ভারী হতে পারে।",
+     "start": 12.1,
+     "end": 19.4,
+     "evidence": [
+      "nhsw-menopause",
+      "who-menopause",
+      "nhs-loneliness"
+     ],
+     "cue": {
+      "view": "brain",
+      "highlight": [],
+      "physiology": {
+       "heartRate": 76,
+       "breathRate": 14,
+       "breathDepth": 0.38,
+       "tension": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-night-5",
+     "text": "এটা আপনার দোষ নয়, দুর্বলতাও নয়।",
+     "start": 19.4,
+     "end": 23.5,
+     "evidence": [
+      "nhs-depression"
+     ],
+     "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.3
+      },
+      "physiology": {
+       "heartRate": 76,
+       "breathRate": 14,
+       "breathDepth": 0.38,
+       "tension": 0.2
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "ঘর বড় হওয়া একটা উপমা। মনের ভার মস্তিষ্কের একটা জায়গা থেকে আসে না।",
+   "duration": 23.5
+  },
+  {
+   "id": "ca-outside",
+   "title": "বাইরে থেকে",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "by"
+     ],
+     "poses": {
+      "hero": "blank",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-outside-1",
+     "text": "এত মেজাজ কিসের? ঘরে তো এখন কাজও কম।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ca-outside-2",
+     "text": "হাসিনা কিছু বললেন না।",
+     "start": 4.3,
+     "end": 7.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "ground"
+       },
+       "mood": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-outside-3",
+     "text": "স্বামী মেজাজ দেখলেন। ভাঙা ঘুমটা দেখলেন না।",
+     "start": 7.3,
+     "end": 12.2,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "empty",
+      "stage": {
+       "stretch": 0.8
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "স্বামীর জায়গায় হলে কী বলতেন?",
+    "options": [
+     {
+      "text": "বয়স হলে এমনই হয়।",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "ground",
+         "near": "sit"
+        },
+        "stretch": 0.9
+       }
+      },
+      "reply": "এতে কথা ওখানেই থেমে যায়। তাঁর কষ্টটা শোনা হয় না।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "রাতে ঘুম হয়নি, না?",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "toLeft",
+         "near": "toRight"
+        },
+        "stretch": 0.25,
+        "mood": 0
+       }
+      },
+      "reply": "একটা ছোট প্রশ্ন। তাতেই তিনি বলার জায়গা পান।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "নাটক কোরো না তো।",
+      "fits": false,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "ground",
+         "near": "sit"
+        },
+        "stretch": 1
+       }
+      },
+      "reply": "ঠাট্টা বা খোঁটায় মানুষ আরও চুপ হয়ে যায়।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "আজ রান্নাটা আমি দেখি।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "poses": {
+         "hero": "toLeft",
+         "near": "toRight"
+        },
+        "stretch": 0.25,
+        "mood": 0
+       }
+      },
+      "reply": "কাজে হাত লাগানোও পাশে থাকা।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     }
+    ]
+   },
+   "duration": 12.2
+  },
+  {
+   "id": "ca-belief",
+   "title": "সব কি শেষ?",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "visit",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "near"
+     ],
+     "poses": {
+      "hero": "toRight",
+      "by": "tellLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-belief-1",
+     "text": "মাসিক বন্ধ মানে নারীজীবন শেষ। আমাকেও সবাই তা-ই বলত।",
+     "start": 0,
+     "end": 5.7,
+     "evidence": [],
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "ca-belief-2",
+     "text": "শেষ নয়। এটা রোগও নয়, বয়সের একটা স্বাভাবিক বদল।",
+     "start": 5.7,
+     "end": 11.3,
+     "evidence": [
+      "who-menopause"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-belief-3",
+     "text": "তবে কষ্ট হলে সেটা সত্যি। আর তা কমানোর উপায় আছে।",
+     "start": 11.3,
+     "end": 16.8,
+     "evidence": [
+      "who-menopause",
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "visit"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-belief-4",
+     "text": "আমরা মঙ্গলবারে কাঁথা নিয়ে বসি। তুমিও এসো।",
+     "start": 16.8,
+     "end": 21.7,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "glow": [
+        "basket"
+       ],
+       "poses": {
+        "by": "tellLeft",
+        "hero": "toRight"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    }
+   ],
+   "duration": 21.7
+  },
+  {
+   "id": "ca-day",
+   "title": "দিনটা একটু ভরুন",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 76,
+     "breathRate": 14,
+     "breathDepth": 0.38,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0.7,
+     "mood": 0.15
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-day-1",
+     "text": "সুতির হালকা কাপড়। হাতের কাছে পানি আর পাখা।",
+     "start": 0,
+     "end": 5,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "fan",
+      "stage": {
+       "glow": [
+        "fan"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-day-2",
+     "text": "চা বা ঝালে গরম বাড়ে কি না, নিজেই খেয়াল করুন।",
+     "start": 5,
+     "end": 10.3,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-day-3",
+     "text": "নিজে নিজে হরমোনের বড়ি নয়। আগে ডাক্তারের সঙ্গে কথা।",
+     "start": 10.3,
+     "end": 16.1,
+     "evidence": [
+      "who-menopause",
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "ঘরটা আবার ছোট করুন। তিনটা জিনিস ছুঁয়ে দিন।",
+    "done": "ঘর একই আছে। শুধু আর অত বড় লাগে না।",
+    "note": "এটা একটা ছবি। আসল জীবনে সময় লাগে, আর তাতে দোষ নেই।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "glow": [],
+      "poses": {
+       "hero": "sit"
+      }
+     }
+    },
+    "from": {
+     "stretch": 1,
+     "mood": 0.35
+    },
+    "spots": [
+     {
+      "mark": "phone",
+      "name": "ফোন",
+      "reply": "সন্তানের সঙ্গে একটা সময় ঠিক করুন। যেমন, রোজ বিকেল পাঁচটা।",
+      "evidence": [
+       "nhs-loneliness",
+       "who-depression"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "sandals",
+      "name": "স্যান্ডেল",
+      "reply": "রোজ একটু হাঁটা। একা না গেলে আরও ভালো।",
+      "evidence": [
+       "nhsw-menopause",
+       "who-depression"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "basket",
+      "name": "সেলাইয়ের ঝুড়ি",
+      "reply": "ভালো লাগার একটা কাজ, আর যাদের সঙ্গে করা যায়।",
+      "evidence": [
+       "nhs-loneliness",
+       "who-depression"
+      ],
+      "cue": {
+       "view": "touch",
+       "stage": {
+        "poses": {
+         "hero": "hold"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "duration": 16.1
+  },
+  {
+   "id": "ca-walk",
+   "title": "তুমি শুধু মা নও",
+   "beat": "companion",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "aal"
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-walk-1",
+     "text": "চলো, আজ একসঙ্গে হাঁটি। তুমি শুধু মা নও।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ca-walk-2",
+     "text": "হাঁটতে হাঁটতে হাসিনা রাতগুলোর কথা বললেন।",
+     "start": 4.6,
+     "end": 9.3,
+     "evidence": [],
+     "cue": {
+      "view": "side"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-walk-3",
+     "text": "আমি ভাবতাম রাগ। তুমি তো ঘুমাতেই পারোনি।",
+     "start": 9.3,
+     "end": 13.9,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ca-walk-4",
+     "text": "মনের কথা বিশ্বাসের কাউকে বলা, আর একটু হাঁটা। দুটোই মনের জন্য ভালো।",
+     "start": 13.9,
+     "end": 21,
+     "evidence": [
+      "who-depression"
+     ],
+     "cue": {
+      "view": "away"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 21
+  },
+  {
+   "id": "ca-help",
+   "title": "ডাক্তারের ঘরে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-help-1",
+     "text": "গরম, ঘুম, মন, সবটাই বলুন। এতে লজ্জার কিছু নেই।",
+     "start": 0,
+     "end": 5.3,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "ca-help-2",
+     "text": "উপায় কয়েক রকম। কোনটা আপনার জন্য ঠিক, দেখে বলব।",
+     "start": 5.3,
+     "end": 10.8,
+     "evidence": [
+      "nhsw-menopause",
+      "who-menopause"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "ca-help-3",
+     "text": "মাসিক পুরো এক বছর বন্ধ থাকার পর আবার রক্ত গেলে, একবার হলেও তাড়াতাড়ি দেখান।",
+     "start": 10.8,
+     "end": 18.8,
+     "evidence": [
+      "nhs-postmeno-bleeding",
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-help-4",
+     "text": "বেশির ভাগ সময় বড় কিছু নয়। তবু পরীক্ষাটা দরকার।",
+     "start": 18.8,
+     "end": 24.4,
+     "evidence": [
+      "nhs-postmeno-bleeding"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-help-5",
+     "text": "৪৫ বছরের আগে মাসিক বন্ধ হলেও ডাক্তারকে জানান।",
+     "start": 24.4,
+     "end": 29.6,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-help-6",
+     "text": "দুই সপ্তাহ ধরে প্রায় সারা দিন মন খারাপ, বা কিছুই ভালো না লাগা। এটাও বলার মতো কষ্ট।",
+     "start": 29.6,
+     "end": 38.2,
+     "evidence": [
+      "who-depression"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-help-7",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 38.2,
+     "end": 44.3,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-help-8",
+     "text": "স্ত্রীরোগের ডাক্তার, বা কাছের স্বাস্থ্যকেন্দ্র দিয়ে শুরু করুন।",
+     "start": 44.3,
+     "end": 51.1,
+     "evidence": [
+      "who-menopause"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 51.1
+  },
+  {
+   "id": "ca-close",
+   "title": "দুইটা প্লেট",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "baranda",
+     "away": [
+      "by"
+     ],
+     "stretch": 0.15,
+     "poses": {
+      "hero": "hold",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "ca-close-1",
+     "text": "কাঁথায় নতুন একটা ফুল উঠছে।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "view": "body"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-close-2",
+     "text": "বিকেল পাঁচটা। ফোনটা বাজল।",
+     "start": 3.6,
+     "end": 7,
+     "evidence": [],
+     "cue": {
+      "view": "bench",
+      "stage": {
+       "glow": [
+        "phone"
+       ],
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-close-3",
+     "text": "আজ প্লেট আমি নামাই। দুইটা।",
+     "start": 7,
+     "end": 10.5,
+     "evidence": [],
+     "cue": {
+      "view": "table",
+      "stage": {
+       "stretch": 0,
+       "glow": [
+        "two"
+       ],
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "ca-close-4",
+     "text": "গরমের ঝলক আবার আসতে পারে। এবার তিনি জানেন, এটা কী, আর কাকে বলবেন।",
+     "start": 10.5,
+     "end": 17.5,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-close-5",
+     "text": "আপনিও একা নন।",
+     "start": 17.5,
+     "end": 20.5,
+     "evidence": [
+      "nhs-loneliness"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 20.5
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "khala",
+   "near": "karim"
+  },
+  "aal": {
+   "hero": "khala",
+   "near": "karim"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "মেনোপজ",
+   "en": "Menopause",
+   "meaning": "টানা এক বছর মাসিক না হওয়া। বেশির ভাগের ৪৫ থেকে ৫৫ বছরের মধ্যে হয়।",
+   "evidence": [
+    "nhsw-menopause",
+    "who-menopause"
+   ]
+  },
+  {
+   "term": "গরমের ঝলক",
+   "en": "Hot flush",
+   "meaning": "হঠাৎ মুখ, গলা আর বুকে খুব গরম বা ঠান্ডা লাগা।",
+   "evidence": [
+    "nhsw-menopause"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "মাসিক এক বছর বন্ধ, আবার একটু রক্ত গেল। কী করবেন?",
+   "options": [
+    "আবার হলে দেখব",
+    "একবার হলেও ডাক্তার দেখাব",
+    "কাউকে বলব না"
+   ],
+   "answer": 1,
+   "explain": "বেশির ভাগ সময় বড় কিছু নয়, তবু পরীক্ষা দরকার।",
+   "scene": "ca-help",
+   "evidence": [
+    "nhs-postmeno-bleeding"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "ঘরের মানুষ কীভাবে পাশে থাকতে পারেন?",
+   "options": [
+    "বয়সের দোষ বলে",
+    "ঠাট্টা করে",
+    "জিজ্ঞেস করে, শুনে, একসঙ্গে হেঁটে"
+   ],
+   "answer": 2,
+   "explain": "শোনা আর ছোট কাজে হাত লাগানো, দুটোই পাশে থাকা।",
+   "scene": "ca-outside",
+   "evidence": [
+    "nhs-helping-others"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "গরমের ঝলক, ভাঙা ঘুম সত্যি। দোষ নয়।",
+   "still": "ca-heat-1"
+  },
+  {
+   "text": "ফোনের সময়, হাঁটা, একটা দল।",
+   "still": "ca-belief-4"
+  },
+  {
+   "text": "ঠাট্টা নয়। জিজ্ঞেস করুন, শুনুন।",
+   "still": "ca-walk-3"
+  },
+  {
+   "text": "এক বছর পর আবার রক্ত গেলে তাড়াতাড়ি ডাক্তার।",
+   "still": "ca-help-3"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "শরীরের লক্ষণের অংশ স্ত্রীরোগ চিকিৎসকের দেখা দরকার।",
+  "বুকের ব্যথা, এক বছর পর রক্ত যাওয়া আর দীর্ঘ মন খারাপকে গরমের ঝলক বা বয়সের দোষ বলে সরিয়ে রাখা হয় না।",
+  "কোনো ওষুধের নাম বা মাত্রা নেই। হরমোন ওষুধ নিয়ে সিদ্ধান্ত ডাক্তারের সঙ্গে।",
+  "ঘর বড় হওয়া উপমা, আর সেটা পর্দায় লেখা থাকে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "হাসিনার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 247.1
+}

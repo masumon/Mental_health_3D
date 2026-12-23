@@ -122,6 +122,9 @@ export const POSES = {
   /** Small before something that goes on for ever; and the same person when it has let go. */
   lost: of(stand, { nod: -9, look: 4, eyes: [2, 6], shoulders: 0.03, worry: 0.85, ease: 0, mouth: 0.3, handL: [0.04, 0.93, 0.2], handR: [-0.04, 0.92, 0.21], palmL: [-0.7, 0, -0.7], palmR: [0.7, 0, -0.7], aimL: [-0.7, 0.4, 0.2], aimR: [0.7, 0.4, 0.2], elbowL: [1, -0.6, 0], elbowR: [-1, -0.6, 0], curlL: 0.6, curlR: 0.6 }),
   free: of(stand, { nod: -4, look: 5, eyes: [2, 3], shoulders: 0, worry: 0, ease: 0.7, handL: [0.25, 0.74, 0.05], handR: [-0.25, 0.74, 0.04] }),
+  /** Washing at a tap: both hands under the water, eyes on them. And the same person turned to someone on the left. */
+  wash: of(stand, { lean: 7, nod: 19, look: 1, eyes: [0, -13], shoulders: 0.014, worry: 0.6, ease: 0, mouth: 0.1, handL: [0.05, 0.9, 0.36], palmL: [-0.9, 0.1, -0.2], aimL: [-0.35, -0.12, 1], elbowL: [1, -0.6, -0.3], curlL: 0.4, handR: [-0.035, 0.915, 0.35], palmR: [0.8, -0.45, -0.1], aimR: [0.55, -0.05, 1], elbowR: [-1, -0.6, -0.3], curlR: 0.35 }),
+  heed: of(stand, { turn: 14, look: 36, eyes: [6, -1], nod: 4, ease: 0.25, worry: 0.15, handL: [0.12, 0.92, 0.22], palmL: [-0.8, 0, -0.5], aimL: [-0.5, -0.1, 1], elbowL: [1, -0.6, -0.4], curlL: 0.45, handR: [-0.1, 0.9, 0.22], palmR: [0.8, 0, -0.5], aimR: [0.5, -0.1, 1], elbowR: [-1, -0.6, -0.4], curlR: 0.45 }),
   /** An easy morning walk. */
   stroll: of(stand, { nod: 1, look: 3, ease: 0.45, walk: 1, handL: [0.24, 0.75, 0.05], handR: [-0.24, 0.75, 0.05] }),
   /** Damp palms: one is wiped with the other, sitting on the edge of the bed or standing at the mirror. */
@@ -138,6 +141,13 @@ export const POSES = {
   /** On one side, eyes open, with no reason to get up. */
   abed: of(lie, { roll: 72, eyes: [-2, -7], worry: 0.35, ease: 0, mouth: 0.1, nod: 14, handL: [0.15, 1.3, 0.2], palmL: [-0.9, 0.1, -0.3], aimL: [-0.15, 1, -0.1], elbowL: [0.3, -1, 0.5], handR: [0.13, 1.1, 0.2], palmR: [0.9, 0, -0.3], aimR: [0.5, 0.7, 0.15], elbowR: [-0.2, -1, 0.35], curlR: 0.5, footL: [0.05, 0.03, -0.1], footR: [-0.06, 0.06, -0.05] }),
   rested: of(lie, { eyes: [0, -28], ease: 0.7, handL: [0.07, 0.93, 0.21], palmL: [-0.1, -0.1, -1], aimL: [-0.95, 0.1, -0.02], elbowL: [1, -0.3, -0.35], handR: [-0.08, 1.0, 0.215], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
+  /** Standing on a road: a jolt, then held to the spot; a hand on a rail, looking round; eyes on one's own feet; turned to a friend. */
+  jolt: of(stand, { hip: [0, 0.81, -0.03], lean: 5, nod: 8, look: 22, eyes: [10, 0], shoulders: 0.045, worry: 0.95, ease: 0, mouth: 0.45, handL: [0.2, 1.06, 0.24], palmL: [-0.3, -0.3, 1], aimL: [-0.25, 0.9, 0.35], elbowL: [1, -0.8, -0.3], curlL: 0.3, handR: [-0.13, 1.1, 0.23], palmR: [0.3, -0.2, -0.9], aimR: [0.6, 0.75, 0.1], elbowR: [-1, -0.8, -0.2], curlR: 0.35, footL: [0.11, 0, 0.08], footR: [-0.11, 0, -0.07] }),
+  rooted: of(stand, { lean: 3, nod: 5, look: 5, eyes: [2, 0], shoulders: 0.035, worry: 0.85, ease: 0, mouth: 0.2, handL: [0.23, 0.77, 0.08], handR: [-0.23, 0.77, 0.08], curlL: 0.95, curlR: 0.95, footL: [0.075, 0, 0.01], footR: [-0.075, 0, 0] }),
+  rail: of(stand, { nod: 1, look: -18, eyes: [-8, 1], worry: 0.3, ease: 0.1, handR: [-0.4, 0.935, 0.15], palmR: [0.05, -1, 0.05], aimR: [-0.1, -0.15, 1], elbowR: [-1, -0.2, -0.8], curlR: 0.6 }),
+  footing: of(stand, { lean: 4, nod: 27, eyes: [0, -16], shoulders: 0.01, worry: 0.3, ease: 0.1, footL: [0.1, 0, 0.05], footR: [-0.1, 0, 0.04] }),
+  hearLeft: of(stand, { turn: 14, look: 34, eyes: [7, 0], nod: 3, ease: 0.45, worry: 0.1 }),
+  stayRight: of(stand, { lean: 3, turn: -12, look: -26, eyes: [-7, -1], nod: 5, ease: 0.4, worry: 0.15, handR: [-0.13, 0.95, 0.31], palmR: [0.2, 1, 0.1], aimR: [-0.3, 0.1, 1], elbowR: [-0.9, -1, -0.3], curlR: 0.2 }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];

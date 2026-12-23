@@ -49,7 +49,10 @@ When something passes, write the date, device and commit beside it. When it fail
 
 | Merged | What | Checked before the merge | Left for the PC |
 |---|---|---|---|
-| 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 48 still pictures looked at | its browser suite `before-marriage`, sound, a phone; the law lines by a lawyer |
+| 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 49 still pictures looked at | its browser suite `before-marriage`, sound, a phone; the law lines by a lawyer |
 | 2026-12-23 | `control-at-home` (Salma) | types, unit tests, build | its browser suite `control-at-home`, sound, a phone; the law and safety lines by a lawyer and a women's support organisation |
 | 2026-12-23 | `low-mood` | types, unit tests, build | its browser suite `low-mood`, sound, a phone |
+| 2026-12-23 | `ocd` | types, unit tests, build | its browser suite `ocd`, sound, a phone; the lines on prayer and faith by a religious scholar |
+| 2026-12-23 | `after-trauma` | read only, not run | its browser suite `after-trauma`, sound, a phone; its 47 still pictures; hearing by someone who has lived through a crash |
+| 2026-12-23 | `children-away` | read only, not run | its browser suite `children-away`, sound, a phone; its 49 still pictures; the medical lines by a gynaecologist |
 | 2026-12-23 | `pregnancy` (Nazma), places `brishti` and `sokal`, people `nazma` and `selim` | nothing was run on this code: no types, tests, build, pictures or browser, only reading | everything. First `npx tsc --noEmit -p .`, then `npm run build` and `npm run stills -- --missing` (the unit tests fail until the stills exist), `npm test`, and the browser suite `pregnancy`. Look at: her hand on the belly, the quilts, the light in the belly, the bowl and its drops, the van at the door, all six things within reach of a finger on a phone |

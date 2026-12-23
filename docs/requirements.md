@@ -4,6 +4,37 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 
 **done** = built and checked here. **part** = begun. **open** = not begun. **owner** = waits for the owner. "Done" never means clinically reviewed.
 
+## The owner's own words (43)
+
+*Said on 23 December 2026. This comes before every summary below it. Read 42 together with it.*
+
+> "মূল উদ্দেশ্য এই ধরনের মানুষকে বুঝানো। … লেখা কম, বাস্তব 3D … যাতে মানুষ বুঝতে পারে কেন হয়, কীভাবে হয়, কোনটির জন্য কী দায়ী, কী মনে হয়, পরিবেশ কী রকম ফিল হয়, বাস্তবতা-অবাস্তবতা, কষ্ট, মানুষের উপহাস, সঠিক চিকিৎসা … 3D জীবন্ত গল্প … একদম বৈজ্ঞানিক এবং সাইকোলজিক্যালভাবে।"
+
+(Spelling tidied, "…" where words were left out.) What it asks for:
+
+| # | Asked | Where it is answered |
+|---|---|---|
+| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T42 added for it |
+| 43.2 | 3D like real events, few words | every story, [quality bar](quality-bar.md) |
+| 43.3 | For each problem: why, how, what is to blame, what it feels like, the surroundings, real and unreal, the pain, the mockery, behaviour, thoughts, bodily signs, right treatment | every story, checked in [the owner's points](review/five-points.md#the-owners-points) |
+| 43.4 | The part of the family, the doctor and society; addiction; that it can end in death, told safely and without any method | every story; T17 to T20; `#/help/alone` |
+| 43.5 | The human body in 3D: brain, bones, heart; which thought does what, which hormone works where | `#/body`, branch `feature/body` |
+| 43.6 | How it differs in adults and children, how people recover, when a doctor, when an emergency | every story, T14 to T17, T38, T39 |
+| 43.7 | Counselling, therapy, methods, techniques, breathing | `#/calm`, branch `feature/care` |
+| 43.8 | Research in forums, articles, blogs, stories and medicine, for Bangladesh | [research](research/README.md), branch `research/gaps` |
+| 43.9 | World class, something not made before | [quality bar](quality-bar.md) |
+| 43.10 | All code finished and pushed; for whatever is not, written steps to finish it | [how to finish](how-to-finish.md) |
+| 43.11 | The agents think as the product's owner and share out the work. Money, accounts, terms and public release stay with the owner | [AGENTS.md](../AGENTS.md) |
+
+## Added after it (44 to 47)
+
+| # | Asked | State | Where it is answered |
+|---|---|---|---|
+| 44 | Write code only; run nothing here. The owner runs, tests and fixes on their own PC. Fast, a clear structure, results of the research turned into code, and nothing said so far left out | done, and kept to | `npm run check`, [not-tested](not-tested.md), [architecture](architecture.md), this list |
+| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | open | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt, going abroad and new fatherhood in T11, temper in T27 |
+| 46 | It is also for people who have no problem themselves: to understand, to notice someone near them, and to know the way out | part | rule 10 in [AGENTS.md](../AGENTS.md), checked in [the owner's points](review/five-points.md#the-owners-points) |
+| 47 | Separate instruction pages, so that the agent on the owner's PC knows the vision, how the finished app must look, and how to draw the right pictures and 3D; the design (UI, UX, accessibility, colour, type, shape) for everyone: not technical, unable to read, educated, child, middle-aged, old | part | branch `docs/vision-and-look` (vision, final result, visual direction, look of each scene, ordered work list) and branch `design/ui-ux` (design and accessibility guide) |
+
 ## Goal (42)
 
 *This is an agent's summary of what the owner has said. The owner has seen it and has not yet confirmed it; their word replaces it.*
@@ -35,7 +66,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Topics |
 |---|---|---|---|
-| 8 | Panic attack first, then all the others | part | 6 stories done, see [topics](topics/README.md) |
+| 8 | Panic attack first, then all the others | part | the finished ones are listed, see [topics](topics/README.md) |
 | 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | done for 6 | every story |
 | 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
 | 11 | All ages from childhood on, girls and boys | part | T14 to T16, T26, T17, T29, T31 |
