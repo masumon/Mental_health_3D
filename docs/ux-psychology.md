@@ -290,13 +290,13 @@ export function NamePage() {
 
 **Before it is merged, ask:** Would it make sense to someone who cannot read it? To someone whose hands shake? With the sound off, in a room with others? What does it say to someone who fails at it?
 
-### The parts other branches are writing
+### Where the later parts were put
 
 | Part | Where it goes |
 |---|---|
 | The 3D body: thought, brain, hormone, organ | an entry in `WAYS`, a `stage` place. Reached from `#/body` ("ভেতরে দেখি") and from the end of a story. The chain is shown as places to touch in the picture, one lit at a time, never as four panels at once |
 | Help and recovery: therapies, exercises, the family's, doctor's and society's part | an entry in `WAYS` and a door on the help page, after the numbers. Three questions at the top (আমার জন্য · কাছের কারও জন্য · ডাক্তারের কাছে গেলে), then picture cards. Emergency stays on `#/help` and is linked, not copied |
-| Topics T34 to T42, and any later | `topics.json`: with `feels` and `still` they appear by feeling, in the list and in the search. One line in `near.json` makes them appear for helpers, one in `search-words.json` makes them found by other names |
+| Topics T34 to T55, and any later | `topics.json`: with `feels` and `still` they appear by feeling, in the list and in the search. One line in `near.json` makes them appear for helpers, one in `search-words.json` makes them found by other names |
 
 ## 9. What the design needs from others
 

@@ -14,7 +14,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 
 | # | Asked | Where it is answered |
 |---|---|---|
-| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T53 added for it |
+| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T55 added for it |
 | 43.2 | 3D like real events, few words | every story, [quality bar](quality-bar.md) |
 | 43.3 | For each problem: why, how, what is to blame, what it feels like, the surroundings, real and unreal, the pain, the mockery, behaviour, thoughts, bodily signs, right treatment | every story, checked in [the owner's points](review/five-points.md#the-owners-points) |
 | 43.4 | The part of the family, the doctor and society; addiction; that it can end in death, told safely and without any method | every story; T17 to T20; `#/help/alone` |
@@ -26,7 +26,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 43.10 | All code finished and pushed; for whatever is not, written steps to finish it | [how to finish](how-to-finish.md) |
 | 43.11 | The agents think as the product's owner and share out the work. Money, accounts, terms and public release stay with the owner | [AGENTS.md](../AGENTS.md) |
 
-## Added after it (44 to 52)
+## Added after it (44 to 55)
 
 | # | Asked | State | Where it is answered, and who holds what is left |
 |---|---|---|---|
@@ -39,6 +39,9 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 50 | The owner says things as they come to mind; put them in order, add them to the work, send them to the agents | done, and kept to | this list |
 | 51 | He often says only a part. First find what is related and what gap is left, above all about the human body, which he does not know himself; research it, understand it, add it, and only then send it to the agents | part | [additions](research/additions.md): A the body (`#/inside`, [body guide](body-guide.md)), B help and family (`#/practice` and the group `care`), both on `main`; C the app (in the screens; the rest in [design for everyone](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it)), D the stories. What nobody has reached yet: [how to finish](how-to-finish.md#2b-additions-not-placed-yet) |
 | 52 | Find what was missed in all that has been said, and treat every later wish the same way | done, and kept to | [the five steps](../AGENTS.md#when-the-owner-asks-for-something-new-51-52) |
+| 53 | Two free voices, Nina and Omar, are his choice: "দুটোই স্বাভাবিক লাগছে" | part | whose voices they are is stated nowhere, so none is in the app: [voice-making](voice-making.md) |
+| 54 | "কোড ভিত্তিক সব ঠিক আছে কি??? সব কিছু লেখা এবং পরিকল্পনা কিভাবে আর কি করতে হবে, কোন কোন উন্নত প্রযুক্তি লাগতে হবে, আমার মূল চাহিদা কোনটি … সুন্দর করে ভালো করে লিখে GitHub এ পুশ করতে হবে।" A child's voice too, if a story needs one | done; the child's voice is open | one Bengali page: [start](start-bn.md). Whether the code is right: read, not run, [not-tested](not-tested.md). A child's voice is made, never a real child's: [voice-making](voice-making.md) |
+| 55 | "এআই এজেন্ট দিয়ে তাকে শুধু বলবো যে আপনি নির্দেশনা পড়ুন, তো সে সেই নির্দেশনা অনুযায়ী যা যা লাগে সব কিছু করবে … অথবা আমাকে জানাবে এইটা লাগবে … মূল ফোকাস সর্বোচ্চ আউটপুট।" And the whole project formatted professionally | written, not tried with an agent | [AGENTS.md](../AGENTS.md#when-the-owner-says-নির্দেশনা-পড়ুন), [what each job needs](needs.md), `npm run doctor`, skills in `.agents/skills`, `npm run format` |
 
 ## Goal (42)
 
@@ -95,11 +98,11 @@ Every story is held to these five: [how the finished ones do, and what is missin
 | # | Wanted | State | Where |
 |---|---|---|---|
 | 23 | Wide research, and a plan of what goes where | done | [research](research/README.md) |
-| 24 | A finished version to try | part | the owner builds it on the PC (40); all topics not yet |
+| 24 | A finished version to try | part | the owner builds it on the PC (40); every planned story is written, none of the later ones run |
 | 25 | A professional's review first, then the owner's final yes; no release before | owner | [who looks at what](review/experts.md), [clinical register](clinical-review-register.md) |
 | 29 | Bangladesh first, international later | done | |
 | 30 | What is irrelevant or unproven is left out, with the reason | done | [roadmap](risks-and-roadmap.md#roadmap) |
-| 31 | People, places and movement more real, alive and professional, in old stories too | part | 26 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). The pass over all finished stories is steps 6 and 7 of that work list, on the PC, where the pictures can be seen |
+| 31 | People, places and movement more real, alive and professional, in old stories too | part | 29 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). The pass over all finished stories is steps 6 and 7 of that work list, on the PC, where the pictures can be seen |
 | 32 | A strict check of bugs, clinical and narrative faults | part | [self-review](review/self-review.md) of the first six; later stories only read against their sources; not by a clinician |
 | 33 | The expert sees the finished app at the very end | owner | |
 | 34 | All topics visible in the app, unfinished ones marked | done | `#/topics`, one touch from the home page |

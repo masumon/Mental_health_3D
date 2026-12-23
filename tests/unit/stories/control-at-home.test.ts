@@ -11,7 +11,7 @@ describe('a story that is not safe to be found with', () => {
     for (const n of said.match(/[০-৯]{3,}/g)!) expect(['৯৯৯', '১০৯', '১৬৬৯৯', '১০০'], n).toContain(n);
   });
   it('leaves no trace on the phone: every place that is kept or cleared asks first', () => {
-    const page = readFileSync('src/ui/LessonPage.tsx', 'utf8'), calls = page.split('\n').filter((l) => /keepPlace\(/.test(l));
+    const page = readFileSync('src/ui/LessonPage.tsx', 'utf8'), calls = page.split(/;|\n\n/).filter((l) => /keepPlace\(/.test(l));
     expect(calls).toHaveLength(2);
     for (const l of calls) expect(l).toContain('!lesson.sensitive');
     for (const f of ['App', 'CalmPage', 'Interactions']) expect(readFileSync(`src/ui/${f}.tsx`, 'utf8')).not.toMatch(/keepPlace|localStorage/);

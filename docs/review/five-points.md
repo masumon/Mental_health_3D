@@ -69,7 +69,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 
 ## Gaps
 
-**In every story, for the entry screen and the frame around the stories (design branch)**
+**In every story, for the entry screen and the frame around the stories**
 
 Closed in code on 23 December 2026, read and not run:
 

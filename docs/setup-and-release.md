@@ -2,9 +2,11 @@
 
 ## Requirements
 
-Node 22 or later. For the APK: Java 21 (Android Studio brings its own). For the review file: Python 3 with `python-docx` and `pillow`, LibreOffice for the PDF.
+Node 22 or later. For the APK: Java 17 or later (Android Studio brings its own; the checks on GitHub use 21). For the review file: Python 3 with `python-docx` and `pillow`, LibreOffice for the PDF.
 
 No environment variables are needed to develop. A signed release reads four, never stored in the repository: `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+
+`npm run doctor` says which of these the PC has. What each job needs beyond them: [needs](needs.md).
 
 ## Website
 
@@ -43,7 +45,7 @@ npm run content                          # lessons from their sources
 npm run stills                           # pictures used when 3D is missing
 npm run specs                            # one page per topic
 npm run sheets                           # who reads which line, for the voices
-node tools/review/register.mjs           # evidence register
+npm run register                         # evidence register
 python3 tools/review/build.py            # clinical review file
 ```
 
