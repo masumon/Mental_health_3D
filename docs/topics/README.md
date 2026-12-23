@@ -36,7 +36,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T20](T20.md) | অনলাইন জুয়া | 7 | done |
 | [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done |
 | [T22](T22.md) | ট্রমার পর | 8 | done |
-| [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
+| [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on story/grief, written and not yet run |
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | done |
 | [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | done |

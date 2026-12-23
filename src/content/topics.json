@@ -468,12 +468,20 @@
   ]
  },
  {
-  "id": "t23",
+  "id": "grief",
   "title": "প্রিয়জন হারানো",
-  "line": "",
+  "line": "জোহরার উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "gr-onset-3",
+  "beside": "gr-people",
+  "group": "loss",
+  "feels": [
+   "সে নেই, তবু তার জন্য কাপ সাজাই",
+   "হাসলেই মনে হয়, অন্যায় করছি",
+   "সবাই বলে শক্ত হও",
+   "বহু মাস গেল, কিছুই নড়ে না"
+  ]
  },
  {
   "id": "children-away",

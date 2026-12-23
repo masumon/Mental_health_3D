@@ -3352,6 +3352,166 @@
    "supports": "২০২৬ সালের জুয়া প্রতিরোধ আইনে অনলাইন জুয়ায় অংশ নেওয়াও শাস্তিযোগ্য",
    "limits": "সংবাদ প্রতিবেদন; কবে থেকে কার্যকর তা লেখা নেই; আইনজীবীর দেখা দরকার",
    "reviewed": "2026-07-01"
+  },
+  {
+   "id": "cruse-sensing",
+   "org": "Cruse Bereavement Support",
+   "title": "Sensing the presence of someone who has died",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://www.cruse.org.uk/what-does-it-mean-to-sense-someone-whos-died/",
+   "supports": "মৃত প্রিয়জনকে শোনা, দেখা বা পাশে মনে হওয়া খুব চেনা অভিজ্ঞতা; বেশিরভাগ ক্ষেত্রে অসুস্থতার লক্ষণ নয়",
+   "limits": "যুক্তরাজ্যের লেখা; ১৯৭১ সালের একটা গবেষণার প্রায় অর্ধেকের কথা বলা আছে, বাংলাদেশের হিসাব নয়"
+  },
+  {
+   "id": "cruse-sensing-bn",
+   "org": "Cruse Bereavement Support",
+   "title": "Sensing someone who has died (Bengali leaflet)",
+   "year": "2022",
+   "kind": "institution",
+   "url": "https://www.cruse.org.uk/wp-content/uploads/2022/05/Sensing-someone-who-has-died-Bengali.pdf",
+   "supports": "বাংলা লিফলেট: এমন হওয়া শোকের স্বাভাবিক অংশ; বিশ্রাম; বন্ধু, আত্মীয় বা ধর্মীয় নেতার সঙ্গে কথা বলা",
+   "limits": "যুক্তরাজ্যের বাংলাভাষীদের জন্য লেখা"
+  },
+  {
+   "id": "cruse-growing",
+   "org": "Cruse Bereavement Support",
+   "title": "Growing around grief",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.cruse.org.uk/get-help/growing-around-grief",
+   "supports": "শোক একই থাকতে পারে, জীবন তার চারপাশে বড় হয়; কোনো বাঁধা সময় নেই",
+   "limits": "একটা বোঝানোর ছবি, মাপা ফল নয়"
+  },
+  {
+   "id": "cruse-children",
+   "org": "Cruse Bereavement Support",
+   "title": "Supporting children and young people after someone dies",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.cruse.org.uk/understanding-grief/grief-experiences/children-young-people/supporting-children-and-young-people-after-someone-dies/",
+   "supports": "শিশু দ্রুত শোকে ঢোকে ও বেরোয়; খেলা মানে কষ্ট নেই তা নয়; স্পষ্ট কথা; নিজেকে দোষী ভাবতে পারে",
+   "limits": "বয়সভেদে আলাদা"
+  },
+  {
+   "id": "cruse-say",
+   "org": "Cruse Bereavement Support",
+   "title": "What to say when someone is grieving",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.cruse.org.uk/understanding-grief/how-to-help-someone-with-grief/what-to-say-when-someone-is-grieving/",
+   "supports": "\"সময় সব সারায়\" বা \"আমি জানি তোমার কেমন লাগছে\" এড়ানো; শোনা",
+   "limits": "সংস্কৃতিভেদে কথার ধরন বদলায়"
+  },
+  {
+   "id": "cruse-men",
+   "org": "Cruse Bereavement Support",
+   "title": "Men and grief",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.cruse.org.uk/?p=2255",
+   "supports": "অনেক পুরুষ শক্ত ও চুপ থাকার চাপে শোকের কথা কম বলেন",
+   "limits": "সব পুরুষ এক রকম নন; বাংলাদেশের তথ্য নয়"
+  },
+  {
+   "id": "cruse-suicide",
+   "org": "Cruse Bereavement Support",
+   "title": "Death by suicide",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://cruse.org.uk/wp-content/uploads/2023/09/Death-by-suicide.pdf",
+   "supports": "লোকে দোষ দিতে পারে, লজ্জা ও চুপ থাকা; মৃত্যুর কথা না উঠলে জীবনের কথাও হারায়; একক কারণ ধরা যায় না",
+   "limits": "যুক্তরাজ্যের লেখা"
+  },
+  {
+   "id": "mind-suicide-loss",
+   "org": "Mind",
+   "title": "Bereavement by suicide",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://www.mind.org.uk/information-support/guides-to-support-and-services/bereavement/bereavement-by-suicide/",
+   "supports": "অপরাধবোধ ও লজ্জা চেনা; আপনার বা মানুষটার দোষ নয়; নিজের মধ্যেও আত্মহত্যার চিন্তা আসতে পারে",
+   "limits": "যুক্তরাজ্যের লেখা"
+  },
+  {
+   "id": "mind-bereaved-friends",
+   "org": "Mind",
+   "title": "Bereavement: for friends and family",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://www.mind.org.uk/information-support/guides-to-support-and-services/bereavement/for-friends-and-family/",
+   "supports": "মানুষটার নাম বলা, স্মৃতি শোনা ও বলা, পাশে থাকা; কীভাবে মারা গেছে তা না খোঁজা; চুপ থাকলে মানুষ একা হয়",
+   "limits": "যুক্তরাজ্যের লেখা"
+  },
+  {
+   "id": "mariecurie-support",
+   "org": "Marie Curie",
+   "title": "Supporting a grieving family member or friend",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.mariecurie.org.uk/information/grief/supporting-grieving-family-friend",
+   "supports": "ছোট কাজে হাত লাগানো, শোনা, মনে করতে সাহায্য, বিশেষ দিনগুলোতে পাশে থাকা",
+   "limits": "যুক্তরাজ্যের লেখা; জিনিস সরানোর সিদ্ধান্তের কথাটা এর ভাব থেকে নেওয়া"
+  },
+  {
+   "id": "sueryder-guilt",
+   "org": "Sue Ryder",
+   "title": "Feeling guilty for being okay after someone dies",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.sueryder.org/grief-support/about-bereavement-and-grief/feeling-guilty-for-being-okay-after-someone-dies/",
+   "supports": "হাসি বা ভালো লাগার পর অপরাধবোধ চেনা; শোক আসে যায়; ভালো লাগা মানে ভুলে যাওয়া নয়",
+   "limits": "যুক্তরাজ্যের লেখা"
+  },
+  {
+   "id": "oconnor-2021",
+   "org": "O'Connor and Seeley, Current Opinion in Psychology",
+   "title": "Grieving as a form of learning",
+   "year": "2021",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8858332",
+   "supports": "মস্তিষ্ক প্রিয়জনকে কাছেই আশা করে; নেই, এটা শিখতে সময় লাগে",
+   "limits": "গবেষকদের একটা ব্যাখ্যা, শেষ কথা নয়; এক জায়গায় শোক থাকে না"
+  },
+  {
+   "id": "eisma-2023",
+   "org": "Eisma, Australian and New Zealand Journal of Psychiatry",
+   "title": "Prolonged grief disorder in ICD-11 and DSM-5-TR",
+   "year": "2023",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10291380/",
+   "supports": "ICD-11 এ কমপক্ষে ছয় মাস, সমাজের রীতি দেখে; জীবন আটকে যাওয়া; তুলনায় কম মানুষের হয়",
+   "limits": "DSM-5-TR এ বড়দের বারো মাস; বাংলাদেশের হার নেই"
+  },
+  {
+   "id": "komischke-2024",
+   "org": "Journal of Consulting and Clinical Psychology",
+   "title": "Grief-focused cognitive behavioural therapies for prolonged grief symptoms: meta-analysis",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38573714/",
+   "supports": "২২টা পরীক্ষা, ২,৬০২ জন; শোককেন্দ্রিক কথার চিকিৎসায় দীর্ঘ শোকের কষ্ট গড়ে কমেছে",
+   "limits": "গড় ফল, সবার এক রকম নয়; প্রমাণের মান নিয়ে লেখকেরা সতর্ক"
+  },
+  {
+   "id": "bukhari-1303",
+   "org": "Sahih al-Bukhari 1303",
+   "title": "Funerals: \"Indeed we are grieved by your separation\"",
+   "year": "",
+   "kind": "reference",
+   "url": "https://sunnah.com/bukhari:1303",
+   "supports": "ছেলে ইব্রাহিমের মৃত্যুর সময় নবীজির (সা.) কান্না ও তাঁর কথা",
+   "limits": "ধর্মীয় সূত্র, চিকিৎসার প্রমাণ নয়; ভাবার্থ একজন আলেম দেখবেন"
+  },
+  {
+   "id": "widows-bd-2026",
+   "org": "Journal of Women and Aging",
+   "title": "Psychosocial challenges faced by older widows in Bangladesh: a qualitative study",
+   "year": "2026",
+   "kind": "study",
+   "url": "https://scholars.uky.edu/es/publications/psychosocial-challenges-faced-by-older-widows-in-bangladesh-a-qua/",
+   "supports": "প্রবীণ বিধবাদের দারিদ্র্য, বাদ পড়া ও খারাপ ব্যবহার; সম্পত্তির অধিকার রক্ষার কথা",
+   "limits": "২০ জনের সাক্ষাৎকার; শুধু সারাংশ পড়া হয়েছে"
   }
  ]
 }

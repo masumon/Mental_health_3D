@@ -50,6 +50,9 @@ export const PLACE_IDS = [
   'dokan',
   'khola',
   'khabar',
+  'kash',
+  'gada',
+  'chup',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 
