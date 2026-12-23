@@ -49,7 +49,10 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 
 ## Not run
 
-- [ ] **`npm run e2e` on the current code.** The words of the help, the alarm lines and the start notice have changed since, so a suite may fail on an old sentence rather than on a fault
+- [ ] **`npm run e2e` on the current code**, partly done 2026-12-24 (Windows 11, Chrome 158, branch `fix/job-1b-code-reading`). Run one at a time with `sh tools/e2e-each.sh <names>`; results in `test-results/e2e-status.txt`. Passed after the player and touch fixes: most suites up to `food-and-body`. Still failing: `storm-inside`, `two-mirrors`, `after-trauma`, `after-divorce`, `child-away`, `voice`, `ways`, `body`. Not yet run on the fixed build: `hurt-at-home` to `quiet-child` (12 suites)
+- [ ] **Touch framing on a phone** (`fitMarks` in `src/engine/AnatomyEngine.ts`): fixed most stories, but in `after-trauma` the marks are still off screen, so it did not act there. Not looked at by eye on a real phone
+- [ ] **25 children's own bodies** (`public/models/people/<name>.glb`, `tools/people/people.mjs`): built, heights set to the WHO median, not yet used by the app (`BORROWED` in `src/stage/young.ts` still lends them adult bodies), not looked at
+- [ ] **The shader NaN fix** (the light beam in `ghor` and four other `pow` calls): `lo-act-1` redrawn and clean; the other stills keep the old blue patch until `npm run stills` is run again
 - [ ] The body work (`#/inside`, `#/body/<id>`, the living body), all on `main`: types, build, the unit tests "what is happening inside" and the living body, the browser suite `inside`, and `npm run content` with `sign()` and `journey()`. Only the syntax of the tool scripts and the links between the data files were checked
 - [ ] `npm run doctor` (`tools/doctor.mjs`): written and read only. On Windows look at whether it finds Android Studio, the SDK and Blender where they really are
 - [ ] The project after formatting: not done on `main`, it is [job ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো). On a separate copy Prettier compared each file and found the same program; no test was run

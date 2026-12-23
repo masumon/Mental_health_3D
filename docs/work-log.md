@@ -17,20 +17,30 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 
 ---
 
+## 2026-12-24 · কাজ ১ ও ৩: browser suites, ছোটদের শরীর · চলছে
+
+- করা হলো: browser suites প্রথমবার পুরো চালানো; দুটো আসল ভুল ঠিক: (১) প্রশ্নের উত্তরের পর ধাপের বোতামে অন্য দৃশ্যে গেলে প্লেয়ার থেমে থাকত, কোনো বোতাম ছাড়া (`goTo` এখন `interaction`-কেও চলা ধরে; নতুন unit test), (২) ফোনে ছোঁয়ার জিনিস পর্দার বাইরে বা লেখার নিচে পড়ত (`fitMarks` in `AnatomyEngine.ts`); shader-এ `pow(ঋণাত্মক)` থেকে NaN, যা ghupchi/rodela-র ছবিতে নীল দাগ করত, পাঁচ জায়গায় `max(…, 0.)`; ২৫টা শিশুর নিজের মডেল (MakeHuman বয়সের হিসাব, উচ্চতা WHO মাঝামাঝি, মেয়েদের ১২-র নিচে ফ্রক), এখনো `young.ts`-এর `BORROWED` থেকে সরানো হয়নি, তাই app এখনো ধার করা বড় মডেল দেখায়
+- আগে ও পরে ছবি: `lo-act-1` (নীল দাগ চলে গেছে); বাকি ছবি নতুন shader দিয়ে আবার আঁকা বাকি
+- চালানো হয়েছে: `npx tsc` ০; `npx vitest run` সব পাস (player ১০/১০); browser suites একটা একটা করে `sh tools/e2e-each.sh <নাম…>` → `test-results/e2e-status.txt`; দুই সমাধানের পর শেষবার ফেল: `storm-inside` (বোতাম 'আমি ভয় পেয়েছি' পাওয়া যায় না), `two-mirrors` ও `after-trauma` (ছোঁয়ার জিনিস এখনো পর্দার বাইরে: after-trauma-তে guava x=-143, bell x=539, মানে `fitMarks` এখানে কাজ করেনি), `after-divorce` (বোতাম 'নিজের সেলাইয়ের বাক্স'), `child-away`, `voice`, `ways` (`.feels a` ৫-এর কম), `body` (পেট: জরুরি নম্বর লেখার পাশে নেই); `hurt-at-home` থেকে ১২টা এখনো চালানো হয়নি
+- চেষ্টা করে বাদ: সব suite একসাথে চালানো: PC ভারী থাকলে ৪ মিনিটের অপেক্ষায় মিথ্যা ফেল আসে
+- মালিকের কাছে চাওয়া: GitHub billing (কার্ডের যাচাই ব্যর্থ; প্ল্যান Free, বকেয়া নেই), মালিক পরে দেখবেন
+- পরের ধাপ: `npm run build`, তারপর `sh tools/e2e-each.sh hurt-at-home jinn-or-fit long-illness low-mood nightmares old-age one-more phobia postpartum practice pregnancy quiet-child`, তারপর ওপরের ফেলগুলো একে একে; after-trauma-তে `fitMarks` কেন কাজ করে না দেখা; তারপর `npm run stills`, `python tools/review/changed.py <পুরোনো ছবির ফোল্ডার>`; তারপর `BORROWED` থেকে ২৫ শিশু সরিয়ে তাদের ছবি আবার আঁকা
+
 ## 2026-12-24 · কাজ ১খ: code পড়ে ভুল খোঁজা · চলছে
 
 - করা হলো: "আগে থেকে পাওয়া" ছকের সবগুলো প্রমাণ করে ঠিক (Stage, voices, Listen, TopicsPage, register, khabar, ranna, প্রতি frame-এর জিনিস, Figure-এর সূক্ষ্মতা); কথা বলা মানুষ দুর্বল ফোনেও (mor, thala); নতুন পরীক্ষা: খুব মন খারাপে ফ্যান/পানি/দড়ি নয়, কথা বলা মানুষ থাকে, Android কণ্ঠের নম্বর
 - আগে ও পরে ছবি: নেই; বদলগুলো এমন জায়গায় যা স্থির ছবিতে ধরা পড়ে না (দুর্বল ফোন, কণ্ঠ, memory)
-- চালানো হয়েছে: `npx tsc` ০ ভুল; `npx vitest run` ৯৫৯ পাস, বাকি শুধু না-আঁকা ছবি
+- চালানো হয়েছে: `npx tsc` ০ ভুল; `npx vitest run` ৯৮৮ পাস, ০ ফেল (commit 84161e98)
+- পরে পাওয়া: shreni-র চক ও খাতার ছবি পাতা ছাড়লেও GPU-তে থাকত (`free()` এখন shader-এর ছবিও মোছে); সাত জায়গায় প্রতি frame-এ রঙের লেখা পড়া বন্ধ; Android 16-এ ফেরার বোতাম পুরো app বন্ধ করত, কারণ সেখানে `onBackPressed` আর ডাকা হয় না ([Android 16 behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16)), এখন `OnBackInvokedCallback`। ২৮টা জায়গার update ও নিরাপত্তা পড়া হলো; content-এর তালিকাগুলো মেলে
 - চেষ্টা করে বাদ: `Figure.update`-এর পুরো হিসাব নতুন করে লেখা, ফোনে না মেপে নয়
 - মালিকের কাছে চাওয়া: নেই
-- পরের ধাপ: ২৮টা না-পড়া জায়গা ([not-tested](not-tested.md)-এ তালিকা), তারপর কাজ ১গ
+- পরের ধাপ: APK একবার build করে ফোনে ফেরার বোতাম দেখা (মালিকের ফোন); styles.css, tests, tools পড়া; তারপর কাজ ১গ
 
 ## 2026-12-24 · কাজ ১: সব চালু করা · শেষের পথে
 
 - করা হলো: typecheck-এর ৯০ ভুল ০; চার গল্পে মাঝপথের জায়গা লোড হতো না (খালি পর্দা) ঠিক; পরীক্ষার তিনটা ভুল (দুই জায়গার এক ফাইল, সাল আর সংখ্যাকে ফোন নম্বর ভাবা, পুরোনো তালিকা)
-- আগে ও পরে ছবি: ৩,১২৯টা স্থির ছবি আঁকা হচ্ছে (`npm run stills -- --missing`)
-- চালানো হয়েছে: `npm run check -- quick`, ছবি ছাড়া সব সবুজ
+- আগে ও পরে ছবি: সব ৩,৫৩৩টা স্থির ছবি আঁকা, কোনোটা খালি নয় (commit c67bbc68)
+- চালানো হয়েছে: `npm run check -- quick` সব সবুজ
 - চেষ্টা করে বাদ: নেই
 - মালিকের কাছে চাওয়া: নেই
 - পরের ধাপ: ছবি শেষ হলে `npm run check -- quick` সবুজ দেখা, তারপর `npm run check` (browser suites)
