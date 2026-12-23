@@ -91,12 +91,19 @@
   "group": "mind"
  },
  {
-  "id": "t09",
+  "id": "control-at-home",
   "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
-  "line": "",
+  "line": "সালমার ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "co-signs-1",
+  "beside": "co-door",
+  "group": "home",
+  "feels": [
+   "ঘরেই ভয় লাগে",
+   "কাউকে বলতে পারি না",
+   "পায়ের শব্দে চমকে উঠি"
+  ]
  },
  {
   "id": "before-marriage",

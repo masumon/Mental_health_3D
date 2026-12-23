@@ -20,7 +20,7 @@ import { bn, getSettings, updateSettings, useSettings } from './settings';
 const LOOP = ['শরীরের অনুভূতি', 'ভয়ংকর অর্থ করা', 'ভয় বাড়ে', 'শরীরের সাড়া বাড়ে'];
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 /** What the place itself sounds like. The room of a mess at night has crickets outside, a tea stall has morning birds. */
-const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off', uthan: 'morning', raat: 'night', aal: 'morning', campus: 'morning', ghor: 'morning', bela: 'morning', shopno: 'night', khat: 'night', khata: 'morning', kone: 'morning' };
+const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off', uthan: 'morning', raat: 'night', aal: 'morning', campus: 'morning', ghor: 'morning', bela: 'morning', shopno: 'night', khat: 'night', khata: 'morning', kone: 'morning', bhara: 'off' };
 
 export function LessonPage({ id, from }: { id: string; from?: string }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -239,7 +239,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
 function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => void }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const top = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { keepPlace(null); top.current?.focus(); window.scrollTo(0, 0); }, []);
+  useEffect(() => { if (!lesson.sensitive) keepPlace(null); top.current?.focus(); window.scrollTo(0, 0); }, []);
   return (
     <main className="page end" tabIndex={-1}>
       <h1 ref={top} tabIndex={-1}>আজ এটুকুই যথেষ্ট</h1>

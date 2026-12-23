@@ -49,4 +49,5 @@ When something passes, write the date, device and commit beside it. When it fail
 
 | Merged | What | Checked before the merge | Left for the PC |
 |---|---|---|---|
-| 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 48 still pictures looked at | its browser suite `marriage`, sound, a phone; the law lines by a lawyer |
+| 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 48 still pictures looked at | its browser suite `before-marriage`, sound, a phone; the law lines by a lawyer |
+| 2026-12-23 | `control-at-home` (Salma) | types, unit tests, build | its browser suite `control-at-home`, sound, a phone; the law and safety lines by a lawyer and a women's support organisation |

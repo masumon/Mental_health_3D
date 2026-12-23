@@ -106,6 +106,8 @@ export const POSES = {
   absent: of(sit, { lean: 2, nod: 3, look: -7, eyes: [-2, 1], worry: 0.2, ease: 0, mouth: 0.15, handL: [0.11, 0.6, 0.25], handR: [-0.11, 0.6, 0.24], aimL: [-0.3, -0.2, 1], aimR: [0.3, -0.2, 1], curlL: 0.3, curlR: 0.3 }),
   /** Both hands around something cold, held at the chest. */
   hold: of(sit, { lean: 4, nod: 14, eyes: [0, -10], worry: 0.15, ease: 0.3, handL: [0.05, 0.745, 0.285], palmL: [-1, 0, -0.25], aimL: [-0.45, 0.1, 1], elbowL: [1, -0.9, -0.1], curlL: 0.45, handR: [-0.05, 0.745, 0.285], palmR: [1, 0, -0.25], aimR: [0.45, 0.1, 1], elbowR: [-1, -0.9, -0.1], curlR: 0.45 }),
+  /** Someone may be at the door behind: the shoulders rise, the hands lock, the ear and the eyes go there and the rest keeps still. */
+  brace: of(sit, { lean: 3, turn: 11, look: 52, nod: 5, eyes: [15, -3], shoulders: 0.046, worry: 0.85, ease: 0, mouth: 0.12, handL: [0.035, 0.665, 0.265], handR: [-0.035, 0.66, 0.27], palmL: [-1, -0.3, 0], palmR: [1, -0.3, 0], aimL: [-0.65, 0.1, 0.75], aimR: [0.65, 0.1, 0.75], elbowL: [0.7, -1, -0.2], elbowR: [-0.7, -1, -0.2], curlL: 0.85, curlR: 0.85, footL: [0.07, 0, 0.32], footR: [-0.07, 0, 0.3] }),
   /** Standing people: wondering at someone, and a night guard with his torch. */
   wonder: of(stand, { nod: 7, headTilt: 7, look: 5, worry: 0.4, ease: 0, eyes: [2, -5], handR: [-0.05, 0.93, 0.2], palmR: [0.1, 0.2, -1], aimR: [0.95, 0.2, 0.1], elbowR: [-1, -0.6, 0], curlR: 0.4 }),
   standing: of(stand, { nod: 5, look: -4, worry: 0.3, ease: 0.05, handL: [0.05, 0.8, 0.19], handR: [-0.05, 0.79, 0.2], palmL: [-0.6, 0, -0.7], palmR: [0.6, 0, -0.7], aimL: [-0.7, -0.6, 0.3], aimR: [0.7, -0.6, 0.3], curlL: 0.55, curlR: 0.55 }),
