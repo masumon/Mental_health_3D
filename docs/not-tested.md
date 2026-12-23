@@ -103,6 +103,7 @@ Then tell the coding agent:
 | 2026-12-23 | `marriage-health` (Two chairs, 18+) | read through only: the owner runs everything on their own computer | types, unit tests, build, every scene by eye, still pictures (`npm run stills -- --missing`), its browser suite `marriage-health`, sound, a phone |
 | 2026-12-23 | `shame-cycle` (Wheel of four rooms, 18+) | read through only: the owner runs everything on their own computer | types, unit tests, build, every scene by eye, still pictures (`npm run stills -- --missing`), its browser suite `shame-cycle`, sound, a phone |
 | 2026-12-23 | `hurt-at-home` | read only, not run | its browser suite and unit test `hurt-at-home`, sound, a phone; its still pictures. Look at: the new room `tul` as it grows (walls, door and chair must not cut into the people), the shadow under the door, the photo standing up, the Bengali letters on the phone, all four things within reach of a finger; the four relatives together in `hm-family`; a lawyer for the 16699 and 2010 law lines |
+| 2026-12-23 | `grief` | read only, not run | its browser suite `grief`, sound, a phonex |
 | 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
 
 ## Look here first: the screens

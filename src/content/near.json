@@ -207,6 +207,12 @@
       "taken": "হাসির কথা নয়",
       "still": "hm-mock-5",
       "evidence": ["govuk-abuse", "mayo-men-abuse"]
+    },
+    "grief": {
+      "sees": ["চলে যাওয়া মানুষটার জন্যও কাপ সাজায়", "হঠাৎ হাসে, তারপর চুপ হয়ে যায়"],
+      "taken": "দুর্বলতা নয়",
+      "still": "gr-onset-3",
+      "evidence": ["nhs-grief", "sueryder-guilt"]
     }
   }
 }

@@ -20,15 +20,19 @@ import { chokro } from './chokro';
 import { chorki } from './chorki';
 import { chula } from './chula';
 import { chulo } from './chulo';
+import { chup } from './chup';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
 import { dori } from './dori';
+import { gada } from './kash';
 import { ghat } from './ghat';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
+import { ghur } from './ghur';
 import { hall } from './hall';
 import { heshel } from './heshel';
 import { karkhana } from './karkhana';
+import { kash } from './kash';
 import { khabar } from './khabar';
 import { khat } from './khat';
 import { khata } from './khat';
@@ -125,4 +129,8 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   mukho,
   chokro,
   tul,
+  kash,
+  gada,
+  chup,
+  ghur,
 };
