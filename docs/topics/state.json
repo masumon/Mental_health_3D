@@ -49,7 +49,7 @@
   "T46": {"state": "done", "in_app": ["carer"], "name": "যে মানুষটা সেবা করে"},
   "T47": {"state": "done", "in_app": ["online-threat"]},
   "T48": {"state": "done", "in_app": ["storm-inside"]},
-  "T49": {"state": "building", "branch": "`story/long-illness`: code written, not run yet", "in_app": ["long-illness"], "name": "শরীরের খবর সবাই নেয়"},
+  "T49": {"state": "done", "in_app": ["long-illness"], "name": "শরীরের খবর সবাই নেয়"},
   "T50": {"state": "done", "in_app": ["after-divorce"]},
   "T51": {"state": "done", "in_app": ["quiet-child"]},
   "T52": {"state": "done", "in_app": ["child-bride"], "name": "বয়সের আগে বউ: অল্প বয়সে বিয়ে"},
