@@ -23,7 +23,7 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | being built now, on story/men: written in full, not yet type-checked, tested or seen |
-| [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on a story/ branch, by story builder 5 |
+| [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on story/anger: written in full, not yet type-checked, tested or seen |
 | [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on a story/ branch, by story builder 8 |
 | [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
