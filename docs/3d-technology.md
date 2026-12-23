@@ -51,7 +51,7 @@
 
 ### এখন কী নেই
 
-[কোড] `tools/people/people.mjs`-এ ২৪ জনের মধ্যে শুধু `mim`-এর বয়সে শিশুর আকার আছে (`age: { child: 0.78, young: 0.22 }`)। `rafi`, `mitu`, `moyna`, `tuli` সবাই `young: 1`, মানে বড় মানুষের শরীর। টুনির (T14, ৭ বছর) গল্পে বড় মানুষকে ছোট করে বসানো হয়েছে।
+[কোড] `tools/people/people.mjs`-এর মানুষদের মধ্যে শুধু `mim`-এর বয়সে শিশুর আকার আছে (`age: { child: 0.78, young: 0.22 }`)। `rafi`, `mitu`, `moyna`, `tuli` সবাই `young: 1`, মানে বড় মানুষের শরীর। টুনি, তুতুল, মীম, রাজু, অর্ক, নুসরাত ও তাদের ক্লাসের সবাই `src/stage/young.ts`-এর `BORROWED` তালিকা থেকে আসে: বড় মানুষের শরীর ছোট করে, মাথা একটু বড় করে, গা সরু করে, পোশাকের রং বদলে। এটা সাময়িক ব্যবস্থা। আসল শরীর তৈরি হলে তালিকার ওই লাইনটা মুছে দিলেই নতুন file বসে যায়।
 
 শিশুকে ছোট করা বড় মানুষ দিয়ে হয় না, কারণ অনুপাতই আলাদা। [পড়া] জন্মের সময় মাথা শরীরের দৈর্ঘ্যের প্রায় চার ভাগের এক ভাগ, বড় হতে হতে সেটা কমে ([LibreTexts, Proportions of the Body](https://socialsci.libretexts.org/Courses/Long_Beach_City_College/Child_Growth_and_Development/04%3A_Physical_Development_in_Infancy_and_Toddlerhood/4.02%3A_Proportions_of_the_Body))। মুখের ভেতরের অনুপাতও আলাদা: চোখ মুখের তুলনায় বড়, নাক-চোয়াল ছোট, গাল ভরা।
 
