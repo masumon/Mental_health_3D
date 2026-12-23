@@ -34,7 +34,7 @@
   "T31": {"state": "done", "in_app": ["memory"]},
   "T32": {"state": "done", "in_app": ["nightmares"]},
   "T33": {"state": "done", "in_app": ["unreality"]},
-  "T34": {"state": "building", "branch": "story/bipolar", "name": "খুব উঁচু, খুব নিচু মন (বাইপোলার)"},
+  "T34": {"state": "done", "in_app": ["bipolar"]},
   "T35": {"state": "building", "branch": "story/body-pain", "name": "শরীরে কষ্ট, রিপোর্ট স্বাভাবিক"},
   "T36": {"state": "building", "branch": "story/phobia", "name": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)"},
   "T37": {"state": "done", "in_app": ["jinn-or-fit"]},

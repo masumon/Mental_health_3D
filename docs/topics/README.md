@@ -39,7 +39,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | done |
-| [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | being built now, on story/bipolar |
+| [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | done |
 | [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on story/body-pain |
 | [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
 | [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |

@@ -33,6 +33,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
