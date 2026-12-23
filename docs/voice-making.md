@@ -2,7 +2,7 @@
 
 For the owner's PC and the coding agent on it. The tool is `tools/voice/`. It speaks every line of the app with a free model, offline, and prepares the files the app plays. Nothing here costs money or needs an account.
 
-**State, 23 December 2026.** The owner heard two samples made this way (Nina, a woman; Omar, a man) and said both are right, and asked for them to be more natural still. **Not yet allowed in the app**: part 1. The polished second pair was made on Linux with this model and this clean-up, the takes chosen by hand from the measures; both pairs are with the owner, not in this repository. The tool itself has **not** been run over the app's own lines, and **not tested** on Windows.
+**State, 23 December 2026.** The owner heard two samples made this way (Nina, a woman; Omar, a man) and said both are right, and asked for them to be more natural still. The same evening they heard the polished second pair and said both sound natural: **Nina and Omar, made this way, are the chosen narrators.** **Not yet allowed in the app**: part 1. The second pair was made on Linux with this model and this clean-up, the takes chosen by hand from the measures; both pairs are with the owner, not in this repository. The tool itself has **not** been run over the app's own lines, and **not tested** on Windows.
 
 ## 1. Before anything goes into the app
 
@@ -19,7 +19,7 @@ This repository's rule ([assets and licences](assets-and-licences.md#voice)) ask
 
 A question the owner can send the maker (the model's page has a Community tab; posting there is public and needs an account):
 
-> Hello, and thank you for Libra-TTS. I am making a free Bengali mental health education app and would like to use the voices Nina and Omar for narration. Could you tell me where the eight voices come from? Are they fully synthetic, or based on real speakers, and if so did the speakers agree to this use? Thank you.
+> Hello, and thank you for Libra-TTS. I am making a free Bengali mental health education app and would like to use the voices Nina and Omar for narration. Teenagers may use the app too. Could you tell me where the eight voices come from? Are they fully synthetic, or based on real speakers, and if so, did the speakers agree to their voices being used in apps like this? Thank you.
 
 ## 2. Set it up (once)
 
