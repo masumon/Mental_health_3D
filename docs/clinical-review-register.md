@@ -65,6 +65,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | Lamia's kite (`adhd`), also teachers and a child and adolescent psychiatrist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Parul and Yusuf, two children far from home (`child-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The path to one message (`attraction`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Tithi before the lift (`phobia`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

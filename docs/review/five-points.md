@@ -52,6 +52,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `adhd` | yes, by `feels` | part | yes | yes | now yes (window, one line, sand clock, a small job, by touch), school yes, when yes, where yes |
 | `child-away` | yes, by `feels` | yes, slow breaths that still the quilt | yes, brain, throat, belly and sleep, then the calming nerve | yes | now yes, family yes (those a child lives with), when yes, where yes |
 | `attraction` | yes (`feels`) | yes, path of light | yes | yes | now yes, family yes, when yes, where yes |
+| `phobia` | yes, by `feels` | yes; the power cut is dark but silent and short, no needle, blood or animal is shown | yes; inside: network, person, heart, arms, brain | yes: force does not break a fear, avoiding feeds it; a bite and pressure in the chest are never called fear | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -119,6 +120,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `adhd` | y | y | y | y | y | y | p | y | p | y | y | y | y | y |
 | `child-away` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `attraction` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `phobia` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

@@ -36,7 +36,7 @@
   "T33": {"state": "done", "in_app": ["unreality"]},
   "T34": {"state": "done", "in_app": ["bipolar"]},
   "T35": {"state": "done", "in_app": ["body-pain"]},
-  "T36": {"state": "building", "branch": "story/phobia", "name": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)"},
+  "T36": {"state": "done", "in_app": ["phobia"]},
   "T37": {"state": "done", "in_app": ["jinn-or-fit"]},
   "T38": {"state": "done", "in_app": ["autism"]},
   "T39": {"state": "done", "in_app": ["adhd"]},

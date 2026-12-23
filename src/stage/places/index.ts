@@ -13,6 +13,7 @@ import { boighor } from './boighor';
 import { bojha } from './ghat';
 import { brishti } from './tinghor';
 import { bus } from './bus';
+import { cabin } from './cabin';
 import { campus } from './campus';
 import { chamber } from './chamber';
 import { chhauni } from './chhauni';
@@ -41,6 +42,7 @@ import { khola } from './dokan';
 import { kol } from './kol';
 import { kone } from './kone';
 import { korridor } from './poth';
+import { lift } from './lift';
 import { maaghor } from './chula';
 import { maath } from './maath';
 import { meje } from './meje';
@@ -145,4 +147,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   hostel,
   korridor,
   poth,
+  lift,
+  cabin,
 };

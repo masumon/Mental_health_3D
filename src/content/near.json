@@ -237,6 +237,12 @@
       "taken": "শুধু ঢং বা প্রেমের নেশা নয়",
       "still": "tn-seen-2",
       "evidence": ["berridge-robinson-2016", "nhs-helping-others"]
+    },
+    "phobia": {
+      "sees": ["লিফট, কুকুর বা সুচ দেখলে জমে যায়", "ঘুরপথে যায়, কারণ বলে না"],
+      "taken": "ঢং বা জেদ নয়",
+      "still": "ph-mock-2",
+      "evidence": ["nhs-phobias", "mind-phobia-friends"]
     }
   }
 }
