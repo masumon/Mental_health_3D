@@ -58,11 +58,11 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `feature/body` | being written |
 | B1 first minutes; B3 who is who and where; B4 medicines in pictures; B5 mistakes to avoid; B6 after getting better; B7 the one who cares; B8 rights | `feature/care` | being written |
 | B2 the two emergencies | stories, see 2a | written, not run |
-| C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `design/ui-ux` | rules in [design for everyone](design-for-everyone.md); screens being written |
-| C2 cheap phones, no internet; C5 privacy | `main` | offline and private already; not measured on a phone. The one spoken line on privacy is open |
+| C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `main` | in the screens, read and not run. What is left of each: [design for everyone, 7](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it) |
+| C2 cheap phones, no internet; C5 privacy | `main` | offline, private, "হালকা" and "3D ছাড়া" in the settings; the welcome says aloud that nothing leaves the phone; traces can be taken away. Not measured on a phone |
 | C3 regional speech, other languages | nobody | open. The text is data, one file per lesson, so a language is another set of files; each waits for a speaker of it |
 | C4 different lives, faiths and places | story builders | part; check the cast when all stories are in |
-| C9 who made it, what is checked, reporting a mistake | `main` (credits page) | part: a way to report a mistake is open |
+| C9 who made it, what is checked, reporting a mistake | `main` ("পরিচিতি") | written, not run |
 | D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | story builders | being written; check each against [the owner's points](review/five-points.md#the-owners-points) |
 
 ## 3. The body and the hormones

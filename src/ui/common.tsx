@@ -2,16 +2,22 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LAYERS, SOURCE, type AnatomyPart } from '../content';
 import type { PartMode } from '../engine/types';
 import { onTone, setTone } from '../world/ambient';
+import { holdBack } from './back';
 import { Icon } from './icons';
+import { clearTraces } from './seen';
 import { updateSettings, useSettings, type Settings } from './settings';
 
 /** Bottom sheet built on the native dialog, which brings focus trapping and Escape with it. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const leave = useRef(onClose);
+  leave.current = onClose;
   useEffect(() => {
     const d = ref.current!;
     d.showModal();
-    return () => d.close();
+    // The phone's back button closes the sheet, not the page under it.
+    const release = holdBack(() => leave.current());
+    return () => { release(); d.close(); };
   }, []);
   return (
     <dialog ref={ref} className="sheet" aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
@@ -85,7 +91,7 @@ export function LayerSheet({ parts, overrides, cut, onChange, onCut, onReset, on
   );
 }
 
-function Choice<K extends keyof Settings>({ name, legend, options }: { name: K; legend: string; options: { value: Settings[K]; label: string }[] }) {
+export function Choice<K extends keyof Settings>({ name, legend, options }: { name: K; legend: string; options: { value: Settings[K]; label: string }[] }) {
   const s = useSettings();
   return (
     <fieldset className="seg">
@@ -104,7 +110,7 @@ const Level = ({ name, label }: { name: 'volume' | 'natureLevel' | 'musicLevel';
   const s = useSettings();
   return <label className="range">{label}<input type="range" min={0} max={1} step={0.05} value={s[name]} onChange={(e) => updateSettings({ [name]: Number(e.target.value) })} /></label>;
 };
-const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart'; label: string }) => {
+const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart' | 'easy' | 'buzz' | 'keep'; label: string }) => {
   const s = useSettings();
   return <label className="toggle"><input type="checkbox" role="switch" checked={s[name]} onChange={(e) => updateSettings({ [name]: e.target.checked })} /><span>{label}</span></label>;
 };
@@ -141,20 +147,62 @@ function Tones() {
   );
 }
 
+const TABS = [{ id: 'see', name: 'দেখা', icon: 'eye' }, { id: 'hear', name: 'শোনা', icon: 'volume' }, { id: 'own', name: 'গোপনীয়তা', icon: 'calendar' }, { id: 'phone', name: 'ফোন', icon: 'mobile' }] as const;
+
+/** Four short pages instead of one long one. Every change shows at once behind the sheet, so there is nothing to save. */
 export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?: boolean }) {
+  const [tab, setTab] = useState<(typeof TABS)[number]['id']>(voice === false ? 'hear' : 'see');
+  const { easy } = useSettings();
+  const canBuzz = 'vibrate' in navigator;
   return (
     <Sheet title="আরামের সেটিংস" onClose={onClose}>
-      <Choice name="world" legend="রং ও আলো" options={[{ value: 'auto', label: 'সময়ের সঙ্গে' }, { value: 'dawn', label: 'ভোর' }, { value: 'dusk', label: 'গোধূলি' }, { value: 'night', label: 'রাত' }]} />
-      <Choice name="light" legend="পর্দার উজ্জ্বলতা" options={[{ value: 1, label: 'পুরো' }, { value: 0.85, label: 'একটু কম' }, { value: 0.7, label: 'মৃদু' }, { value: 0.55, label: 'খুব মৃদু' }]} />
-      <SoundChoices tone />
-      <Choice name="captions" legend="কথার লেখা" options={[{ value: 'auto', label: 'কণ্ঠ না থাকলে' }, { value: 'on', label: 'সব সময়' }, { value: 'off', label: 'বন্ধ' }]} />
-      <Choice name="textScale" legend="লেখার আকার" options={[{ value: 1, label: 'সাধারণ' }, { value: 1.15, label: 'বড়' }, { value: 1.3, label: 'আরও বড়' }, { value: 1.5, label: 'সবচেয়ে বড়' }]} />
-      <Choice name="motion" legend="নড়াচড়া" options={[{ value: 'auto', label: 'ফোনের মতো' }, { value: 'full', label: 'চালু' }, { value: 'reduced', label: 'কম' }]} />
-      <Choice name="quality" legend="3D মান" options={[{ value: 'auto', label: 'নিজে বাছবে' }, { value: 'high', label: 'উঁচু' }, { value: 'lite', label: 'হালকা' }, { value: 'off', label: '3D ছাড়া' }]} />
-      <p className="note"><span><b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার চাপুন।</span></p>
-      {voice === false && <VoiceHelp />}
-      <p className="fine">এই পছন্দগুলো শুধু আপনার যন্ত্রেই থাকে। আপনার কোনো তথ্য কোথাও পাঠানো হয় না।</p>
+      <div className="tabs" role="group" aria-label="কোন সেটিংস">
+        {TABS.map((t) => <button key={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}><Icon name={t.icon} />{t.name}</button>)}
+      </div>
+      {tab === 'see' && <>
+        <Toggle name="easy" label="বড় ও সহজ: বড় লেখা, বড় বোতাম, পাতা নিজে পড়ে শোনায়" />
+        <Choice name="world" legend="রং ও আলো" options={[{ value: 'auto', label: 'সময়ের সঙ্গে' }, { value: 'dawn', label: 'ভোর' }, { value: 'dusk', label: 'গোধূলি' }, { value: 'night', label: 'রাত' }]} />
+        <Choice name="light" legend="পর্দার উজ্জ্বলতা" options={[{ value: 1, label: 'পুরো' }, { value: 0.85, label: 'একটু কম' }, { value: 0.7, label: 'মৃদু' }, { value: 0.55, label: 'খুব মৃদু' }]} />
+        <Choice name="textScale" legend={easy ? 'লেখার আকার (বড় ও সহজে অন্তত আরও বড়)' : 'লেখার আকার'} options={[{ value: 1, label: 'সাধারণ' }, { value: 1.15, label: 'বড়' }, { value: 1.3, label: 'আরও বড়' }, { value: 1.5, label: 'সবচেয়ে বড়' }]} />
+        <Choice name="motion" legend="নড়াচড়া" options={[{ value: 'auto', label: 'ফোনের মতো' }, { value: 'full', label: 'চালু' }, { value: 'reduced', label: 'কম' }]} />
+      </>}
+      {tab === 'hear' && <>
+        {voice === false && <VoiceHelp />}
+        <Choice name="muted" legend="কণ্ঠ" options={[{ value: false, label: 'চালু' }, { value: true, label: 'চুপচাপ' }]} />
+        <Choice name="captions" legend="কথার লেখা" options={[{ value: 'auto', label: 'কণ্ঠ না থাকলে' }, { value: 'on', label: 'সব সময়' }, { value: 'off', label: 'বন্ধ' }]} />
+        <SoundChoices tone />
+        {canBuzz && <Toggle name="buzz" label="শ্বাসের ছন্দে ফোন আলতো কাঁপবে" />}
+        {voice !== false && <details><summary>কণ্ঠ শোনা না গেলে</summary><VoiceHelp /></details>}
+      </>}
+      {tab === 'own' && <Own />}
+      {tab === 'phone' && <>
+        <Choice name="quality" legend="3D মান" options={[{ value: 'auto', label: 'নিজে বাছবে' }, { value: 'high', label: 'উঁচু' }, { value: 'lite', label: 'হালকা' }, { value: 'off', label: '3D ছাড়া' }]} />
+        <p>পুরোনো ফোন, কম চার্জ বা ধীর ইন্টারনেটে "হালকা" বা "3D ছাড়া" বাছুন। তখন গল্প ছবি আর কণ্ঠ দিয়ে চলে, কিছু বাদ যায় না।</p>
+        <p>একবার খোলা অংশ পরে ইন্টারনেট ছাড়াও চলে।</p>
+      </>}
     </Sheet>
+  );
+}
+
+/** What stays on the phone, and how to take it away. Said plainly, because someone may be watching over a shoulder. */
+function Own() {
+  const [state, setState] = useState<'no' | 'sure' | 'done'>('no');
+  const asked = useRef(0);
+  const press = () => {
+    if (state !== 'sure') { asked.current = Date.now(); setState('sure'); return; }
+    // The second touch of a trembling double tap is not an answer.
+    if (Date.now() - asked.current < 400) return;
+    void clearTraces().then(() => setState('done'));
+  };
+  return (
+    <>
+      <p className="note"><span><b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার চাপুন।</span></p>
+      <Toggle name="keep" label="কোথায় থেমেছিলাম, মনে রাখুক" />
+      <p>এই ফোনে থাকে শুধু এই পছন্দগুলো, শেষ কোথায় থেমেছিলেন, আর ইন্টারনেট ছাড়া চলার ফাইল। কী দেখলেন তার কোনো তালিকা রাখা হয় না। কোথাও কিছু পাঠানো হয় না।</p>
+      <button className="btn quiet" onClick={press}>{state === 'sure' ? 'হ্যাঁ, সব মুছুন' : 'ছাপ মুছুন'}</button>
+      <p className="fine" role="status">{state === 'done' ? 'মোছা হয়েছে। এরপর ইন্টারনেট ছাড়া চালাতে হলে একবার ইন্টারনেটসহ খুলতে হবে।' : state === 'sure' ? 'পছন্দ আর থামার জায়গা মুছে যাবে।' : ''}</p>
+      <p className="fine">ব্রাউজারের নিজের ইতিহাস এখান থেকে মোছা যায় না। সেটা ব্রাউজারের সেটিংস থেকে মুছুন।</p>
+    </>
   );
 }
 

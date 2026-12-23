@@ -19,6 +19,9 @@ What is not the same for all is chosen by the person, in at most two touches:
 | Movement `motion` | like the phone, full, less | like the phone |
 | Words `captions` | when there is no voice, always, never | when there is no voice |
 | Voice speed `speed` | 0.75, 1, 1.25, 1.5 | 1, about 70 words a minute, which the owner chose |
+| Felt breathing `buzz` | off, on: the phone hums once when breathing in begins, twice shortly when breathing out begins | off. Shown only on a phone that can |
+| Remember where I stopped `keep` | on, off. Off for a phone that others also open | on |
+| Voice `muted` | on, silent | asked at the first opening, before there is any sound |
 
 ## 2. The base that everyone gets
 
@@ -201,3 +204,30 @@ Strength: reasoned from the owner's wish and from guidance for families ([NHS Ev
 ## 6. If something must give way
 
 In this order: 1. safety and help, 2. can be left at any time, 3. understood without reading, 4. works on a cheap phone, 5. beautiful. A more beautiful screen that a person who does not read cannot use is a worse screen.
+
+## 7. What we added, and what is left of it
+
+The owner asked that whatever belongs to a wish and was not said be found and added (items 51 and 52). These are therefore **our additions, not his words**: part C of [additions](research/additions.md) and what we met on the way. "In the code" means written and read, **not run**.
+
+| | In the code | Left, for the agent on the PC |
+|---|---|---|
+| C1 **Cannot see** | every page can be read aloud; names on all controls; the breath can be felt | go through one story with TalkBack and with the screen covered. Is every touch in the 3D also reachable as a button? Where not, add one (`src/ui/LessonPage.tsx`) |
+| C1 **Cannot hear** | words always on, who speaks is written, the breath seen and felt | someone who is deaf chooses "চুপচাপ" or "কথার লেখা: সব সময়". Sign language needs a signer from Bangladesh and written consent; do not draw signs by guessing |
+| C1 **Shaking hands, one hand** | 64 px when large and simple; clearing the traces needs two separate touches | in the dock, ignore a second touch on "next" or "previous" within 0.4 s, and add a unit test for it |
+| C1 **Colours look alike, light hurts** | every state has a sign or a word; nothing flashes; the brightness goes down to 55% | Chrome, Rendering, the four kinds of colour sight, on `#/help` and on a story with something to touch |
+| C2 **Old phone, no internet, low battery** | "হালকা" and "3D ছাড়া"; after 8 seconds of loading the pictures are offered; stories once opened stay | measure on a phone with 2 GB: size of the first download, seconds until the first voice, warmth after 10 minutes. If the first visit needs more than about 5 MB, load less before the first touch. On a low battery offer "হালকা"; never change it unasked |
+| C3 **Other ways of speaking** | everyday words also find a story ("মাথা গরম", "জিন") | regional speech and other languages wait for a speaker of each. Lessons are data, one file each; the words of the screens are still inside `src/ui` and would first move into one file |
+| C4 **Different lives** | the pages speak to nobody's faith, job or house in particular | when all stories are in, list who is in them: faith, place, work, age, disability. Who never appears gets the next story or a second person in one |
+| C5 **Privacy** | said aloud at the first opening; calendar button; remembering can be switched off; traces can be taken away | Android: open the app, press the button of recent apps, and see that the picture there is empty |
+| C6 **Coming back** | "যেখানে থেমেছিলেন"; "আজ কেমন আছেন?" with three faces, which opens a door and is never kept | nothing. **Never add** streaks, scores, reminders or "you have not been here for a while" |
+| C7 **Choice before a hard scene** | what is coming is said before; "আগে শান্ত হই" before the start; pictures, leaving and calm at any moment; a soft end | watch each story marked sensitive to its end and see whether the calm landing is long enough |
+| C8 **Showing it to someone** | family card; "গল্পটা একসঙ্গে দেখি"; a page to print | print `#/poster` on A4 in black and white. A guide for a teacher or a health worker is not written: one page, after an expert has read the stories |
+| C9 **Trust** | who made it, what no expert has checked, how to report a mistake, that the report page is public | when an expert has checked something, put name and date into [the register](clinical-review-register.md) first, then change the sentence on the page |
+| C10 **Under 18** | adult topics stand in no list and no search, only behind `#/adults`; someone younger is shown what is open and 1098 | type the address of an adult story by hand and see that the door comes first |
+
+Not ours to change here, or needing a phone in the hand:
+
+- **The body page**: a small link "কোনোটাই মেলে না" leading to `#/feel`, for whoever finds no fitting place on the body.
+- **Android bars**: the status and navigation bars stay dark. To follow the dawn look they need a small bridge in `MainActivity`, called when the look changes. Dark bars are readable in all looks, so this is only for beauty.
+- **The pictures of the ways in**: `#/feel`, `#/near` and `#/topics` show a still from each story. Until `npm run stills -- --missing` has been run, a newer story shows the placeholder.
+- **New stories** need a line in two files to be found: [making a story](making-a-story.md).

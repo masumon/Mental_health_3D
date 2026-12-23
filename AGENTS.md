@@ -17,7 +17,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
 
-Still being written, on their branches: the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`). `ux-psychology` describes screens whose code is still on `design/ui-ux`.
+Still being written, on their branches: the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`).
 
 ## What this is
 
@@ -25,7 +25,7 @@ Still being written, on their branches: the look of each scene and the PC agent'
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** twenty-six lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** twenty-seven lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
