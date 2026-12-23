@@ -42,7 +42,7 @@ const make = (open: boolean): PlaceMaker => ({ high, u }) => {
   for (let i = 0; i <= 1; i++) roof.push(Array.from({ length: 161 }, (_, j) => [-4.1 + j * 0.05125, 2.78 - i * 0.42 + (j % 2) * 0.024, -2.7 + i * 2.62] as P3));
   k.sheet(roof, (p) => mix(TIN, '#a5694a', 0.6 * smooth(0.35, 0.85, 0.5 + 0.5 * Math.sin(p.x * 2.7 + 1) * Math.sin(p.z * 3.9))), { of: 'metal' });
 
-  // Kamal's shop. Shut, it is a sheet of ribbed metal with a lock; open, there are shelves, a counter and a lamp.
+  // Badol's shop. Shut, it is a sheet of ribbed metal with a lock; open, there are shelves, a counter and a lamp.
   if (!open) {
     const shut: P3[][] = [];
     for (let i = 0; i <= 60; i++) shut.push([-1.22, 1.22].map((x) => [x, 0.1 + i * 0.0335, -0.47 + (i % 2) * 0.022] as P3));
@@ -174,8 +174,8 @@ const make = (open: boolean): PlaceMaker => ({ high, u }) => {
   return {
     group, hero: 'hero',
     cast: open
-      ? [{ id: 'hero', who: 'kamal', at: [0, 0, 0], turn: 0, pose: 'write' }, { id: 'near', who: 'runa', at: [0.64, 0, 0], turn: -8, pose: 'toRight' }, { id: 'friend', who: 'sohel', at: [0.62, 0, SZ - 1], turn: 184, pose: 'sit' }, { id: 'guest', who: 'imam', at: [1.34, 0, SZ - 1], turn: 176, pose: 'sit' }, { id: 'seller', who: 'chacha', at: [SX + 0.55, 0, SZ + 0.12], turn: 180, pose: 'pour' }, { id: 'buyer', who: 'khala', at: [2.75, 0, 0.12], turn: 172, pose: 'standing', extra: true }]
-      : [{ id: 'hero', who: 'kamal', at: [0, 0, 0], turn: 0, pose: 'gaze' }, { id: 'near', who: 'runa', at: [0.64, 0, 0], turn: -8, pose: 'toRight' }, { id: 'mate', who: 'sohel', at: [-0.64, 0, 0], turn: 6, pose: 'phone' }, { id: 'gone', who: 'sohel', at: [0.62, 0, SZ - 1], turn: 184, pose: 'sit' }, { id: 'guest', who: 'tanvir', at: [1.34, 0, SZ - 1], turn: 176, pose: 'sit' }, { id: 'seller', who: 'chacha', at: [SX + 0.55, 0, SZ + 0.12], turn: 180, pose: 'pour' }, { id: 'buyer', who: 'khala', at: [2.75, 0, 0.12], turn: 172, pose: 'standing', extra: true }],
+      ? [{ id: 'hero', who: 'badol', at: [0, 0, 0], turn: 0, pose: 'write' }, { id: 'near', who: 'laboni', at: [0.64, 0, 0], turn: -8, pose: 'toRight' }, { id: 'friend', who: 'sohel', at: [0.62, 0, SZ - 1], turn: 184, pose: 'sit' }, { id: 'guest', who: 'imam', at: [1.34, 0, SZ - 1], turn: 176, pose: 'sit' }, { id: 'seller', who: 'chacha', at: [SX + 0.55, 0, SZ + 0.12], turn: 180, pose: 'pour' }, { id: 'buyer', who: 'khala', at: [2.75, 0, 0.12], turn: 172, pose: 'standing', extra: true }]
+      : [{ id: 'hero', who: 'badol', at: [0, 0, 0], turn: 0, pose: 'gaze' }, { id: 'near', who: 'laboni', at: [0.64, 0, 0], turn: -8, pose: 'toRight' }, { id: 'mate', who: 'sohel', at: [-0.64, 0, 0], turn: 6, pose: 'phone' }, { id: 'gone', who: 'sohel', at: [0.62, 0, SZ - 1], turn: 184, pose: 'sit' }, { id: 'guest', who: 'tanvir', at: [1.34, 0, SZ - 1], turn: 176, pose: 'sit' }, { id: 'seller', who: 'chacha', at: [SX + 0.55, 0, SZ + 0.12], turn: 180, pose: 'pour' }, { id: 'buyer', who: 'khala', at: [2.75, 0, 0.12], turn: 172, pose: 'standing', extra: true }],
     light: open ? { sun: '#ffe2b0', sunAt: [-2.6, 3.0, 2.8], sunPower: 4.0, sky: '#cadce2', ground: '#94794f', fill: 0.95 } : { sun: '#ffdcb0', sunAt: [-3.0, 2.5, 2.6], sunPower: 3.4, sky: '#bccdd6', ground: '#87714f', fill: 0.9 },
     shots: {
       wide: { target: [0.1, 1.12, -0.15], dir: [-0.55, 0.12, 1], radius: 1.3, fov: 48 },

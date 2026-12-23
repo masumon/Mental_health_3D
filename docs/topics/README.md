@@ -19,7 +19,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T07](T07.md) | গর্ভাবস্থা | 3 | done |
 | [T08](T08.md) | সন্তান জন্মের পর | 3 | done |
 | [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | done |
-| [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | being built now, on a story/ branch, by story builder 4 |
+| [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | done |
 | [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done |

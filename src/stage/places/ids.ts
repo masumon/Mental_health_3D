@@ -94,8 +94,8 @@ export const WHO = [
   'jui',
   'sakib',
   'himel',
-  'kamal',
-  'runa',
+  'badol',
+  'laboni',
   'imam',
 ] as const;
 export type Who = (typeof WHO)[number];

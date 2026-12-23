@@ -1,18 +1,18 @@
-// Authoring source: Kamal, who mends phones beside a village market, and the weeks when he heard what nobody else heard.
+// Authoring source: Badol, who mends phones beside a village market, and the weeks when he heard what nobody else heard.
 // Script outline: research topic T30. People and lines are composed examples, and the app says so.
 // The picture that carries it: every sound has a place it comes from, one has none; and the tea stall across the lane slides away
 // from him each time someone moves off. What brings it back is people, sleep, work, treatment and his own name.
 // The word people throw at him is never said here. The whisper is seen as light and never made audible, and its words are never given.
 import { back, brain, calm, high, inner, into, person, rising, start } from './shared.mjs';
 
-const runa = { voice: 'companion', who: 'near' };
-const kamal = { voice: 'other', who: 'hero' };
+const laboni = { voice: 'companion', who: 'near' };
+const badol = { voice: 'other', who: 'hero' };
 const uncle = { voice: 'other', who: 'by' };
 const imam = { voice: 'other', who: 'near' };
 const guest = { voice: 'other', who: 'guest' };
 const friend = { voice: 'other', who: 'friend' };
 const doctor = { voice: 'other', who: 'doctor' };
-/** Sohel stands twice in the market: beside Kamal, and across the lane after he has moved off. One at a time. */
+/** Sohel stands twice in the market: beside Badol, and across the lane after he has moved off. One at a time. */
 const beside = { away: ['near', 'gone'] };
 const left = { away: ['near', 'mate'] };
 const sister = { away: ['mate'] };
@@ -22,11 +22,11 @@ export default {
   id: 'voices',
   version: '0.1.0',
   title: 'কেউ নেই, অথচ কথা শোনা যায়',
-  subtitle: 'কামালের দোকান',
+  subtitle: 'বাদলের দোকান',
   audience: 'যিনি এমন কিছু শোনেন যা অন্যরা শোনে না, আর তাঁর পরিবার, বন্ধু, পাড়ার মানুষ',
   ages: ['teen', 'adult'],
-  contentNote: 'যা অন্যরা শোনে না, তা শোনার একটা ছোট দৃশ্য আছে। ফিসফিসটা শুধু আলোয় দেখানো, শোনানো হয় না। ভারী লাগলে যেকোনো সময় থামুন। কামাল ও রুনা বানানো চরিত্র।',
-  objectives: ['কামালের ভেতরে আর বাইরে কী হয়', 'পাশের মানুষ কী বলবেন, কী বলবেন না', 'কখন দেরি না করে ডাক্তার, কখন ৯৯৯'],
+  contentNote: 'যা অন্যরা শোনে না, তা শোনার একটা ছোট দৃশ্য আছে। ফিসফিসটা শুধু আলোয় দেখানো, শোনানো হয় না। ভারী লাগলে যেকোনো সময় থামুন। বাদল ও লাবনী বানানো চরিত্র।',
+  objectives: ['বাদলের ভেতরে আর বাইরে কী হয়', 'পাশের মানুষ কী বলবেন, কী বলবেন না', 'কখন দেরি না করে ডাক্তার, কখন ৯৯৯'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না। কোনো মনোরোগ বিশেষজ্ঞ বা ভুক্তভোগী পরিবার এখনো দেখেননি।',
   scenes: [
     {
@@ -34,11 +34,11 @@ export default {
       state: start('bazar', 'across', { ...beside, stretch: 0 }),
       segments: [
         { text: 'বিকেল। বাজারের ধারে চায়ের দোকান।', ev: [], cue: { ease: 4 } },
-        { text: 'কামাল ফোন সারাই করত। হাতটা ভালো ছিল।', ev: [], cue: { view: 'shop' } },
+        { text: 'বাদল ফোন সারাই করত। হাতটা ভালো ছিল।', ev: [], cue: { view: 'shop' } },
         { text: 'আজ সে নিজের দোকানের সামনে বসে আছে। পাশে সোহেল।', ev: [], cue: { view: 'mate' } },
-        { text: 'এই, চুপ। কামাল তাকাচ্ছে।', ev: [], ...guest, cue: { view: 'guests' } },
+        { text: 'এই, চুপ। বাদল তাকাচ্ছে।', ev: [], ...guest, cue: { view: 'guests' } },
         { text: 'কেউ হাসে। সোহেলও উঠে চলে যায়।', ev: [], cue: { view: 'across', stage: { ...left, mood: 0.15 } } },
-        { text: 'কামালের মনে হয়, পুরো দোকানটা দূরে সরে গেল।', ev: [], cue: { view: 'eyes', ease: 6, stage: { stretch: 1, mood: 0.3 } } },
+        { text: 'বাদলের মনে হয়, পুরো দোকানটা দূরে সরে গেল।', ev: [], cue: { view: 'eyes', ease: 6, stage: { stretch: 1, mood: 0.3 } } },
       ],
     },
     {
@@ -48,7 +48,7 @@ export default {
         { text: 'কেটলি। রেডিও। মুরগি। রিকশার ঘণ্টা।', ev: [], cue: { view: 'across', stage: { stretch: 0.5 } } },
         { text: 'সব একসঙ্গে মাথায় ঢোকে। কোনটা শুনবে, সে ঠিক করতে পারে না।', ev: [], cue: { view: 'hero', stage: { stretch: 1, poses: { hero: 'startle' } } } },
         { text: 'তার মধ্যে আরেকটা শব্দ। খুব আস্তে। খুব কাছে।', ev: [], cue: { view: 'ear', ease: 5, stage: { glow: ['sounds', 'whisper'], poses: { hero: 'listen' } } } },
-        { text: 'তোমরা শুনছ না?', ev: [], ...kamal, cue: { view: 'face', stage: { mood: 0.35, thoughts: ['কে কথা বলে?'] } } },
+        { text: 'তোমরা শুনছ না?', ev: [], ...badol, cue: { view: 'face', stage: { mood: 0.35, thoughts: ['কে কথা বলে?'] } } },
         { text: 'অন্য শব্দগুলো কোথাও থেকে আসে। এটা আসে শূন্য থেকে।', ev: ['nhs-psychosis'], cue: { view: 'ear', stage: { thoughts: [], glow: ['whisper'] } } },
         { text: 'তবু তার কাছে শব্দটা একদম সত্যি। সে বানিয়ে বলছে না।', ev: ['nimh-schizophrenia', 'mind-voices'], cue: { view: 'face' } },
       ],
@@ -79,7 +79,7 @@ export default {
         { text: 'প্রায়ই কৈশোরের শেষ থেকে পঁচিশের কাছাকাছি শুরু। আগে বা পরেও হয়।', ev: ['nimh-psychosis'], cue: { view: 'body' } },
         { text: 'এটা তার দোষ নয়। ভানও নয়।', ev: ['nimh-psychosis', 'mind-voices'], cue: { view: 'face', stage: { mood: 0 } } },
       ],
-      note: 'মস্তিষ্কের ছবিটা একটা ধারণা, কামালের বা আপনার মস্তিষ্কের ছবি নয়।',
+      note: 'মস্তিষ্কের ছবিটা একটা ধারণা, বাদলের বা আপনার মস্তিষ্কের ছবি নয়।',
     },
     {
       id: 'vo-outside', title: 'বাইরে থেকে যা দেখা যায়', beat: 'companion', lens: 'outside', setting: 'rural',
@@ -111,39 +111,39 @@ export default {
         { text: 'জিনে ধরেছে। বেঁধে রাখো।', ev: [], ...uncle, cue: { view: 'by' } },
         { text: 'চাচা খারাপ মানুষ নন। তিনিও ভয় পেয়েছেন।', ev: [], cue: { view: 'three' } },
         { text: 'কড়াইলের রোগীদের এক গবেষণায় প্রায় অর্ধেক আগে কবিরাজ বা ধর্মীয় চিকিৎসকের কাছে গিয়েছিলেন।', ev: ['dhaka-help-2026'], cue: { view: 'near' } },
-        { text: 'কারণ নিয়ে মত আলাদা হতে পারে। বেঁধে রাখলে বা মারলে কষ্ট বাড়ে।', ev: ['hrw-chains'], cue: { view: 'face' } },
-        { text: 'শিকলে শরীরে ঘা হয়, পেশি শুকায়। মনের আঘাত থেকে যায়।', ev: ['hrw-chains'], cue: { view: 'body' } },
+        { text: 'কারণ নিয়ে মত আলাদা হতে পারে। বেঁধে রাখলে বা মারলে কষ্ট বাড়ে।', ev: ['hrw-shackling'], cue: { view: 'face' } },
+        { text: 'শিকলে সংক্রমণ হয়, পেশি শুকায়। মনের আঘাত থেকে যায়।', ev: ['hrw-shackling'], cue: { view: 'body' } },
         { text: 'দোয়া করছি। হাসপাতালেও নিয়ে যান, আমি সঙ্গে যাব।', ev: [], ...imam, cue: { view: 'near', stage: { mood: 0 } } },
         { text: 'দেশের ৩৫৮ জন ইমামকে জিজ্ঞেস করা হয়েছিল। বেশির ভাগ বলেছেন, এটা অসুখ।', ev: ['arafat-imams-2025'], cue: { view: 'pair' } },
         { text: 'দোয়া আর ডাক্তার, দুটোই একসঙ্গে চলতে পারে।', ev: ['arafat-imams-2025'], cue: { view: 'three', stage: { poses: { hero: 'toLeft', by: 'heed' } } } },
       ],
     },
     {
-      id: 'vo-runa', title: 'রুনা পাশে বসে', beat: 'companion', lens: 'outside', setting: 'rural',
+      id: 'vo-sister', title: 'লাবনী পাশে বসে', beat: 'companion', lens: 'outside', setting: 'rural',
       state: start('bazar', 'pair', { ...sister, stretch: 1, mood: 0.2, poses: { hero: 'listen', near: 'toRight' } }),
       segments: [
-        { text: 'কামাল ভাই।', ev: [], ...runa, cue: { view: 'near' } },
+        { text: 'বাদল ভাই।', ev: [], ...laboni, cue: { view: 'near' } },
         { text: 'কত দিন পর কেউ নাম ধরে ডাকল।', ev: [], cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'toLeft' } } } },
-        { text: 'তুই শুনছিস না, রুনা?', ev: [], ...kamal, cue: { view: 'ear', stage: { glow: ['whisper'] } } },
+        { text: 'তুই শুনছিস না, লাবনী?', ev: [], ...badol, cue: { view: 'ear', stage: { glow: ['whisper'] } } },
         { text: 'তার কাছে যা সত্যি, তা নিয়ে তর্ক নয়, হাসিও নয়। ভয়টা নিয়ে কথা।', ev: ['mhfa-psychosis', 'mind-voices'], cue: { view: 'pair', stage: { glow: [] } } },
         { text: 'শান্ত জায়গায়, ছোট ছোট বাক্যে। ছোঁয়ার আগে জিজ্ঞেস করুন।', ev: ['mhfa-psychosis'], cue: { view: 'near' } },
       ],
       interaction: {
-        type: 'say', prompt: 'আপনি রুনার জায়গায় হলে কী বলতেন?',
+        type: 'say', prompt: 'আপনি লাবনীর জায়গায় হলে কী বলতেন?',
         cue: { view: 'pair', stage: { ...sister, stretch: 0.8, glow: [], thoughts: [], poses: { hero: 'toLeft', near: 'toRight' } } },
         options: [
-          { text: 'কেউ নেই, বানিয়ে বলছ!', fits: false, cue: { view: 'eyes', stage: { stretch: 1, mood: 0.35 } }, reply: 'কামাল আরও একা হয়ে যায়। তর্ক করে শব্দটা থামানো যায় না।', evidence: ['mhfa-psychosis', 'mind-voices'] },
+          { text: 'কেউ নেই, বানিয়ে বলছ!', fits: false, cue: { view: 'eyes', stage: { stretch: 1, mood: 0.35 } }, reply: 'বাদল আরও একা হয়ে যায়। তর্ক করে শব্দটা থামানো যায় না।', evidence: ['mhfa-psychosis', 'mind-voices'] },
           { text: 'আমি শুনছি না, কিন্তু তোমার ভয়টা বুঝি।', fits: true, cue: { view: 'pair', stage: { stretch: 0.3, mood: 0, poses: { hero: 'tellLeft', near: 'toRight' } } }, reply: 'সত্যিটাও বলা হলো, পাশে থাকাও হলো।', evidence: ['mhfa-psychosis', 'mind-voices'] },
           { text: 'হ্যাঁ, আমিও শুনছি।', fits: false, cue: { view: 'face', stage: { mood: 0.3, glow: ['whisper'] } }, reply: 'মিথ্যা সায় দেবেন না। সত্যি কথায় ভরসা থাকে।', evidence: ['mhfa-psychosis'] },
-          { text: 'চলো, একসঙ্গে যাই। কখন যাবে?', fits: true, cue: { view: 'near', stage: { stretch: 0.2, mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'টানাটানি নয়। সময়টা সে বেছে নিল, রুনা সঙ্গে রইল।', evidence: ['mhfa-psychosis', 'mind-voices'] },
+          { text: 'চলো, একসঙ্গে যাই। কখন যাবে?', fits: true, cue: { view: 'near', stage: { stretch: 0.2, mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'টানাটানি নয়। সময়টা সে বেছে নিল, লাবনী সঙ্গে রইল।', evidence: ['mhfa-psychosis', 'mind-voices'] },
         ],
       },
     },
     {
-      id: 'vo-doctor', title: 'কামালের মুখে কামালের কথা', beat: 'help', lens: 'outside', setting: 'rural',
+      id: 'vo-doctor', title: 'বাদলের মুখে বাদলের কথা', beat: 'help', lens: 'outside', setting: 'rural',
       state: start('chamber', 'wide'),
       segments: [
-        { text: 'কামাল, আপনার কথা আগে আপনার মুখেই শুনি।', ev: ['nimh-psychosis'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'বাদল, আপনার কথা আগে আপনার মুখেই শুনি।', ev: ['nimh-psychosis'], ...doctor, cue: { view: 'doctor' } },
         { text: 'ডাক্তার শরীরও দেখেন। না ঘুমালে, নেশায় বা অন্য অসুখেও এমন হয়।', ev: ['nimh-psychosis'], cue: { view: 'talk' } },
         { text: 'তাড়াতাড়ি চিকিৎসা শুরু হলে সাধারণত বেশি কাজে দেয়।', ev: ['nhs-psychosis', 'nimh-psychosis'], cue: { view: 'pair' } },
         { text: 'ওষুধ, কথা বলে চিকিৎসা, পরিবারকে নিয়ে বসা। একসঙ্গে চলে।', ev: ['who-schizophrenia', 'nhs-psychosis'], cue: { view: 'talk' } },
@@ -155,20 +155,20 @@ export default {
       note: 'ঢাকায় শেরেবাংলা নগরে জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট আছে। দূরে হলে আগে কাছের সরকারি হাসপাতালে যান।',
     },
     {
-      id: 'vo-family', title: 'রুনারও বিশ্রাম দরকার', beat: 'companion', lens: 'outside', setting: 'rural',
+      id: 'vo-family', title: 'লাবনীরও বিশ্রাম দরকার', beat: 'companion', lens: 'outside', setting: 'rural',
       state: start('bela', 'wide', { stretch: 0, mood: 0.1, poses: { hero: 'tired', by: 'sit' } }),
       segments: [
-        { text: 'রুনা এখন সারা দিন ভাইয়ের পাশে। সে নিজেও ক্লান্ত।', ev: [], cue: { view: 'face' } },
+        { text: 'লাবনী এখন সারা দিন ভাইয়ের পাশে। সে নিজেও ক্লান্ত।', ev: [], cue: { view: 'face' } },
         { text: 'ঢাকার এক গবেষণায় যত্ন নেওয়া স্বজনদের চাপ ছিল গড়ে মাঝারি থেকে বেশি।', ev: ['dhaka-caregivers-2023'], cue: { view: 'wide' } },
-        { text: 'আজ বিকেলটা আমি কামালের কাছে থাকব। তুই একটু ঘুমা।', ev: [], ...uncle, cue: { view: 'by' } },
+        { text: 'আজ বিকেলটা আমি বাদলের কাছে থাকব। তুই একটু ঘুমা।', ev: [], ...uncle, cue: { view: 'by' } },
         { text: 'যে চাচা শিকলের কথা বলেছিলেন, তিনিই এখন পাশে বসেন।', ev: [], cue: { view: 'three', stage: { mood: 0, poses: { hero: 'toLeft', by: 'sit' } } } },
         { text: 'যিনি যত্ন নেন, তাঁরও ঘুম, খাওয়া আর কথা বলার একজন মানুষ দরকার।', ev: ['mind-voices'], cue: { view: 'face' } },
       ],
       interaction: {
-        type: 'settle', prompt: 'রুনার সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।',
+        type: 'settle', prompt: 'লাবনীর সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।',
         cue: { ...into('person', { ...person, airways: 'solid' }), highlight: [], labels: [] },
-        done: 'কাঁধ দুটো একটু নামল। এবার রুনা ঘুমাতে যাবে।',
-        note: 'এটা ক্লান্ত যত্নকারীর জন্য, কামালের চিকিৎসা নয়। মাথা ঘুরলে থামুন।',
+        done: 'কাঁধ দুটো একটু নামল। এবার লাবনী ঘুমাতে যাবে।',
+        note: 'এটা ক্লান্ত যত্নকারীর জন্য, বাদলের চিকিৎসা নয়। মাথা ঘুরলে থামুন।',
         rates: [96, 90, 84, 78, 74],
       },
     },
@@ -178,7 +178,7 @@ export default {
       segments: [
         { text: 'কয়েক সপ্তাহ পরে। দোকানের ঝাঁপ আবার খোলা।', ev: [], cue: { ease: 4 } },
         { text: 'কাজ, ঘুম, ওষুধ, মানুষ। কোনোটা একা সব করে না।', ev: ['who-schizophrenia', 'nhs-psychosis'], cue: { view: 'table' } },
-        { text: 'কতটা কাজ, কখন কাজ, সেটা কামাল নিজেই ঠিক করে।', ev: ['nimh-psychosis', 'mhfa-psychosis'], cue: { view: 'hands' } },
+        { text: 'কতটা কাজ, কখন কাজ, সেটা বাদল নিজেই ঠিক করে।', ev: ['nimh-psychosis', 'mhfa-psychosis'], cue: { view: 'hands' } },
       ],
       interaction: {
         type: 'touch', prompt: 'ছয়টা জিনিস ছুঁয়ে দিন। চায়ের দোকানটা কাছে ফিরবে।',
@@ -187,7 +187,7 @@ export default {
         cue: { view: 'table', stage: { away: [] } },
         from: { stretch: 1, mood: 0.3, pale: 0.35 },
         spots: [
-          { mark: 'near', name: 'রুনা', reply: 'নাম ধরে ডাকা। ছোট কথা, বড় ভরসা।', evidence: ['mind-voices'], cue: { view: 'table' } },
+          { mark: 'near', name: 'লাবনী', reply: 'নাম ধরে ডাকা। ছোট কথা, বড় ভরসা।', evidence: ['mind-voices'], cue: { view: 'table' } },
           { mark: 'medicine', name: 'ওষুধ', reply: 'নিয়ম মতো ওষুধ। নিজে থেকে হঠাৎ বন্ধ নয়।', evidence: ['nhs-psychosis', 'nimh-schizophrenia'], cue: { view: 'table' } },
           { mark: 'clock', name: 'ঘড়ি', reply: 'রাতে ঘুমের সময় ঠিক রাখা। ঘুম ভেঙে গেলে ডাক্তারকে বলা।', evidence: ['nimh-psychosis'], cue: { view: 'table' } },
           { mark: 'tool', name: 'স্ক্রু ড্রাইভার', reply: 'আজ একটা ফোন। ছোট কাজ, নিজের হাতে।', evidence: ['who-schizophrenia', 'mind-voices'], cue: { view: 'table' } },
@@ -201,19 +201,19 @@ export default {
       state: start('meramat', 'ear', { away: ['near'], stretch: 0, glow: ['whisper'] }),
       segments: [
         { text: 'কোনো কোনো দিন ফিসফিসটা এখনো আসে।', ev: ['nimh-psychosis', 'who-schizophrenia'], cue: { ease: 4 } },
-        { text: 'কামাল ভাই, ফোনটা একটু দেখবেন?', ev: [], ...friend, cue: { view: 'across', stage: { glow: [] } } },
-        { text: 'দেখি, দাও।', ev: [], ...kamal, cue: { view: 'hands' } },
-        { text: 'আজ দিনটা ভালো।', ev: [], ...kamal, cue: { view: 'face', ease: 5 } },
+        { text: 'বাদল ভাই, ফোনটা একটু দেখবেন?', ev: [], ...friend, cue: { view: 'across', stage: { glow: [] } } },
+        { text: 'দেখি, দাও।', ev: [], ...badol, cue: { view: 'hands' } },
+        { text: 'আজ দিনটা ভালো।', ev: [], ...badol, cue: { view: 'face', ease: 5 } },
         { text: 'এমন কিছু শুনলে আপনি একা নন। চিকিৎসা আছে। আজই কাছের কাউকে বলুন।', ev: ['nhs-psychosis', 'who-schizophrenia'], cue: { view: 'pair', stage: { away: [] } } },
         { text: 'আর পাশের মানুষটিকে আজ তাঁর নাম ধরে ডাকুন।', ev: ['mind-voices'], cue: { view: 'wide' } },
       ],
     },
   ],
   casting: {
-    raat: { hero: 'kamal', guard: null },
-    uthan: { hero: 'kamal', near: 'imam', by: 'karim' },
-    chamber: { hero: 'kamal', near: 'runa' },
-    bela: { hero: 'runa', near: null, by: 'karim' },
+    raat: { hero: 'badol', guard: null },
+    uthan: { hero: 'badol', near: 'imam', by: 'karim' },
+    chamber: { hero: 'badol', near: 'laboni' },
+    bela: { hero: 'laboni', near: null, by: 'karim' },
   },
   keyTerms: [
     { term: 'সাইকোসিস', en: 'Psychosis', meaning: 'কিছু সময়ের জন্য কোনটা বাস্তব, তা আলাদা করা কঠিন হওয়া। এটা একটা লক্ষণ, কারও পরিচয় নয়।', evidence: ['nhs-psychosis', 'nimh-psychosis'] },
@@ -221,12 +221,12 @@ export default {
     { term: 'ডোপামিন', en: 'Dopamine', meaning: 'মস্তিষ্কের একটা বার্তাবাহক। কোন জিনিসটা জরুরি, তা চেনাতে সাহায্য করে।', evidence: ['howes-2016'] },
   ],
   checks: [
-    { id: 'q1', question: 'কামাল বলে, "তোমরা শুনছ না?" কী বললে ভালো?', options: ['কেউ নেই, চুপ করো', 'আমি শুনছি না, কিন্তু ভয়টা বুঝি', 'হ্যাঁ, আমিও শুনছি'], answer: 1, explain: 'তর্ক নয়, মিথ্যা সায়ও নয়। ভয়টা নিয়ে কথা।', scene: 'vo-runa', evidence: ['mhfa-psychosis', 'mind-voices'] },
+    { id: 'q1', question: 'বাদল বলে, "তোমরা শুনছ না?" কী বললে ভালো?', options: ['কেউ নেই, চুপ করো', 'আমি শুনছি না, কিন্তু ভয়টা বুঝি', 'হ্যাঁ, আমিও শুনছি'], answer: 1, explain: 'তর্ক নয়, মিথ্যা সায়ও নয়। ভয়টা নিয়ে কথা।', scene: 'vo-sister', evidence: ['mhfa-psychosis', 'mind-voices'] },
     { id: 'q2', question: 'একটু ভালো লাগছে। ওষুধ কি বন্ধ করা যায়?', options: ['হ্যাঁ, নিজেই বন্ধ করব', 'না, আগে ডাক্তারের সঙ্গে কথা', 'এক দিন পর পর খাব'], answer: 1, explain: 'হঠাৎ বন্ধ করলে কষ্টটা ফিরে আসতে পারে।', scene: 'vo-doctor', evidence: ['nhs-psychosis', 'nimh-schizophrenia'] },
   ],
   summary: [
     { text: 'তার কাছে শব্দটা সত্যি। এটা ভান নয়।', still: 'vo-sounds-6' },
-    { text: 'তর্ক নয়, শিকল নয়। নাম ধরে ডাকুন।', still: 'vo-runa-2' },
+    { text: 'তর্ক নয়, শিকল নয়। নাম ধরে ডাকুন।', still: 'vo-sister-2' },
     { text: 'দেরি না করে ডাক্তার। ওষুধ হঠাৎ বন্ধ নয়।', still: 'vo-doctor-1' },
     { text: 'ক্ষতির ভয় থাকলে এখনই ৯৯৯।', still: 'vo-doctor-7' },
   ],
@@ -239,5 +239,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'কামালের গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'বাদলের গল্পের প্রথম খসড়া। কোড লেখা হয়েছে, চালিয়ে দেখা হয়নি। চিকিৎসা ও ভাষার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
 };
