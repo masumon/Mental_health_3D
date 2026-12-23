@@ -10,7 +10,7 @@ const WOOD = '#7a573c', STEEL = '#9aa09c';
 /** A shared room in a Dhaka mess at night: two beds, a small table with a lamp, a fan that never stops. */
 export const mess: PlaceMaker = ({ high, u }) => {
   const group = new THREE.Group(), room = new THREE.Group();
-  const shell = new Kit(high), k = new Kit(high), m = new Kit(high);
+  const shell = new Kit(high), k = new Kit(high), m = new Kit(high).of('metal');
   const grain = (p: THREE.Vector3) => mix(WOOD, '#9a7450', 0.5 + 0.5 * Math.sin(p.z * 46 + Math.sin(p.x * 6) * 2));
 
   /* The shell can grow long and low around the person. */
@@ -100,7 +100,7 @@ export const mess: PlaceMaker = ({ high, u }) => {
   fk.turned([[0, 0.05], [0.07, 0.045], [0.09, 0], [0.07, -0.045], [0, -0.05]], '#cfc7ae');
   for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; fk.box([0.5, 0.008, 0.12], '#ddd5bd', { at: [Math.cos(a) * 0.33, 0, -Math.sin(a) * 0.33], turn: [7, i * 120, 0] }); }
   const blades = new THREE.Mesh(fk.merge(), placeMaterial(u, { grain: 0 })); blades.frustumCulled = false; blades.castShadow = true;
-  const stem = new Kit(high); stem.rod([0, 0.05, 0], [0, 0.42, 0], 0.012, '#cfc7ae');
+  const stem = new Kit(high).of('metal'); stem.rod([0, 0.05, 0], [0, 0.42, 0], 0.012, '#cfc7ae');
   const rod = new THREE.Mesh(stem.merge(), placeMaterial(u, { grain: 0 })); rod.frustumCulled = false;
   fan.position.set(0.7, H - 0.42, 0.9); fan.add(blades, rod); group.add(fan);
 

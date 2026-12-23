@@ -7,9 +7,15 @@ export const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); retur
 
 const mixW = (a, b, t) => { const m = new Map(); for (const [k, w] of a) m.set(k, w * (1 - t)); for (const [k, w] of b) m.set(k, (m.get(k) ?? 0) + w * t); return m; };
 
-/** v: {p, w: Map(bone,weight), m: {shape: Vector3}, c: [r,g,b], u: [a,b] place on the part's own picture, 0..1} */
+/**
+ * v: {p, w: Map(bone,weight), m: {shape: Vector3}, c: [r,g,b], u: [a,b] place on the part's own picture, 0..1}
+ * Cloth also has h: how firmly it is held (1 sewn on), k: how it was cut, a: [across, along] in metres on a flat cloth,
+ * e: metres to its trimmed edge, q: which of the garment's cloths it is.
+ */
 export const vert = (p, w, m = {}, c = null, u = null) => ({ p, w, m, c, u });
-const mixV = (a, b, t) => vert(a.p.clone().lerp(b.p, t), mixW(a.w, b.w, t),
+const mixN = (a, b, t) => (a === undefined || b === undefined ? a ?? b : lerp(a, b, t));
+const mixV = (a, b, t) => ({ ...bare(a, b, t), h: mixN(a.h, b.h, t), k: a.k, a: a.a && b.a ? [lerp(a.a[0], b.a[0], t), lerp(a.a[1], b.a[1], t)] : undefined, e: mixN(a.e, b.e, t), q: a.q });
+const bare = (a, b, t) => vert(a.p.clone().lerp(b.p, t), mixW(a.w, b.w, t),
   Object.fromEntries([...new Set([...Object.keys(a.m), ...Object.keys(b.m)])].map((k) => [k, (a.m[k] ?? new Vector3()).clone().lerp(b.m[k] ?? new Vector3(), t)])), a.c && b.c ? a.c.map((x, i) => lerp(x, b.c[i], t)) : a.c, a.u && b.u ? a.u.map((x, i) => lerp(x, b.u[i], t)) : a.u);
 
 export class Mesh {
@@ -54,6 +60,26 @@ export class Mesh {
     for (let t = 0; t < times; t++) {
       const p = this.v.map((v, i) => { const a = new Vector3(); for (const j of nb[i]) a.add(this.v[j].p); return nb[i].size ? v.p.clone().lerp(a.multiplyScalar(1 / nb[i].size), k * (1 - hold(v.p, v))) : v.p; });
       this.v = this.v.map((v, i) => ({ ...v, p: p[i] }));
+    }
+    return this;
+  }
+  /** Closed or open lines of edges that belong to one triangle only, in order. */
+  rims() {
+    const next = new Map(), n = this.v.length, seen = new Set();
+    for (const [a, b, c] of this.f) for (const [i, j] of [[a, b], [b, c], [c, a]]) seen.add(i * n + j);
+    for (const k of seen) { const i = Math.floor(k / n), j = k % n; if (!seen.has(j * n + i)) next.set(i, j); }
+    const out = [], heads = new Set(next.values()), starts = [...next.keys()].filter((i) => !heads.has(i));
+    for (const s of [...starts, ...next.keys()]) { if (!next.has(s)) continue; const l = [s]; let i = s; while (next.has(i)) { const j = next.get(i); next.delete(i); i = j; l.push(i); } out.push(l); }
+    return out;
+  }
+  /** Turns every open edge in, as a sewn hem, so cloth does not end as thin as paper. */
+  hemmed(deep = 0.006, wide = 0.01) {
+    const n = this.normals(), nb = this.neighbours();
+    for (const l of this.rims()) {
+      if (l.length < 6) continue;
+      const row = (o, down) => l.map((i, k) => { if (k === l.length - 1 && l[0] === i) return null; const v = this.v[i], a = new Vector3(); for (const j of nb[i]) a.add(this.v[j].p); a.multiplyScalar(1 / nb[i].size).sub(v.p); a.addScaledVector(n[i], -a.dot(n[i])); if (a.lengthSq() > 1e-10) a.normalize(); this.v.push({ ...v, p: v.p.clone().addScaledVector(n[i], -o).addScaledVector(a, down) }); return this.v.length - 1; });
+      const A = row(deep * 0.7, -deep * 0.25), B = row(deep, wide); if (A.at(-1) === null) { A[A.length - 1] = A[0]; B[B.length - 1] = B[0]; }
+      for (let k = 0; k + 1 < l.length; k++) for (const [p, q] of [[l, A], [A, B]]) this.f.push([p[k + 1], p[k], q[k]], [p[k + 1], q[k], q[k + 1]]);
     }
     return this;
   }

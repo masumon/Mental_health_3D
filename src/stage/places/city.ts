@@ -35,9 +35,9 @@ export function city(u: PlaceUniforms, o: { high: boolean; night: boolean; seed:
         }
         c = mix(c, uHaze, smoothstep(6., 58., vD) * mix(.45, .8, uNight));
         gl_FragColor = vec4(c, 1.);
+        ${PLACE_TONE}
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-        ${PLACE_TONE}
       }`,
   });
   const mesh = new THREE.Mesh(g, m);

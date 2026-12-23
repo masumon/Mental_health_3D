@@ -7,6 +7,7 @@ import { PLACES } from './places';
 import type { PlaceId } from './places/ids';
 import type { StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
+import { OVERLAY } from '../engine/lens';
 import { isLying, isStanding, type PoseId } from './poses';
 
 export interface StageDrive { breath: number; beat: number; tremor: number; camera: THREE.PerspectiveCamera; }
@@ -22,6 +23,8 @@ const OWN = new Set(['pot', 'leaf', 'weight', 'mind', 'body', 'curtain']);
 /** Turns a standing body onto its back, head away from the front. */
 export const LAID = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const damp = THREE.MathUtils.damp;
+/** How strongly the surroundings light things. */
+const AROUND = 1.1;
 
 interface Mark { at: readonly [number, number, number]; sprite: THREE.Sprite; ring: THREE.Mesh | null; now: number; }
 interface Thought { sprite: THREE.Sprite; now: number; text: string; }
@@ -48,14 +51,14 @@ export class Stage {
   /** How much of the studio light the place keeps; less at night. */
   air = 1;
 
-  constructor(private readonly o: { loader: GLTFLoader; assetBase: string; high: boolean }) {
+  constructor(private readonly o: { loader: GLTFLoader; assetBase: string; high: boolean; renderer: THREE.WebGLRenderer }) {
     this.group.scale.setScalar(STAGE_SCALE);
     this.group.visible = false;
     this.sun.castShadow = o.high;
-    this.sun.shadow.mapSize.set(1536, 1536);
+    this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.bias = -0.0006;
     this.sun.shadow.normalBias = 0.012;
-    this.sun.shadow.radius = 3;
+    this.sun.shadow.radius = 4;
     const c = this.sun.shadow.camera;
     c.left = -2.6; c.right = 2.6; c.top = 2.6; c.bottom = -2.6; c.near = 0.5; c.far = 12;
     this.group.add(this.sun, this.sun.target, this.fill);
@@ -85,7 +88,7 @@ export class Stage {
       for (const [k, at] of Object.entries(place.marks)) {
         const flat = k === 'feet';
         const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.halo, color: k.startsWith('hot') ? '#ff5f3c' : '#ffd89a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
-        sprite.position.set(...at); sprite.renderOrder = 20; sprite.visible = false;
+        sprite.position.set(...at); sprite.renderOrder = 20; sprite.visible = false; sprite.layers.set(OVERLAY);
         let ring: THREE.Mesh | null = null;
         if (flat) {
           ring = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.3, 48, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd89a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -148,6 +151,7 @@ export class Stage {
         const l = next.place.light;
         this.sun.color.set(l.sun); this.sun.position.set(...l.sunAt); this.sun.target.position.set(0.4, 0.7, 0);
         this.fill.color.set(l.sky); this.fill.groundColor.set(l.ground); this.air = l.air ?? 1;
+        if (!next.around) this.surround(next);
       }
       instant = true;
     }
@@ -175,6 +179,25 @@ export class Stage {
     }
   }
 
+  /** Takes a picture all round from where the main person is, so that walls, ground and sky light the people as they would. */
+  private surround(b: Built) {
+    const { renderer } = this.o, l = b.place.light, hidden = [...b.people.values()].map((p) => p.figure.root), was = hidden.map((h) => h.visible), top = new THREE.Scene(), up = this.group.parent, was3 = [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value], shadows = renderer.shadowMap.autoUpdate;
+    for (const h of hidden) h.visible = false;
+    for (const m of b.marks.values()) { m.sprite.visible = false; if (m.ring) m.ring.visible = false; }
+    this.u.uDim.value = this.u.uMood.value = this.u.uPale.value = 0;
+    this.sun.intensity = l.sunPower; this.fill.intensity = l.fill;
+    b.place.update(0, 0, false, 0, this.state!, true);
+    this.group.visible = true; top.add(this.group); top.updateMatrixWorld(true);
+    const eye = b.people.get(b.place.hero)!.figure.root.localToWorld(new THREE.Vector3(0, b.laid ? 0.9 : 1.15, 0.45)), maker = new THREE.PMREMGenerator(renderer);
+    b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: 128, position: eye });
+    maker.dispose(); up?.add(this.group);
+    renderer.shadowMap.autoUpdate = shadows;
+    hidden.forEach((h, i) => { h.visible = was[i]!; });
+    [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value] = was3 as [number, number, number];
+    b.lit = [];
+    b.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.isMeshStandardMaterial) { m.envMap = b.around!.texture; m.needsUpdate = true; b.lit!.push(m); } });
+  }
+
   private towardsHero(c: CastMember, _pose: PoseId) {
     const [x, , z] = c.at;
     let a = (Math.atan2(-x, -z) * THREE.MathUtils.RAD2DEG) - c.turn;
@@ -187,7 +210,7 @@ export class Stage {
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: wordTexture(w), transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
       const img = sprite.material.map!.image as HTMLCanvasElement;
       sprite.userData.ratio = img.width / img.height;
-      sprite.renderOrder = 30;
+      sprite.renderOrder = 30; sprite.layers.set(OVERLAY);
       this.group.add(sprite);
       this.thoughts.push({ sprite, now: 0, text: w });
     }
@@ -208,7 +231,9 @@ export class Stage {
     this.stretch = k(this.stretch, s.stretch, 0.8);
     const l = b.place.light, open = 1 - this.u.uDim.value * 0.75;
     this.sun.intensity = l.sunPower * open * (1 - 0.45 * this.u.uMood.value);
-    this.fill.intensity = l.fill * open;
+    // Half of the soft light comes evenly from above, the rest from the picture taken all round.
+    this.fill.intensity = l.fill * open * 0.45;
+    for (const m of b.lit ?? []) m.envMapIntensity = AROUND * open;
     b.place.update(t, dt, moving, this.stretch, s, instant);
     for (const { figure, spec } of b.people.values()) {
       figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
@@ -293,10 +318,11 @@ export class Stage {
     });
     void this.pictures?.then((p) => { p.face.dispose(); p.eye.dispose(); }, () => undefined);
     this.halo.dispose();
+    for (const b of this.places.values()) b.around?.dispose();
     this.sun.dispose();
   }
 }
-interface Built { id: PlaceId; place: Place; root: THREE.Group; people: Map<string, { figure: Figure; spec: CastMember }>; marks: Map<string, Mark>; offset?: THREE.Vector3; laid?: boolean; }
+interface Built { id: PlaceId; place: Place; root: THREE.Group; people: Map<string, { figure: Figure; spec: CastMember }>; marks: Map<string, Mark>; offset?: THREE.Vector3; laid?: boolean; around?: THREE.WebGLRenderTarget; lit?: THREE.MeshStandardMaterial[]; }
 
 function haloTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 128;

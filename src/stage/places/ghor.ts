@@ -46,7 +46,7 @@ const NIGHT: Record<string, Shot> = {
  */
 const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   const group = new THREE.Group(), room = new THREE.Group();
-  const shell = new Kit(high), k = new Kit(high), m = new Kit(high), cover = new Kit(high), r = seeded(17);
+  const shell = new Kit(high), k = new Kit(high), m = new Kit(high).of('metal'), cover = new Kit(high), r = seeded(17);
   const grain = (p: THREE.Vector3) => mix(WOOD, '#9a7450', 0.5 + 0.5 * Math.sin(p.x * 44 + Math.sin(p.z * 6) * 2));
 
   /* Walls and roof of corrugated tin on a wooden frame. */
@@ -58,7 +58,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
     shell.add(g, (q) => {
       const rust = smooth(0.35, 1, Math.sin(q.x * 3.1 + seed) * Math.sin(q.z * 2.3 + q.y * 1.7 + seed * 2) + 0.35 * smooth(0.5, 0, q.y));
       return mix(base, light, 0.5 + 0.5 * Math.sin(q.y * 1.3 + q.z + seed)).lerp(new THREE.Color('#9a6544'), rust * 0.42);
-    }, { at, turn });
+    }, { at, turn, of: 'metal' });
   };
   const A = '#6f8f8c', B = '#8fa9a2';
   tin(wz0 - Z0, H, [X0, H / 2, (Z0 + wz0) / 2], [0, 90, 0], A, B); tin(Z1 - wz1, H, [X0, H / 2, (wz1 + Z1) / 2], [0, 90, 0], A, B);
@@ -72,13 +72,13 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
     const n = Math.round(((Z1 - Z0) / 0.085) * (high ? 6 : 4)), g = new THREE.PlaneGeometry(slope, Z1 - Z0, 3, n), p = g.attributes.position!;
     for (let i = 0; i < p.count; i++) p.setZ(i, 0.011 * Math.sin((p.getY(i) / 0.085) * Math.PI * 2));
     g.computeVertexNormals(); g.rotateX(Math.PI / 2);
-    shell.add(g, (q) => mix('#7b8f8c', '#a4b1a6', 0.5 + 0.5 * Math.sin(q.z * 2 + q.x)), { at: [xm + (s * half) / 2, (H + TOP) / 2, (Z0 + Z1) / 2], turn: [0, 0, -s * pitch] });
+    shell.add(g, (q) => mix('#7b8f8c', '#a4b1a6', 0.5 + 0.5 * Math.sin(q.z * 2 + q.x)), { at: [xm + (s * half) / 2, (H + TOP) / 2, (Z0 + Z1) / 2], turn: [0, 0, -s * pitch], of: 'metal' });
   }
   for (const z of [Z0 + 0.05, Z1 - 0.05]) { shell.rod([X0, H, z], [X1, H, z], 0.03, WOOD); shell.rod([X0 + 0.03, 0, z], [X0 + 0.03, H, z], 0.032, '#8a6a4a'); }
   shell.rod([xm, TOP - 0.03, Z0], [xm, TOP - 0.03, Z1], 0.03, WOOD);
   // An earth floor wiped smooth, with a mat.
-  shell.add(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, 20, 20).rotateX(-Math.PI / 2), (p) => mix('#94785a', '#7a6149', 0.45 + 0.3 * Math.sin(p.x * 2.6 + 1) * Math.sin(p.z * 3.1)), { at: [xm, 0, (Z0 + Z1) / 2] });
-  k.sheet([0, 1].map((i) => Array.from({ length: 11 }, (_, j) => [0.78 + j * 0.105, 0.006, -0.35 + i * 1.15] as P3)), (p) => (Math.floor((p.x + 5) * 19) % 2 ? new THREE.Color('#b9854e') : new THREE.Color('#d0ab6c')));
+  shell.add(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, 20, 20).rotateX(-Math.PI / 2), (p) => mix('#94785a', '#7a6149', 0.45 + 0.3 * Math.sin(p.x * 2.6 + 1) * Math.sin(p.z * 3.1)), { at: [xm, 0, (Z0 + Z1) / 2], of: 'mud' });
+  k.sheet([0, 1].map((i) => Array.from({ length: 11 }, (_, j) => [0.78 + j * 0.105, 0.006, -0.35 + i * 1.15] as P3)), (p) => (Math.floor((p.x + 5) * 19) % 2 ? new THREE.Color('#b9854e') : new THREE.Color('#d0ab6c')), { of: 'straw' });
 
   /* Window with rods; the door stands a hand's width open. */
   for (const y of [wy0, wy1]) k.box([0.08, 0.045, wz1 - wz0 + 0.06], WOOD, { at: [X0, y, zm] });

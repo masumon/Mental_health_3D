@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, hut, mix, palm, placeMaterial, seeded, smooth, tree, grass, type P3 } from '../kit';
 import { fields, sky } from './outside';
 import type { PlaceMaker } from './types';
 
@@ -12,8 +12,8 @@ export const aal: PlaceMaker = ({ high, u }) => {
   const k = new Kit(high), rows: P3[][] = [], n = 56;
   const at = (z: number, q: number): P3 => [0.3 + q * 1.42, (Math.abs(q) < 0.5 ? -0.012 - 0.02 * q * q : -0.02 - 0.44 * smooth(0.5, 1, Math.abs(q))) + 0.008 * Math.sin((z / SPAN) * Math.PI * 34) * Math.cos(q * 6), z];
   for (let i = 0; i <= n; i++) rows.push([1, 0.8, 0.62, 0.46, 0.2, 0, -0.2, -0.46, -0.62, -0.8, -1].map((q) => at(-SPAN / 2 + (i / n) * SPAN, q)));
-  k.sheet(rows, (p) => mix(Math.sin(p.z * 3.1 + p.x * 4) > 0.2 ? '#b8976b' : '#ac8b60', '#6f8f40', smooth(0.42, 0.66, Math.abs(p.x - 0.3) / 1.42)));
-  for (let i = 0; i < (high ? 620 : 260); i++) { const s = r() < 0.5 ? -1 : 1, q = s * (0.5 + r() * 0.42), z = (r() - 0.5) * SPAN, [x, y] = at(z, q), h = 0.07 + r() * 0.17; k.add(new THREE.ConeGeometry(0.014 + r() * 0.02, h, 3), ['#7a9d45', '#93b055', '#66883c', '#b3bf6a'][i % 4]!, { at: [x, y + h / 2 - 0.01, z], turn: [r() * 30 - 15, r() * 90, r() * 30 - 15] }); }
+  k.sheet(rows, (p) => mix(Math.sin(p.z * 3.1 + p.x * 4) > 0.2 ? '#b8976b' : '#ac8b60', '#6f8f40', smooth(0.42, 0.66, Math.abs(p.x - 0.3) / 1.42)), { of: 'earth' });
+  for (let i = 0; i < (high ? 620 : 260); i++) { const s = r() < 0.5 ? -1 : 1, q = s * (0.5 + r() * 0.42), z = (r() - 0.5) * SPAN, [x, y] = at(z, q), h = 0.07 + r() * 0.17; grass(k, [x, y - 0.01, z], h * 1.1, r, ['#7a9d45', '#93b055', '#66883c', '#b3bf6a'][i % 4]!, '#b3bf6a', 5); }
   const path = new THREE.InstancedMesh(k.merge(), placeMaterial(u, { roughness: 1, grain: 0.1, side: THREE.DoubleSide }), 3);
   path.receiveShadow = true;
   const g = new Kit(high), put = (d0: number, d1: number): P3 => { const s = r() < 0.5 ? -1 : 1; return [0.3 + s * (d0 + (d1 - d0) * r() ** 1.3), DOWN, (r() - 0.5) * SPAN]; };

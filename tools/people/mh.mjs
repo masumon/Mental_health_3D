@@ -40,7 +40,7 @@ export class MakeHuman {
     for (const i of ids) p.add(new Vector3(...v[i]));
     return p.multiplyScalar(1 / ids.length);
   }
-  /** Curls the fingers a little, so hands rest instead of standing flat. */
+  /** Bends the last joint of each finger a little; the other joints move at run time. */
   relaxHands(v, amount = 1) {
     const out = v.map((p) => new Vector3(...p));
     for (const s of ['L', 'R']) {
@@ -51,7 +51,7 @@ export class MakeHuman {
       // The palm looks down and inwards in the rest pose.
       if (palm.y + (s === 'L' ? -palm.x : palm.x) > 0) palm.negate();
       const spin = new Map(); // bone -> {q, p} world transform
-      const angle = { 1: [0.1, 0.18, 0.18], 2: [0.3, 0.42, 0.3], 3: [0.38, 0.48, 0.34], 4: [0.44, 0.52, 0.36], 5: [0.48, 0.54, 0.36] };
+      const angle = { 1: [0, 0, 0.16], 2: [0, 0, 0.2], 3: [0, 0, 0.24], 4: [0, 0, 0.26], 5: [0, 0, 0.26] };
       for (let f = 1; f <= 5; f++) {
         let q = new Quaternion(), shift = new Vector3();
         for (let k = 1; k <= 3; k++) {

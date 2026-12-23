@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, board, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, board, hut, mix, palm, placeMaterial, seeded, smooth, tree, grass, type P3 } from '../kit';
 import { city as town } from './city';
 import { fields, sky } from './outside';
 import type { PlaceMaker } from './types';
@@ -8,7 +8,7 @@ const BAMBOO = '#b99c62', WOOD = '#7a5a3e', CLAY = '#a57455';
 
 /** A tea stall by a road, on a clear morning: among trees and huts, or on a pavement in Dhaka. */
 const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
-  const group = new THREE.Group(), r = seeded(21), k = new Kit(high), m = new Kit(high);
+  const group = new THREE.Group(), r = seeded(21), k = new Kit(high), m = new Kit(high).of('metal');
   const bamboo = (a: P3, b: P3, q = 0.03) => {
     k.rod(a, b, q, BAMBOO, q * 0.92);
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), n = Math.floor(A.distanceTo(B) / 0.32);
@@ -23,7 +23,7 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
   bamboo([sx - 1.3, 1.9, sz - 0.6], [sx + 1.3, 1.9, sz - 0.6]); bamboo([sx - 1.3, 2.18, sz + 0.9], [sx + 1.3, 2.18, sz + 0.9]);
   const roof: P3[][] = [];
   for (let i = 0; i <= 1; i++) roof.push(Array.from({ length: 61 }, (_, j) => [sx - 1.5 + j * 0.05, 1.88 + i * 0.36 + (j % 2) * 0.022, sz - 0.95 + i * 2.05] as P3));
-  k.sheet(roof, (p) => mix('#a4aaa7', '#a56a47', 0.5 * smooth(0.35, 0.8, 0.5 + 0.5 * Math.sin(p.x * 3.1 + 1) * Math.sin(p.z * 4.3))));
+  k.sheet(roof, (p) => mix('#a4aaa7', '#a56a47', 0.5 * smooth(0.35, 0.8, 0.5 + 0.5 * Math.sin(p.x * 3.1 + 1) * Math.sin(p.z * 4.3))), { of: 'metal' });
   for (let i = 0; i < 24; i++) k.box([0.085, 1.5, 0.018], i % 2 ? '#a98a57' : '#b99a66', { at: [sx - 1.12 + i * 0.0975, 0.78, sz + 0.86] });
   // Counter with jars, tea glasses, biscuits.
   k.box([2.1, 0.05, 0.46], (p) => mix(WOOD, '#9b7a58', 0.5 + 0.5 * Math.sin(p.z * 50 + p.x * 2)), { at: [sx, 0.76, sz - 0.42] });
@@ -43,9 +43,9 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
   // Trodden earth, a road, grass at its edge, a rickshaw standing by.
   const soil: P3[][] = [];
   for (let i = 0; i <= 24; i++) soil.push(Array.from({ length: 25 }, (_, j) => { const x = -6 + j * 0.6, z = -6 + i * 0.6; return [x, -0.03 + 0.02 * Math.sin(x * 2.3) * Math.sin(z * 1.9), z] as P3; }).reverse());
-  k.sheet(soil, (p) => mix(Math.sin(p.x * 1.7 + p.z) > 0 ? '#a98a63' : '#a08059', '#6f7d3f', smooth(3.4, 5.6, Math.hypot(p.x - 0.6, (p.z - 0.8) * 0.9))));
-  k.box([3.2, 0.03, 130], (p) => mix('#b7976d', '#9c7f58', smooth(0.4, 0.1, Math.abs(Math.abs(p.x + 4.4) - 0.7))), { at: [-4.4, -0.03, 0] });
-  for (let i = 0; i < (city ? 0 : high ? 150 : 70); i++) { const a = r() * 6.28, d = 3.2 + r() * 5, x = 0.6 + Math.cos(a) * d, z = 0.8 + Math.sin(a) * d; if (x < -2.7 && x > -6.2) continue; const h = 0.08 + r() * 0.16; k.add(new THREE.ConeGeometry(0.03 + r() * 0.03, h, 4), r() < 0.5 ? '#6f8a42' : '#86994b', { at: [x, h / 2 - 0.03, z], turn: [r() * 24 - 12, r() * 90, r() * 24 - 12] }); }
+  k.sheet(soil, (p) => mix(Math.sin(p.x * 1.7 + p.z) > 0 ? '#a98a63' : '#a08059', '#6f7d3f', smooth(3.4, 5.6, Math.hypot(p.x - 0.6, (p.z - 0.8) * 0.9))), { of: city ? 'floor' : 'earth' });
+  k.box([3.2, 0.03, 130], (p) => mix('#b7976d', '#9c7f58', smooth(0.4, 0.1, Math.abs(Math.abs(p.x + 4.4) - 0.7))), { at: [-4.4, -0.03, 0], of: city ? 'floor' : 'earth' });
+  for (let i = 0; i < (city ? 0 : high ? 150 : 70); i++) { const a = r() * 6.28, d = 3.2 + r() * 5, x = 0.6 + Math.cos(a) * d, z = 0.8 + Math.sin(a) * d; if (x < -2.7 && x > -6.2) continue; const h = 0.08 + r() * 0.16; grass(k, [x, -0.03, z], h * 1.15, r, '#6f8a42', '#86994b'); }
   const body = new THREE.Mesh(k.merge(), placeMaterial(u, { grain: 0.1, side: THREE.DoubleSide })), metal = new THREE.Mesh(m.merge(), placeMaterial(u, { roughness: 0.3, metalness: 0.35, grain: 0 }));
   for (const x of [body, metal]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; group.add(x); }
   const sign = board('চা ও নাস্তা', 0.9, 0.2, '#7d2f28', '#f0e2bd', u);

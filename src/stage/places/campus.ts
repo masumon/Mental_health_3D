@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, blob, board, mix, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, blob, board, mix, placeMaterial, seeded, smooth, tree, grass, type P3 } from '../kit';
 import { fields, sky } from './outside';
 import type { PlaceMaker } from './types';
 
@@ -10,15 +10,15 @@ const seat = (deg: number): { at: P3; turn: number } => { const a = deg * THREE.
 
 /** A university yard at noon: a krishnachura in flower, a ring of brick to sit on, a red building with deep arches. */
 export const campus: PlaceMaker = ({ high, u }) => {
-  const group = new THREE.Group(), r = seeded(33), k = new Kit(high), m = new Kit(high);
+  const group = new THREE.Group(), r = seeded(33), k = new Kit(high), m = new Kit(high).of('metal');
   // The ring people sit on, earth inside it, and the tree.
   const seg = high ? 120 : 72, ring: P3[][] = [];
   for (const [rad, y] of [[R + 0.17, 0], [R + 0.17, 0.355], [R + 0.21, 0.36], [R + 0.21, 0.395], [R + 0.19, 0.408], [R - 0.2, 0.41], [R - 0.22, 0.33]] as const) ring.push(Array.from({ length: seg + 1 }, (_, i) => { const a = (i / seg) * Math.PI * 2; return [Math.sin(a) * rad, y, Math.cos(a) * rad - R] as P3; }).reverse());
-  k.sheet(ring, (p) => (p.y > 0.357 ? mix(STONE, '#ab9d86', 0.5 + 0.5 * Math.sin(Math.atan2(p.x, p.z + R) * 24)) : mix('#a5533d', '#8a4632', 0.5 + 0.5 * Math.sin(Math.atan2(p.x, p.z + R) * 40))));
+  k.sheet(ring, (p) => (p.y > 0.357 ? mix(STONE, '#ab9d86', 0.5 + 0.5 * Math.sin(Math.atan2(p.x, p.z + R) * 24)) : mix('#a5533d', '#8a4632', 0.5 + 0.5 * Math.sin(Math.atan2(p.x, p.z + R) * 40))), { of: 'plaster' });
   // Courses drawn as shallow lines, so the brick can be felt as well as seen.
   for (let i = 1; i < 5; i++) k.add(new THREE.TorusGeometry(R + 0.17, 0.004, 4, seg).rotateX(Math.PI / 2), PALE, { at: [0, i * 0.072, -R] });
   for (let row = 0; row < 5; row++) for (let i = 0; i < 40; i++) { const a = ((i + (row % 2) * 0.5) / 40) * Math.PI * 2; if (Math.cos(a) < -0.2) continue; k.box([0.007, 0.066, 0.006], PALE, { at: [Math.sin(a) * (R + 0.172), row * 0.072 + 0.036, Math.cos(a) * (R + 0.172) - R], turn: [0, (a * 180) / Math.PI, 0] }); }
-  k.add(new THREE.CircleGeometry(R - 0.2, 40).rotateX(-Math.PI / 2), (p) => mix('#8b6b49', '#6e7d40', 0.5 + 0.5 * Math.sin(p.x * 9) * Math.sin(p.z * 8)), { at: [0, 0.345, -R] });
+  k.add(new THREE.CircleGeometry(R - 0.2, 40).rotateX(-Math.PI / 2), (p) => mix('#8b6b49', '#6e7d40', 0.5 + 0.5 * Math.sin(p.x * 9) * Math.sin(p.z * 8)), { at: [0, 0.345, -R], of: 'earth' });
   k.pipe([[0.02, 0.2, -R], [-0.05, 1.1, -R - 0.03], [0.1, 2.1, -R + 0.05], [0.02, 3.1, -R]], 0.17, (p) => mix('#7b6a57', '#5f5142', 0.5 + 0.5 * Math.sin(p.y * 26 + Math.atan2(p.x, p.z + R) * 5)), 24);
   for (let i = 0; i < 7; i++) { const a = i * 0.9 + 0.3, L = 1.7 + r() * 1.1, y = 2.5 + (i % 3) * 0.3; k.pipe([[0.04, y, -R], [Math.cos(a) * L * 0.5, y + 0.65, -R + Math.sin(a) * L * 0.5], [Math.cos(a) * L, y + 0.95 + r() * 0.3, -R + Math.sin(a) * L]], 0.05, '#6d5d4c', 8); }
   // The crown is wide and flat: feathery leaves with the red lying among them, down to the rim.
@@ -63,9 +63,9 @@ export const campus: PlaceMaker = ({ high, u }) => {
   // Paving, worn grass, a path to the arches.
   const yard: P3[][] = [];
   for (let i = 0; i <= 40; i++) yard.push(Array.from({ length: 41 }, (_, j) => { const x = -10 + j * 0.5, z = -10 + i * 0.5; return [x, -0.006 + 0.01 * Math.sin(x * 1.3) * Math.sin(z * 1.1) * (Math.hypot(x, z + R) > 3.6 ? 1 : 0), z] as P3; }).reverse());
-  k.sheet(yard, (p) => { const d = Math.hypot(p.x, p.z + R), pave = d < 3.9 || Math.abs(p.x + 0.6) < 1.1; return pave ? mix('#b9a78c', '#a8957a', 0.5 + 0.5 * Math.sin(p.x * 7) * Math.sin(p.z * 7)) : mix('#7d9150', '#98a35c', 0.5 + 0.5 * Math.sin(p.x * 2.1) * Math.sin(p.z * 1.7)); });
+  k.sheet(yard, (p) => { const d = Math.hypot(p.x, p.z + R), pave = d < 3.9 || Math.abs(p.x + 0.6) < 1.1; return pave ? mix('#b9a78c', '#a8957a', 0.5 + 0.5 * Math.sin(p.x * 7) * Math.sin(p.z * 7)) : mix('#7d9150', '#98a35c', 0.5 + 0.5 * Math.sin(p.x * 2.1) * Math.sin(p.z * 1.7)); }, { of: 'earth' });
   for (let i = 1; i < 6; i++) k.add(new THREE.TorusGeometry(R + 0.25 + i * 0.38, 0.0045, 3, 90).rotateX(Math.PI / 2), '#8f7d64', { at: [0, 0.004, -R] });
-  for (let i = 0; i < (high ? 260 : 110); i++) { const a = r() * 6.283, d = 4.1 + r() * 6, x = Math.sin(a) * d, z = Math.cos(a) * d - R; if (Math.abs(x + 0.6) < 1.2) continue; const h = 0.05 + r() * 0.1; k.add(new THREE.ConeGeometry(0.02 + r() * 0.03, h, 4), r() < 0.5 ? '#6f8a42' : '#8c9c50', { at: [x, h / 2, z], turn: [r() * 24 - 12, r() * 90, r() * 24 - 12] }); }
+  for (let i = 0; i < (high ? 260 : 110); i++) { const a = r() * 6.283, d = 4.1 + r() * 6, x = Math.sin(a) * d, z = Math.cos(a) * d - R; if (Math.abs(x + 0.6) < 1.2) continue; const h = 0.05 + r() * 0.1; grass(k, [x, 0, z], h * 1.15, r, '#6f8a42', '#8c9c50'); }
 
   // The building behind: brick, a pale plinth and cornice, arches with cool shade inside.
   const hall = (z: number, turn: number, x0: number, n: number) => {
@@ -77,11 +77,11 @@ export const campus: PlaceMaker = ({ high, u }) => {
       hole.moveTo(-w, 0.16); hole.lineTo(-w, top); hole.quadraticCurveTo(-w * 0.92, top + 0.72, 0, top + 1.02); hole.quadraticCurveTo(w * 0.92, top + 0.72, w, top); hole.lineTo(w, 0.16); hole.closePath();
       shape.holes.push(hole);
       const wall = new THREE.ShapeGeometry(shape, high ? 10 : 6);
-      g.add(wall, () => new THREE.Color('#a24f39'), { at: [x, y, 0] });
+      g.add(wall, () => new THREE.Color('#a24f39'), { at: [x, y, 0], of: 'brick' });
       const edge = Array.from({ length: 25 }, (_, q) => { const t = q / 24, p = hole.getPoint(0.06 + t * 0.86); return p; });
       g.sheet([edge.map((p) => [x + p.x, y + p.y, 0.0] as P3), edge.map((p) => [x + p.x, y + p.y, -0.34] as P3)], '#8f4a38');
       g.sheet([edge.map((p) => [x + p.x * 1.0, y + p.y, 0.02] as P3), edge.map((p) => [x + p.x * 1.1, y + (p.y - 1.2) * 1.045 + 1.2, 0.02] as P3)], '#dccfb8');
-      g.box([0.3, H, 0.16], '#97482f', { at: [x - W / 2, y + H / 2, 0.06] });
+      g.box([0.3, H, 0.16], '#97482f', { at: [x - W / 2, y + H / 2, 0.06], of: 'brick' });
       if (floor) { for (let q = 0; q < 9; q++) g.box([0.05, 0.62, 0.05], '#dccfb8', { at: [x - 0.72 + q * 0.18, y + 0.47, -0.1] }); g.box([1.64, 0.07, 0.12], '#dccfb8', { at: [x, y + 0.8, -0.1] }); }
       g.box([0.9, 2.1, 0.06], '#4f6f66', { at: [x, y + 1.05, -2.1] });
     }

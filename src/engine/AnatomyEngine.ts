@@ -7,6 +7,7 @@ import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { LabelLayer } from './labels';
 import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
 import { FlowPath } from './paths';
+import { Lens, OVERLAY } from './lens';
 import { LAID, Stage } from '../stage/Stage';
 import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
@@ -61,6 +62,8 @@ export class AnatomyEngine {
   private readonly key = new THREE.DirectionalLight('#fff1dd', 2.1);
   private readonly rim = new THREE.DirectionalLight('#8fc7ff', 1.3);
   private stage: Stage | null = null;
+  /** Corner shadows, focus and glow; only on devices that keep up. */
+  private lens: Lens | null = null;
   /** Someone in bed sinks into the mattress; this lets the anatomy be drawn over the bed once we look inside. */
   private overBed = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }));
   /** The anatomy itself. It lies down when the person of the story does. */
@@ -103,8 +106,10 @@ export class AnatomyEngine {
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, o.tier === 'high' ? 2 : 1.5);
     this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.setClearColor(0, 0);
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1.35;
+    this.camera.layers.enable(OVERLAY);
+    if (o.tier === 'high') this.lens = new Lens(this.renderer);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
@@ -158,7 +163,7 @@ export class AnatomyEngine {
     const report = () => this.o.onProgress?.(Math.min(1, (done.reduce((a, b) => a + b, 0) + Math.min(places.length ? 2 : 0, people * 0.6)) / steps));
     if (places.length) {
       if (this.o.tier === 'high') { this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap; }
-      this.stage = new Stage({ loader, assetBase: this.o.assetBase, high: this.o.tier === 'high' });
+      this.stage = new Stage({ loader, assetBase: this.o.assetBase, high: this.o.tier === 'high', renderer: this.renderer });
       this.scene.add(this.stage.group);
     }
     await Promise.all([this.stage?.load(places.slice(0, 1), casting, () => { people++; report(); }), ...assets.map(async (asset, i) => {
@@ -506,7 +511,12 @@ export class AnatomyEngine {
   }
 
   private draw() {
-    this.renderer.render(this.scene, this.camera);
+    if (this.lens) {
+      const there = this.stage?.presence ?? 0, inside = this.state?.stage?.inside ?? 0;
+      this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
+      this.lens.focus = this.camera.position.distanceTo(this.controls.target);
+      this.lens.render(this.scene, this.camera, this.shared.uTime.value);
+    } else this.renderer.render(this.scene, this.camera);
     const size = this.o.canvas;
     this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion);
     if (!this.still) this.measure(performance.now());
@@ -531,7 +541,10 @@ export class AnatomyEngine {
     this.fpsAt = now;
     if (this.fps < 26 && this.pixelRatio > 0.8) {
       this.slowSince ||= now;
-      if (now - this.slowSince > 2500) {
+      if (now - this.slowSince > 2500 && this.lens) {
+        this.lens.dispose(); this.lens = null;
+        this.slowSince = 0;
+      } else if (now - this.slowSince > 2500) {
         this.pixelRatio = Math.max(0.8, this.pixelRatio * 0.8);
         this.renderer.setPixelRatio(this.pixelRatio);
         this.resize();
@@ -670,6 +683,7 @@ export class AnatomyEngine {
     }
     for (const path of this.paths.values()) path.dispose();
     this.stage?.dispose();
+    this.lens?.dispose();
     this.parts.clear();
     this.envTarget?.dispose();
     this.renderer.dispose();

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3, type PlaceUniforms } from '../kit';
+import { Kit, hut, mix, palm, placeMaterial, seeded, smooth, tree, grass, type P3, type PlaceUniforms } from '../kit';
 import { isStanding } from '../poses';
 import { chicken, type Chicken } from './hens';
 import { fields, sky } from './outside';
@@ -11,7 +11,7 @@ const STOVE: P3 = [-0.66, 0, 0.66], GUARD: P3 = [1.18, 0, 0.98];
 
 /** The yard of a tin house in a village near Manikganj: in the afternoon, and awake in the middle of the night. */
 const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
-  const group = new THREE.Group(), r = seeded(33), k = new Kit(high), m = new Kit(high);
+  const group = new THREE.Group(), r = seeded(33), k = new Kit(high), m = new Kit(high).of('metal');
   const bamboo = (a: P3, b: P3, q = 0.03) => {
     k.rod(a, b, q, BAMBOO, q * 0.92);
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), n = Math.floor(A.distanceTo(B) / 0.34);
@@ -19,12 +19,12 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
   };
   // Raised clay floor in front of the house: this is where people sit.
   const mud = (p: THREE.Vector3) => mix(p.y < 0.13 ? '#8f6b4d' : MUD, '#c7a37b', 0.35 + 0.35 * Math.sin(p.x * 3.3 + p.z * 5) * Math.sin(p.x * 1.1));
-  k.soft([5.6, 0.45, 1.4], 0.05, mud, { at: [0.3, 0.185, -0.53] });
-  k.soft([0.9, 0.2, 0.36], 0.04, mud, { at: [1.55, 0.09, 0.34] });
+  k.soft([5.6, 0.45, 1.4], 0.05, mud, { at: [0.3, 0.185, -0.53], of: 'mud' });
+  k.soft([0.9, 0.2, 0.36], 0.04, mud, { at: [1.55, 0.09, 0.34], of: 'mud' });
   // Tin wall with a door and a window.
   const wall: P3[][] = [];
   for (let i = 0; i <= 6; i++) wall.push(Array.from({ length: 141 }, (_, j) => [-2.6 + j * 0.042, 0.4 + i * 0.37, -1.19 + (j % 2) * 0.026] as P3));
-  k.sheet(wall, (p) => mix('#6f9794', '#8a6a4f', 0.62 * smooth(0.9, 0.38, p.y) * (0.5 + 0.5 * Math.sin(p.x * 7)) + 0.12 * Math.sin(p.x * 2.1)));
+  k.sheet(wall, (p) => mix('#6f9794', '#8a6a4f', 0.62 * smooth(0.9, 0.38, p.y) * (0.5 + 0.5 * Math.sin(p.x * 7)) + 0.12 * Math.sin(p.x * 2.1)), { of: 'metal' });
   const frame = (x: number, y: number, w: number, h: number, inside: string) => {
     k.box([w, h, 0.03], inside, { at: [x, y, -1.16] });
     for (const s of [-1, 1]) k.box([0.07, h + 0.12, 0.06], WOOD, { at: [x + (s * (w + 0.05)) / 2, y, -1.14] });
@@ -40,14 +40,14 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
   bamboo([-2.6, 2.25, 0.1], [3.2, 2.25, 0.1]);
   const roof: P3[][] = [];
   for (let i = 0; i <= 2; i++) roof.push(Array.from({ length: 151 }, (_, j) => [-2.8 + j * 0.0413, 2.76 - i * 0.29 + (j % 2) * 0.024, -1.45 + i * 1.02] as P3));
-  k.sheet(roof, (p) => mix('#a4aaa7', '#a56a47', 0.6 * smooth(0.35, 0.8, 0.5 + 0.5 * Math.sin(p.x * 2.7 + 1) * Math.sin(p.z * 4.3))));
+  k.sheet(roof, (p) => mix('#a4aaa7', '#a56a47', 0.6 * smooth(0.35, 0.8, 0.5 + 0.5 * Math.sin(p.x * 2.7 + 1) * Math.sin(p.z * 4.3))), { of: 'metal' });
   // What stands about: water pot, winnowing tray, a lantern, a basket.
   m.turned([[0, 0], [0.1, 0.01], [0.17, 0.1], [0.165, 0.18], [0.09, 0.26], [0.06, 0.29], [0.09, 0.33]], '#9aa19c', { at: [-1.62, 0.41, -0.3] });
   k.turned([[0, 0], [0.12, 0], [0.19, 0.16], [0.2, 0.17]], (p) => mix('#b08f52', '#8d6f3c', 0.5 + 0.5 * Math.sin(p.y * 160)), { at: [-1.95, 0.41, -0.75] });
   k.ring(0.24, 0.014, '#a98a57', { at: [0.55, 1.62, -1.12] }).add(new THREE.CircleGeometry(0.235, 24), (p) => mix('#cdb077', '#a98a57', 0.5 + 0.5 * Math.sin(p.x * 90) * Math.sin(p.y * 90)), { at: [0.55, 1.62, -1.125] });
   // The stove: a clay mound with a mouth for wood, and the rice pot on it.
   const [sx, , sz] = STOVE;
-  k.turned([[0, 0], [0.3, 0], [0.31, 0.07], [0.27, 0.2], [0.2, 0.265], [0.155, 0.27], [0.14, 0.2]], (p) => mix(CLAY, '#3b2a22', smooth(0.17, 0.27, p.y) * 0.8), { at: STOVE });
+  k.turned([[0, 0], [0.3, 0], [0.31, 0.07], [0.27, 0.2], [0.2, 0.265], [0.155, 0.27], [0.14, 0.2]], (p) => mix(CLAY, '#3b2a22', smooth(0.17, 0.27, p.y) * 0.8), { at: STOVE, of: 'mud' });
   k.ball(0.115, '#1c1210', { at: [sx + 0.1, 0.1, sz + 0.225], scale: [1, 0.86, 0.62], turn: [0, 24, 0] });
   for (const [a, b, y] of [[0.02, 0.62, 0.05], [0.17, 0.66, 0.045], [0.1, 0.6, 0.085]] as const) k.rod([sx + 0.07, y + 0.02, sz + 0.2], [sx + a + 0.16, y - 0.015, sz + b], 0.018, '#6b4d34', 0.014);
   for (let i = 0; i < 7; i++) k.rod([sx - 0.62 + i * 0.05, 0.03 + (i % 3) * 0.04, sz + 0.12], [sx - 0.52 + i * 0.05, 0.035 + (i % 3) * 0.04, sz + 0.75], 0.02, i % 2 ? '#7a5a3e' : '#8d6b4a');
@@ -56,12 +56,12 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
   // Trodden earth, swept every morning.
   const soil: P3[][] = [];
   for (let i = 0; i <= 28; i++) soil.push(Array.from({ length: 31 }, (_, j) => { const x = -8 + j * 0.6, z = -6 + i * 0.6; return [x, -0.03 + 0.014 * Math.sin(x * 2.3) * Math.sin(z * 1.9), z] as P3; }).reverse());
-  k.sheet(soil, (p) => mix(Math.sin(p.x * 1.7 + p.z) > 0 ? '#b7966c' : '#ae8c63', '#6f7d3f', smooth(4.6, 7, Math.hypot(p.x - 1.2, (p.z - 1.4) * 0.95))));
-  for (let i = 0; i < (high ? 170 : 70); i++) { const a = r() * 6.28, d = 4.8 + r() * 4, x = 1.2 + Math.cos(a) * d, z = 1.4 + Math.sin(a) * d; if (z < 0.4 && x > -3 && x < 3.4) continue; const h = 0.08 + r() * 0.17; k.add(new THREE.ConeGeometry(0.03 + r() * 0.03, h, 4), r() < 0.5 ? '#6f8a42' : '#86994b', { at: [x, h / 2 - 0.03, z], turn: [r() * 24 - 12, r() * 90, r() * 24 - 12] }); }
+  k.sheet(soil, (p) => mix(Math.sin(p.x * 1.7 + p.z) > 0 ? '#b7966c' : '#ae8c63', '#6f7d3f', smooth(4.6, 7, Math.hypot(p.x - 1.2, (p.z - 1.4) * 0.95))), { of: 'earth' });
+  for (let i = 0; i < (high ? 170 : 70); i++) { const a = r() * 6.28, d = 4.8 + r() * 4, x = 1.2 + Math.cos(a) * d, z = 1.4 + Math.sin(a) * d; if (z < 0.4 && x > -3 && x < 3.4) continue; const h = 0.08 + r() * 0.17; grass(k, [x, -0.03, z], h * 1.15, r, '#6f8a42', '#86994b'); }
   // Haystack round its pole, tube well, fence with an open gate.
-  k.turned([[1.15, 0], [1.3, 0.5], [1.2, 1.2], [0.75, 1.9], [0.12, 2.5], [0, 2.52]], (p) => mix('#c9a75c', '#a8853f', 0.5 + 0.5 * Math.sin(p.y * 46 + Math.atan2(p.x - 5.6, p.z + 0.4) * 9)), { at: [5.6, -0.03, -0.4] }, 28);
+  k.turned([[1.15, 0], [1.3, 0.5], [1.2, 1.2], [0.75, 1.9], [0.12, 2.5], [0, 2.52]], (p) => mix('#c9a75c', '#a8853f', 0.5 + 0.5 * Math.sin(p.y * 46 + Math.atan2(p.x - 5.6, p.z + 0.4) * 9)), { at: [5.6, -0.03, -0.4], of: 'straw' }, 28);
   k.rod([5.6, 2.3, -0.4], [5.6, 3.1, -0.4], 0.035, WOOD);
-  k.soft([1.1, 0.07, 0.9], 0.03, '#9f9a90', { at: [3.7, 0, 3.5] });
+  k.soft([1.1, 0.07, 0.9], 0.03, '#9f9a90', { at: [3.7, 0, 3.5], of: 'floor' });
   k.rod([3.7, 0, 3.5], [3.7, 0.62, 3.5], 0.055, '#4d7a63').turned([[0, 0], [0.085, 0], [0.09, 0.2], [0.05, 0.24]], '#4d7a63', { at: [3.7, 0.62, 3.5] });
   k.pipe([[3.7, 0.72, 3.5], [3.5, 0.72, 3.46], [3.44, 0.6, 3.45]], 0.032, '#4d7a63').pipe([[3.7, 0.86, 3.5], [3.86, 0.96, 3.53], [4.12, 0.82, 3.6]], 0.02, '#3c5f4e');
   for (let x = -5; x <= 8; x += 0.24) { if (x > 0.2 && x < 1.9) continue; k.rod([x, -0.03, 6.4], [x + 0.02, 0.95 + 0.1 * Math.sin(x * 9), 6.4], 0.016, x * 10 % 3 > 1 ? '#a98a57' : '#b99a66'); }

@@ -18,7 +18,7 @@ function seat(k: Kit, x: number, z: number) {
 
 export const bus: PlaceMaker = ({ high, u }) => {
   const group = new THREE.Group(), body = new THREE.Group(), r = seeded(7);
-  const k = new Kit(high), steel = new Kit(high);
+  const k = new Kit(high), steel = new Kit(high).of('metal');
   // Floor
   k.box([L - R, 0.05, FRONT - BACK], (p) => mix('#77716a', '#55504b', smooth(0.2, 0, Math.min(p.x - R, L - p.x))), { at: [(L + R) / 2, -0.025, (FRONT + BACK) / 2] });
   for (let z = BACK + 0.2; z < FRONT; z += 0.16) k.box([0.36, 0.004, 0.012], '#8d867c', { at: [0.85, 0.002, z] });
@@ -109,7 +109,7 @@ export const bus: PlaceMaker = ({ high, u }) => {
   const right = fields(u, { from: -70, to: -3.2, y: DOWN, near: '#5f7f34', far: '#94903c', wet: '#d9a873', haze: '#dfac78' });
   const left = fields(u, { from: 7.4, to: 70, y: DOWN, near: '#587a34', far: '#8a8a3c', wet: '#c2ab86', haze: '#d3ac80' });
   const strip = new Kit(high);
-  strip.box([10.6, 0.04, 130], '#b89d74', { at: [2.1, DOWN - 0.03, 0] });
+  strip.box([10.6, 0.04, 130], '#b89d74', { at: [2.1, DOWN - 0.03, 0], of: 'earth' });
   const road = new THREE.Mesh(strip.merge(), placeMaterial(u, { grain: 0.12 }));
   const g = new Kit(high);
   const count = high ? 1 : 0.6;

@@ -21,9 +21,9 @@ export function sky(u: PlaceUniforms, look: SkyLook) {
         float cl = smoothstep(.46, .82, fbm(q * vec2(.9, 1.7) + uT * .004)) * uCloud * smoothstep(.015, .2, y);
         c = mix(c, mix(uLow * 1.08, vec3(1.), .35) + uGlow * .22 * pow(s, 3.), cl * .75);
         gl_FragColor = vec4(c, 1.);
+        ${PLACE_TONE}
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-        ${PLACE_TONE}
       }`,
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(70, 32, 20), m);
@@ -53,9 +53,9 @@ export function fields(u: PlaceUniforms, o: { from: number; to: number; y: numbe
         c = mix(c, vec3(.42, .36, .24), dyke * .7);
         c = mix(c, uHaze, smoothstep(12., 62., vD) * .9);
         gl_FragColor = vec4(c, 1.);
+        ${PLACE_TONE}
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-        ${PLACE_TONE}
       }`,
   });
   const mesh = new THREE.Mesh(g, m);

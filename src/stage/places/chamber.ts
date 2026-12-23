@@ -7,7 +7,7 @@ const X0 = -1.7, X1 = 2.3, Z0 = -1.6, Z1 = 2.75, H = 2.7;
 
 /** A doctor's room in an upazila town: plain, light, nothing to be afraid of. */
 export const chamber: PlaceMaker = ({ high, u }) => {
-  const group = new THREE.Group(), r = seeded(4), k = new Kit(high), m = new Kit(high);
+  const group = new THREE.Group(), r = seeded(4), k = new Kit(high), m = new Kit(high).of('metal');
   // Mosaic floor, painted walls.
   k.add(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, 40, 40).rotateX(-Math.PI / 2), (p) => mix('#b9b0a2', (Math.floor(p.x * 2.5) + Math.floor(p.z * 2.5)) % 2 ? '#aaa091' : '#c3bbae', 0.8), { at: [(X0 + X1) / 2, 0, (Z0 + Z1) / 2] });
   const paint = (p: THREE.Vector3) => (p.y < 1.02 ? new THREE.Color('#8fb0ab') : p.y < 1.05 ? new THREE.Color('#6f918d') : mix('#e9e3d3', '#d8d0bd', smooth(1.6, 2.7, p.y)));

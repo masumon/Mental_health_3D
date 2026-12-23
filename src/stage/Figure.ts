@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { surface, type FaceNotes, type FacePictures } from './surface';
+import { surface, type ClothNotes, type FaceNotes, type FacePictures } from './surface';
 import { HOLDS, POSES, WRAPPED, type Held, type Pose, type PoseId, type V3 } from './poses';
 
 const RAD = THREE.MathUtils.DEG2RAD;
@@ -26,6 +26,8 @@ export class Figure {
   private readonly ends: Record<string, THREE.Vector3> = {};
   private readonly meshes: THREE.Mesh[] = [];
   private readonly faces: THREE.Mesh[] = [];
+  /** Clothes that fall into other folds when the person sits. */
+  private readonly folds: THREE.Mesh[] = [];
   private readonly materials: THREE.MeshStandardMaterial[] = [];
   private readonly uniforms = { uXray: { value: 0 }, uFade: { value: 0 }, uDrain: { value: 0 }, uShut: { value: 0 }, uGlow: { value: new THREE.Color(0) } };
   private now: Pose;
@@ -69,7 +71,7 @@ export class Figure {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
       const part = (m.material as THREE.Material).name;
-      const mat = surface(part, high, (m.material as THREE.Material).userData as Partial<FaceNotes>, pictures, this.uniforms);
+      const mat = surface(part, high, (m.material as THREE.Material).userData as Partial<FaceNotes & ClothNotes>, pictures, this.uniforms);
       mat.side = (m.material as THREE.Material).side;
       const tint = look.tint?.[part as 'cloth'];
       if (tint) mat.color.set(tint);
@@ -80,7 +82,7 @@ export class Figure {
       this.materials.push(mat);
       this.meshes.push(m);
       if (part === 'wrap') { this.wrap.push(m); m.visible = WRAPPED.has(pose); }
-      if (m.morphTargetInfluences) this.faces.push(m);
+      if (m.morphTargetDictionary?.sit !== undefined) this.folds.push(m); else if (m.morphTargetInfluences) this.faces.push(m);
     });
     scene.updateMatrixWorld(true);
     for (const [n, b] of this.bones) this.rest.set(n, b.getWorldPosition(new THREE.Vector3()));
@@ -174,7 +176,7 @@ export class Figure {
     const through = this.xray > 0 || this.fadeNow > 0.01;
     for (const m of this.meshes) {
       const mat = m.material as THREE.MeshStandardMaterial;
-      if (mat.transparent !== through) { mat.transparent = through; mat.needsUpdate = true; }
+      if (mat.transparent !== through) { mat.transparent = through; if (mat.blendEquationAlpha !== null) { mat.alphaToCoverage = !through; mat.blending = through ? THREE.NormalBlending : THREE.CustomBlending; } mat.needsUpdate = true; }
       mat.depthWrite = this.xray < 0.5 && this.fadeNow < 0.6;
       m.renderOrder = through ? 14 : 0;
       m.castShadow = this.xray < 0.5 && mat.roughness > 0.2;
@@ -223,6 +225,7 @@ export class Figure {
     this.place('head', q(nod, look, p.headTilt * free));
     const dart = still ? 0 : Math.sin(Math.floor(t * 0.9) * 12.9) * 2.2;
     for (const s of SIDES) this.place(`eye${s}`, this.world.get('head')!.clone().multiply(q(-p.eyes[1] * (1 - m), p.eyes[0] * (1 - m) + dart, 0)));
+    const sat = (1 - THREE.MathUtils.smoothstep(p.hip[1], 0.5, 0.8)) * (1 - p.lie);
     const up = p.shoulders * u + d.breath * 0.004;
     for (const s of SIDES) {
       const side = s === 'L' ? 1 : -1;
@@ -232,8 +235,10 @@ export class Figure {
       const jig = shake * 0.0035 * Math.sin(t * 47 + side);
       const arm = { hand: p[`hand${s}`], palm: p[`palm${s}`], aim: p[`aim${s}`], pole: p[`elbow${s}`] };
       const follow = arm.hand[1] > 0.7 && p.hip[1] < 0.6 ? d.breath * 0.006 : 0;
-      this.limb(`arm${s}`, `fore${s}`, `hand${s}`, v(arm.hand).multiplyScalar(u).add(new THREE.Vector3(jig, jig * 0.7 + 0.02 * go * go, follow - 0.09 * go)), v(arm.pole));
-      this.hand(s, v(arm.aim).normalize(), v(arm.palm).normalize(), p[`curl${s}`]);
+      // Hands on the lap lie on the cloth, whatever its thickness.
+      const lap = 0.018 * u * sat * (1 - THREE.MathUtils.smoothstep(arm.hand[1], 0.62, 0.7)) * THREE.MathUtils.smoothstep(arm.hand[2], 0, 0.1);
+      this.limb(`arm${s}`, `fore${s}`, `hand${s}`, v(arm.hand).multiplyScalar(u).add(new THREE.Vector3(jig, jig * 0.7 + 0.02 * go * go + lap, follow - 0.09 * go)), v(arm.pole));
+      this.hand(s, v(arm.aim).normalize(), v(arm.palm).normalize(), p[`curl${s}`], t, still);
       const foot = p[`foot${s}`];
       const ankle = v(foot).multiplyScalar(u);
       ankle.y += this.rest.get(`foot${s}`)!.y + 0.055 * lift; ankle.z += 0.14 * go;
@@ -248,6 +253,7 @@ export class Figure {
     const speak = this.talk && !still ? Math.max(0, Math.sin(t * 11) * 0.5 + Math.sin(t * 17.3) * 0.35 + 0.2) * (Math.sin(t * 2.3) > -0.7 ? 1 : 0.1) : 0;
     const breathe = Math.max(p.mouth * (0.5 + 0.5 * d.breath), speak);
     this.uniforms.uShut.value = shut;
+    for (const f of this.folds) f.morphTargetInfluences![0] = sat;
     for (const f of this.faces) {
       const i = f.morphTargetDictionary!, w = f.morphTargetInfluences!;
       w[i.blink!] = shut; w[i.worry!] = p.worry; w[i.ease!] = p.ease; w[i.breath!] = breathe;
@@ -275,13 +281,20 @@ export class Figure {
     this.place(b, turn(rb, rc, end.clone().sub(mid).normalize(), side, restBend));
   }
 
-  private hand(s: Side, aim: THREE.Vector3, palm: THREE.Vector3, curl: number) {
+  private hand(s: Side, aim: THREE.Vector3, palm: THREE.Vector3, curl: number, t: number, still: boolean) {
     const w = this.rest.get(`hand${s}`)!, restAim = this.ends[`tip${s}`]!.clone().sub(w).normalize();
     const q = frame(aim, palm).multiply(frame(restAim, this.restPalm(s)).invert());
     this.place(`hand${s}`, q);
-    // Fingers close around the line across the knuckles.
-    const across = restAim.clone().cross(this.restPalm(s)).normalize();
-    this.place(`grip${s}`, q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(across, curl * 1.25)));
+    // Each finger bends at the knuckle and at the middle joint, more towards the little finger, and they lie closer than at rest.
+    const n = this.restPalm(s), dir = (f: number) => this.rest.get(`dig${f}b${s}`)!.clone().sub(this.rest.get(`dig${f}a${s}`)!).normalize(), mid = dir(3);
+    for (let f = 1; f <= 5; f++) {
+      const d = dir(f), across = d.clone().cross(n).normalize(), own = Math.sin(this.seed * 11 + f * 2.7 + (s === 'L' ? 1 : 0)) * 0.05, live = still ? 0 : Math.sin(t * (0.5 + f * 0.07) + f * 1.3) * 0.018;
+      const [a0, a1, b0, b1, close] = FINGERS[f - 1]!;
+      const apart = Math.atan2(d.clone().cross(mid).dot(n), d.dot(mid));
+      const qa = q.clone().multiply(spin(n, apart * close)).multiply(spin(across, a0 + a1 * curl + own + live));
+      this.place(`dig${f}a${s}`, qa);
+      this.place(`dig${f}b${s}`, qa.clone().multiply(spin(across, b0 + b1 * curl + own + live)));
+    }
   }
   private restPalm(s: Side) { return this.ends[`palm${s}`]!; }
 
@@ -289,6 +302,10 @@ export class Figure {
     for (const m of this.materials) m.dispose();
   }
 }
+
+const spin = (axis: THREE.Vector3, a: number) => new THREE.Quaternion().setFromAxisAngle(axis, a);
+/** Thumb to little finger: bend of knuckle and middle joint, open and per unit of curl, and how far the finger closes up to the middle one. */
+const FINGERS: [number, number, number, number, number][] = [[0.02, 0.28, 0.06, 0.6, 0.12], [0.1, 0.92, 0.12, 1.0, 0.5], [0.13, 1.08, 0.16, 1.12, 0], [0.16, 1.16, 0.2, 1.16, 0.55], [0.2, 1.2, 0.2, 1.1, 0.6]];
 
 /** Rotation whose x axis is `x` and whose y axis lies towards `y`. */
 function frame(x: THREE.Vector3, y: THREE.Vector3): THREE.Quaternion {

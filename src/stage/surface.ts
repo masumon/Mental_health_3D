@@ -2,6 +2,9 @@ import * as THREE from 'three';
 
 /** What the build notes about a person's face, kept on the skin material. */
 export interface FaceNotes { brow: [number, number, number]; thick: number; age: number; lip: number; }
+/** How a cloth was woven or printed, kept on its material by the build. */
+export interface ClothNotes { kind: 'plain' | 'twill' | 'stripe' | 'check' | 'block' | 'jamdani'; band: [number, number, number] | null; extra: [number, number, number] | null; wide: number; front?: number; pocket?: number; }
+const KINDS = ['plain', 'twill', 'stripe', 'check', 'block', 'jamdani'];
 /** Two small pictures all people share: a face in four grey sheets, and an eye. */
 export interface FacePictures { face: THREE.Texture; eye: THREE.Texture; }
 
@@ -24,7 +27,7 @@ export async function facePictures(base: string): Promise<FacePictures> {
 }
 
 const ROUGH: Record<string, { roughness: number; sheen?: number }> = {
-  skin: { roughness: 0.62 }, cloth: { roughness: 0.92, sheen: 0.35 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88, sheen: 0.4 }, wrap: { roughness: 0.7, sheen: 0.3 }, hair: { roughness: 0.6 }, eye: { roughness: 0.2 },
+  skin: { roughness: 0.62 }, cloth: { roughness: 0.92, sheen: 0.35 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88, sheen: 0.4 }, wrap: { roughness: 0.7, sheen: 0.3 }, hair: { roughness: 0.6 }, lash: { roughness: 0.7 }, eye: { roughness: 0.2 },
 };
 
 const HEAD = /* glsl */ `
@@ -43,21 +46,81 @@ const TAIL = /* glsl */ `
   diffuseColor.a *= 1. - uFade;
   #include <opaque_fragment>`;
 
-const SKIN_HEAD = /* glsl */ `
-uniform sampler2D uFace;
-uniform vec3 uBrow;
-uniform vec3 uTraits; // thickness of the brows, age, colour of the lips
-float faceIn; vec4 faceAt; vec2 faceUv;
-/** Slopes of a height drawn on the skin, from its change across the screen. */
+/** Slopes of a height drawn on a surface, from its change across the screen. */
+const BUMP = /* glsl */ `
 vec3 bump(vec3 p, vec3 n, float h) {
   vec3 dx = dFdx(p), dy = dFdy(p), r1 = cross(dy, n), r2 = cross(n, dx);
   float det = dot(dx, r1) * (gl_FrontFacing ? 1. : -1.);
   vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
   float size = abs(det), steep = length(g);
-  // At the very edge of a cheek the slope has no meaning; keep the smooth surface there.
+  // At the very edge the slope has no meaning; keep the smooth surface there.
   if (size < 1e-9 || !(steep < 1e6)) return n;
   return normalize(size * n - g * min(1., size * .8 / max(steep, 1e-9)));
 }`;
+const CLOTH_HEAD = /* glsl */ `
+uniform vec3 uBand, uExtra;
+uniform vec4 uCut; // kind of cloth, width of the border, buttons down the front, pocket
+varying vec2 vTrim;
+float seen, crease;
+float h2(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + 1.), f.x), f.y); }
+/** 1 inside a line of half width w around 0. */
+float ln(float d, float w, float a) { return 1. - smoothstep(w - a, w + a, abs(d)); }
+/** Lines repeated every p metres. */
+float rep(float x, float p, float w, float a) { return ln(mod(x + p * .5, p) - p * .5, w, a) * smoothstep(p, p * .3, a) + 2. * w / p * smoothstep(p * .3, p, a); }
+/** A small flower: n petals of size r. */
+float bloom(vec2 q, float r, float n, float a) { float l = length(q), t = atan(q.y, q.x); return 1. - smoothstep(-a, a, l - r * (.52 + .48 * abs(cos(t * n * .5)))); }`;
+const CLOTH_COLOR = /* glsl */ `#include <color_fragment>
+  vec2 m = (vPart - .5) * 4.; float edge = vTrim.x * .5, body = step(.5, vTrim.y), a = max(fwidth(m.x) , fwidth(m.y)) * .7 + 1e-5;
+  a = min(a, .05); seen = 1. - smoothstep(.00012, .0003, a);
+  vec3 base = diffuseColor.rgb, dye = base; float kind = uCut.x;
+  // Uneven yarn: long thin runs of slightly thicker thread, both ways.
+  float yarn = vn(vec2(m.x * 34., m.y * 620.)) + vn(vec2(m.x * 620., m.y * 26.)); dye *= 1. + (yarn - 1.) * .1 * smoothstep(.0007, .0002, a);
+  dye *= .94 + .12 * vn(m * 7.);
+  if (body > .5) {
+    if (kind > 1.5 && kind < 2.5) dye = mix(dye, uBand, .5 * rep(m.x, .019, .0011, a) + .35 * rep(m.y + .3, .085, .0016, a));
+    else if (kind > 2.5 && kind < 3.5) {
+      dye = mix(dye, uExtra, .62 * rep(m.x, .094, .014, a)); dye = mix(dye, uExtra, .5 * rep(m.y, .094, .014, a));
+      dye = mix(dye, uBand, .72 * (rep(m.x + .047, .094, .0022, a) + rep(m.x + .039, .094, .0011, a) + rep(m.x + .055, .094, .0011, a))); dye = mix(dye, uBand, .6 * (rep(m.y + .047, .094, .0022, a) + rep(m.y + .039, .094, .0011, a) + rep(m.y + .055, .094, .0011, a)));
+    } else if (kind > 3.5 && kind < 4.5) {
+      vec2 c = m / vec2(.058, .058); float row = floor(c.y); c.x += .5 * mod(row, 2.); vec2 q = (fract(c) - .5) * .058; float far = smoothstep(.03, .008, a);
+      float s = bloom(q, .0125, 6., a) - .8 * bloom(q, .0062, 6., a) + bloom(q, .0026, 1., a); vec2 d = (fract(c + .5) - .5) * .058; s += bloom(d, .0022, 1., a) + ln(length(d) - .0058, .0006, a);
+      dye = mix(dye, uBand, clamp(s, 0., 1.) * .82 * far * (.86 + .28 * vn(m * 420.)));
+    } else if (kind > 4.5) {
+      vec2 c = m / vec2(.082, .066); float row = floor(c.y); c.x += .5 * mod(row, 2.); vec2 q = (fract(c) - .5) * vec2(.082, .066); float far = smoothstep(.03, .008, a);
+      q = vec2(q.x * .92 + q.y * .38, q.y * .92 - q.x * .38) * 1.25;
+      // A leaning sprig: a small open flower, its stem and two leaves, as woven in by hand.
+      float s = bloom(q - vec2(0., .009), .0078, 5., a) - .75 * bloom(q - vec2(0., .009), .003, 1., a) + ln(q.x + .0016 * sin(q.y * 260.), .0006, a) * step(abs(q.y + .006), .011)
+        + (1. - smoothstep(-a, a, length((q - vec2(.0052, -.004)) * vec2(.8, 2.)) - .0042)) + (1. - smoothstep(-a, a, length((q + vec2(.0052, .009)) * vec2(.8, 2.)) - .0042));
+      dye = mix(dye, mix(uBand, vec3(.92, .86, .74), .35), clamp(s, 0., 1.) * .62 * far);
+    }
+    if (uCut.z > .5 && vTrim.y > .9) {
+      float x = m.x; dye *= 1. - .3 * ln(x - .017, .0009, a) - .22 * ln(x + .017, .0007, a); vec2 b = vec2(x, mod(m.y, .088) - .044);
+      float on = step(edge, 9.) * (1. - smoothstep(-a, a, length(b) - .0056)); dye = mix(dye, dye * .35 + vec3(.38), on * .8); dye *= 1. - .5 * ln(length(b) - .0056, .0008, a);
+    }
+  }
+  float w = uCut.y;
+  if (w > .02 && body > .5) {
+    // A woven border: lines, a filled band and a row of small temples.
+    float t = abs(mod(m.x + m.y * .0001, .012) - .006), in2 = 1. - smoothstep(-a, a, edge - w), tooth = 1. - smoothstep(-a, a, edge - w - (.006 - t) * 1.6);
+    float lines = ln(edge - w * .22, .0014, a) + ln(edge - w * .8, .0012, a) + .8 * rep(m.x, .02, .003, a) * ln(edge - w * .5, w * .12, a);
+    vec3 trim = mix(uBand * .82, mix(uBand, vec3(.95, .9, .78), .6), clamp(lines, 0., 1.) * .8);
+    dye = mix(dye, trim, max(in2, tooth * .9) * smoothstep(.06, .02, a));
+  } else if (w > 0.) dye *= 1. - .2 * ln(edge - max(w, .006), .0009, a) - .1 * step(edge, max(w, .006));
+  diffuseColor.rgb = dye;`;
+const CLOTH_BUMP = /* glsl */ `#include <normal_fragment_maps>
+  float thread = kind > .5 && kind < 1.5 ? sin((m.x + m.y) * 3600.) : sin(m.x * 4200.) * sin(m.y * 4200.);
+  float soft = vn(m * vec2(26., 15.) + 4.) + .5 * vn(m * vec2(61., 33.));
+  normal = bump(-vViewPosition, normal, thread * .00008 * seen * seen + soft * .0022 * smoothstep(.006, .001, a) + (uCut.y < .02 ? -.0009 * ln(edge - .012, .0015, a + .0008) : 0.) );`;
+/** Loose fibres catch the light at the edge of every fold. */
+const CLOTH_TAIL = /* glsl */ `
+  outgoingLight += diffuseColor.rgb * pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 3.) * .22 * (.3 + dot(outgoingLight, vec3(.33)));`;
+
+const SKIN_HEAD = /* glsl */ `
+uniform sampler2D uFace;
+uniform vec3 uBrow;
+uniform vec3 uTraits; // thickness of the brows, age, colour of the lips
+float faceIn; vec4 faceAt; vec2 faceUv;`;
 const SKIN_COLOR = /* glsl */ `#include <color_fragment>
   faceUv = vPart * 2. - .5;
   vec2 rim2 = smoothstep(vec2(0.), vec2(.02), faceUv) * smoothstep(vec2(1.), vec2(.98), faceUv);
@@ -91,17 +154,23 @@ float hash1(float x) { return fract(sin(x * 91.7) * 4375.85); }
 float strands(float x) { float i = floor(x), f = fract(x); return mix(hash1(i), hash1(i + 1.), f * f * (3. - 2. * f)); }`;
 /** Lashes and the edge of the hair are cut into single hairs here, so no hard line runs across the forehead. */
 const HAIR_COLOR = /* glsl */ `#include <color_fragment>
-  float fine = 1.;
+  float fine = 1., cover = 1.;
   if (vPart.y < .5) {
     float x = vPart.x * 60., o = vPart.y / .49, tooth = abs(fract(x + .25 * hash1(floor(x))) - .5) * 2.;
-    if (tooth > 1. - o * .75 && o > .2 || o > .4 + .6 * hash1(floor(x) + 3.)) discard;
+    float aa = fwidth(x) + .001; cover = clamp((1. - o * .75 - tooth) / (.12 + aa * 2.) + .5, 0., 1.) * clamp((.4 + .6 * hash1(floor(x) + 3.) - o) / .16 + .5, 0., 1.) * smoothstep(-.02, .1, o - .34 * hash1(floor(x) + 11.));
   } else {
     float e = (vPart.y - .51) / .49, x = vPart.x * 640., w = fwidth(x);
-    float s = strands(x * 1.6) * .5 + strands(x * .31 + 9.) * .5;
-    if (e < s * .66 - .05) discard;
+    float s = strands(x * 1.6) * .6 + strands(x * .53 + 9.) * .4;
+    // Hair begins thin and grows dense: single hairs first, and no hard line where they start.
+    cover = clamp((e - s * .8 * clamp(2.6 - w, .5, 1.) + .1) / (.16 + fwidth(e) * 1.5), 0., 1.) * mix(.5, 1., smoothstep(.05, .5, e));
     fine = mix(1., .62 + .76 * strands(x * 1.7 + 4.), clamp(1.6 - w, 0., 1.));
   }
-  diffuseColor.rgb *= fine;`;
+  diffuseColor.rgb *= fine;
+  #ifdef ALPHA_TO_COVERAGE
+  if (cover < .08) discard; diffuseColor.a *= cover;
+  #else
+  if (cover < .5) discard;
+  #endif`;
 /** The soft band of light that runs across combed hair. */
 const HAIR_TAIL = /* glsl */ `
   if (vPart.y > .5) { float up = dot(normalize(normal), normalize(vec3(.12, .62, .77))); outgoingLight += (.05 + diffuseColor.rgb * .5) * pow(clamp(up, 0., 1.), 14.) * (.35 + .9 * fine) * .55 * (1. - uDrain * .4); }`;
@@ -115,25 +184,31 @@ const EYE_TAIL = /* glsl */ `
 
 export interface PersonUniforms { uXray: { value: number }; uFade: { value: number }; uDrain: { value: number }; uShut: { value: number }; uGlow: { value: THREE.Color }; }
 
-export function surface(part: string, high: boolean, notes: Partial<FaceNotes>, pictures: FacePictures, shared: PersonUniforms): THREE.MeshStandardMaterial {
+export function surface(part: string, high: boolean, notes: Partial<FaceNotes & ClothNotes>, pictures: FacePictures, shared: PersonUniforms): THREE.MeshStandardMaterial {
   const s = ROUGH[part] ?? { roughness: 0.9 };
   const mat = high && s.sheen ? new THREE.MeshPhysicalMaterial({ sheen: s.sheen, sheenRoughness: 0.7 }) : new THREE.MeshStandardMaterial();
   mat.roughness = s.roughness;
   mat.vertexColors = true;
-  const kind = part === 'skin' || part === 'hair' || part === 'eye' ? part : 'cloth';
+  const kind = part === 'lash' ? 'hair' : part === 'skin' || part === 'hair' || part === 'eye' ? part : notes.kind ? 'cloth' : 'flat';
   if (kind === 'eye') mat.map = pictures.eye;
-  const own = kind === 'skin' ? { uFace: { value: pictures.face }, uBrow: { value: new THREE.Color(...(notes.brow ?? [0.01, 0.008, 0.006])) }, uTraits: { value: new THREE.Vector3(((notes.thick ?? 1) - 0.8) / 0.7, notes.age ?? 0, notes.lip ?? 0.6) } } : {};
+  // Single hairs are drawn as part of a pixel; the picture itself stays opaque behind them.
+  if (kind === 'hair' && high) { mat.alphaToCoverage = true; mat.blending = THREE.CustomBlending; mat.blendSrc = THREE.OneFactor; mat.blendDst = THREE.ZeroFactor; mat.blendSrcAlpha = mat.blendDstAlpha = THREE.OneFactor; mat.blendEquationAlpha = THREE.MaxEquation; }
+  const own = kind === 'skin' ? { uFace: { value: pictures.face }, uBrow: { value: new THREE.Color(...(notes.brow ?? [0.01, 0.008, 0.006])) }, uTraits: { value: new THREE.Vector3(((notes.thick ?? 1) - 0.8) / 0.7, notes.age ?? 0, notes.lip ?? 0.6) } } : kind === 'cloth' ? { uBand: { value: new THREE.Color(...(notes.band ?? [0.5, 0.5, 0.5])) }, uExtra: { value: new THREE.Color(...(notes.extra ?? [0.5, 0.5, 0.5])) }, uCut: { value: new THREE.Vector4(KINDS.indexOf(notes.kind!), notes.wide ?? 0, notes.front ?? 0, notes.pocket ?? 0) } } : {};
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, shared, own);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vPart;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPart = uv;');
-    let f = sh.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD}${kind === 'skin' ? SKIN_HEAD : kind === 'hair' ? HAIR_HEAD : ''}`);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec2 vPart;${kind === 'cloth' ? '\nattribute vec2 uv1; varying vec2 vTrim;' : ''}`).replace('#include <begin_vertex>', `#include <begin_vertex>\nvPart = uv;${kind === 'cloth' ? ' vTrim = uv1;' : ''}`);
+    let f = sh.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD}${kind === 'skin' ? BUMP + SKIN_HEAD : kind === 'cloth' ? BUMP + CLOTH_HEAD : kind === 'hair' ? HAIR_HEAD : ''}`);
     if (kind === 'skin') {
       f = f.replace('#include <color_fragment>', SKIN_COLOR).replace('#include <roughnessmap_fragment>', SKIN_ROUGH);
       if (high) f = f.replace('#include <normal_fragment_maps>', SKIN_BUMP);
       f = f.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', SKIN_LIGHT));
     }
+    if (kind === 'cloth') { f = f.replace('#include <color_fragment>', CLOTH_COLOR); if (high) f = f.replace('#include <normal_fragment_maps>', CLOTH_BUMP); }
     if (kind === 'hair') f = f.replace('#include <color_fragment>', HAIR_COLOR);
-    sh.fragmentShader = f.replace('#include <opaque_fragment>', `${kind === 'hair' || kind === 'skin' ? SPARK : ''}${kind === 'hair' ? HAIR_TAIL : kind === 'eye' ? EYE_TAIL : ''}${TAIL}`);
+    // Colour is read inside the triangle even on its edge, where it would otherwise run on past its own ends and spark.
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif');
+    f = f.replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;').replace('#include <color_fragment>', 'diffuseColor.rgb *= clamp(vTone, 0., 1.);');
+    sh.fragmentShader = f.replace('#include <opaque_fragment>', `${kind === 'hair' || kind === 'skin' ? SPARK : ''}${kind === 'hair' ? HAIR_TAIL : kind === 'eye' ? EYE_TAIL : kind === 'cloth' ? CLOTH_TAIL : ''}${TAIL}`);
   };
   mat.customProgramCacheKey = () => `person-${kind}-${high}-${!!s.sheen}`;
   return mat;
