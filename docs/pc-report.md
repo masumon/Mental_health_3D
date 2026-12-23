@@ -12,6 +12,8 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 - [ ] `npm run build`, then `sh tools/e2e-each.sh ways body` (fixed in 6b3ca8ab, not rerun)
 - [ ] `npm run stills` (all): the shader fix of 4d2dae9f changes every scene with the light beam; then `python tools/review/changed.py <copy of the old stills>` and look at the changed ones
+- [ ] After job ৯ (easy for everyone), browser suites: `access`, `accessLesson`, `accessWorlds`, `quiet`, `ways`, `practice`, `voice`, `attraction`, `carer`, `long-illness`, `quiet-child`, `slow-learning`. In the cloud `access` (in three parts), `quiet`, `ways` and `practice` passed; the others were not run
+- [ ] On a phone, after job ৯: the bars behind the clock and the phone's own buttons follow the light in dawn, dusk and night (`Shell.java`); the picture in the list of recent apps is empty, on an Android before 13 too (`MainActivity.java`). Both were compiled against the Android classes only
 - [ ] Gradle: `cd android`, `.\gradlew.bat assembleDebug`, alone, with nothing else running
 
 ## For the owner
@@ -19,6 +21,11 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 - GitHub Actions stays off until the card on the account passes its check (Settings → Billing → Payment information). The plan is Free and nothing is owed. The owner will look later.
 
 ## Cloud results
+
+### 2026-12-24 · Easy for everyone, job ৯ (Linux, Chromium with software 3D)
+
+- `npm run typecheck` 0, `npm test` 1033 passed, `npm run build` done; suites `quiet`, `ways`, `practice`, `access` passed
+- Looked at by eye: first page, help, practice, calm, age door, About, the wall page as an A4 PDF, colour sight in four kinds on three pages and one touch story
 
 ### 2026-12-24 · Rakib's face (Linux, Chromium with software 3D)
 
