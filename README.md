@@ -66,6 +66,19 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | A breakup: the light of Shaon's phone, 10 scenes | `#/lesson/breakup` | written, not run yet, REVIEW REQUIRED |
 | A child made a wife: Shefali's school bag and the kitchen where everyone is older, 10 scenes | `#/lesson/child-bride` | written, not run yet, REVIEW REQUIRED |
 | Hearing what nobody else hears, and the word people throw: Badol's phone shop, 11 scenes | `#/lesson/voices` | written, not run yet, REVIEW REQUIRED |
+| Epilepsy, a fit is not a jinn: Sajib falls at the tiffin break, 10 scenes | `#/lesson/epilepsy` | written, not run yet, REVIEW REQUIRED |
+| Marriage and sexual health (18+, behind the adults' door): two empty chairs, 10 scenes | `#/lesson/marriage-health` | written, not run yet, REVIEW REQUIRED |
+| Shame and the cycle around pornography (18+, behind the adults' door): a wooden wheel with four rooms, 10 scenes | `#/lesson/shame-cycle` | written, not run yet, REVIEW REQUIRED |
+| A man hurt and humiliated at home: Faruk's room, 11 scenes, hides like Salma's | `#/lesson/hurt-at-home` | written, not run yet, REVIEW REQUIRED |
+| Zohra after a loss, 10 scenes | `#/lesson/grief` | written, not run yet, REVIEW REQUIRED |
+| distress about food and the body, at a family meal in a village house: the pebbles on Zara's plate, 10 scenes | `#/lesson/food-and-body` | written, not run yet, REVIEW REQUIRED |
+| ADHD in a village classroom, for the girl, her teacher and her father: Lamia's kite, 10 scenes | `#/lesson/adhd` | written, not run yet, REVIEW REQUIRED |
+| A child far from home: Parul on a kitchen floor, Yusuf in a hostel, two quilts under one moon, 10 scenes | `#/lesson/child-away` | written, not run yet, REVIEW REQUIRED |
+| Attraction, dopamine, cortisol: one message at the end of a path of light, and four small lamps of her own life, 10 scenes | `#/lesson/attraction` | written, not yet run or seen, REVIEW REQUIRED |
+| The strong fear of one thing: Tithi, an interview on the ninth floor, and a lift that seems to shrink, 10 scenes | `#/lesson/phobia` | written, not run yet, REVIEW REQUIRED |
+| Fear in front of people: Nusrat, the class and the eyes, 10 scenes | `#/lesson/all-eyes` | written, not run yet, REVIEW REQUIRED |
+| Threatened with a picture online: the cold wind in Lina's window, 10 scenes | `#/lesson/online-threat` | written, not run yet, REVIEW REQUIRED |
+| Slow to learn, late to talk: Roton counts seeds and gets stuck at three, 10 scenes | `#/lesson/slow-learning` | written, not run yet, REVIEW REQUIRED |
 | After divorce or separation: Mousumi's room with half its things gone, 11 scenes | `#/lesson/after-divorce` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |

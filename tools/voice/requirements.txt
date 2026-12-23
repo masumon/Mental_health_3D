@@ -1,0 +1,6 @@
+numpy>=2.0
+scipy>=1.14
+onnxruntime>=1.18
+tokenizers>=0.20
+soundfile>=0.13
+huggingface_hub>=0.24

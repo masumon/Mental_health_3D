@@ -5,8 +5,8 @@ export default async ({ lesson, btn, engine, until, step, clean, ready, LITE }) 
   const p = await lesson({ id: 'after-trauma', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
-  assert.equal(await p.locator('.steps button').count(), 10);
-  await step(p, 7);
+  assert.equal(await p.locator('.steps button').count(), 11);
+  await step(p, 8);
   await p.getByText('হাসানকে এখনকার জিনিসগুলো').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();

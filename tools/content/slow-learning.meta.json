@@ -1,0 +1,36 @@
+{
+  "names": {
+    "hero": "রতন",
+    "near": "মর্জিনা",
+    "elder": "দাদি",
+    "father": "বাবা",
+    "sister": "ঝুমুর",
+    "aunt": "পাশের বাড়ির চাচি",
+    "small": "রতন, তিন বছর",
+    "by": "আপা",
+    "doctor": "ডাক্তার"
+  },
+  "noFact": [
+    "lt-onset-1",
+    "lt-onset-2",
+    "lt-onset-4",
+    "lt-onset-5",
+    "lt-marks-1",
+    "lt-marks-2",
+    "lt-marks-5",
+    "lt-marks-6",
+    "lt-brain-3",
+    "lt-small-1",
+    "lt-small-2",
+    "lt-belief-1",
+    "lt-belief-3",
+    "lt-doctor-2",
+    "lt-hands-1",
+    "lt-mother-1",
+    "lt-school-1",
+    "lt-school-4",
+    "lt-close-2",
+    "lt-close-4",
+    "lt-close-5"
+  ]
+}

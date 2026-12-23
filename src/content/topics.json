@@ -112,12 +112,18 @@
   ]
  },
  {
-  "id": "t36",
+  "id": "phobia",
   "title": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)",
-  "line": "",
+  "line": "তিথি আর লিফট",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mind"
+  "status": "PROTOTYPE",
+  "still": "ph-onset-4",
+  "group": "mind",
+  "feels": [
+   "একটা জিনিস দেখলেই শরীর জমে যায়",
+   "জানি বিপদ নেই, তবু ভয় যায় না",
+   "ভয়ের জন্য ঘুরপথে যাই, কাজ বাদ দিই"
+  ]
  },
  {
   "id": "control-at-home",
@@ -225,12 +231,19 @@
   ]
  },
  {
-  "id": "t42",
+  "id": "hurt-at-home",
   "title": "ঘরে অপমানিত মানুষ",
-  "line": "",
+  "line": "ফারুকের ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "hm-small-3",
+  "beside": "hm-friend",
+  "group": "home",
+  "feels": [
+   "ঘরে নিজেকে ছোট লাগে",
+   "ফোন এলেই ভয় লাগে",
+   "বললে সবাই হাসবে"
+  ]
  },
  {
   "id": "after-divorce",
@@ -348,21 +361,34 @@
   ]
  },
  {
-  "id": "t12",
+  "id": "marriage-health",
   "title": "দাম্পত্য ও যৌন স্বাস্থ্য (১৮+)",
-  "line": "",
+  "line": "মাঝখানের চুপ",
   "area": "mental",
-  "status": "NOT STARTED",
+  "status": "PROTOTYPE",
+  "still": "mh-onset-7",
+  "beside": "mh-outside",
   "adultOnly": true,
-  "group": "adult"
+  "group": "adult",
+  "feels": [
+   "কথাটা কাকে বলব",
+   "ও আর আমাকে চায় না",
+   "শরীর কি শেষ হয়ে যাচ্ছে"
+  ]
  },
  {
-  "id": "t13",
+  "id": "attraction",
   "title": "আকর্ষণ, ডোপামিন, কর্টিসল",
-  "line": "",
+  "line": "একটা টুং শব্দের পথ",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "work"
+  "status": "PROTOTYPE",
+  "still": "tn-path-2",
+  "group": "work",
+  "feels": [
+   "সারাক্ষণ একজনের মেসেজের দিকে মন পড়ে থাকে",
+   "উত্তর না এলে ঘুম আসে না, খেতে ইচ্ছে করে না",
+   "একজনের জন্য পড়া আর বন্ধু সব ছুটে যাচ্ছে"
+  ]
  },
  {
   "id": "child-fear",
@@ -402,12 +428,34 @@
   ]
  },
  {
-  "id": "t26",
-  "title": "লোকের সামনে ভয়",
-  "line": "",
+  "id": "online-threat",
+  "title": "ছবি দিয়ে কেউ ভয় দেখালে",
+  "line": "লিনার জানালায় ঠান্ডা হাওয়া",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "ot-message-4",
+  "beside": "ot-told",
+  "group": "young",
+  "feels": [
+   "ফোন বাজলেই চমকে উঠি",
+   "কাউকে বলতে পারছি না",
+   "সব আমার দোষ মনে হয়"
+  ]
+ },
+ {
+  "id": "all-eyes",
+  "title": "লোকের সামনে ভয়",
+  "line": "সব চোখ আমার দিকে",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "ae-class-4",
+  "beside": "ae-teacher",
+  "group": "young",
+  "feels": [
+   "লোকের সামনে গলা কাঁপে",
+   "মনে হয় সবাই আমাকেই দেখছে",
+   "ভয়ে কোথাও যেতে চাই না"
+  ]
  },
  {
   "id": "autism",
@@ -425,20 +473,34 @@
   ]
  },
  {
-  "id": "t39",
+  "id": "adhd",
   "title": "মন বসে না, স্থির থাকা যায় না (ADHD)",
-  "line": "",
+  "line": "লামিয়ার ঘুড়ি",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "ad-onset-5",
+  "beside": "ad-blame",
+  "group": "young",
+  "feels": [
+   "কাজ শুরু করি, শেষ করতে পারি না",
+   "বসে থাকলে ভেতরটা ছটফট করে",
+   "আমার সন্তানের মন কোথাও বসে না"
+  ]
  },
  {
-  "id": "t40",
+  "id": "food-and-body",
   "title": "খাওয়া আর শরীর নিয়ে কষ্ট",
-  "line": "",
+  "line": "জারার থালার পাথর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "fb-onset-6",
+  "beside": "fb-outside",
+  "group": "young",
+  "feels": [
+   "খেতে বসলেই বুক ভার লাগে",
+   "নিজের শরীর নিয়ে লজ্জা লাগে",
+   "শরীর নিয়ে সবাই কথা শোনায়"
+  ]
  },
  {
   "id": "t17",
@@ -449,13 +511,20 @@
   "group": "habit"
  },
  {
-  "id": "t18",
+  "id": "shame-cycle",
   "title": "পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+)",
-  "line": "",
+  "line": "চার ঘরের চাকা",
   "area": "mental",
-  "status": "NOT STARTED",
+  "status": "PROTOTYPE",
+  "still": "sc-onset-7",
+  "beside": "sc-outside",
   "adultOnly": true,
-  "group": "adult"
+  "group": "adult",
+  "feels": [
+   "আমি খারাপ মানুষ",
+   "শুধু আমিই এমন",
+   "থামতে চাই, পারি না"
+  ]
  },
  {
   "id": "coming-back",
@@ -516,12 +585,20 @@
   ]
  },
  {
-  "id": "t23",
+  "id": "grief",
   "title": "প্রিয়জন হারানো",
-  "line": "",
+  "line": "জোহরার উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "gr-onset-3",
+  "beside": "gr-people",
+  "group": "loss",
+  "feels": [
+   "সে নেই, তবু তার জন্য কাপ সাজাই",
+   "হাসলেই মনে হয়, অন্যায় করছি",
+   "সবাই বলে শক্ত হও",
+   "বহু মাস গেল, কিছুই নড়ে না"
+  ]
  },
  {
   "id": "children-away",
@@ -554,6 +631,36 @@
   ]
  },
  {
+  "id": "epilepsy",
+  "title": "মৃগী ও খিঁচুনি",
+  "line": "টিফিনের মাঠ",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "ep-onset-3",
+  "beside": "ep-aid",
+  "group": "mistaken",
+  "feels": [
+   "হঠাৎ মাঝখানটা মনে নেই",
+   "জেগে দেখি মাটিতে",
+   "লোকে ভয় পেয়ে সরে যায়"
+  ]
+ },
+ {
+  "id": "slow-learning",
+  "title": "শিখতে বা কথা বলতে দেরি",
+  "line": "রতনের ছোট চারা",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "lt-onset-5",
+  "beside": "lt-hands",
+  "group": "young",
+  "feels": [
+   "সবাই পারে, আমি আটকে যাই",
+   "শিশুর কথা ফুটছে না",
+   "লোকে বলে মায়ের দোষ"
+  ]
+ },
+ {
   "id": "child-bride",
   "title": "বয়সের আগে বিয়ে",
   "line": "শেফালির স্কুলব্যাগ",
@@ -581,6 +688,21 @@
    "রাতে ফোনটা টানে",
    "বুকটা চেপে থাকে",
    "আমাকে কেউ চাইবে না"
+  ]
+ },
+ {
+  "id": "child-away",
+  "title": "বাড়ি থেকে দূরে থাকা শিশু",
+  "line": "দুইটা কাঁথা, এক চাঁদ",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "cw-onset-7",
+  "beside": "cw-outside",
+  "group": "young",
+  "feels": [
+   "রাতে বাড়ির কথা মনে পড়ে",
+   "কাঁথার নিচে একা কাঁদি",
+   "গলায় একটা দলা আটকে থাকে"
   ]
  }
 ]
