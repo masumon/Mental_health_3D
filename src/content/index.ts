@@ -42,6 +42,7 @@ export const GROUPS = [
   { id: 'young', name: 'ছোটরা ও কৈশোর' },
   { id: 'habit', name: 'ফোন, নেশা ও জুয়া' },
   { id: 'loss', name: 'আঘাত, শোক ও বয়স' },
+  { id: 'care', name: 'সাহায্য ও সেরে ওঠা' },
 ];
 export const partName = (id: string) => PART.get(id)?.name ?? id;
 

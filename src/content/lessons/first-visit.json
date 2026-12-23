@@ -1,0 +1,1593 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "first-visit",
+ "version": "0.1.0",
+ "title": "প্রথম দেখা",
+ "subtitle": "দরজার ওপাশে কী হয়",
+ "audience": "যিনি সাহায্য নিতে ভাবছেন, আর যিনি তাঁকে সঙ্গে নিয়ে যাবেন",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে কাউন্সেলর আর ডাক্তারের ঘর দেখানো হয়েছে। সব জায়গায় সবকিছু একরকম হয় না। রাফি বানানো চরিত্র।",
+ "objectives": [
+  "কে মনের কোন কাজটা করেন",
+  "প্রথম দিনে কী জিজ্ঞেস করা হয়, আর কী গোপন থাকে",
+  "কোথায় যাবেন, দুই মিনিটে কী বলবেন"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "fv-onset",
+   "title": "যাব কি যাব না",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 80,
+     "breathRate": 15,
+     "breathDepth": 0.4,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "stall",
+     "mood": 0.15,
+     "poses": {
+      "hero": "tired",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-onset-1",
+     "text": "তিন মাস ধরে রাফির ঘুম কম। পড়ায় মন বসে না।",
+     "start": 0,
+     "end": 5,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-onset-2",
+     "text": "একবার কারও সঙ্গে কথা বলে আসবি?",
+     "start": 5,
+     "end": 8.8,
+     "evidence": [],
+     "cue": {
+      "view": "from"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "fv-onset-3",
+     "text": "লোকে কী বলবে?",
+     "start": 8.8,
+     "end": 11.8,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "ease": 6,
+      "stage": {
+       "thoughts": [
+        "লোকে কী বলবে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "fv-onset-4",
+     "text": "এই লজ্জাই অনেককে সাহায্য থেকে দূরে রাখে।",
+     "start": 11.8,
+     "end": 16.5,
+     "evidence": [
+      "bd-services-2021"
+     ],
+     "cue": {
+      "view": "pair",
+      "physiology": {
+       "heartRate": 80,
+       "breathRate": 15,
+       "breathDepth": 0.4,
+       "tension": 0.25
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-onset-5",
+     "text": "আমি সঙ্গে যাব। বাইরে বসে থাকব।",
+     "start": 16.5,
+     "end": 20.3,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "thoughts": [],
+       "mood": 0,
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "fv-onset-6",
+     "text": "চলুন, দরজার ওপাশটা আগে দেখে নিই।",
+     "start": 20.3,
+     "end": 24.3,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8
+     },
+     "audio": null
+    }
+   ],
+   "duration": 24.3
+  },
+  {
+   "id": "fv-who",
+   "title": "কে কী করেন",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "doctor",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-who-1",
+     "text": "সাইকিয়াট্রিস্ট মানসিক রোগের ডাক্তার। দরকার হলে ওষুধ দেন।",
+     "start": 0,
+     "end": 6.3,
+     "evidence": [
+      "ranzcp-whos-who",
+      "apa-professionals"
+     ],
+     "audio": null
+    },
+    {
+     "id": "fv-who-2",
+     "text": "সাইকোলজিস্ট কথা আর চর্চা দিয়ে চিকিৎসা করেন। সাধারণত ওষুধ দেন না।",
+     "start": 6.3,
+     "end": 13.3,
+     "evidence": [
+      "ranzcp-whos-who",
+      "apa-professionals"
+     ],
+     "cue": {
+      "view": "talk",
+      "stage": {
+       "place": "kotha",
+       "stretch": 1,
+       "away": [
+        "near"
+       ],
+       "poses": {
+        "apa": "explain"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-who-3",
+     "text": "কাউন্সেলর মন দিয়ে শোনেন, গুছিয়ে দেখতে সাহায্য করেন।",
+     "start": 13.3,
+     "end": 19.2,
+     "evidence": [
+      "ranzcp-whos-who",
+      "nhs-talking-types"
+     ],
+     "cue": {
+      "view": "apa",
+      "stage": {
+       "stretch": 0.6,
+       "poses": {
+        "apa": "hear"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-who-4",
+     "text": "কী প্রশিক্ষণ নিয়েছেন, জিজ্ঞেস করতে লজ্জা নেই।",
+     "start": 19.2,
+     "end": 24.5,
+     "evidence": [
+      "ranzcp-whos-who"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-who-5",
+     "text": "কার কাছে যাবেন, না বুঝলে সাধারণ ডাক্তার দিয়েই শুরু করুন।",
+     "start": 24.5,
+     "end": 30.8,
+     "evidence": [
+      "ranzcp-whos-who"
+     ],
+     "cue": {
+      "view": "talk",
+      "stage": {
+       "place": "chamber"
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "এখন কোনটা আপনার কাছাকাছি?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "শরীরেও কষ্ট",
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "glow": [
+         "pressure"
+        ]
+       }
+      },
+      "reply": "আগে সাধারণ ডাক্তার। শরীরের কারণ আছে কি না, দেখে নেওয়া দরকার।",
+      "evidence": [
+       "nimh-psychotherapies",
+       "ranzcp-whos-who"
+      ]
+     },
+     {
+      "text": "কথা বলতে চাই",
+      "cue": {
+       "view": "talk",
+       "stage": {
+        "place": "kotha",
+        "stretch": 0.6,
+        "glow": [],
+        "away": [
+         "near"
+        ]
+       }
+      },
+      "reply": "কাউন্সেলর বা সাইকোলজিস্ট দিয়ে শুরু করতে পারেন।",
+      "evidence": [
+       "nhs-talking-types"
+      ]
+     },
+     {
+      "text": "রোজকার কাজই আটকে গেছে",
+      "cue": {
+       "view": "doctor",
+       "stage": {
+        "place": "chamber",
+        "glow": []
+       }
+      },
+      "reply": "সাইকিয়াট্রিস্ট দেখান। কথা বলে চিকিৎসাও সঙ্গে চলতে পারে।",
+      "evidence": [
+       "rcpsych-psychiatrist",
+       "rcpsych-antidepressants"
+      ]
+     },
+     {
+      "text": "কিছুই বুঝছি না",
+      "cue": {
+       "view": "talk",
+       "stage": {
+        "place": "chamber",
+        "glow": []
+       }
+      },
+      "reply": "সেটাই গিয়ে বলুন। বুঝে নেওয়াটা তাঁদের কাজ।",
+      "evidence": [
+       "ranzcp-whos-who"
+      ]
+     }
+    ]
+   },
+   "duration": 30.8
+  },
+  {
+   "id": "fv-room",
+   "title": "দরজাটা বন্ধ",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "door",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kotha",
+     "stretch": 1,
+     "away": [
+      "near"
+     ],
+     "glow": [
+      "door"
+     ],
+     "poses": {
+      "hero": "tired"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-room-1",
+     "text": "দরজা বন্ধ হলো। রাফির হাত ঘামছে।",
+     "start": 0,
+     "end": 3.9,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "fv-room-2",
+     "text": "কোথা থেকে শুরু করবেন, আপনিই বলুন।",
+     "start": 3.9,
+     "end": 8,
+     "evidence": [],
+     "cue": {
+      "view": "apa",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "apa": "explain"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "apa",
+     "audio": null
+    },
+    {
+     "id": "fv-room-3",
+     "text": "সব বলতে হবে?",
+     "start": 8,
+     "end": 11,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "সব বলতে হবে?"
+       ],
+       "poses": {
+        "apa": "hear"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "fv-room-4",
+     "text": "না। তৈরি না থাকলে কোনো কথা বলতে হয় না।",
+     "start": 11,
+     "end": 15.6,
+     "evidence": [
+      "mind-in-therapy"
+     ],
+     "cue": {
+      "view": "talk",
+      "physiology": {
+       "heartRate": 80,
+       "breathRate": 15,
+       "breathDepth": 0.4,
+       "tension": 0.25
+      },
+      "ease": 8,
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-room-5",
+     "text": "প্রথম দিনটা চেনা হওয়ার। আপনিও প্রশ্ন করতে পারেন।",
+     "start": 15.6,
+     "end": 21.2,
+     "evidence": [
+      "mind-in-therapy"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0.85,
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-room-6",
+     "text": "চুপ করে থাকলেও কেউ রাগ করেন না।",
+     "start": 21.2,
+     "end": 25.1,
+     "evidence": [],
+     "cue": {
+      "view": "hands"
+     },
+     "audio": null
+    }
+   ],
+   "note": "টেবিলের জট পাকানো সুতা একটা উপমা। আসল ঘরে এমন সুতা থাকে না।",
+   "duration": 25.1
+  },
+  {
+   "id": "fv-asked",
+   "title": "কী জিজ্ঞেস করেন",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "talk",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 80,
+     "breathRate": 15,
+     "breathDepth": 0.4,
+     "tension": 0.25
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kotha",
+     "stretch": 0.85,
+     "away": [
+      "near"
+     ],
+     "poses": {
+      "apa": "explain"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-asked-1",
+     "text": "কষ্টটা কী, আর কবে থেকে?",
+     "start": 0,
+     "end": 3.2,
+     "evidence": [
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "view": "apa"
+     },
+     "voice": "other",
+     "who": "apa",
+     "audio": null
+    },
+    {
+     "id": "fv-asked-2",
+     "text": "তখন মাথায় কী আসে? মনটা কেমন হয়?",
+     "start": 3.2,
+     "end": 7.3,
+     "evidence": [
+      "rcpsych-psychiatrist"
+     ],
+     "cue": {
+      "view": "table",
+      "stage": {
+       "glow": [
+        "shuta-chinta",
+        "shuta-mon"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "apa",
+     "audio": null
+    },
+    {
+     "id": "fv-asked-3",
+     "text": "শরীর কেমন? ঘুম, খাওয়া?",
+     "start": 7.3,
+     "end": 10.5,
+     "evidence": [
+      "rcpsych-psychiatrist",
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "shuta-shorir"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "apa",
+     "audio": null
+    },
+    {
+     "id": "fv-asked-4",
+     "text": "বাড়ি, পড়া, কাজ, মানুষের সঙ্গে সম্পর্ক?",
+     "start": 10.5,
+     "end": 15.2,
+     "evidence": [
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "shuta-kaj"
+       ]
+      }
+     },
+     "voice": "other",
+     "who": "apa",
+     "audio": null
+    },
+    {
+     "id": "fv-asked-5",
+     "text": "এগুলো দোষ খোঁজা নয়। জটের মাথাটা খোঁজা।",
+     "start": 15.2,
+     "end": 19.8,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8,
+      "stage": {
+       "glow": [],
+       "stretch": 0.6,
+       "poses": {
+        "hero": "toRight",
+        "apa": "hear"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-asked-6",
+     "text": "কথা শেষে মন একটু ভারীও লাগতে পারে। বাড়ি ফেরার সময়টা হাতে রাখুন।",
+     "start": 19.8,
+     "end": 26.8,
+     "evidence": [
+      "mind-in-therapy"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 26.8
+  },
+  {
+   "id": "fv-private",
+   "title": "কথাটা কোথায় যায়",
+   "beat": "belief",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "kotha",
+     "stretch": 0.6,
+     "poses": {
+      "hero": "toRight",
+      "near": "toLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-private-1",
+     "text": "খালা, উনি কি তোমাকে সব বলে দেবেন?",
+     "start": 0,
+     "end": 4.1,
+     "evidence": [],
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "fv-private-2",
+     "text": "আপনার কথা আপনার অনুমতি ছাড়া বলা যায় না। দেশের আইনেও এ কথা আছে।",
+     "start": 4.1,
+     "end": 11,
+     "evidence": [
+      "bd-mha-2018"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-private-3",
+     "text": "ব্যতিক্রমও আছে। যেমন, কারও প্রাণের বড় বিপদ হলে।",
+     "start": 11,
+     "end": 16.5,
+     "evidence": [
+      "mind-in-therapy"
+     ],
+     "cue": {
+      "view": "apa",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-private-4",
+     "text": "ছোটদের বেলায় মা-বাবা বা অভিভাবকের সম্মতি লাগে।",
+     "start": 16.5,
+     "end": 21.9,
+     "evidence": [
+      "bd-mha-2018"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-private-5",
+     "text": "তাই শুরুতেই জিজ্ঞেস করুন: আমার কথা কে কে জানবে?",
+     "start": 21.9,
+     "end": 27.3,
+     "evidence": [
+      "nimh-psychotherapies",
+      "mind-in-therapy"
+     ],
+     "cue": {
+      "view": "talk",
+      "stage": {
+       "poses": {
+        "hero": "tellLeft",
+        "apa": "hear"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 27.3
+  },
+  {
+   "id": "fv-doctor",
+   "title": "ডাক্তারের টেবিলে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-doctor-1",
+     "text": "দেশে মানুষের তুলনায় এই ডাক্তার খুব কম। সময় কম পেতে পারেন।",
+     "start": 0,
+     "end": 6.5,
+     "evidence": [
+      "bd-services-2021"
+     ],
+     "audio": null
+    },
+    {
+     "id": "fv-doctor-2",
+     "text": "তাই পুরোনো কাগজ আর এখনকার ওষুধের তালিকা সঙ্গে নিন।",
+     "start": 6.5,
+     "end": 12.1,
+     "evidence": [
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "view": "talk",
+      "stage": {
+       "glow": [
+        "paper"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-doctor-3",
+     "text": "রক্তচাপ মাপা বা রক্তের পরীক্ষাও হতে পারে।",
+     "start": 12.1,
+     "end": 16.9,
+     "evidence": [
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "pressure"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-doctor-4",
+     "text": "আজই রোগের নাম না-ও বলতে পারি। আবার আসতে হতে পারে।",
+     "start": 16.9,
+     "end": 22.5,
+     "evidence": [
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "view": "doctor",
+      "stage": {
+       "glow": []
+      }
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "fv-doctor-5",
+     "text": "এরপর কী হবে, সেটা দুজনে মিলে ঠিক করা হয়।",
+     "start": 22.5,
+     "end": 27.3,
+     "evidence": [
+      "ranzcp-first-visit"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-doctor-6",
+     "text": "ওষুধ দিলে জেনে নিন: কত দিন, কী অসুবিধা হতে পারে, কীভাবে বন্ধ হবে।",
+     "start": 27.3,
+     "end": 34.3,
+     "evidence": [
+      "mind-before-medicine"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "হাতে দুই মিনিট। শুরুতে কী বলবেন?",
+    "options": [
+     {
+      "text": "তিন মাস ঘুম নেই, পড়তে পারছি না।",
+      "fits": true,
+      "cue": {
+       "view": "talk",
+       "stage": {
+        "poses": {
+         "hero": "explain",
+         "doctor": "listen"
+        }
+       }
+      },
+      "reply": "কী কষ্ট, কবে থেকে, কী আটকে গেছে। এই তিনটাতেই অনেকটা বলা হয়।",
+      "evidence": [
+       "ranzcp-first-visit",
+       "rcpsych-psychiatrist"
+      ]
+     },
+     {
+      "text": "তেমন কিছু না, এমনিই এসেছি।",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "poses": {
+         "hero": "ground"
+        }
+       }
+      },
+      "reply": "লজ্জায় এমন বলে ফেলি আমরা। আগে কাগজে লিখে নিলে সহজ হয়।",
+      "evidence": [
+       "ranzcp-first-visit"
+      ]
+     },
+     {
+      "text": "এই ওষুধগুলো খাই, এগুলো কাগজ।",
+      "fits": true,
+      "cue": {
+       "view": "talk",
+       "stage": {
+        "glow": [
+         "paper"
+        ],
+        "poses": {
+         "hero": "offerRight"
+        }
+       }
+      },
+      "reply": "ঠিক। অন্য ওষুধের কথা জানা ডাক্তারের জন্য জরুরি।",
+      "evidence": [
+       "mind-before-medicine",
+       "ranzcp-first-visit"
+      ]
+     }
+    ]
+   },
+   "duration": 34.3
+  },
+  {
+   "id": "fv-child",
+   "title": "ছোটদের ঘর",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khela",
+     "poses": {
+      "hero": "play",
+      "near": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-child-1",
+     "text": "মিম কিছু বলল না। একটা ঘর আঁকল।",
+     "start": 0,
+     "end": 3.8,
+     "evidence": [],
+     "cue": {
+      "view": "table",
+      "stage": {
+       "glow": [
+        "chobi"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-child-2",
+     "text": "এই ঘরে কে কে থাকে?",
+     "start": 3.8,
+     "end": 6.8,
+     "evidence": [],
+     "cue": {
+      "view": "apa",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "apa": "explain"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "apa",
+     "audio": null
+    },
+    {
+     "id": "fv-child-3",
+     "text": "শিশুর চিকিৎসায় মা-বাবাও সঙ্গে থাকেন, শেখেন।",
+     "start": 6.8,
+     "end": 11.9,
+     "evidence": [
+      "nimh-children",
+      "who-mhgap-child"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-child-4",
+     "text": "কয়েক সপ্তাহ ধরে স্কুল, ঘর বা বন্ধুত্বে বাধা পড়লে শিশুকে দেখান।",
+     "start": 11.9,
+     "end": 18.8,
+     "evidence": [
+      "nimh-children"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-child-5",
+     "text": "নিজের বা কারও ক্ষতির কথা বললে সেদিনই।",
+     "start": 18.8,
+     "end": 23.3,
+     "evidence": [
+      "nimh-children"
+     ],
+     "cue": {
+      "view": "talk",
+      "stage": {
+       "poses": {
+        "apa": "hear"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.3
+  },
+  {
+   "id": "fv-where",
+   "title": "কোথায় যাবেন",
+   "beat": "prepare",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "door",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "glow": [
+      "door"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-where-1",
+     "text": "ঢাকার শেরেবাংলা নগরে আছে জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট।",
+     "start": 0,
+     "end": 6.6,
+     "evidence": [
+      "nimh-contact"
+     ],
+     "audio": null
+    },
+    {
+     "id": "fv-where-2",
+     "text": "বহির্বিভাগ সকাল আটটা থেকে দুপুর আড়াইটা। শুক্রবার আর সরকারি ছুটিতে বন্ধ।",
+     "start": 6.6,
+     "end": 14.2,
+     "evidence": [
+      "nimh-outdoor"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-where-3",
+     "text": "তাদের পাতায় টিকিট দশ টাকা লেখা। বদলাতে পারে, আগে জেনে নিন।",
+     "start": 14.2,
+     "end": 20.7,
+     "evidence": [
+      "nimh-outdoor"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-where-4",
+     "text": "শহর থেকে দূরে থাকলে কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
+     "start": 20.7,
+     "end": 27.3,
+     "evidence": [
+      "ranzcp-whos-who",
+      "bd-services-2021"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "place": "aal"
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-where-5",
+     "text": "ফোনেও ডাক্তারের পরামর্শ মেলে। নম্বর আছে সাহায্যের পাতায়।",
+     "start": 27.3,
+     "end": 33.6,
+     "evidence": [
+      "bd-16263"
+     ],
+     "cue": {
+      "view": "side"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-where-6",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 33.6,
+     "end": 39.7,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "face",
+      "overlay": "alone"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 39.7
+  },
+  {
+   "id": "fv-close",
+   "title": "ফেরার পথে",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "stall",
+     "poses": {
+      "hero": "sit",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-close-1",
+     "text": "কেমন লাগল?",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "view": "from"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "fv-close-2",
+     "text": "জট খোলেনি। তবে মাথাটা খুঁজে পেয়েছি।",
+     "start": 3,
+     "end": 7.4,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "fv-close-3",
+     "text": "মানুষটার সঙ্গে না মিললে বদলানো যায়। তাতে দোষ নেই।",
+     "start": 7.4,
+     "end": 13,
+     "evidence": [
+      "mind-in-therapy"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-close-4",
+     "text": "মানসিক কষ্টের কার্যকর চিকিৎসা আছে। প্রথম ধাপটা একটা কথা।",
+     "start": 13,
+     "end": 19.2,
+     "evidence": [
+      "who-mental-disorders"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 19.2
+  }
+ ],
+ "casting": {
+  "stall": {
+   "hero": "rafi",
+   "near": "khala",
+   "beside": null
+  },
+  "chamber": {
+   "hero": "rafi",
+   "near": "khala"
+  },
+  "aal": {
+   "hero": "rafi",
+   "near": "khala"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "সাইকিয়াট্রিস্ট",
+   "en": "Psychiatrist",
+   "meaning": "মানসিক রোগের ডাক্তার। শরীরও দেখেন, দরকার হলে ওষুধ দেন।",
+   "evidence": [
+    "rcpsych-psychiatrist",
+    "ranzcp-whos-who"
+   ]
+  },
+  {
+   "term": "কাউন্সেলিং",
+   "en": "Counselling",
+   "meaning": "প্রশিক্ষণ পাওয়া একজনের সঙ্গে গুছিয়ে কথা বলা, নিজের পথ খুঁজতে।",
+   "evidence": [
+    "nhs-talking-types"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "প্রথম দিনেই কি সব কথা বলতে হয়?",
+   "options": [
+    "হ্যাঁ, না হলে লাভ নেই",
+    "না, যতটা তৈরি ততটাই",
+    "শুধু লিখে দিতে হয়"
+   ],
+   "answer": 1,
+   "explain": "তৈরি না থাকলে কোনো কথা বলতে হয় না।",
+   "scene": "fv-room",
+   "evidence": [
+    "mind-in-therapy"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "ডাক্তারের কাছে সঙ্গে কী নেবেন?",
+   "options": [
+    "কিছুই না",
+    "পুরোনো কাগজ আর ওষুধের তালিকা",
+    "শুধু টাকা"
+   ],
+   "answer": 1,
+   "explain": "কাগজ আর তালিকা থাকলে অল্প সময়েও কাজ হয়।",
+   "scene": "fv-doctor",
+   "evidence": [
+    "ranzcp-first-visit"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "না বুঝলে সাধারণ ডাক্তার দিয়ে শুরু।",
+   "still": "fv-who-5"
+  },
+  {
+   "text": "তৈরি না থাকলে সব বলতে হয় না।",
+   "still": "fv-room-4"
+  },
+  {
+   "text": "আমার কথা কে জানবে? শুরুতেই জিজ্ঞেস করুন।",
+   "still": "fv-private-2"
+  },
+  {
+   "text": "কাগজ আর ওষুধের তালিকা সঙ্গে নিন।",
+   "still": "fv-doctor-2"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "কোনো ওষুধের নাম বা মাত্রা নেই। শুরু, বদল বা বন্ধের পরামর্শও নেই।",
+  "গোপনীয়তার কথায় ব্যতিক্রম বলা হয়েছে। আইনের কথাটুকু একজন আইনজীবীর দেখা দরকার।",
+  "সময় ও টিকিটের দাম সরকারি পাতা থেকে ২০২৬-১২-২৩ তারিখে দেখা, পাতাটি পুরোনো। প্রকাশের আগে ফোনে মিলিয়ে নিতে হবে।",
+  "জট পাকানো সুতা উপমা, আর সেটা পর্দায় লেখা থাকে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 250.8
+}

@@ -412,5 +412,19 @@
   "area": "mental",
   "status": "NOT STARTED",
   "group": "loss"
+ },
+ {
+  "id": "first-visit",
+  "title": "প্রথম দেখা",
+  "line": "কাউন্সেলর আর ডাক্তারের দরজার ওপাশে",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "fv-room-5",
+  "group": "care",
+  "feels": [
+   "যেতে লজ্জা লাগে",
+   "কার কাছে যাব জানি না",
+   "গিয়ে কী বলব"
+  ]
  }
 ]
