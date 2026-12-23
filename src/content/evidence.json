@@ -1228,6 +1228,201 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4561987/",
    "supports": "বিষণ্নতায় কষ্টের স্মৃতি তাড়াতাড়ি ও বেশি মনে পড়ার ঝোঁক অনেক গবেষণায় পাওয়া",
    "limits": "বর্ণনামূলক পর্যালোচনা; একটি মেটা-বিশ্লেষণ এই ঝোঁককে পুরো সমর্থন করেনি"
+  },
+  {
+   "id": "nhs-preg-mind",
+   "org": "NHS",
+   "title": "Mental health in pregnancy",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/keeping-well/mental-health/",
+   "reviewed": "2026-03-11",
+   "supports": "গর্ভাবস্থায় মনের চাপ বা কষ্ট হতে পারে, কারও প্রথমবার বিষণ্নতা বা উদ্বেগ হয়; আপনজন ও ডাক্তারকে বলা; কথা বলে চিকিৎসা; ডাক্তার নিরাপদ ওষুধ বেছে দেন; চলতি ওষুধ কথা না বলে বন্ধ নয়",
+   "limits": "কত জনের হয়, তা লেখা নেই; যুক্তরাজ্যের সেবার জন্য লেখা"
+  },
+  {
+   "id": "nhs-preg-tired",
+   "org": "NHS",
+   "title": "Tiredness and sleep problems in pregnancy",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/",
+   "reviewed": "2024-03-11",
+   "supports": "হরমোনের বদলে ক্লান্তি, বমি ভাব ও আবেগ বাড়া; অদ্ভুত স্বপ্ন বা দুঃস্বপ্ন; পাশ ফিরে ঘুমাতে যাওয়া সবচেয়ে নিরাপদ, পেটের নিচে বালিশ; আশাহীন লাগা বা আগ্রহ হারানোর সঙ্গে ঘুম না হলে বিষণ্নতা হতে পারে",
+   "limits": "সাধারণ পরামর্শ; নিজের অবস্থা ডাক্তার দেখবেন"
+  },
+  {
+   "id": "nhs-preg-vomit",
+   "org": "NHS",
+   "title": "Vomiting and morning sickness",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+   "reviewed": "2024-04-17",
+   "supports": "বমি ভাব সাধারণত ১৬ থেকে ২০ সপ্তাহে কমে; ২৪ ঘণ্টা খাবার বা পানি না থাকলে, দাঁড়ালে মাথা ঘুরলে, আট ঘণ্টা প্রস্রাব না হলে সঙ্গে সঙ্গে ফোন",
+   "limits": "গল্পে সময়ের হিসাব না দিয়ে \"আজই\" বলা হয়েছে, যাতে কেউ ২৪ ঘণ্টা না গোনেন"
+  },
+  {
+   "id": "nhs-baby-moves",
+   "org": "NHS",
+   "title": "Your baby's movements",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+   "reviewed": "2024-07-08",
+   "supports": "নড়াচড়া ১৬ থেকে ২৪ সপ্তাহে টের পাওয়া শুরু হয়; কমলে, থামলে বা ধরন বদলালে সঙ্গে সঙ্গে যোগাযোগ, পরের দিনের অপেক্ষা নয়",
+   "limits": "২৪ সপ্তাহের আগে না টের পাওয়ার কথা আলাদা; গল্পে তা বলা হয়নি"
+  },
+  {
+   "id": "leeds-fetal-heart",
+   "org": "Leeds Teaching Hospitals NHS Trust",
+   "title": "Listening to your baby's heart rate",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.leedsth.nhs.uk/patients/resources/listening-to-your-babys-heart-rate/",
+   "supports": "বাচ্চার হৃদস্পন্দন সাধারণত মিনিটে ১১০ থেকে ১৬০; মায়ের নাড়ি আলাদা করে দেখা হয়",
+   "limits": "একটি হাসপাতালের পাতা; গল্পের আলো বাচ্চার আসল স্পন্দন মাপে না"
+  },
+  {
+   "id": "oregon-pregnancy",
+   "org": "Oregon State University",
+   "title": "Anatomy & Physiology 2e, 28.4 Maternal Changes During Pregnancy, Labor, and Birth",
+   "year": "2019",
+   "kind": "textbook",
+   "url": "https://open.oregonstate.education/anatomy2e/chapter/maternal-changes-pregnancy-labor-birth/",
+   "supports": "গর্ভফুল থেকে ইস্ট্রোজেন, প্রোজেস্টেরন ও hCG; পিটুইটারি গ্রন্থি বড় হয় ও হরমোন বাড়ায়; রক্তের পরিমাণ প্রায় ৩০% বাড়ে, নাড়ি কিছুটা বাড়ে",
+   "limits": "শুরুর দিকে প্রোজেস্টেরন ডিম্বাশয় থেকেও আসে, গল্পে তা বলা হয়নি; মন বা ঘুম নিয়ে কিছু লেখা নেই"
+  },
+  {
+   "id": "nhsinform-weeks",
+   "org": "NHS inform (Scotland)",
+   "title": "How your baby develops week to week",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/your-baby-s-development/how-your-baby-develops-week-to-week/",
+   "supports": "২৩ থেকে ২৪ সপ্তাহে বাচ্চা মায়ের পেট ও বুকের শব্দ শুনতে পায়",
+   "limits": "সময়টা গড়; একেক বাচ্চার একেক রকম"
+  },
+  {
+   "id": "who-maternal-mind",
+   "org": "World Health Organization",
+   "title": "Maternal mental health",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health",
+   "supports": "উন্নয়নশীল দেশে গর্ভবতীদের প্রায় ১৫.৬% মানসিক কষ্টে ভোগেন; পাশে মানুষ না থাকা, অভাব ও নির্যাতনে ঝুঁকি বাড়ে; চিকিৎসা আছে; চিকিৎসা না হলে আত্মহত্যার ঝুঁকিও থাকে",
+   "limits": "বাংলাদেশের আলাদা হিসাব নয়; সংখ্যাটা গল্পে বলা হয়নি"
+  },
+  {
+   "id": "mind-perinatal",
+   "org": "Mind",
+   "title": "Causes of perinatal mental health problems",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/postnatal-depression-and-perinatal-mental-health/causes/",
+   "supports": "গর্ভাবস্থা ও প্রসবের পরের মনের কষ্টে সাধারণত কয়েকটা কারণ একসঙ্গে থাকে; শুধু হরমোন কারণ হওয়ার সম্ভাবনা কম",
+   "limits": "যুক্তরাজ্যের দাতব্য সংস্থার পাতা"
+  },
+  {
+   "id": "nasreen-2011",
+   "org": "Nasreen HE, Kabir ZN, Forsell Y, Edhborg M. BMC Women's Health 2011;11:22",
+   "title": "Prevalence and associated factors of depressive and anxiety symptoms during pregnancy: a population based study in rural Bangladesh",
+   "year": "2011",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3117808/",
+   "supports": "ময়মনসিংহের গ্রামে ৭২০ জন গর্ভবতী: ১৮.৩% জনের বিষণ্নতার, ২৯.৪% জনের উদ্বেগের লক্ষণ; স্বামী বা শাশুড়ি কাজে সাহায্য করলে উদ্বেগ কম দেখা গেছে",
+   "limits": "লক্ষণের প্রশ্নপত্র, রোগ নির্ণয় নয়; সম্পর্ক দেখা গেছে, কারণ প্রমাণ হয়নি; পুরোনো তথ্য"
+  },
+  {
+   "id": "nasa-eclipse",
+   "org": "NASA Goddard Space Flight Center",
+   "title": "Total Solar Eclipse 2017: Eclipse Misconceptions",
+   "year": "2017",
+   "kind": "official",
+   "url": "https://science.gsfc.nasa.gov/attic/eclipse2017.gsfc.nasa.gov/eclipse-misconceptions.html",
+   "supports": "গ্রহণে গর্ভের বাচ্চার ক্ষতির কোনো প্রমাণ নেই, কথাটা ভুল ধারণা; আংশিক গ্রহণে খালি চোখে তাকালে চোখের ক্ষতি হয়",
+   "limits": "বিজ্ঞানের পাতা, চিকিৎসার নির্দেশিকা নয়"
+  },
+  {
+   "id": "rangdin-food",
+   "org": "Harding KL, Matias SL, Mridha MK, et al. Public Health Nutrition 2017;20(11):1928-1940",
+   "title": "Eating down or simply eating less? The diet and health implications of these practices during pregnancy and postpartum in rural Bangladesh",
+   "year": "2017",
+   "kind": "study",
+   "url": "https://www.cambridge.org/core/product/2566DFB24271C0773044A529C5DD31F8/core-reader",
+   "supports": "বাচ্চা বড় হওয়ার ভয়ে কম খাওয়ার কথা গ্রামের কেউ কেউ বলেন, তবে খুব কম (৪% এর নিচে)",
+   "limits": "তাই গল্পে \"কেউ বলেন\", \"সবাই\" নয়; বেশির ভাগ উত্তরদাতা বলেছেন গর্ভাবস্থায় বেশি খাওয়া উচিত"
+  },
+  {
+   "id": "who-preg-food",
+   "org": "World Health Organization (eLENA)",
+   "title": "Nutrition counselling during pregnancy",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.who.int/tools/elena/interventions/nutrition-counselling-pregnancy",
+   "supports": "গর্ভাবস্থায় যথেষ্ট শক্তি ও আমিষ দরকার; যেখানে অপুষ্টি বেশি, সেখানে রোজকার খাবার বাড়ালে কম ওজনের বাচ্চার ঝুঁকি কমে",
+   "limits": "ডায়াবেটিস বা অন্য অসুখে খাবারের কথা ডাক্তার ঠিক করবেন"
+  },
+  {
+   "id": "thetech-sex",
+   "org": "The Tech Interactive, Ask a Geneticist",
+   "title": "Which parent decides whether a baby will be a boy or a girl?",
+   "year": "2012",
+   "kind": "review",
+   "url": "https://www.thetech.org/ask-a-geneticist/which-parent-decides-whether-baby-will-be-boy-or-girl",
+   "supports": "ছেলে না মেয়ে, মা বা বাবা কেউ ঠিক করতে পারেন না; ব্যাপারটা দৈবের",
+   "limits": "জাদুঘরের প্রশ্নোত্তর পাতা"
+  },
+  {
+   "id": "who-anc-2016",
+   "org": "World Health Organization",
+   "title": "New guidelines on antenatal care for a positive pregnancy experience",
+   "year": "2016",
+   "kind": "guideline",
+   "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
+   "supports": "গর্ভাবস্থায় আটবার স্বাস্থ্যসেবার সঙ্গে দেখা, প্রথমটা ১২ সপ্তাহের মধ্যে; খাবার, শরীর ও মন নিয়ে কথা",
+   "limits": "বাংলাদেশের পাতায় কমপক্ষে চারবার; গল্পে দেশেরটা বলা হয়েছে"
+  },
+  {
+   "id": "who-birth-plan",
+   "org": "World Health Organization",
+   "title": "Making plans for childbirth when pregnant",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/making-plans-for-childbirth-when-pregnant",
+   "supports": "আগে ঠিক রাখা: কোথায় প্রসব, কীভাবে যাওয়া, খরচ, কে পাশে থাকবে, স্বাস্থ্যকর্মীর নাম ও নম্বর, বাচ্চাকে মোছা ও জড়ানোর পরিষ্কার কাপড়",
+   "limits": "সব দেশের জন্য এক তালিকা"
+  },
+  {
+   "id": "who-companion",
+   "org": "World Health Organization",
+   "title": "Companion of choice during labour and childbirth for improved quality of care",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.who.int/publications/i/item/WHO-SRH-20.13",
+   "supports": "প্রসবের সময় মায়ের পছন্দের একজন মানুষ পাশে থাকার পরামর্শ",
+   "limits": "সব হাসপাতালে নিয়ম এক নয়, আগে জেনে নিতে হবে"
+  },
+  {
+   "id": "dghs-danger",
+   "org": "স্বাস্থ্য অধিদপ্তর, National Newborn Health Program",
+   "title": "গর্ভকালীন সেবা ও বিপদচিহ্ন",
+   "year": "2020",
+   "kind": "official",
+   "url": "https://nnhp.dghs.gov.bd/?page_id=49766",
+   "supports": "রক্তপাত, শরীর ফোলা, তীব্র মাথাব্যথা, ঝাপসা দেখা, তিন দিনের বেশি জ্বর, দীর্ঘ প্রসব, খিঁচুনি; কমপক্ষে চারবার চেকআপ; বিপদে দ্রুত গাড়ির ব্যবস্থা করে কাছের কেন্দ্রে",
+   "limits": "পাতাটা http ঠিকানায় পড়া হয়েছে; গল্পে জ্বরের দিন গোনা হয়নি; প্রসূতি চিকিৎসক মেলাবেন"
+  },
+  {
+   "id": "cdc-maternal",
+   "org": "Centers for Disease Control and Prevention (USA)",
+   "title": "Urgent maternal warning signs",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+   "reviewed": "2024-05-15",
+   "supports": "গর্ভাবস্থায় ও পরের এক বছর জরুরি লক্ষণ: না থামা মাথাব্যথা, দেখায় বদল, জ্বর, মুখ বা হাত খুব ফোলা, শ্বাসকষ্ট, বুকে ব্যথা, তীব্র পেটব্যথা, রক্ত বা পানি যাওয়া, নড়াচড়া কমা, নিজেকে আঘাতের চিন্তা",
+   "limits": "যুক্তরাষ্ট্রের তালিকা; সরকারি তালিকার সঙ্গে চিকিৎসক মেলাবেন"
   }
  ]
 }

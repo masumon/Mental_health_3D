@@ -13,6 +13,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Salma's room (`control-at-home`), also a women's support organisation and a lawyer | 0.1.1 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tuli's stairs (`nightmares`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Jamila's yard, Imran's room (`low-mood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Nazma's room (`pregnancy`), also an obstetrician for the danger signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Where does it hurt | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

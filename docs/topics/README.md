@@ -16,7 +16,7 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T09](T09.md) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | 3 | done |
 | [T05](T05.md) | বিয়ের আগে | 3 | done |
 | [T06](T06.md) | বিয়ের পরের প্রথম বছর | 3 | being built now, on a story/ branch, by story builder 3 |
-| [T07](T07.md) | গর্ভাবস্থা | 3 | being built now, on a story/ branch, by story builder 4 |
+| [T07](T07.md) | গর্ভাবস্থা | 3 | done |
 | [T08](T08.md) | সন্তান জন্মের পর | 3 | being built now, on a story/ branch, by story builder 1 |
 | [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | being built now, on a story/ branch, by story builder 2 |
 | [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | being built now, on a story/ branch, by story builder 4 |

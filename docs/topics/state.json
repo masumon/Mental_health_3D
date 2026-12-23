@@ -7,7 +7,7 @@
   "T04": {"state": "done", "in_app": ["low-mood"]},
   "T05": {"state": "done", "in_app": ["before-marriage"]},
   "T06": {"state": "building", "branch": "a story/ branch, by story builder 3"},
-  "T07": {"state": "building", "branch": "a story/ branch, by story builder 4"},
+  "T07": { "state": "done", "in_app": ["pregnancy"] },
   "T08": {"state": "building", "branch": "a story/ branch, by story builder 1"},
   "T09": {"state": "done", "in_app": ["control-at-home"]},
   "T10": {"state": "building", "branch": "a story/ branch, by story builder 2"},
