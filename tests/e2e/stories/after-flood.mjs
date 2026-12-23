@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, btn, engine, until, step, clean, ready }) => {
+export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) => {
   // Sufia's yard: the five things for the bag can be reached by touch, and the yard grows quiet.
   const p = await lesson({ id: 'after-flood', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

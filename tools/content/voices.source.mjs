@@ -174,7 +174,7 @@ export default {
     },
     {
       id: 'vo-steps', title: 'ঝাঁপ আবার খোলে', beat: 'steps', lens: 'outside', setting: 'rural',
-      state: start('dokan', 'shop', { away: ['near'], stretch: 1, mood: 0.15 }),
+      state: start('meramat', 'shop', { away: ['near'], stretch: 1, mood: 0.15 }),
       segments: [
         { text: 'কয়েক সপ্তাহ পরে। দোকানের ঝাঁপ আবার খোলা।', ev: [], cue: { ease: 4 } },
         { text: 'কাজ, ঘুম, ওষুধ, মানুষ। কোনোটা একা সব করে না।', ev: ['who-schizophrenia', 'nhs-psychosis'], cue: { view: 'table' } },
@@ -198,7 +198,7 @@ export default {
     },
     {
       id: 'vo-close', title: 'আজ দিনটা ভালো', beat: 'hope', lens: 'inside', setting: 'rural',
-      state: start('dokan', 'ear', { away: ['near'], stretch: 0, glow: ['whisper'] }),
+      state: start('meramat', 'ear', { away: ['near'], stretch: 0, glow: ['whisper'] }),
       segments: [
         { text: 'কোনো কোনো দিন ফিসফিসটা এখনো আসে।', ev: ['nimh-psychosis', 'who-schizophrenia'], cue: { ease: 4 } },
         { text: 'কামাল ভাই, ফোনটা একটু দেখবেন?', ev: [], ...friend, cue: { view: 'across', stage: { glow: [] } } },

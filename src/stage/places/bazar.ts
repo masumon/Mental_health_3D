@@ -222,7 +222,7 @@ const make = (open: boolean): PlaceMaker => ({ high, u }) => {
   };
 };
 export const bazar = make(false);
-export const dokan = make(true);
+export const meramat = make(true);
 
 /** A soft ring: how a sound looks on its way. */
 function ringDot() {

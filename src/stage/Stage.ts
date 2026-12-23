@@ -20,7 +20,21 @@ export const STAGE_SCALE = 1.066;
 /** Marks that sit on the shell of a room and move with it. */
 const WALLS = new Set(['door', 'window', 'fan']);
 /** Things that show it themselves when they are named: water boils over, a leaf falls. */
-const OWN = new Set(['pot', 'leaf', 'weight', 'mind', 'body', 'curtain', 'belly', 'bird', 'cloud', 'ember', 'bell', 'sounds', 'whisper']);
+const OWN = new Set([
+  'pot',
+  'leaf',
+  'weight',
+  'mind',
+  'body',
+  'curtain',
+  'belly',
+  'bird',
+  'cloud',
+  'ember',
+  'bell',
+  'sounds',
+  'whisper',
+]);
 /** Turns a standing body onto its back, head away from the front. */
 export const LAID = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const damp = THREE.MathUtils.damp;
