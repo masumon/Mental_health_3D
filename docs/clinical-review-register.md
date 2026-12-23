@@ -57,6 +57,8 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | One study of imams in Bangladesh | "prayer and treatment together" is given as advice, not as a finding | the study does not test it |
 | NICE counts worry from six months on | "month after month, nearly every day" | nobody should count days before asking for help |
 | The field at tiffin (`epilepsy`), also a neurologist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Two chairs, 18+ (`marriage-health`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Wheel of four rooms, 18+ (`shame-cycle`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

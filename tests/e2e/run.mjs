@@ -29,7 +29,7 @@ async function open(hash, { settings = LITE, device = PHONE, context = {}, init,
   return page;
 }
 const START = /শুরু করি|এখান থেকে দেখি/;
-const lesson = async (o = {}) => { const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o); await p.getByRole('button', { name: START }).click(); return p; };
+const lesson = async (o = {}) => { const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o); if (o.adult) await btn(p, '১৮ বা তার বেশি').click(); await p.getByRole('button', { name: START }).click(); return p; };
 const more = async (p) => { await btn(p, 'আরও').click(); return p.locator('dialog'); };
 const shut = (p) => p.keyboard.press('Escape');
 const at = (p) => p.locator('main.lesson').evaluate((m) => ({ scene: m.dataset.scene, segment: m.dataset.segment, status: m.dataset.status }));
