@@ -93,6 +93,8 @@ import { pukur } from './pukur';
 import { khela, kotha } from './kotha';
 import { sebaghor, sebaraat } from './sebaghor';
 import { ward } from './ward';
+import { dorji, dorjiraat } from './dorji';
+import { dialysis } from './dialysis';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -188,4 +190,7 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   duighor,
   moshari,
   dupur,
+  dorji,
+  dorjiraat,
+  dialysis,
 };

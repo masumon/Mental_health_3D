@@ -6356,6 +6356,204 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10921535/",
    "supports": "জুন থেকে আগস্ট ২০২১, চার হাসপাতালে ২,৭০৫ জন উত্তর দেন; জায়গা ভেদে প্রায় ৫২ থেকে ৬৮ শতাংশের দুশ্চিন্তার লক্ষণ, ৩৯ থেকে ৫৪ শতাংশের বিষণ্নতার লক্ষণ",
    "limits": "এক সময়ের অনলাইন জরিপ, ইংরেজি প্রশ্ন; মহামারির আগের হিসাব নেই; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "nice-cg91-public",
+   "org": "NICE",
+   "title": "Depression in adults with a chronic physical health problem: information for the public",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/cg91/ifp/chapter/Depression-and-long-term-physical-health-problems",
+   "supports": "লম্বা শরীরের অসুখ থেকে বিষণ্নতা হতে পারে; বিষণ্নতা শরীরের অসুখকেও খারাপ করতে বা সারতে দেরি করাতে পারে; বিষণ্নতার চিকিৎসায় শরীরের অসুখেরও উপকার হতে পারে",
+   "limits": "যুক্তরাজ্যের; পাতায় তারিখ দেখা যায়নি"
+  },
+  {
+   "id": "nhs-amputation",
+   "org": "NHS",
+   "title": "Amputation",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/tests-and-treatments/amputation/",
+   "reviewed": "2023-02-17",
+   "supports": "শোক ও নেতিবাচক ভাবনা অনেকের হয়; না থাকা অঙ্গের অনুভূতি কল্পনা নয়, ব্যথাও সত্যি, চিকিৎসা আছে",
+   "limits": "যুক্তরাজ্যের সেবা; ব্যথার চিকিৎসা ডাক্তার ঠিক করবেন"
+  },
+  {
+   "id": "glos-limb-loss",
+   "org": "Gloucestershire Hospitals NHS Foundation Trust",
+   "title": "Emotional support following limb amputation",
+   "year": "2024",
+   "kind": "institution",
+   "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/emotional-support-following-limb-amputation/",
+   "supports": "শোক, রাগ, ভয়, শরীর নিয়ে অস্বস্তি একসঙ্গে, মাস বা বছর পরেও আসতে পারে; নিজে কী পারেন আর অন্যরা কী করবে তা পরিষ্কার করা; একই অভিজ্ঞতার মানুষের সঙ্গে কথা; কখন ডাক্তার",
+   "limits": "এক হাসপাতালের পাতা, যুক্তরাজ্যের"
+  },
+  {
+   "id": "nih-phantom",
+   "org": "National Institutes of Health, US",
+   "title": "Phantom limb study rewires our understanding of the brain",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://www.nih.gov/news-events/news-releases/phantom-limb-study-rewires-our-understanding-brain",
+   "supports": "হাত কাটার আগে ও পরে তিনজনের মস্তিষ্ক দেখা হয়; হারানো হাতের মানচিত্র প্রায় একই ছিল",
+   "limits": "তিনজন, হাত; পায়ের বেলায় দেখা হয়নি; গবেষণার খবর, মূল প্রবন্ধ নয়"
+  },
+  {
+   "id": "cam-phantom",
+   "org": "University of Cambridge",
+   "title": "Gone but not forgotten: brain's map of the body remains unchanged after amputation",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://www.cam.ac.uk/research/news/gone-but-not-forgotten-brains-map-of-the-body-remains-unchanged-after-amputation",
+   "supports": "অঙ্গ হারানো বেশির ভাগ মানুষ না থাকা অঙ্গে অনুভূতি পান, চুলকানি বা ব্যথাও; কাটা স্নায়ু থেকে এলোমেলো সংকেত যাওয়া ব্যথার একটা ব্যাখ্যা",
+   "limits": "হাত নিয়ে গবেষণার খবর; ব্যথার কারণ নিয়ে গবেষকদের ব্যাখ্যা, শেষ কথা নয়"
+  },
+  {
+   "id": "niddk-foot",
+   "org": "NIDDK, US",
+   "title": "Diabetes & Foot Problems",
+   "year": "2017",
+   "kind": "guideline",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+   "reviewed": "2017-01",
+   "supports": "স্নায়ুর ক্ষতিতে পায়ের বোধ কমে, ছোট ঘা টের না পাওয়া; রক্ত চলাচল কমলে ঘা সারতে দেরি; সংক্রমণ থেকে কখনো পা কাটতে হয়; কোন চিহ্নে ডাক্তার",
+   "limits": "২০১৭ সালে শেষ দেখা"
+  },
+  {
+   "id": "rcpsych-physical",
+   "org": "Royal College of Psychiatrists",
+   "title": "Physical illness and mental health",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/physical-illness-and-mental-health",
+   "reviewed": "2023-02",
+   "supports": "লম্বা অসুখে বিষণ্নতার সম্ভাবনা বাড়ে, সবার হয় না; কাছের মানুষকে কষ্ট না দিতে লুকানো ও একা হয়ে যাওয়া; তারিখ বাদ পড়া; ক্লান্তি, ঘুম ও রুচি দুই কারণেই বদলায়; ডাক্তারকে দুটোই বলা; শোনা, জোর না করা; নিজে থেকে ওষুধ না বদলানো",
+   "limits": "যুক্তরাজ্যের"
+  },
+  {
+   "id": "nhs-health-issues",
+   "org": "NHS Every Mind Matters",
+   "title": "Coping with health issues",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/lifes-challenges/health-issues/",
+   "reviewed": "2026-11-24",
+   "supports": "অসুখে মন খারাপ, রাগ, শোক, একাকিত্ব স্বাভাবিক; সাহায্য চাওয়া, নিয়ম, নিজের গতিতে চলা, ছোট অর্জন",
+   "limits": "যুক্তরাজ্যের; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "bmc-bd-diabetes-2023",
+   "org": "BMC Psychiatry",
+   "title": "Depression among people with diabetes in Bangladesh: survey in four districts and pooled analysis",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10214671/",
+   "supports": "২০২২ সালে চার জেলার ৩৯০ জন ডায়াবেটিস রোগীর ২৫.৯ শতাংশের মধ্যে বিষণ্নতার লক্ষণ",
+   "limits": "দুই প্রশ্নের বাছাই, রোগ নির্ণয় নয়; দৈবভাবে বাছা নমুনা নয়; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "duk-burnout",
+   "org": "Diabetes UK",
+   "title": "Diabetes burnout",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.diabetes.org.uk/living-with-diabetes/emotional-wellbeing/diabetes-burnout",
+   "supports": "রোজকার নিয়মে হাঁপিয়ে ওঠা, যত্ন ও পরীক্ষা ছেড়ে দেওয়া; বিষণ্নতার সঙ্গে এক নয়",
+   "limits": "যুক্তরাজ্যের; পাতায় তারিখ নেই"
+  },
+  {
+   "id": "duk-foot-urgent",
+   "org": "Diabetes UK",
+   "title": "Serious foot problems",
+   "year": "2024",
+   "kind": "institution",
+   "url": "https://diabetes.org.uk/guide-to-diabetes/complications/feet/serious-foot-problem",
+   "reviewed": "2024-12-24",
+   "supports": "পায়ের রং বা গড়ন বদল, ফোলা, গরম, নতুন ঘা, দুর্গন্ধ বা নতুন ব্যথায় ২৪ ঘণ্টার মধ্যে দেখানো",
+   "limits": "যুক্তরাজ্যের পায়ের দলের কথা বলা; বাংলাদেশে কাছের ডাক্তার বা হাসপাতাল"
+  },
+  {
+   "id": "saba-bd-2024",
+   "org": "Acta Psychologica",
+   "title": "Disability and mental health in Bangladesh: interviews in Dhaka, Chattogram and Sylhet",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://ueaeprints.uea.ac.uk/98069/1/Saba_etal_2024_ActaPsychologica.pdf",
+   "supports": "৫৫ জনের কথা: শরীরের আড়ালে মন বাদ পড়ে; কলঙ্ক, চুপ করে সওয়া; যাতায়াত ও জায়গা চলাচলের উপযোগী নয়; খরচ",
+   "limits": "সাক্ষাৎকারের গবেষণা, সারা দেশের হিসাব নয়; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "cdc-disability",
+   "org": "Centers for Disease Control and Prevention, US",
+   "title": "Communicating With and About People with Disabilities",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/disability-and-health/articles-documents/communicating-with-and-about-people-with-disabilities.html",
+   "reviewed": "2025-04-11",
+   "supports": "আগে মানুষ, পরে প্রতিবন্ধিতা; শুধু প্রতিবন্ধিতার জন্য কাউকে অনুপ্রেরণা হিসেবে না দেখানো",
+   "limits": "যুক্তরাষ্ট্রের; বাংলা শব্দ আলাদা করে দেখা দরকার"
+  },
+  {
+   "id": "ny-disability",
+   "org": "New York State, Office of the Chief Disability Officer",
+   "title": "Disability Etiquette",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.ny.gov/office-chief-disability-officer/disability-etiquette",
+   "supports": "সঙ্গীর সঙ্গে নয়, মানুষটার সঙ্গেই কথা; সাহায্যের আগে জিজ্ঞেস, তারপর তাঁর কথামতো; ক্রাচ বা চেয়ার না ধরা",
+   "limits": "যুক্তরাষ্ট্রের; পাতায় তারিখ নেই"
+  },
+  {
+   "id": "crpd-bgd-2020",
+   "org": "United Nations, CRPD Committee",
+   "title": "Replies of Bangladesh to the list of issues (CRPD/C/BGD/RQ/1)",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://digitallibrary.un.org/record/3903918/files/CRPD_C_BGD_RQ_1-EN.pdf",
+   "supports": "প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্র: ৬৪ জেলা ও ৩৯ উপজেলায় ১০৩টি; বিনা খরচে থেরাপি, কাউন্সেলিং ও সহায়ক উপকরণ",
+   "limits": "সরকারের নিজের হিসাব, ২০২০ সালের; এখন কী পাওয়া যায় আবার দেখা দরকার"
+  },
+  {
+   "id": "bd-disability-act",
+   "org": "Government of Bangladesh",
+   "title": "Rights and Protection of Persons with Disabilities Act, 2013 (English)",
+   "year": "2013",
+   "kind": "guideline",
+   "url": "https://social.desa.un.org/sites/default/files/migrated/15/2019/11/Bangladesh_Rights-and-Protection-of-Persons-with-Disabilities-Act-2013.pdf",
+   "supports": "ধারা ১৬: কাজে থাকা অবস্থায় প্রতিবন্ধিতা হলে কাজে থাকা বা পুনর্বাসন; ধারা ৩১: নিবন্ধন ও পরিচয়পত্র; ধারা ৩২: গণপরিবহনে ৫ শতাংশ আসন; ধারা ৩৫ ও ৩৬: কাজে বঞ্চিত না করা, বৈষম্য নয়",
+   "limits": "ইংরেজি অনুবাদ; মাঠে কতটা মানা হয় তা এতে নেই; একজন আইনজীবী দেখবেন"
+  },
+  {
+   "id": "nhs-dialysis",
+   "org": "NHS",
+   "title": "Dialysis: what happens",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/dialysis/what-happens/",
+   "reviewed": "2025-09-10",
+   "supports": "সাধারণত সপ্তাহে তিনবার, প্রতিবার প্রায় চার ঘণ্টা; ক্লান্তি, মাথা ঘোরা, টান ধরা হতে পারে",
+   "limits": "যুক্তরাজ্যের; বাংলাদেশে খরচের জন্য কারও সপ্তাহে কমবার হতে পারে, তা এই পাতায় নেই"
+  },
+  {
+   "id": "kcuk-haemodialysis",
+   "org": "Kidney Care UK",
+   "title": "Your health and wellbeing on haemodialysis",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://kidneycareuk.org/kidney-disease-information/treatments/haemodialysis/patient-info-your-health-and-wellbeing-on-haemodialysis/",
+   "reviewed": "2026-06-10",
+   "supports": "রাগ, দুঃখ, আশা হারানো হতে পারে; পানি মেপে খাওয়া; কিডনির দলকে মনের কথা বলা, একই অভিজ্ঞতার মানুষ",
+   "limits": "যুক্তরাজ্যের সেবা"
+  },
+  {
+   "id": "jones-youth-2017",
+   "org": "Academic Pediatrics (RAND)",
+   "title": "Chronic physical conditions and emotional symptoms in youth: longitudinal community sample",
+   "year": "2017",
+   "kind": "study",
+   "url": "https://www.rand.org/pubs/external_publications/EP67104.html",
+   "supports": "৫,১৪৭ জন কিশোর-কিশোরী: লম্বা শরীরের অসুখ থাকলে মন খারাপ ও দুশ্চিন্তার লক্ষণ একটু বেশি",
+   "limits": "যুক্তরাষ্ট্রের; পার্থক্য ছোট; কারণ প্রমাণ করে না; সারাংশ পড়া হয়েছে; শিরোনাম সংক্ষেপে লেখা"
   }
  ]
 }
