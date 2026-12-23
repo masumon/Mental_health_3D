@@ -83,6 +83,8 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `jinn-or-fit` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
 | `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
+| `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
+| `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
