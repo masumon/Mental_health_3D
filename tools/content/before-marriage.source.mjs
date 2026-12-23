@@ -12,17 +12,19 @@ const mirror = { away: ['aunt', 'girl', 'mate'], stretch: 1, poses: { hero: 'wip
 const chair = { away: ['aunt', 'girl', 'dress', 'glass'], stretch: 1, poses: { hero: 'wipe', near: 'sit', mate: 'wipe' } };
 const guests = { away: ['near', 'girl', 'mate'], stretch: 1, poses: { hero: 'wipe', aunt: 'wonder' } };
 const together = { away: ['aunt', 'girl', 'dress', 'glass'], stretch: 0.6, mood: 0, poses: { hero: 'toRight', near: 'holdLeft', mate: 'sit' } };
+/** The wedding tent of another evening. Masud holds the plate; Ruma comes to stand beside him later. */
+const asked = { away: ['near'], glow: ['nuri'], poses: { hero: 'heed' } };
 const porch = { away: ['aunt', 'near', 'dress', 'glass'], stretch: 0.6, poses: { hero: 'sit', girl: 'lost' } };
 
 export default {
   schemaVersion: '1.1.0',
   id: 'before-marriage',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'বিয়ের আগে',
   subtitle: 'তানিয়া, আরিফ আর মাঝখানের দেয়াল',
   audience: 'যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন',
   ages: ['teen', 'adult'],
-  contentNote: 'বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। তানিয়া ও আরিফ বানানো চরিত্র।',
+  contentNote: 'বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। বিয়ে হয়নি বলে খোঁটা শোনার দৃশ্যও আছে। তানিয়া, আরিফ, মাসুদ ও রুমা বানানো চরিত্র।',
   objectives: ['বিয়ের কথা উঠলে শরীরে কী হয়', 'আগে কোন পাঁচটা কথা বলা যায়', 'কখন, কাকে জানাবেন'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। কাকে বা কখন বিয়ে করবেন, তা এই app বলে না। আইনের কথাগুলো একজন আইনজীবী এখনো মেলাননি।',
   scenes: [
@@ -99,6 +101,32 @@ export default {
         { text: 'তার জন্য দরকার চিকিৎসা। বিয়ে সেটার বদলে নয়।', ev: ['who-anxiety', 'sharma-2013'], cue: { view: 'green', stage: { mood: 0 } } },
         { text: 'মনের অসুখ নিয়েও বহু মানুষ সংসার করেন।', ev: ['sharma-2015'], cue: { ...back('both', { ...chair, mood: 0 }) } },
       ],
+    },
+    {
+      id: 'bm-asked', title: 'তোরটা কবে?', beat: 'companion', lens: 'outside', setting: 'any',
+      state: start('biye', 'wide', { ...asked, stretch: 0 }),
+      segments: [
+        { text: 'আরেক বিয়েবাড়ি। আরিফের চাচাতো ভাই মাসুদ এখনো বিয়ে করেনি।', ev: [] },
+        { text: 'কী রে, তোরটা কবে?', ev: [], voice: 'other', who: 'by', cue: { view: 'aunt', ease: 4, stage: { stretch: 0.15 } } },
+        { text: 'চাকরি তো আছে। সমস্যাটা কী?', ev: [], voice: 'other', who: 'two', cue: { view: 'two', ease: 4, stage: { stretch: 0.3 } } },
+        { text: 'প্রতিটা প্রশ্নে থালায় একটা করে পাথর।', ev: [], cue: { view: 'nuri', ease: 5, stage: { stretch: 0.6 } } },
+        { text: 'যে বলে, সে একবার বলে। যে শোনে, সে সারা সন্ধ্যা শোনে।', ev: [], cue: { view: 'nuri', stage: { stretch: 1 } } },
+        { text: 'মাসুদ হাসে। কিন্তু পেট মোচড়ায়, খাবার আর নামে না।', ev: ['nhs-stress', 'apa-stress'], cue: { view: 'face', ease: 4, physiology: rising, stage: { mood: 0.2, thoughts: ['আমার কী দোষ?'] } } },
+        { text: 'ছেলে বলে কেউ ভাবে না, তারও লাগে।', ev: [], cue: { view: 'front', stage: { thoughts: [] } } },
+        { text: 'আমাকেও আজ সবাই এই একটা কথাই জিজ্ঞেস করেছে।', ev: [], voice: 'other', who: 'near', cue: { view: 'pair', ease: 5, stage: { away: [], poses: { hero: 'heed', near: 'hearLeft' } } } },
+        { text: 'বিয়ে না হওয়া কোনো দোষ নয়, কোনো অসুখও নয়।', ev: [], cue: { view: 'pair', stage: { mood: 0.05 } } },
+        { text: 'সময় হলে জানাব, খালা। মিষ্টিটা দারুণ হয়েছে।', ev: [], voice: 'other', who: 'hero', cue: { view: 'wide', ease: 5, stage: { stretch: 0.6, mood: 0 } } },
+      ],
+      interaction: {
+        type: 'say', prompt: 'মাসুদ আর রুমার পাশে দাঁড়িয়ে আপনি কী বলবেন?',
+        cue: { view: 'pair', stage: { ...asked, away: [], stretch: 0.6, thoughts: [], poses: { hero: 'heed', near: 'hearLeft' } } },
+        options: [
+          { text: 'আর দেরি করলে কেউ পাবি না।', fits: false, cue: { view: 'nuri', stage: { stretch: 1, mood: 0.2 } }, reply: 'আরও পাথর পড়ে। কথাটা তারা আগেই অনেকবার শুনেছে।', evidence: ['nhs-helping-others'] },
+          { text: 'কাজ কেমন চলছে? অনেক দিন গল্প হয় না।', fits: true, cue: { view: 'nuri', stage: { stretch: 0.15, mood: 0 } }, reply: 'পাথর নামতে থাকে। বিয়ের খবর নয়, মানুষটার খবর নেওয়া হলো।', evidence: ['nhs-helping-others'] },
+          { text: 'আমি তো ভালোর জন্যই বলি।', fits: false, cue: { view: 'face', stage: { stretch: 0.85, mood: 0.2 } }, reply: 'মায়া থেকে বলা কথাও বারবার শুনলে ভারী হয়।', evidence: ['nhs-helping-others'] },
+          { text: 'খালা, আগে ওদের একটু খেতে দিন।', fits: true, cue: { view: 'pair', stage: { stretch: 0, mood: 0 } }, reply: 'পাশে দাঁড়াতে এতটুকুই লাগে।', evidence: ['nhs-helping-others'] },
+        ],
+      },
     },
     {
       id: 'bm-talk', title: 'দেয়ালে একটা জানালা', beat: 'steps', lens: 'inside', setting: 'rural',
@@ -178,7 +206,7 @@ export default {
       ],
     },
   ],
-  casting: { chamber: { hero: 'tania', near: 'jamila' } },
+  casting: { chamber: { hero: 'tania', near: 'jamila' }, biye: { hero: 'masud', near: 'ruma' } },
   keyTerms: [
     { term: 'সম্মতি', en: 'Consent', meaning: 'ভয় বা চাপ ছাড়া নিজের ইচ্ছায় হ্যাঁ বলা।', evidence: ['gov-forced-marriage'] },
     { term: 'যৌতুক', en: 'Dowry', meaning: 'বিয়ের শর্ত হিসেবে চাওয়া বা দেওয়া টাকা বা জিনিস। আইনে দেনমোহর যৌতুক নয়।', evidence: ['bd-dowry-2018'] },
@@ -189,6 +217,7 @@ export default {
   ],
   summary: [
     { text: 'দুই ঘরে একই ভেজা হাত।', still: 'bm-onset-4' },
+    { text: 'একই প্রশ্ন, থালা ভরা পাথর।', still: 'bm-asked-5' },
     { text: 'আগে পাঁচটা কথা।', still: 'bm-talk-3' },
     { text: 'সময় চাওয়া যায়, না-ও বলা যায়।', still: 'bm-mind-3' },
     { text: 'জোর করলে ১০৯, বিপদে ৯৯৯।', still: 'bm-help-5' },
@@ -197,11 +226,12 @@ export default {
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
     'দুই পরিবারের কাউকে খারাপ মানুষ করে দেখানো হয়নি। দেখতে আসার রীতি বা ধর্ম নিয়ে কোনো ঠাট্টা নেই।',
+    'বিয়ে না হওয়া নিয়ে খোঁটার দৃশ্যে (bm-asked) কোনো সংখ্যা নেই, কারণ বাংলাদেশের ভালো কোনো গবেষণা পাওয়া যায়নি। কথাগুলো অনুভূতি হিসেবে লেখা।',
     'কিশোরী চরিত্রটি শুধু বারান্দায় দাঁড়িয়ে দেখে। তার বিয়ের কোনো প্রস্তুতি দেখানো বা শেখানো হয়নি।',
     'যৌতুক ও বাল্যবিবাহের আইনের দুটি কথা আইনের পাতা পড়ে লেখা, আইনজীবী দেখেননি। বিশেষ বিধানের কথাটা আগে দেখবেন।',
     'মনের অসুখের কথা অন্য পরিবারকে কীভাবে, কতটা বলা হবে, তা বিশেষজ্ঞ আগে দেখবেন। গবেষণাগুলো ভারতের।',
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }],
 };
