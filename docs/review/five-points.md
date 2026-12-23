@@ -1,29 +1,41 @@
 # Do the stories keep the five promises?
 
-Checked line by line on 23 December 2026 by an AI agent, against the [core goal](../../AGENTS.md#the-core-goal). Not a clinical review. **yes** = in the story. **part** = there, but weak. **no** = missing.
+Checked line by line on 23 December 2026 by an AI agent, against the [core goal](../../AGENTS.md#the-core-goal). Not a clinical review. Rows of stories merged after the first six were read, not watched. **yes** = in the story. **part** = there, but weak. **no** = missing.
 
 | Story | 1 Entry by feeling | 2 Calm first | 3 Seen outside and inside | 4 Not mad, not alone, there is help | 5 Now, family, when, where |
 |---|---|---|---|---|---|
-| `panic-inside` | part | part | yes | part | now yes, family yes, when yes, where part |
+| `panic-inside` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `panic-attack` | no | part | part | yes | now yes, family no, when yes, where part |
+| `tension` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `unreality` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `sleep-paralysis` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `nightmares` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `tension` | part | part | yes | yes | now yes, family part, when yes, where yes |
 | `unreality` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `sleep-paralysis` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `nightmares` | no | part | yes | part | now yes, family yes, when yes, where no |
+| `men` | yes (`feels`) | yes, sack | yes | yes | now yes, family yes, when yes, where yes |
 | `before-marriage` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `first-year` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `memory` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
-| `before-marriage` | part | part | yes | part | now yes, family yes, when yes, where part |
+| `control-at-home` | words ready (`feels`) | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
+| `low-mood` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `control-at-home` | part | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
 | `low-mood` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `jinn-or-fit` | yes, by `feels` | part | yes | yes | now yes, family yes (first aid by touch), when yes, where yes |
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
-| `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes (son and neighbour), when yes, where yes |
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
+| `gambling` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
+| `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -37,11 +49,55 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 
 | # | Story | Missing | What to add |
 |---|---|---|---|
-| D | `panic-inside` | The fear of losing one's mind, common in panic, is never spoken or answered | one thought of Rakib's, and one line that answers it |
-| E | `panic-inside` | That it happens to many is only shown, by Mitu's one sentence | one line, with its source |
 | F | `panic-attack` | No person, no family, no belief: it is a lesson on the body | keep it as "আরও গভীরে", always reached from Rakib's story and leading back to it |
-| G | `tension` | What not to say is only in the choice, not in the voice | one line after the family scene |
-| H | `unreality`, `sleep-paralysis`, `nightmares` | "Doctor" is named, but not which one or where | the sentence that `tension` uses: a psychiatrist, a psychologist, or begin with the nearest hospital's doctor |
-| I | `nightmares` | Nobody says that many people have them | one line, with its source |
 
-D to I change spoken words, so they are made together, with new pictures for the new lines, and then shown to the reviewer.
+D, E, G, H and I (the fear of losing one's mind, that it happens to many, what not to say, which doctor and where) were closed on 23 December 2026. Their new lines still need pictures: [not-tested](../not-tested.md).
+
+## The owner's points
+
+What item [43](../requirements.md#the-owners-own-words-43) asks of every problem, and the main focus, item [49](../../AGENTS.md#the-main-focus-49). Read from the scripts by an AI agent, not watched. **y** = shown. **p** = there, but weak or only said. **n** = missing.
+
+| Story | Why, how | Feels inside | What others say | Behaviour | Body, brain, hormones | Right care | Family | Doctor | Society | Neglect | Adults and children | Recovery | When, emergency | For one who is well |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `panic-inside` | p | y | y | y | y | y | y | y | p | y | n | p | y | y |
+| `panic-attack` | y | p | n | n | y | p | n | p | n | p | n | y | y | n |
+| `tension` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
+| `unreality` | p | y | p | y | p | y | y | y | p | p | n | y | y | y |
+| `sleep-paralysis` | y | y | p | p | y | y | y | y | p | p | p | y | y | y |
+| `nightmares` | p | y | p | p | y | y | y | y | p | p | p | y | y | y |
+| `before-marriage` | y | y | p | p | y | p | y | y | y | p | y | p | y | y |
+| `control-at-home` | p | y | y | y | y | y | y | y | y | p | y | p | y | y |
+| `low-mood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `ocd` | p | y | y | y | y | y | y | y | p | y | y | y | y | y |
+| `after-trauma` | y | y | y | p | y | y | y | y | p | p | y | y | y | y |
+| `children-away` | y | y | y | y | y | p | y | y | y | p | y | y | y | y |
+| `childless` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
+| `memory` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
+| `after-flood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
+| `pregnancy` | y | y | p | y | y | y | y | y | y | p | n | y | y | y |
+| `postpartum` | y | y | y | y | y | y | y | y | p | p | n | y | y | y |
+| `child-fear` | y | y | y | y | p | y | y | y | p | p | y | y | y | y |
+| `old-age` | y | y | y | y | p | y | y | y | p | p | p | y | y | y |
+| `coming-back` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `first-year` | y | y | y | y | p | y | y | y | y | p | n | y | y | y |
+| `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
+| `jinn-or-fit` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
+| `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
+| `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
+| `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+
+In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
+
+**The four parts of the main focus (what happens inside, why, how it shows outside, how the family misreads it) are weak here:**
+
+| Story | What is weak | Smallest thing that would close it |
+|---|---|---|
+| `panic-attack` | nobody is seen from outside, and nobody misreads it | keep it as "deeper", and bring the viewer back to Rakib, where both are shown |
+| `unreality` | what the brain and the hormones do | one body scene: alarm on, feeling turned down |
+| `sleep-paralysis`, `nightmares` | how it shows the next day, and what the house makes of it | one line and one pose at breakfast |
+| `before-marriage` | the body is shown, the behaviour hardly, and "she is just being difficult" is not answered | one line of a relative, one answer |
+| `after-trauma` | what he avoids and does, more than what he feels | one shot: the longer road he now takes |
+| `child-fear` | the body is told through a bird, a cloud and an ember, never opened | right for a small child; the grown-up beside the child could be shown the real body |
+| `old-age` | the body behind low mood in old age is said, not shown | leave until the hormones are on `main` |
+
+**Weak nearly everywhere:** what neglect can lead to, society's part, and how it differs in children and adults. For children, no source was found yet for `panic-inside` and `unreality`: find one, or leave it out. New stories should answer these from the start.

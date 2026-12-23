@@ -7,7 +7,17 @@ import type { PlaceMaker } from './types';
 const X0 = -1.45, X1 = 2.55, Z0 = -0.98, Z1 = 2.7, H = 2.75;
 const WOOD = '#7a573c', STEEL = '#9aa09c';
 
-/** A shared room in a Dhaka mess at night: two beds, a small table with a lamp, a fan that never stops. */
+/** The regulator of the fan stands for a mood that can be turned up and down: its middle, and where each number sits around it. */
+const DIAL: P3 = [0.62, 1.72, Z0 + 0.02];
+const turnOf = (level: number) => THREE.MathUtils.degToRad(-125 + 50 * level);
+const dialAt = (level: number): P3 => [DIAL[0] + Math.sin(turnOf(level)) * 0.18, DIAL[1] + Math.cos(turnOf(level)) * 0.18, DIAL[2] + 0.06];
+const SHEETS = 10;
+
+/**
+ * A shared room in a Dhaka mess at night: two beds, a small table with a lamp, a fan that never stops.
+ * When a lesson lights one of `dial-0` to `dial-5`, the fan's regulator hangs on the wall and stands at that number, the fan
+ * turns as fast as it says, and loose papers lift near the top. `stretch` then adds speed instead of making the room long.
+ */
 export const mess: PlaceMaker = ({ high, u }) => {
   const group = new THREE.Group(), room = new THREE.Group();
   const shell = new Kit(high), k = new Kit(high), m = new Kit(high).of('metal');
@@ -104,11 +114,30 @@ export const mess: PlaceMaker = ({ high, u }) => {
   const rod = new THREE.Mesh(stem.merge(), placeMaterial(u, { grain: 0 })); rod.frustumCulled = false;
   fan.position.set(0.7, H - 0.42, 0.9); fan.add(blades, rod); group.add(fan);
 
+  // The regulator, larger than life so that it can be read, and the exam papers the wind picks up.
+  const dial = new THREE.Group(), dk = new Kit(high), kk = new Kit(high), pk = new Kit(high);
+  dk.soft([0.54, 0.54, 0.03], 0.05, (p) => mix('#e9e0c8', '#cdbf9f', smooth(0.05, 0.27, Math.hypot(p.x, p.y))));
+  dk.turned([[0, 0.012], [0.115, 0.012], [0.115, 0.03], [0, 0.03]], '#8d8570', { turn: [90, 0, 0] });
+  kk.turned([[0, 0.02], [0.09, 0.02], [0.084, 0.05], [0.07, 0.072], [0, 0.075]], '#4b4139', { turn: [90, 0, 0] });
+  kk.box([0.02, 0.085, 0.012], '#f3ead0', { at: [0, 0.042, 0.08] });
+  const plate = new THREE.Mesh(dk.merge(), placeMaterial(u, { grain: 0.05 })), knob = new THREE.Mesh(kk.merge(), placeMaterial(u, { grain: 0, roughness: 0.5 }));
+  plate.castShadow = true; plate.frustumCulled = knob.frustumCulled = false;
+  dial.position.set(...DIAL); dial.add(plate, knob);
+  ['০', '১', '২', '৩', '৪', '৫'].forEach((n, i) => {
+    const b = board(n, 0.075, 0.075, '#3d342b', ['#a9bccb', '#c6d0cf', '#efe6cb', '#efe6cb', '#eabf97', '#de8f70'][i]!, u), [x, y] = dialAt(i);
+    b.position.set(x - DIAL[0], y - DIAL[1], 0.022); dial.add(b);
+  });
+  pk.box([0.15, 0.0015, 0.21], '#f4ecd6'); for (let i = 0; i < 7; i++) pk.box([0.11 - (i % 3 === 2 ? 0.04 : 0), 0.0022, 0.004], '#8f897c', { at: [0, 0, -0.075 + i * 0.024] });
+  const leaf = pk.merge(), paper = placeMaterial(u, { grain: 0, side: THREE.DoubleSide }), loose = new THREE.Group();
+  for (let i = 0; i < SHEETS; i++) { const p = new THREE.Mesh(leaf, paper); p.castShadow = true; loose.add(p); }
+  dial.visible = loose.visible = false;
+  room.add(dial); group.add(loose);
+
   // Night outside.
   const dome = sky(u, { top: '#14213d', low: '#46466a', glow: '#8a5f45', sun: new THREE.Vector3(-1, 0.02, 0.5), cloud: 0.35 });
   const town = city(u, { high, night: true, seed: 5, count: high ? 20 : 12, base: -9, at: (i, q) => { const row = i < 8 ? 0 : 1, a = -0.95 + ((i % 8) / 7) * 1.9 + q() * 0.1, d = row ? 26 + q() * 16 : 11 + q() * 4; return { x: -Math.cos(a) * d, z: 1.3 + Math.sin(a) * d, turn: a + (q() - 0.5) * 0.4, w: 4.5 + q() * 2.5, h: row ? 14 + q() * 8 : 8 + q() * 5 }; } });
   group.add(dome, town);
-  let spin = 0;
+  let spin = 0, level = -1, dialled = false;
   return {
     group, hero: 'hero',
     cast: [
@@ -126,20 +155,40 @@ export const mess: PlaceMaker = ({ high, u }) => {
       door: { target: [0.62, 0.95, 1.5], dir: [-0.5, 0.2, -1], radius: 0.95, fov: 56 },
       pair: { target: [0.35, 0.92, 0.08], dir: [0.1, 0.1, 1], radius: 0.64, fov: 42 },
       mate: { target: [1.6, 1.0, 0.62], dir: [-1, 0.08, 0.28], radius: 0.4, fov: 42 },
+      // The person, the regulator and the fan together; the regulator alone; and everything that can be touched.
+      fan: { target: [0.35, 1.45, 0.1], tall: [0.35, 1.45, 0.1], dir: [0.12, -0.1, 1], radius: 1.2, fov: 66 },
+      dial: { target: [DIAL[0], DIAL[1] - 0.02, DIAL[2]], dir: [-0.16, 0.02, 1], radius: 0.36, fov: 38 },
+      steady: { target: [0.02, 1.12, 0.05], dir: [0.06, 0.12, 1], radius: 1.02, fov: 62 },
       back: { target: [0.2, 0.92, 0.2], dir: [1, 0.2, 0.42], radius: 0.8, fov: 50 },
       from: { target: [0.05, 0.95, 0.04], dir: [1, 0.2, 0.55], radius: 0.6, fov: 44 },
       feet: { target: [0.05, 0.3, 0.2], dir: [0.55, 0.62, 1], radius: 0.48, fov: 40 },
       window: { target: [X0, 1.45, 1.35], dir: [1, 0.02, -0.32], radius: 0.9, fov: 48 },
     },
-    marks: { door: [0.97, 1.05, Z1 - 0.05], window: [X0 + 0.05, 1.5, 1.35], lamp: [-0.75, 0.96, 0.4], book: [-0.54, 0.72, 0.42], bottle: [0.36, 0.1, 0.3], fan: [0.7, H - 0.45, 0.9], net: [2.3, 1.9, -0.78], near: [0.7, 0.98, 0.12], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28] },
-    warp: (s) => [1 - 0.12 * s, 1 - 0.17 * s, 1 + 0.95 * s],
-    update(t, dt, moving, stretch) {
-      if (moving) spin += dt * 7.5;
+    marks: { door: [0.97, 1.05, Z1 - 0.05], window: [X0 + 0.05, 1.5, 1.35], lamp: [-0.75, 0.96, 0.4], book: [-0.54, 0.72, 0.42], bottle: [0.36, 0.1, 0.3], fan: [0.7, H - 0.45, 0.9], net: [2.3, 1.9, -0.78], near: [0.7, 0.98, 0.12], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28],
+      glass: [-0.5, 0.78, 0.62], dial: [DIAL[0], DIAL[1], DIAL[2] + 0.08], 'dial-0': dialAt(0), 'dial-1': dialAt(1), 'dial-2': dialAt(2), 'dial-3': dialAt(3), 'dial-4': dialAt(4), 'dial-5': dialAt(5) },
+    warp: (s) => (dialled ? [1, 1, 1] : [1 - 0.12 * s, 1 - 0.17 * s, 1 + 0.95 * s]),
+    update(t, dt, moving, stretch, s, still) {
+      const set = s.glow.find((g) => g.startsWith('dial-'));
+      dialled = !!set; dial.visible = loose.visible = dialled;
+      const goal = set ? Math.min(5, Number(set.slice(5)) + 2.2 * stretch) : 3;
+      level = still || level < 0 || !set ? goal : level + (goal - level) * Math.min(1, dt * 1.4);
+      if (moving) spin += dt * 2.5 * level;
       blades.rotation.y = spin;
+      if (dialled) {
+        knob.rotation.z = -turnOf(level);
+        // Below four the papers lie on the floor and the bed; above it the wind has them.
+        const lift = smooth(3.9, 4.9, level);
+        loose.children.forEach((p, i) => {
+          const a = spin * 0.16 + i * 2.4, wide = 0.42 + 0.05 * (i % 6), up = 1.35 + 0.075 * i + 0.05 * Math.sin(t * 1.7 + i);
+          const x = -0.35 + 0.19 * i, z = 0.75 + 0.13 * ((i * 7) % 5);
+          p.position.set(x + (0.7 + Math.cos(a) * wide - x) * lift, 0.012 + 0.002 * i + (up - 0.012) * lift, z + (0.9 + Math.sin(a) * wide - z) * lift);
+          p.rotation.set(lift * (0.7 + 0.5 * Math.sin(t * 2.1 + i * 1.3)), i * 1.9 - a * lift, lift * 0.6 * Math.cos(t * 1.8 + i));
+        });
+      }
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
       // Fear pulls the door away and lets the walls and the ceiling come closer.
       room.scale.fromArray(this.warp!(stretch));
-      fan.position.y = (H - 0.42) * (1 - 0.17 * stretch);
+      fan.position.y = (H - 0.42) * (dialled ? 1 : 1 - 0.17 * stretch);
       gap.position.z = Z1 + 0.5;
     },
   };
