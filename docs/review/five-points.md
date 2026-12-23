@@ -10,6 +10,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `unreality` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `sleep-paralysis` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `nightmares` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `anger` | yes (`feels`) | yes, pot | yes | yes | now yes, family yes, when yes, where yes |
 | `tension` | part | part | yes | yes | now yes, family part, when yes, where yes |
 | `unreality` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `sleep-paralysis` | no | part | yes | yes | now yes, family yes, when yes, where no |
@@ -89,6 +90,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
 | `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
+| `anger` | y | y | y | y | y | y | y | p | y | p | y | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

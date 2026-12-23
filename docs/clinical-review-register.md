@@ -13,6 +13,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Tania's first year (`first-year`), also someone who works with abused women | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Salma's room (`control-at-home`), also a women's support organisation and a lawyer | 0.1.1 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tuli's stairs (`nightmares`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The pot on the fire (`anger`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The sack nobody sees (`men`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Farhana's kitchen (`memory`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Jamila's yard, Imran's room (`low-mood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

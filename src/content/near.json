@@ -159,6 +159,12 @@
       "taken": "বদলে যাওয়া নয়, টানাপোড়েন",
       "still": "cb-outside-1",
       "evidence": ["repetti-2017", "mayo-male-depression"]
+    },
+    "anger": {
+      "sees": ["ঘরে ফিরে ছোট কথায় চেঁচিয়ে ওঠে", "একটু পরে নিজেই চুপ হয়ে যায়"],
+      "taken": "শুধু বদমেজাজ নয়",
+      "still": "an-pot-2",
+      "evidence": ["nhs-anger", "mind-anger"]
     }
   }
 }

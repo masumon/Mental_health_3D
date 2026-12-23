@@ -27,7 +27,7 @@
   "T24": {"state": "help", "in_app": ["#/help/alone"]},
   "T25": {"state": "done", "in_app": ["ocd"]},
   "T26": {"state": "building", "branch": "a story/ branch, by story builder 6"},
-  "T27": {"state": "building", "branch": "a story/ branch, by story builder 5"},
+  "T27": {"state": "done", "in_app": ["anger"]},
   "T28": {"state": "done", "in_app": ["children-away"]},
   "T29": {"state": "done", "in_app": ["old-age"]},
   "T30": {"state": "building", "branch": "a story/ branch, by story builder 4"},

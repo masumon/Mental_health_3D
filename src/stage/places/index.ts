@@ -15,6 +15,7 @@ import { bus } from './bus';
 import { campus } from './campus';
 import { chamber } from './chamber';
 import { chhauni } from './chhauni';
+import { chulo } from './chulo';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
 import { dori } from './dori';
@@ -22,6 +23,7 @@ import { ghat } from './ghat';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
 import { heshel } from './heshel';
+import { karkhana } from './karkhana';
 import { khabar } from './khabar';
 import { khat } from './khat';
 import { khata } from './khat';
@@ -33,6 +35,7 @@ import { mess } from './mess';
 import { mor } from './mor';
 import { nishi } from './baranda';
 import { nishut } from './heshel';
+import { phatok } from './karkhana';
 import { porar } from './porar';
 import { raat } from './uthan';
 import { ranna } from './ranna';
@@ -99,4 +102,7 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   khola,
   khabar,
   dori,
+  karkhana,
+  phatok,
+  chulo,
 };

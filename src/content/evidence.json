@@ -3391,7 +3391,7 @@
    "year": "",
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/",
-   "supports": "অন্যায় বা অসহায় লাগা থেকে রাগ আসতে পারে; দশ পর্যন্ত গোনা, হাঁটা, বাইরের কারও সঙ্গে কথা বলা কাজে লাগতে পারে; রাগে কাউকে কষ্ট দিলে সাহায্য নেওয়া দরকার",
+   "supports": "রাগে বুক দ্রুত চলে, পেশি ও মুঠো শক্ত হয়, গা গরম লাগে; অন্যায় ব্যবহার, অসহায় লাগা বা কিছু করতে না পারা কারণ হতে পারে; দশ পর্যন্ত গোনা, শ্বাস, হাঁটা, বাইরের কারও সঙ্গে কথা বলা কাজে লাগতে পারে; কাউকে আঘাত করলে বা সামলাতে না পারলে ডাক্তার, কাউন্সেলিং বা রাগ সামলানোর কোর্স",
    "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
   },
   {
@@ -3413,6 +3413,79 @@
    "url": "https://extension.usu.edu/relationships/faq/the-art-of-in-law-relations-strategies-for-success",
    "supports": "দুজনে মিলে সীমা ঠিক করা ও ধরে রাখা; পরিবারের সামনে সঙ্গীর পাশে থাকা",
    "limits": "যুক্তরাষ্ট্রের বিশ্ববিদ্যালয়ের পরামর্শপাতা, গবেষণা নয়; পাতায় বছর পাওয়া যায়নি"
+  },
+  {
+   "id": "mind-anger",
+   "org": "Mind",
+   "title": "Anger management: self-care tips",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/anger-management/",
+   "reviewed": "2026-11-01",
+   "supports": "রাগ আর কাজের মাঝে সময় রাখা, সরে যাওয়া, ধীরে শ্বাস, হাতে ও মুখে ঠান্ডা পানি, অনুভূতির নাম বলা, দোষ না দিয়ে নিজের কথা বলা; রাগে আঘাত বা নির্যাতন হলে দ্রুত সাহায্য",
+   "limits": "যুক্তরাজ্যের তথ্য; পাতায় শুধু প্রকাশের মাস (নভেম্বর ২০২৬) দেওয়া"
+  },
+  {
+   "id": "mind-anger-causes",
+   "org": "Mind",
+   "title": "Why am I angry?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/anger/causes-of-anger",
+   "reviewed": "2026-11-01",
+   "supports": "এখনকার চাপ, আগের অভিজ্ঞতা আর ছোটবেলায় রাগ কীভাবে দেখা হয়েছে, তা রাগ সামলানোয় ছাপ ফেলতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্য; বংশগতি নিয়ে পাতাটা কিছু বলে না, তাই গল্পেও বংশগতির কথা প্রমাণ বা খারিজ করা হয়নি"
+  },
+  {
+   "id": "osu-anger",
+   "org": "Ohio State University",
+   "title": "Breathe, don't vent: Turning down the heat is key to managing anger",
+   "year": "2024",
+   "kind": "institution",
+   "url": "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/",
+   "supports": "১৫৪টি গবেষণার (১০,১৮৯ জন) বিশ্লেষণে শরীর শান্ত করার কাজে রাগ কমেছে; রাগ ঝেড়ে ফেলায় কমার প্রমাণ মেলেনি",
+   "limits": "বিশ্ববিদ্যালয়ের সংবাদ-পাতা, মূল প্রবন্ধ (Kjærvik ও Bushman, Clinical Psychology Review, ২০২৪) এখানে পড়া যায়নি; সীমাবদ্ধতা পাতায় লেখা নেই"
+  },
+  {
+   "id": "fincham-2023",
+   "org": "Fincham, Strauss, Montero-Marin ও Cavanagh",
+   "title": "Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials",
+   "year": "2023",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/",
+   "supports": "১২টি পরীক্ষায় (৭৮৫ জন) শ্বাসের অনুশীলনে নিজে বলা চাপ কিছুটা কমেছে (g = -0.35)",
+   "limits": "পক্ষপাতের ঝুঁকি মাঝারি, লেখকেরা সাবধান হতে বলেছেন; রাগ মাপা হয়নি"
+  },
+  {
+   "id": "who-burnout",
+   "org": "WHO",
+   "title": "Burn-out an \"occupational phenomenon\": frequently asked questions",
+   "year": "2019",
+   "kind": "guideline",
+   "url": "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon",
+   "supports": "কাজের দীর্ঘ চাপ সামলানো না গেলে ক্লান্তি, কাজ থেকে মন ওঠা ও অক্ষম লাগা; এটা রোগ হিসেবে ধরা হয় না",
+   "limits": "শুধু কাজের ক্ষেত্রে ব্যবহার্য; পাতায় তারিখ নেই, সাল ICD-11-এর ঘোষণা থেকে, আবার মেলানো দরকার"
+  },
+  {
+   "id": "dreher-2022",
+   "org": "Dreher, Yusuf, Ashraf ও অন্যরা",
+   "title": "Social stressors and social resources at work and their association with self-reported health complaints among ready-made garment workers in Bangladesh: a cross-sectional study",
+   "year": "2022",
+   "kind": "peer-reviewed",
+   "url": "https://link.springer.com/article/10.1186/s12889-022-14173-x",
+   "supports": "মিরপুরের ১,১১৮ পোশাককর্মীর মধ্যে সুপারভাইজারের অপমান বা হয়রানির সঙ্গে নিজের স্বাস্থ্য খারাপ বলা বেশি, সুপারভাইজারের সহায়তার সঙ্গে কম",
+   "limits": "২০২১ সালের চার শ্রমিক কলোনি, এক সময়ের মাপ, তাই কারণ প্রমাণ হয় না; মন খারাপ বা রাগ মাপা হয়নি"
+  },
+  {
+   "id": "who-work",
+   "org": "WHO",
+   "title": "Mental health at work",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work",
+   "reviewed": "2026-09-15",
+   "supports": "বেশি কাজ বা গতি, কম সহায়তা, হয়রানি, চাকরি হারানোর ভয় ও কম বেতন মনের ঝুঁকি বাড়ায়; কাজের পরিবেশ বদলানো আর ব্যবস্থাপকদের শেখানো মালিকের কাজ",
+   "limits": "সারা দুনিয়ার জন্য লেখা; বাংলাদেশের শ্রম আইন বা বকেয়া বেতনের পথ এতে নেই"
   }
  ]
 }
