@@ -44,8 +44,8 @@ async function worker(n) {
       await page.waitForTimeout(500);
     }
     let webp = '';
-    // The compositor can drop a lone frame, which leaves an empty picture, so an empty one is drawn again.
-    for (let tries = 0; webp.length < 9000; tries++) {
+    // The compositor can drop a lone frame, which leaves an empty picture, so an empty one is drawn again. A dark room at night is small, not empty.
+    for (let tries = 0; webp.length < 5200; tries++) {
     if (tries > 5) throw new Error(`${job.id} stayed empty`);
     await page.evaluate((s) => { window.__engine.freeze(s, 5); }, job.state);
     await page.waitForTimeout(150);
