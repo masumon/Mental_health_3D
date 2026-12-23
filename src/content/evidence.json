@@ -3573,6 +3573,27 @@
    "url": "https://scholars.uky.edu/es/publications/psychosocial-challenges-faced-by-older-widows-in-bangladesh-a-qua/",
    "supports": "প্রবীণ বিধবাদের দারিদ্র্য, বাদ পড়া ও খারাপ ব্যবহার; সম্পত্তির অধিকার রক্ষার কথা",
    "limits": "২০ জনের সাক্ষাৎকার; শুধু সারাংশ পড়া হয়েছে"
+  },
+  {
+   "id": "jbcps-rta-2022",
+   "org": "Haque S, Sultana N. J Bangladesh Coll Phys Surg 41(1):22-26",
+   "title": "Assessment of Post Traumatic Stress Disorder and the Associated Socio Demographic Parameters of Road Traffic Accident Victims",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://www.banglajol.info/index.php/JBCPS/article/view/61888",
+   "supports": "ঢাকার এক বিশেষায়িত হাসপাতালে ভর্তি ২০২ জন সড়ক দুর্ঘটনার রোগীর ৪১.১% PCL-S প্রশ্নপত্রে সীমার ওপরে",
+   "limits": "প্রশ্নপত্রের বাছাই, রোগনির্ণয় নয়; একটি হাসপাতাল, এক সময়ের ছবি; শুধু সারাংশ পড়া হয়েছে"
+  },
+  {
+   "id": "nhs-head-injury",
+   "org": "NHS",
+   "title": "Head injury and concussion",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+   "supports": "সড়ক দুর্ঘটনার মতো জোরে মাথায় লাগলে জরুরি নম্বরে ফোন; আচরণ বদলে গেলে, জেগে থাকতে না পারলে, খিঁচুনি হলেও",
+   "limits": "যুক্তরাজ্যের মানুষের জন্য লেখা; ওখানকার ৯৯৯ আর বাংলাদেশের ৯৯৯ আলাদা সেবা",
+   "reviewed": "2025-05-29"
   }
  ]
 }

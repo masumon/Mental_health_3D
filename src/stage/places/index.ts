@@ -49,6 +49,7 @@ import { uthan } from './uthan';
 import { kash } from './kash';
 import { gada } from './kash';
 import { chup } from './chup';
+import { ghur } from './ghur';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -105,4 +106,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   gada,
   chup,
   dori,
+  ghur,
 };

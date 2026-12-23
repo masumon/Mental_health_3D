@@ -73,7 +73,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `control-at-home` | p | y | y | y | y | y | y | y | y | p | y | p | y | y |
 | `low-mood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `ocd` | p | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `after-trauma` | y | y | y | p | y | y | y | y | p | p | y | y | y | y |
+| `after-trauma` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
 | `children-away` | y | y | y | y | y | p | y | y | y | p | y | y | y | y |
 | `childless` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `memory` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
@@ -102,7 +102,6 @@ In `control-at-home` the one near is the neighbour, because the family is where 
 | `unreality` | what the brain and the hormones do | one body scene: alarm on, feeling turned down |
 | `sleep-paralysis`, `nightmares` | how it shows the next day, and what the house makes of it | one line and one pose at breakfast |
 | `before-marriage` | the body is shown, the behaviour hardly, and "she is just being difficult" is not answered | one line of a relative, one answer |
-| `after-trauma` | what he avoids and does, more than what he feels | one shot: the longer road he now takes |
 | `child-fear` | the body is told through a bird, a cloud and an ember, never opened | right for a small child; the grown-up beside the child could be shown the real body |
 | `old-age` | the body behind low mood in old age is said, not shown | leave until the hormones are on `main` |
 

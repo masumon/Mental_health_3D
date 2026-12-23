@@ -46,7 +46,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | First year of marriage: Tania's kitchen, five jars with no names, 10 scenes | `#/lesson/first-year` | written, not run yet, REVIEW REQUIRED |
 | Low mood and depression: Jamila's yard and Imran's room, 10 scenes | `#/lesson/low-mood` | works, REVIEW REQUIRED |
 | Thoughts that prick and doing it again (OCD): Naim at the tap, 10 scenes | `#/lesson/ocd` | built, REVIEW REQUIRED |
-| After trauma: Hasan's junction, 10 scenes | `#/lesson/after-trauma` | written, not run yet, REVIEW REQUIRED |
+| After trauma: Hasan's junction, 11 scenes | `#/lesson/after-trauma` | written, not run yet, REVIEW REQUIRED |
 | Caught between mother and wife: Anis's yard, 11 scenes | `#/lesson/caught-between` | written, not run yet, REVIEW REQUIRED |
 | Children far away, menopause: Hasina's veranda, 10 scenes | `#/lesson/children-away` | written, not run yet, REVIEW REQUIRED |
 | Childlessness and pregnancy loss: Shahida's quilt, 10 scenes | `#/lesson/childless` | written, not run yet, REVIEW REQUIRED |
