@@ -4,14 +4,14 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const { accessed, sources } = json('src/content/evidence.json');
-const files = { ...Object.fromEntries(readdirSync(new URL('src/content/lessons', root)).map((f) => [f.replace('.json', ''), `src/content/lessons/${f}`])), body: 'src/content/body.json', calm: 'src/content/calm.json', help: 'src/content/help.json', emergency: 'src/config/emergency.json', anatomy: 'src/content/anatomy.json' };
+const files = { ...Object.fromEntries(readdirSync(new URL('src/content/lessons', root)).map((f) => [f.replace('.json', ''), `src/content/lessons/${f}`])), body: 'src/content/body.json', 'body-scenes': 'src/content/body-scenes.json', calm: 'src/content/calm.json', help: 'src/content/help.json', emergency: 'src/config/emergency.json', anatomy: 'src/content/anatomy.json' };
 const used = new Map(sources.map((s) => [s.id, []]));
 const walk = (v, where, id) => {
   if (Array.isArray(v)) return v.forEach((x) => walk(x, where, id));
   if (!v || typeof v !== 'object') return;
   const here = v.id ?? v.dial ?? v.term ?? id;
   for (const e of [v.evidence ?? []].flat()) if (typeof e === 'string') used.get(e)?.push(`${where}/${here ?? ''}`);
-  Object.values(v).forEach((x) => walk(x, where, here));
+  Object.entries(v).forEach(([k, x]) => walk(x, where, x?.look ? k : here));
 };
 for (const [name, path] of Object.entries(files)) walk(json(path), name);
 const cell = (t) => String(t || '').replaceAll('|', '/').replaceAll('\n', ' ');
