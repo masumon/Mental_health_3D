@@ -1055,6 +1055,20 @@
       }
      },
      "audio": null
+    },
+    {
+     "id": "te-outside-5",
+     "text": "\"এত চিন্তা কোরো না\" বলে লাভ হয় না। পাশে বসে শুনুন।",
+     "start": 19,
+     "end": 24.7,
+     "evidence": [
+      "nice-gad-assess",
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
     }
    ],
    "interaction": {
@@ -1133,7 +1147,7 @@
      }
     ]
    },
-   "duration": 19
+   "duration": 24.7
   },
   {
    "id": "te-belief",
@@ -1988,5 +2002,5 @@
    "note": "রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 268.8
+ "duration": 274.5
 }

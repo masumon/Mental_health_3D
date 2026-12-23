@@ -44,6 +44,7 @@ export default {
         { text: 'বুক ঢিপঢিপ করছে। শ্বাস দ্রুত। শরীর ঘামে ভেজা।', ev: ['cleveland-nightmare'], cue: { ...into('person', person, woken), highlight: ['heart-ventricles', 'airways'], ease: 4 } },
         { text: 'এটার মানে কী? খারাপ কিছু হবে?', ev: [], ...inner, cue: { ...back('cheek', { ...woken, thoughts: ['খারাপ কিছু হবে?'] }) } },
         { text: 'এ ঘরে কোনো সিঁড়ি নেই। তুলি নিজের বিছানায়।', ev: ['nhsinform-grounding'], cue: { view: 'wide', physiology: rising, ease: 6, stage: { ...woken, mood: 0.1, thoughts: [] } } },
+        { id: 'dr-wake-5', text: 'মাঝেমধ্যে দুঃস্বপ্ন অনেকেরই হয়। ছোটদেরও, বড়দেরও।', ev: ['cleveland-nightmare', 'nhs-nightmares'], cue: { view: 'cheek' } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার কি এমন হয়?',
@@ -150,6 +151,7 @@ export default {
         { text: 'কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।', ev: ['nhs-nightmares'], ...doctor, cue: { view: 'doctor' } },
         { text: 'পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।', ev: ['nhs-nightmares', 'cleveland-nightmare'], cue: { view: 'talk' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।', ev: ['nhs-nightmares', 'aasm-nightmare-2018'], cue: { view: 'face' } },
+        { id: 'dr-help-4b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-nightmares'], cue: { view: 'wide' } },
         { text: 'নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।', ev: ['nhs-antidepressant-stop'], ...doctor, cue: { view: 'pair' } },
         { text: 'ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।', ev: ['cleveland-rbd'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },

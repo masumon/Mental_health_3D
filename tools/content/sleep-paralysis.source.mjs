@@ -148,6 +148,7 @@ export default {
         { text: 'সারা দিন ক্লান্ত? দিনের বেলা হঠাৎ ঘুমিয়ে পড়েন? সেটাও বলবেন।', ev: ['nhs-narcolepsy', 'nhs-sleep-paralysis'], ...doctor, cue: { view: 'doctor' } },
         { text: 'ঘুমে দম আটকে গেলে, হাঁসফাঁস করলে বা জোরে নাক ডাকলেও দেখাতে হবে।', ev: ['nhs-sleep-apnoea'], cue: { view: 'pair' } },
         { text: 'মাসের পর মাস ঘুম না হলে ফেলে রাখবেন না। এর চিকিৎসা আছে।', ev: ['nhs-insomnia'], cue: { view: 'face' } },
+        { id: 'sl-help-5a', text: 'কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন। দরকারে তিনি ঘুম বা মনের বিশেষজ্ঞের কাছে পাঠাবেন।', ev: ['nhs-sleep-paralysis', 'nhs-insomnia'], cue: { view: 'wide' } },
         { id: 'sl-help-5b', text: 'ডাকলে বা ছুঁলেও কিছুতেই না জাগলে, কিংবা শ্বাস ঠিকমতো না চললে এখনই ৯৯৯।', ev: ['nhs-heart-attack', 'bd-999'], cue: { view: 'pair', overlay: 'emergency' } },
         { text: 'জাগার পরও এক পাশ অবশ, মুখ বাঁকা বা কথা জড়ানো থাকলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],

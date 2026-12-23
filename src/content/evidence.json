@@ -1461,6 +1461,17 @@
    "reviewed": "2023-07-05",
    "supports": "কয়েক দিন নয়, সপ্তাহ বা মাস ধরে মন খারাপ; এটা দুর্বলতার চিহ্ন নয়; দেরি না করে ডাক্তার; কথা বলে চিকিৎসা, জীবনযাপনের বদল, ওষুধ",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "cntw-panic-2020",
+   "org": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "title": "Panic: an NHS self help guide",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://web.cntw.nhs.uk/selfhelp/leaflets/Panic.pdf",
+   "reviewed": "2020-02",
+   "supports": "\"পাগল হয়ে যাচ্ছি\" ভাবনাটা প্যানিকে আসে, কিন্তু প্যানিকের কারণে তা হয় না; প্যানিক অ্যাটাক অনেকেরই হয়",
+   "limits": "রোগীদের জন্য লেখা সহায়িকা, গবেষণা নয়; কতজনের হয় তার সংখ্যা দেয় না"
   }
  ]
 }

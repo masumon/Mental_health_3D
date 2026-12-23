@@ -89,6 +89,7 @@ export default {
         { text: 'আব্বা, মার বোধ হয় প্রেশার।', ev: ['nhs-high-bp'], ...shiuli, voice: 'other', cue: { view: 'near' } },
         { text: 'কেউ রাগ দেখল, কেউ প্রেশার। জটটা কেউ দেখল না।', ev: ['wahid-2021'], cue: { view: 'three', stage: { stretch: 1, mood: 0.2 } } },
         { text: 'প্রেশার চেহারা দেখে বোঝা যায় না। মেপে জানতে হয়।', ev: ['nhs-high-bp'], cue: { view: 'pair', stage: { stretch: 0 } } },
+        { id: 'te-outside-5', text: '"এত চিন্তা কোরো না" বলে লাভ হয় না। পাশে বসে শুনুন।', ev: ['nice-gad-assess', 'nhs-helping-others'], cue: { view: 'near' } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি মেয়ের জায়গায় হলে কী বলতেন?',

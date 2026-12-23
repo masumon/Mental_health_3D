@@ -151,6 +151,7 @@ export default {
         { text: 'কথা বলে এর চিকিৎসা হয়। অনেকেই ভালো হয়েছেন।', ev: ['nhs-dissociative', 'msd-dpdr'], ...doctor, cue: { view: 'doctor' } },
         { text: 'বারবার হলে, অনেকক্ষণ থাকলে, বা পড়া, কাজ, মেলামেশা কঠিন হলে দেরি নয়।', ev: ['nhs-dissociative', 'cleveland-dpdr'], cue: { view: 'face' } },
         { text: 'পেছনে প্যানিক, পুরোনো আঘাত বা শরীরের অসুখ থাকতে পারে। তাই ফেলে রাখবেন না।', ev: ['hunter-2004', 'cleveland-dpdr', 'msd-dpdr'], cue: { view: 'pair' } },
+        { id: 'un-help-5b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-dissociative'], cue: { view: 'wide' } },
         { text: 'হঠাৎ কথা জড়ানো, শরীরের এক পাশ অবশ, বা প্রথমবার খিঁচুনি হলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'nhs-seizure', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
     },
