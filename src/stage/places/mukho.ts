@@ -163,7 +163,7 @@ export const mukho: PlaceMaker = ({ high, u }) => {
       const lamp = (1 - 0.45 * mood) * dim; halo.material.opacity = 0.5 * lamp; pool.material.opacity = 0.2 * lamp; bulb.material.color.set('#ffe2ae').multiplyScalar(0.25 + 0.75 * lamp);
       cord.rotation.z = moving ? 0.012 * Math.sin(t * 0.8) : 0; cord.rotation.x = moving ? 0.008 * Math.sin(t * 0.63 + 1) : 0;
       drapes.forEach((o, i) => { o.rotation.x = 0.025 + 0.02 * Math.sin(T * 0.7 + i * 1.4); o.rotation.y = (i ? -1 : 1) * 0.02 * Math.sin(T * 0.5 + i); });
-      flames.forEach((f, i) => { f.on = to(f.on, s.glow.includes('lamps') || s.touch.includes('lamps') || (i === 0 && s.glow.includes('onelamp')) ? 1 : 0, 4); const w = 1 + (moving ? 0.1 * Math.sin(t * 9 + i * 2) + 0.06 * Math.sin(t * 17 + i) : 0); f.f.material.opacity = 0.75 * f.on * w * dim; f.core.material.opacity = f.on * dim; f.f.scale.set(0.1, 0.15 * w, 1); });
+      flames.forEach((f, i) => { f.on = to(f.on, s.glow.includes('lamps') || (s.touch.length ? !s.touch.includes('lamps') : stretch < 0.05) || (i === 0 && s.glow.includes('onelamp')) ? 1 : 0, 4); const w = 1 + (moving ? 0.1 * Math.sin(t * 9 + i * 2) + 0.06 * Math.sin(t * 17 + i) : 0); f.f.material.opacity = 0.75 * f.on * w * dim; f.core.material.opacity = f.on * dim; f.f.scale.set(0.1, 0.15 * w, 1); });
       steam.forEach((o) => { const q = (T * 0.16 + (o.userData.o as number)) % 1; o.position.set((o.userData.x as number) + 0.014 * Math.sin(q * 6 + T), TABLE + 0.07 + q * 0.16, o.userData.z as number); o.scale.setScalar(0.04 + 0.05 * q); o.material.opacity = 0.16 * Math.sin(Math.PI * q) * dim; });
     },
   };
