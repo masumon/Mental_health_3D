@@ -94,6 +94,8 @@ Then tell the coding agent:
 | 2026-12-23 | `exam-bullying` (Arko, Himel; new places `porar` and `maath`) | read only, not run | types, tests and build; its browser suite `exam-bullying`, sound, a phone; its 56 still pictures; look at the page growing behind the table, the four doors in it, father's plate on the bed, the boys seated on the ring round the tree, the phone's red light, the paper scraps round him, the kite and the flag; the lines on thoughts of not living by a specialist |
 | 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
 | 2026-12-23 | `practice` | read only, not run | its browser suite `practice`, sound, a phone; its 42 still pictures; a psychologist or physiotherapist for the breathing and muscle scenes |
+| 2026-12-23 | `who-helps` | read only, not run | its browser suite `who-helps`, sound, a phone; its 44 still pictures; a psychiatrist and an imam for the scenes on faith and on harmful cures |
+| 2026-12-23 | `recovery` | read only, not run | its browser suite `recovery`, sound, a phone; its 38 still pictures; a psychiatrist for relapse, a lawyer for the scene on rights |
 
 ## Look here first: `postpartum`
 

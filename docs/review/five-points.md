@@ -41,6 +41,8 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 | `practice` | yes (water over the steps) | part | no | yes | practice yes, doctor yes |
+| `who-helps` | yes (glass wall, threads, water) | part | yes (mockery, harmful cures) | yes | family yes, friend yes, teacher yes, imam yes, doctor yes |
+| `recovery` | yes (water over the steps) | part | part | yes | family yes, doctor yes, school yes, work yes, rights yes |
 
 ## Gaps
 
