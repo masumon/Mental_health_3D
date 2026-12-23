@@ -3171,7 +3171,7 @@
    "kind": "guideline",
    "url": "https://www.nhs.uk/conditions/fainting/",
    "reviewed": "2026-08-17",
-   "supports": "জ্ঞান হারানোর আগে মাথা ঘোরা, ঘাম, বমি ভাব; শুয়ে পা উঁচু করা; অজ্ঞান হলে ডাক্তার; এক মিনিটে না জাগলে, বুকে ব্যথা, কথা বা নড়াচড়ায় কষ্ট, খিঁচুনি হলে জরুরি সেবা",
+   "supports": "জ্ঞান হারানোর আগে মাথা ঘোরা, ঘাম, বমি ভাব; সাড়া ও শ্বাস দেখা; শ্বাস ঠিক থাকলে চিত করে শুইয়ে পা উঁচু করা; গর্ভবতী হলে কাত করা; অজ্ঞান হলে ডাক্তার; এক মিনিটে জ্ঞান না ফিরলে, শ্বাস না থাকলে, বুকে ব্যথা, কথা বা নড়াচড়ায় কষ্ট বা খিঁচুনি হলে জরুরি নম্বর",
    "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
   },
   {
@@ -3983,8 +3983,8 @@
    "kind": "guideline",
    "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
    "reviewed": "2024-05-15",
-   "supports": "শান্ত থাকা, পাশে থাকা, চোট লাগার মতো জিনিস সরানো, মাথার নিচে নরম কিছু, কাত করা, সময় দেখা; চেপে না ধরা, মুখে কিছু না দেওয়া, পুরো হুঁশ না ফেরা পর্যন্ত পানি নয়; কখন জরুরি নম্বর",
-   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের জরুরি সেবার গতি আলাদা"
+   "supports": "শান্ত থাকা, পাশে থাকা, চোট লাগার মতো জিনিস সরানো, মাথার নিচে নরম কিছু, কাত করা, সময় দেখা; চেপে না ধরা, মুখে কিছু না দেওয়া, পুরো হুঁশ না ফেরা পর্যন্ত পানি নয়; কখন জরুরি নম্বর; পাশে থাকা, শক্ত জিনিস সরানো, এক পাশে কাত করা, মাথার নিচে নরম কিছু, সময় দেখা; চেপে না ধরা, মুখে কিছু না দেওয়া (দাঁত বা চোয়ালে আঘাত লাগতে পারে), পুরো সজাগ না হলে পানি বা খাবার নয়; ৫ মিনিটের বেশি, পরপর দুবার, প্রথমবার, গর্ভবতী, আঘাত বা পানিতে হলে জরুরি নম্বর",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা; বাংলাদেশের জরুরি সেবার গতি আলাদা; যুক্তরাষ্ট্রের পাতা; জরুরি নম্বর আলাদা"
   },
   {
    "id": "who-epilepsy",
@@ -3994,8 +3994,8 @@
    "kind": "guideline",
    "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
    "reviewed": "2024-02-07",
-   "supports": "মস্তিষ্কের একদল কোষের অতিরিক্ত বিদ্যুৎ সংকেত; এক অংশ বা পুরো শরীর নড়তে পারে; একবার খিঁচুনি মানেই মৃগী নয়; ছোঁয়াচে নয়; ঠিক চিকিৎসায় ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন; শতাব্দীর ভয় ও কলঙ্ক",
-   "limits": "৭০% একটা ঊর্ধ্বসীমা, একজন মানুষের জন্য কথা নয়; বহু দেশের গড় ছবি"
+   "supports": "মস্তিষ্কের একদল কোষের অতিরিক্ত বিদ্যুৎ সংকেত; এক অংশ বা পুরো শরীর নড়তে পারে; একবার খিঁচুনি মানেই মৃগী নয়; ছোঁয়াচে নয়; ঠিক চিকিৎসায় ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন; শতাব্দীর ভয় ও কলঙ্ক; মস্তিষ্কের একদল কোষে অতিরিক্ত বৈদ্যুতিক সংকেতে খিঁচুনি হয়; ছোঁয়াচে নয়; ঠিকমতো চিকিৎসায় ৭০ শতাংশ পর্যন্ত মানুষ খিঁচুনিমুক্ত থাকতে পারেন; ভুল ধারণা চিকিৎসা থেকে দূরে রাখে",
+   "limits": "৭০% একটা ঊর্ধ্বসীমা, একজন মানুষের জন্য কথা নয়; বহু দেশের গড় ছবি; মৃগী রোগের কথা; সব খিঁচুনি মৃগী নয়"
   },
   {
    "id": "ctg-seizure-attendants",
@@ -4199,8 +4199,8 @@
    "kind": "guideline",
    "url": "https://www.nhs.uk/symptoms/confusion/",
    "reviewed": "2024-05-28",
-   "supports": "হঠাৎ বিভ্রান্তি: সংক্রমণ, স্ট্রোক, চিনি কমা, মাথায় আঘাত, ওষুধ, মদ; সঙ্গে সঙ্গে সাহায্য; ধীরে হলে ডাক্তার",
-   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+   "supports": "হঠাৎ বিভ্রান্তি: সংক্রমণ, স্ট্রোক, চিনি কমা, মাথায় আঘাত, ওষুধ, মদ; সঙ্গে সঙ্গে সাহায্য; ধীরে হলে ডাক্তার; হঠাৎ এলোমেলো হলে এখনই হাসপাতাল; কারণ হতে পারে সংক্রমণ, স্ট্রোক, রক্তে চিনি কমা, মাথায় আঘাত, ওষুধ; পাশে থাকা, ছোট বাক্যে কথা, বেশি প্রশ্ন নয়, ওষুধ সঙ্গে নেওয়া",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; যুক্তরাজ্যের তথ্যপাতা"
   },
   {
    "id": "nhs-blushing",
@@ -5457,6 +5457,631 @@
    "doi": "10.7759/cureus.68640",
    "supports": "শিশু বিকাশ কেন্দ্রে আসা ৯০৬ অভিভাবকের ৭৮.৮% মাঝারি চাপে; ৭৭.৬% স্বামী বা স্ত্রীর সাহায্য পান",
    "limits": "২০১৯ সালে কেন্দ্রে আসা মানুষ; যারা আসতে পারেন না, তাঁদের কথা নেই"
+  },
+  {
+   "id": "nhs-talking-types",
+   "org": "NHS",
+   "title": "Types of talking therapy",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/types-of-talking-therapies/",
+   "reviewed": "2025-11-05",
+   "supports": "CBT-তে ভাবা ও করার ধরন বদলানো হয়, দুই দেখার মাঝে চর্চা থাকে; কাউন্সেলর শোনেন ও নিজের সমাধান খুঁজতে সাহায্য করেন; সম্পর্ক নিয়ে কাজ করা থেরাপি; EMDR-এ চোখ এপাশ-ওপাশ করতে করতে আঘাতের স্মৃতি নিয়ে কথা, স্মৃতির তীব্রতা কমতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেবার বর্ণনা বাংলাদেশের সঙ্গে নাও মিলতে পারে"
+  },
+  {
+   "id": "rcpsych-psychiatrist",
+   "org": "Royal College of Psychiatrists",
+   "title": "What to expect of your psychiatrist in the UK",
+   "year": "2015",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/treatments-and-wellbeing/what-to-expect-of-your-psychiatrist-in-the-uk",
+   "supports": "সাইকিয়াট্রিস্ট একজন চিকিৎসক; সমস্যা, জীবনের ঘটনা, ভাবনা, অনুভূতি ও শরীরের স্বাস্থ্যের কথা জিজ্ঞেস করেন",
+   "limits": "২০১৫ সালের পাতা, যুক্তরাজ্যের জন্য লেখা"
+  },
+  {
+   "id": "mind-in-therapy",
+   "org": "Mind",
+   "title": "What to expect from therapy and counselling",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/drugs-and-treatments/talking-therapy-and-counselling/what-happens-in-therapy/",
+   "supports": "প্রথম দেখায় আস্থা তৈরি হয়, প্রশ্ন করা যায়; তৈরি না থাকলে কোনো কথা বলতে হয় না; কথা গোপন থাকে, তবে গুরুতর বিপদ, তত্ত্বাবধায়ক ও আইনের কারণে ব্যতিক্রম আছে; দেখা শেষে মন ভারী লাগতে পারে; থেরাপিস্ট না মিললে বদলানো যায়",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেবার বর্ণনা বাংলাদেশের সঙ্গে নাও মিলতে পারে"
+  },
+  {
+   "id": "nhsinform-pmr",
+   "org": "NHS inform",
+   "title": "Progressive muscle relaxation",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/progressive-muscle-relaxation",
+   "reviewed": "2025-12-09",
+   "supports": "শ্বাস নিতে নিতে পেশি কয়েক সেকেন্ড শক্ত করা, ছাড়তে ছাড়তে ঢিলা করা; হাত, পা, পেট, বুক, পিঠ, কাঁধ, ঘাড়, মুখ; ব্যথার জায়গা বাদ",
+   "limits": "স্কটল্যান্ডের সাধারণ নির্দেশনা; কতটা কাজ করে সে তথ্য নেই"
+  },
+  {
+   "id": "va-pmr",
+   "org": "US Department of Veterans Affairs",
+   "title": "Progressive Muscle Relaxation",
+   "year": "2016",
+   "kind": "guideline",
+   "url": "https://www.va.gov/WHOLEHEALTHLIBRARY/tools/progressive-muscle-relaxation.asp",
+   "supports": "প্রায় ৫ সেকেন্ড আলতো করে শক্ত করা; টান ধরলে বা ব্যথা হলে থামা; বড় আঘাত, পেশির খিঁচুনি বা পিঠের সমস্যা থাকলে আগে ডাক্তারকে জিজ্ঞেস করা; শ্বাস আটকে না রাখা",
+   "limits": "যুক্তরাষ্ট্রের সাবেক সেনাদের স্বাস্থ্যসেবার পাতা; ২০১৬ সালে লেখা"
+  },
+  {
+   "id": "pmr-review-2024",
+   "org": "Psychology Research and Behavior Management",
+   "title": "Efficacy of Progressive Muscle Relaxation in Adults for Stress, Anxiety, and Depression: A Systematic Review",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10844009/",
+   "supports": "১৬ দেশের ৪৬টি প্রকাশনা, ৩,৪০০-র বেশি প্রাপ্তবয়স্ক; পেশি শক্ত করে ঢিলা করলে চাপ ও উদ্বেগ কমতে দেখা গেছে",
+   "limits": "শুধু ইংরেজি গবেষণা; ফল সব জায়গায় এক নয়; বিষণ্নতার বেলায় প্রমাণ কম"
+  },
+  {
+   "id": "nhs-facing-fears",
+   "org": "NHS Every Mind Matters",
+   "title": "Facing your fears",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/facing-your-fears",
+   "supports": "ভয়ের তালিকা, ০ থেকে ১০০ নম্বর; সবচেয়ে কম ভয়েরটা দিয়ে শুরু; ভয় অর্ধেক হওয়া পর্যন্ত থাকা; ধীরে পরের ধাপ; এড়ালে ভয় বাড়ে",
+   "limits": "নিজে করার সাধারণ কৌশল; সত্যিকারের বিপদ বা আঘাতের স্মৃতির জন্য নয়; পাতার বছর নিশ্চিত নয়"
+  },
+  {
+   "id": "nimh-psychotherapies",
+   "org": "US National Institute of Mental Health",
+   "title": "Psychotherapies",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/topics/psychotherapies",
+   "supports": "CBT ও এক্সপোজার থেরাপির বর্ণনা; আগে শরীরের কারণ দেখে নেওয়া; গোপনীয়তা ও কত দিন লাগবে জিজ্ঞেস করা; যথেষ্ট সময়ে না কমলে থেরাপিস্টকে বলা বা অন্য পথ দেখা",
+   "limits": "যুক্তরাষ্ট্রের পাতা"
+  },
+  {
+   "id": "rethink-recovery",
+   "org": "Rethink Mental Illness",
+   "title": "Mental health recovery",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://rethink.org/advice-and-information/living-with-mental-illness/treatment-and-support/recovery-and-mental-illness/",
+   "supports": "সেরে ওঠা মানে নিজের মতো ভালো থাকার পথ পাওয়া; পথে বাধা বা পিছিয়ে যাওয়া স্বাভাবিক; রুটিন, ঘুম, নড়াচড়া, বন্ধু, মনের ডায়েরি, ছোট লক্ষ্য",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেবার বর্ণনা বাংলাদেশের সঙ্গে নাও মিলতে পারে"
+  },
+  {
+   "id": "nhsborders-relapse",
+   "org": "NHS Borders",
+   "title": "Relapse prevention",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://rightdecisions.scot.nhs.uk/patient-information-leaflets/mental-health/relapse-prevention",
+   "supports": "নিজের আগাম লক্ষণ লিখে রাখা: ঘুম কমা, মন না বসা, আচরণ বদলানো; বদল মানেই অসুখ ফেরা নয়; পরিবার, বন্ধু, ধর্মীয় নেতা, ডাক্তার সাহায্য করতে পারেন",
+   "limits": "পর্যালোচনার তারিখ (৩১ মার্চ ২০২৬) পেরিয়েছে; বছরটি যাচাই দরকার"
+  },
+  {
+   "id": "nice-ng222-context",
+   "org": "NICE",
+   "title": "Depression in adults: treatment and management (NG222), Context",
+   "year": "2022",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/ng222/chapter/Context",
+   "supports": "প্রথমবারের পর প্রায় অর্ধেক মানুষের বিষণ্নতা আবার আসতে পারে; দ্বিতীয় ও তৃতীয়বারের পর সম্ভাবনা আরও বেশি",
+   "limits": "শুধু বিষণ্নতার হিসাব; একজন মানুষের ভবিষ্যৎ বলে না"
+  },
+  {
+   "id": "nccih-meditation",
+   "org": "US NCCIH",
+   "title": "Meditation and Mindfulness: Effectiveness and Safety",
+   "year": "2022",
+   "kind": "official",
+   "url": "https://www.nccih.nih.gov/health/meditation",
+   "supports": "৮৩টি গবেষণায় প্রায় ৮ শতাংশ মানুষের খারাপ লেগেছে, বেশির ভাগ উদ্বেগ বা মন খারাপ; চিকিৎসার বদলে নয়",
+   "limits": "যুক্তরাষ্ট্রের পাতা; গবেষণাগুলোর মান আলাদা"
+  },
+  {
+   "id": "who-dwm-2020",
+   "org": "World Health Organization",
+   "title": "Doing What Matters in Times of Stress: An Illustrated Guide",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.who.int/PUBLICATIONS/I/ITEM/9789240003927",
+   "supports": "চাপ সামলানোর ছবিসহ নির্দেশিকা; দিনে কয়েক মিনিট চর্চা; যে কেউ করতে পারেন",
+   "limits": "শুধু প্রকাশনার পাতা পড়া হয়েছে, পুরো বই নয়"
+  },
+  {
+   "id": "who-mental-disorders",
+   "org": "World Health Organization",
+   "title": "Mental disorders (fact sheet)",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-disorders",
+   "reviewed": "2026-09-11",
+   "supports": "প্রতি ৭ জনে প্রায় ১ জন; কার্যকর প্রতিরোধ ও চিকিৎসা আছে, বেশির ভাগ মানুষ তা পান না; বিষণ্নতায় প্রায় এক-তৃতীয়াংশ চিকিৎসা পান; সিজোফ্রেনিয়ায় মানুষ গড়ে নয় বছর আগে মারা যান; অপমান ও বৈষম্য",
+   "limits": "সারা বিশ্বের হিসাব, বাংলাদেশের নয়"
+  },
+  {
+   "id": "who-msd-2017",
+   "org": "World Health Organization",
+   "title": "Helping people with severe mental disorders live longer and healthier lives",
+   "year": "2017",
+   "kind": "official",
+   "url": "https://www.who.int/publications/i/item/WHO-MSD-MER-17.7",
+   "supports": "গুরুতর মানসিক রোগে মানুষ ১০ থেকে ২০ বছর আগে মারা যান, বেশির ভাগ ঠেকানো যায় এমন শরীরের অসুখে",
+   "limits": "২০১৭ সালের হিসাব; নতুন পাতায় সংখ্যাটা আলাদা"
+  },
+  {
+   "id": "nhs-ptsd-treatment",
+   "org": "NHS",
+   "title": "Treatment: Post-traumatic stress disorder",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/treatment/",
+   "reviewed": "2026-04-08",
+   "supports": "আঘাতকেন্দ্রিক CBT, EMDR, কখনো ওষুধ; বেশির ভাগ মানুষ ভালো হন, কারও কারও সময় বেশি লাগে; ডাক্তার না বললে ওষুধ বন্ধ নয়",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেবার বর্ণনা বাংলাদেশের সঙ্গে নাও মিলতে পারে"
+  },
+  {
+   "id": "nice-qs80-family",
+   "org": "NICE",
+   "title": "Psychosis and schizophrenia in adults (QS80), Statement 3: Family intervention",
+   "year": "2015",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/QS80/chapter/quality-statement-3-family-intervention",
+   "supports": "পরিবারকে নিয়ে অন্তত ১০টি দেখা, ৩ মাস থেকে ১ বছর; সামলানো সহজ হয়, আবার অসুস্থ হওয়া কমতে পারে",
+   "limits": "সাইকোসিস ও সিজোফ্রেনিয়ার জন্য লেখা; বাংলাদেশে সেবা সীমিত"
+  },
+  {
+   "id": "pharoah-2010-family",
+   "org": "Cochrane",
+   "title": "Family intervention for schizophrenia",
+   "year": "2010",
+   "kind": "review",
+   "url": "https://www.cochrane.org/de/CD000088",
+   "supports": "পরিবারকে নিয়ে কাজ করলে আবার অসুস্থ হওয়া কমতে পারে (৫৩টি গবেষণা)",
+   "limits": "প্রমাণের মান দুর্বল; পুরোনো পর্যালোচনা"
+  },
+  {
+   "id": "bd-mha-2018",
+   "org": "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+   "title": "মানসিক স্বাস্থ্য আইন, ২০১৮",
+   "year": "2018",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-details-1273.html",
+   "supports": "রোগীর মর্যাদা ও অধিকার (ধারা ৬); রোগী বা অভিভাবকের অনুমতি ছাড়া তথ্য প্রকাশ নয় (ধারা ৯); বুঝে সম্মতি দেওয়া (ধারা ২); স্বেচ্ছায় ভর্তি ও ছুটি চাওয়া (ধারা ১২); নাবালকের বেলায় অভিভাবকের সম্মতি (ধারা ১১)",
+   "limits": "আইনের পাঠ; সব জায়গায় একইভাবে মানা হয় কি না, আইন তা বলে না; আইনি পরামর্শ নয়"
+  },
+  {
+   "id": "bd-mha-commentary",
+   "org": "BJPsych International",
+   "title": "Newly enacted mental health law in Bangladesh",
+   "year": "2021",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8554921",
+   "supports": "আইনের ফাঁক: গোপনীয়তার খুঁটিনাটি নেই; সেবা বড় শহরে জড়ো",
+   "limits": "লেখকদের মতামত"
+  },
+  {
+   "id": "bd-services-2021",
+   "org": "BJPsych International",
+   "title": "The current state of mental healthcare in Bangladesh: part 1 – an updated country profile",
+   "year": "2021",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8554893",
+   "supports": "১৬ কোটির বেশি মানুষের জন্য প্রায় ২৬০ জন সাইকিয়াট্রিস্ট; সেবা মূলত শহরে; অনেকে আগে কবিরাজ বা ঝাড়ফুঁকের কাছে যান; লজ্জা বড় বাধা",
+   "limits": "২০২১ সালের হিসাব; এখন সংখ্যা আলাদা হতে পারে"
+  },
+  {
+   "id": "imams-bd-2025",
+   "org": "Brain and Behavior",
+   "title": "Attitude, Literacy, and Social Stigma Toward Mental Illness Among Islamic Religious Leaders (Imams) in Bangladesh: A Cross-Sectional Study",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12528799/",
+   "supports": "৩৫৮ জন ইমামের প্রায় ৮৭ শতাংশ মানেন, মানসিক রোগ একটা রোগ; প্রায় ৯৫ শতাংশ বলেন, নিজের ক্ষতির কথা বললে পেশাদার মানুষের কাছে নিতে হবে; প্রায় ৮৫ শতাংশ বিশ্বাস করেন চিকিৎসায় উন্নতি হয়",
+   "limits": "সুবিধামতো বাছা নমুনা, সব ইমামের কথা নয়"
+  },
+  {
+   "id": "lancet-stigma-2022",
+   "org": "King's College London",
+   "title": "The Lancet Commission on Ending Stigma and Discrimination in Mental Health",
+   "year": "2022",
+   "kind": "review",
+   "url": "https://www.kcl.ac.uk/news/the-lancet-commission-on-ending-stigma-and-discrimination-in-mental-health",
+   "supports": "অপমান অনেকের কাছে রোগের চেয়েও ভারী; সাহায্য ও কাজ পাওয়া কঠিন করে; অভিজ্ঞতা আছে এমন মানুষের সঙ্গে মেলামেশা অপমান কমানোর সবচেয়ে কার্যকর পথ",
+   "limits": "কমিশনের খবর পড়া হয়েছে, পুরো প্রতিবেদন নয়"
+  },
+  {
+   "id": "apa-professionals",
+   "org": "American Psychological Association",
+   "title": "Psychotherapy and professionals",
+   "year": "2017",
+   "kind": "guideline",
+   "url": "https://www.apa.org/ptsd-guideline/patients-and-families/psychotherapy-professionals",
+   "supports": "সাইকিয়াট্রিস্ট চিকিৎসক, ওষুধ লিখতে পারেন; সাইকোলজিস্ট সাধারণত পারেন না",
+   "limits": "যুক্তরাষ্ট্রের নিয়ম"
+  },
+  {
+   "id": "ranzcp-first-visit",
+   "org": "RANZCP, Your Health in Mind",
+   "title": "A first appointment",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.yourhealthinmind.org/psychiatry-explained/a-first-appointment",
+   "supports": "কী কষ্ট, শরীর, পরিবার, কাজ, সম্পর্ক জিজ্ঞেস করা হয়; রক্তচাপ বা পরীক্ষা হতে পারে; রোগের নাম জানতে কয়েকবার যেতে হতে পারে; ওষুধের তালিকা ও পুরোনো কাগজ সঙ্গে নেওয়া; কাউকে সঙ্গে নেওয়া যায়; পরিকল্পনা দুজনে মিলে",
+   "limits": "অস্ট্রেলিয়া ও নিউজিল্যান্ডের; বাংলাদেশে সময় অনেক কম হতে পারে"
+  },
+  {
+   "id": "ranzcp-whos-who",
+   "org": "RANZCP, Your Health in Mind",
+   "title": "Mental health professionals: who’s who",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.yourhealthinmind.org/psychiatry-explained/mental-health-professionals",
+   "supports": "সাইকিয়াট্রিস্ট চিকিৎসক, ওষুধ দেন; সাইকোলজিস্ট কথা ও চর্চা দিয়ে চিকিৎসা দেন, ওষুধ নয়; কাউন্সেলর শোনেন ও গুছিয়ে দেখতে সাহায্য করেন, প্রশিক্ষণ কী জেনে নিতে হয়; বুঝতে না পারলে সাধারণ ডাক্তার দিয়ে শুরু",
+   "limits": "অস্ট্রেলিয়া ও নিউজিল্যান্ডের; বছরটি যাচাই দরকার"
+  },
+  {
+   "id": "du-decp-service",
+   "org": "ঢাকা বিশ্ববিদ্যালয়, এডুকেশনাল অ্যান্ড কাউন্সেলিং সাইকোলজি বিভাগ",
+   "title": "কাউন্সেলিং সেবা",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://du.ac.bd/reFDetails/dept/51/157",
+   "supports": "সব বয়সের জন্য ব্যক্তি, দল, পরিবার ও দম্পতির কাউন্সেলিং; কলাভবনের চারতলা; শনি থেকে বৃহস্পতি, ৯টা থেকে ৫টা",
+   "limits": "ফি লেখা নেই; যাওয়ার আগে জেনে নিতে হবে"
+  },
+  {
+   "id": "nimh-children",
+   "org": "US National Institute of Mental Health",
+   "title": "Children and Mental Health: Is This Just a Stage?",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/publications/children-and-mental-health",
+   "supports": "কয়েক সপ্তাহ বা বেশি থাকলে, কষ্ট দিলে, স্কুল, ঘর বা বন্ধুত্বে বাধা দিলে সাহায্য; নিজের বা অন্যের ক্ষতির কথা বললে এখনই; মা-বাবা চিকিৎসার অংশ, স্কুলও সাহায্য করে",
+   "limits": "যুক্তরাষ্ট্রের পাতা"
+  },
+  {
+   "id": "who-mhgap-child",
+   "org": "World Health Organization",
+   "title": "mhGAP evidence centre: child and adolescent mental disorders",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/child-and-adolescent-mental-disorders",
+   "supports": "শিশুর বেলায় কথা ও চর্চার চিকিৎসা, মা-বাবাকে শেখানো; সাধারণ কেন্দ্রে ওষুধ নয় বা শুধু বিশেষজ্ঞের হাতে",
+   "limits": "অনেকগুলো প্রশ্নের সংক্ষেপ; বছরটি যাচাই দরকার"
+  },
+  {
+   "id": "nhs-mh-services",
+   "org": "NHS",
+   "title": "Mental health services",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/nhs-services/mental-health-services/",
+   "supports": "নিজে বা কেউ বিপদে থাকলে জরুরি নম্বরে ফোন বা জরুরি বিভাগে যাওয়া",
+   "limits": "যুক্তরাজ্যের; নম্বর এখানে নেওয়া হয়নি"
+  },
+  {
+   "id": "rcpsych-antidepressants",
+   "org": "Royal College of Psychiatrists",
+   "title": "Antidepressants",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/treatments-and-wellbeing/antidepressants",
+   "supports": "লক্ষণ সামলাতে সাহায্য করে, জীবনের সমস্যা মুছে দেয় না; কাজ বুঝতে সপ্তাহ লাগে; শুরুর অসুবিধা অনেক সময় কমে; হঠাৎ বন্ধ নয়, ডাক্তারের সঙ্গে ধীরে; মরে যাওয়ার ভাবনা এলে সঙ্গে সঙ্গে ডাক্তারকে; কথা বলে চিকিৎসার সঙ্গে চলে",
+   "limits": "যুক্তরাজ্যের পাতা; শুধু বিষণ্নতার ওষুধ নিয়ে"
+  },
+  {
+   "id": "mind-psychosis-help",
+   "org": "Mind",
+   "title": "How to support someone with psychosis",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/psychosis/helping-someone-whos-experiencing-psychosis/",
+   "supports": "ছোট, সহজ বাক্য; কষ্টটা মেনে নেওয়া, বিশ্বাসটা মেনেও নয়, উড়িয়েও নয়; শান্ত, নিরিবিলি জায়গা, দূরত্ব; ক্ষতির হুমকি থাকলে জরুরি নম্বর",
+   "limits": "যুক্তরাজ্যের পাতা"
+  },
+  {
+   "id": "rethink-behaviour",
+   "org": "Rethink Mental Illness",
+   "title": "Mental illness and behaviour changes: a guide for families and carers",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.rethink.org/advice-and-information/carers-hub/advice-for-loved-ones-and-carers/responding-to-unusual-behaviour-linked-to-mental-illness/",
+   "supports": "রাগের সময় নিজে শান্ত থাকা; তর্ক বা উপদেশ নয়; ভুল বিশ্বাসে তাল না দেওয়া; কষ্টটার কথা বলা",
+   "limits": "যুক্তরাজ্যের পাতা"
+  },
+  {
+   "id": "nhs-alcohol-poisoning",
+   "org": "NHS",
+   "title": "Alcohol poisoning",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+   "reviewed": "2026-06-04",
+   "supports": "একা না রাখা; জেগে থাকলে বসানো, অচেতন হলে কাত করে রাখা, শ্বাস দেখা; বমি করানো, ঠান্ডা পানিতে গোসল, কফি নয়; অচেতন হলে জরুরি নম্বর",
+   "limits": "মদের বিষক্রিয়া নিয়ে লেখা, অন্য নেশার জন্য আলাদা করে নয়"
+  },
+  {
+   "id": "who-pfa-2014",
+   "org": "World Health Organization",
+   "title": "Psychological first aid during Ebola virus disease outbreaks (provisional version)",
+   "year": "2014",
+   "kind": "guideline",
+   "url": "https://www.afro.who.int/sites/default/files/2017-06/9789241548847_eng.pdf",
+   "supports": "দেখা, শোনা, সাহায্যের সঙ্গে জোড়া; নরম গলা, নীরবতা মেনে নেওয়া, গল্প বলতে চাপ না দেওয়া, কেমন লাগা উচিত না বলা, মিথ্যা আশ্বাস নয়; পা মেঝেতে, যা দেখা যায় তার নাম বলা; নিজের বিশ্রাম",
+   "limits": "মহামারির জন্য বানানো সংস্করণ; ছোঁয়া নিয়ে নিষেধ সেই রোগের কারণে; মূল ২০১১ সালের বইটি খোলা যায়নি"
+  },
+  {
+   "id": "hrw-chains-2020",
+   "org": "Human Rights Watch",
+   "title": "People with Mental Health Conditions Living in Chains",
+   "year": "2020",
+   "kind": "official",
+   "url": "https://www.hrw.org/news/2020/10/06/people-mental-health-conditions-living-chains",
+   "supports": "প্রায় ৬০ দেশে মানসিক কষ্টে থাকা মানুষকে বেঁধে রাখা হয়; কারণ লজ্জা ও সেবার অভাব; ক্ষতি: অপুষ্টি, সংক্রমণ, স্নায়ু ও পেশির ক্ষতি, নতুন মানসিক আঘাত",
+   "limits": "মানবাধিকার সংস্থার খবর; পাতায় বাংলাদেশের নাম নেই"
+  },
+  {
+   "id": "mind-before-medicine",
+   "org": "Mind",
+   "title": "Before you take psychiatric medication",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/drugs-and-treatments/medication/before-taking-medication/",
+   "supports": "ডাক্তারকে বলা: অন্য ওষুধ, গর্ভ বা দুধ খাওয়ানো, আগের অভিজ্ঞতা, খাবারের নিয়ম (যেমন হালাল); জিজ্ঞেস করা: কীভাবে, কত দিন, কাজ করতে কত সময়, কীভাবে নিরাপদে বন্ধ",
+   "limits": "যুক্তরাজ্যের পাতা; অন্যের ওষুধ খাওয়া নিয়ে কিছু বলা নেই"
+  },
+  {
+   "id": "mind-carers",
+   "org": "Mind",
+   "title": "How to support yourself while caring for someone else",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/helping-someone-else/carers-friends-family-coping-support/looking-after-yourself/",
+   "supports": "যিনি যত্ন নেন তাঁরও সাহায্য, বিরতি ও ডাক্তার দরকার; নিজের যত্ন নিলে অন্যের যত্নও নেওয়া যায়",
+   "limits": "ভাতা ও সেবার অংশ যুক্তরাজ্যের"
+  },
+  {
+   "id": "mind-return-work",
+   "org": "Mind",
+   "title": "Returning to work",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/returning-to-work/",
+   "supports": "একটু একটু করে কাজে ফেরা, প্রথম দিনে কেউ সঙ্গে থাকা, প্রথম কয়েক সপ্তাহের পরিকল্পনা",
+   "limits": "২০২০ সালের পাতা, পর্যালোচনায় আছে"
+  },
+  {
+   "id": "nimh-outdoor",
+   "org": "জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট, ঢাকা",
+   "title": "Outdoor Services",
+   "year": "2020",
+   "kind": "official",
+   "url": "https://nimh.gov.bd/english/?p=680",
+   "supports": "বহির্বিভাগ সকাল ৮টা থেকে দুপুর ২টা ৩০; শুক্রবার ও সরকারি ছুটিতে বন্ধ; টিকিট ১০ টাকা",
+   "limits": "পাতায় তারিখ নেই, ভেতরের সংখ্যা ২০১৯ সালের; যাওয়ার আগে জেনে নিতে হবে"
+  },
+  {
+   "id": "pabna-outdoor",
+   "org": "মানসিক হাসপাতাল, পাবনা",
+   "title": "কি সেবা কিভাবে পাবেন",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://mentalhospital.pabna.gov.bd/pages/static-pages/697ff42335ce18e1c06dca58",
+   "supports": "বহির্বিভাগ সকাল ৮টা থেকে দুপুর ২টা ৩০; টিকিট দুপুর ১২টার মধ্যে, ১০ টাকা; সরকারি ছুটিতে বন্ধ; সাত দিনের ওষুধ বিনা মূল্যে; ভর্তিতে অভিভাবক, নাগরিকত্ব সনদ, দুটি ছবি ও অভিভাবকের পরিচয়পত্র লাগে; কাউন্সেলিং আছে",
+   "limits": "পাতাটি ২০২৬ সালের ২১ জানুয়ারি হালনাগাদ, ২০২৬-১২-২৩ তারিখে দেখা; নিয়ম ও দাম বদলাতে পারে"
+  },
+  {
+   "id": "pabna-contact",
+   "org": "মানসিক হাসপাতাল, পাবনা",
+   "title": "যোগাযোগ",
+   "year": "2025",
+   "kind": "official",
+   "url": "https://mentalhospital.pabna.gov.bd/pages/static-pages/697f6df335ce18e1c06b2fa5",
+   "supports": "ঠিকানা: হিমায়েতপুর, পাবনা সদর, পাবনা",
+   "limits": "২০২৬-১২-২৩ তারিখে দেখা"
+  },
+  {
+   "id": "dnc-centres",
+   "org": "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর",
+   "title": "চিকিৎসা কেন্দ্রের তালিকা",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://dnc.gov.bd/pages/static-pages/6922db9d933eb65569e0b50d",
+   "supports": "নেশার সরকারি চিকিৎসাকেন্দ্র ঢাকার তেজগাঁও, চট্টগ্রাম, রাজশাহী ও খুলনায়; লাইসেন্স পাওয়া বেসরকারি কেন্দ্রের তালিকা একই পাতায় আছে",
+   "limits": "২০২৬ সালের ২১ সেপ্টেম্বর হালনাগাদ, ২০২৬-১২-২৩ তারিখে দেখা; বেসরকারি তালিকার ফাইলটা পড়া হয়নি"
+  },
+  {
+   "id": "hpra-medicines",
+   "org": "HPRA (Ireland)",
+   "title": "Taking medicines safely",
+   "year": "",
+   "kind": "official",
+   "url": "https://www.hpra.ie/safety-information/how-we-monitor-safety/medicines/taking-medicines-safely",
+   "supports": "নিজের ওষুধ অন্যকে না দেওয়া, অন্যের ওষুধ না খাওয়া; অন্য ও ভেষজ ওষুধ আর গর্ভের কথা ডাক্তারকে বলা; ডাক্তার না বললে বন্ধ না করা",
+   "limits": "আয়ারল্যান্ডের ওষুধ নিয়ন্ত্রকের সাধারণ পরামর্শ"
+  },
+  {
+   "id": "evelina-school",
+   "org": "Guy's and St Thomas' NHS",
+   "title": "Returning to school after illness",
+   "year": "2022",
+   "kind": "guideline",
+   "url": "https://www.evelinalondon.nhs.uk/resources/patient-information/Back-to-school-after-illness.pdf",
+   "supports": "অল্প অল্প করে স্কুলে ফেরা; বন্ধুদের কী বলবে, আগে দুই-এক লাইন ঠিক করে নেওয়া; স্কুলের সঙ্গে কথা বলা",
+   "limits": "যেকোনো অসুখের পরের কথা, শুধু মনের নয়; পুনঃপর্যালোচনার তারিখ জুলাই ২০২৫ পার হয়েছে"
+  },
+  {
+   "id": "youngminds-school",
+   "org": "YoungMinds",
+   "title": "Problems at school",
+   "year": "",
+   "kind": "charity",
+   "url": "https://www.youngminds.org.uk/young-person/coping-with-life/problems-at-school/",
+   "supports": "কোনটা কঠিন, শিক্ষককে আগে জানানো; ধীরে ফেরা, কম ক্লাস, বাড়তি বিরতি চাওয়া যায়; যা বলতে চায় না, তা বলতে হয় না",
+   "limits": "যুক্তরাজ্যের স্কুলের কথা"
+  },
+  {
+   "id": "who-simh-bd-2020",
+   "org": "WHO",
+   "title": "Special Initiative for Mental Health: Bangladesh situational assessment",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://www.who.int/docs/default-source/mental-health/special-initiative/who-special-initiative-country-report---bangladesh---2020.pdf",
+   "supports": "দেশে ৫৬টি সরকারি হাসপাতালে মানসিক রোগের বহির্বিভাগ; চিকিৎসা দরকার এমন প্রাপ্তবয়স্কদের ৯২ শতাংশের মতো চিকিৎসা পান না; লজ্জা, যাতায়াতের খরচ ও \"ভূতের আছর\" ভাবা বড় বাধা; অনেকে আগে ওঝা-কবিরাজের কাছে যান",
+   "limits": "২০২০ সালের হিসাব; কোন ৫৬টি হাসপাতাল, তার তালিকা এখানে নেই"
+  },
+  {
+   "id": "nhs-mood-swings-empty",
+   "org": "NHS",
+   "title": "Symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/symptoms/",
+   "supports": "অল্প সময়ে মেজাজের বড় ওঠানামা, দীর্ঘদিনের ফাঁকা লাগা, দরকারের সময় সবাই ছেড়ে যাবে এই ভয় ও তার থেকে রাগ, মানুষকে হয় পুরো ভালো নয় পুরো খারাপ মনে হওয়া",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; গল্প সেই রোগের নাম বলে না, আর এমন হওয়া মানেই সেই রোগ নয়; যুক্তরাজ্যের পাঠকের জন্য"
+  },
+  {
+   "id": "nhs-mood-causes",
+   "org": "NHS",
+   "title": "Causes",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/causes/",
+   "supports": "একটা কারণ নেই, কয়েকটা জিনিস মিলে হয়: জন্মগত ঝোঁক, পরিবার, ছোটবেলার লম্বা ভয় বা কষ্ট",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; পাতার মস্তিষ্কের রাসায়নিকের কথাটা অনুমান হিসেবে লেখা, তাই গল্পে নেওয়া হয়নি; ছোটবেলার নির্যাতনের কথা পাতায় আছে, গল্পে বিস্তারিত নেই"
+  },
+  {
+   "id": "camhs-regulation",
+   "org": "Manchester University NHS Foundation Trust, CAMHS",
+   "title": "Emotional regulation",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mft.nhs.uk/camhs/advice/emotional-regulation",
+   "supports": "কারও অনুভূতি কয়েক সেকেন্ডে শূন্য থেকে একশোতে ওঠে; অনুভূতির নাম দেওয়া, ঘটনা মিলিয়ে দেখা, তাগিদটা চিনে ধীর শ্বাসে পার হতে দেওয়া, উল্টো কাজ করা, পরে ফিরে দেখা",
+   "limits": "যুক্তরাজ্যের কিশোর সেবার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "mind-managing-anger",
+   "org": "Mind",
+   "title": "Managing anger",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/managing-anger/",
+   "supports": "সাড়া দিতে একটু দেরি করা, ধীরে শ্বাস, সরে যাওয়া, ফোন বা কম্পিউটার থেকে ওঠা, সামলে নিয়ে আবার কথায় ফেরা",
+   "limits": "যুক্তরাজ্যের একটি দাতব্য সংস্থার সাধারণ পরামর্শ"
+  },
+  {
+   "id": "mind-friends-limits",
+   "org": "Mind",
+   "title": "For friends and family",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/borderline-personality-disorder-bpd/for-friends-and-family/",
+   "supports": "গরম মুহূর্তে তর্ক না করা, একটু সরে গিয়ে ফেরা, শান্ত সময়ে পরিষ্কার সীমা ঠিক করা, কী হলে শুরু হয় তা চেনা, নিজের যত্ন নেওয়া",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা, নাম গল্পে নেই; পরামর্শ, পরীক্ষা করা ফল নয়"
+  },
+  {
+   "id": "burklund-2014",
+   "org": "Burklund LJ, Creswell JD, Irwin MR, Lieberman MD. Frontiers in Psychology 2014;5:221",
+   "title": "The common and distinct neural bases of affect labeling and reappraisal in healthy adults",
+   "year": "2014",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970015/",
+   "supports": "নিজের অনুভূতির নাম বললে কষ্ট কিছুটা কমেছে, অ্যামিগডালার সাড়া কমেছে, সামনের অংশ বেশি জেগেছে",
+   "limits": "মাত্র ৩৯ জন সুস্থ মানুষ, বয়স ৫৫ থেকে ৭৫, বেশির ভাগ নারী; ছবি দেখে মাপা, সত্যিকারের ঝগড়ায় নয়"
+  },
+  {
+   "id": "miller-2020-empty",
+   "org": "Miller CE, Townsend ML, Day NJS, Grenyer BFS. PLoS ONE 2020;15(7):e0233970",
+   "title": "Measuring the shadows: A systematic review of chronic emptiness …",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329066/",
+   "supports": "৯৯টি গবেষণা মিলিয়ে: ফাঁকা লাগা মানে নিজের থেকে ও অন্যদের থেকে বিচ্ছিন্ন বোধ; বোঝা ও মাপা কঠিন, গবেষণা কম",
+   "limits": "একটি নির্দিষ্ট রোগের মানুষদের নিয়ে; সবার বেলায় খাটে কি না জানা নেই"
+  },
+  {
+   "id": "nice-talk-team",
+   "org": "NICE, UK",
+   "title": "What treatment should I be offered?",
+   "year": "2009",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/cg78/ifp/chapter/What-treatment-should-I-be-offered-for-borderline-personality-disorder",
+   "supports": "কথা বলে চিকিৎসা, একটি দলের সঙ্গে; সাধারণত এক বছর বা বেশি সময় লাগতে পারে",
+   "limits": "একটি নির্দিষ্ট রোগের নির্দেশিকা; বাংলাদেশে এমন সেবা কোথায় আছে, আলাদা করে দেখা বাকি"
+  },
+  {
+   "id": "nhs-thyroid-over",
+   "org": "NHS",
+   "title": "Overactive thyroid (hyperthyroidism): Symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/",
+   "supports": "থাইরয়েড বেশি চললে অস্থিরতা, খিটখিটে মেজাজ, মেজাজের ওঠানামা, ঘুমের কষ্ট, বুক ধড়ফড়; রক্ত পরীক্ষায় বোঝা যায়",
+   "limits": "অনেকের এসব লক্ষণ থাইরয়েড ছাড়াও হয়"
+  },
+  {
+   "id": "healthdirect-divorce",
+   "org": "Healthdirect Australia",
+   "title": "Coping with divorce or breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.healthdirect.gov.au/coping-with-divorce-or-breakup",
+   "supports": "শরীর ও মনে জোরালো সাড়া স্বাভাবিক, ঘুমের কষ্টও; যা হাতে আছে তা দিয়ে শুরু, সাহায্য চাওয়া, যোগাযোগ রাখা, চেপে না রাখা, সময় লাগে; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার; সন্তানকে বলা যে তার দোষ নয়, সে সব সময় ভালোবাসার, দিক বাছতে না বলা",
+   "limits": "অস্ট্রেলিয়ার সরকারি স্বাস্থ্যসেবার সাধারণ পরামর্শ, গবেষণাপত্র নয়; আইন ও পরিবারের গড়ন বাংলাদেশের মতো নয়"
+  },
+  {
+   "id": "better-health-children",
+   "org": "Better Health Channel, Victoria State Government",
+   "title": "Family breakups - supporting children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/family-breakups-supporting-children",
+   "supports": "তাদের দোষ নয়, দুজনেই ভালোবাসেন, এ কথা বারবার বলা; সন্তানকে দিয়ে অন্যজনের খোঁজ নেওয়া নয়, বড়দের রাগে না টানা; নিয়মিত রুটিন; কষ্টের চিহ্ন দুঃস্বপ্ন, জেদ, স্কুলে সমস্যা, খাওয়া, মাথাব্যথা, বিছানা ভেজানো",
+   "limits": "অস্ট্রেলিয়ার একটি রাজ্যের সরকারি পাতা, গবেষণাপত্র নয়; ঘরে নির্যাতন থাকলে দুই বাড়ির নিয়ম আলাদা করে ভাবতে হয়"
+  },
+  {
+   "id": "sbarra-2015",
+   "org": "Sbarra DA. Psychosomatic Medicine 2015;77(3):227-236",
+   "title": "Divorce and Health: Current Trends and Future Directions",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4397145/",
+   "supports": "গড়ে স্বাস্থ্যের ঝুঁকির সঙ্গে সম্পর্ক আছে, তবু বেশির ভাগ মানুষ সামলে ওঠেন; ১০ থেকে ১৫ শতাংশের বড় কষ্ট থাকে; দশ সপ্তাহের পরও ঘুমের সমস্যা থাকলে সেটা গুরুত্বপূর্ণ",
+   "limits": "বেশির ভাগ গবেষণা পশ্চিমা দেশের; তালাকই কারণ কি না প্রমাণিত নয়"
+  },
+  {
+   "id": "oliffe-2022",
+   "org": "Oliffe JL, Kelly MT, Gonzalez Montaner G, et al. Qualitative Health Research 2022;32(10):1464-1476",
+   "title": "Mapping Men’s Mental Health Help-Seeking After an Intimate Partner Relationship Break-Up",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9411703/",
+   "supports": "পুরুষেরা বাইরে কষ্ট লুকাতে পারেন, কারও কারও বিচারের ভয় ছিল; ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন",
+   "limits": "মাত্র ৪৭ জন, কানাডা ও অস্ট্রেলিয়ার; সাক্ষাৎকার, কত জনের এমন হয় তা মাপে না"
+  },
+  {
+   "id": "nahar-2020",
+   "org": "Nahar JS, Algin S, Sajib MWH, Ahmed S, Arafat SMY. International Journal of Social Psychiatry 2020;66(5):485-488",
+   "title": "Depressive and anxiety disorders among single mothers in Dhaka",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://journals.sagepub.com/doi/10.1177/0020764020920671",
+   "supports": "২০১৬ থেকে ১৭ সালে ঢাকার ১৫৬ জন একা মায়ের ৪৮.৮ শতাংশের বিষণ্নতা বা দুশ্চিন্তার রোগ পাওয়া গেছে",
+   "limits": "শুধু সারাংশ পড়া হয়েছে; বেছে নেওয়া নমুনা, কত জন তালাকপ্রাপ্ত তা বলা নেই; কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "daily-star-single-mothers",
+   "org": "The Daily Star, Bangladesh",
+   "title": "The hidden struggles of single mothers in Dhaka",
+   "year": "2025",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/opinion/views/news/the-hidden-struggles-single-mothers-dhaka-3972751",
+   "supports": "ঢাকার ৯ জন একা মায়ের কথায় আত্মীয়দের প্রশ্ন, আর প্রতিবেশীদের নিজের সন্তানকে মিশতে না দেওয়া",
+   "limits": "মতামত লেখা, মাত্র ৯ জন মধ্যবিত্ত মা; সবার কথা নয়"
   },
   {
    "id": "bahari-2021",

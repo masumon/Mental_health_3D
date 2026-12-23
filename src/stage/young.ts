@@ -47,4 +47,6 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   // Thirty-two and thirty, grown and unmarried: cousins at the same wedding.
   masud: { from: 'arif', look: { tint: { cloth: '#e9dcc0' } } },
   ruma: { from: 'salma', look: { tint: { cloth: '#bfe0d2', scarf: '#ffe6b8' } } },
+  // Eight, a girl whose parents now live in two houses.
+  titli: { from: 'tuli', look: { young: { size: 0.76, head: 1.2, slim: 0.85 }, tint: { cloth: '#a9d8ff', scarf: '#dff0ff' } } },
 };

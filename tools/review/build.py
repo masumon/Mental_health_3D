@@ -154,6 +154,12 @@ doc.add_page_break(); doc.add_heading('সব পাঠের সঙ্গে �
 doc.add_heading('শান্ত হওয়ার পাতা', 2); t = grid(COLS, HEADS)
 for s in load('src/content/calm.json')['steps']: says(t, s['id'], f'{s["text"]}\n{s["more"]}', s['evidence'], '')
 says(t, 'calm-dizzy', 'মাথা ঘুরলে থামুন, স্বাভাবিক শ্বাস নিন।', ['meuret-ritz-2010'], 'শ্বাসের সময় পর্দায়')
+pr = load('src/content/practice.json')
+doc.add_heading('নিজে করার চর্চার পাতা', 2); t = grid(COLS, HEADS)
+for k in ('title', 'lead', 'warn', 'about'): says(t, f'do-{k}', pr[k], pr['evidence'], '')
+for p in pr['sets']:
+    for s in p['steps']: says(t, s['id'], f'{s["text"]}\n{s["more"]}', s['evidence'], p['title'])
+for k, x in (('hold', 'আস্তে শক্ত করুন'), ('let', 'এবার ছেড়ে দিন')): says(t, f'do-{k}', x, ['va-pmr', 'nhsinform-pmr'], 'পেশির ধাপে পর্দায়')
 doc.add_heading('কোথায় কষ্ট?', 2); t = grid(COLS, HEADS)
 body = load('src/content/body.json')
 for s in body['spots']:
@@ -164,7 +170,7 @@ for name, d in h['doors'].items():
     for k, x in enumerate(d['lines'], 1): says(t, f'help-{name}-{k}', x, d['evidence'], d.get('ask', d['title']))
     if d.get('list'): says(t, f'help-{name}-list', d['list']['title'] + '\n' + '\n'.join('· ' + x for x in d['list'].get('items', em['dangerSigns']['items'])) + ('\n' + d['list']['end'] if d['list'].get('end') else ''), em['dangerSigns']['evidence'] if name == 'danger' else [], 'তালিকা')
 for x in [em['emergency'], *em['helplines']]: says(t, x['dial'], f'{x["name"]}: {x["number"]}\n{x["detail"]} {x.get("note", "")}', [x['evidence']], f'নম্বর, {bn(em["verified"])} তারিখে মেলানো')
-for x in em['places']: says(t, 'place', f'{x["name"]}\n{x["detail"]}', [x['evidence']], 'ঠিকানা')
+for x in em['places']: says(t, 'place', f'{x["name"]}\n{x["detail"]}', x['evidence'], 'ঠিকানা')
 
 for name in STORIES: lesson(name)
 

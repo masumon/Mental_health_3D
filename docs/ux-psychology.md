@@ -163,6 +163,13 @@ For whoever cannot name it: point to where it hurts. The body in the middle, the
 - The line to emergency help is on the first step, because chest pain is not always panic.
 - The last step leads to a person, and says that it is nobody's fault if it did not help.
 
+### Practice (`PracticePage.tsx`, `#/practice`)
+
+- For a good day, so it begins with a choice, unlike calm. Breath is the first door and leads to calm.
+- The flower closes while a muscle is held and opens as it is let go. It never starts by itself.
+- What to do when it feels worse is on the first step of each, above the button: stop. "থামা মানে ব্যর্থ হওয়া নয়।"
+- Nothing is counted, saved or praised: a missed day must not feel like a failure (F6).
+
 ### Help (`HelpPage.tsx`, `#/help`)
 
 | Order | Door | Why there |

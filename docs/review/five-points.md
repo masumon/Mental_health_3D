@@ -41,6 +41,10 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `marriage-health` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `shame-cycle` | yes | yes | yes | yes | now yes, family part, when yes, where yes |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
+| `first-visit` | part | yes | yes | yes | now part, family yes, when yes, where yes |
+| `first-minutes` | part | part | now | yes | now yes, family yes, when yes, where part |
+| `when-to-go` | yes (`recognise`) | part | now | yes | now yes, family yes, when yes, where yes |
+| `therapies` | yes (threads, steps of the ghat) | part | no | yes | therapy yes, family yes, medicine in general yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
@@ -57,6 +61,11 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `all-eyes` | yes, by `feels` | yes, a long breath in which the eyes grow small | yes, nerves, hands, throat and brain | yes | now yes, family yes, when yes, where yes |
 | `online-threat` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `slow-learning` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `practice` | yes (water over the steps) | part | no | yes | practice yes, doctor yes |
+| `who-helps` | yes (glass wall, threads, water) | part | yes (mockery, harmful cures) | yes | family yes, friend yes, teacher yes, imam yes, doctor yes |
+| `recovery` | yes (water over the steps) | part | part | yes | family yes, doctor yes, school yes, work yes, rights yes |
+| `storm-inside` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `after-divorce` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -129,6 +138,10 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `all-eyes` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `online-threat` | y | y | y | y | y | y | y | p | y | y | y | y | y | y |
 | `slow-learning` | y | y | y | y | y | y | y | y | y | y | y | y | p | y |
+| `storm-inside` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `after-divorce` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+
+The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
