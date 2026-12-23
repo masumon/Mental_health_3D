@@ -11,7 +11,7 @@ export default async ({ open, lesson, at, btn, engine, until, step, clean, ready
   await p.locator('.ask').getByRole('button', { name: 'আমাকে বল' }).click();
   await p.getByText('আগে শোনা, পরে বলা').waitFor();
   await step(p, 6);
-  await p.getByText('মাসুদ আর রুমার পাশে দাঁড়িয়ে').waitFor({ timeout: 240000 });
+  await p.getByText('মাসুদ আর কেয়ার পাশে দাঁড়িয়ে').waitFor({ timeout: 240000 });
   await p.locator('.ask').getByRole('button', { name: 'কাজ কেমন চলছে' }).click();
   await p.getByText('পাথর নামতে থাকে').waitFor();
   await step(p, 7);

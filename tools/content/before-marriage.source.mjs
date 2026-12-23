@@ -12,7 +12,7 @@ const mirror = { away: ['aunt', 'girl', 'mate'], stretch: 1, poses: { hero: 'wip
 const chair = { away: ['aunt', 'girl', 'dress', 'glass'], stretch: 1, poses: { hero: 'wipe', near: 'sit', mate: 'wipe' } };
 const guests = { away: ['near', 'girl', 'mate'], stretch: 1, poses: { hero: 'wipe', aunt: 'wonder' } };
 const together = { away: ['aunt', 'girl', 'dress', 'glass'], stretch: 0.6, mood: 0, poses: { hero: 'toRight', near: 'holdLeft', mate: 'sit' } };
-/** The wedding tent of another evening. Masud holds the plate; Ruma comes to stand beside him later. */
+/** The wedding tent of another evening. Masud holds the plate; Keya comes to stand beside him later. */
 const asked = { away: ['near'], glow: ['nuri'], poses: { hero: 'heed' } };
 const porch = { away: ['aunt', 'near', 'dress', 'glass'], stretch: 0.6, poses: { hero: 'sit', girl: 'lost' } };
 
@@ -24,7 +24,7 @@ export default {
   subtitle: 'তানিয়া, আরিফ আর মাঝখানের দেয়াল',
   audience: 'যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন',
   ages: ['teen', 'adult'],
-  contentNote: 'বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। বিয়ে হয়নি বলে খোঁটা শোনার দৃশ্যও আছে। তানিয়া, আরিফ, মাসুদ ও রুমা বানানো চরিত্র।',
+  contentNote: 'বিয়ের চাপ, যৌতুক আর কম বয়সে বিয়ের কথা আছে। কোনো নির্যাতনের দৃশ্য নেই। বিয়ে হয়নি বলে খোঁটা শোনার দৃশ্যও আছে। তানিয়া, আরিফ, মাসুদ ও কেয়া বানানো চরিত্র।',
   objectives: ['বিয়ের কথা উঠলে শরীরে কী হয়', 'আগে কোন পাঁচটা কথা বলা যায়', 'কখন, কাকে জানাবেন'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। কাকে বা কখন বিয়ে করবেন, তা এই app বলে না। আইনের কথাগুলো একজন আইনজীবী এখনো মেলাননি।',
   scenes: [
@@ -118,7 +118,7 @@ export default {
         { text: 'সময় হলে জানাব, খালা। মিষ্টিটা দারুণ হয়েছে।', ev: [], voice: 'other', who: 'hero', cue: { view: 'wide', ease: 5, stage: { stretch: 0.6, mood: 0 } } },
       ],
       interaction: {
-        type: 'say', prompt: 'মাসুদ আর রুমার পাশে দাঁড়িয়ে আপনি কী বলবেন?',
+        type: 'say', prompt: 'মাসুদ আর কেয়ার পাশে দাঁড়িয়ে আপনি কী বলবেন?',
         cue: { view: 'pair', stage: { ...asked, away: [], stretch: 0.6, thoughts: [], poses: { hero: 'heed', near: 'hearLeft' } } },
         options: [
           { text: 'আর দেরি করলে কেউ পাবি না।', fits: false, cue: { view: 'nuri', stage: { stretch: 1, mood: 0.2 } }, reply: 'আরও পাথর পড়ে। কথাটা তারা আগেই অনেকবার শুনেছে।', evidence: ['nhs-helping-others'] },
@@ -206,7 +206,7 @@ export default {
       ],
     },
   ],
-  casting: { chamber: { hero: 'tania', near: 'jamila' }, biye: { hero: 'masud', near: 'ruma' } },
+  casting: { chamber: { hero: 'tania', near: 'jamila' }, biye: { hero: 'masud', near: 'keya' } },
   keyTerms: [
     { term: 'সম্মতি', en: 'Consent', meaning: 'ভয় বা চাপ ছাড়া নিজের ইচ্ছায় হ্যাঁ বলা।', evidence: ['gov-forced-marriage'] },
     { term: 'যৌতুক', en: 'Dowry', meaning: 'বিয়ের শর্ত হিসেবে চাওয়া বা দেওয়া টাকা বা জিনিস। আইনে দেনমোহর যৌতুক নয়।', evidence: ['bd-dowry-2018'] },
