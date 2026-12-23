@@ -18,6 +18,8 @@ export interface FigureLook {
   tint?: Partial<Record<'cloth' | 'pants' | 'scarf' | 'hair' | 'skin', string>>;
   /** Someone younger than the figure they borrow: the whole person smaller, the head less so, the trunk and arms slimmer. */
   young?: { size: number; head: number; slim: number };
+  /** A lower leg lost below the knee: a short stump stays, and the trouser leg closes over it. Only for figures in trousers. */
+  lost?: 'L' | 'R';
 }
 export interface FigureDrive { breath: number; tremor: number; time: number; still: boolean; }
 
@@ -109,6 +111,7 @@ export class Figure {
     // Set last, so that every length above is that of the grown figure. The head gives back what the slimmer chest would take from it.
     const { size, head, slim } = this.young;
     this.bones.get('head')!.scale.set(head / slim, head, head / slim);
+    if (look.lost) { this.bones.get(`shin${look.lost}`)!.scale.set(0.82, 0.3, 0.82); this.bones.get(`foot${look.lost}`)!.scale.setScalar(0.02); }
     this.root.scale.setScalar(size);
     this.root.add(scene);
   }

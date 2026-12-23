@@ -93,6 +93,9 @@ export const PLACE_IDS = [
   'duighor',
   'moshari',
   'dupur',
+  'dorji',
+  'dorjiraat',
+  'dialysis',
   'ayna',
   'iskul',
   'chador',
@@ -164,5 +167,6 @@ export const WHO = [
   'masud',
   'keya',
   'emon',
+  'hashem',
 ] as const;
 export type Who = (typeof WHO)[number];

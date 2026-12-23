@@ -101,6 +101,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Recorded Bangladeshi voice | [voice](docs/assets-and-licences.md#voice) | BLOCKED: uses the phone's own Bengali voice |
 | All other topics | [docs/topics](docs/topics/README.md) | each has a builder on its own branch; all are listed on the home page |
 | The one who cares for everyone: Halima and the tea that goes cold, 10 scenes | `#/lesson/carer` | written, not run yet, REVIEW REQUIRED |
+| Everybody asks about the body: Hashem the tailor and the shutter of his shop, 10 scenes | `#/lesson/long-illness` | written, not run yet, REVIEW REQUIRED |
 
 ## Run
 

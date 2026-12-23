@@ -5187,6 +5187,226 @@
    "app_use_bn": "যে মানুষটা সেবা করে",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-480",
+   "source_key": "NICE-CG91",
+   "claim_bn": "লম্বা অসুখ ও বিষণ্নতা একে অন্যকে টানে; চিকিৎসায় দুটোরই উপকার হতে পারে",
+   "source_title": "Depression in adults with a chronic physical health problem",
+   "publisher": "NICE",
+   "url": "https://www.nice.org.uk/guidance/cg91/ifp/chapter/Depression-and-long-term-physical-health-problems",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের; পাতায় তারিখ নেই",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-481",
+   "source_key": "NHS-AMPUTATION",
+   "claim_bn": "শোক; না থাকা অঙ্গের অনুভূতি ও ব্যথা সত্যি, চিকিৎসা আছে",
+   "source_title": "Amputation",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/tests-and-treatments/amputation/",
+   "doi": "",
+   "published": "2023-02-17",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-482",
+   "source_key": "PHANTOM-MAP",
+   "claim_bn": "হাত হারানোর পরও মস্তিষ্কের মানচিত্রে হাতের জায়গা থাকে",
+   "source_title": "Phantom limb study",
+   "publisher": "NIH ও University of Cambridge",
+   "url": "https://www.nih.gov/news-events/news-releases/phantom-limb-study-rewires-our-understanding-brain",
+   "doi": "",
+   "published": "2025-08-21",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "তিনজন, হাত নিয়ে",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-483",
+   "source_key": "RCPSYCH-PHYS",
+   "claim_bn": "লুকানো, একা হয়ে যাওয়া, তারিখ বাদ পড়া; ডাক্তারকে শরীর ও মন দুটোই বলা",
+   "source_title": "Physical illness and mental health",
+   "publisher": "Royal College of Psychiatrists",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/physical-illness-and-mental-health",
+   "doi": "",
+   "published": "2023-02",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-484",
+   "source_key": "BD-DM-DEP",
+   "claim_bn": "চার জেলার ৩৯০ ডায়াবেটিস রোগীর ২৫.৯% এর বিষণ্নতার লক্ষণ",
+   "source_title": "Depression among people with diabetes in Bangladesh",
+   "publisher": "BMC Psychiatry",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10214671/",
+   "doi": "",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "বাছাই পরীক্ষা, দৈব নমুনা নয়",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-485",
+   "source_key": "DUK-FOOT",
+   "claim_bn": "পায়ের নতুন ঘা, ফোলা, রং বদলে ২৪ ঘণ্টার মধ্যে দেখানো",
+   "source_title": "Serious foot problems",
+   "publisher": "Diabetes UK",
+   "url": "https://diabetes.org.uk/guide-to-diabetes/complications/feet/serious-foot-problem",
+   "doi": "",
+   "published": "2024-12-24",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের পথ",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-486",
+   "source_key": "BD-DIS-2024",
+   "claim_bn": "প্রতিবন্ধী মানুষের মন শরীরের আড়ালে বাদ পড়ে; কলঙ্ক, যাতায়াতের বাধা",
+   "source_title": "Disability and mental health in Bangladesh",
+   "publisher": "Acta Psychologica",
+   "url": "https://ueaeprints.uea.ac.uk/98069/1/Saba_etal_2024_ActaPsychologica.pdf",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "৫৫ জনের সাক্ষাৎকার",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-487",
+   "source_key": "DIS-ETIQUETTE",
+   "claim_bn": "তাঁর সঙ্গেই কথা; সাহায্যের আগে জিজ্ঞেস; ক্রাচ না ধরা",
+   "source_title": "Disability Etiquette",
+   "publisher": "New York State",
+   "url": "https://www.ny.gov/office-chief-disability-officer/disability-etiquette",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাষ্ট্রের; তারিখ নেই",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-488",
+   "source_key": "BD-DIS-ACT",
+   "claim_bn": "কাজ, আসন, নিবন্ধন ও পরিচয়পত্রের অধিকার",
+   "source_title": "Rights and Protection of Persons with Disabilities Act, 2013",
+   "publisher": "বাংলাদেশ সরকার",
+   "url": "https://social.desa.un.org/sites/default/files/migrated/15/2019/11/Bangladesh_Rights-and-Protection-of-Persons-with-Disabilities-Act-2013.pdf",
+   "doi": "",
+   "published": "2013",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "ইংরেজি অনুবাদ; মাঠের চিত্র নয়",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-489",
+   "source_key": "BD-PSOSK",
+   "claim_bn": "প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্র ১০৩টি: থেরাপি, কাউন্সেলিং, উপকরণ",
+   "source_title": "CRPD/C/BGD/RQ/1",
+   "publisher": "United Nations",
+   "url": "https://digitallibrary.un.org/record/3903918/files/CRPD_C_BGD_RQ_1-EN.pdf",
+   "doi": "",
+   "published": "2020-01-07",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সরকারের নিজের হিসাব, পুরোনো",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-490",
+   "source_key": "NHS-DIALYSIS",
+   "claim_bn": "সপ্তাহে প্রায় তিনবার, চার ঘণ্টা; ক্লান্তি, টান, মাথা ঘোরা",
+   "source_title": "Dialysis: what happens",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/dialysis/what-happens/",
+   "doi": "",
+   "published": "2025-09-10",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের",
+   "related_topics": [
+    "T49"
+   ],
+   "app_use_bn": "শরীরের খবর সবাই নেয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

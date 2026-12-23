@@ -321,6 +321,12 @@
       "taken": "বেয়াদবি নয়",
       "still": "kb-looks-1",
       "evidence": ["raisingchildren-puberty", "nimh-teen-brain", "unicef-body-image"]
+    },
+    "long-illness": {
+      "sees": ["শরীরের কথা জিজ্ঞেস করলে শুধু বলে, \"ভালো আছি\"", "নিজের যত্ন ও ডাক্তারের তারিখ ছেড়ে দিচ্ছে"],
+      "taken": "অবহেলা বা অলসতা নয়, আর \"এমন অসুখে মন তো খারাপ হবেই\" বলেও শেষ নয়",
+      "still": "lg-onset-6",
+      "evidence": ["rcpsych-physical", "duk-burnout"]
     }
   }
 }
