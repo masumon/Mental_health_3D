@@ -18,7 +18,7 @@ Then tell the coding agent:
 
 > Read AGENTS.md and docs/not-tested.md. Then open test-results/check.txt and fix what it shows, one cause at a time, with the smallest change. Do not skip or weaken a test. Run `npm run check -- quick` after each fix. When it is clean, go through "Not looked at" with me and update docs/not-tested.md.
 
-**Pictures that are missing now**: 1392 of them (`after-flood` all 50, `after-trauma` all 48, `anger` all 55, `autism` all 46, `bipolar` all 53, `body-pain` all 49, `breakup` all 55, `caught-between` all 58, `child-bride` all 60, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `exam-bullying` all 56, `first-year` all 53, `gambling` all 55, `jinn-or-fit` all 45, `low-mood` 42, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `panic-inside` 3, `postpartum` all 56, `pregnancy` all 59, `sleep-paralysis` 1, `tension` 2, `unreality` 1, `voices` all 67). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
+**Pictures that are missing now**: 2149 of them (`adhd` all 50, `after-flood` all 50, `after-trauma` all 58, `all-eyes` all 56, `anger` all 55, `attraction` all 64, `autism` all 46, `bipolar` all 53, `body-pain` all 49, `breakup` all 55, `caught-between` all 58, `child-away` all 62, `child-bride` all 60, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `epilepsy` all 52, `exam-bullying` all 56, `first-year` all 53, `food-and-body` all 53, `gambling` all 55, `grief` all 60, `hurt-at-home` all 55, `jinn-or-fit` all 45, `low-mood` 42, `marriage-health` all 64, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `online-threat` all 56, `panic-inside` 3, `phobia` all 58, `postpartum` all 56, `pregnancy` all 59, `shame-cycle` all 62, `sleep-paralysis` 1, `slow-learning` all 55, `tension` 2, `unreality` 1, `voices` all 67). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
 
 ## What was checked, and when
 
@@ -43,7 +43,7 @@ Then tell the coding agent:
 
 ## Not looked at
 
-- [ ] All thirty-three lessons played from start to end by a person, at the calm pace, with sound
+- [ ] All forty-six lessons played from start to end by a person, at the calm pace, with sound
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
