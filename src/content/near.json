@@ -225,6 +225,12 @@
       "taken": "জেদ বা শখ নয়",
       "still": "fb-outside-2",
       "evidence": ["nhs-eating", "nhs-eating-parents"]
+    },
+    "child-away": {
+      "sees": ["হঠাৎ চুপ হয়ে যায়, ঠিকমতো খায় না", "বারবার পেট বা মাথা ব্যথা বলে"],
+      "taken": "বাহানা বা অকৃতজ্ঞতা নয়",
+      "still": "cw-outside-3",
+      "evidence": ["aboutkidshealth-homesick", "rch-anxiety"]
     }
   }
 }

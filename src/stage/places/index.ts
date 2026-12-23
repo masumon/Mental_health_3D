@@ -31,6 +31,7 @@ import { ghupchi } from './ghupchi';
 import { ghur } from './ghur';
 import { hall } from './hall';
 import { heshel } from './heshel';
+import { hostel } from './meje';
 import { karkhana } from './karkhana';
 import { kash } from './kash';
 import { khabar } from './khabar';
@@ -41,6 +42,7 @@ import { kol } from './kol';
 import { kone } from './kone';
 import { maaghor } from './chula';
 import { maath } from './maath';
+import { meje } from './meje';
 import { meramat } from './bazar';
 import { mess } from './mess';
 import { mor } from './mor';
@@ -137,4 +139,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   ghur,
   shreni,
   thala,
+  meje,
+  hostel,
 };
