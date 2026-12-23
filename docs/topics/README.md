@@ -57,7 +57,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T50 | তালাক বা আলাদা হওয়ার পর | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T51 | তোতলানো ও চুপ হয়ে যাওয়া শিশু | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T53 | পরের ঘরে ছোট মানুষ | added later | being built now, on story/child-away; its outline is not in the research file yet |
+| T53 | পরের ঘরে ছোট মানুষ | added later | done; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 
 Before you take an open topic, look at the branches on GitHub (`git fetch && git branch -r`), then set its state in `state.json` to `building` with your branch and push that first.

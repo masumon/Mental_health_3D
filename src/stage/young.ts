@@ -26,4 +26,9 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   sakib: { from: 'imran', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#b8c4d8', pants: '#a8b0b8' } } },
   // Fifteen, in a plain cotton kameez.
   shefali: { from: 'shiuli', look: { young: { size: 0.94, head: 1.045, slim: 0.92 }, tint: { cloth: '#ffd2a0', scarf: '#fff0d8' } } },
+  // Twelve, and nine: the two children far from home. He wears a grown man's figure made small, in white.
+  parul: { from: 'moyna', look: { young: { size: 0.88, head: 1.1, slim: 0.87 }, tint: { cloth: '#ffd9c0', scarf: '#ffe9d0' } } },
+  yusuf: { from: 'sohel', look: { young: { size: 0.79, head: 1.18, slim: 0.83 }, tint: { cloth: '#fffbe8' } } },
+  // Grown, but not built yet: the teacher who walks the row at night.
+  hujur: { from: 'imam', look: { tint: { cloth: '#dfeaf4' } } },
 };

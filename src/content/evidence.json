@@ -3974,6 +3974,39 @@
    "url": "https://www.medrxiv.org/content/10.1101/2023.06.01.23290855v1",
    "supports": "ঢাকার ১৭৫ জন যত্নকারী: গড় চাপ মাঝারি থেকে বেশি",
    "limits": "অন্য গবেষকেরা এখনো যাচাই করেননি এমন খসড়া; ২০২০ সালের তথ্য"
+  },
+  {
+   "id": "thi-2021",
+   "org": "Thi ও সহকর্মীরা, International Journal of Environmental Research and Public Health",
+   "title": "Child Domestic Work, Violence, and Health Outcomes: A Rapid Systematic Review",
+   "year": "2022",
+   "kind": "systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8744913",
+   "supports": "অন্যের বাসায় কাজ করা শিশুদের নিয়ে ১৭টি গবেষণা: নির্যাতনের মধ্যে মানসিক নির্যাতন (বকা, অপমান) সবচেয়ে বেশি পাওয়া গেছে; দিনরাত ডাকের মধ্যে থাকলে ঘুম কমে ও ক্লান্তি বাড়ে; একা হয়ে যাওয়াও ঝুঁকি",
+   "limits": "নানা দেশের, নানা মানের, বেশির ভাগই এক সময়ের জরিপ; শতাংশগুলো খুব আলাদা, তাই গল্পে কোনো সংখ্যা বলা হয়নি",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "madrasa-qol-2024",
+   "org": "Scientific Reports",
+   "title": "Madrasa student's health-related quality of life and its associated factors: a cross-sectional study from Bangladesh",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11297253",
+   "supports": "ঢাকার মিরপুরের ৩৭৩ জন মাদ্রাসাছাত্র (৮ থেকে ১৮): যারা মাদ্রাসায় নিরাপদ বোধ করত, তাদের মধ্যে ভালো থাকার হার বেশি ছিল; বাড়িতে থাকা আর আবাসিক, এই দুইয়ে স্পষ্ট পার্থক্য পাওয়া যায়নি",
+   "limits": "এক এলাকার, এক সময়ের জরিপ; কোনটা কারণ আর কোনটা ফল, বলা যায় না",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "aboutkidshealth-homesick",
+   "org": "AboutKidsHealth (SickKids)",
+   "title": "Homesickness",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://aboutkidshealth.ca/homesickness",
+   "supports": "বাড়ির জন্য মন পোড়া সব বয়সেই স্বাভাবিক; হঠাৎ কান্না, মাথা বা পেট ব্যথা, ঘুম না হওয়া, সরে থাকা, খাওয়া কমা দেখা যায়; চেনা প্রিয় জিনিস (যেমন কাঁথা), ফোন বা চিঠি আর বিশ্বাসের কারও সঙ্গে কথা কাজে দেয়; ঠাট্টা করা যাবে না",
+   "limits": "কখন ডাক্তার দেখাতে হবে, তা এখানে বলা নেই; সেটা অন্য উৎস থেকে নেওয়া",
+   "reviewed": "2026-12-23"
   }
  ]
 }

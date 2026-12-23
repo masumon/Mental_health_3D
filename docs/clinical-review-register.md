@@ -43,6 +43,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Karim's yard (`body-pain`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The light of Shaon's phone (`breakup`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shefali, a wife at fifteen (`child-bride`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Parul and Yusuf, two children far from home (`child-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Badol's phone shop (`voices`): the sound scene first, by a psychiatrist and by families who live with this; the uncle and imam scene also by a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 The reviewer's file, every line with its picture, sources and a box for the decision: [Word](review/clinical-review.docx), [PDF](review/clinical-review.pdf). It is built from the app's own content with `python3 tools/review/build.py`, so it cannot drift from what people hear. Questions for the reviewer: `tools/review/questions.json`.
