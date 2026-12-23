@@ -24,6 +24,8 @@ For whoever builds the next story. The format is in [content-format.md](content-
 
 Go inside the person with `moment('nerve-rush')` from `tools/content/body.mjs`, not with your own list of organs. One name gives camera, organs, nerve or hormone, heart and breath, for any age. All names and examples: [body-scene.md](body-scene.md).
 
+Never frame someone in very low mood together with a ceiling fan, rope, a noose-like cloth, a railing, a railway, deep water, a blade or strips of medicine ([AGENTS.md](../AGENTS.md), "Never").
+
 ## The steps
 
 Start from the topic's page in [topics](topics/README.md). Hold the result to the [quality bar](quality-bar.md).
@@ -51,9 +53,18 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
 
 A finished one to copy: `tests/e2e/stories/after-flood.mjs`.
 
+### Let people find it
+
+A story appears in `#/feel` and `#/topics` through its entry in `src/content/topics.json` (`feels`, `still`). Two more files, both written by hand:
+
+- `src/content/near.json`, for whoever stands beside someone: two things one can **see**, in everyday words, never what they mean; what it is mistaken for ("ঢং নয়"); a still; evidence ids. Without it the story is only missing from `#/near`.
+- `src/content/search-words.json`: what people would type, also in English and with the wrong word ("জিন" for a fit). Never for an adult topic.
+
+A lesson marked `sensitive` also goes into `never` in `src/content/family.json`.
+
 ### Names already used
 
-One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi, Zohra, Shiuli, Anwara, Minu.
+One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir, Arko, Himel, Babul, Rowshan, Hena, Rafi, Anis, Lipi, Tuhin, Zohra, Shiuli, Anwara, Minu.
 
 ## The places
 

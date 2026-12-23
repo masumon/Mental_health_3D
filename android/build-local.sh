@@ -17,7 +17,10 @@ rm -rf "$OUT" && mkdir -p "$OUT"/{gen,classes,stubs,assets/www}
 cp -r ../dist/. "$OUT/assets/www/" && rm -f "$OUT/assets/www/sw.js"
 sed -e 's/<manifest /<manifest package="io.github.masumon.mentalhealth3d" /' -e '/enableOnBackInvokedCallback/d' -e 's/|density|/|/' "$SRC/AndroidManifest.xml" > "$OUT/AndroidManifest.xml"
 
-aapt package -f -m --auto-add-overlay -M "$OUT/AndroidManifest.xml" -S "$SRC/res" -A "$OUT/assets" -I "$SDK" -J "$OUT/gen" -F "$OUT/app.apk" \
+# These tools do not know the opening-screen attributes of Android 12.
+cp -r "$SRC/res" "$OUT/res" && rm -rf "$OUT/res/values-v31"
+
+aapt package -f -m --auto-add-overlay -M "$OUT/AndroidManifest.xml" -S "$OUT/res" -A "$OUT/assets" -I "$SDK" -J "$OUT/gen" -F "$OUT/app.apk" \
   --min-sdk-version 24 --target-sdk-version 34 --version-code "$CODE" --version-name "$VERSION" --debug-mode -0 arsc -0 glb -0 webp -0 woff2
 javac -nowarn -Xlint:-options --release 8 -cp "$SDK" -d "$OUT/stubs" stubs/android/webkit/*.java
 javac -nowarn -Xlint:-options --release 8 -cp "$SDK:$OUT/stubs" -d "$OUT/classes" $(find "$SRC/java" "$OUT/gen" -name '*.java')
