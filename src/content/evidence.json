@@ -927,6 +927,26 @@
    "url": "https://aifs.gov.au/publications/family-matters/issue-97/marriage-and-relationship-education",
    "supports": "বিয়ের আগের কথাবার্তার কোর্সে অল্প দিনের জন্য যোগাযোগ একটু ভালো হয়; দুজনের আশা কতটা মেলে, তা সম্পর্কের ঝুঁকির সঙ্গে জড়িত",
    "limits": "দীর্ঘদিনের ফল অনিশ্চিত; কোর্সের গবেষণা, পাঁচটা কথার নয়; অস্ট্রেলিয়ার লেখা"
+  },
+  {
+   "id": "usu-before-marriage",
+   "org": "Utah State University Extension (Rees C)",
+   "title": "6 Questions to Talk About Before Getting Married",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://extension.usu.edu/strongermarriage/blog/6-questions-to-talk-about-before-getting-married",
+   "supports": "বিয়ের আগে ঘরের কাজের ভাগ, টাকাপয়সা, সন্তান চাওয়া না-চাওয়া নিয়ে দুজনের খোলাখুলি কথা বলার পরামর্শ",
+   "limits": "বিশ্ববিদ্যালয়ের পরামর্শের পাতা, গবেষণাপত্র নয়; যুক্তরাষ্ট্রের জন্য লেখা; পড়াশোনা আর কোথায় থাকব, এই দুটি কথা app-এর যোগ করা"
+  },
+  {
+   "id": "burgess-2022",
+   "org": "Burgess RA, Jeffery M, Odero SA, et al. PLOS Glob Public Health 2(1):e0000131",
+   "title": "Overlooked and unaddressed: A narrative review of mental health consequences of child marriages",
+   "year": "2022",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10021205/",
+   "supports": "২১টি গবেষণায় বাল্যবিবাহের সঙ্গে বিষণ্নতা ও মানসিক কষ্টের যোগ; সঙ্গে নির্যাতন, অভাব ও একাকিত্বের যোগ",
+   "limits": "বেশির ভাগ গবেষণা এক সময়ের জরিপ, তাই কারণ প্রমাণ হয় না"
   }
  ]
 }

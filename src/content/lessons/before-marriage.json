@@ -1341,7 +1341,7 @@
       "name": "টাকা",
       "reply": "আয়, খরচ, ধার। কার হাতে কী থাকবে?",
       "evidence": [
-       "aifs-2016"
+       "usu-before-marriage"
       ],
       "cue": {
        "view": "touch"
@@ -1352,7 +1352,7 @@
       "name": "সন্তান",
       "reply": "সন্তান চাই কি না, চাইলে কবে?",
       "evidence": [
-       "aifs-2016"
+       "usu-before-marriage"
       ],
       "cue": {
        "view": "touch"
@@ -1374,7 +1374,7 @@
       "name": "কাজ",
       "reply": "কে কী কাজ করব? ঘরের কাজ কে করবে?",
       "evidence": [
-       "aifs-2016"
+       "usu-before-marriage"
       ],
       "cue": {
        "view": "touch"
@@ -1747,19 +1747,20 @@
     },
     {
      "id": "bm-young-3",
-     "text": "এতে পড়া থামে, শরীর আর মনের ক্ষতি হয়।",
+     "text": "এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।",
      "start": 10.4,
-     "end": 15,
+     "end": 16.1,
      "evidence": [
-      "unicef-bd-child-marriage"
+      "unicef-bd-child-marriage",
+      "burgess-2022"
      ],
      "audio": null
     },
     {
      "id": "bm-young-4",
      "text": "আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।",
-     "start": 15,
-     "end": 20.7,
+     "start": 16.1,
+     "end": 21.8,
      "evidence": [
       "bd-child-marriage-2017"
      ],
@@ -1771,8 +1772,8 @@
     {
      "id": "bm-young-5",
      "text": "এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।",
-     "start": 20.7,
-     "end": 28.3,
+     "start": 21.8,
+     "end": 29.4,
      "evidence": [
       "bd-child-marriage-2017",
       "bd-1098",
@@ -1786,7 +1787,7 @@
     }
    ],
    "note": "ছোট কারও বিয়ের কথা উঠলে কাজটা তাকে তৈরি করা নয়, থামানো।",
-   "duration": 28.3
+   "duration": 29.4
   },
   {
    "id": "bm-help",
@@ -2123,5 +2124,5 @@
    "note": "তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 230.6
+ "duration": 231.7
 }

@@ -117,10 +117,10 @@ export default {
         from: { stretch: 1 },
         spots: [
           { mark: 'books', name: 'পড়াশোনা', reply: 'পড়া কি চলবে? কত দূর?', evidence: ['aifs-2016'], cue: { view: 'touch' } },
-          { mark: 'money', name: 'টাকা', reply: 'আয়, খরচ, ধার। কার হাতে কী থাকবে?', evidence: ['aifs-2016'], cue: { view: 'touch' } },
-          { mark: 'child', name: 'সন্তান', reply: 'সন্তান চাই কি না, চাইলে কবে?', evidence: ['aifs-2016'], cue: { view: 'touch' } },
+          { mark: 'money', name: 'টাকা', reply: 'আয়, খরচ, ধার। কার হাতে কী থাকবে?', evidence: ['usu-before-marriage'], cue: { view: 'touch' } },
+          { mark: 'child', name: 'সন্তান', reply: 'সন্তান চাই কি না, চাইলে কবে?', evidence: ['usu-before-marriage'], cue: { view: 'touch' } },
           { mark: 'home', name: 'কোথায় থাকব', reply: 'কোন ঘরে, কার সঙ্গে থাকব?', evidence: ['aifs-2016'], cue: { view: 'touch' } },
-          { mark: 'work', name: 'কাজ', reply: 'কে কী কাজ করব? ঘরের কাজ কে করবে?', evidence: ['aifs-2016'], cue: { view: 'touch' } },
+          { mark: 'work', name: 'কাজ', reply: 'কে কী কাজ করব? ঘরের কাজ কে করবে?', evidence: ['usu-before-marriage'], cue: { view: 'touch' } },
         ],
       },
     },
@@ -151,7 +151,7 @@ export default {
       segments: [
         { text: 'তুলি স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।', ev: [] },
         { text: 'মেয়ের ১৮ আর ছেলের ২১ বছরের আগে বিয়ে আইনে নিষেধ।', ev: ['bd-child-marriage-2017'], cue: { view: 'girl' } },
-        { text: 'এতে পড়া থামে, শরীর আর মনের ক্ষতি হয়।', ev: ['unicef-bd-child-marriage'] },
+        { text: 'এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।', ev: ['unicef-bd-child-marriage', 'burgess-2022'] },
         { text: 'আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।', ev: ['bd-child-marriage-2017'], cue: { view: 'porch' } },
         { text: 'এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।', ev: ['bd-child-marriage-2017', 'bd-1098', 'bd-109', 'bd-999'], cue: { view: 'girl' } },
       ],
