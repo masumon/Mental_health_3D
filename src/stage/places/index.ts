@@ -47,6 +47,7 @@ import { tong } from './stall';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
 import { mukho } from './mukho';
+import { chokro } from './chokro';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -101,4 +102,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   khabar,
   mukho,
   dori,
+  chokro,
 };

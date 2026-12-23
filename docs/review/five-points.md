@@ -104,5 +104,6 @@ In `control-at-home` the one near is the neighbour, because the family is where 
 | `child-fear` | the body is told through a bird, a cloud and an ember, never opened | right for a small child; the grown-up beside the child could be shown the real body |
 | `old-age` | the body behind low mood in old age is said, not shown | leave until the hormones are on `main` |
 | `marriage-health` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `shame-cycle` | yes | yes | yes | yes | now yes, family part, when yes, where yes |
 
 **Weak nearly everywhere:** what neglect can lead to, society's part, and how it differs in children and adults. For children, no source was found yet for `panic-inside` and `unreality`: find one, or leave it out. New stories should answer these from the start.

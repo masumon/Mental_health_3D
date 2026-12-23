@@ -415,13 +415,20 @@
   "group": "habit"
  },
  {
-  "id": "t18",
+  "id": "shame-cycle",
   "title": "পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+)",
-  "line": "",
+  "line": "চার ঘরের চাকা",
   "area": "mental",
-  "status": "NOT STARTED",
+  "status": "PROTOTYPE",
+  "still": "sc-onset-7",
+  "beside": "sc-outside",
   "adultOnly": true,
-  "group": "adult"
+  "group": "adult",
+  "feels": [
+   "আমি খারাপ মানুষ",
+   "শুধু আমিই এমন",
+   "থামতে চাই, পারি না"
+  ]
  },
  {
   "id": "coming-back",

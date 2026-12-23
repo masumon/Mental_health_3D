@@ -92,6 +92,7 @@ Then tell the coding agent:
 | 2026-12-23 | `caught-between` | read only, not run | its browser suite `caught-between`, sound, a phone; its still pictures. Look at: the new yard `dori`, the shirt between the two cloths and how the rope tightens, the heads of the standing people against the cloths, all five things within reach of a finger on a phone; the anger lines and the two-week line by a psychiatrist |
 | 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
 | 2026-12-23 | `marriage-health` (Two chairs, 18+) | read through only: the owner runs everything on their own computer | types, unit tests, build, every scene by eye, still pictures (`npm run stills -- --missing`), its browser suite `marriage-health`, sound, a phone |
+| 2026-12-23 | `shame-cycle` (Wheel of four rooms, 18+) | read through only: the owner runs everything on their own computer | types, unit tests, build, every scene by eye, still pictures (`npm run stills -- --missing`), its browser suite `shame-cycle`, sound, a phone |
 
 ## Look here first: the screens
 

@@ -18,7 +18,7 @@
   "T15": {"state": "building", "branch": "a story/ branch, by story builder 6"},
   "T16": {"state": "done", "in_app": ["exam-bullying"]},
   "T17": {"state": "building", "branch": "a story/ branch, by story builder 6"},
-  "T18": {"state": "building", "branch": "a story/ branch, by story builder 8"},
+  "T18": {"state": "building", "branch": "`story/shame-cycle`: code written, not run yet", "in_app": ["shame-cycle"]},
   "T19": {"state": "done", "in_app": ["coming-back"]},
   "T20": {"state": "done", "in_app": ["gambling"]},
   "T21": {"state": "done", "in_app": ["after-flood"]},
