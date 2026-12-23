@@ -18,7 +18,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 43.2 | 3D like real events, few words | every story, [quality bar](quality-bar.md) |
 | 43.3 | For each problem: why, how, what is to blame, what it feels like, the surroundings, real and unreal, the pain, the mockery, behaviour, thoughts, bodily signs, right treatment | every story, checked in [the owner's points](review/five-points.md#the-owners-points) |
 | 43.4 | The part of the family, the doctor and society; addiction; that it can end in death, told safely and without any method | every story; T17 to T20; `#/help/alone` |
-| 43.5 | The human body in 3D: brain, bones, heart; which thought does what, which hormone works where | `#/body`, branch `feature/body` |
+| 43.5 | The human body in 3D: brain, bones, heart; which thought does what, which hormone works where | `#/body`, `#/inside`; written, not run |
 | 43.6 | How it differs in adults and children, how people recover, when a doctor, when an emergency | every story, T14 to T17, T38, T39 |
 | 43.7 | Counselling, therapy, methods, techniques, breathing | `#/calm`, branch `feature/care` |
 | 43.8 | Research in forums, articles, blogs, stories and medicine, for Bangladesh | [research](research/README.md), [what was missing](research/gaps.md), [additions](research/additions.md) |
