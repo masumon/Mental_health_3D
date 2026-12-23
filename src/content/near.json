@@ -95,10 +95,10 @@
       "evidence": ["nhs-memory-loss"]
     },
     "child-fear": {
-      "sees": ["বাচ্চা অন্ধকারে একা থাকে না", "রেগে জিনিস ছুঁড়ে, কাঁদে"],
+      "sees": ["বাচ্চা অন্ধকারে একা থাকে না", "রেগে জিনিস ছুঁড়ে, কাঁদে", "স্কুলের গেটে মাকে ছাড়ে না"],
       "taken": "জেদ নয়",
       "still": "cf-torch-1",
-      "evidence": ["nhs-child-anxiety"]
+      "evidence": ["nhs-child-anxiety", "raisingchildren-separation"]
     },
     "after-flood": {
       "sees": ["মেঘ দেখলেই অস্থির হয়", "কথার মাঝে থেমে যায়"],

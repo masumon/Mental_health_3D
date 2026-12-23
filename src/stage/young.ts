@@ -45,6 +45,8 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   titli: { from: 'tuli', look: { young: { size: 0.76, head: 1.2, slim: 0.85 }, tint: { cloth: '#a9d8ff', scarf: '#dff0ff' } } },
   // One yard, two doors: the two wives and the husband wear figures of grown people in other colours; the girl is ten, her brother six.
   sajeda: { from: 'jamila', look: { tint: { cloth: '#ffd9b8', scarf: '#ffd9b8' } } },
+  // Tuni's mother.
+  tunirma: { from: 'laboni', look: { tint: { cloth: '#ffd3a8', scarf: '#ffe9c9' } } },
   kajol: { from: 'laboni', look: { tint: { cloth: '#ffc2d2', scarf: '#ffe2c4' } } },
   motin: { from: 'karim', look: { tint: { cloth: '#dbe6f4' } } },
   jhuma: { from: 'moyna', look: { young: { size: 0.82, head: 1.15, slim: 0.85 }, tint: { cloth: '#ffe3a0', scarf: '#fff0d0' } } },

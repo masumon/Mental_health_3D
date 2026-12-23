@@ -54,7 +54,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | After flood and cyclone: Sufia's yard, 10 scenes | `#/lesson/after-flood` | written, not run yet, REVIEW REQUIRED |
 | Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | written, not run yet, REVIEW REQUIRED |
 | After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | written, not run yet, REVIEW REQUIRED |
-| Small children's fear and anger: Tuni's room, 10 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
+| Small children's fear and anger: Tuni's room, 12 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
 | The first visit: behind the counsellor's and the psychiatrist's door, 9 scenes | `#/lesson/first-visit` | written, not run yet, REVIEW REQUIRED |
 | The first few minutes beside someone in distress, 11 scenes | `#/lesson/first-minutes` | written, not run yet, REVIEW REQUIRED |
 | When to see a doctor, and when it cannot wait, 9 scenes | `#/lesson/when-to-go` | written, not run yet, REVIEW REQUIRED |

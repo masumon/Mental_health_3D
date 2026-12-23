@@ -5,7 +5,7 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
   const p = await lesson({ id: 'child-fear', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
-  assert.equal(await p.locator('.steps button').count(), 10);
+  assert.equal(await p.locator('.steps button').count(), 12);
   await step(p, 7);
   await p.getByText('শিশু ভয় পেলে কোনটা বলবেন').waitFor({ timeout: 240000 });
   await p.locator('.ask').getByRole('button', { name: 'আমি আছি' }).click();
@@ -24,6 +24,6 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
   }
   await p.getByText('ঘর তৈরি').waitFor();
   await p.locator('.ask .btn').last().click();
-  assert.equal((await at(p)).scene, 'cf-doctor');
+  assert.equal((await at(p)).scene, 'cf-gate');
   clean(p);
 };

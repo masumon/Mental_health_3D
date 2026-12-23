@@ -35,9 +35,9 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 |---|---|---|---|
 | **1, emergency** | A new mother suddenly confused, sleepless, hearing or believing strange things: hospital today, not "আছর" | T08 | written: `pp-urgent` in `postpartum`. To be looked at, and read by a psychiatrist |
 | **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written: `oa-help-4` in `old-age`; `me-doctor-5b` (why) and `me-doctor-6` (999) in `memory` |
-| 3 | Child who cannot leave the mother; the school gate | T14 | open |
-| 4 | Bed-wetting: never the child's fault, never punishment | T14 | open |
-| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | written: `an-help-3b`, `-3c` in `anger`, and the added scenes of `child-fear` |
+| 3 | Child who cannot leave the mother; the school gate | T14 | in `child-fear`, scene `cf-gate` |
+| 4 | Bed-wetting: never the child's fault, never punishment | T14 | in `child-fear`, scene `cf-wet` |
+| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | written: `cf-anger-3b`, `-3c` and `cf-doctor-5d` in `child-fear`; `an-help-3b`, `-3c` in `anger` |
 | 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03, T02 | written: pills in `sleep-paralysis` (`sl-worse-4`), `after-flood`, `two-homes`, `therapies`; painkillers in `tension` (`te-belief-4`); jarda, gul, cigarettes in `tension` (`te-belief-4b`, `-4c`). No source of ours is about jarda or gul themselves: look for one from Bangladesh |
 | 7 | Hair pulling, skin picking, never throwing away | T25 | written, two lines: `oc-outside-5b`, `-5c` in `ocd` |
 | 8 | Mood before the period | T15, T28 | written in `two-mirrors` (`kb-steps-2`, `-3`) and in `#/inside` (`cycle`) |

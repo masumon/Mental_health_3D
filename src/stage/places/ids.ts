@@ -94,6 +94,8 @@ export const PLACE_IDS = [
   'moshari',
   'dupur',
   'ayna',
+  'iskul',
+  'chador',
   'bichana',
   'nouka',
 ] as const;
@@ -153,6 +155,7 @@ export const WHO = [
   'titli',
   'toya',
   'samir',
+  'tunirma',
   'sajeda',
   'kajol',
   'motin',
