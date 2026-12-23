@@ -106,7 +106,7 @@ export default {
     },
     {
       id: 'vo-belief', title: 'শিকল নয়', beat: 'belief', lens: 'outside', setting: 'rural',
-      state: start('uthan', 'three', { mood: 0.15, poses: { hero: 'huddle', near: 'toRight', by: 'standing' } }),
+      state: start('uthan', 'three', { mood: 0.15, poses: { hero: 'tired', near: 'toRight', by: 'standing' } }),
       segments: [
         { text: 'জিনে ধরেছে। বেঁধে রাখো।', ev: [], ...uncle, cue: { view: 'by' } },
         { text: 'চাচা খারাপ মানুষ নন। তিনিও ভয় পেয়েছেন।', ev: [], cue: { view: 'three' } },

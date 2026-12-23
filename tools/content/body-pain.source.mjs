@@ -103,7 +103,7 @@ export default {
         { text: 'শহরে রাফির বয়স ২০। রাত দুইটায় সে নিজের নাড়ি গোনে।', ev: [], cue: { view: 'chest', ease: 4, stage: { poses: { hero: 'neck' } } } },
         { text: 'একটা বিট বাদ গেল? এটা কি হার্টের অসুখ?', ev: ['nhs-health-anxiety'], ...inner, cue: { view: 'face', stage: { poses: { hero: 'startle' }, thoughts: ['বিট বাদ গেল?', 'বড় রোগ?'] } } },
         { text: 'ফোনে খোঁজে। প্রতিটা পাতায় আরও ভয়ের নাম।', ev: ['nhs-health-anxiety', 'cntw-health-anxiety'], cue: { view: 'chest', stage: { poses: { hero: 'phone' }, thoughts: ['ক্যানসার?', 'ডাক্তার ধরেনি?', 'আরেকটা টেস্ট'] } } },
-        { text: 'ডাক্তার বলেন, ভালো আছেন। স্বস্তি থাকে দুদিন। তারপর আবার।', ev: ['cntw-health-anxiety', 'rcpsych-mus'], cue: { view: 'wide', ease: 5, physiology: calm, stage: { poses: { hero: 'free' }, thoughts: [] } } },
+        { text: 'ডাক্তার বলেন, ভালো আছেন। স্বস্তি থাকে দুদিন। তারপর আবার।', ev: ['cntw-health-anxiety', 'rcpsych-mus'], cue: { view: 'wide', ease: 5, physiology: calm, stage: { poses: { hero: 'sit' }, thoughts: [] } } },
         { text: 'শরীরের এক জায়গায় মন দিলে সেখানকার অনুভূতি বড় হয়।', ev: ['cntw-health-anxiety'], cue: { ...into('heart', person, { ...night }), highlight: ['heart-ventricles'], physiology: rising, ease: 4 } },
         { text: 'নিজের আঙুলটায় দশ সেকেন্ড মন দিন। কিছু একটা টের পাচ্ছেন?', ev: ['cntw-health-anxiety'], cue: { ...back('desk', { ...night, poses: { hero: 'notice' } }), physiology: calm, ease: 5 } },
       ],
@@ -163,7 +163,7 @@ export default {
     },
     {
       id: 'bp-close', title: 'বাকি আওয়াজগুলো', beat: 'hope', lens: 'inside', setting: 'rural',
-      state: at('wide', { ...two, stretch: 0.12, mood: 0, poses: { hero: 'free', near: 'stir' } }),
+      state: at('wide', { ...two, stretch: 0.12, mood: 0, poses: { hero: 'sit', near: 'stir' } }),
       segments: [
         { text: 'পেট আজও একটু জ্বলে। তবে দিনটা আর পেটের একার নয়।', ev: ['lowe-2024'], cue: { ease: 5 } },
         { text: 'মুরগির ডাক, ভাতের গন্ধ। কত দিন পর খেয়াল হলো!', ev: [], ...inner, cue: { view: 'hens', ease: 5 } },

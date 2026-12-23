@@ -61,7 +61,7 @@ export default {
     },
     {
       id: 'fm-voices', title: 'যা আর কেউ শোনে না', beat: 'thoughts', lens: 'inside', setting: 'urban',
-      state: start('mess', 'pair', { away: ['mate'], poses: { hero: 'jolt', near: 'toLeft' } }, { physiology: high }),
+      state: start('mess', 'pair', { away: ['mate'], poses: { hero: 'brace', near: 'toLeft' } }, { physiology: high }),
       segments: [
         { text: 'রাকিব বলছে, দেয়ালের ওপাশে কারা তার কথা বলছে।', ev: [], cue: { view: 'face' } },
         { text: 'সে ভান করছে না। তার কাছে এটা সত্যি।', ev: ['mind-psychosis-help'], cue: { view: 'pair' } },

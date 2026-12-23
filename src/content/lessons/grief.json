@@ -869,7 +869,7 @@
         "wave"
        ],
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -1308,7 +1308,7 @@
       "stage": {
        "stare": 0.5,
        "poses": {
-        "hero": "huddle",
+        "hero": "wipe",
         "by": "stand"
        }
       }
@@ -1461,7 +1461,7 @@
          "waits"
         ],
         "poses": {
-         "hero": "huddle",
+         "hero": "wipe",
          "near": "tired"
         }
        }
@@ -1971,7 +1971,7 @@
       "stage": {
        "stare": 0.4,
        "poses": {
-        "hero": "huddle",
+        "hero": "wipe",
         "by": "stand"
        }
       }

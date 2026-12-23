@@ -50,7 +50,7 @@ export default {
     },
     {
       id: 'ot-thoughts', title: 'মাথার ভেতর', beat: 'thoughts', lens: 'inside', setting: 'urban',
-      state: start('janala', 'wide', { ...alone, poses: { hero: 'huddle' }, glow: ['hush', 'pay'], mood: 0.4, pale: 0.3 }, { physiology: worn }),
+      state: start('janala', 'wide', { ...alone, poses: { hero: 'wipe' }, glow: ['hush', 'pay'], mood: 0.4, pale: 0.3 }, { physiology: worn }),
       segments: [
         { text: 'স্কুলের সবাই দেখে ফেলবে।', ev: [], ...inner, cue: { stage: { thoughts: ['সবাই দেখবে'] } } },
         { text: 'মা জানলে কী হবে?', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['সবাই দেখবে', 'মা জানলে?'] } } },
@@ -73,7 +73,7 @@ export default {
         type: 'recognise', prompt: 'আপনার বা কাছের কারও সঙ্গে কোনটা মেলে?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
-          { text: 'কাউকে বলিনি', cue: { view: 'face', stage: { glow: ['hush'], poses: { hero: 'huddle' } } }, reply: 'বলা কঠিন। একজনই যথেষ্ট, যাকে ভরসা হয়। দোষ আপনার নয়।', evidence: ['ceop-blackmail', 'unicef-sextortion'] },
+          { text: 'কাউকে বলিনি', cue: { view: 'face', stage: { glow: ['hush'], poses: { hero: 'wipe' } } }, reply: 'বলা কঠিন। একজনই যথেষ্ট, যাকে ভরসা হয়। দোষ আপনার নয়।', evidence: ['ceop-blackmail', 'unicef-sextortion'] },
           { text: 'টাকা দিয়ে ফেলেছি', cue: { view: 'hand', stage: { glow: ['pay'], poses: { hero: 'phone' } } }, reply: 'অনেকেই ভয়ে দেন। আর দেবেন না। যেভাবে দিয়েছেন, সেই ব্যাংক বা সেবাকে এখনই জানান।', evidence: ['esafety-sextortion', 'nca-sextortion'] },
           { text: 'বার্তা মুছে ফেলেছি', cue: { view: 'window', stage: { glow: ['erase'], poses: { hero: 'phone' } } }, reply: 'তবু সাহায্য চাওয়া যায়। নাম, সময়, যেটুকু মনে আছে, লিখে রাখুন।', evidence: ['nca-sextortion'] },
           { text: 'আমার হয়নি', cue: { view: 'wide', stage: { glow: ['lamp'], mood: 0, poses: { hero: 'sit' } } }, reply: 'ভালো। তাহলে আপনিই হতে পারেন সেই মানুষ, যাকে কেউ প্রথম বলবে। সেটাই সামনে।', evidence: ['unicef-sextortion'] },
@@ -82,7 +82,7 @@ export default {
     },
     {
       id: 'ot-wind', title: 'তিনটা পাল্লা', beat: 'urge', lens: 'inside', setting: 'urban',
-      state: start('janala', 'wide', { ...alone, poses: { hero: 'huddle' }, glow: ['pay'], mood: 0.35, pale: 0.2 }, { physiology: fear }),
+      state: start('janala', 'wide', { ...alone, poses: { hero: 'wipe' }, glow: ['pay'], mood: 0.35, pale: 0.2 }, { physiology: fear }),
       segments: [
         { text: 'প্রথম দমকা। "এখনই টাকা দাও।"', ev: [], cue: { ease: 3 } },
         { text: 'দ্বিতীয় দমকা। "কাউকে বললে শেষ।"', ev: [], cue: { view: 'window', stage: { glow: ['pay', 'hush'], mood: 0.45 } } },
@@ -108,7 +108,7 @@ export default {
       segments: [
         { text: 'মা শুধু দেখেন, মেয়েটা তিন দিন ধরে খায় না, চমকে ওঠে।', ev: [] },
         { text: 'সারা রাত ফোন! এবার ফোনটাই নিয়ে নেব।', ev: [], ...ma, cue: { view: 'mother', stage: { poses: { hero: 'startle', by: 'standing' } } } },
-        { text: 'এই একটা কথায় লিনা আরও চুপ হয়ে যায়।', ev: [], cue: { view: 'face', ease: 6, stage: { poses: { hero: 'huddle' }, glow: ['hush'], mood: 0.3 } } },
+        { text: 'এই একটা কথায় লিনা আরও চুপ হয়ে যায়।', ev: [], cue: { view: 'face', ease: 6, stage: { poses: { hero: 'wipe' }, glow: ['hush'], mood: 0.3 } } },
         { text: 'লোকেও বলে, "ছবি দিয়েছে কেন? দোষ তো মেয়েরই।"', ev: [], cue: { view: 'window', stage: { glow: ['hush', 'pay'], mood: 0.4 } } },
         { text: 'না। ভয় দেখানোটা অপরাধ, আর সেটা করেছে অন্য একজন।', ev: ['cyber-act-2026-25', 'ceop-blackmail'], cue: { view: 'wide', ease: 6, stage: { glow: ['lamp'], mood: 0.1, poses: { hero: 'absent', by: 'standing' } } } },
         { text: 'ছেলেদেরও হয়। লজ্জায় তারাও বলে না।', ev: ['nca-sextortion'], cue: { view: 'mother' } },
@@ -117,7 +117,7 @@ export default {
     },
     {
       id: 'ot-told', title: 'প্রথম যাকে বলা', beat: 'companion', lens: 'inside', setting: 'urban',
-      state: start('janala', 'pair', { ...sisters, poses: { hero: 'huddle', near: 'toRight' }, glow: ['hush'], mood: 0.3 }, { physiology: worn }),
+      state: start('janala', 'pair', { ...sisters, poses: { hero: 'wipe', near: 'toRight' }, glow: ['hush'], mood: 0.3 }, { physiology: worn }),
       segments: [
         { text: 'চতুর্থ রাতে বড় বোন শিলা পাশে এসে বসে। ফোনের কথা তোলে না।', ev: [] },
         { text: 'তুই ভালো নেই। বলতে না চাইলে শুধু বসে থাকি।', ev: [], ...shila, cue: { view: 'sister' } },
@@ -129,7 +129,7 @@ export default {
         type: 'say', prompt: 'কেউ আপনাকে এমন কথা বললে, এরপর কী বলবেন?',
         options: [
           { text: 'বলে ভালো করেছ। একসঙ্গে দেখছি।', fits: true, cue: { view: 'pair', stage: { glow: ['lamp'], mood: 0, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'শান্ত থাকা, দোষ না দেওয়া, একসঙ্গে করা। ভয় দেখানো মানুষটার জোর এখানেই কমে।', evidence: ['unicef-sextortion'] },
-          { text: 'ছবি দিতে গেলে কেন?', fits: false, cue: { view: 'face', stage: { glow: ['hush'], mood: 0.4, poses: { hero: 'huddle', near: 'sit' } } }, reply: 'এই প্রশ্নে মুখটা আবার বন্ধ হয়ে যায়। কীভাবে গেল, সে কথা এখন জরুরি নয়।', evidence: ['unicef-sextortion', 'ceop-blackmail'] },
+          { text: 'ছবি দিতে গেলে কেন?', fits: false, cue: { view: 'face', stage: { glow: ['hush'], mood: 0.4, poses: { hero: 'wipe', near: 'sit' } } }, reply: 'এই প্রশ্নে মুখটা আবার বন্ধ হয়ে যায়। কীভাবে গেল, সে কথা এখন জরুরি নয়।', evidence: ['unicef-sextortion', 'ceop-blackmail'] },
           { text: 'ছবিটা আমাকে দেখতে হবে না।', fits: true, cue: { view: 'sister', stage: { glow: ['lamp'], mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বড় স্বস্তির কথা। ছবি না দেখেও পাশে থাকা যায়। তবে কিছু মুছবেন না।', evidence: ['nca-sextortion'] },
           { text: 'দাও, ওকে আমি গালি দিই।', fits: false, cue: { view: 'window', stage: { glow: ['hush', 'pay'], mood: 0.35, poses: { hero: 'startle', near: 'sit' } } }, reply: 'রাগ হওয়া স্বাভাবিক। তবু উত্তর নয়। কথা বন্ধ রাখাটাই এখন কাজের।', evidence: ['nca-sextortion', 'esafety-sextortion'] },
         ],

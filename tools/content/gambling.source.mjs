@@ -87,8 +87,8 @@ export default {
       segments: [
         { text: 'খেলার টাকা এসেছে ধার থেকে। আজ কিস্তির দিন।', ev: ['rcpsych-gambling'], cue: { ease: 5 } },
         { text: 'একই সময়ে, একই টোকা।', ev: [], cue: { stage: { stretch: 0.6, glow: ['bare', 'knock'], poses: { hero: 'startle' } } } },
-        { text: 'টোকা পড়ার আগেই শ্বাস আটকে যায়।', ev: ['openstax-ans', 'nhs-stress'], cue: { view: 'face', physiology: high, stage: { poses: { hero: 'huddle' } } } },
-        { text: 'দরজা খুলব না। আলো নেভাই।', ev: [], ...inner, cue: { view: 'hero', stage: { thoughts: ['আলো নেভাই'], poses: { hero: 'huddle' } } } },
+        { text: 'টোকা পড়ার আগেই শ্বাস আটকে যায়।', ev: ['openstax-ans', 'nhs-stress'], cue: { view: 'face', physiology: high, stage: { poses: { hero: 'wipe' } } } },
+        { text: 'দরজা খুলব না। আলো নেভাই।', ev: [], ...inner, cue: { view: 'hero', stage: { thoughts: ['আলো নেভাই'], poses: { hero: 'wipe' } } } },
         { text: 'দেনার সঙ্গে মনমরা, দুশ্চিন্তা, এমনকি বাঁচতে না চাওয়ার চিন্তাও আসতে দেখা গেছে।', ev: ['amit-debt-2020'], cue: { view: 'wide', ease: 5, stage: { thoughts: [], glow: ['bare'], poses: { hero: 'tired' } } } },
         { text: 'দেনা টাকার হিসাব। আপনার জীবনের দাম নয়।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'hero', physiology: calm, stage: { stretch: 0, mood: 0.5, poses: { hero: 'belly' } } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'hero', overlay: 'alone' } },
@@ -108,7 +108,7 @@ export default {
       interaction: {
         type: 'say', prompt: 'রওশন কী বললে বাবুল সত্যিটা বলতে পারেন?',
         options: [
-          { text: 'সংসারটা শেষ করলে তুমি। মুখ দেখিও না।', fits: false, cue: { view: 'pair', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream'], poses: { hero: 'huddle', near: 'toRight' } } }, reply: 'রাগ হওয়াটা স্বাভাবিক। তবে দোষ শুনলে মানুষ আরও লুকায়, স্রোত আবার বাড়ে।', evidence: ['emghs-family'] },
+          { text: 'সংসারটা শেষ করলে তুমি। মুখ দেখিও না।', fits: false, cue: { view: 'pair', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream'], poses: { hero: 'wipe', near: 'toRight' } } }, reply: 'রাগ হওয়াটা স্বাভাবিক। তবে দোষ শুনলে মানুষ আরও লুকায়, স্রোত আবার বাড়ে।', evidence: ['emghs-family'] },
           { text: 'কত টাকা, আজ সত্যি বলো। একসঙ্গে শোধ করব। আর একটাকাও ওখানে না।', fits: true, cue: { view: 'pair', stage: { ...clear, mood: 0.2, away: ['by'], glow: ['thin', 'near'], poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'মানুষটার পাশে, খেলাটার পাশে নয়। কথাটায় দুটোই আছে।', evidence: ['emghs-family', 'nhs-gambling'] },
           { text: 'গয়না বেচে দিচ্ছি। কাউকে বোলো না।', fits: false, cue: { view: 'stream', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream', 'throw'], poses: { hero: 'storm', near: 'sit' } } }, reply: 'হাতে নগদ এলে টানটা ফিরে আসতে পারে। আগে তালিকা, তারপর সরাসরি পাওনাদারকে।', evidence: ['emghs-family'] },
         ],

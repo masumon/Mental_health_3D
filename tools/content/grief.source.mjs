@@ -59,7 +59,7 @@ export default {
         { text: 'গলায় কী যেন আটকে থাকে।', ev: ['mariecurie-grief', ...sourcesOf('throat-tight')], cue: moment('throat-tight', { stage: heavy, labels: [] }) },
         { text: 'ভাত মুখে তুলতে ইচ্ছা করে না। পেট খালি, তবু ভরা।', ev: ['mariecurie-grief', ...sourcesOf('belly-knot')], cue: moment('belly-knot', { stage: heavy, labels: ['stomach'], paths: [] }) },
         { text: 'রাতে ঘুম ভাঙে। সারাদিন শরীর ভারী।', ev: ['mariecurie-grief', 'nhs-grief'], cue: leave('hero', { ...heavy, away: alone, glow: ['wave'], poses: { hero: 'cramp' } }, { body: 'low' }) },
-        { text: 'তারপর শোকের একটা ঢেউ আসে। সব ঢেকে যায়। আবার সরে।', ev: ['sueryder-guilt', 'nhs-grief'], cue: { view: 'yard', ease: 6, stage: { mood: 0.8, stretch: 0.5, glow: ['wave'], poses: { hero: 'huddle' } } } },
+        { text: 'তারপর শোকের একটা ঢেউ আসে। সব ঢেকে যায়। আবার সরে।', ev: ['sueryder-guilt', 'nhs-grief'], cue: { view: 'yard', ease: 6, stage: { mood: 0.8, stretch: 0.5, glow: ['wave'], poses: { hero: 'wipe' } } } },
         { text: 'বুকে ব্যথা না কমলে বা সঙ্গে শ্বাসকষ্ট হলে শোক বলে বসে থাকবেন না। এখনই ৯৯৯।', ev: ['nhs-chest-pain', 'mariecurie-grief', 'bd-999'], cue: { view: 'hero', overlay: 'emergency', stage: { mood: 0.5, stretch: 0.1, glow: [], poses: { hero: 'belly' } } } },
       ],
       interaction: {
@@ -92,7 +92,7 @@ export default {
       state: start('kash', 'by', { mood: 0.5, away: ['near', 'child'], glow: ['waits'], poses: { hero: 'toLeft', by: 'stand' } }, { physiology: rising }),
       segments: [
         { text: 'আত্মীয় এসে বললেন, এখনো কাঁদো? শক্ত হও।', ev: [], cue: { ease: 5 } },
-        { text: 'চেয়ারটা সরিয়ে ফেলো। জমির কাগজটাও দেখা দরকার।', ev: [], voice: 'other', who: 'by', cue: { view: 'yard', stage: { stare: 0.5, poses: { hero: 'huddle', by: 'stand' } } } },
+        { text: 'চেয়ারটা সরিয়ে ফেলো। জমির কাগজটাও দেখা দরকার।', ev: [], voice: 'other', who: 'by', cue: { view: 'yard', stage: { stare: 0.5, poses: { hero: 'wipe', by: 'stand' } } } },
         { text: 'জোহরা চোখ মুছে চুপ। ভেতরে ঢেউটা আরও উঁচু হয়।', ev: [], cue: { view: 'face', stage: { mood: 0.75, stretch: 0.4, stare: 0, glow: ['waits', 'wave'], poses: { hero: 'press', by: 'stand' } } } },
         { text: 'কী রাখবেন, কী সরাবেন, কবে, সেটা তিনিই ঠিক করবেন।', ev: ['mariecurie-support'], cue: { view: 'empty', ease: 6, stage: { mood: 0.4, stretch: 0.1, glow: ['waits'] } } },
         { text: 'শোকের সময় জমি বা টাকার কাগজে তাড়াহুড়ো নয়। বিধবার প্রাপ্য তাঁরই।', ev: ['widows-bd-2026'], cue: { view: 'hero', stage: { away: alone, poses: { hero: 'ground' } } } },
@@ -102,7 +102,7 @@ export default {
         options: [
           { text: 'কেঁদো না মা। সময়ে সব ঠিক হবে।', fits: false, cue: { view: 'pair', stage: { mood: 0.6, away: ['by', 'child'], glow: ['waits'], poses: { hero: 'press', near: 'toRight' } } }, reply: 'ভালোবেসেই বলা। তবু শুনলে মনে হয়, কান্নাটা লুকাতে হবে।', evidence: ['cruse-say'] },
           { text: 'মা, আব্বার গল্প বলো।', fits: true, cue: { view: 'pair', stage: { ...clear, mood: 0.1, away: ['by', 'child'], glow: ['waits', 'beside'], poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'তাঁর কথা তোলায় কষ্ট নতুন করে আসে না। মানুষটাকে মনে রাখার একজন সঙ্গী মেলে।', evidence: ['mind-bereaved-friends', 'mariecurie-support'] },
-          { text: 'আমারও তো বাবা গেছে, আমি কি কাঁদছি?', fits: false, cue: { view: 'near', stage: { mood: 0.6, away: ['by', 'child'], glow: ['waits'], poses: { hero: 'huddle', near: 'tired' } } }, reply: 'মেয়েরও শোক আছে, আর একেকজনের শোক একেক রকম। মাপামাপিতে দুজনেই একা হন।', evidence: ['nhs-grief', 'cruse-say'] },
+          { text: 'আমারও তো বাবা গেছে, আমি কি কাঁদছি?', fits: false, cue: { view: 'near', stage: { mood: 0.6, away: ['by', 'child'], glow: ['waits'], poses: { hero: 'wipe', near: 'tired' } } }, reply: 'মেয়েরও শোক আছে, আর একেকজনের শোক একেক রকম। মাপামাপিতে দুজনেই একা হন।', evidence: ['nhs-grief', 'cruse-say'] },
         ],
       },
     },
@@ -148,7 +148,7 @@ export default {
       segments: [
         { text: 'পাশের বাড়ির আনোয়ারা। তাঁর উঠানে কেউ আসে না।', ev: ['cruse-suicide'], cue: { ease: 5 } },
         { text: 'গত বছর তাঁর ছেলে আত্মহত্যায় মারা গেছে।', ev: [], cue: { view: 'hero', ease: 6 } },
-        { text: 'লোকে ফিসফিস করে, দোষ খোঁজে। ছেলেটার নামই আর কেউ নেয় না।', ev: ['cruse-suicide', 'mind-suicide-loss'], cue: { view: 'wide', stage: { stare: 0.4, poses: { hero: 'huddle', by: 'stand' } } } },
+        { text: 'লোকে ফিসফিস করে, দোষ খোঁজে। ছেলেটার নামই আর কেউ নেয় না।', ev: ['cruse-suicide', 'mind-suicide-loss'], cue: { view: 'wide', stage: { stare: 0.4, poses: { hero: 'wipe', by: 'stand' } } } },
         { text: 'আমি কি কিছু দেখিনি?', ev: ['mind-suicide-loss'], ...inner, cue: { view: 'face', stage: { stare: 0, thoughts: ['আমার দোষ?'], poses: { hero: 'press' } } } },
         { text: 'জোহরা আজ গেলেন। কীভাবে, জিজ্ঞেস করলেন না।', ev: ['mind-bereaved-friends'], cue: { view: 'pair', ease: 5, stage: { mood: 0.4, away: ['by', 'lane'], thoughts: [], glow: ['whisper', 'beside'], poses: { hero: 'tired', near: 'toRight' } } } },
         { text: 'তোমার ছেলেটা কী সুন্দর বল খেলত। বলো তো ওর কথা।', ev: ['mind-bereaved-friends', 'cruse-suicide'], ...zohra, cue: { view: 'corner', ease: 6, stage: { mood: 0.15, glow: ['life', 'beside'] } } },

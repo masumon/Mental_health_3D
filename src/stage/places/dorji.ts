@@ -144,9 +144,9 @@ const make = (night: boolean): PlaceMaker => ({ high, u }) => {
       : [
         { id: 'hero', who: 'hashem', at: [0, 0, 0], turn: 0, pose: 'stir' },
         { id: 'up', who: 'hashem', at: UP, turn: -10, pose: 'stand' },
-        { id: 'customer', who: 'arif', at: [1.36, 0, -0.06], turn: -92, pose: 'standing', look: { tint: { cloth: '#f0d8c0' } } },
+        { id: 'customer', who: 'arif', at: [1.44, 0, -0.1], turn: -92, pose: 'standing', look: { tint: { cloth: '#f0d8c0' } } },
         { id: 'by', who: 'chacha', at: STOOL, turn: -66, pose: 'toRight', look: { tint: { cloth: '#cfe3d4' } } },
-        { id: 'near', who: 'khala', at: [1.12, 0, -0.12], turn: -86, pose: 'standing', look: { tint: { cloth: '#c9a0b8' } } },
+        { id: 'near', who: 'khala', at: [1.0, 0, -0.08], turn: -86, pose: 'standing', look: { tint: { cloth: '#c9a0b8' } } },
       ],
     light: night ? { sun: '#ffc27a', sunAt: [-1.6, 1.9, 1.8], sunPower: 1.6, sky: '#5a6a96', ground: '#4a4048', fill: 0.62, air: 0.3 } : { sun: '#fff0cf', sunAt: [1.5, 3.0, 2.4], sunPower: 2.5, sky: '#dde6e4', ground: '#988c76', fill: 1.05 },
     shots: {
@@ -155,9 +155,9 @@ const make = (night: boolean): PlaceMaker => ({ high, u }) => {
       body: { target: [0, 0.94, 0.08], dir: [-0.32, 0.03, 1], radius: 0.44, fov: 38 },
       legs: { target: [-0.04, 0.46, 0.34], dir: [0.42, 0.12, 1], radius: 0.4, fov: 38 },
       pair: { target: [0.5, 0.92, 0.12], dir: [-0.14, 0.1, 1], radius: 0.86, fov: 46, tall: [0.52, 0.92, 0.12] },
-      customer: { target: [1.36, 1.44, -0.06], dir: [-1, 0.0, 0.8], radius: 0.32, fov: 38 },
+      customer: { target: [1.44, 1.44, -0.1], dir: [-1, 0.0, 0.8], radius: 0.32, fov: 38 },
       by: { target: [1.04, 1.12, 0.38], dir: [-0.8, 0.0, 1], radius: 0.32, fov: 38 },
-      near: { target: [1.12, 1.36, -0.08], dir: [-1, 0.0, 0.9], radius: 0.32, fov: 38 },
+      near: { target: [night ? 1.12 : 1.0, 1.36, -0.08], dir: [-1, 0.0, 0.9], radius: 0.32, fov: 38 },
       door: { target: [UP[0], 0.98, UP[2]], dir: [-0.22, 0.03, 1], radius: 1.0, fov: 44 },
       stand: { target: [UP[0], 1.42, UP[2] + 0.06], dir: [-0.4, 0.0, 1], radius: 0.32, fov: 36 },
       shutter: { target: [MID, 1.12, Z0], dir: [-0.16, 0.04, 1], radius: 1.18, fov: 46 },

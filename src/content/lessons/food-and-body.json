@@ -266,7 +266,7 @@
      "cue": {
       "stage": {
        "poses": {
-        "hero": "huddle"
+        "hero": "throat"
        },
        "glow": [
         "hot-chest"
@@ -569,7 +569,7 @@
          "hot-chest"
         ],
         "poses": {
-         "hero": "huddle"
+         "hero": "throat"
         }
        }
       },
@@ -729,7 +729,7 @@
       "stage": {
        "stretch": 0.9,
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        },
        "thoughts": [
         "সবাই দেখছে",
@@ -756,7 +756,7 @@
       "stage": {
        "thoughts": [],
        "poses": {
-        "hero": "floorBy"
+        "hero": "tired"
        }
       }
      },
@@ -878,7 +878,7 @@
      ],
      "stretch": 0.8,
      "poses": {
-      "hero": "huddle"
+      "hero": "wipe"
      }
     }
    },
@@ -1241,7 +1241,7 @@
       "stage": {
        "stretch": 0.8,
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -1320,7 +1320,7 @@
        "stage": {
         "stretch": 1,
         "poses": {
-         "hero": "huddle"
+         "hero": "wipe"
         }
        }
       },

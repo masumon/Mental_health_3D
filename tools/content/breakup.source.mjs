@@ -13,7 +13,7 @@ const doctor = { voice: 'other', who: 'doctor' };
 const hurt = { ...person, ...all(CORTEX, 'ghost'), insula: 'solid', thalamus: 'solid', cingulate: 'solid' };
 const glands = { ...person, ...all(CORTEX, 'ghost'), hypothalamus: 'solid', pituitary: 'solid', adrenals: 'solid', kidneys: 'ghost' };
 const alone = { away: ['near'] };
-const day = { hero: 'rakib', near: 'tanvir', friend: null };
+const day = { hero: 'rakib', near: 'tanvir', friend: null, far: null, farther: null };
 
 export default {
   schemaVersion: '1.1.0',

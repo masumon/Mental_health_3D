@@ -643,7 +643,7 @@
       "friend"
      ],
      "poses": {
-      "hero": "huddle"
+      "hero": "wipe"
      },
      "stretch": 0.8,
      "mood": 0.35
@@ -856,7 +856,7 @@
       "view": "both",
       "stage": {
        "poses": {
-        "hero": "huddle",
+        "hero": "wipe",
         "by": "lost"
        }
       }
@@ -902,7 +902,7 @@
       "ease": 6,
       "stage": {
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        },
        "stretch": 0.6
       }
@@ -1096,7 +1096,7 @@
          "wet"
         ],
         "poses": {
-         "hero": "huddle"
+         "hero": "wipe"
         }
        }
       },
@@ -1415,7 +1415,7 @@
       "friend"
      ],
      "poses": {
-      "hero": "huddle",
+      "hero": "wipe",
       "near": "sit"
      },
      "glow": [
@@ -1584,7 +1584,7 @@
         "stretch": 0.8,
         "mood": 0.3,
         "poses": {
-         "hero": "huddle",
+         "hero": "wipe",
          "near": "sit"
         }
        }

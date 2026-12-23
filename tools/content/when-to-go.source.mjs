@@ -86,7 +86,7 @@ export default {
         { text: 'বয়সের দোষ নয়, আছরও নয়। হঠাৎ হলে জরুরি।', ev: ['nhs-confusion', 'nhs-wales-confusion'], cue: { view: 'three' } },
         { text: 'সংক্রমণ, স্ট্রোক, রক্তে চিনি কমা, মাথায় আঘাত বা ওষুধ থেকে হয়।', ev: ['nhs-confusion', 'nhs-wales-confusion'], cue: { view: 'face' } },
         { text: 'এখনই হাসপাতাল। তাঁর সব ওষুধ সঙ্গে নিন।', ev: ['nhs-confusion'], cue: { view: 'table', overlay: 'emergency' } },
-        { text: 'দাদি, আমি সোহেল। আপনি বাড়িতেই আছেন।', ev: ['nhs-confusion'], voice: 'other', who: 'hero', cue: { view: 'by', physiology: calm, ease: 8, stage: { poses: { hero: 'tellLeft', by: 'hearLeft' } } } },
+        { text: 'দাদি, আমি সোহেল। আপনি বাড়িতেই আছেন।', ev: ['nhs-confusion'], voice: 'other', who: 'hero', cue: { view: 'by', physiology: calm, ease: 8, stage: { poses: { hero: 'tellLeft', by: 'toLeft' } } } },
         { text: 'ছোট বাক্যে বলুন। বারবার পরীক্ষা নেবেন না।', ev: ['nhs-confusion'], cue: { view: 'three' } },
       ],
     },

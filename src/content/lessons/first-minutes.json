@@ -691,7 +691,7 @@
       "mate"
      ],
      "poses": {
-      "hero": "jolt",
+      "hero": "brace",
       "near": "toLeft"
      }
     }

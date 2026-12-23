@@ -1486,7 +1486,7 @@
      "place": "uthan",
      "mood": 0.15,
      "poses": {
-      "hero": "huddle",
+      "hero": "tired",
       "near": "toRight",
       "by": "standing"
      }

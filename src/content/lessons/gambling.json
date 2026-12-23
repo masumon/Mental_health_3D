@@ -1159,7 +1159,7 @@
       },
       "stage": {
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -1178,7 +1178,7 @@
         "আলো নেভাই"
        ],
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -1430,7 +1430,7 @@
          "stream"
         ],
         "poses": {
-         "hero": "huddle",
+         "hero": "wipe",
          "near": "toRight"
         }
        }

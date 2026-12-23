@@ -1374,7 +1374,7 @@
       },
       "stage": {
        "poses": {
-        "hero": "free"
+        "hero": "sit"
        },
        "thoughts": []
       }
@@ -2301,7 +2301,7 @@
      "mood": 0,
      "thoughts": [],
      "poses": {
-      "hero": "free",
+      "hero": "sit",
       "near": "stir"
      }
     }

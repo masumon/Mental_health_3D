@@ -35,24 +35,24 @@ export default {
     },
     {
       id: 'af-inside', title: 'শুকনো উঠানে জলের দাগ', beat: 'thoughts', lens: 'inside', setting: 'rural',
-      state: start('badh', 'wall', { ...old, away: ['by'], poses: { hero: 'storm', near: 'wonder' } }, { physiology: high }),
+      state: start('badh', 'wall', { ...old, away: ['by'], poses: { hero: 'storm', near: 'sit' } }, { physiology: high }),
       segments: [
         { text: 'উঠান শুকনো। তবু তিনি দেখছেন জলের দাগ উঠছে।', ev: ['nhs-ptsd'], cue: { ease: 5 } },
         { text: 'দেয়ালে, খুঁটিতে, পায়ের কাছে।', ev: [], cue: { view: 'yard' } },
         { text: 'মাইকের শব্দ, মেঘের ডাক, সাইরেন। এমন জিনিসে ভয়টা জেগে ওঠে।', ev: ['koyra-2020'], cue: { view: 'bell' } },
-        { text: 'বাচ্চাদের কাপড় গোছাই। এখনই!', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'flee', near: 'wonder' }, thoughts: ['এখনই পালাও!'] } } },
-        { text: 'তারপর বাতাস থামে। দাগগুলোও মিলিয়ে যায়।', ev: [], cue: { view: 'wall', ease: 6, physiology: rising, stage: { ...quiet, poses: { hero: 'dust', near: 'wonder' } } } },
+        { text: 'বাচ্চাদের কাপড় গোছাই। এখনই!', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'flee', near: 'sit' }, thoughts: ['এখনই পালাও!'] } } },
+        { text: 'তারপর বাতাস থামে। দাগগুলোও মিলিয়ে যায়।', ev: [], cue: { view: 'wall', ease: 6, physiology: rising, stage: { ...quiet, poses: { hero: 'dust', near: 'sit' } } } },
       ],
       note: 'জলের রেখা একটা উপমা। উঠান সব সময় শুকনো।',
     },
     {
       id: 'af-body', title: 'শরীর পাহারায়', beat: 'body', lens: 'inside', setting: 'rural',
-      state: start('badh', 'hero', { ...old, away: ['by'], poses: { hero: 'startle', near: 'wonder' } }, { physiology: high }),
+      state: start('badh', 'hero', { ...old, away: ['by'], poses: { hero: 'startle', near: 'sit' } }, { physiology: high }),
       segments: [
         { text: 'মাথা বিপদের খবর দিলে কিডনির ওপরের গ্রন্থি অ্যাড্রিনালিন ছাড়ে।', ev: ['openstax-adrenal', 'openstax-ans'], cue: { ...into('person', { ...person, adrenals: 'solid' }, old), highlight: ['adrenals'], labels: ['adrenals'] } },
         { text: 'হৃৎপিণ্ড জোরে চলে। শ্বাস ছোট হয়।', ev: ['openstax-ans', 'nhs-anxiety-fear-panic'], cue: { ...into('breathing', lungs, old), highlight: ['airways'], labels: [] } },
-        { text: 'কান খাড়া, কাঁধ শক্ত, পেট মোচড়ায়।', ev: ['apa-stress', 'nhs-ptsd'], cue: { ...back('hero', { ...old, poses: { hero: 'cramp', near: 'wonder' } }), labels: [] } },
-        { text: 'রাতে ঘুম আসে না। এলেও দুঃস্বপ্ন।', ev: ['koyra-2020', 'nhs-ptsd'], cue: { view: 'face', stage: { mood: 0.6, poses: { hero: 'tired', near: 'wonder' } } } },
+        { text: 'কান খাড়া, কাঁধ শক্ত, পেট মোচড়ায়।', ev: ['apa-stress', 'nhs-ptsd'], cue: { ...back('hero', { ...old, poses: { hero: 'cramp', near: 'sit' } }), labels: [] } },
+        { text: 'রাতে ঘুম আসে না। এলেও দুঃস্বপ্ন।', ev: ['koyra-2020', 'nhs-ptsd'], cue: { view: 'face', stage: { mood: 0.6, poses: { hero: 'tired', near: 'sit' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'দুর্যোগের পর আপনার বা কারও কি এমন হয়?',
@@ -60,14 +60,14 @@ export default {
         options: [
           { text: 'মেঘ বা মাইকের শব্দে বুক কাঁপে', cue: { view: 'bell', stage: { ...old } }, reply: 'উপকূলের অনেকে এমন বলেছেন, বহু বছর পরেও। আপনি একা নন।', evidence: ['koyra-2020'] },
           { text: 'রাতে ঘুম হয় না, দুঃস্বপ্ন আসে', cue: { view: 'face', stage: { ...old, mood: 0.6, poses: { hero: 'tired' } } }, reply: 'এক মাসের বেশি চললে ডাক্তারকে বলুন। এটা বলার মতো কষ্ট।', evidence: ['nhs-ptsd', 'nhs111w-ptsd'] },
-          { text: 'আমি বাঁচলাম, ওরা কেন বাঁচল না?', cue: { view: 'hero', stage: { pale: 0.4, mood: 0.7, poses: { hero: 'dust' } } }, reply: 'বেঁচে থাকার জন্য অপরাধবোধ হয় অনেকের। বেঁচে থাকা কারও দোষ নয়।', evidence: ['koyra-2020'] },
+          { text: 'আমি বাঁচলাম, ওরা কেন বাঁচল না?', cue: { view: 'face', stage: { pale: 0.4, mood: 0.7, poses: { hero: 'dust' } } }, reply: 'বেঁচে থাকার জন্য অপরাধবোধ হয় অনেকের। বেঁচে থাকা কারও দোষ নয়।', evidence: ['koyra-2020'] },
           { text: 'আমার এমন হয় না', cue: { view: 'pair', stage: { ...quiet, poses: { hero: 'sit', near: 'toRight' } } }, reply: 'তাহলে পাশের মানুষটার দিকে খেয়াল রাখুন। হয়তো তিনি বলছেন না।', evidence: ['koyra-2020'] },
         ],
       },
     },
     {
       id: 'af-brain', title: 'ঘণ্টাটা কেন বাজে', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
-      state: start('badh', 'bell', { ...old, glow: ['bell'], away: ['by'], poses: { hero: 'startle', near: 'wonder' } }, { physiology: high }),
+      state: start('badh', 'bell', { ...old, glow: ['bell'], away: ['by'], poses: { hero: 'startle', near: 'sit' } }, { physiology: high }),
       segments: [
         { text: 'মাথার ভেতরেও এমন একটা ঘণ্টা আছে। নাম অ্যামিগডালা।', ev: ['openstax-cns', 'brewin-2018'], cue: { ...into('brain', { ...brain, amygdala: 'solid' }, old), cut: 1, highlight: ['amygdala'], labels: ['amygdala'] } },
         { text: 'বড় বিপদের পর সে ছোট চিহ্নেও বেজে ওঠে।', ev: ['who-ptsd', 'brewin-2018'], cue: { highlight: ['amygdala'] } },
@@ -79,7 +79,7 @@ export default {
     },
     {
       id: 'af-son', title: 'ছেলে যা দেখে', beat: 'companion', lens: 'outside', setting: 'rural',
-      state: start('badh', 'pair', { stretch: 0.3, stare: 0.3, away: ['by'], poses: { hero: 'flee', near: 'wonder' } }, { physiology: rising }),
+      state: start('badh', 'pair', { stretch: 0.3, stare: 0.3, away: ['by'], poses: { hero: 'flee', near: 'shrug' } }, { physiology: rising }),
       segments: [
         { text: 'মা, এত ভয় কেন? একটু তো মেঘ।', ev: [], ...son, cue: { view: 'near' } },
         { text: 'রাসেল দেখে, মা কথার মাঝে থেমে যান। রেগেও যান।', ev: ['nhs-ptsd', 'who-ptsd'], cue: { view: 'pair' } },
@@ -92,7 +92,7 @@ export default {
         options: [
           { text: 'কতদিন হলো! এবার ভুলে যাও।', fits: false, cue: { view: 'pair', stage: { ...old, poses: { hero: 'dust', near: 'shrug' } } }, reply: 'ভুলতে চাইলেই ভোলা যায় না। মা আরও একা হয়ে যাবেন।', evidence: ['who-ptsd', 'mind-ptsd-friends'] },
           { text: 'মা, আমি পাশে বসি। খবরটা শুনি?', fits: true, cue: { view: 'pair', stage: { ...quiet, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'পাশে থাকা, আর ঠিক খবরটা জানা। দুটোই সাহায্য করে।', evidence: ['mind-ptsd-friends', 'unb-cyclone-2021'] },
-          { text: 'সেদিন ঠিক কী হয়েছিল, সব বলো।', fits: false, cue: { view: 'pair', stage: { ...old, poses: { hero: 'storm', near: 'wonder' } } }, reply: 'জোর করে বলালে কষ্ট বাড়তে পারে। নিজে চাইলে তখন শুনুন।', evidence: ['mind-ptsd-friends', 'who-ptsd'] },
+          { text: 'সেদিন ঠিক কী হয়েছিল, সব বলো।', fits: false, cue: { view: 'pair', stage: { ...old, poses: { hero: 'storm', near: 'toRight' } } }, reply: 'জোর করে বলালে কষ্ট বাড়তে পারে। নিজে চাইলে তখন শুনুন।', evidence: ['mind-ptsd-friends', 'who-ptsd'] },
         ],
       },
     },

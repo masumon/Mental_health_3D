@@ -92,11 +92,15 @@ describe.each(LESSONS)('lesson $id', (raw) => {
   it('never turns the camera or a light to a fan, water, a rope, a rail or medicine while the mood is very low', () => {
     // AGENTS.md, "Never": the camera goes to a window, a table or a hand instead.
     const RISK = /^(fan|river|water|pond|ghat|well|medicine|pills?|rope|rail|track|bridge|roof|blade|knife)$/;
-    for (const scene of lesson.scenes) scene.segments.forEach((g, i) => {
-      const s = resolveState(scene, i);
+    const look = (id: string, s: ReturnType<typeof resolveState>) => {
       if (!s.stage || (s.stage.mood ?? 0) < 0.5) return;
-      for (const id of [s.view, ...s.stage.glow, ...s.stage.touch]) expect(RISK.test(id), `${g.id}: ${id} with mood ${s.stage.mood}`).toBe(false);
-    });
+      for (const name of [s.view, ...s.stage.glow, ...s.stage.touch]) expect(RISK.test(name), `${id}: ${name} with mood ${s.stage.mood}`).toBe(false);
+    };
+    for (const scene of lesson.scenes) {
+      scene.segments.forEach((g, i) => look(g.id, resolveState(scene, i)));
+      // The question at the end of a scene and each answer to it move the camera too.
+      if (scene.interaction) [undefined, ...picks(scene)].forEach((cue, i) => look(`${scene.id}?${i}`, askState(scene, cue)));
+    }
   });
   it('gives the same state for a step however it is reached', () => {
     for (const scene of lesson.scenes) {

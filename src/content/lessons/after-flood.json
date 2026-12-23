@@ -262,7 +262,7 @@
      ],
      "poses": {
       "hero": "storm",
-      "near": "wonder"
+      "near": "sit"
      }
     }
    },
@@ -315,7 +315,7 @@
       "stage": {
        "poses": {
         "hero": "flee",
-        "near": "wonder"
+        "near": "sit"
        },
        "thoughts": [
         "এখনই পালাও!"
@@ -347,7 +347,7 @@
        "thoughts": [],
        "poses": {
         "hero": "dust",
-        "near": "wonder"
+        "near": "sit"
        }
       }
      },
@@ -424,7 +424,7 @@
      ],
      "poses": {
       "hero": "startle",
-      "near": "wonder"
+      "near": "sit"
      }
     }
    },
@@ -619,7 +619,7 @@
        "mood": 0.35,
        "poses": {
         "hero": "cramp",
-        "near": "wonder"
+        "near": "sit"
        }
       },
       "labels": []
@@ -641,7 +641,7 @@
        "mood": 0.6,
        "poses": {
         "hero": "tired",
-        "near": "wonder"
+        "near": "sit"
        }
       }
      },
@@ -690,7 +690,7 @@
      {
       "text": "আমি বাঁচলাম, ওরা কেন বাঁচল না?",
       "cue": {
-       "view": "hero",
+       "view": "face",
        "stage": {
         "pale": 0.4,
         "mood": 0.7,
@@ -798,7 +798,7 @@
      ],
      "poses": {
       "hero": "startle",
-      "near": "wonder"
+      "near": "sit"
      }
     }
    },
@@ -1060,7 +1060,7 @@
      ],
      "poses": {
       "hero": "flee",
-      "near": "wonder"
+      "near": "shrug"
      }
     }
    },
@@ -1200,7 +1200,7 @@
         "mood": 0.35,
         "poses": {
          "hero": "storm",
-         "near": "wonder"
+         "near": "toRight"
         }
        }
       },

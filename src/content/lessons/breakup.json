@@ -2049,7 +2049,9 @@
   "campus": {
    "hero": "rakib",
    "near": "tanvir",
-   "friend": null
+   "friend": null,
+   "far": null,
+   "farther": null
   }
  },
  "keyTerms": [
