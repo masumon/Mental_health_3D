@@ -87,6 +87,9 @@ export const PLACE_IDS = [
   'matirghor',
   'jhor',
   'adha',
+  'sebaghor',
+  'sebaraat',
+  'ward',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 

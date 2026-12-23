@@ -297,6 +297,12 @@
       "taken": "জেদ, লজ্জা বা নার্ভাস স্বভাব নয়",
       "still": "qc-door-3",
       "evidence": ["nhs-selective-mutism", "nhs-stammering"]
+    },
+    "carer": {
+      "sees": ["সবার কাজ করে, নিজের চা ঠান্ডা হয়ে যায়", "ছোট কথায় রেগে যায়, পরে কষ্ট পায়"],
+      "taken": "আলসেমি বা বদমেজাজ নয়, আর \"সে তো বাড়িতেই থাকে\" নয়",
+      "still": "cg-onset-6",
+      "evidence": ["owh-caregiver", "alz-carers"]
     }
   }
 }

@@ -66,6 +66,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `storm-inside` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `after-divorce` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `quiet-child` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `carer` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

@@ -46,7 +46,7 @@
   "T43": {"state": "done", "in_app": ["epilepsy"]},
   "T44": {"state": "done", "in_app": ["slow-learning"]},
   "T45": {"state": "done", "in_app": ["breakup"]},
-  "T46": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "যে মানুষটা সেবা করে"},
+  "T46": {"state": "building", "branch": "`story/carer`: code written, not run yet", "in_app": ["carer"], "name": "যে মানুষটা সেবা করে"},
   "T47": {"state": "done", "in_app": ["online-threat"]},
   "T48": {"state": "done", "in_app": ["storm-inside"]},
   "T49": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা"},

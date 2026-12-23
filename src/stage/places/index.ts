@@ -81,6 +81,8 @@ import { bencho } from './bencho';
 import { golpoghor } from './golpoghor';
 import { pukur } from './pukur';
 import { khela, kotha } from './kotha';
+import { sebaghor, sebaraat } from './sebaghor';
+import { ward } from './ward';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 import { jhor } from './jhor';
@@ -172,4 +174,7 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   matirghor,
   jhor,
   adha,
+  sebaghor,
+  sebaraat,
+  ward,
 };

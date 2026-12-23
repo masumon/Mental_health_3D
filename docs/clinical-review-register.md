@@ -79,6 +79,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | The nor'wester in Sabbir's yard (`storm-inside`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Mousumi's half empty room (`after-divorce`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The classroom bench and the front room (`quiet-child`), also a child psychiatrist and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The sick room by day and by night, and the hospital ward (`carer`), also someone who has cared for a relative for years, and a nurse | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 
