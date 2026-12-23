@@ -29,7 +29,7 @@ One pattern for each kind. If something fits none of these rows, write the new p
 | New | Files | Registered by | Checked by |
 |---|---|---|---|
 | **Story** | `tools/content/<id>.source.mjs` (scenes, lines, sources), `tools/content/<id>.meta.json` (`names`, `noFact`) | one entry in `src/content/topics.json`; `npm run content` writes `src/content/lessons/<id>.json` | `tests/unit/content.test.ts` finds it by itself; `tests/e2e/stories/<id>.mjs`; `tests/unit/stories/<id>.test.ts` if it has a rule of its own |
-| **Place** | `src/stage/places/<place>.ts`, a function that returns `group, cast, light, shots, marks, update` | its id in `places/ids.ts`, its maker in `places/index.ts`, its sound in `SOUND` in `src/ui/LessonPage.tsx`; marks that are only its own in `OWN` in `src/stage/Stage.ts` | types |
+| **Place** | `src/stage/places/<place>.ts`, a function that returns `group, cast, light, shots, marks, update` | its id in `places/ids.ts`, its maker in `places/index.ts`, its sound in `places/sound.ts`, one entry on each line; marks that are only its own in `OWN` in `src/stage/Stage.ts` | types |
 | **Person** | one entry in `tools/people/people.mjs`; `tools/people/build.mjs` makes the model | the id in `WHO` in `places/ids.ts` | `npm run e2e -- model`, and by eye |
 | **Child or teenager** | a grown figure is borrowed and reshaped in `src/stage/young.ts` (`BORROWED`, `FigureLook.young`). Always clothed | the same `WHO` | by eye, from every side |
 | **Pose** | `src/stage/poses.ts` | its name | by eye |
