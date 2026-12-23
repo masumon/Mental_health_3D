@@ -14,6 +14,7 @@ import { brishti } from './tinghor';
 import { bus } from './bus';
 import { campus } from './campus';
 import { chamber } from './chamber';
+import { cabin } from './cabin';
 import { chhauni } from './chhauni';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
@@ -27,6 +28,7 @@ import { khata } from './khat';
 import { khola } from './dokan';
 import { kol } from './kol';
 import { kone } from './kone';
+import { lift } from './lift';
 import { maath } from './maath';
 import { mess } from './mess';
 import { mor } from './mor';
@@ -97,4 +99,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   dokan,
   khola,
   khabar,
+  lift,
+  cabin,
 };
