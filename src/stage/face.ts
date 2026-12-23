@@ -94,12 +94,3 @@ export class Face {
   get heavy() { return this.now[BLINK]!; }
   get torn() { return Math.min(1, this.now[WIDE]!); }
 }
-
-/** The four old looks out of the same units, for someone who borrows this model and whose own face has not been made yet: to the last point what it was. */
-export function plain(at: readonly number[], w: number[], shut: number, worry: number, ease: number, breath: number) {
-  w.fill(0);
-  w[at[BLINK]!] = shut;
-  w[at[IN_L]!] = w[at[IN_R]!] = 0.9 * worry; w[at[PLACE.down]!] = 0.35 * worry; w[at[WIDE]!] = 0.25 * worry;
-  w[at[PLACE.smileL]!] = w[at[PLACE.smileR]!] = 0.45 * ease; w[at[PLACE.squintL]!] = w[at[PLACE.squintR]!] = 0.18 * ease;
-  w[at[PART]!] = 0.5 * breath; w[at[JAW]!] = 0.12 * breath;
-}

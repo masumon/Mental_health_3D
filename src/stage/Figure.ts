@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { surface, type ClothNotes, type FaceNotes, type FacePictures } from './surface';
-import { Face, UNITS, plain } from './face';
+import { Face, UNITS } from './face';
 import { lighter } from './lod';
 import { HOLDS, POSES, WRAPPED, type Held, type Pose, type PoseId, type V3 } from './poses';
 
@@ -52,8 +52,6 @@ export class Figure {
   /** Where each unit of a feeling face sits in its mesh; null for the people who still have the four old looks. */
   private readonly units: (number[] | null)[] = [];
   private readonly face: Face;
-  /** Someone who borrows another's model keeps the old looks until they have a face of their own. */
-  private readonly lent: boolean;
   /** Clothes that fall into other folds when the person sits. */
   private readonly folds: THREE.Mesh[] = [];
   private readonly materials: THREE.MeshStandardMaterial[] = [];
@@ -93,7 +91,7 @@ export class Figure {
     const scene = cloneRig(gltf.scene) as THREE.Group;
     this.body = scene;
     this.seed = seed;
-    this.face = new Face(seed); this.lent = !!look.young;
+    this.face = new Face(seed);
     this.face.set(pose, POSES[pose], true);
     this.young = look.young ?? { size: 1, head: 1, slim: 1 };
     this.now = structuredClone(POSES[pose]);
@@ -321,7 +319,7 @@ export class Figure {
     }
     const blink = still ? 0 : lids(t + this.seed * 4.7);
     // The lid follows the eye down; it closes only when the eyes do.
-    const own = !this.lent && this.units[0], heavy = own ? this.face.heavy : 0, torn = own ? this.face.torn : 0;
+    const own = this.units[0], heavy = own ? this.face.heavy : 0, torn = own ? this.face.torn : 0;
     const down = -p.eyes[1] * (1 - m), shut = Math.max(blink, (0.05 + 0.2 * THREE.MathUtils.smoothstep(down, 2, 16)) * (1 - torn) + heavy, THREE.MathUtils.smoothstep(down, 18, 27));
     // Lips move in short uneven groups while the person speaks.
     const speak = this.talk && !still ? Math.max(0, Math.sin(t * 11) * 0.5 + Math.sin(t * 17.3) * 0.35 + 0.2) * (Math.sin(t * 2.3) > -0.7 ? 1 : 0.1) : 0;
@@ -333,7 +331,6 @@ export class Figure {
     for (let j = 0; j < this.faces.length; j++) {
       const f = this.faces[j]!, i = f.morphTargetDictionary!, w = f.morphTargetInfluences!, at = this.units[j];
       if (!at) { w[i.blink!] = shut; w[i.worry!] = worry; w[i.ease!] = ease; w[i.breath!] = breathe; }
-      else if (this.lent) plain(at, w, shut, worry, ease, breathe);
       else this.face.write(at, w, shut, speak, still ? 0 : 0.06 * settle(t * 0.23 + 4) + 0.1 * said * Math.sin(t * 1.9));
     }
   }

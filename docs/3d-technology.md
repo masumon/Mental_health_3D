@@ -36,7 +36,7 @@
 |---|---|---|
 | Renderer | three.js 0.188, `WebGLRenderer`, নিজের shader বসানো `onBeforeCompile` দিয়ে প্রায় ২৪টা file-এ | `src/engine/AnatomyEngine.ts`, `src/world/World.ts`, `src/stage/surface.ts`, `src/stage/kit.ts`, `src/stage/places/*.ts` |
 | মানুষ | MakeHuman-এর CC0 শরীর থেকে নিজেদের বানানো, পোশাকসহ | `tools/people/*.mjs` → `public/models/people/*.glb` |
-| মুখ | চার morph: `blink`, `worry`, `ease`, `breath` | `tools/people/build.mjs` (`FACE`), `src/stage/Figure.ts` |
+| মুখ | চার morph: `blink`, `worry`, `ease`, `breath`; রাকিবের ১৮টা আলাদা নড়াচড়া (`UNITS`), মেজাজ অনুযায়ী | `tools/people/build.mjs` (`FACE`, `UNITS`, `FEELS`), `src/stage/face.ts`, `src/stage/Figure.ts` |
 | ঠোঁট | দুটো sine ঢেউ, শব্দের সঙ্গে মেলে না | `src/stage/Figure.ts` (`talk`) |
 | ত্বক | সবার জন্য এক ছবি `face.webp`, নরম wrap আলো | `src/stage/surface.ts` |
 | চুল | গড়া তল, আঁকা চুলের রেখা | `tools/people/people.mjs`, `surface.ts` |

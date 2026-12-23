@@ -78,8 +78,8 @@ src, android/app/src আর tests পড়ে ভুল খোঁজো, এক
 | `places/ranna.ts` ১৫৭ থেকে ১৫৯ | দুপুর আর বিকেলের একই চিহ্ন: বিকেলে `phone`, `khata` দুপুরের জায়গা দেখায়, দুপুরে `keys`, `list` নেই | দুই বেলার আলাদা চিহ্ন, যদি গল্প ডাকে |
 | `src/ui/TopicsPage.tsx` ২১ | যিনি শুনে চলেন, তাঁর লেখায় ইংরেজি সংখ্যা | `bn()` |
 | `tools/review/register.mjs` ৭ | উৎসের তালিকায় `family.json`, `near.json` বাদ | যোগ করে `npm run register` |
-| প্রতি frame-এ নতুন জিনিস | `bus.ts` ১৭৬, `baranda.ts` ২৩২, `bidesh.ts` ১১৫, `akika.ts` ২০১, `nouka.ts` ১৫৫, `src/stage/Figure.ts` | একবার বানিয়ে বারবার ব্যবহার |
-| `Figure.ts` ১২৫ থেকে ১২৮ | একজনের সূক্ষ্মতা বদলালে একই ফাইলের অন্যজনেরও বদলাতে পারে | geometry আলাদা কি না দেখুন |
+| প্রতি frame-এ নতুন জিনিস | `bus.ts` ১৭৬, `baranda.ts` ২৩২, `bidesh.ts` ১১৫, `akika.ts` ২০১, `nouka.ts` ১৫৫; `src/stage/Figure.ts` ✅ (৬০ frame-এ ৩ ভঙ্গি, ২ জন: আগে ৮৭,৪৮০টা, এখন ০) | একবার বানিয়ে বারবার ব্যবহার |
+| `Figure.ts` ১২৫ থেকে ১২৮ | একজনের সূক্ষ্মতা বদলালে একই ফাইলের অন্যজনেরও বদলাতে পারে | ✅ আলাদা: `ownIndex` প্রত্যেকের নিজের; পরীক্ষা `tests/unit/figure.test.ts` |
 
 **গল্পে মেলান** (`tools/content/*.source.mjs`): এক জায়গায় একই মানুষ দুবার, বা দুজন এক বিন্দুতে। যাঁকে লাগছে না, দৃশ্যে তিনি `away`-তে থাকবেন।
 

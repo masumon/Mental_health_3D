@@ -40,7 +40,8 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 - [ ] **`bencho`'s boy at the back** is `roton` (the old name `shaon` broke the build). Not looked at beside the others
 - [ ] **Android voice numbering** (`src/narration/voices.ts`): proved by a unit test with a stand-in for `MindVoice`, never on a phone
 - [ ] **Listen tries again when Chrome's voices arrive late**: not tried in a browser with "সহজ" on
-- [ ] **Each figure keeps its own level of detail** (`ownIndex` in `src/stage/Figure.ts`): two figures of one person (`bencho`: Samir sitting and standing) not looked at from near and far
+- [ ] **Each figure keeps its own level of detail** (`ownIndex` in `src/stage/Figure.ts`): two figures of one person (`bencho`: Samir sitting and standing) not looked at from near and far (the split itself is tested in `tests/unit/figure.test.ts`; the look from near and far is not)
+- [ ] **Rakib's feeling face** (`src/stage/face.ts`, 2026-12-24): looked at as still pictures only, in software 3D. Not looked at: the change from one mood to the next while it runs, a real phone, his other stories (`campus`, `chhauni`, `chorki`, `hall`, `karkhana` and the mess: he has the same face there), whether a stranger tells fear, tiredness and shame apart with no words
 - [ ] **Per-frame work still left in `Figure.update`**: every bone still clones a matrix or a quaternion each frame. Not rewritten without a measurement: measure in job 8 first
 - [ ] **Suspected, not proved**: `Stage.align` stops if a place's main person is left out. No story leaves one out today (checked: every `casting` null and every `extra`), so nothing was changed
 - [ ] **For the expert**: in `gambling`, a thin sheet of water runs over the shop floor and carries the notes away (`dokan`, view `stream`), also while the mood is very low. It is shallow and inside his mind, not a pond or a river; the rule in AGENTS.md names deep water. A clinician should say whether it may stay

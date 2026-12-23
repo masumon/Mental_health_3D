@@ -97,11 +97,8 @@ describe('a face that feels', () => {
     expect(move(1.5).browInL).toBeGreaterThan(0.55);
   });
 
-  it('leaves the old face to those whose turn has not come, also where they borrow this model', () => {
+  it('leaves the old face to those whose turn has not come', () => {
     const own = new Figure(tanvir, {}, 2, true, 'storm', blank); own.setPose('storm', true); own.update(0, still);
     expect(reads(own)).toMatchObject({ worry: 1, ease: 0, breath: 0.4 });
-    const lent = new Figure(rakib, { young: { size: 0.97, head: 1.03, slim: 0.95 } }, 3, true, 'storm', blank); lent.setPose('storm', true); lent.update(0, still);
-    const r = reads(lent);
-    expect(r.browInL).toBeCloseTo(0.9); expect(r.down).toBeCloseTo(0.35); expect(r.wide).toBeCloseTo(0.25); expect(r.part).toBeCloseTo(0.2); expect(r.press).toBe(0);
   });
 });

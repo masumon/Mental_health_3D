@@ -18,6 +18,13 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 - GitHub Actions stays off until the card on the account passes its check (Settings → Billing → Payment information). The plan is Free and nothing is owed. The owner will look later.
 
+## Cloud results
+
+### 2026-12-24 · Rakib's face (Linux, Chromium with software 3D)
+
+- typecheck 0 errors, unit tests 1029 passed, build green, browser suite `panic-inside` passed; no other suite was run for this change
+- stills redrawn: `in-onset-3`, `in-onset-5`, `in-thoughts-4b`, `in-companion-2`, `in-companion-3`, `in-steps-7`. The other stills that show Rakib are from before; the full redraw covers them
+
 ## PC results
 
 ### 2026-12-24 · Windows 11, Chrome 158 · `feature/work` at 6b3ca8ab
