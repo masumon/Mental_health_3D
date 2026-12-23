@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, mix, placeMaterial, type P3 } from '../kit';
+import { Kit, colour, mix, placeMaterial, type P3 } from '../kit';
 import { softDot } from './ghor';
 import type { PlaceMaker } from './types';
 import { uthan } from './uthan';
@@ -98,7 +98,7 @@ export const sondhya: PlaceMaker = (o) => {
       // Past what the line can carry the bulb goes out, and the wires stay as whole as they were.
       const shake = moving ? 0.5 + 0.5 * Math.sin(t * 5.3) * Math.sin(t * 3.1 + 1) : 0.6, want = stretch > 0.82 ? 0 : 1 - smoothstep(0.3, 0.8, stretch) * (0.25 + 0.55 * shake);
       light = ease(light, want, 7);
-      glass.material.color.set('#4b4238').lerp(WARM, light); halo.material.opacity = 0.75 * light * dim; wide.material.opacity = 0.26 * light * dim;
+      glass.material.color.copy(colour('#4b4238')).lerp(WARM, light); halo.material.opacity = 0.75 * light * dim; wide.material.opacity = 0.26 * light * dim;
       for (const w of wires) {
         const held = s.touch.length ? s.touch.includes(w.mark) : stretch > 0.05;
         w.now = ease(w.now, s.glow.includes(w.mark) ? 1 : held ? Math.max(stretch, s.touch.length ? 0.7 : 0) : 0, 2.4);

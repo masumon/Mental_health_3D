@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, board, mix, placeMaterial, smooth, tree, seeded, type P3 } from '../kit';
+import { Kit, colour, board, mix, placeMaterial, smooth, tree, seeded, type P3 } from '../kit';
 import { city } from './city';
 import { sky } from './outside';
 import { drawn, frame, halo, wall, type Gap, type Wall } from './walls';
@@ -153,7 +153,7 @@ export const janala: PlaceMaker = ({ high, u }) => {
         p.p.position.set(p.at[0] + up * (0.1 * sway - 0.12), p.at[1] + up * (0.34 + 0.07 * i + 0.05 * sway), p.at[2] + up * (0.15 + 0.08 * Math.cos(i * 2)));
         p.p.rotation.set(up * (0.9 + 0.4 * sway), p.a, up * (0.7 * Math.sin(i * 2.1) + 0.3 * sway));
       });
-      const night = 0.55 + 0.45 * Math.min(1, stretch * 4 + wind * 3), paper = pageMat.color.set('#d9d5c4'); paper.multiplyScalar((day ? 0.9 : 0.62) * (1 - 0.7 * u.uDim.value) * (1.1 - 0.2 * night));
+      const night = 0.55 + 0.45 * Math.min(1, stretch * 4 + wind * 3), paper = pageMat.color.copy(colour('#d9d5c4')); paper.multiplyScalar((day ? 0.9 : 0.62) * (1 - 0.7 * u.uDim.value) * (1.1 - 0.2 * night));
       lamp = to(lamp, day ? 0.25 : 1 - 0.85 * Math.min(1, wind * 1.3), 1.4); held = to(held, st.poses.hero === 'phone' ? 1 : 0, 3);
       warm.material.opacity = 0.62 * lamp * dim; glow.material.opacity = 0.2 * lamp * dim;
       screen.material.opacity = 0.5 * held * (1 - 0.7 * dawn) * dim; face.material.opacity = 0.2 * held * (1 - 0.8 * dawn) * dim;

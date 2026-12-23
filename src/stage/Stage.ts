@@ -420,7 +420,12 @@ function free(group: THREE.Object3D) {
   group.traverse((o) => {
     const m = o as THREE.Mesh;
     m.geometry?.dispose();
-    for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
+    for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) {
+      (x as THREE.MeshStandardMaterial).map?.dispose();
+      // A picture held by a shader (the drifting chalk and ink in shreni) is not in .map; without this it stayed on the GPU after every visit.
+      for (const u of Object.values((x as THREE.ShaderMaterial).uniforms ?? {})) if ((u.value as THREE.Texture | null)?.isTexture) (u.value as THREE.Texture).dispose();
+      x.dispose();
+    }
   });
 }
 

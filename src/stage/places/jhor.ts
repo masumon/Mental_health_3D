@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { Kit, colour, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
 import { fields, sky } from './outside';
 import { halo } from './walls';
 import type { PlaceMaker } from './types';
@@ -181,7 +181,7 @@ export const jhor: PlaceMaker = ({ high, u }) => {
       (['uNear', 'uFar', 'uWet', 'uHaze'] as const).forEach((n, i) => (plain[n]!.value as THREE.Color).copy(dry[i]!).lerp(haze.value, i === 3 ? Math.max(storm, empty) : 0.62 * storm + 0.35 * empty));
 
       bend.value = storm * (2.3 + (moving ? 0.5 * Math.sin(t * 1.9) + 0.22 * Math.sin(t * 5.3) : 0)) + (moving ? 0.08 * Math.sin(t * 0.8) : 0);
-      const flying = smooth(0.15, 0.6, storm); ink.color.set('#7c7a45').multiplyScalar(dim * (1 - 0.45 * storm));
+      const flying = smooth(0.15, 0.6, storm); ink.color.copy(colour('#7c7a45')).multiplyScalar(dim * (1 - 0.45 * storm));
       blown.forEach((b, i) => {
         const x = 1.2 + ((b.x + (moving ? t * b.v : 0)) % 8), y = b.y + 0.22 * Math.sin(t * 2.7 + b.a);
         o.position.set(THREE.MathUtils.lerp(b.rest[0], x, flying), THREE.MathUtils.lerp(0.02, y, flying), THREE.MathUtils.lerp(b.rest[1], b.z, flying));
@@ -197,7 +197,7 @@ export const jhor: PlaceMaker = ({ high, u }) => {
       // The lantern: the higher the flame, the blacker the glass. Out, it is only an empty glass.
       const lit = 1 - Math.max(empty, 0.75 * dawn), soot = Math.max(smooth(0.35, 0.95, storm), 0.55 * empty), beat = moving ? 1 + (0.05 + 0.2 * storm) * Math.sin(t * 9.1) * Math.sin(t * 3.7) : 1, flare = 1 + 1.35 * storm;
       flame.visible = lit > 0.04; flame.scale.set((1 + 0.5 * storm) * lit, flare * lit * beat, (1 + 0.5 * storm) * lit); flame.rotation.z = -0.3 * storm + (moving ? 0.12 * storm * Math.sin(t * 6.3) : 0);
-      fire.color.set('#ffd27a').lerp(one.set('#ff7a3c'), storm).multiplyScalar(dim); glassy.opacity = 0.18 + 0.7 * soot; glassy.color.set('#e8efe9').lerp(one.set('#17130f'), soot);
+      fire.color.copy(colour('#ffd27a')).lerp(one.set('#ff7a3c'), storm).multiplyScalar(dim); glassy.opacity = 0.18 + 0.7 * soot; glassy.color.copy(colour('#e8efe9')).lerp(one.set('#17130f'), soot);
       near.material.opacity = 0.62 * lit * (1 - 0.6 * soot) * dim; pour.material.opacity = 0.2 * lit * (1 - soot) * dim; red.material.opacity = 0.5 * storm * lit * dim * beat; sunrise.material.opacity = 0.34 * dawn * dim;
     },
   };

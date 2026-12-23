@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, board, mix, placeMaterial, seeded, tree, type P3 } from '../kit';
+import { Kit, colour, board, mix, placeMaterial, seeded, tree, type P3 } from '../kit';
 import { cup, mora } from './bedside';
 import { softDot } from './ghor';
 import { sky } from './outside';
@@ -188,7 +188,7 @@ const make = (night: boolean): PlaceMaker => ({ high, u }) => {
       laid = to(laid, there('plank') ? 1 : 0, 3); plank.visible = laid > 0.02; plank.position.z = Z0 - 0.72 - 0.9 * (1 - laid);
       felt = to(felt, s.glow.includes('gone') && here('hero') ? 1 : 0, 2.4); grains.forEach((q, i) => { q.scale.setScalar(0.03 + 0.012 * Math.sin(clock * 3 + i * 1.7)); q.material.opacity = felt * (0.42 + 0.3 * Math.sin(clock * 2.6 + i * 2.4)) * dim; });
       const many = Math.round(stretch * pile.length); pile.forEach((c, i) => { c.now = to(c.now, i < many ? 1 : 0, 3.5); c.q.scale.setScalar(0.001 + c.now); c.q.visible = c.now > 0.02; });
-      glow.material.opacity = night ? 0.6 * (1 + 0.03 * Math.sin(clock * 7)) * dim : 0; bulb.material.color.set('#ffdf9e').multiplyScalar(dim);
+      glow.material.opacity = night ? 0.6 * (1 + 0.03 * Math.sin(clock * 7)) * dim : 0; bulb.material.color.copy(colour('#ffdf9e')).multiplyScalar(dim);
     },
   };
 };

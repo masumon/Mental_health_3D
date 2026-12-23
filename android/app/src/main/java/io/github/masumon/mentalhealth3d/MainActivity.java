@@ -53,6 +53,8 @@ public final class MainActivity extends Activity {
       }
     }
     voice = new Voice(this);
+    // Android 16 no longer calls onBackPressed for an app that targets it; without this the back button left the app from any page.
+    if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
     open(saved);
   }
 
@@ -104,9 +106,15 @@ public final class MainActivity extends Activity {
   }
 
   @Override
+  @SuppressWarnings("deprecation")
   public void onBackPressed() {
+    back();
+  }
+
+  /** One page back inside the app; from the first page, out of it. */
+  private void back() {
     if (web != null && web.canGoBack()) web.goBack();
-    else super.onBackPressed();
+    else finish();
   }
 
   @Override

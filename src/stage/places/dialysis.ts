@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, mix, placeMaterial, seeded, tree, type P3 } from '../kit';
+import { Kit, colour, mix, placeMaterial, seeded, tree, type P3 } from '../kit';
 import { sky } from './outside';
 import type { PlaceMaker } from './types';
 import { drawn, frame, halo, wall, type Wall } from './walls';
@@ -89,9 +89,9 @@ export const dialysis: PlaceMaker = ({ high, u }) => {
       const clock = moving ? t : 1.2, dim = 1 - 0.85 * u.uDim.value, to = (n: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(n, want, rate, dt));
       gone = to(gone, stretch, 1.4); look = to(look, s.glow.includes('screen') ? 1 : 0, 4);
       wheel.rotation.z = -clock * 1.6; hour.rotation.z = -((8 + 4 * gone) / 12) * 6.283; minute.rotation.z = -4 * gone * 6.283;
-      beads.forEach((q, i) => { q.visible = i < gone * 24; (q.material as THREE.MeshBasicMaterial).color.set('#e0803f').multiplyScalar(dim); });
+      beads.forEach((q, i) => { q.visible = i < gone * 24; (q.material as THREE.MeshBasicMaterial).color.copy(colour('#e0803f')).multiplyScalar(dim); });
       for (const q of [dial, screen]) (q.material as THREE.MeshBasicMaterial).color.setScalar(0.95 * dim);
-      for (const q of [hour, minute]) (q.material as THREE.MeshBasicMaterial).color.set('#33474e').multiplyScalar(dim);
+      for (const q of [hour, minute]) (q.material as THREE.MeshBasicMaterial).color.copy(colour('#33474e')).multiplyScalar(dim);
       lit.material.opacity = (0.12 + 0.4 * look) * (0.9 + 0.1 * Math.sin(clock * 2)) * dim;
     },
   };

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, blob, mix, placeMaterial, seeded, smooth, type P3 } from '../kit';
+import { Kit, colour, blob, mix, placeMaterial, seeded, smooth, type P3 } from '../kit';
 import type { PoseId } from '../poses';
 import { city } from './city';
 import { softDot } from './ghor';
@@ -165,8 +165,8 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
         halo.position.copy(side).addScaledVector(v, 0.12); halo.material.opacity = 0.5 * on * dim;
         air.position.copy(side).addScaledVector(v, 0.1); air.quaternion.setFromUnitVectors(Y, v); air.scale.set(hole * 0.95, far * 1.05, hole * 0.95); (air.material as THREE.ShaderMaterial).uniforms.uOn!.value = 0.17 * on * dim;
         pool.position.copy(lit); pool.scale.setScalar(hole * 3.1); pool.material.opacity = (high ? 0.1 : 0.26) * on * dim;
-        (inside.material as THREE.MeshBasicMaterial).color.set('#ffdf9f').multiplyScalar(0.25 + 0.75 * on * dim); (bulb.material as THREE.MeshBasicMaterial).color.set('#fff0c8').multiplyScalar(0.25 + 0.75 * on * dim);
-      } else { (inside.material as THREE.MeshBasicMaterial).color.set('#8f8a74'); (bulb.material as THREE.MeshBasicMaterial).color.set('#d9d6c8'); head.quaternion.setFromUnitVectors(Zp, v.set(-0.8, -0.35, -0.3).normalize()); }
+        (inside.material as THREE.MeshBasicMaterial).color.copy(colour('#ffdf9f')).multiplyScalar(0.25 + 0.75 * on * dim); (bulb.material as THREE.MeshBasicMaterial).color.copy(colour('#fff0c8')).multiplyScalar(0.25 + 0.75 * on * dim);
+      } else { (inside.material as THREE.MeshBasicMaterial).color.copy(colour('#8f8a74')); (bulb.material as THREE.MeshBasicMaterial).color.copy(colour('#d9d6c8')); head.quaternion.setFromUnitVectors(Zp, v.set(-0.8, -0.35, -0.3).normalize()); }
     },
   };
 };
