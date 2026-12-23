@@ -26,6 +26,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `caught-between` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `hurt-at-home` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `jinn-or-fit` | yes, by `feels` | part | yes | yes | now yes, family yes (first aid by touch), when yes, where yes |
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes (son and neighbour), when yes, where yes |
@@ -73,6 +74,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `after-trauma` | y | y | y | p | y | y | y | y | p | p | y | y | y | y |
 | `children-away` | y | y | y | y | y | p | y | y | y | p | y | y | y | y |
 | `caught-between` | y | y | y | y | y | p | y | y | p | p | n | y | y | y |
+| `hurt-at-home` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
 | `childless` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `memory` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
 | `after-flood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |

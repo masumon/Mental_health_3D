@@ -44,6 +44,7 @@ import { sokal } from './tinghor';
 import { sondhya } from './sondhya';
 import { stall } from './stall';
 import { tong } from './stall';
+import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
 import type { PlaceId } from './ids';
@@ -99,4 +100,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   khola,
   khabar,
   dori,
+  tul,
 };
