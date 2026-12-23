@@ -121,7 +121,7 @@ export default {
           { text: 'নাটক বন্ধ কর!', fits: false, cue: { view: 'face', stage: { ...beside, ...up, poses: { hero: 'storm', near: 'shrug' } } }, reply: 'ঝড়ের মধ্যে কড়া কথা ঝড়টাই বাড়ায়।', evidence: ['star-bipolar-2023'] },
           { text: 'কাল সকালে আমি তোর সঙ্গে ডাক্তারের কাছে যাব।', fits: true, cue: { view: 'pair', stage: { ...beside, glow: ['dial-4'], poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'একা যেতে হবে না জানলে রাজি হওয়া সহজ।', evidence: ['rcpsych-bipolar', 'nhs-helping-others'] },
           { text: 'এত শক্তি! চালিয়ে যা, এবার ফার্স্ট হবি।', fits: false, cue: { view: 'fan', stage: { ...beside, ...up, poses: { hero: 'write', near: 'offerRight' } } }, reply: 'বাইরে থেকে ভালো দেখায়। কিন্তু ঘুম ছাড়া এই গতি ক্ষতি করে।', evidence: ['rcpsych-bipolar', 'nhs-bipolar-living'] },
-          { text: 'আলোটা কমাই? তুই শুয়ে থাক, আমি পাশে আছি।', fits: true, cue: { view: 'near', stage: { ...beside, glow: ['dial-3'], poses: { hero: 'tired', near: 'offerRight' } } }, reply: 'কম আলো, কম কথা, পাশে একজন। এটাই তখন বড় সাহায্য।', evidence: ['mind-bipolar-friends', 'star-bipolar-2023'] },
+          { text: 'আলোটা কমাই? তুই শুয়ে থাক, আমি পাশে আছি।', fits: true, cue: { view: 'pair', stage: { ...beside, glow: ['dial-3'], poses: { hero: 'tired', near: 'offerRight' } } }, reply: 'কম আলো, কম কথা, পাশে একজন। এটাই তখন বড় সাহায্য।', evidence: ['mind-bipolar-friends', 'star-bipolar-2023'] },
         ],
       },
     },
