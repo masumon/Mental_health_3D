@@ -76,6 +76,11 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `postpartum` | y | y | y | y | y | y | y | y | p | p | n | y | y | y |
 | `child-fear` | y | y | y | y | p | y | y | y | p | p | y | y | y | y |
 | `old-age` | y | y | y | y | p | y | y | y | p | p | p | y | y | y |
+| `coming-back` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `first-year` | y | y | y | y | p | y | y | y | y | p | n | y | y | y |
+| `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
+| `jinn-or-fit` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
+| `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

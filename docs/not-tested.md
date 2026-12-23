@@ -18,7 +18,7 @@ Then tell the coding agent:
 
 > Read AGENTS.md and docs/not-tested.md. Then open test-results/check.txt and fix what it shows, one cause at a time, with the smallest change. Do not skip or weaken a test. Run `npm run check -- quick` after each fix. When it is clean, go through "Not looked at" with me and update docs/not-tested.md.
 
-**Pictures that are missing now**: 630 of them (`after-flood` all 50, `after-trauma` all 48, `child-fear` all 50, `childless` all 55, `children-away` all 50, `control-at-home` 1, `low-mood` 42, `memory` all 52, `nightmares` all 49, `ocd` all 53, `old-age` all 58, `panic-inside` 3, `postpartum` all 56, `pregnancy` all 59, `sleep-paralysis` 1, `tension` 2, `unreality` 1). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
+**Pictures that are missing now**: 887 of them (`after-flood` all 50, `after-trauma` all 48, `bipolar` all 53, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `first-year` all 53, `jinn-or-fit` all 45, `low-mood` 42, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 58, `panic-inside` 3, `postpartum` all 56, `pregnancy` all 59, `sleep-paralysis` 1, `tension` 2, `unreality` 1). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
 
 ## What was checked, and when
 
@@ -42,10 +42,11 @@ Then tell the coding agent:
 
 ## Not looked at
 
-- [ ] All nineteen lessons played from start to end by a person, at the calm pace, with sound
+- [ ] All twenty-four lessons played from start to end by a person, at the calm pace, with sound
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
+- [ ] The living body (`src/content/body-scenes.json`): lungs, bowel, striatum and arm bones are shapes drawn in code and have never been seen. The order to look in is at the end of [body-scene](body-scene.md)
 - [ ] Start page and end page of each story after the text changes
 - [ ] The lines added to older stories, with the picture under each: `in-thoughts-3b`, `in-thoughts-4b`, `in-belief-6`, `te-outside-5`, `te-help-5b`, `un-help-5b`, `sl-help-5a`, `dr-wake-5`, `dr-help-4b`, `lo-help-2b`, `lo-help-5b`, `oc-doctor-6b`, `at-help-3b`, `co-help-3b`
 - [ ] TalkBack with a person

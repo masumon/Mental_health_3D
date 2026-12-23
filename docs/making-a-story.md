@@ -20,6 +20,10 @@ For whoever builds the next story. The format is in [content-format.md](content-
 - A line taken out of a finished story leaves `null` in its place, and one put between two others gets its own `id`, so that no picture or recording loses its line.
 - Phone numbers only from `src/config/emergency.json`, and never an hour or price that file does not give.
 
+## The body inside
+
+Go inside the person with `moment('nerve-rush')` from `tools/content/body.mjs`, not with your own list of organs. One name gives camera, organs, nerve or hormone, heart and breath, for any age. All names and examples: [body-scene.md](body-scene.md).
+
 ## The steps
 
 Start from the topic's page in [topics](topics/README.md). Hold the result to the [quality bar](quality-bar.md).
@@ -49,7 +53,7 @@ A finished one to copy: `tests/e2e/stories/after-flood.mjs`.
 
 ### Names already used
 
-One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa.
+One name, one person. Taken: Rakib, Mitu, Rahima, Nabila, Sohel, Salma, Jamila, Imran, Tuli, Farhana, Oyon, Tania, Arif, Naim, Hasan, Hasina, Shahida, Mamun, Sufia, Rasel, Nuru, Nazma, Selim, Rozina, Rafiq, Tuni, Abdul Haque, Nabil, Runa, Shafiq, Rifat, Mizan, Jahangir, Kamal, Nasrin, Rehana, Tanvir.
 
 ## The places
 

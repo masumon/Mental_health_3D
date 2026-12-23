@@ -11,9 +11,12 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [where each thing goes on a screen, and why](docs/ux-psychology.md) | the psychology behind every button, card and page |
 | [design for everyone](docs/design-for-everyone.md) | someone who cannot read, a child, an older person, a helper |
 | [design system](docs/design-system.md) | colour, type, shape, movement, web and Android |
+| [how people, places and light become real](docs/visual-direction.md) (Bengali) | what looks false, why, and which file puts it right |
+| [3D technology](docs/3d-technology.md) (Bengali) | real children, lips, cloth, light and speed: what to use, with its licence |
+| [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
 
-Still being written, on their branches: how pictures and 3D become real, the inner world, 3D technology, the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`). `ux-psychology` describes screens whose code is still on `design/ui-ux`.
+Still being written, on their branches: the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`). `ux-psychology` describes screens whose code is still on `design/ui-ux`.
 
 ## What this is
 
@@ -21,7 +24,7 @@ Still being written, on their branches: how pictures and 3D become real, the inn
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** nineteen lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** twenty-four lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
@@ -91,6 +94,7 @@ An agent that finds a gap by itself does the same: it adds what belongs to its o
 - Never promise a cure, diagnose the viewer, advise on starting, stopping or changing a medicine, or explain a warning sign away as fear.
 - Never invent a source, a number, a quotation or a helpline. Read the original page again before a figure is spoken. Phone numbers come only from `src/config/emergency.json`.
 - Never show or describe a way of self-harm, and never make a story of someone who wants to die (T24 is a help page).
+- Never frame a ceiling fan, a rope or a noose-like cloth, a railing, a railway, deep water, a blade or medicine strips with someone in a very low mood, and never let a metaphor put a rope near a neck. A picture can suggest what the words avoid. Turn the camera to a window, a table, a hand.
 - Never show violence, sexual imagery, drugs or their use, gambling sites, or an unclothed person. Children are always clothed.
 - Never put adult topics (T12, T18) beside anything a teenager sees.
 - Never write blame, "পাগল" about a person, "মানিয়ে নিন", "chemical imbalance", "সেরে যাবে". Never mock faith: prayer and treatment stand side by side.

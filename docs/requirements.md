@@ -14,7 +14,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 
 | # | Asked | Where it is answered |
 |---|---|---|
-| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T51 added for it |
+| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T53 added for it |
 | 43.2 | 3D like real events, few words | every story, [quality bar](quality-bar.md) |
 | 43.3 | For each problem: why, how, what is to blame, what it feels like, the surroundings, real and unreal, the pain, the mockery, behaviour, thoughts, bodily signs, right treatment | every story, checked in [the owner's points](review/five-points.md#the-owners-points) |
 | 43.4 | The part of the family, the doctor and society; addiction; that it can end in death, told safely and without any method | every story; T17 to T20; `#/help/alone` |
@@ -58,7 +58,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Where, or what is missing |
 |---|---|---|---|
-| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | part | in all 19 written stories; holds for every new one |
+| 0 | 3D is the teacher; people understand by watching; as little text as possible; the inside and the outside both shown | part | in all 24 written stories; holds for every new one |
 | 1 | Built new, as a website and an APK from one codebase | done | never run on a real phone |
 | 2 | Natural Bangladeshi voice, woman and man, that calms | part | phone's own voice now; places for recordings are ready |
 | 3 | Bengali type, colours and layout that feel comfortable | done | [design system](design-system.md) |
@@ -71,7 +71,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Topics |
 |---|---|---|---|
-| 8 | Panic attack first, then all the others | part | 19 lessons on `main`; the rest have a builder each, see [topics](topics/README.md) |
+| 8 | Panic attack first, then all the others | part | 24 lessons on `main`; the rest have a builder each, see [topics](topics/README.md) |
 | 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | part | every written story; [the owner's points](review/five-points.md#the-owners-points) shows where it is weak |
 | 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
 | 11 | All ages from childhood on, girls and boys | part | T14, T29, T31 written; T15 to T17, T26, T38, T39, T44, T51 on branches |

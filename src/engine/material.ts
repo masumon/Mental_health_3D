@@ -28,10 +28,10 @@ export interface PartUniforms {
 }
 
 const MOTION_ID: Record<NonNullable<PartSpec['motion']>, number> = {
-  ventricle: 1, atrium: 2, vessel: 3, ribs: 4, diaphragm: 5, airway: 6, skin: 7, muscle: 8,
+  ventricle: 1, atrium: 2, vessel: 3, ribs: 4, diaphragm: 5, airway: 6, skin: 7, muscle: 8, lung: 9, gut: 10,
 };
 const TEXTURE_ID: Record<NonNullable<PartSpec['texture']>, number> = {
-  none: 0, cortex: 1, muscle: 2, organ: 3, bone: 4,
+  none: 0, cortex: 1, muscle: 2, organ: 3, bone: 4, lung: 5,
 };
 
 const DEFORM = /* glsl */ `
@@ -69,6 +69,14 @@ vec3 deform(vec3 p) {
   p.y += 0.016 * uTension * s * smoothstep(1.10, 1.36, p.y);
   p += normal * 0.0016 * uTension;
   p.x += 0.0007 * uTremor * sin(uTime * 41.0 + p.y * 60.0);
+#elif MOTION == 9
+  // Each lung fills outwards from its own root, most of all downwards, where the diaphragm makes room.
+  vec3 root = vec3(sign(p.x) * 0.040, 1.350, -0.006);
+  p = root + (p - root) * vec3(1.0 + 0.055 * uBreath, 1.0 + 0.120 * uBreath * step(p.y, 1.350), 1.0 + 0.070 * uBreath);
+#elif MOTION == 10
+  // Slow squeezing waves. A tense body quiets them; how much differs from person to person.
+  float g = sin(p.x * 74.0 + p.y * 58.0 + p.z * 30.0 - uTime * 1.15);
+  p += normal * 0.0017 * g * (1.0 - 0.85 * uTension);
 #endif
   return p;
 }`;
@@ -131,6 +139,8 @@ ${NOISE}`)
   diffuseColor.rgb *= .86 + .24 * vn(vP * 170.);
 #elif TISSUE == 4
   diffuseColor.rgb *= .92 + .12 * vn(vP * 240.);
+#elif TISSUE == 5
+  diffuseColor.rgb *= .78 + .20 * vn(vP * 130.) + .14 * smoothstep(.3, .75, vn(vP * 560.));
 #endif
   float ao = mix(.28, 1., vAo);
   diffuseColor.rgb *= mix(ao, 1., uGhost);

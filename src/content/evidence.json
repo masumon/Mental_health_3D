@@ -2876,6 +2876,314 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6052552/",
    "supports": "জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটের ৪০ জন: মাঝামাঝি দেরি এক বছর; ৩০% প্রথমে চিকিৎসক নন এমন কারও কাছে গেছেন",
    "limits": "মাত্র ৪০ জন, এক হাসপাতাল; সব ধরনের মানসিক অসুখ মিলিয়ে"
+  },
+  {
+   "id": "statpearls-stress",
+   "org": "StatPearls, NCBI Bookshelf",
+   "title": "Physiology, Stress Reaction",
+   "year": "",
+   "kind": "clinical reference",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK541120/",
+   "supports": "স্নায়ু ও অ্যাড্রিনালিনের পথ দ্রুত, হরমোনের পথ (HPA) ধীর; চাপে হৃৎস্পন্দন বাড়া, পাকস্থলী ও অন্ত্রের চলা কমা, ত্বকের রক্তনালি সরু হওয়া, শ্বাসনালি চওড়া হওয়া, পেশিতে রক্ত বাড়া; বিপদ কাটলে শরীরের আগের অবস্থায় ফেরা",
+   "limits": "পাঠ্যবই ধরনের লেখা; ঠিক কত সেকেন্ড বা মিনিট, তা বলে না"
+  },
+  {
+   "id": "dickerson-kemeny-2004",
+   "org": "Psychological Bulletin",
+   "title": "Acute stressors and cortisol responses: a theoretical integration and synthesis of laboratory research",
+   "year": "2004",
+   "kind": "meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15122924/",
+   "supports": "২০৮টি গবেষণা: কর্টিসল চাপ শুরুর ২১ থেকে ৪০ মিনিটে সবচেয়ে বেশি; নিজের হাতে নেই আর অন্যেরা বিচার করছে, এমন চাপে সাড়া সবচেয়ে বড়; সব চাপে কর্টিসল বাড়ে না",
+   "limits": "গবেষণাগারের কাজ নিয়ে; ঘরের বা কাজের চাপ সরাসরি মাপা নয়"
+  },
+  {
+   "id": "dickerson-2008",
+   "org": "Health Psychology",
+   "title": "Negative social evaluation, but not mere social presence, elicits cortisol responses to a laboratory stressor task",
+   "year": "2008",
+   "kind": "experiment",
+   "url": "https://sanlab.psych.ucla.edu/wp-content/uploads/sites/31/2016/03/Dickerson_2008_HealthPsych.pdf",
+   "supports": "কেউ বিচার করছে মনে হলে কর্টিসল বেড়েছে, শুধু পাশে মানুষ থাকলে বাড়েনি; লজ্জার অনুভূতি বেশি হলে সাড়াও বেশি ছিল",
+   "limits": "একটি বিশ্ববিদ্যালয়ের ৮৯ জন শিক্ষার্থী, একটি কাজ; সম্পর্ক দেখায়, কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "mcewen-2019",
+   "org": "Chronic Stress",
+   "title": "What Is the Confusion With Cortisol?",
+   "year": "2019",
+   "kind": "expert review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6788742",
+   "supports": "কর্টিসল খারাপ হরমোন নয়, শরীরকে মানাতে সাহায্য করে; ভোরে বেশি, রাতে কম; একবার মেপে কারও চাপ বোঝা যায় না",
+   "limits": "একজন বিশেষজ্ঞের মত ও ব্যাখ্যা"
+  },
+  {
+   "id": "statpearls-cortisol",
+   "org": "StatPearls, NCBI Bookshelf",
+   "title": "Physiology, Cortisol",
+   "year": "",
+   "kind": "clinical reference",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+   "supports": "কর্টিসল অ্যাড্রিনালের বাইরের স্তরে তৈরি; পিটুইটারির ACTH তাকে চালায়; সকালে বেশি, রাতে কম; যথেষ্ট হলে মস্তিষ্কে নিজের ব্রেক নিজেই চাপে; রক্তে চিনি বাড়ায়",
+   "limits": "পাঠ্যবই ধরনের লেখা; অনুভূতি নিয়ে নয়"
+  },
+  {
+   "id": "konturek-2011",
+   "org": "Journal of Physiology and Pharmacology",
+   "title": "Stress and the gut: pathophysiology, clinical consequences, diagnostic approach and treatment options",
+   "year": "2011",
+   "kind": "review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22314561/",
+   "supports": "চাপ পেটের নড়াচড়া, ব্যথার অনুভূতি, রস ও অন্ত্রের জীবাণুর ওপর প্রভাব ফেলতে পারে; মস্তিষ্ক ও পেট দুই দিকেই খবর পাঠায়",
+   "limits": "শুধু সারাংশ পড়া হয়েছে; কার কতটা হবে, তা বলে না"
+  },
+  {
+   "id": "berridge-robinson-2016",
+   "org": "American Psychologist",
+   "title": "Liking, wanting, and the incentive-sensitization theory of addiction",
+   "year": "2016",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5171207",
+   "supports": "ডোপামিনের পথ মূলত টান বা চাওয়ার সঙ্গে যুক্ত, আনন্দের সঙ্গে ততটা নয়; ইশারা বা কল্পনাও টান জাগাতে পারে",
+   "limits": "অনেক প্রমাণ প্রাণীর ওপর; মানুষের fMRI রক্তপ্রবাহ মাপে, ডোপামিন নয়; সবাই আসক্ত হয় না"
+  },
+  {
+   "id": "arnsten-2009",
+   "org": "Nature Reviews Neuroscience",
+   "title": "Stress signalling pathways that impair prefrontal cortex structure and function",
+   "year": "2009",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/",
+   "supports": "নিজের হাতে নেই এমন চাপে মস্তিষ্কের সামনের অংশের ভেবে কাজ করার ক্ষমতা দ্রুত কমতে পারে; নিয়ন্ত্রণ আছে মনে হলে অনেকের তা হয়নি",
+   "limits": "কীভাবে হয়, তার বড় অংশ প্রাণীর ওপর গবেষণা"
+  },
+  {
+   "id": "buhle-2014",
+   "org": "Cerebral Cortex",
+   "title": "Cognitive Reappraisal of Emotion: A Meta-Analysis of Human Neuroimaging Studies",
+   "year": "2014",
+   "kind": "meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4193464",
+   "supports": "৪৮টি গবেষণা: ঘটনার অন্য অর্থ ভাবলে সামনের ও পাশের মস্তিষ্ক বেশি কাজ করে, দুই পাশের অ্যামিগডালার সাড়া কমে",
+   "limits": "মানসিক রোগ নির্ণয় নেই এমন মানুষ; বেশির ভাগ গবেষণায় শুধু কষ্টের ছবি দেখানো; সামনে থেকে সরাসরি তার টানা, এমন প্রমাণ নয়"
+  },
+  {
+   "id": "laborde-2022",
+   "org": "Neuroscience & Biobehavioral Reviews",
+   "title": "Effects of voluntary slow breathing on heart rate and heart rate variability",
+   "year": "2022",
+   "kind": "meta-analysis",
+   "url": "https://pure.solent.ac.uk/en/publications/effects-of-voluntary-slow-breathing-on-heart-rate-and-heart-rate-/",
+   "supports": "২২৩টি গবেষণা: ধীরে শ্বাস নেওয়ার সময়ে ও ঠিক পরে ভেগাস স্নায়ুর সঙ্গে যুক্ত হৃৎস্পন্দনের ওঠানামা বাড়ে",
+   "limits": "শুধু সারাংশ পড়া হয়েছে; এই মাপ মন ভালো হওয়ার প্রমাণ নয়"
+  },
+  {
+   "id": "shimbo-2024",
+   "org": "NIH Research Matters",
+   "title": "Anger may harm blood vessel function",
+   "year": "2024",
+   "kind": "report on a trial",
+   "url": "https://www.nih.gov/news-events/nih-research-matters/anger-may-harm-heart-blood-vessel-health",
+   "doi": "10.1161/JAHA.123.032698",
+   "supports": "৮ মিনিট রাগের স্মৃতি মনে করলে রক্তনালির প্রসারিত হওয়ার ক্ষমতা ৪০ মিনিট পর্যন্ত কম ছিল",
+   "limits": "২৮০ জন সুস্থ তরুণ; অল্প সময়ের মাপ, হৃদ্‌রোগ হওয়ার প্রমাণ নয়; উদ্বেগে ফল স্পষ্ট নয়"
+  },
+  {
+   "id": "stetler-miller-2011",
+   "org": "Psychosomatic Medicine",
+   "title": "Depression and hypothalamic-pituitary-adrenal activation: a quantitative summary of four decades of research",
+   "year": "2011",
+   "kind": "meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21257974/",
+   "supports": "৩৬১টি গবেষণা: বিষণ্নতায় কর্টিসল গড়ে কিছুটা বেশি; ভালো মানের গবেষণায় পার্থক্য প্রায় অর্ধেক; বয়স্ক, হাসপাতালে ভর্তি মানুষে বেশি",
+   "limits": "দলের গড়; সবার বাড়ে না; কারও বিষণ্নতা এ দিয়ে ধরা যায় না"
+  },
+  {
+   "id": "moncrieff-2022",
+   "org": "Molecular Psychiatry",
+   "title": "The serotonin theory of depression: a systematic umbrella review of the evidence",
+   "year": "2022",
+   "kind": "umbrella review",
+   "url": "https://www.ucl.ac.uk/news/2022/jul/no-evidence-depression-caused-low-serotonin-levels-finds-comprehensive-review",
+   "supports": "সেরোটোনিন কম বলেই বিষণ্নতা হয়, গবেষণাগুলোতে এর ধারাবাহিক প্রমাণ মেলেনি",
+   "limits": "গবেষকদের বিশ্ববিদ্যালয়ের পাতা পড়া হয়েছে, মূল লেখা নয়। অন্য গবেষকেরা একমত নন, তাঁদের মতে সেরোটোনিনের ভূমিকা আছে; ওষুধ কাজ করে কি না, তা এই গবেষণার বিষয় নয়। ওষুধ নিজে থেকে বন্ধ করা ঠিক নয়"
+  },
+  {
+   "id": "acevedo-2012",
+   "org": "Social Cognitive and Affective Neuroscience",
+   "title": "Neural correlates of long-term intense romantic love",
+   "year": "2012",
+   "kind": "brain imaging study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3277362",
+   "supports": "প্রিয় মানুষের ছবি দেখলে মাঝমস্তিষ্ক ও স্ট্রায়াটামের টান ও আনন্দের পথ বেশি কাজ করেছে",
+   "limits": "মাত্র ১৭ জন; রক্তপ্রবাহ মাপা, হরমোন বা ডোপামিন মাপা নয়; ভালোবাসা মাপার পরীক্ষা নয়"
+  },
+  {
+   "id": "nave-2015",
+   "org": "Perspectives on Psychological Science",
+   "title": "Does Oxytocin Increase Trust in Humans? A Critical Review of Research",
+   "year": "2015",
+   "kind": "critical review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26581735/",
+   "supports": "অক্সিটোসিন মানুষে বিশ্বাস বাড়ায়, এমন জোরালো প্রমাণ নেই; আগের ফল বারবার মেলেনি",
+   "limits": "শুধু সারাংশ পড়া হয়েছে; প্রসব ও বুকের দুধে অক্সিটোসিনের কাজ এর বিষয় নয়"
+  },
+  {
+   "id": "msd-endocrine",
+   "org": "MSD Manual, Professional",
+   "title": "Overview of the Endocrine System",
+   "year": "",
+   "kind": "clinical reference",
+   "url": "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/principles-of-endocrinology/overview-of-the-endocrine-system",
+   "supports": "হাইপোথ্যালামাস মস্তিষ্কের প্রায় সব জায়গার খবর পায় ও পিটুইটারিকে চালায়; CRH, ACTH ও কর্টিসলের পথ চাপের সাড়ার মাঝখানে; কর্টিসল বাড়লে ওপরের দুই ধাপ কমে; বুকের দুধে অক্সিটোসিনের কাজ",
+   "limits": "সাধারণ চিকিৎসা পাঠ্য; অনুভূতি নিয়ে নয়"
+  },
+  {
+   "id": "statpearls-melatonin",
+   "org": "StatPearls, NCBI Bookshelf",
+   "title": "Melatonin",
+   "year": "",
+   "kind": "clinical reference",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK534823/",
+   "supports": "পিনিয়াল গ্রন্থি মেলাটোনিন বানায়; চোখে আসা আলো-অন্ধকারের খবর তার সময় ঠিক করে; ঘুমের সংকেতে সাহায্য করে",
+   "limits": "মূলত ওষুধ হিসেবে মেলাটোনিন নিয়ে লেখা; অ্যাপ কোনো ওষুধ নিতে বলে না"
+  },
+  {
+   "id": "nir-tononi-2010",
+   "org": "Trends in Cognitive Sciences",
+   "title": "Dreaming and the brain: from phenomenology to neurophysiology",
+   "year": "2010",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814941",
+   "supports": "REM ঘুমে দেখার অংশ, অ্যামিগডালা, হিপোক্যাম্পাস ও সিঙ্গুলেট বেশি সক্রিয়, সামনের ভেবে দেখার অংশ কম; ৭ বছরের আগে স্বপ্ন ছোট ও কম মনে থাকে",
+   "limits": "স্বপ্ন জানা যায় শুধু ঘুম ভাঙার পরের কথায়; REM আর স্বপ্ন এক নয়; স্বপ্ন কেন হয়, জানা নেই"
+  },
+  {
+   "id": "nimh-teen-brain",
+   "org": "National Institute of Mental Health",
+   "title": "The Teen Brain: 7 Things to Know",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
+   "supports": "মস্তিষ্কের সামনের অংশ সবার শেষে পরিণত হয়; কৈশোরে চাপের সাড়া বড়দের থেকে আলাদা হতে পারে; ঘুম কম হলে মন দেওয়া ও নিজেকে থামানো কঠিন; বেশির ভাগই সুস্থ বড় মানুষ হয়",
+   "limits": "দলের কথা; একজন কিশোরের দোষ বা ক্ষমতা মাপে না"
+  },
+  {
+   "id": "fleming-2011",
+   "org": "The Lancet",
+   "title": "Normal ranges of heart rate and respiratory rate in children: a systematic review",
+   "year": "2011",
+   "kind": "systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3789232",
+   "supports": "ছোট শিশুর হৃৎস্পন্দন ও শ্বাস বড়দের চেয়ে দ্রুত, বয়স বাড়ার সঙ্গে কমে",
+   "limits": "বিশ্রামের মাপ; মন খারাপ বা ভয়ের সময়ের নয়"
+  },
+  {
+   "id": "msd-ageing-heart",
+   "org": "MSD Manual, Consumer",
+   "title": "Effects of Aging on the Heart and Blood Vessels",
+   "year": "",
+   "kind": "clinical reference",
+   "url": "https://www.msdmanuals.com/home/heart-and-blood-vessel-disorders/biology-of-the-heart-and-blood-vessels/effects-of-aging-on-the-heart-and-blood-vessels",
+   "supports": "বয়স বাড়লে বিশ্রামে হৃৎস্পন্দন একটু কম, পরিশ্রমে তরুণদের মতো বাড়ে না, কিন্তু রক্তচাপ বেশি বাড়ে",
+   "limits": "পরিশ্রম নিয়ে লেখা; মানসিক চাপ সরাসরি মাপা নয়"
+  },
+  {
+   "id": "nimh-ptsd",
+   "org": "National Institute of Mental Health",
+   "title": "Post-Traumatic Stress Disorder",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd",
+   "supports": "আঘাতের স্মৃতি ফিরলে বুক ধড়ফড় বা ঘাম হতে পারে; কথা, জিনিস, জায়গা বা নিজের ভাবনাও তা জাগাতে পারে; ছয়ের নিচের শিশু বিছানা ভেজাতে পারে",
+   "limits": "লক্ষণ থাকলেই রোগ আছে, তা নয়"
+  },
+  {
+   "id": "openstax-ans-control",
+   "org": "OpenStax, Rice University",
+   "title": "Anatomy and Physiology 2e, 15.2 Autonomic Reflexes and Homeostasis",
+   "year": "2022",
+   "kind": "textbook",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis",
+   "supports": "ঘামগ্রন্থি চালায় সিমপ্যাথেটিক স্নায়ু; বিশ্রামে ভেগাস হৃৎস্পন্দন কমিয়ে রাখে; ভেগাস শরীরের খবরও মস্তিষ্কে নেয়",
+   "limits": "পাঠ্যবই"
+  },
+  {
+   "id": "nhs-dizziness",
+   "org": "NHS",
+   "title": "Dizziness",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/dizziness/",
+   "reviewed": "2023-04-21",
+   "supports": "মাথা ঘোরার কারণ: কানের সংক্রমণ, মাইগ্রেন, পানি কমা, চাপ বা উদ্বেগ, চিনি কমা, রক্তশূন্যতা; শুয়ে থাকা, আস্তে ওঠা; বারবার হলে, কানে বা চোখে সমস্যা, অজ্ঞান হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; জরুরি লক্ষণের আলাদা তালিকা এই পাতায় নেই"
+  },
+  {
+   "id": "nhs-pins-needles",
+   "org": "NHS",
+   "title": "Pins and needles",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/pins-and-needles/",
+   "reviewed": "2024-01-04",
+   "supports": "ঝিনঝিনের কারণ: চাপা পড়ে থাকা, দ্রুত শ্বাস, ডায়াবেটিস, স্নায়ু চাপা পড়া, কিছু ওষুধ; বারবার বা সারাক্ষণ হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; হঠাৎ এক পাশ অবশ হলে কী করতে হবে, তা আলাদা সূত্রে"
+  },
+  {
+   "id": "nhs-breathless",
+   "org": "NHS",
+   "title": "Shortness of breath",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+   "reviewed": "2024-01-30",
+   "supports": "শ্বাসকষ্টের কারণ: হাঁপানি, বুকের সংক্রমণ, প্যানিক অ্যাটাক, হৃদ্‌রোগ; পুরো বাক্য বলতে না পারা, বুকে চাপ, ঠোঁট নীল, হঠাৎ বিভ্রান্তিতে জরুরি সেবা; পা ফোলা বা শুলে বাড়লে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-tremor",
+   "org": "NHS",
+   "title": "Tremor or shaking hands",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/tremor-or-shaking-hands/",
+   "reviewed": "2023-11-14",
+   "supports": "হাত কাঁপা বাড়ে চাপ, ক্লান্তি, উদ্বেগ, রাগ, চা-কফি, কিছু ওষুধে; বাড়তে থাকলে বা রোজকার কাজে বাধা দিলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "hey-globus",
+   "org": "Hull University Teaching Hospitals NHS Trust",
+   "title": "Globus sensation",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.hey.nhs.uk/patient-leaflet/globus-sensation/",
+   "reviewed": "2025-12-31",
+   "supports": "গলায় দলা মনে হওয়া খুব সাধারণ; আবেগ চেপে রাখা, উদ্বেগ, টক ঢেকুর, ক্লান্তি, ঘাড়ের টানের সঙ্গে যোগ থাকতে পারে; পানি চুমুক; না গেলে বা নতুন লক্ষণ হলে ডাক্তার",
+   "limits": "ঠিক কারণ নিশ্চিত নয়; খাবার গিলতে কষ্ট হলে কী জরুরি, তা এই পাতায় আলাদা করে নেই"
+  },
+  {
+   "id": "nhs-fainting",
+   "org": "NHS",
+   "title": "Fainting",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/fainting/",
+   "reviewed": "2026-08-17",
+   "supports": "জ্ঞান হারানোর আগে মাথা ঘোরা, ঘাম, বমি ভাব; শুয়ে পা উঁচু করা; অজ্ঞান হলে ডাক্তার; এক মিনিটে না জাগলে, বুকে ব্যথা, কথা বা নড়াচড়ায় কষ্ট, খিঁচুনি হলে জরুরি সেবা",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-tiredness",
+   "org": "NHS",
+   "title": "Tiredness and fatigue",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/tiredness-and-fatigue/",
+   "reviewed": "2023-06-02",
+   "supports": "ক্লান্তির কারণ: কম ঘুম, চাপ, বিষণ্নতা, শোক, হরমোনের বদল, রক্তশূন্যতা, ডায়াবেটিস, থাইরয়েড; কয়েক সপ্তাহ থাকলে ডাক্তার; নিজে নিজে রোগ ধরা নয়",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
   }
  ]
 }
