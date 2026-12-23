@@ -15,7 +15,7 @@ import { banglaDate, talkOpen } from '../../src/ui/dates';
 
 
 /** Places that share a source file with another. */
-const ALIAS: Record<string, string> = { tong: 'stall', raat: 'uthan', bela: 'ghor', khata: 'khat' };
+const ALIAS: Record<string, string> = { tong: 'stall', raat: 'uthan', bela: 'ghor', khata: 'khat', sanjh: 'akika' };
 /** The camera places of each room, read from its source so that no 3D code runs here. */
 const shots = Object.fromEntries(PLACE_IDS.map((id) => {
   const text = readFileSync(`src/stage/places/${ALIAS[id as string] ?? id}.ts`, 'utf8');
