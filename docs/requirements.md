@@ -21,7 +21,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 43.5 | The human body in 3D: brain, bones, heart; which thought does what, which hormone works where | `#/body`, branch `feature/body` |
 | 43.6 | How it differs in adults and children, how people recover, when a doctor, when an emergency | every story, T14 to T17, T38, T39 |
 | 43.7 | Counselling, therapy, methods, techniques, breathing | `#/calm`, branch `feature/care` |
-| 43.8 | Research in forums, articles, blogs, stories and medicine, for Bangladesh | [research](research/README.md), branch `research/gaps` |
+| 43.8 | Research in forums, articles, blogs, stories and medicine, for Bangladesh | [research](research/README.md), [what was missing](research/gaps.md) |
 | 43.9 | World class, something not made before | [quality bar](quality-bar.md) |
 | 43.10 | All code finished and pushed; for whatever is not, written steps to finish it | [how to finish](how-to-finish.md) |
 | 43.11 | The agents think as the product's owner and share out the work. Money, accounts, terms and public release stay with the owner | [AGENTS.md](../AGENTS.md) |

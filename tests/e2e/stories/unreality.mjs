@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
   // Nabila behind the glass: things in the picture itself are touched, and the colour comes back.
   const p = await lesson({ id: 'unreality', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

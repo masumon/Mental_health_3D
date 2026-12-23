@@ -138,7 +138,7 @@ export const khat = make(false);
 export const khata = make(true);
 
 /** Three walls and a sagging roof of net, with the open side rolled up along the top. */
-function netSheet() {
+export function netSheet() {
   const x0 = -1.085, x1 = 0.5, z0 = -1.22, z1 = 0.94, y0 = 0.42, y1 = 1.84, k = new Kit(true), fold = (q: number, y: number) => 0.018 * Math.sin(q * 26) * (0.35 + 0.65 * (1 - y));
   const side = (at: (q: number, y: number) => P3) => { const rows: P3[][] = []; for (let i = 0; i <= 10; i++) rows.push(Array.from({ length: 61 }, (_, j) => at(j / 60, i / 10))); k.sheet(rows, '#ffffff'); };
   side((q, y) => [x0 + fold(q, y), y0 + (y1 - y0) * y, z0 + (z1 - z0) * q]); side((q, y) => [x0 + (x1 - x0) * q, y0 + (y1 - y0) * y, z0 + fold(q, y)]); side((q, y) => [x0 + (x1 - x0) * q, y0 + (y1 - y0) * y, z1 + fold(q, y)]);
@@ -146,7 +146,7 @@ function netSheet() {
   side((q, y) => [x1 + 0.035 * Math.cos(y * 6.28) + 0.01 * Math.sin(q * 30), y1 - 0.09 - 0.05 * Math.sin(Math.PI * q) + 0.055 * Math.sin(y * 6.28), z0 + (z1 - z0) * q]);
   return k.merge();
 }
-function netStuff(u: { uDim: { value: number } }) {
+export function netStuff(u: { uDim: { value: number } }) {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uDim: u.uDim, uT: { value: 0 } },
     vertexShader: 'uniform float uT; varying vec3 vP, vN, vV; void main(){ vec3 p = position; p.xz += .006 * sin(p.y * 5. + p.zx * 4. + uT * .8); vP = p; vec4 e = modelViewMatrix * vec4(p, 1.); vN = normalMatrix * normal; vV = -e.xyz; gl_Position = projectionMatrix * e; }',

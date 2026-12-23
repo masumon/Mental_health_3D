@@ -97,7 +97,7 @@
    "kind": "reference",
    "url": "https://www.apa.org/topics/stress/body",
    "reviewed": "2024-10-21",
-   "supports": "চাপে পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃৎস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
+   "supports": "চাপে হাইপোথ্যালামাস, পিটুইটারি ও অ্যাড্রিনালের সংকেতে কর্টিসল বাড়া, লম্বা চাপে শরীর ক্লান্ত হওয়া; পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃৎস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
    "limits": "সাধারণ চাপ নিয়ে লেখা, শুধু প্যানিক নিয়ে নয়"
   },
   {
@@ -1021,7 +1021,7 @@
    "kind": "reference",
    "url": "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
    "reviewed": "2026-06-18",
-   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক",
+   "supports": "সঙ্গীর নির্যাতনের মধ্যে নিয়ন্ত্রণমূলক আচরণও পড়ে; বিষণ্নতা, আঘাত-পরবর্তী মানসিক চাপ, উদ্বেগ, ঘুমের সমস্যা ও মাথাব্যথার সঙ্গে সম্পর্ক; সহিংসতার ঘরে বড় হওয়া শিশুর আচরণ ও আবেগের সমস্যা হতে পারে",
    "limits": "শুধু নারীদের নিয়ে; সম্পর্ক দেখায়, প্রত্যেকের ক্ষেত্রে এমন হবেই বলে না"
   },
   {
@@ -1463,6 +1463,826 @@
    "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
   },
   {
+   "id": "cntw-panic-2020",
+   "org": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "title": "Panic: an NHS self help guide",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://web.cntw.nhs.uk/selfhelp/leaflets/Panic.pdf",
+   "reviewed": "2020-02",
+   "supports": "\"পাগল হয়ে যাচ্ছি\" ভাবনাটা প্যানিকে আসে, কিন্তু প্যানিকের কারণে তা হয় না; প্যানিক অ্যাটাক অনেকেরই হয়",
+   "limits": "রোগীদের জন্য লেখা সহায়িকা, গবেষণা নয়; কতজনের হয় তার সংখ্যা দেয় না"
+  },
+  {
+   "id": "nhs-child-anxiety",
+   "org": "NHS",
+   "title": "Anxiety in children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-in-children/",
+   "reviewed": "2026-08-05",
+   "supports": "ছোট শিশু অনেক সময় বুঝতে বা বলতে পারে না কী লাগছে; অন্ধকারের ভয় এ বয়সে অনেকের হয়; খিটখিটে, রাগ, কান্না, গা ঘেঁষে থাকা, রাতে জাগা, বিছানা ভেজানো, পেট ব্যথা; কথা বলা, ভয় আঁকা, চিন্তার বাক্স, রোজকার নিয়ম; বেশি বা অনেক দিন চললে ডাক্তার",
+   "limits": "বাবা-মায়ের জন্য সাধারণ পরামর্শ; রোগ নির্ণয়ের তালিকা নয়"
+  },
+  {
+   "id": "nhs-child-depression",
+   "org": "NHS",
+   "title": "Depression in children and teenagers",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/children-depressed-signs/",
+   "reviewed": "2023-05-16",
+   "supports": "শিশু ও কিশোরের বিষণ্নতায় মন খারাপের সঙ্গে সারাক্ষণ খিটখিটে ভাব, আগ্রহ কমা, ক্লান্তি থাকতে পারে",
+   "limits": "পাতাটির পরের পর্যালোচনার তারিখ (মে ২০২৬) পেরিয়ে গেছে; খিটখিটে ভাব মানেই বিষণ্নতা নয়"
+  },
+  {
+   "id": "nhs-ptsd-children",
+   "org": "NHS",
+   "title": "Symptoms: post-traumatic stress disorder (PTSD), section on children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/symptoms/",
+   "reviewed": "2026-04-08",
+   "supports": "শিশুরা খেলায় ঘটনাটা ফিরিয়ে আনতে পারে, বিছানা ভেজাতে পারে, একা ঘুমাতে না চাইতে পারে, পেটব্যথা ও মাথাব্যথা হতে পারে",
+   "limits": "সব শিশুর এক রকম হয় না"
+  },
+  {
+   "id": "nimh-ocd-2023",
+   "org": "NIMH",
+   "title": "Obsessive-Compulsive Disorder: When Unwanted Thoughts or Repetitive Behaviors Take Over",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over",
+   "reviewed": "2023",
+   "supports": "সাধারণত শৈশবের শেষ থেকে তরুণ বয়সের মধ্যে শুরু; শিশু নিজের আচরণ অস্বাভাবিক বলে না-ও বুঝতে পারে, সাধারণত বাবা-মা বা শিক্ষক খেয়াল করেন",
+   "limits": "যুক্তরাষ্ট্রের সাধারণ পুস্তিকা; ছাপার বছর পাতায় আবার মিলিয়ে নেওয়া দরকার"
+  },
+  {
+   "id": "who-infertility",
+   "org": "World Health Organization",
+   "title": "Infertility, fact sheet",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/infertility",
+   "supports": "নারী বা পুরুষের প্রজননতন্ত্রের একটা রোগ, ১২ মাস বা তার বেশি চেষ্টার পরও গর্ভ না হলে; জীবনে প্রায় ছয়জনে একজন; কারণ নারীর, পুরুষের বা অজানা; অপবাদ, সহিংসতা, বিষণ্নতা, উদ্বেগ ও নিজের দাম কম মনে হওয়া; অনেক জায়গায় দোষ শুধু নারীকে দেওয়া হয়",
+   "limits": "সারা পৃথিবীর হিসাব, বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "nhs-infertility",
+   "org": "NHS",
+   "title": "Infertility",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/infertility/",
+   "reviewed": "2023-08-09",
+   "supports": "এক বছর চেষ্টার পর ডাক্তার; নারীর বয়স ৩৬ বা বেশি হলে বা আগে সমস্যা জানা থাকলে আরও আগে; প্রায় চারভাগের একভাগ ক্ষেত্রে কারণ পাওয়া যায় না; চিকিৎসায় সাফল্যের নিশ্চয়তা নেই",
+   "limits": "যুক্তরাজ্যের সেবাব্যবস্থার জন্য লেখা"
+  },
+  {
+   "id": "nhs-infertility-tests",
+   "org": "NHS",
+   "title": "Infertility: Diagnosis",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+   "supports": "দুজনে একসঙ্গে যাওয়া ভালো; নারীর হরমোনের রক্ত পরীক্ষা, পুরুষের বীর্য পরীক্ষা; সময়টায় একে অন্যের পাশে থাকা",
+   "limits": "কোথায় কোন পরীক্ষা আগে হবে, তা দেশে আলাদা হতে পারে"
+  },
+  {
+   "id": "nhs-grief",
+   "org": "NHS",
+   "title": "Grief after bereavement or loss",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss",
+   "reviewed": "2026-07-14",
+   "supports": "শোক নানা রকম হারানোতে আসে; ধাক্কা, অসাড় লাগা, দুঃখ, ক্লান্তি, রাগ, অপরাধবোধ; কোনো ঠিক বা ভুল নিয়ম নেই; কথা বলা; দুই সপ্তাহের বেশি মন খারাপ থাকলে ডাক্তার",
+   "limits": "সন্তান না হওয়া নিয়ে আলাদা করে লেখা নয়"
+  },
+  {
+   "id": "mariecurie-grief",
+   "org": "Marie Curie",
+   "title": "Physical symptoms of grief",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://mariecurie.org.uk/information/grief/physical-symptoms",
+   "reviewed": "2025-03-05",
+   "supports": "শোকে বুক বা গলায় চাপ, পেট খালি লাগা, ঘুমের কষ্ট, ক্লান্তি হতে পারে; লক্ষণ ডাক্তারকে দেখিয়ে নেওয়া",
+   "limits": "মৃত্যুশোক নিয়ে লেখা, যুক্তরাজ্যের একটি দাতব্য সংস্থার পাতা"
+  },
+  {
+   "id": "hse-miscarriage",
+   "org": "HSE, Ireland",
+   "title": "After a miscarriage",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.hse.ie/conditions/miscarriage/recovery/",
+   "reviewed": "2024-06-04",
+   "supports": "বেশি রক্ত, তীব্র ব্যথা, দুর্গন্ধ স্রাব বা ৩৮ ডিগ্রির বেশি জ্বর হলে দেরি না করে চিকিৎসা; সঙ্গীর কষ্ট অনেক সময় চোখ এড়িয়ে যায়",
+   "limits": "আয়ারল্যান্ডের পাতা; পাতায় দেওয়া জরুরি যোগাযোগ এ দেশের নয়"
+  },
+  {
+   "id": "govscot-miscarriage",
+   "org": "Scottish Government",
+   "title": "Miscarriage",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.gov.scot/publications/miscarriage/pages/1/",
+   "supports": "অনেক বা অনেক দিন রক্ত, বাড়তে থাকা ব্যথা বা জ্বর হলে হাসপাতালে যোগাযোগ",
+   "limits": "স্কটল্যান্ডের সেবার জন্য লেখা"
+  },
+  {
+   "id": "govscot-partners",
+   "org": "Scottish Government",
+   "title": "Miscarriage: dads and partners",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.gov.scot/publications/miscarriage-dads-partners/pages/1/",
+   "supports": "খুব কম সময়ই কারও কোনো কাজের জন্য হয়; সবাই স্ত্রীর খবর নেয়, সঙ্গীর নয়; কাকে, কখন, কীভাবে বলবেন দুজনে ঠিক করা",
+   "limits": "স্কটল্যান্ডের পাতা, শুধু গর্ভের সন্তান হারানো নিয়ে"
+  },
+  {
+   "id": "hexi-men",
+   "org": "Health Experience Insights (HEXI), University of Oxford",
+   "title": "Infertility: Men's experiences coping with infertility",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://hexi.ox.ac.uk/infertility/men-and-coping-with-infertility",
+   "supports": "পুরুষেরা স্ত্রীর জন্য শক্ত থাকতে গিয়ে নিজের কষ্ট লুকানোর কথা বলেছেন",
+   "limits": "যুক্তরাজ্যের মানুষের সাক্ষাৎকার, কতজন এমন তা বলে না"
+  },
+  {
+   "id": "hexi-counselling",
+   "org": "Health Experience Insights (HEXI), University of Oxford",
+   "title": "Infertility: Counselling for fertility-related concerns",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://hexi.ox.ac.uk/infertility/counselling-for-fertility-issues",
+   "supports": "কাউন্সেলিং কারও কারও কাজে লেগেছে, কথা বলা সহজ করেছে; সবার লাগেনি",
+   "limits": "যুক্তরাজ্যের মানুষের সাক্ষাৎকার, চিকিৎসার ফল মাপা হয়নি"
+  },
+  {
+   "id": "bacp-infertility",
+   "org": "British Association for Counselling and Psychotherapy, Private Practice",
+   "title": "Relationships and infertility",
+   "year": "2016",
+   "kind": "commentary",
+   "url": "https://www.bacp.co.uk/bacp-journals/private-practice/2016/winter/relationships-and-infertility",
+   "supports": "না-পাওয়ার শোক গভীর, কিন্তু চোখে দেখা যায় না; পুরুষ কষ্ট লুকাতে পারেন; দুজন দূরে সরে যেতে পারেন",
+   "limits": "একজন থেরাপিস্টের অভিজ্ঞতার লেখা, গবেষণা নয়"
+  },
+  {
+   "id": "hasan-2023",
+   "org": "Hasan ABMN, Sharif AB, Jahan I, Begum MR. PLOS Global Public Health 2023",
+   "title": "Mental health status and the quality of life of infertile women receiving fertility treatment in Bangladesh: A cross-sectional study",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10712886/",
+   "supports": "ঢাকার এক কেন্দ্রের ৩০০ নারীর ৫৯.৭ শতাংশ বিষণ্নতার, ৫৫ শতাংশ উদ্বেগের লক্ষণ জানিয়েছেন",
+   "limits": "একটি কেন্দ্র, শুধু নারী, এক সময়ের ছবি; প্রশ্নপত্রের লক্ষণ, রোগনির্ণয় নয়"
+  },
+  {
+   "id": "nahar-2014",
+   "org": "Nahar P, van der Geest S. Medical Anthropology Quarterly 2014;28(3):381-398",
+   "title": "How Women in Bangladesh Confront the Stigma of Childlessness: Agency, Resilience, and Resistance",
+   "year": "2014",
+   "kind": "study",
+   "url": "https://ufdcimages.uflib.ufl.edu/IR/00/00/43/65/00001/Nahar%20and%20van%20der%20Geest%202014.pdf",
+   "supports": "নিঃসন্তান নারীরা অনুষ্ঠান থেকে দূরে রাখা, খোঁটা আর আরেক বিয়ের চাপের কথা বলেছেন",
+   "limits": "২০ জন নারীর জীবনকথা, ২০০৩-০৪ সালের; অনুষ্ঠান থেকে দূরে রাখার কথাটা মূলত গ্রামের, আরেক বিয়ে শহরে কম, চাপ সেখানেও আছে"
+  },
+  {
+   "id": "cdc-lead-2012",
+   "org": "US Centers for Disease Control and Prevention, MMWR 2012;61(33):641-646",
+   "title": "Lead Poisoning in Pregnant Women Who Used Ayurvedic Medications from India, New York City, 2011-2012",
+   "year": "2012",
+   "kind": "study",
+   "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6133a1.htm",
+   "supports": "গর্ভধারণ বা গর্ভের জন্য খাওয়া কিছু ভেষজ বড়িতে সিসা পাওয়া, রক্তে সিসা বেড়ে যাওয়া",
+   "limits": "নিউইয়র্কের ছয়জন গর্ভবতী নারীর ঘটনা, তিনজন সন্তান হওয়ার জন্য খেয়েছিলেন, দেশের বাজারের পরীক্ষা নয়"
+  },
+  {
+   "id": "fda-ayurvedic-2025",
+   "org": "US Food and Drug Administration",
+   "title": "FDA warns about heavy metal poisoning associated with certain unapproved ayurvedic drug products",
+   "year": "2025",
+   "kind": "official",
+   "url": "https://www.fda.gov/drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products",
+   "supports": "অনুমোদনহীন কিছু ভেষজ পণ্যে সিসা, পারদ ও আর্সেনিকের সতর্কতা",
+   "limits": "যুক্তরাষ্ট্রের সতর্কতা; সব ভেষজ ওষুধ নিয়ে নয়"
+  },
+  {
+   "id": "nhs-memory-loss",
+   "org": "NHS",
+   "title": "Memory loss (amnesia)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/memory-loss-amnesia/",
+   "reviewed": "2023-10-09",
+   "supports": "ভুলে যাওয়ার সাধারণ কারণ চাপ, উদ্বেগ, মন খারাপ, ঘুমের অভাব ও বয়স; কখনো ডিমেনশিয়া; বারবার হলে বা দিনের কাজে বাধা দিলে ডাক্তার; সঙ্গে কাউকে নেওয়া",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "shields-2017",
+   "org": "Shields et al., Neuroscience & Biobehavioral Reviews",
+   "title": "The effects of acute stress on episodic memory: a meta-analysis and integrative review",
+   "year": "2017",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436944",
+   "supports": "মনে করার ঠিক আগে বা সময়ে চাপ থাকলে মনে করা কঠিন হয়; শেখার আগে বা সময়ের চাপেও সাধারণত ক্ষতি",
+   "limits": "১১৩টি গবেষণা; পরীক্ষাগারের চাপ; শেখার পরের চাপে উল্টো স্মৃতি ভালো হতে পারে; প্রকাশনা পক্ষপাতের কথা আছে"
+  },
+  {
+   "id": "greene-2021",
+   "org": "Greene & Naveh-Benjamin, Memory & Cognition",
+   "title": "The effects of divided attention at encoding on specific and gist-based associative episodic memory",
+   "year": "2021",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216590",
+   "supports": "মনোযোগ ভাগ হয়ে থাকলে নতুন কথা কম মনে থাকে",
+   "limits": "তরুণ শিক্ষার্থীদের ওপর পরীক্ষাগারের গবেষণা; কিছু হিসাব স্পষ্ট নয়"
+  },
+  {
+   "id": "newbury-2021",
+   "org": "Newbury et al., Psychological Bulletin",
+   "title": "Sleep deprivation and memory: meta-analytic reviews of studies on sleep deprivation before and after learning",
+   "year": "2021",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8893218/",
+   "supports": "শেখার আগে বা পরে না ঘুমালে মনে থাকা কমে",
+   "limits": "বেশির ভাগ গবেষণা পুরো রাত না ঘুমানো নিয়ে; প্রকাশনা পক্ষপাত আর ছোট নমুনার কথা আছে"
+  },
+  {
+   "id": "nia-memory",
+   "org": "National Institute on Aging (NIH)",
+   "title": "Memory Problems, Forgetfulness, and Aging",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/memory-problems-forgetfulness-and-aging",
+   "reviewed": "2023-11-22",
+   "supports": "মাঝে মাঝে জিনিস হারানো সাধারণ; একই প্রশ্ন বারবার আর চেনা জায়গায় হারিয়ে যাওয়া দেখানোর লক্ষণ; থাইরয়েড, বি১২, ঘুম ও ওষুধের কারণে ভুলে যাওয়া; বড়ি ও টনিক কেনার আগে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা"
+  },
+  {
+   "id": "nia-memory-guide",
+   "org": "National Institute on Aging (NIH)",
+   "title": "Understanding Memory Loss: What to do when you have trouble remembering",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://order.nia.nih.gov/sites/default/files/2024-08/understanding-memory-loss.pdf",
+   "reviewed": "2024-04",
+   "supports": "রুটিন, তালিকা, ক্যালেন্ডার, জিনিসের একটাই জায়গা; বারবার বিল ভোলা, রান্নার ধাপ অনুসরণে কষ্ট",
+   "limits": "যুক্তরাষ্ট্রের পুস্তিকা"
+  },
+  {
+   "id": "nia-forgetfulness",
+   "org": "National Institute on Aging (NIH)",
+   "title": "Forgetfulness: Knowing When to Ask for Help",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://order.nia.nih.gov/sites/default/files/2021-01/forgetfulness-when-to-ask-for-help.pdf",
+   "reviewed": "2020-12",
+   "supports": "চাপ, উদ্বেগ বা মন খারাপ থেকে হওয়া ভুলে যাওয়া সাধারণত সাময়িক, অনুভূতি কমলে কমে; কিছু কারণের চিকিৎসা আছে",
+   "limits": "যুক্তরাষ্ট্রের পুস্তিকা; ২০২০ সালের"
+  },
+  {
+   "id": "nhs-alzheimers-symptoms",
+   "org": "NHS",
+   "title": "Alzheimer's disease: Symptoms",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/alzheimers-disease/symptoms/",
+   "reviewed": "2024-07-04",
+   "supports": "প্রথম দিকে সাম্প্রতিক কথা ভোলা, একই প্রশ্ন বারবার করা, জিনিস ভুল জায়গায় রাখা; ধীরে ধীরে বাড়ে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; এক ধরনের ডিমেনশিয়া নিয়ে"
+  },
+  {
+   "id": "nccih-dementia",
+   "org": "NCCIH (NIH)",
+   "title": "7 Things To Know About Dietary Supplements for Cognitive Function, Dementia, and Alzheimer's Disease",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://nccih.nih.gov/health/tips/alzheimers",
+   "supports": "কোনো সম্পূরক ডিমেনশিয়া ঠেকায়, এমন সরাসরি প্রমাণ নেই; এর জন্য ডাক্তার দেখানো পিছিয়ে দেওয়া ঠিক নয়",
+   "limits": "পাতায় তারিখ পাওয়া যায়নি; যুক্তরাষ্ট্রের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-wales-confusion",
+   "org": "NHS 111 Wales",
+   "title": "Confusion (delirium)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/Confusion(delirium)/",
+   "reviewed": "2025-10-02",
+   "supports": "হঠাৎ বিভ্রান্তি জরুরি অবস্থা; সংক্রমণ, স্ট্রোক, রক্তে শর্করা কমা, মাথায় আঘাত বা ওষুধ থেকে হতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; জরুরি নম্বর বাংলাদেশের ৯৯৯ দেওয়া হয়েছে"
+  },
+  {
+   "id": "alzheimers-society-say",
+   "org": "Alzheimer's Society",
+   "title": "What not to say to somebody with dementia",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/blog/language-dementia-what-not-to-say",
+   "reviewed": "2026-04-10",
+   "supports": "একই প্রশ্নের উত্তর শান্ত গলায় আবার দেওয়া; বলেছি তো বললে মনে থাকে না, শুধু রোগটা মনে করিয়ে দেয়; মানুষটা ইচ্ছে করে এমন করেন না",
+   "limits": "দাতব্য সংস্থার লেখা, যুক্তরাজ্যের; রোগ ধরা পড়া মানুষের জন্য"
+  },
+  {
+   "id": "who-emergencies",
+   "org": "WHO",
+   "title": "Mental health in emergencies",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+   "supports": "জরুরি অবস্থায় প্রায় সবার মানসিক কষ্ট হয়, সাধারণত সময়ের সঙ্গে কমে; পাড়ার মানুষের সহায়তা; সাধারণ হাসপাতালে চিকিৎসা",
+   "limits": "সারা দুনিয়ার হিসাব; বাংলাদেশের আলাদা নয়",
+   "reviewed": "2025-05-06"
+  },
+  {
+   "id": "koyra-2020",
+   "org": "Hasan MT et al. Int J Ment Health Syst 14:12",
+   "title": "Exploring mental health needs and services among affected population in a cyclone affected area in coastal Bangladesh",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7059662/",
+   "supports": "কয়রায় বহু বছর পরও শোক, দুঃস্বপ্ন, ঘুমের কষ্ট, বেঁচে থাকার অপরাধবোধ; সাইরেন, মাইক, মেঘের ডাকে ভয় জাগা; লজ্জা, খরচ ও না জানায় চিকিৎসা না নেওয়া",
+   "limits": "২০ জনের গুণগত গবেষণা, তথ্য ২০১৫ সালের; সবার কথা নয়"
+  },
+  {
+   "id": "cdc-coping",
+   "org": "CDC",
+   "title": "Coping with a disaster or traumatic event (easy read)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/disability-emergency-preparedness/communication-resources/coping-easy-read.html",
+   "supports": "ঘুম, খবর থেকে বিরতি, আপনজনের সঙ্গে কথা, মদ-তামাক-নেশা এড়ানো, সাহায্য চাওয়া",
+   "limits": "যুক্তরাষ্ট্রের মানুষের জন্য লেখা",
+   "reviewed": "2024-09-18"
+  },
+  {
+   "id": "cdc-children-disaster",
+   "org": "CDC",
+   "title": "Helping children cope with emergencies",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html",
+   "supports": "বয়স অনুযায়ী আলাদা সাড়া: ছোটদের আঁকড়ে থাকা ও বিছানা ভেজানো, কিশোরদের দূরে সরা; রোজকার নিয়ম ও শান্ত বড় মানুষ সাহায্য করে",
+   "limits": "যুক্তরাষ্ট্রের পরামর্শ",
+   "reviewed": "2026-01-12"
+  },
+  {
+   "id": "unb-cyclone-2021",
+   "org": "UNB",
+   "title": "Tropical storm or cyclone preparedness checklist",
+   "year": "2021",
+   "kind": "reference",
+   "url": "https://unb.com.bd/category/bangladesh/tropical-storm-or-cyclone-preparedness-checklist-2021/70703",
+   "supports": "আগে ঠিক করা কোন আশ্রয়কেন্দ্রে যাবেন, গরু কোথায় থাকবে, সঙ্গে কী নেবেন; কাগজ ও ওষুধ পলিথিনে; আবহাওয়ার খবর শোনা",
+   "limits": "সংবাদ সংস্থার তালিকা, সরকারি নির্দেশনা নয়",
+   "reviewed": "2021-05-24"
+  },
+  {
+   "id": "bdrcs-cpp",
+   "org": "বাংলাদেশ রেড ক্রিসেন্ট সোসাইটি",
+   "title": "Cyclone Preparedness Programme (CPP)",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://bdrcs.org/cyclone-preparedness-programm-cpp/",
+   "supports": "স্বেচ্ছাসেবকেরা আবহাওয়া অধিদপ্তরের সংকেত এলাকায় পৌঁছে দেন",
+   "limits": "পাতায় হালনাগাদের তারিখ নেই; বছরটা পাতা দেখার বছর"
+  },
+  {
+   "id": "nhs-preg-mind",
+   "org": "NHS",
+   "title": "Mental health in pregnancy",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/keeping-well/mental-health/",
+   "reviewed": "2026-03-11",
+   "supports": "গর্ভাবস্থায় মনের চাপ বা কষ্ট হতে পারে, কারও প্রথমবার বিষণ্নতা বা উদ্বেগ হয়; আপনজন ও ডাক্তারকে বলা; কথা বলে চিকিৎসা; ডাক্তার নিরাপদ ওষুধ বেছে দেন; চলতি ওষুধ কথা না বলে বন্ধ নয়",
+   "limits": "কত জনের হয়, তা লেখা নেই; যুক্তরাজ্যের সেবার জন্য লেখা"
+  },
+  {
+   "id": "nhs-preg-tired",
+   "org": "NHS",
+   "title": "Tiredness and sleep problems in pregnancy",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/",
+   "reviewed": "2024-03-11",
+   "supports": "হরমোনের বদলে ক্লান্তি, বমি ভাব ও আবেগ বাড়া; অদ্ভুত স্বপ্ন বা দুঃস্বপ্ন; পাশ ফিরে ঘুমাতে যাওয়া সবচেয়ে নিরাপদ, পেটের নিচে বালিশ; আশাহীন লাগা বা আগ্রহ হারানোর সঙ্গে ঘুম না হলে বিষণ্নতা হতে পারে",
+   "limits": "সাধারণ পরামর্শ; নিজের অবস্থা ডাক্তার দেখবেন"
+  },
+  {
+   "id": "nhs-preg-vomit",
+   "org": "NHS",
+   "title": "Vomiting and morning sickness",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+   "reviewed": "2024-04-17",
+   "supports": "বমি ভাব সাধারণত ১৬ থেকে ২০ সপ্তাহে কমে; ২৪ ঘণ্টা খাবার বা পানি না থাকলে, দাঁড়ালে মাথা ঘুরলে, আট ঘণ্টা প্রস্রাব না হলে সঙ্গে সঙ্গে ফোন",
+   "limits": "গল্পে সময়ের হিসাব না দিয়ে \"আজই\" বলা হয়েছে, যাতে কেউ ২৪ ঘণ্টা না গোনেন"
+  },
+  {
+   "id": "nhs-baby-moves",
+   "org": "NHS",
+   "title": "Your baby's movements",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+   "reviewed": "2024-07-08",
+   "supports": "নড়াচড়া ১৬ থেকে ২৪ সপ্তাহে টের পাওয়া শুরু হয়; কমলে, থামলে বা ধরন বদলালে সঙ্গে সঙ্গে যোগাযোগ, পরের দিনের অপেক্ষা নয়",
+   "limits": "২৪ সপ্তাহের আগে না টের পাওয়ার কথা আলাদা; গল্পে তা বলা হয়নি"
+  },
+  {
+   "id": "leeds-fetal-heart",
+   "org": "Leeds Teaching Hospitals NHS Trust",
+   "title": "Listening to your baby's heart rate",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.leedsth.nhs.uk/patients/resources/listening-to-your-babys-heart-rate/",
+   "supports": "বাচ্চার হৃদস্পন্দন সাধারণত মিনিটে ১১০ থেকে ১৬০; মায়ের নাড়ি আলাদা করে দেখা হয়",
+   "limits": "একটি হাসপাতালের পাতা; গল্পের আলো বাচ্চার আসল স্পন্দন মাপে না"
+  },
+  {
+   "id": "oregon-pregnancy",
+   "org": "Oregon State University",
+   "title": "Anatomy & Physiology 2e, 28.4 Maternal Changes During Pregnancy, Labor, and Birth",
+   "year": "2019",
+   "kind": "textbook",
+   "url": "https://open.oregonstate.education/anatomy2e/chapter/maternal-changes-pregnancy-labor-birth/",
+   "supports": "গর্ভফুল থেকে ইস্ট্রোজেন, প্রোজেস্টেরন ও hCG; পিটুইটারি গ্রন্থি বড় হয় ও হরমোন বাড়ায়; রক্তের পরিমাণ প্রায় ৩০% বাড়ে, নাড়ি কিছুটা বাড়ে",
+   "limits": "শুরুর দিকে প্রোজেস্টেরন ডিম্বাশয় থেকেও আসে, গল্পে তা বলা হয়নি; মন বা ঘুম নিয়ে কিছু লেখা নেই"
+  },
+  {
+   "id": "nhsinform-weeks",
+   "org": "NHS inform (Scotland)",
+   "title": "How your baby develops week to week",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/your-baby-s-development/how-your-baby-develops-week-to-week/",
+   "supports": "২৩ থেকে ২৪ সপ্তাহে বাচ্চা মায়ের পেট ও বুকের শব্দ শুনতে পায়",
+   "limits": "সময়টা গড়; একেক বাচ্চার একেক রকম"
+  },
+  {
+   "id": "who-maternal-mind",
+   "org": "World Health Organization",
+   "title": "Maternal mental health",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health",
+   "supports": "উন্নয়নশীল দেশে গর্ভবতীদের প্রায় ১৫.৬% মানসিক কষ্টে ভোগেন; পাশে মানুষ না থাকা, অভাব ও নির্যাতনে ঝুঁকি বাড়ে; চিকিৎসা আছে; চিকিৎসা না হলে আত্মহত্যার ঝুঁকিও থাকে",
+   "limits": "বাংলাদেশের আলাদা হিসাব নয়; সংখ্যাটা গল্পে বলা হয়নি"
+  },
+  {
+   "id": "mind-perinatal",
+   "org": "Mind",
+   "title": "Causes of perinatal mental health problems",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/postnatal-depression-and-perinatal-mental-health/causes/",
+   "supports": "গর্ভাবস্থা ও প্রসবের পরের মনের কষ্টে সাধারণত কয়েকটা কারণ একসঙ্গে থাকে; শুধু হরমোন কারণ হওয়ার সম্ভাবনা কম",
+   "limits": "যুক্তরাজ্যের দাতব্য সংস্থার পাতা"
+  },
+  {
+   "id": "nasreen-2011",
+   "org": "Nasreen HE, Kabir ZN, Forsell Y, Edhborg M. BMC Women's Health 2011;11:22",
+   "title": "Prevalence and associated factors of depressive and anxiety symptoms during pregnancy: a population based study in rural Bangladesh",
+   "year": "2011",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3117808/",
+   "supports": "ময়মনসিংহের গ্রামে ৭২০ জন গর্ভবতী: ১৮.৩% জনের বিষণ্নতার, ২৯.৪% জনের উদ্বেগের লক্ষণ; স্বামী বা শাশুড়ি কাজে সাহায্য করলে উদ্বেগ কম দেখা গেছে",
+   "limits": "লক্ষণের প্রশ্নপত্র, রোগ নির্ণয় নয়; সম্পর্ক দেখা গেছে, কারণ প্রমাণ হয়নি; পুরোনো তথ্য"
+  },
+  {
+   "id": "nasa-eclipse",
+   "org": "NASA Goddard Space Flight Center",
+   "title": "Total Solar Eclipse 2017: Eclipse Misconceptions",
+   "year": "2017",
+   "kind": "official",
+   "url": "https://science.gsfc.nasa.gov/attic/eclipse2017.gsfc.nasa.gov/eclipse-misconceptions.html",
+   "supports": "গ্রহণে গর্ভের বাচ্চার ক্ষতির কোনো প্রমাণ নেই, কথাটা ভুল ধারণা; আংশিক গ্রহণে খালি চোখে তাকালে চোখের ক্ষতি হয়",
+   "limits": "বিজ্ঞানের পাতা, চিকিৎসার নির্দেশিকা নয়"
+  },
+  {
+   "id": "rangdin-food",
+   "org": "Harding KL, Matias SL, Mridha MK, et al. Public Health Nutrition 2017;20(11):1928-1940",
+   "title": "Eating down or simply eating less? The diet and health implications of these practices during pregnancy and postpartum in rural Bangladesh",
+   "year": "2017",
+   "kind": "study",
+   "url": "https://www.cambridge.org/core/product/2566DFB24271C0773044A529C5DD31F8/core-reader",
+   "supports": "বাচ্চা বড় হওয়ার ভয়ে কম খাওয়ার কথা গ্রামের কেউ কেউ বলেন, তবে খুব কম (৪% এর নিচে)",
+   "limits": "তাই গল্পে \"কেউ বলেন\", \"সবাই\" নয়; বেশির ভাগ উত্তরদাতা বলেছেন গর্ভাবস্থায় বেশি খাওয়া উচিত"
+  },
+  {
+   "id": "who-preg-food",
+   "org": "World Health Organization (eLENA)",
+   "title": "Nutrition counselling during pregnancy",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.who.int/tools/elena/interventions/nutrition-counselling-pregnancy",
+   "supports": "গর্ভাবস্থায় যথেষ্ট শক্তি ও আমিষ দরকার; যেখানে অপুষ্টি বেশি, সেখানে রোজকার খাবার বাড়ালে কম ওজনের বাচ্চার ঝুঁকি কমে",
+   "limits": "ডায়াবেটিস বা অন্য অসুখে খাবারের কথা ডাক্তার ঠিক করবেন"
+  },
+  {
+   "id": "thetech-sex",
+   "org": "The Tech Interactive, Ask a Geneticist",
+   "title": "Which parent decides whether a baby will be a boy or a girl?",
+   "year": "2012",
+   "kind": "review",
+   "url": "https://www.thetech.org/ask-a-geneticist/which-parent-decides-whether-baby-will-be-boy-or-girl",
+   "supports": "ছেলে না মেয়ে, মা বা বাবা কেউ ঠিক করতে পারেন না; ব্যাপারটা দৈবের",
+   "limits": "জাদুঘরের প্রশ্নোত্তর পাতা"
+  },
+  {
+   "id": "who-anc-2016",
+   "org": "World Health Organization",
+   "title": "New guidelines on antenatal care for a positive pregnancy experience",
+   "year": "2016",
+   "kind": "guideline",
+   "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
+   "supports": "গর্ভাবস্থায় আটবার স্বাস্থ্যসেবার সঙ্গে দেখা, প্রথমটা ১২ সপ্তাহের মধ্যে; খাবার, শরীর ও মন নিয়ে কথা",
+   "limits": "বাংলাদেশের পাতায় কমপক্ষে চারবার; গল্পে দেশেরটা বলা হয়েছে"
+  },
+  {
+   "id": "who-birth-plan",
+   "org": "World Health Organization",
+   "title": "Making plans for childbirth when pregnant",
+   "year": "তারিখ নেই",
+   "kind": "guideline",
+   "url": "https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/making-plans-for-childbirth-when-pregnant",
+   "supports": "আগে ঠিক রাখা: কোথায় প্রসব, কীভাবে যাওয়া, খরচ, কে পাশে থাকবে, স্বাস্থ্যকর্মীর নাম ও নম্বর, বাচ্চাকে মোছা ও জড়ানোর পরিষ্কার কাপড়",
+   "limits": "সব দেশের জন্য এক তালিকা"
+  },
+  {
+   "id": "who-companion",
+   "org": "World Health Organization",
+   "title": "Companion of choice during labour and childbirth for improved quality of care",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.who.int/publications/i/item/WHO-SRH-20.13",
+   "supports": "প্রসবের সময় মায়ের পছন্দের একজন মানুষ পাশে থাকার পরামর্শ",
+   "limits": "সব হাসপাতালে নিয়ম এক নয়, আগে জেনে নিতে হবে"
+  },
+  {
+   "id": "dghs-danger",
+   "org": "স্বাস্থ্য অধিদপ্তর, National Newborn Health Program",
+   "title": "গর্ভকালীন সেবা ও বিপদচিহ্ন",
+   "year": "2020",
+   "kind": "official",
+   "url": "https://nnhp.dghs.gov.bd/?page_id=49766",
+   "supports": "রক্তপাত, শরীর ফোলা, তীব্র মাথাব্যথা, ঝাপসা দেখা, তিন দিনের বেশি জ্বর, দীর্ঘ প্রসব, খিঁচুনি; কমপক্ষে চারবার চেকআপ; বিপদে দ্রুত গাড়ির ব্যবস্থা করে কাছের কেন্দ্রে",
+   "limits": "পাতাটা http ঠিকানায় পড়া হয়েছে; গল্পে জ্বরের দিন গোনা হয়নি; প্রসূতি চিকিৎসক মেলাবেন"
+  },
+  {
+   "id": "cdc-maternal",
+   "org": "Centers for Disease Control and Prevention (USA)",
+   "title": "Urgent maternal warning signs",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+   "reviewed": "2024-05-15",
+   "supports": "গর্ভাবস্থায় ও পরের এক বছর জরুরি লক্ষণ: না থামা মাথাব্যথা, দেখায় বদল, জ্বর, মুখ বা হাত খুব ফোলা, শ্বাসকষ্ট, বুকে ব্যথা, তীব্র পেটব্যথা, রক্ত বা পানি যাওয়া, নড়াচড়া কমা, নিজেকে আঘাতের চিন্তা",
+   "limits": "যুক্তরাষ্ট্রের তালিকা; সরকারি তালিকার সঙ্গে চিকিৎসক মেলাবেন"
+  },
+  {
+   "id": "nhs-postnatal-depression",
+   "org": "NHS",
+   "title": "Postnatal depression",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+   "supports": "প্রথম কদিনের মন খারাপ খুব চেনা ও সাধারণত দুই সপ্তাহে কমে; এক বছরের মধ্যে যেকোনো সময় শুরু হতে পারে; অপরাধবোধ, ঘুম না আসা, বাচ্চার সঙ্গে টান না পাওয়া; কাজে সাহায্য চাওয়া, ঘুম, কথা বলা; কথার চিকিৎসা ও দরকারে ওষুধ; বুকের দুধের কথা ডাক্তারকে জানানো; বাবা ও সঙ্গীরও হতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেখানকার সেবা বাংলাদেশে একই রকম নয়; ভালো হতে ৩ থেকে ৬ মাস বা আরও বেশি লাগতে পারে"
+  },
+  {
+   "id": "nhs-postpartum-psychosis",
+   "org": "NHS",
+   "title": "Postpartum psychosis",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/",
+   "supports": "হাজারে প্রায় একজন মায়ের; হঠাৎ, বেশির ভাগ প্রথম দুই সপ্তাহে; অন্যরা পায় না এমন কিছু দেখা বা শোনা, খুব গুলিয়ে যাওয়া; জরুরি চিকিৎসা",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সংখ্যাটা বাংলাদেশের নয়"
+  },
+  {
+   "id": "rcpsych-pp",
+   "org": "Royal College of Psychiatrists",
+   "title": "Postpartum psychosis",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/postpartum-psychosis",
+   "supports": "মনোরোগের জরুরি অবস্থা; মা বা সঙ্গীর কোনো কাজের জন্য হয় না, দোষ কারও নয়",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "rcpsych-pp-carers",
+   "org": "Royal College of Psychiatrists",
+   "title": "Postpartum psychosis: information for carers",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/postpartum-psychosis-for-carers",
+   "supports": "খুব দ্রুত খারাপ হয়; ঘুমের দরকার না লাগা, সন্দেহ, কণ্ঠ শোনা, নিজের বা বাচ্চার ক্ষতির চিন্তা; এগুলো অসুখের লক্ষণ, মায়ের আসল মনের কথা নয়; জরুরি মূল্যায়ন",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; \"একা রাখবেন না\" কথাটা এভাবে লেখা নেই"
+  },
+  {
+   "id": "app-pp-partners",
+   "org": "Action on Postpartum Psychosis",
+   "title": "Postpartum psychosis: a guide for partners",
+   "year": "2014",
+   "kind": "guideline",
+   "url": "https://justonenorfolk.nhs.uk/media/lnkpb4dc/postpartum-psychosis-a-guide-for-partners.pdf",
+   "supports": "সব সময় জরুরি অবস্থা; বাচ্চাকে নিরাপদে দেখতে মায়ের সম্ভবত সাহায্য লাগবে",
+   "limits": "পুরোনো পুস্তিকা, যুক্তরাজ্যের; পাশে কেউ থাকার কথাটা আমাদের সাবধানী পরামর্শ, বিশেষজ্ঞ দেখবেন"
+  },
+  {
+   "id": "rcpsych-pnd-carers",
+   "org": "Royal College of Psychiatrists",
+   "title": "Postnatal depression: information for carers",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/problems-disorders/postnatal-depression-for-carers",
+   "supports": "এটা একটা অসুখ, মায়ের দোষ নয়; দশজনে অন্তত একজনের; চিকিৎসা আছে; সঙ্গীরও ঝুঁকি বেশি",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; ঘুম, ঘরের কাজ বা খাবার নিয়ে কিছু বলে না"
+  },
+  {
+   "id": "mind-perinatal-partners",
+   "org": "Mind",
+   "title": "Perinatal mental health: partners",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/postnatal-depression-and-perinatal-mental-health/partners/",
+   "supports": "সঙ্গীরও মনের কষ্ট হতে পারে; ঘুমের অভাব, টাকার চাপ, বাড়তি দায়িত্ব, সহায়তা না পাওয়া",
+   "limits": "যুক্তরাজ্যের দাতব্য সংস্থার তথ্য; বাংলাদেশের বাবাদের গবেষণা নয়"
+  },
+  {
+   "id": "womenshealth-ppd",
+   "org": "U.S. Office on Women's Health",
+   "title": "Postpartum depression",
+   "year": "",
+   "kind": "official",
+   "url": "https://www.womenshealth.gov/mental-health/mental-health-conditions/postpartum-depression",
+   "supports": "জন্মের পর প্রথম ২৪ ঘণ্টায় হরমোন দ্রুত আগের মাত্রায় নামে, তা বিষণ্নতায় ভূমিকা রাখতে পারে; বিশ্রাম, পুষ্টিকর খাবার, সব একা না করা, বাচ্চা দেখায় অন্য কারও সাহায্য; বাচ্চার সঙ্গে টান না পাওয়া; দুধ খাওয়ানোর সময় ওষুধ নিয়ে ডাক্তারের সঙ্গে কথা",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা; হরমোনকে একমাত্র কারণ বলে না"
+  },
+  {
+   "id": "bd-pnd-review-2025",
+   "org": "Hoq MI, Hossain MM, Sayeed MA, Jakaria M. Heliyon 2025;11(2):e41955",
+   "title": "Trends in the prevalence of antenatal and postnatal depression in Bangladesh: A systematic review and meta-analysis",
+   "year": "2025",
+   "kind": "meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787471/",
+   "supports": "বাংলাদেশে জন্মের পরের বিষণ্নতা; সঙ্গীর নির্যাতন, স্বামী ও শাশুড়ির সঙ্গে তিক্ত সম্পর্ক, ছেলে সন্তানের চাওয়ার সঙ্গে সম্পর্ক",
+   "limits": "১৬টি গবেষণার গড় ২৭.৭৫%, তবে গবেষণাগুলোর ফলে অনেক তফাত; ভালো মানেরগুলোয় কম; সম্পর্ক দেখায়, কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "witkowska-2024",
+   "org": "Witkowska-Zimny M, et al. International Journal of Women's Health 2024;16:345-371",
+   "title": "Maternal Sleeping Problems Before and After Childbirth: A Systematic Review",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10918694/",
+   "supports": "জন্মের পর যাঁরা নিজের ঘুম খারাপ বলেন, তাঁদের মন খারাপের লক্ষণ বেশি দেখা যায়",
+   "limits": "২৯টি গবেষণা, বেশির ভাগ একসঙ্গে দেখা সম্পর্ক; কোনটা কার কারণ তা বলা যায় না"
+  },
+  {
+   "id": "eappen-2018",
+   "org": "Eappen BS, et al. Global Mental Health 2018;5:e41",
+   "title": "Preparing to launch the 'Thinking Healthy Programme' perinatal depression intervention in Urban Lima, Peru",
+   "year": "2018",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6315282/",
+   "supports": "প্রশিক্ষণ পাওয়া স্বাস্থ্যকর্মী মায়ের ঘরে গিয়ে কথা বলে করার চিকিৎসা দিতে পারেন",
+   "limits": "পেরুর অভিজ্ঞতা; বাংলাদেশের কোথায় এই সেবা আছে, তা বলে না"
+  },
+  {
+   "id": "edhborg-2015",
+   "org": "Edhborg M, Nasreen HE, Kabir ZN. Int J Qual Stud Health Well-being 2015",
+   "title": "\"I can't stop worrying about everything\": Experiences of rural Bangladeshi women during the first postpartum months",
+   "year": "2015",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4297274/",
+   "supports": "ময়মনসিংহের গ্রামের মায়েদের থামতে না চাওয়া দুশ্চিন্তা, বাচ্চার শরীর নিয়ে ভয়, ঘরের অশান্তি ও অভাব",
+   "limits": "২১ জন মায়ের কথা; সবার হয়ে বলে না"
+  },
+  {
+   "id": "nhs-sore-nipples",
+   "org": "NHS",
+   "title": "Sore nipples: breastfeeding problems",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/sore-nipples/",
+   "supports": "প্রথম কদিন ব্যথা অনেকের হয়, বেশির ভাগ সময় ধরার ভঙ্গির জন্য; প্রতিবার ব্যথা বা ফেটে গেলে তাড়াতাড়ি সাহায্য",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "syb-bonding",
+   "org": "Healthier Together South Yorkshire (NHS)",
+   "title": "I don't feel the way I thought I would about my baby",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://sybhealthiertogether.nhs.uk/pregnant-women/maternal-mental-health/i-dont-feel-way-i-thought-i-would-about-my-baby",
+   "supports": "অনেকে সঙ্গে সঙ্গে টান পান না; প্রথম এক বছর ধরে একটু একটু করে গড়ে ওঠে; লজ্জার কিছু নেই",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "icon-crying",
+   "org": "Cambridgeshire Children's Health (NHS)",
+   "title": "Caring for your crying baby (ICON)",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.cambspborochildrenshealth.nhs.uk/behaviour-emotions-and-mental-health/caring-for-your-crying-baby-icon/",
+   "supports": "বাচ্চার কান্না স্বাভাবিক; নিরাপদে শুইয়ে কয়েক মিনিট সরে যাওয়া যায়, কয়েক মিনিট পর পর দেখা; কখনো ঝাঁকানো নয়",
+   "limits": "অসুস্থ বাচ্চার কান্না নিয়ে নয়; জ্বর বা অস্বাভাবিক কান্নায় ডাক্তার"
+  },
+  {
+   "id": "nhs-best-start-crying",
+   "org": "NHS Best Start in Life",
+   "title": "Understanding your baby",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/bonding-with-your-baby/understanding-your-baby/",
+   "supports": "কান্না থামানো ক্লান্তিকর; চাপ বা রাগ লাগলে বাচ্চাকে নিরাপদে শুইয়ে সরে যাওয়া, কারও সঙ্গে কথা বলা",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "cdc-hear-her",
+   "org": "U.S. CDC",
+   "title": "HEAR HER: Urgent maternal warning signs",
+   "year": "",
+   "kind": "official",
+   "url": "https://cdc.gov/hearher/maternal-warning-signs/index.html",
+   "supports": "নিজের বা বাচ্চার ক্ষতির চিন্তা এলে সঙ্গে সঙ্গে চিকিৎসা",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-child-anxiety-disorders",
+   "org": "NHS",
+   "title": "Anxiety disorders in children",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-disorders-in-children/",
+   "reviewed": "2023-12-15",
+   "supports": "উদ্বেগে পেট ব্যথা ও শরীর খারাপ লাগা; স্কুল, পরিবার বা বন্ধুত্বে টানা প্রভাব পড়লে সাহায্য; কথা বলার চিকিৎসা ও CBT; শিশু অন্যের উদ্বেগ দেখে শিখতে পারে",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "rch-anxiety",
+   "org": "The Royal Children's Hospital Melbourne",
+   "title": "Anxiety: Kids Health Information",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://rch.org.au/kidsinfo/anxiety/",
+   "reviewed": "2025-01",
+   "supports": "পেট ও মাথা ব্যথা; সব শিশুরই মাঝেমধ্যে হয়, রোজকার কাজ আটকালে চিন্তার; ভয়ের কাজ ধীরে ধীরে করতে পাশে থাকা; এড়িয়ে যাওয়া যেন পেয়ে না বসে; ভয়কে তুচ্ছ না করা; শিশুর ডাক্তারের কাছে যাওয়া",
+   "limits": "অস্ট্রেলিয়ার মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "nhs-child-anger",
+   "org": "NHS",
+   "title": "Help your child with anger issues",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-with-anger-issues/",
+   "reviewed": "2023-04-24",
+   "supports": "রাগের কারণের মধ্যে চাপ, উদ্বেগ, ভয়, ঘরের ঝগড়া, বুলিং; রাগের নাম দেওয়া ও আঁকা; ১০ পর্যন্ত গোনা, সরে যাওয়া, ধীর গভীর শ্বাস; নিজের বা অন্যের ক্ষতি হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "who-corporal",
+   "org": "WHO",
+   "title": "Corporal punishment of children and health",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/corporal-punishment-and-health",
+   "reviewed": "2026-05-11",
+   "supports": "শিশুকে মারার কোনো ভালো ফল নেই; ভয় দেখানো, অপমান বা উপহাসও ক্ষতিকর শাস্তির মধ্যে পড়ে; আদর ও মারধর ছাড়া লালনপালনের পরামর্শ",
+   "limits": "ভূতের ভয় দেখিয়ে ঘুম পাড়ানো নিয়ে আলাদা করে লেখা নেই"
+  },
+  {
+   "id": "cdc-lost-skills",
+   "org": "CDC",
+   "title": "Learn the Signs. Act Early.: Milestones by 18 months",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/ncbddd/actearly/milestones/milestones-18mo.html",
+   "supports": "শিশু আগে পারত এমন কিছু হারিয়ে ফেললে ডাক্তারকে বলা ও দেরি না করা",
+   "limits": "ছোট শিশুর বেড়ে ওঠার তালিকা; সাত বছরের শিশুর জন্য আলাদা লেখা নয়"
+  },
+  {
+   "id": "cdc-act-early",
+   "org": "CDC",
+   "title": "Concerned About Your Child's Development?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/act-early/families/concerned.html",
+   "reviewed": "2026-12-15",
+   "supports": "দেরি না করে আগে সাহায্য নিলে সত্যিকার তফাত হতে পারে; ডাক্তার, শিশু মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞের কাছে পাঠানোর কথা বলা",
+   "limits": "শিশুর বেড়ে ওঠা নিয়ে লেখা, শুধু ভয় নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
    "id": "statpearls-stress",
    "org": "StatPearls, NCBI Bookshelf",
    "title": "Physiology, Stress Reaction",
@@ -1652,16 +2472,6 @@
    "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
    "supports": "মস্তিষ্কের সামনের অংশ সবার শেষে পরিণত হয়; কৈশোরে চাপের সাড়া বড়দের থেকে আলাদা হতে পারে; ঘুম কম হলে মন দেওয়া ও নিজেকে থামানো কঠিন; বেশির ভাগই সুস্থ বড় মানুষ হয়",
    "limits": "দলের কথা; একজন কিশোরের দোষ বা ক্ষমতা মাপে না"
-  },
-  {
-   "id": "nhs-child-anxiety",
-   "org": "NHS",
-   "title": "Anxiety in children",
-   "year": "",
-   "kind": "public health guidance",
-   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-in-children/",
-   "supports": "ছোটদের উদ্বেগে কান্না, আঁকড়ে থাকা, খিটখিটে ভাব, ঘুম ভাঙা, বিছানা ভেজানো, খারাপ স্বপ্ন; বড় বাচ্চাদের মন দিতে না পারা, রাগ, স্কুল এড়ানো; বাড়লে বা না গেলে সাহায্য নেওয়া",
-   "limits": "যুক্তরাজ্যের পাঠকের জন্য; এই লক্ষণের অন্য কারণও থাকতে পারে"
   },
   {
    "id": "fleming-2011",

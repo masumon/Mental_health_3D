@@ -39,6 +39,8 @@ const lie: Pose = {
   ...stand, lie: 1, nod: 10, handL: [0.27, 0.77, 0.0], handR: [-0.27, 0.76, 0.0], palmL: [-0.3, 0, -1], palmR: [0.3, 0, -1], aimL: [0.1, -1, 0.05], aimR: [-0.1, -1, 0.05], elbowL: [1, 0, -0.35], elbowR: [-1, 0, -0.35],
   footL: [0.11, 0, 0.0], footR: [-0.12, 0, 0.0], curlL: 0.4, curlR: 0.35, ease: 0,
 };
+/** Arms around a swaddled baby. */
+const HOLDING: Partial<Pose> = { handL: [-0.03, 0.665, 0.265], palmL: [0.1, 1, -0.25], aimL: [-0.92, -0.05, 0.38], elbowL: [1, -0.9, -0.2], curlL: 0.45, handR: [-0.17, 0.7, 0.305], palmR: [0.7, 0.25, -0.65], aimR: [0.68, 0.05, 0.5], elbowR: [-1, -0.8, -0.2], curlR: 0.4 };
 const of = (base: Pose, p: Partial<Pose>): Pose => ({ ...base, ...p });
 
 export const POSES = {
@@ -134,6 +136,11 @@ export const POSES = {
   throat: of(sit, { lean: 4, nod: 6, look: 4, eyes: [2, -4], shoulders: 0.022, worry: 0.75, ease: 0, mouth: 0.25, handR: [-0.055, 0.9, 0.185], palmR: [0.1, -0.1, -1], aimR: [0.6, 0.8, -0.1], elbowR: [-1, -0.8, 0.1], curlR: 0.28 }),
   /** Close beside someone on the left, one hand laid over theirs. */
   holdLeft: of(sit, { lean: 7, turn: 20, look: 38, eyes: [5, -3], nod: 7, ease: 0.55, handL: [0.4, 0.69, 0.3], palmL: [-0.05, -1, 0], aimL: [0.75, -0.08, 0.5], elbowL: [0.3, -1, -0.5], curlL: 0.3 }),
+  /** A small baby lies in the left arm, the head in the crook of the elbow: with eyes for it, with eyes for nothing, close to tears, and on one's feet. */
+  cradle: of(sit, { lean: 5, nod: 21, look: 13, headTilt: 5, eyes: [5, -13], ease: 0.5, ...HOLDING }),
+  cradleAway: of(sit, { lean: 4, nod: 6, look: -24, headTilt: -3, eyes: [-7, -5], worry: 0.35, ease: 0, mouth: 0.12, ...HOLDING }),
+  cradleWeep: of(sit, { lean: 8, nod: 23, look: -6, eyes: [0, -16], shoulders: 0.022, worry: 0.95, ease: 0, mouth: 0.3, ...HOLDING }),
+  cradleStand: of(stand, { ...HOLDING, lean: 2, nod: 19, look: 13, headTilt: 5, eyes: [5, -12], ease: 0.45, handL: [-0.03, 1.025, 0.215], handR: [-0.17, 1.06, 0.255] }),
   /** In bed: asleep on the back, awake but unable to move, asleep on one side, and stretched out at ease. */
   asleep: of(lie, { eyes: [0, -28], ease: 0.35, headTilt: 5, handR: [-0.07, 0.95, 0.205], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
   frozen: of(lie, { eyes: [0, -1], worry: 0.8, ease: 0, mouth: 0.25, nod: 8, handL: [0.29, 0.76, 0.0], handR: [-0.29, 0.75, 0.0] }),
