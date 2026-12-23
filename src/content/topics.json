@@ -378,12 +378,19 @@
   "group": "adult"
  },
  {
-  "id": "t19",
+  "id": "coming-back",
   "title": "মাদক থেকে ফেরা",
-  "line": "",
+  "line": "শফিকের বাসস্ট্যান্ড",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "cb-inside-5",
+  "beside": "cb-steps",
+  "group": "habit",
+  "feels": [
+   "ছাড়তে চাই, পারি না",
+   "ঘরের কেউ নেশায় আটকে গেছে",
+   "ছেড়েও আবার শুরু হয়ে যায়"
+  ]
  },
  {
   "id": "t20",

@@ -32,7 +32,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T26](T26.md) | লোকের সামনে ভয় | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T17](T17.md) | মোবাইল ও গেম | 7 | being built now, on a story/ branch, by story builder 6 |
 | [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | being built now, on a story/ branch, by story builder 8 |
-| [T19](T19.md) | মাদক থেকে ফেরা | 7 | being built now, on a story/ branch, by story builder 7 |
+| [T19](T19.md) | মাদক থেকে ফেরা | 7 | done |
 | [T20](T20.md) | অনলাইন জুয়া | 7 | being built now, on a story/ branch, by story builder 7 |
 | [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done |
 | [T22](T22.md) | ট্রমার পর | 8 | done |

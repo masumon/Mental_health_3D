@@ -81,6 +81,7 @@ Then tell the coding agent:
 | 2026-12-23 | `postpartum` | read only, not run | its browser suite `postpartum`, sound, a phone; see "Look here first: postpartum"; its still pictures; the urgent and medicine lines by a psychiatrist |
 | 2026-12-23 | `child-fear` | read only, not run | its browser suite `child-fear`, sound, a phone; its 50 still pictures. Look at: Tuni's proportions and her clothes at the neck, her feet hanging from the bed, the shirt's shadow, father's torch beam, the bird and the guard at phone size; the shadow scene by a child psychologist |
 | 2026-12-23 | `old-age` | read only, not run | its browser suite `old-age`, sound, a phone; its still pictures; the yard now and fifty years ago, the five windows that shut and open |
+| 2026-12-23 | `coming-back` | read only, not run | its browser suite `coming-back`, sound, a phone; its still pictures; the bus stand and its touch targets |
 
 ## Look here first: `postpartum`
 
