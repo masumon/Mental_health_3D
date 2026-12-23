@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, engine, step, clean, ready }) => {
+export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   // Naim at the tap: the thorn turns, and each answer moves the scene.
   const p = await lesson({ id: 'ocd', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
