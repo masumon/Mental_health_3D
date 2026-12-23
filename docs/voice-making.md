@@ -78,6 +78,8 @@ When a story's words change, run `make` again: only the changed lines are made. 
 
 A woman's story is told by Nina, a man's by Omar.
 
+**Who says which line** is written out for every story in [docs/voice](voice/README.md): the line's id, the person, a woman's or a man's voice, how to read it, the words. `npm run sheets` makes the lists again after a story changes, and `tools/voice/speakers.json` with them, which `make.py` reads. Run it before `make`. The lists serve a volunteer reader just as well as a machine.
+
 ## 6. Who sounds like whom
 
 The model has eight fixed voices. All are adults. Nobody real is imitated, and none may be cloned.
@@ -113,4 +115,4 @@ Files are mono MP3, 24 kHz, 48 kbit/s: 0.36 MB a minute, which every phone and b
 
 ## 9. If these voices are never cleared
 
-The other free path is a volunteer woman and man who read the lines and sign a consent form. Their recordings go into the same `voice-pack.json`, so nothing in the app changes. Until either is ready, the phone's own Bengali voice speaks.
+The other free path is a volunteer woman and man who read the lines and sign a consent form. They read from the lists in [docs/voice](voice/README.md), one file for each line, named by its id. Their recordings go into the same `voice-pack.json`, so nothing in the app changes. Until either is ready, the phone's own Bengali voice speaks.

@@ -7,16 +7,17 @@ import type { PlaceMaker } from './types';
 const Z0 = -1.35, EDGE = 0.17, TOP = 0.43, X = 2.9, ROOF = 2.98, EAVE = 2.62;
 /** Two doors: his mother's on the left of the picture, his and his wife's on the right. A window between them. */
 const DOORS = [-1.16, 1.16], DW = 0.4, DH = TOP + 1.92, WX = 0.36, WY0 = TOP + 0.66, WY1 = TOP + 1.42;
-/** The clothesline: half its length, its height and depth, and how low it hangs when nobody pulls. */
-const HALF = 1.92, LINE = 2.26, LZ = -0.3, SAG = 0.2;
+/** The bamboo pole for the washing: half its length, its height and depth, and how far it bends under the full weight. */
+const HALF = 1.97, LINE = 2.24, LZ = -0.3, BEND = 0.26;
 const WOOD = '#6b4a34';
 const COLD = new THREE.Color('#6d86a8'), LIT = new THREE.Color('#ffd592');
 
 /**
- * Evening in the yard of a house where a whole family lives. One clothesline runs from the mother's side to the wife's side.
- * His own shirt hangs in the middle, pinned by both sleeves. The more each side pulls, the tighter the line and the wider the shirt.
+ * Evening in the yard of a house where a whole family lives. One bamboo pole for the washing runs from the mother's side to the wife's side.
+ * His own shirt hangs in the middle. The more each side asks of him, the closer the two saris press in, the more the shirt
+ * is crushed between them, and the lower the pole bends. There is no line or cord in this yard, on purpose.
  */
-export const dori: PlaceMaker = ({ high, u }) => {
+export const bansh: PlaceMaker = ({ high, u }) => {
   const group = new THREE.Group(), r = seeded(41);
   const shell = new Kit(high), wall = new Kit(high), metal = new Kit(high).of('metal'), k = new Kit(high), shine = new Kit(high).of('metal');
   const grain = (p: THREE.Vector3) => mix(WOOD, '#8c674a', 0.5 + 0.5 * Math.sin(p.x * 39 + p.y * 3 + Math.sin(p.z * 8) * 2));
@@ -36,7 +37,7 @@ export const dori: PlaceMaker = ({ high, u }) => {
   shell.box([X * 2, TOP - 0.06, 0.08], (p) => mix('#9b5f47', '#7c4a39', 0.5 + 0.5 * Math.sin(p.x * 8 + p.y * 12)).lerp(new THREE.Color('#a8a08a'), 0.5 * smooth(0.55, 1, Math.sin(p.x * 3.1) * Math.sin(p.y * 9 + p.x))), { at: [0, (TOP - 0.06) / 2, EDGE - 0.05], of: 'brick' });
   for (const s of [-1, 1]) shell.box([0.08, TOP - 0.02, EDGE - Z0], '#87513e', { at: [s * (X - 0.04), (TOP - 0.02) / 2, (Z0 + EDGE) / 2], of: 'brick' });
   for (let i = 0; i < 2; i++) shell.soft([0.7, 0.14, 0.26], 0.012, '#8b8274', { at: [1.78, 0.07 + i * 0.14, EDGE + 0.38 - i * 0.25], of: 'floor' });
-  // Roof of tin on round poles. Two of the posts carry the clothesline.
+  // Roof of tin on round poles. Two of the posts carry the bamboo pole.
   const pitch = Math.atan2(ROOF - EAVE, 0.62 - Z0), slope = Math.hypot(ROOF - EAVE, 0.62 - Z0);
   { const w = X * 2 + 0.5, g = new THREE.PlaneGeometry(w, slope, Math.round((w / 0.085) * (high ? 6 : 4)), 4), p = g.attributes.position!;
     for (let i = 0; i < p.count; i++) p.setZ(i, 0.011 * Math.sin((p.getX(i) / 0.085) * Math.PI * 2));
@@ -94,19 +95,18 @@ export const dori: PlaceMaker = ({ high, u }) => {
   const mesh = (g: Kit, mat: THREE.Material, cast = true) => { const x = new THREE.Mesh(g.merge(), mat); x.castShadow = cast; x.receiveShadow = true; x.frustumCulled = false; return x; };
   group.add(mesh(shell, things), mesh(wall, things), mesh(metal, glossy, false), mesh(k, things), mesh(shine, glossy));
 
-  /* The line, in its own coordinates: 0 is the rope when it is pulled straight. */
+  /* What hangs on the pole, in its own coordinates: 0 is the top of the bamboo when nothing weighs on it. */
   const line = new Kit(high), fold = (j: number, i: number) => 0.022 * Math.sin(j * 1.25 + i * 0.16);
-  line.pipe([[-HALF, 0, 0], [-HALF / 2, 0, 0], [0, 0, 0], [HALF / 2, 0, 0], [HALF, 0, 0]], 0.0062, '#cfc3a2', high ? 90 : 46);
   const hung = (x0: number, x1: number, h: number, a: string, b: string, dot: string) => {
     const n = high ? 30 : 18, rows: P3[][] = [];
-    for (let i = 0; i <= 10; i++) rows.push(Array.from({ length: n + 1 }, (_, j) => [x0 + (j / n) * (x1 - x0), -(i / 10) * h, 0.012 + fold(j, i) * (0.4 + i * 0.07)] as P3));
-    // The band of the cloth hangs lowest. The other half falls behind the rope.
+    for (let i = 0; i <= 10; i++) rows.push(Array.from({ length: n + 1 }, (_, j) => [x0 + (j / n) * (x1 - x0), -(i / 10) * h, 0.034 + fold(j, i) * (0.4 + i * 0.07)] as P3));
+    // The band of the cloth hangs lowest. The other half falls behind the pole.
     line.sheet(rows, (p) => (p.y < -h + 0.12 ? new THREE.Color(b) : p.y < -h + 0.135 ? new THREE.Color('#efe2bd') : Math.hypot(((p.x + 7) % 0.13) - 0.065, ((p.y + 7) % 0.13) - 0.065) < 0.012 ? new THREE.Color(dot) : new THREE.Color(a)), { of: 'cloth' });
-    line.sheet(rows.map((q) => q.map(([x, y, z]) => [x, y * 0.72, -z - 0.012] as P3)), a, { of: 'cloth' });
+    line.sheet(rows.map((q) => q.map(([x, y, z]) => [x, y * 0.72, -z] as P3)), a, { of: 'cloth' });
   };
   hung(-1.74, -0.84, 0.94, '#5b7d62', '#d2925a', '#8fa983');
   hung(0.84, 1.7, 0.82, '#a8577c', '#d99a5e', '#d7a0ae');
-  // The shirt: body, two sleeves out to the pins, collar, buttons and a pocket with a pen in it.
+  // The shirt: body, two sleeves laid along the pole, collar, buttons and a pocket with a pen in it.
   const cotton = (p: THREE.Vector3) => (Math.abs(((p.x + 5) % 0.034) - 0.017) < 0.003 ? new THREE.Color('#6f93ad') : mix('#a9c3d3', '#93b0c3', 0.5 + 0.5 * Math.sin(p.x * 21)));
   const N = high ? 26 : 16, dip = (x: number) => -0.055 * (1 - (x / 0.62) ** 2);
   for (const side of [1, -1]) {
@@ -118,15 +118,28 @@ export const dori: PlaceMaker = ({ high, u }) => {
   line.pipe([[-0.085, -0.045, -0.02], [-0.07, -0.05, 0.03], [0, -0.135, 0.05], [0.07, -0.05, 0.03], [0.085, -0.045, -0.02]], 0.014, '#c3d6e2', 18);
   line.box([0.026, 0.5, 0.004], '#c0d3df', { at: [0, -0.4, 0.071], of: 'cloth' }); for (let i = 0; i < 5; i++) line.ball(0.0062, '#f2efe4', { at: [0, -0.19 - i * 0.1, 0.075] });
   line.box([0.09, 0.1, 0.005], '#9cb8ca', { at: [0.105, -0.26, 0.066], turn: [0, 8, 0], of: 'cloth' }).rod([0.12, -0.27, 0.07], [0.12, -0.185, 0.07], 0.004, '#28343c');
-  // Pins: one pair for each cloth, and the two that hold his sleeves.
-  for (const x of [-1.7, -1.3, -0.88, -0.6, 0.6, 0.88, 1.28, 1.66]) for (const s of [-1, 1]) line.box([0.013, 0.085, 0.009], Math.abs(x) < 0.7 ? '#b4543f' : '#c9a56b', { at: [x, 0.004, s * 0.011], turn: [s * 7, 0, 0], of: 'plain' });
-  const rope = mesh(line, placeMaterial(u, { grain: 0.03, side: THREE.DoubleSide })), pos = rope.geometry.attributes.position as THREE.BufferAttribute, rest = Float32Array.from(pos.array);
-  rope.position.set(0, LINE, LZ); group.add(rope);
-  const pull = (s: number) => {
-    for (let i = 0; i < pos.count; i++) { const x = rest[i * 3]!, a = Math.abs(x); pos.setX(i, x * (1 + 0.22 * s * smooth(0.8, 0.62, a))); pos.setY(i, rest[i * 3 + 1]! * (1 - 0.06 * s * smooth(0.8, 0.62, a)) - SAG * (1 - s) * (1 - (x / HALF) ** 2)); }
-    pos.needsUpdate = true;
+  // Over the top of the bamboo, so that every cloth is seen to lie on it and not to hang from a point.
+  for (const [x0, x1, c] of [[-1.74, -0.84, '#5b7d62'], [0.84, 1.7, '#a8577c'], [-0.62, 0.62, '#a9c3d3']] as const) { const rows: P3[][] = []; for (let i = 0; i <= 6; i++) { const a = (i / 6) * Math.PI; rows.push(Array.from({ length: 19 }, (_, j) => [x0 + (j / 18) * (x1 - x0), 0.032 * Math.sin(a), 0.034 * Math.cos(a)] as P3)); } line.sheet(rows, c, { of: 'cloth' }); }
+  // The bamboo itself: thick, knotted, a little uneven, tied to nothing: its ends go through a hole cut in each of two thicker posts.
+  const pole = new Kit(high).of('straw'), along = high ? 44 : 24;
+  pole.pipe(Array.from({ length: 12 }, (_, i) => { const x = -HALF - 0.16 + (i / 11) * (HALF * 2 + 0.32); return [x, -0.004 + 0.004 * Math.sin(i * 2.1), 0.003 * Math.sin(i * 1.3)] as P3; }), 0.028, (p) => mix('#b79a58', '#8f7740', 0.5 + 0.5 * Math.sin(p.x * 6 + p.z * 40)), along);
+  for (let i = 0; i < 11; i++) pole.ring(0.0285, 0.0045, '#7d6535', { at: [-HALF + 0.02 + i * 0.392, 0, 0], turn: [0, 90, 0] });
+  const cloths = mesh(line, placeMaterial(u, { grain: 0.03, side: THREE.DoubleSide })), rod = mesh(pole, placeMaterial(u, { grain: 0.05 })), rack = new THREE.Group();
+  rack.add(cloths, rod); rack.position.set(0, LINE, LZ); group.add(rack);
+  const bendable = [cloths, rod].map((x) => { const at = x.geometry.attributes.position as THREE.BufferAttribute; return { at, rest: Float32Array.from(at.array), cloth: x === cloths }; });
+  /** 0: the pole is straight and there is room between the cloths. 1: both sides have pushed in and the bamboo bows in the middle. */
+  const weigh = (s: number) => {
+    for (const { at, rest, cloth } of bendable) {
+      for (let i = 0; i < at.count; i++) {
+        const x = rest[i * 3]!, y = rest[i * 3 + 1]!, z = rest[i * 3 + 2]!, a = Math.abs(x), his = cloth ? smooth(0.8, 0.64, a) : 0, theirs = cloth ? 1 - his : 0;
+        // His shirt is pressed narrow and folds deeper; each sari slides towards him.
+        const to = x * (1 - 0.4 * s * his) - Math.sign(x) * 0.3 * s * theirs;
+        at.setXYZ(i, to, y - BEND * (0.08 + 0.92 * s) * (1 - (to / (HALF + 0.16)) ** 2), z * (1 + 0.9 * s * his * smooth(0, -0.2, y)) + 0.03 * s * his * Math.sin(x * 46) * smooth(0.02, -0.12, y));
+      }
+      at.needsUpdate = true;
+    }
   };
-  pull(0);
+  weigh(0);
 
   /* Light inside the window and one bulb by the door. */
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(WX * 2, WY1 - WY0), new THREE.MeshBasicMaterial({ color: LIT })); pane.position.set(0, (WY0 + WY1) / 2, Z0 - 0.05);
@@ -141,12 +154,12 @@ export const dori: PlaceMaker = ({ high, u }) => {
   hut(far, [6.4, 0, -6.4], -62, '#9da5a3', r); hut(far, [-6.6, 0, -5.6], 58, '#a8685a', r);
   const mat = placeMaterial(u, { roughness: 1, grain: 0.1, side: THREE.DoubleSide }), base = mat.onBeforeCompile;
   mat.onBeforeCompile = (s, x) => { base.call(mat, s, x); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, vec3(.36,.34,.42), smoothstep(6., 40., vViewPosition.z) * .72);\n#include <opaque_fragment>'); };
-  mat.customProgramCacheKey = () => 'place-far-dori';
+  mat.customProgramCacheKey = () => 'place-far-bansh';
   const trees = new THREE.Mesh(far.merge(), mat); trees.frustumCulled = false;
   const dome = sky(u, { top: '#3c4f7c', low: '#e0a184', glow: '#ff9a5e', sun: new THREE.Vector3(1, 0.12, -0.7), cloud: 0.6 });
   group.add(trees, dome, fields(u, { from: -75, to: 75, y: -0.07, near: '#4d6136', far: '#6d6c42', wet: '#c08e86', haze: '#a98691' }));
 
-  let last = 0, tremble = 0;
+  let last = 0, load = 0;
   return {
     group, hero: 'hero',
     cast: [
@@ -167,7 +180,7 @@ export const dori: PlaceMaker = ({ high, u }) => {
       bou: { target: [0.93, 1.84, 0], dir: [-0.42, -0.06, 1], radius: 0.3, fov: 36 },
       bon: { target: [-1.54, 1.82, 0.02], dir: [0.5, -0.04, 1], radius: 0.3, fov: 36 },
       baba: { target: [-0.98, 1.08, 0.88], dir: [0.86, 0.06, 1], radius: 0.32, fov: 36 },
-      rope: { target: [0, 1.98, LZ], dir: [-0.12, -0.12, 1], radius: 1.08, fov: 52, tall: [0, 1.9, LZ] },
+      rack: { target: [0, 1.94, LZ], dir: [-0.12, -0.12, 1], radius: 1.08, fov: 52, tall: [0, 1.9, LZ] },
       shirt: { target: [0, 1.88, LZ], dir: [0.22, -0.08, 1], radius: 0.52, fov: 42 },
       bag: { target: [-0.56, 1.36, Z0 + 0.1], dir: [0.2, 0.02, 1], radius: 0.32, fov: 36 },
       touch: { target: [0, 1.28, 0], dir: [0.02, 0.02, 1], radius: 1.32, fov: 52, tall: [-0.02, 1.24, 0] },
@@ -184,11 +197,11 @@ export const dori: PlaceMaker = ({ high, u }) => {
     update(t, dt, moving, stretch, s, still) {
       const dim = 1 - 0.85 * u.uDim.value, to = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt));
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
-      if (Math.abs(stretch - last) > 0.002 || (still && stretch !== last)) { last = stretch; pull(stretch); }
-      // A slack line sways in the wind. A tight one hardly moves, and shakes.
-      tremble = to(tremble, smooth(0.55, 1, stretch), 2);
-      rope.rotation.x = moving ? (0.05 * Math.sin(t * 0.8) + 0.02 * Math.sin(t * 2.1)) * (1 - 0.8 * tremble) : 0;
-      rope.position.y = LINE + (moving ? 0.0035 * tremble * Math.sin(t * 23) * (0.6 + 0.4 * Math.sin(t * 1.7)) : 0);
+      if (Math.abs(stretch - last) > 0.002 || (still && stretch !== last)) { last = stretch; weigh(stretch); }
+      // Loose cloth moves in the evening air. Under the full weight it hardly does, and the bamboo gives a small shiver.
+      load = to(load, smooth(0.55, 1, stretch), 2);
+      cloths.rotation.x = moving && !still ? (0.05 * Math.sin(t * 0.8) + 0.02 * Math.sin(t * 2.1)) * (1 - 0.8 * load) : 0;
+      rack.position.y = LINE + (moving && !still ? 0.003 * load * Math.sin(t * 5) * (0.6 + 0.4 * Math.sin(t * 1.7)) : 0);
       pane.material.color.copy(LIT).lerp(COLD, 0.45 * u.uMood.value).multiplyScalar(dim);
       halo.material.opacity = 0.42 * dim * (1 - 0.3 * u.uMood.value); bulb.material.opacity = dim;
       void s;

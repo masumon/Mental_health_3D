@@ -20,7 +20,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 43.4 | The part of the family, the doctor and society; addiction; that it can end in death, told safely and without any method | every story; T17 to T20; `#/help/alone` |
 | 43.5 | The human body in 3D: brain, bones, heart; which thought does what, which hormone works where | `#/body`, `#/inside`; written, not run |
 | 43.6 | How it differs in adults and children, how people recover, when a doctor, when an emergency | every story, T14 to T17, T38, T39 |
-| 43.7 | Counselling, therapy, methods, techniques, breathing | `#/calm`, branch `feature/care` |
+| 43.7 | Counselling, therapy, methods, techniques, breathing | `#/calm`, `#/practice`, the seven lessons of help and recovery, on `main` |
 | 43.8 | Research in forums, articles, blogs, stories and medicine, for Bangladesh | [research](research/README.md), [what was missing](research/gaps.md), [additions](research/additions.md) |
 | 43.9 | World class, something not made before | [quality bar](quality-bar.md) |
 | 43.10 | All code finished and pushed; for whatever is not, written steps to finish it | [how to finish](how-to-finish.md) |
@@ -31,13 +31,13 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | # | Asked | State | Where it is answered, and who holds what is left |
 |---|---|---|---|
 | 44 | Write code only; run nothing here. The owner runs, tests and fixes on their own PC. Fast, a clear structure, results of the research turned into code, and nothing said so far left out | done, and kept to | `npm run check`, [not-tested](not-tested.md), [where new things go](architecture.md#where-new-things-go), this list |
-| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | part | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt, going abroad and new fatherhood in T11, temper in T27 |
+| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | part | T41 `caught-between`, T42 `hurt-at-home`, both on `main`; work, debt, going abroad and new fatherhood in T11, temper in T27 |
 | 46 | It is also for people who have no problem themselves: to understand, to notice someone near them, and to know the way out | part | `#/near`: what one can see in someone, in everyday words, with the way to stand by them; rule 10 in [AGENTS.md](../AGENTS.md), checked in [the owner's points](review/five-points.md#the-owners-points) |
 | 47 | Separate instruction pages, so that the agent on the owner's PC knows the vision, how the finished app must look, and how to draw the right pictures and 3D; the design (UI, UX, accessibility, colour, type, shape) for everyone: not technical, unable to read, educated, child, middle-aged, old | done | on `main`: [vision](vision.md), [final result](final-result.md), [where each thing goes and why](ux-psychology.md), [design for everyone](design-for-everyone.md), [design system](design-system.md), [visual direction](visual-direction.md), [inner world](inner-world.md), [look of each scene](scene-look/README.md), [ordered work list](pc-agent-work-list.md) |
 | 48 | Research the 3D technology, the anatomy, the brain, hormones, thoughts, dreams and imagined figures, and write it down for the PC's agent. That agent researches further by itself and puts in whatever is better. International standard, good rendering, any screen, feels like a living person, very easy to use | part | [3D technology](3d-technology.md), [inner world](inner-world.md) and the [body guide](body-guide.md) are written; nothing in them has been run |
 | 49 | **The main focus.** People see what happens inside them and why: chemistry, brain, inner and outer organs, what one feels, how it shows (withdrawing, "I am dying", a dizzy or burning head), and that the family waves it off though it is a real sign. Whoever understands the cause is less afraid and can calm themselves | part | [the main focus](../AGENTS.md#the-main-focus-49); each story in [the owner's points](review/five-points.md#the-owners-points); the first screen begins with the body and with "কেমন লাগছে?"; 31 feelings step by step in one body at `#/inside` and `#/body/<id>`, explained in the [body guide](body-guide.md); not run. Our own limit: signs that can be a physical illness say "doctor first", and nothing promises that no harm can come |
 | 50 | The owner says things as they come to mind; put them in order, add them to the work, send them to the agents | done, and kept to | this list |
-| 51 | He often says only a part. First find what is related and what gap is left, above all about the human body, which he does not know himself; research it, understand it, add it, and only then send it to the agents | part | [additions](research/additions.md): A the body (`feature/body`), B help and family (`feature/care`), C the app (in the screens; the rest in [design for everyone](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it)), D the stories. What nobody has reached yet: [how to finish](how-to-finish.md#2b-additions-not-placed-yet) |
+| 51 | He often says only a part. First find what is related and what gap is left, above all about the human body, which he does not know himself; research it, understand it, add it, and only then send it to the agents | part | [additions](research/additions.md): A the body (`#/inside`, [body guide](body-guide.md)), B help and family (`#/practice` and the group `care`), both on `main`; C the app (in the screens; the rest in [design for everyone](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it)), D the stories. What nobody has reached yet: [how to finish](how-to-finish.md#2b-additions-not-placed-yet) |
 | 52 | Find what was missed in all that has been said, and treat every later wish the same way | done, and kept to | [the five steps](../AGENTS.md#when-the-owner-asks-for-something-new-51-52) |
 
 ## Goal (42)
@@ -71,23 +71,23 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Topics |
 |---|---|---|---|
-| 8 | Panic attack first, then all the others | part | 58 lessons on `main`; the rest have a builder each, see [topics](topics/README.md) |
+| 8 | Panic attack first, then all the others | part | 58 lessons on `main`; T15, T46 and T49 are being written, see [topics](topics/README.md) |
 | 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | part | every written story; [the owner's points](review/five-points.md#the-owners-points) shows where it is weak |
 | 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
-| 11 | All ages from childhood on, girls and boys | part | T14, T29, T31 written; T15 to T17, T26, T38, T39, T44, T51 on branches |
-| 12 | Addiction: phone, pornography, drugs | open | T17 (story builder 6), T18 (builder 8, 18+), T19 and T20 (builder 7) |
-| 13 | Social and family trouble, trauma | part | T09, T21, T22 written; T06 (builder 3), T41, T42, T50 on branches |
-| 14 | Superstition and belief in the supernatural, answered with respect | part | in every story, T03 above all; T30, T37, T43 on branches |
-| 15 | Before marriage, settling after it, married life and its strain | part | T05 written; T06, T12, T41, T42 on branches |
+| 11 | All ages from childhood on, girls and boys | part | T14, T16, T17, T26, T29, T31, T38, T39, T44, T51 to T53 written; T15 (growing up) is being written |
+| 12 | Addiction: phone, pornography, drugs | done | T17 `one-more`, T18 `shame-cycle` (18+), T19 `coming-back`, T20 `gambling` |
+| 13 | Social and family trouble, trauma | done | T06, T09, T21, T22, T41, T42, T47, T50, T54 |
+| 14 | Superstition and belief in the supernatural, answered with respect | part | in every story; T03, T30, T37 and T43 above all |
+| 15 | Before marriage, settling after it, married life and its strain | done | T05, T06, T12 (18+), T41, T42, T50, T54 |
 | 16 | Pregnancy and its fears | done | T07, T08, T10 |
-| 17 | Sexual and psychological matters, as education, 18+ | open | T12, T18 (story builder 8) |
-| 18 | The mental health of women in Bangladesh | part | T02, T07 to T10, T28 written; T06 on a branch |
-| 19 | Moving from one stage of life to the next, and preparing for it | part | T05, T08, T28, T29 written; T06, T15 on branches |
-| 20 | Attraction, dopamine, cortisol | open | T13 (story builder 5); the hormones themselves on `feature/body` |
+| 17 | Sexual and psychological matters, as education, 18+ | done | T12 `marriage-health`, T18 `shame-cycle` |
+| 18 | The mental health of women in Bangladesh | done | T02, T06 to T10, T28, T47, T50, T52, T54; adolescent girls come with T15 |
+| 19 | Moving from one stage of life to the next, and preparing for it | part | T05, T06, T08, T28, T29 written; T15 is being written |
+| 20 | Attraction, dopamine, cortisol | done | T13 `attraction`; the hormones themselves at `#/inside` |
 | 21 | For each: what it is, what happens when, what helps, what does not | done | every written story |
 | 22 | Told in scenes and dialogue, by category, never only in text | done | every written story |
-| 26 | Memory, dreams, real and unreal, hearing what is not there | part | T31, T32, T33 written; T30 on a branch |
-| 27 | What people dismissed as "mad" really need | part | T30, T34, T37 on branches |
+| 26 | Memory, dreams, real and unreal, hearing what is not there | done | T30 to T33 |
+| 27 | What people dismissed as "mad" really need | done | T30 `voices`, T34 `bipolar`, T37 `jinn-or-fit`, `#/help/doctor` |
 | 28 | When to see a doctor, and why not to neglect it | done | every written story, help page |
 
 ## Research, review and release
@@ -103,7 +103,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 | 32 | A strict check of bugs, clinical and narrative faults | part | [self-review](review/self-review.md) of the first six; later stories only read against their sources; not by a clinician |
 | 33 | The expert sees the finished app at the very end | owner | |
 | 34 | All topics visible in the app, unfinished ones marked | done | `#/topics`, one touch from the home page |
-| 35 | Free voices first | part | the phone's own voice; no recording is cleared |
+| 35 | Free voices first | part | the phone's own voice; no recording is cleared. [Who reads which line](voice/README.md), woman or man, is written out for every story |
 | 36 | A voice that sounds like a real person: tender, clear, soft, unhurried; no mechanical tone; never a copy of someone's voice | open | needs a cleared voice; the voice work holds it |
 | 37 | Zero cost in total | done so far | no paid tool, asset or service is used |
 | 38 | Calm parts at about 70 words a minute, pauses counted, whichever voice speaks | done | `src/narration/pace.ts`, tested |

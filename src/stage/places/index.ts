@@ -13,7 +13,7 @@ import { bidesh } from './bidesh';
 import { bikel } from './ranna';
 import { biye } from './biye';
 import { boighor } from './boighor';
-import { bojha } from './ghat';
+import { bojha } from './bottola';
 import { brishti } from './tinghor';
 import { bus } from './bus';
 import { cabin } from './cabin';
@@ -27,11 +27,11 @@ import { chulo } from './chulo';
 import { chup } from './chup';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
-import { dori } from './dori';
+import { bansh } from './bansh';
 import { duighor } from './duighor';
 import { dupur } from './moshari';
 import { gada } from './kash';
-import { ghat } from './ghat';
+import { bottola } from './bottola';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
 import { ghur } from './ghur';
@@ -132,7 +132,7 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   nishut,
   bidesh,
   bojha,
-  ghat,
+  bottola,
   sondhya,
   porar,
   maath,
@@ -142,7 +142,7 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   pukur,
   kotha,
   khela,
-  dori,
+  bansh,
   karkhana,
   phatok,
   chulo,

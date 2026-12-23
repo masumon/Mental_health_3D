@@ -1,5 +1,5 @@
 {
-  "note": "Who speaks with which voice, and how. People are the ids in the lessons' casting; roles are the 'who' of a line. The first voice that is not already telling the story is used. Chosen by measured pitch and clear words, not by ear: listen and change.",
+  "note": "Who speaks with which voice, and how. Who says a line, and whether that is a woman, a man or a child, comes from speakers.json (npm run sheets). People not named here take the voices under anyone. The first voice that is not already telling the story is used. Chosen by measured pitch and clear words, not by ear: listen and change.",
   "cleared": false,
   "cleared_note": "Stays false until docs/assets-and-licences.md says in writing whose voices these are, that they agreed, and that the owner has accepted it. make.py will not put sound into the app before that.",
   "narrator": {
@@ -7,7 +7,6 @@
     "male": "omar",
     "default": "nina"
   },
-  "women": ["rahima", "shiuli", "jamila", "tithi", "tania", "nazma", "salma", "nabila", "tuli", "mitu", "moyna", "dadi", "khala", "tuni", "meem", "nusrat", "jui"],
   "people": {
     "rahima": ["nina", "sofia"],
     "shiuli": ["aliya", "nina"],
@@ -43,25 +42,26 @@
     "himel": ["jon", "sam"],
     "sakib": ["jon", "sam"],
     "chacha": ["sam", "bob"],
-    "pahara": ["bob", "sam"]
+    "pahara": ["bob", "sam"],
+    "shashuri": ["maya", "sofia"],
+    "daktar": ["nina", "maya"],
+    "imam": ["bob", "sam"],
+    "hujur": ["bob", "sam"],
+    "badol": ["omar", "jon"],
+    "laboni": ["aliya", "sofia"],
+    "sajeda": ["nina", "maya"],
+    "kajol": ["aliya", "sofia"],
+    "motin": ["sam", "bob"],
+    "masud": ["omar", "jon"],
+    "keya": ["aliya", "sofia"],
+    "shefali": ["aliya", "sofia"],
+    "emon": ["jon", "sam"]
   },
-  "roles": {
-    "doctor": ["sam", "bob"],
-    "ma": ["maya", "sofia"],
-    "aunt": ["maya", "sofia"],
-    "seller": ["bob", "jon"],
-    "mate": ["jon", "sam"],
-    "friend": ["sofia", "aliya"],
-    "near": ["sofia", "jon"],
-    "default": ["sam", "sofia"],
-    "maa": ["maya", "sofia"],
-    "saas": ["maya", "sofia"],
-    "bou": ["sofia", "aliya"],
-    "bon": ["aliya", "sofia"],
-    "baba": ["sam", "bob"],
-    "son": ["jon", "sam"],
-    "teacher": ["bob", "sam"],
-    "cook": ["maya", "sofia"]
+  "anyone": {
+    "woman": ["sofia", "aliya", "maya", "nina"],
+    "man": ["jon", "sam", "bob", "omar"],
+    "girl": ["sofia"],
+    "boy": ["sofia"]
   },
   "tones": {
     "guide": {
@@ -112,6 +112,5 @@
       "tail": 0.25,
       "for": "a child speaking. The model has no child; this is its highest grown voice, lightly read"
     }
-  },
-  "children": ["tuni", "tutul"]
+  }
 }
