@@ -174,14 +174,14 @@ const whiskers = (k, hex, tip = '#8d8781', full = 0.004) => {
 const cloth = (k, base) => k.rgb(base);
 const eyesHair = (k, f, spec, ...more) => { const h = new k.Mesh(); for (const m of more) h.add(m); return h; };
 
-function kameez({ skin, dress, band, pants, orna, ornaBand, hair, braid = true, print = { kind: 'block', wide: 0.05 }, veilLook = {} }) {
+function kameez({ skin, dress, band, pants, orna, ornaBand, hair, braid = true, print = { kind: 'block', wide: 0.05 }, veilLook = {}, body = 0.016, broad = 0 }) {
   return (k, f) => {
     const { J, H, knee, ankle, waist, Vector3 } = k, neck = ringNeck(k, 0.115, 0.082, -0.012), hem = knee - 0.04;
-    const c = top(k, { hem, neck, sleeve: 1.62, off: 0.008, body: 0.016, arm: 0.007, flare: 0.1, slit: J.hips.y - 0.03, shoulder: 0.6 }).paint(cloth(k, dress));
+    const c = top(k, { hem, neck, sleeve: 1.62, off: 0.008, body, arm: 0.007, flare: 0.1, slit: J.hips.y - 0.03, shoulder: 0.6 }).paint(cloth(k, dress));
     const legs = trousers(k, { end: ankle + 0.03, off: 0.024, cuff: 0.012, from: waist - 0.02 }).paint(cloth(k, pants));
     const under = new k.Mesh([...c.v], [...c.f]);
     const scarf = k.drape(
-      [[0.1, 1.0, -0.15], [0.11, 1.2, -0.14], [0.115, 1.34, -0.06], [0.1, 1.335, 0.035], [0.075, 1.25, 0.125], [0, 1.19, 0.16], [-0.075, 1.25, 0.125], [-0.1, 1.335, 0.035], [-0.115, 1.34, -0.06], [-0.11, 1.2, -0.14], [-0.1, 1.0, -0.15]],
+      [[0.1, 1.0, -0.15], [0.11, 1.2, -0.14], [0.115, 1.34, -0.06], [0.1, 1.335, 0.035], [0.075 + broad * 0.6, 1.25 - broad, 0.125], [0, 1.19 - broad * 1.3, 0.16], [-0.075 - broad * 0.6, 1.25 - broad, 0.125], [-0.1, 1.335, 0.035], [-0.115, 1.34, -0.06], [-0.11, 1.2, -0.14], [-0.1, 1.0, -0.15]],
       [[0.03, 0.96, -0.15], [0.035, 1.2, -0.13], [0.055, 1.355, -0.065], [0.052, 1.36, 0.02], [0.04, 1.32, 0.075], [0, 1.3, 0.1], [-0.04, 1.32, 0.075], [-0.052, 1.36, 0.02], [-0.055, 1.355, -0.065], [-0.035, 1.2, -0.13], [-0.03, 0.96, -0.15]],
       { under, off: 0.012, folds: 5, depth: 0.008, rows: 120, cols: 26, wide: 1.35, grip: (p) => 0.5 * k.smooth(1.3, 1.34, p.y / (H / 1.6)) }).paint(cloth(k, orna));
     const y = J.eyeL.y / (H / 1.6), z = J.eyeL.z / (H / 1.6), hairs = [cap(k, { hex: hair, lift: 0.02, line: 0.066, burn: 0.03 })];
@@ -354,5 +354,7 @@ export const PEOPLE = {
   tania: { sex: 'female', age: { young: 1 }, build: { 'averagemuscle-minweight': 0.58 }, hairColor: '#16100d', dress: lighter(veiled(kameez({ skin: SKIN.warm, dress: '#a83c4a', band: '#e3bd6e', pants: '#efe3c9', orna: '#e6c27a', hair: '#16100d', braid: false }), { dress: '#e6c27a', band: '#a83c4a', front: -0.075 }), KEEP) },
   arif: { sex: 'male', age: { young: 0.96, old: 0.04 }, build: { 'averagemuscle-averageweight': 0.45, 'averagemuscle-minweight': 0.3 }, hairColor: '#18110d', brow: 1.4, dress: lighter(shirt({ skin: SKIN.warm, dress: '#8fa9b8', pants: '#4a4640', hair: '#18110d', sleeve: 1.88, shoe: 'sandal', quiff: 0.012 }), KEEP) },
   salma: { sex: 'female', age: { young: 0.93, old: 0.07 }, build: { 'averagemuscle-minweight': 0.5 }, hairColor: '#1a120e', dress: lighter(kameez({ skin: SKIN.warm, dress: '#5b7a94', band: '#c9b48c', pants: '#cfc6b2', orna: '#a7b0a0', ornaBand: '#6f8a92', hair: '#1a120e', braid: false }), KEEP) },
+  shashuri: { sex: 'female', age: { young: 0.34, old: 0.66 }, build: { 'averagemuscle-averageweight': 0.95 }, hairColor: '#5d544e', dress: lighter(veiled(saree({ skin: SKIN.warm, dress: '#5b7d62', band: '#d2925a', blouse: '#7a4a3a', hair: '#5d544e', tip: '#a39b93', full: true }), { dress: '#5b7d62', band: '#d2925a' }), KEEP) },
+  mim: { sex: 'female', age: { child: 0.78, young: 0.22 }, build: { 'averagemuscle-minweight': 0.6 }, hairColor: '#17100d', dress: lighter(kameez({ skin: SKIN.warm, dress: '#3f6ea6', band: '#eef0ea', pants: '#eef0ea', orna: '#eef0ea', ornaBand: '#dfe3df', hair: '#17100d', print: { kind: 'plain', wide: 0.02 }, body: 0.03, broad: 0.11 }), KEEP) },
   daktar: { sex: 'female', age: { young: 0.72, old: 0.28 }, build: { 'averagemuscle-minweight': 0.4 }, hairColor: '#201713', dress: lighter(coat(saree({ skin: SKIN.light, dress: '#5f7f9a', band: '#d8c9a4', blouse: '#48657d', hair: '#201713', tip: '#463730' })), KEEP) },
 };

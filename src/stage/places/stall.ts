@@ -101,7 +101,7 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
 };
 
 /** A cycle rickshaw, seen from across the street. */
-function rickshaw(k: Kit, at: P3, turn: number) {
+export function rickshaw(k: Kit, at: P3, turn: number) {
   const g = new Kit(k.high), wheel = (x: number, z: number) => { g.ring(0.33, 0.018, '#33383a', { at: [x, 0.35, z], turn: [0, 90, 0] }); for (let i = 0; i < 6; i++) g.box([0.006, 0.62, 0.006], '#a9aca8', { at: [x, 0.35, z], turn: [i * 30, 0, 0] }); };
   wheel(0, 1.25); wheel(-0.42, -0.35); wheel(0.42, -0.35);
   g.rod([0, 0.35, 1.25], [0, 0.95, 1.05], 0.018, '#2f6f7a').rod([0, 0.85, 1.05], [0, 0.4, 0.2], 0.018, '#2f6f7a').rod([-0.24, 1.0, 1.02], [0.24, 1.0, 1.02], 0.012, '#a9aca8').rod([0, 0.4, 0.2], [0, 0.85, 0.35], 0.018, '#2f6f7a');
