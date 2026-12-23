@@ -51,7 +51,7 @@ export class LabelLayer {
   }
 
   /** Places labels in two side columns ordered by height, so they never cover each other. */
-  layout(camera: THREE.Camera, width: number, height: number) {
+  layout(camera: THREE.Camera, width: number, height: number, turn: THREE.Quaternion) {
     const rows: { item: LabelItem; x: number; y: number; w: number; h: number }[] = [];
     for (const item of this.items.values()) {
       if (!item.shown) continue;
@@ -59,7 +59,7 @@ export class LabelLayer {
       let x = 0;
       let y = 0;
       for (const a of item.anchors) {
-        this.v.copy(a).project(camera);
+        this.v.copy(a).applyQuaternion(turn).project(camera);
         if (this.v.z < best) {
           best = this.v.z;
           x = (this.v.x * 0.5 + 0.5) * width;

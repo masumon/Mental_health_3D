@@ -8,7 +8,7 @@ Each one can be reversed; the last column says what that costs.
 | 2 | Three.js, own engine around it | Babylon.js, model-viewer, react-three-fiber | Control over anatomy, cutting, labels and stage; engine free of the UI framework | high |
 | 3 | Real-time 3D, not film or VR | Rendered video, VR headset | People can turn, touch and go inside; works on phones they own. VR can reuse the scenes later (WebXR) | low |
 | 4 | BodyParts3D anatomy | Drawn shapes, bought models | Real human geometry, CC BY 4.0, may be changed and shipped | medium |
-| 5 | MakeHuman people, softly stylised | Photoreal faces, simple dolls | CC0; stylised faces avoid the uncanny, always clothed | medium |
+| 5 | MakeHuman people, softly stylised | Photoreal faces, simple dolls | CC0; skin, eyes and hair are drawn by our own code (`tools/people/face.mjs`), natural but not a copy of anyone; always clothed | medium |
 | 6 | Lessons as checked JSON | Lessons written in code | A reviewer's change touches words only; tests refuse missing sources | low |
 | 7 | Voice packs beside the lessons | Voice files named inside lessons | A better voice, or another language, drops in | low |
 | 8 | Phone voice until a voice is cleared | Bundling an open model's voice now | The best Bangladeshi open voices could not be fetched here; the samples made are a stand-in with unclear consent | low |

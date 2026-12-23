@@ -20,7 +20,7 @@ export function city(u: PlaceUniforms, o: { high: boolean; night: boolean; seed:
   const m = new THREE.ShaderMaterial({
     uniforms: { ...u, uNight: { value: o.night ? 1 : 0 }, uHaze: { value: new THREE.Color(o.night ? '#2c3a56' : '#e6d6b4') } },
     vertexShader: 'attribute float seed; attribute vec3 color; varying vec2 vU; varying float vS, vD; varying vec3 vC, vN; void main(){ vU = uv; vS = seed; vC = color; vN = normal; vec4 e = modelViewMatrix * vec4(position, 1.); vD = -e.z; gl_Position = projectionMatrix * e; }',
-    fragmentShader: `uniform float uNight, uDim, uMood; uniform vec3 uHaze, uGrey; varying vec2 vU; varying float vS, vD; varying vec3 vC, vN;
+    fragmentShader: `uniform float uNight, uDim, uMood, uPale; uniform vec3 uHaze, uGrey; varying vec2 vU; varying float vS, vD; varying vec3 vC, vN;
       float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
       void main(){
         vec3 c = vC * (.62 + .38 * clamp(dot(vN, normalize(vec3(-.6, .7, .5))), 0., 1.));

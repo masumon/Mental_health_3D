@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { surface, type FaceNotes, type FacePictures } from './surface';
 import { HOLDS, POSES, WRAPPED, type Held, type Pose, type PoseId, type V3 } from './poses';
 
 const RAD = THREE.MathUtils.DEG2RAD;
@@ -17,31 +18,16 @@ export interface FigureLook {
 }
 export interface FigureDrive { breath: number; tremor: number; time: number; still: boolean; }
 
-/** Shared by all people: the x-ray look when the lesson goes inside someone. */
-const XRAY = {
-  head: 'uniform float uXray, uFade;\nuniform vec3 uGlow;',
-  body: /* glsl */ `
-  float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
-  float rim = pow(1. - ndv, 2.2);
-  outgoingLight += diffuseColor.rgb * uGlow * (.35 + .8 * rim);
-  outgoingLight = mix(outgoingLight, diffuseColor.rgb * .35 + vec3(.60,.78,.86) * (.06 + .5 * rim), uXray);
-  diffuseColor.a *= mix(1., .03 + .42 * rim, uXray);
-  diffuseColor.a *= 1. - uFade;
-  #include <opaque_fragment>`,
-};
-const SURFACE: Record<string, { roughness: number; sheen?: number }> = {
-  skin: { roughness: 0.6 }, cloth: { roughness: 0.92, sheen: 0.35 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88, sheen: 0.4 }, wrap: { roughness: 0.7, sheen: 0.3 }, hair: { roughness: 0.68 }, eye: { roughness: 0.12 },
-};
-
 export class Figure {
   readonly root = new THREE.Group();
+  private readonly body: THREE.Group;
   private readonly bones = new Map<string, THREE.Bone>();
   private readonly rest = new Map<string, THREE.Vector3>();
   private readonly ends: Record<string, THREE.Vector3> = {};
   private readonly meshes: THREE.Mesh[] = [];
   private readonly faces: THREE.Mesh[] = [];
   private readonly materials: THREE.MeshStandardMaterial[] = [];
-  private readonly uniforms = { uXray: { value: 0 }, uFade: { value: 0 }, uGlow: { value: new THREE.Color(0) } };
+  private readonly uniforms = { uXray: { value: 0 }, uFade: { value: 0 }, uDrain: { value: 0 }, uShut: { value: 0 }, uGlow: { value: new THREE.Color(0) } };
   private now: Pose;
   private goal: Pose;
   private xray = 0;
@@ -61,6 +47,9 @@ export class Figure {
   fadeNow = 0;
   private readonly unit: number;
   private readonly seed: number;
+  /** 0..1: colour drained from the person, for days when the world looks unreal. */
+  drain = 0;
+  drainGoal = 0;
   /** Speaking just now. */
   talk = false;
 
@@ -69,8 +58,9 @@ export class Figure {
   /** Cloth on the head, shown only in the poses that ask for it. */
   private wrap: THREE.Mesh[] = [];
 
-  constructor(gltf: GLTF, look: FigureLook, seed: number, high: boolean, pose: PoseId) {
+  constructor(gltf: GLTF, look: FigureLook, seed: number, high: boolean, pose: PoseId, pictures: FacePictures) {
     const scene = cloneRig(gltf.scene) as THREE.Group;
+    this.body = scene;
     this.seed = seed;
     this.now = structuredClone(POSES[pose]);
     this.goal = POSES[pose];
@@ -79,18 +69,10 @@ export class Figure {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
       const part = (m.material as THREE.Material).name;
-      const s = SURFACE[part] ?? { roughness: 0.9 };
-      const mat = high && s.sheen ? new THREE.MeshPhysicalMaterial({ sheen: s.sheen, sheenRoughness: 0.7 }) : new THREE.MeshStandardMaterial();
-      mat.roughness = s.roughness;
-      mat.vertexColors = true;
+      const mat = surface(part, high, (m.material as THREE.Material).userData as Partial<FaceNotes>, pictures, this.uniforms);
       mat.side = (m.material as THREE.Material).side;
       const tint = look.tint?.[part as 'cloth'];
       if (tint) mat.color.set(tint);
-      mat.onBeforeCompile = (sh) => {
-        Object.assign(sh.uniforms, this.uniforms);
-        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${XRAY.head}`).replace('#include <opaque_fragment>', XRAY.body);
-      };
-      mat.customProgramCacheKey = () => `person-${high && !!s.sheen}`;
       m.material = mat;
       m.frustumCulled = false;
       m.castShadow = part !== 'eye';
@@ -150,6 +132,7 @@ export class Figure {
     this.stareMix = this.stareUp;
     this.straight = Math.min(1, this.xray * 1.6);
     this.fadeNow = this.fade;
+    this.drain = this.drainGoal;
   }
 
   update(dt: number, d: FigureDrive) {
@@ -167,6 +150,7 @@ export class Figure {
     this.stareNow = damp(this.stareNow, this.stare, 2, dt);
     this.stareMix = damp(this.stareMix, this.stareUp, 2, dt);
     this.fadeNow = damp(this.fadeNow, this.fade, 3, dt);
+    this.drain = damp(this.drain, this.drainGoal, 1.1, dt);
     if (dt > 0) this.straight = damp(this.straight, this.xrayGoal > 0.02 ? 1 : 0, 3.4, dt);
     this.pose(d);
     this.shade();
@@ -183,6 +167,7 @@ export class Figure {
 
   private shade() {
     this.uniforms.uXray.value = this.xray;
+    this.uniforms.uDrain.value = this.drain;
     this.uniforms.uFade.value = this.fadeNow;
     this.uniforms.uGlow.value.setRGB(1, 0.78, 0.5).multiplyScalar(this.glow * 0.55);
     if (this.held) for (const k of ['phone', 'pen', 'torch'] as const) this.held[k].visible = this.holds === k && this.xray < 0.25 && this.fadeNow < 0.4;
@@ -220,6 +205,10 @@ export class Figure {
     this.world.clear();
     const hips = this.bones.get('hips')!;
     hips.position.set(p.hip[0] * u, (p.hip[1] - 0.012 * p.walk * (1 + Math.cos(t * STEP * 2))) * u, p.hip[2] * u);
+    // Lying down is standing, laid on the back or the side: front up, head away.
+    const roll = p.roll * RAD * (1 - this.straight);
+    this.body.rotation.set(-Math.PI / 2 * p.lie, roll * p.lie, 0, 'XYZ');
+    this.body.position.y = p.lie * u * (0.105 + 0.085 * Math.abs(Math.sin(roll)));
     const shake = still ? 0 : d.tremor;
     const free = 1 - this.straight, m = this.stareMix;
     const lean = (p.lean + wob(0.5, 0.5)) * free, turn = (p.turn + wob(0.37, 0.6)) * free;
@@ -250,7 +239,7 @@ export class Figure {
       ankle.y += this.rest.get(`foot${s}`)!.y + 0.055 * lift; ankle.z += 0.14 * go;
       this.limb(`thigh${s}`, `shin${s}`, `foot${s}`, ankle, new THREE.Vector3(side * 0.12, 0.4, 1));
       // The sole stays flat; toes point a little outwards.
-      this.place(`foot${s}`, q(0, side * 6 - Math.atan2(this.ends[`toe${s}`]!.x - this.rest.get(`foot${s}`)!.x, this.ends[`toe${s}`]!.z - this.rest.get(`foot${s}`)!.z) / RAD + side * 6, 0));
+      this.place(`foot${s}`, q(38 * p.lie, side * 6 - Math.atan2(this.ends[`toe${s}`]!.x - this.rest.get(`foot${s}`)!.x, this.ends[`toe${s}`]!.z - this.rest.get(`foot${s}`)!.z) / RAD + side * 6, 0));
     }
     const beat = (t * 0.21 + this.seed * 0.37) % 1;
     const blink = still ? 0 : Math.max(0, 1 - Math.abs(beat - 0.5) * 60);
@@ -258,6 +247,7 @@ export class Figure {
     // Lips move in short uneven groups while the person speaks.
     const speak = this.talk && !still ? Math.max(0, Math.sin(t * 11) * 0.5 + Math.sin(t * 17.3) * 0.35 + 0.2) * (Math.sin(t * 2.3) > -0.7 ? 1 : 0.1) : 0;
     const breathe = Math.max(p.mouth * (0.5 + 0.5 * d.breath), speak);
+    this.uniforms.uShut.value = shut;
     for (const f of this.faces) {
       const i = f.morphTargetDictionary!, w = f.morphTargetInfluences!;
       w[i.blink!] = shut; w[i.worry!] = p.worry; w[i.ease!] = p.ease; w[i.breath!] = breathe;

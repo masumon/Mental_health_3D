@@ -20,7 +20,7 @@ import { bn, getSettings, updateSettings, useSettings } from './settings';
 const LOOP = ['শরীরের অনুভূতি', 'ভয়ংকর অর্থ করা', 'ভয় বাড়ে', 'শরীরের সাড়া বাড়ে'];
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 /** What the place itself sounds like. The room of a mess at night has crickets outside, a tea stall has morning birds. */
-const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off', uthan: 'morning', raat: 'night', aal: 'morning' };
+const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off', uthan: 'morning', raat: 'night', aal: 'morning', campus: 'morning', ghor: 'morning', bela: 'morning', shopno: 'night', khat: 'night', khata: 'morning' };
 
 export function LessonPage({ id, from }: { id: string; from?: string }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -62,6 +62,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [body, setBody] = useState<Partial<Physiology> | null>(null);
   const [cue, setCue] = useState<Cue | undefined>();
   const [found, setFound] = useState<'no' | 'yes' | 'wrong'>('no');
+  const [touched, setTouched] = useState<{ mark: string } | null>(null);
   const [voiceOk, setVoiceOk] = useState(() => player.hasVoice());
 
   const scene = lesson.scenes[snap.scene]!;
@@ -110,7 +111,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   useEffect(() => { player.setVolume(settings.volume); }, [settings.volume]);
 
   // Each step starts from the author's framing; personal layer choices last for one step.
-  useEffect(() => { setOverrides({}); setCut(null); setBody(null); setCue(undefined); setFound('no'); setSelected(null); setIsolated(null); }, [snap.scene]);
+  useEffect(() => { setOverrides({}); setCut(null); setBody(null); setCue(undefined); setFound('no'); setTouched(null); setSelected(null); setIsolated(null); }, [snap.scene]);
   useEffect(() => { if (begun && !lesson.sensitive) keepPlace({ lesson: lesson.id, scene: scene.id }); }, [begun, scene]);
   // Closing a part, or moving on, also ends the reading of that part.
   useEffect(() => () => { if (selected) hush(); }, [selected]);
@@ -156,7 +157,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     <main className="lesson" tabIndex={-1} data-status={begun ? snap.status : 'intro'} data-scene={scene.id} data-segment={segment.id}>
       <h1 className="sr">{lesson.title}</h1>
       <SceneView state={state} motion={!begun || playing || !!task} speed={snap.speed} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={segment.id}
-        places={places} casting={lesson.casting} inset={inset} beats={begun} tools={false} onSelect={onSelect} engine={engine}
+        places={places} casting={lesson.casting} inset={inset} beats={begun} tools={false} onSelect={onSelect} onTouch={(mark) => setTouched({ mark })} engine={engine}
         onReady={() => { setReady(true); if (begun) player.play(); }} />
       <div className="edges" style={{ opacity: state.narrow }} aria-hidden="true" />
       <div className="chapter" key={scene.id} aria-hidden="true">{begun && <span>{scene.title}</span>}</div>
@@ -175,7 +176,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               <PartCard part={part} isolated={isolated === part.id} onIsolate={() => setIsolated(isolated ? null : part.id)} onClose={() => onSelect(null)}
                 onSpeak={voiceOk && !snap.muted ? () => say([{ id: `part-${part.id}`, text: `${part.name}। ${part.info}` }]) : null} />
             ) : task ? (
-              <Ask key={scene.id} id={scene.id} task={task} found={found} foundName={selected ? PART.get(selected)?.name : undefined} onCue={setCue} onBody={setBody} onNext={() => player.next()} />
+              <Ask key={scene.id} id={scene.id} task={task} found={found} touched={touched} foundName={selected ? PART.get(selected)?.name : undefined} onCue={setCue} onBody={setBody} onNext={() => player.next()} />
             ) : (
               <>
                 {base.overlay === 'emergency' && <a className="btn call" href="tel:999"><Icon name="phone" /> ৯৯৯</a>}

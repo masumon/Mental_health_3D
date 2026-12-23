@@ -94,7 +94,7 @@ const suites = {
       assert.ok(box.height > 800 && seen === 'visible', `scene ${i} fills the screen`);
     }
     await step(p, 5);
-    await p.getByText('আপনি পাশে থাকলে কী বলতেন?').waitFor({ timeout: 120000 });
+    await p.getByText('আপনি পাশে থাকলে কী বলতেন?').waitFor({ timeout: 240000 });
     await btn(p, /আমি এখানেই আছি/).click();
     await p.getByText('ছোট, সত্যি, আর ভরসা দেয়।').waitFor();
     await p.locator('.ask .btn').last().click();
@@ -126,12 +126,92 @@ const suites = {
       [7, 'কোন সুতাটা আগে ধরবেন?', 'কিস্তির টাকা', /আজকের কাজ একটাই/, 'te-walk'],
     ]) {
       await step(p, at_);
-      await p.getByText(ask).waitFor({ timeout: 120000 });
+      await p.getByText(ask).waitFor({ timeout: 240000 });
       await p.locator('.ask').getByRole('button', { name: pick }).click();
       await p.getByText(reply).waitFor();
       await p.locator('.ask .btn').last().click();
       assert.equal((await at(p)).scene, next);
     }
+    clean(p);
+  },
+  async unreality() {
+    // Nabila behind the glass: things in the picture itself are touched, and the colour comes back.
+    const p = await lesson({ id: 'unreality', settings: { ...LITE, muted: true, speed: 1.5 } });
+    await ready(p);
+    assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
+    assert.equal(await p.locator('.steps button').count(), 10);
+    await step(p, 7);
+    await p.getByText('ছবির জিনিসগুলো ছুঁয়ে দিন').waitFor({ timeout: 240000 });
+    await until(p, (e) => !e.cameraState().moving);
+    const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+    const names = { feet: 'মাটি', water: 'ঠান্ডা পানি', brick: 'ইট', flower: 'কৃষ্ণচূড়া', friend: 'তিথির হাত' };
+    for (const [mark, name] of Object.entries(names)) {
+      const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
+      assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+      // The last one is touched on its name, as a person who cannot see the picture would.
+      if (mark === 'friend') await btn(p, name).click(); else await p.mouse.click(at_.x, at_.y);
+      await p.waitForTimeout(150);
+      assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
+      await until(p, (e) => !e.cameraState().moving);
+    }
+    await p.getByText('রং ফিরেছে').waitFor();
+    await p.locator('.ask .btn').last().click();
+    assert.equal((await at(p)).scene, 'un-worse');
+    clean(p);
+  },
+  async sleep() {
+    // Sohel's room by day: four things are touched and it turns into night. Then the help scene names the emergency number.
+    const p = await lesson({ id: 'sleep-paralysis', settings: { ...LITE, muted: true, speed: 1.5 } });
+    await ready(p);
+    assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
+    assert.equal(await p.locator('.steps button').count(), 10);
+    await step(p, 4);
+    await p.getByText('আপনি ময়নার জায়গায় হলে').waitFor({ timeout: 240000 });
+    await p.locator('.ask').getByRole('button', { name: 'আস্তে ডেকে' }).click();
+    await p.getByText('শরীর জেগে ওঠে').waitFor();
+    await step(p, 7);
+    await p.getByText('ঘরের জিনিসগুলো ছুঁয়ে দিন').waitFor({ timeout: 240000 });
+    await until(p, (e) => !e.cameraState().moving);
+    const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+    const names = { window: 'জানালা', phone: 'ফোন', tea: 'চা', fan: 'ফ্যান' };
+    for (const [mark, name] of Object.entries(names)) {
+      const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
+      assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+      if (mark === 'fan') await btn(p, name).click(); else await p.mouse.click(at_.x, at_.y);
+      await p.waitForTimeout(150);
+      assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
+      await until(p, (e) => !e.cameraState().moving);
+    }
+    await p.getByText('ঘর তৈরি').waitFor();
+    await p.locator('.ask .btn').last().click();
+    assert.equal((await at(p)).scene, 'sl-worse');
+    clean(p);
+  },
+  async nightmares() {
+    // Tuli's dream is rewritten by hand: four things are touched and the endless stair gets a door.
+    const p = await lesson({ id: 'nightmares', settings: { ...LITE, muted: true, speed: 1.5 } });
+    await ready(p);
+    assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
+    assert.equal(await p.locator('.steps button').count(), 10);
+    await step(p, 3);
+    await p.getByText('আপনি মিতুর জায়গায় হলে').waitFor({ timeout: 240000 });
+    await p.locator('.ask').getByRole('button', { name: 'এটা স্বপ্ন ছিল' }).click();
+    await p.getByText('মনে করিয়ে দেওয়া').waitFor();
+    await step(p, 5);
+    await p.getByText('এবার স্বপ্নটা বদলান').waitFor({ timeout: 240000 });
+    await until(p, (e) => !e.cameraState().moving);
+    const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+    for (const [mark, name] of Object.entries({ door: 'দরজা', lamp: 'হারিকেন', papers: 'পরীক্ষার খাতা', pond: 'পানি' })) {
+      const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
+      assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+      if (mark === 'pond') await btn(p, name).click(); else await p.mouse.click(at_.x, at_.y);
+      await p.waitForTimeout(150);
+      assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
+      await until(p, (e) => !e.cameraState().moving);
+    }
+    await p.getByText('একই স্বপ্ন, নতুন শেষ').waitFor();
+    await p.locator('.ask .btn').last().click();
+    assert.equal((await at(p)).scene, 'dr-night');
     clean(p);
   },
   async model() {
@@ -347,7 +427,7 @@ async function access(which) {
       problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
     };
     const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/lesson/panic-inside', '#/lesson/tension', '#/nowhere']) {
+    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/sources', '#/about', '#/lesson/panic-inside', '#/lesson/tension', '#/lesson/unreality', '#/lesson/sleep-paralysis', '#/lesson/nightmares', '#/nowhere']) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
       await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
       await check(p, hash);

@@ -7,7 +7,7 @@ import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { LabelLayer } from './labels';
 import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
 import { FlowPath } from './paths';
-import { Stage } from '../stage/Stage';
+import { LAID, Stage } from '../stage/Stage';
 import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
 import type { AssetId, EngineStats, PartMode, PartSpec, PathSpec, SceneState, Tier, ViewSpec } from './types';
@@ -23,6 +23,8 @@ export interface EngineOptions {
   views: Record<string, ViewSpec>;
   labelText: (id: string) => string;
   onSelect: (id: string | null) => void;
+  /** Something in the place that answers to a touch just now. */
+  onTouch?: (mark: string) => void;
   onProgress?: (fraction: number) => void;
   onContextLost?: () => void;
   /** The drawn heart contracts: seconds a full beat takes, and how far inside the body the picture is, 0..1. */
@@ -59,6 +61,10 @@ export class AnatomyEngine {
   private readonly key = new THREE.DirectionalLight('#fff1dd', 2.1);
   private readonly rim = new THREE.DirectionalLight('#8fc7ff', 1.3);
   private stage: Stage | null = null;
+  /** Someone in bed sinks into the mattress; this lets the anatomy be drawn over the bed once we look inside. */
+  private overBed = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }));
+  /** The anatomy itself. It lies down when the person of the story does. */
+  private readonly body = new THREE.Group();
 
   private state: SceneState | null = null;
   private selected: string | null = null;
@@ -114,7 +120,9 @@ export class AnatomyEngine {
     this.camera.add(key, rim, key.target, rim.target);
     key.target.position.set(0, 0, -1);
     rim.target.position.set(0, 0, -1);
-    this.scene.add(this.camera);
+    this.scene.add(this.camera, this.body, this.overBed);
+    this.overBed.visible = false; this.overBed.frustumCulled = false; this.overBed.renderOrder = -1;
+    this.overBed.onBeforeRender = (r) => r.clearDepth();
 
     this.controls = new OrbitControls(this.camera, o.canvas);
     this.controls.enableDamping = !this.reduced;
@@ -129,7 +137,7 @@ export class AnatomyEngine {
     for (const p of o.paths) {
       const path = new FlowPath(p);
       this.paths.set(p.id, path);
-      this.scene.add(path.group);
+      this.body.add(path.group);
     }
     this.bindInput();
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -201,7 +209,7 @@ export class AnatomyEngine {
     mesh.visible = false;
     mesh.frustumCulled = false;
     mesh.raycast = acceleratedRaycast;
-    this.scene.add(mesh);
+    this.body.add(mesh);
     this.triangles += (geometry.index?.count ?? 0) / 3;
     this.parts.set(spec.id, { spec, mesh, u: uniforms, mode: 'hidden', alpha: 0, ghost: 0, hi: 0 });
     // Authors give a rough spot; the label dot then sits on the nearest real surface point.
@@ -229,6 +237,8 @@ export class AnatomyEngine {
     const place = state.stage?.place ?? '';
     const moved = place !== this.placeId;
     this.placeId = place;
+    if (this.stage?.laid()) this.body.quaternion.copy(LAID); else this.body.quaternion.identity();
+    this.body.updateMatrixWorld();
     if (moved || state.view !== this.viewId) this.setView(state.view, instant || (moved && !!place));
     if (instant) this.settle();
     this.dirty = true;
@@ -343,12 +353,15 @@ export class AnatomyEngine {
       return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, f.distance);
     }
     if (!view) return;
-    this.moveTo(new THREE.Vector3(...view.target), new THREE.Vector3(...view.dir), view.radius, instant);
+    const target = new THREE.Vector3(...view.target).applyQuaternion(this.body.quaternion), dir = new THREE.Vector3(...view.dir).applyQuaternion(this.body.quaternion);
+    // From straight above, the head of a lying person belongs at the top of the picture.
+    if (this.stage?.laid()) dir.z = Math.max(dir.z, 0.12 * Math.abs(dir.y));
+    this.moveTo(target, dir, view.radius, instant);
   }
 
   private frameBounds(id: string) {
     const sphere = this.parts.get(id)?.mesh.geometry.boundingSphere;
-    if (sphere) this.moveTo(sphere.center.clone(), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
+    if (sphere) this.moveTo(sphere.center.clone().applyQuaternion(this.body.quaternion), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
   }
 
   private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean, fov = 30, distance = this.fitDistance(radius, fov)) {
@@ -469,6 +482,7 @@ export class AnatomyEngine {
       this.key.intensity = 2.1 * (1 - 0.78 * away) * air;
       this.rim.intensity = 1.3 * (1 - 0.8 * away) * air;
       this.scene.environmentIntensity = 0.55 * (1 - 0.68 * away) * air;
+      this.overBed.visible = this.stage.laid() && (this.state?.stage?.inside ?? 0) > 0.02;
       active = active || on;
     }
 
@@ -494,7 +508,7 @@ export class AnatomyEngine {
   private draw() {
     this.renderer.render(this.scene, this.camera);
     const size = this.o.canvas;
-    this.labels.layout(this.camera, size.clientWidth, size.clientHeight);
+    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion);
     if (!this.still) this.measure(performance.now());
   }
 
@@ -564,6 +578,12 @@ export class AnatomyEngine {
     return null;
   }
 
+  /** A finger is wide, so the nearest spot within about a thumb's width counts. */
+  private touched(clientX: number, clientY: number): string | null {
+    const r = this.o.canvas.getBoundingClientRect();
+    return this.stage?.touched(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1, this.camera, r.width / r.height, 84 / r.height) ?? null;
+  }
+
   private readonly onDown = (e: PointerEvent) => {
     this.pointers.add(e.pointerId);
     this.down = this.pointers.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId } : null;
@@ -574,7 +594,9 @@ export class AnatomyEngine {
     const d = this.down;
     this.down = null;
     if (e.type !== 'pointerup' || !d || d.id !== e.pointerId || performance.now() - d.t > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 9) return;
-    this.pick(this.hit(e.clientX, e.clientY));
+    const mark = this.touched(e.clientX, e.clientY);
+    if (mark) this.o.onTouch?.(mark);
+    else this.pick(this.hit(e.clientX, e.clientY));
   };
 
   private readonly onKey = (e: KeyboardEvent) => {
@@ -606,12 +628,12 @@ export class AnatomyEngine {
     c.addEventListener('webglcontextlost', this.onLost);
   }
 
-  /** Where a part's label anchor is on screen; used by automated tests to touch real anatomy. */
+  /** Where a part's label anchor, or a spot in the place, is on screen; used by automated tests to touch the real thing. */
   screenPoint(id: string): { x: number; y: number } | null {
-    const part = this.parts.get(id);
-    if (!part) return null;
+    const part = this.parts.get(id), v = part ? new THREE.Vector3(...part.spec.anchors[0]!).applyQuaternion(this.body.quaternion) : this.stage?.spot(id);
+    if (!v) return null;
     const r = this.o.canvas.getBoundingClientRect();
-    const v = new THREE.Vector3(...part.spec.anchors[0]!).project(this.camera);
+    v.project(this.camera);
     return { x: r.left + (v.x * 0.5 + 0.5) * r.width, y: r.top + (-v.y * 0.5 + 0.5) * r.height };
   }
 

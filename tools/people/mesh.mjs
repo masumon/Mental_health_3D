@@ -7,10 +7,10 @@ export const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); retur
 
 const mixW = (a, b, t) => { const m = new Map(); for (const [k, w] of a) m.set(k, w * (1 - t)); for (const [k, w] of b) m.set(k, (m.get(k) ?? 0) + w * t); return m; };
 
-/** v: {p, w: Map(bone,weight), m: {shape: Vector3}, c: [r,g,b]} */
-export const vert = (p, w, m = {}, c = null) => ({ p, w, m, c });
+/** v: {p, w: Map(bone,weight), m: {shape: Vector3}, c: [r,g,b], u: [a,b] place on the part's own picture, 0..1} */
+export const vert = (p, w, m = {}, c = null, u = null) => ({ p, w, m, c, u });
 const mixV = (a, b, t) => vert(a.p.clone().lerp(b.p, t), mixW(a.w, b.w, t),
-  Object.fromEntries([...new Set([...Object.keys(a.m), ...Object.keys(b.m)])].map((k) => [k, (a.m[k] ?? new Vector3()).clone().lerp(b.m[k] ?? new Vector3(), t)])), a.c && b.c ? a.c.map((x, i) => lerp(x, b.c[i], t)) : a.c);
+  Object.fromEntries([...new Set([...Object.keys(a.m), ...Object.keys(b.m)])].map((k) => [k, (a.m[k] ?? new Vector3()).clone().lerp(b.m[k] ?? new Vector3(), t)])), a.c && b.c ? a.c.map((x, i) => lerp(x, b.c[i], t)) : a.c, a.u && b.u ? a.u.map((x, i) => lerp(x, b.u[i], t)) : a.u);
 
 export class Mesh {
   constructor(v = [], f = []) { this.v = v; this.f = f; }
@@ -56,6 +56,13 @@ export class Mesh {
       this.v = this.v.map((v, i) => ({ ...v, p: p[i] }));
     }
     return this;
+  }
+  /** Every triangle becomes four; rounded afterwards with relax. */
+  split() {
+    const v = [...this.v], cut = new Map(), f = [];
+    const mid = (i, j) => { const k = i < j ? `${i},${j}` : `${j},${i}`; if (!cut.has(k)) { cut.set(k, v.length); v.push(mixV(this.v[i], this.v[j], 0.5)); } return cut.get(k); };
+    for (const [a, b, c] of this.f) { const x = mid(a, b), y = mid(b, c), z = mid(c, a); f.push([a, x, z], [x, b, y], [z, y, c], [x, y, z]); }
+    return new Mesh(v, f);
   }
   map(fn) { this.v = this.v.map((v, i) => ({ ...v, ...fn(v, i) })); return this; }
   paint(fn) { return this.map((v) => ({ c: typeof fn === 'function' ? fn(v.p, v) : fn })); }

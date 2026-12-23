@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import type { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Figure } from './Figure';
+import { facePictures, type FacePictures } from './surface';
 import { placeUniforms } from './kit';
 import { PLACES } from './places';
 import type { PlaceId } from './places/ids';
 import type { StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
-import { isStanding, type PoseId } from './poses';
+import { isLying, isStanding, type PoseId } from './poses';
 
 export interface StageDrive { breath: number; beat: number; tremor: number; camera: THREE.PerspectiveCamera; }
 /** Eye point of the anatomy, which never moves. The place is laid around it. */
@@ -17,7 +18,9 @@ export const STAGE_SCALE = 1.066;
 /** Marks that sit on the shell of a room and move with it. */
 const WALLS = new Set(['door', 'window', 'fan']);
 /** Things that show it themselves when they are named: water boils over, a leaf falls. */
-const OWN = new Set(['pot', 'leaf']);
+const OWN = new Set(['pot', 'leaf', 'weight', 'mind', 'body', 'curtain']);
+/** Turns a standing body onto its back, head away from the front. */
+export const LAID = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const damp = THREE.MathUtils.damp;
 
 interface Mark { at: readonly [number, number, number]; sprite: THREE.Sprite; ring: THREE.Mesh | null; now: number; }
@@ -30,6 +33,7 @@ export class Stage {
   private state: StageState | null = null;
   private readonly u = placeUniforms();
   private readonly gltf = new Map<string, Promise<GLTF>>();
+  private pictures: Promise<FacePictures> | null = null;
   private readonly halo = haloTexture();
   private readonly sun = new THREE.DirectionalLight();
   private readonly fill = new THREE.HemisphereLight();
@@ -59,6 +63,7 @@ export class Stage {
 
   /** Fetches the people and builds the rooms a lesson needs. */
   async load(ids: PlaceId[], casting: Partial<Record<PlaceId, Casting>> = {}, onStep?: () => void): Promise<void> {
+    const pictures = await (this.pictures ??= facePictures(this.o.assetBase));
     for (const id of ids) {
       if (this.places.has(id)) continue;
       const place = PLACES[id]({ high: this.o.high, u: this.u });
@@ -67,7 +72,7 @@ export class Stage {
       const people = new Map<string, { figure: Figure; spec: CastMember }>();
       await Promise.all(cast.map(async (c, i) => {
         const g = await this.person(c.who);
-        const figure = new Figure(g, c.look ?? {}, i + 1, this.o.high, c.pose);
+        const figure = new Figure(g, c.look ?? {}, i + 1, this.o.high, c.pose, pictures);
         figure.root.position.set(...c.at);
         figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
         people.set(c.id, { figure, spec: c });
@@ -92,6 +97,7 @@ export class Stage {
       this.group.add(root);
       const b: Built = { id, place, root, people, marks };
       this.align(b);
+      if (b.laid) root.traverse((o) => { if ((o as THREE.Group).isGroup) o.renderOrder = -1; });
       if (this.gone) return;
       this.places.set(id, b);
       if (this.state?.place === id) this.apply(this.state, true);
@@ -106,14 +112,18 @@ export class Stage {
 
   /** Moves the whole place so that the main person's eyes meet the eyes of the anatomy. */
   private align(b: Built) {
-    const hero = b.people.get(b.place.hero)!.figure;
-    hero.setPose(isStanding(b.place.cast.find((c) => c.id === b.place.hero)!.pose) ? 'stand' : 'sit', true);
+    const hero = b.people.get(b.place.hero)!.figure, pose = b.place.cast.find((c) => c.id === b.place.hero)!.pose;
+    b.laid = isLying(pose);
+    hero.setPose(b.laid ? 'asleep' : isStanding(pose) ? 'stand' : 'sit', true);
     hero.straight = 1;
     hero.update(0, { breath: 0, tremor: 0, time: 0, still: true });
-    const eye = hero.eyeAt();
+    const eye = hero.eyeAt().add(hero.root.position);
     hero.straight = 0;
-    b.offset = ANATOMY_EYE.clone().sub(eye.multiplyScalar(STAGE_SCALE));
+    b.offset = (b.laid ? ANATOMY_EYE.clone().applyQuaternion(LAID) : ANATOMY_EYE.clone()).sub(eye.multiplyScalar(STAGE_SCALE));
   }
+
+  /** Whether the main person of this place lies down, so that the anatomy has to lie down too. */
+  laid(place?: PlaceId) { return (place ? this.places.get(place) : this.current)?.laid ?? false; }
 
   get views() {
     return this.current?.place.shots;
@@ -153,12 +163,13 @@ export class Stage {
       p.figure.stareUp = hero ? 0 : state.stare;
       p.figure.glowGoal = state.glow.includes(id) ? 1 : 0;
       p.figure.talk = state.talk === id;
+      p.figure.drainGoal = state.pale;
       if (instant) p.figure.settle();
     }
     if (this.glowKey !== state.glow.join()) { this.glowKey = state.glow.join(); this.glowAt = this.time; }
     this.think(state.thoughts, instant);
     if (instant) {
-      this.u.uDim.value = state.inside; this.u.uMood.value = state.mood; this.stretch = state.stretch;
+      this.u.uDim.value = state.inside; this.u.uMood.value = state.mood; this.u.uPale.value = state.pale; this.stretch = state.stretch;
       for (const [k, m] of next.marks) m.now = state.glow.includes(k) ? 1 : 0;
       for (const t of this.thoughts) t.now = state.thoughts.includes(t.text) ? 1 : 0;
     }
@@ -193,6 +204,7 @@ export class Stage {
     const t = this.time, k = (now: number, want: number, rate: number) => (instant ? want : damp(now, want, rate, dt));
     this.u.uDim.value = k(this.u.uDim.value, s.inside, 2.4);
     this.u.uMood.value = k(this.u.uMood.value, s.mood, 1.4);
+    this.u.uPale.value = k(this.u.uPale.value, s.pale, 1.1);
     this.stretch = k(this.stretch, s.stretch, 0.8);
     const l = b.place.light, open = 1 - this.u.uDim.value * 0.75;
     this.sun.intensity = l.sunPower * open * (1 - 0.45 * this.u.uMood.value);
@@ -208,7 +220,7 @@ export class Stage {
     }
     for (const [name, m] of b.marks) {
       const turn = s.glow.indexOf(name), since = this.time - this.glowAt - turn * GAP;
-      const lit = turn < 0 ? 0 : !s.inTurn || instant || !moving ? 1 : since < 0 ? 0 : since < GAP ? 1 : 0.35;
+      const lit = s.touch.includes(name) ? 1 : turn < 0 ? 0 : !s.inTurn || instant || !moving ? 1 : since < 0 ? 0 : since < GAP ? 1 : 0.35;
       m.now = k(m.now, lit, 4);
       if (b.place.warp && !m.ring && WALLS.has(name)) { const w = b.place.warp(this.stretch); m.sprite.position.set(m.at[0] * w[0], m.at[1] * w[1], m.at[2] * w[2]); }
       const pulse = moving ? 0.86 + 0.14 * Math.sin(t * 2.2) : 1;
@@ -246,6 +258,24 @@ export class Stage {
     return true;
   }
 
+  /** Where a spot is in the world, or null when this place has none of that name. */
+  spot(id: string): THREE.Vector3 | null {
+    const m = this.current?.marks.get(id);
+    return m ? this.group.localToWorld(m.sprite.position.clone()) : null;
+  }
+
+  /** The spot nearest to a touch on the screen, of those that answer to one now. `x` and `y` run from -1 to 1. */
+  touched(x: number, y: number, camera: THREE.Camera, aspect: number, reach: number): string | null {
+    const b = this.current;
+    if (!b) return null;
+    let best: string | null = null, near = reach;
+    for (const id of this.state?.touch ?? []) {
+      const p = this.spot(id)!.project(camera), d = Math.hypot((p.x - x) * aspect, p.y - y);
+      if (p.z < 1 && d < near) { near = d; best = id; }
+    }
+    return best;
+  }
+
   triangles() {
     let n = 0;
     this.current?.root.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (g && o.visible) n += (g.index?.count ?? g.attributes.position?.count ?? 0) / 3; });
@@ -261,11 +291,12 @@ export class Stage {
       m.geometry?.dispose();
       for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
     });
+    void this.pictures?.then((p) => { p.face.dispose(); p.eye.dispose(); }, () => undefined);
     this.halo.dispose();
     this.sun.dispose();
   }
 }
-interface Built { id: PlaceId; place: Place; root: THREE.Group; people: Map<string, { figure: Figure; spec: CastMember }>; marks: Map<string, Mark>; offset?: THREE.Vector3; }
+interface Built { id: PlaceId; place: Place; root: THREE.Group; people: Map<string, { figure: Figure; spec: CastMember }>; marks: Map<string, Mark>; offset?: THREE.Vector3; laid?: boolean; }
 
 function haloTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 128;

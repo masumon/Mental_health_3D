@@ -13,8 +13,12 @@ export interface StageState {
   stretch: number;
   /** 0..1: colour and warmth drain from the room. */
   mood: number;
+  /** 0..1: everything looks pale and far, people included, though the light is the same. */
+  pale: number;
   /** Spots that light up. */
   glow: string[];
+  /** Spots that answer to a touch just now. */
+  touch: string[];
   /** Light them one after another instead of together. */
   inTurn: boolean;
   /** Who is speaking. */
@@ -24,4 +28,4 @@ export interface StageState {
   /** People who are left out of this scene. */
   away: string[];
 }
-export const EMPTY_STAGE: Omit<StageState, 'place'> = { inside: 0, poses: {}, stare: 0, stretch: 0, mood: 0, glow: [], inTurn: false, talk: null, thoughts: [], away: [] };
+export const EMPTY_STAGE: Omit<StageState, 'place'> = { inside: 0, poses: {}, stare: 0, stretch: 0, mood: 0, pale: 0, glow: [], touch: [], inTurn: false, talk: null, thoughts: [], away: [] };

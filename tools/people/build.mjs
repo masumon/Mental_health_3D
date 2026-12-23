@@ -7,7 +7,10 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
-import { Color, Vector3 } from 'three';
+import sharp from 'sharp';
+import { BufferGeometry, Color, BufferAttribute, DoubleSide, Ray, Vector3 } from 'three';
+import { MeshBVH } from 'three-mesh-bvh';
+import { drawEye, drawFace, faceMap } from './face.mjs';
 import { MakeHuman } from './mh.mjs';
 import { Mesh, Near, clamp01, lerp, sheet, smooth, spline, vert } from './mesh.mjs';
 import { PEOPLE } from './people.mjs';
@@ -17,7 +20,7 @@ if (!src) throw new Error('folder of the MakeHuman files needed');
 const out = join(dirname(fileURLToPath(import.meta.url)), '../../public/models/people');
 mkdirSync(out, { recursive: true });
 await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
-const mh = new MakeHuman(src);
+const mh = new MakeHuman(src), map = faceMap(mh);
 const rgb = (hex) => { const c = new Color(hex); return [c.r, c.g, c.b]; };
 const mix3 = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 
@@ -52,7 +55,10 @@ function figure(spec) {
   const mix = {};
   for (const [age, a] of Object.entries(spec.age)) {
     for (const [r, w] of Object.entries(race)) mix[`${r}-${spec.sex}-${age}`] = w * a;
-    for (const [k, w] of Object.entries(spec.build ?? {})) mix[`universal-${spec.sex}-${age}-${k}`] = w * a;
+    // Shares of the body shapes add up to one; what a person leaves open is the middle shape of their sex, which also carries the face.
+    const build = { ...spec.build }, rest = 1 - Object.values(build).reduce((x, w) => x + w, 0);
+    if (rest > 0) build['averagemuscle-averageweight'] = (build['averagemuscle-averageweight'] ?? 0) + rest;
+    for (const [k, w] of Object.entries(build)) mix[`universal-${spec.sex}-${age}-${k}`] = w * a;
   }
   let raw = mh.shape(mix);
   // Joints come from the untouched hands; the curl is only for the visible surface.
@@ -72,7 +78,7 @@ function figure(spec) {
 
   const take = (...names) => {
     const ids = new Map(), v = [], f = [];
-    const id = (i) => { if (!ids.has(i)) { ids.set(i, v.length); v.push(vert(new Vector3(...raw[i]), weights[i], Object.fromEntries(Object.entries(deltas).filter(([, d]) => d.has(i)).map(([k, d]) => [k, new Vector3(...d.get(i))])))); } return ids.get(i); };
+    const id = (i) => { if (!ids.has(i)) { ids.set(i, v.length); v.push(vert(new Vector3(...raw[i]), weights[i], Object.fromEntries(Object.entries(deltas).filter(([, d]) => d.has(i)).map(([k, d]) => [k, new Vector3(...d.get(i))])), null, map.uv[i])); } return ids.get(i); };
     for (const n of names) for (const q of mh.groups.get(n)) { const k = q.map(id); f.push([k[0], k[1], k[2]]); if (k[3] !== undefined) f.push([k[0], k[2], k[3]]); }
     return new Mesh(v, f);
   };
@@ -147,25 +153,45 @@ function figure(spec) {
   return kit;
 }
 
-/** Eyes, brows and lashes. */
+/** Eyes and lashes. Brows and lips are drawn on the face map. */
 function face(kit, spec) {
-  const { J, take, body } = kit, parts = { eye: new Mesh(), hair: new Mesh() };
+  const { J, take } = kit, parts = { eye: new Mesh(), hair: new Mesh() };
   for (const s of SIDES) {
-    const k = s === 'L' ? 'l' : 'r', c = J[`eye${s}`], ball = take(`helper-${k}-eye`);
+    const k = s === 'L' ? 'l' : 'r', c = J[`eye${s}`], ball = take(`helper-${k}-eye`), w = new Map([[`eye${s}`, 1]]), R = 13, N = 22;
     let r = 0; for (const v of ball.v) r = Math.max(r, v.p.distanceTo(c));
-    parts.eye.add(ball.paint(rgb('#e9e2d6')).map(() => ({ w: new Map([[`eye${s}`, 1]]) })));
-    // Iris and pupil: rings that follow the ball.
-    const ring = [[0, '#0d0907'], [0.19, '#0d0907'], [0.2, '#3a2114'], [0.4, '#2c180e'], [0.47, '#1a0e09']];
-    const g = ring.map(([a, col]) => Array.from({ length: 18 }, (_, j) => { const t = (j / 18) * Math.PI * 2; return vert(new Vector3(Math.sin(a) * Math.cos(t), Math.sin(a) * Math.sin(t), Math.cos(a)).multiplyScalar(r * 1.03).add(c), new Map([[`eye${s}`, 1]]), {}, rgb(col)); }));
-    parts.eye.add(sheet(g, true));
-    for (const l of ['1', '2']) parts.hair.add(take(`helper-${k}-eyelashes-${l}`).paint(rgb('#17100d')));
-    // Brow: a tapered strip laid on the forehead.
-    const near = new Near(body, 0.012), q = s === 'L' ? 1 : -1, e = H(kit);
-    const rows = Array.from({ length: 13 }, (_, i) => { const t = i / 12, x = lerp(-0.016, 0.0235, t), y = 0.0205 + 0.0055 * Math.sin(Math.min(1, t * 1.25) * Math.PI * 0.62) - 0.006 * t * t, w = (spec.brow ?? 1) * 0.0031 * (1 - 0.82 * t ** 1.8) * smooth(-0.12, 0.2, t);
-      return [1, 0, -1].map((u) => { const p = new Vector3(c.x + q * x * e, c.y + (y + u * w) * e, c.z + 0.05); for (let n = 0; n < 6; n++) { const h = near.find(p); p.z = lerp(p.z, h.v.p.z + 0.0009, 0.7); } const h = near.find(p); return vert(p, h.v.w, h.v.m, rgb(spec.hairColor ?? '#1c1310')); }); });
-    const strip = sheet(rows); if (s === 'R') strip.flip(); parts.hair.add(strip.flip());
+    // The front of the ball, finest where the iris is; the clear bulge over the iris stands out a little.
+    parts.eye.add(sheet(Array.from({ length: R }, (_, i) => Array.from({ length: N }, (_, j) => {
+      const a = (i / (R - 1)) ** 1.15 * 1.75 + 0.004, t = (j / N) * Math.PI * 2, x = Math.sin(a) * Math.cos(t), y = Math.sin(a) * Math.sin(t), q = Math.min(1, Math.sin(Math.min(a, 1.57)));
+      return vert(new Vector3(x, y, Math.cos(a)).multiplyScalar(r * (1 + 0.035 * smooth(0.62, 0.25, a))).add(c), w, {}, [1, 1, 1], [0.5 + 0.5 * q * Math.cos(t), 0.5 + 0.5 * q * Math.sin(t)]);
+    })), true));
+    for (const l of ['1', '2']) {
+      const m = take(`helper-${k}-eyelashes-${l}`), up = l === '2', d = m.v.map((v) => Math.hypot(v.p.x - c.x, v.p.y - c.y, v.p.z - c.z)), near = Math.min(...d), far = Math.max(...d), x0 = Math.min(...m.v.map((v) => v.p.x)), x1 = Math.max(...m.v.map((v) => v.p.x));
+      const long = (up ? (spec.sex === 'female' ? 0.62 : 0.42) : 0.28);
+      // Lashes are cut out strand by strand on the phone: along the lid, and from root to tip.
+      m.map((v, i) => { const o = clamp01((d[i] - near) / (far - near)); return { p: v.p.clone().sub(c).multiplyScalar(lerp(1, (near + (far - near) * o * long) / d[i], 1)).add(c), u: [(v.p.x - x0) / (x1 - x0), o * 0.49] }; });
+      parts.hair.add(m.paint(rgb(up ? '#0f0a08' : '#2a1c16')));
+    }
   }
   return parts;
+}
+/** How much open sky each vertex sees, so folds, the neck and the roots of the hair lie in soft shadow. */
+function shade(parts) {
+  const list = Object.entries(parts).filter(([n]) => n !== 'wrap' && n !== 'eye'), pos = [], idx = [];
+  for (const [n, { mesh }] of list) { const o = pos.length / 3; for (const v of mesh.v) pos.push(v.p.x, v.p.y, v.p.z); for (const t of mesh.f) if (n !== 'hair' || t.every((i) => (mesh.v[i].u?.[1] ?? 1) > 0.5)) idx.push(...t.map((i) => i + o)); }
+  const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); g.setIndex(idx);
+  const bvh = new MeshBVH(g), RAYS = 40, ray = new Ray(), up = new Vector3(0, 0, 1), q = new Vector3();
+  const dirs = Array.from({ length: RAYS }, (_, i) => { const u = (i + 0.5) / RAYS, a = i * 2.399963; return new Vector3(Math.sqrt(u) * Math.cos(a), Math.sqrt(u) * Math.sin(a), Math.sqrt(1 - u)); });
+  const open = (p, n) => {
+    let s = 0; const t = Math.abs(n.z) > 0.9 ? q.set(1, 0, 0) : q.copy(up), a = t.clone().cross(n).normalize(), b = n.clone().cross(a);
+    for (const d of dirs) { ray.origin.copy(p).addScaledVector(n, 0.0025); ray.direction.set(0, 0, 0).addScaledVector(a, d.x).addScaledVector(b, d.y).addScaledVector(n, d.z); const h = bvh.raycastFirst(ray, DoubleSide); s += h && h.distance < 0.14 ? h.distance / 0.14 : 1; }
+    return s / RAYS;
+  };
+  for (const [part, { mesh }] of list) {
+    const n = mesh.normals(), nb = mesh.neighbours(); let a = mesh.v.map((v, i) => (part === 'skin' ? open(v.p, n[i]) : Math.max(open(v.p, n[i]), open(v.p, n[i].clone().negate()))));
+    a = a.map((x, i) => { let s = x * 2, c = 2; for (const j of nb[i]) { s += a[j]; c++; } return s / c; });
+    const low = part === 'skin' ? [0.36, 0.2, 0.15] : [0.42, 0.4, 0.42];
+    mesh.map((v, i) => { const k = clamp01(a[i] * 1.12); return { c: v.c.map((x, j) => x * lerp(low[j], 1, k)) }; });
+  }
 }
 const H = (kit) => kit.H / 1.6;
 
@@ -180,8 +206,12 @@ function simplify(m, ratio, lock) {
 
 async function write(name, spec) {
   const kit = figure(spec), { J } = kit;
-  const f = face(kit, spec);
-  const parts = spec.dress({ ...kit, Mesh, Near, rgb, mix3, smooth, lerp, clamp01, sheet, spline, vert, Vector3 }, f);
+  const f = face(kit, spec), k = { ...kit, Mesh, Near, rgb, mix3, smooth, lerp, clamp01, sheet, spline, vert, Vector3 };
+  const parts = spec.dress(k, f);
+  // The scalp darkens towards the hair, and what lies well under the hair is left out.
+  const onHead = (v) => (v.w.get('head') ?? 0) + (v.w.get('neck') ?? 0) > 0.6, root = (p, v) => (onHead(v) && k.scalp ? k.scalp(p) : -1);
+  parts.skin.mesh = parts.skin.mesh.drop((p, v) => root(p, v) > 0.022 && !k.byEar(p)).map((v) => ({ c: mix3(v.c, k.scalpTone, 0.88 * smooth(-0.009, 0.007, root(v.p, v))) }));
+  shade(parts);
   const doc = new Document(), buf = doc.createBuffer(), skin = doc.createSkin(), scene = doc.createScene();
   const nodes = new Map();
   for (const [n, parent] of BONES) {
@@ -204,9 +234,10 @@ async function write(name, spec) {
       .setAttribute('POSITION', acc('VEC3', Float32Array, m.v.flatMap((v) => v.p.toArray())))
       .setAttribute('NORMAL', acc('VEC3', Float32Array, n.flatMap((x) => x.toArray())))
       .setAttribute('COLOR_0', acc('VEC3', Float32Array, m.v.flatMap((v) => v.c)))
+      .setAttribute('TEXCOORD_0', acc('VEC2', Float32Array, m.v.flatMap((v) => (v.u ?? [0, 1]).map(clamp01))))
       .setAttribute('JOINTS_0', acc('VEC4', Uint8Array, four(0)))
       .setAttribute('WEIGHTS_0', acc('VEC4', Float32Array, four(1)))
-      .setMaterial(doc.createMaterial(part).setDoubleSided(!!given.both));
+      .setMaterial(doc.createMaterial(part).setDoubleSided(!!given.both).setExtras(part === 'skin' ? { brow: rgb(spec.hairColor), thick: spec.brow ?? 1, age: spec.age.old ?? 0, lip: spec.sex === 'female' ? 0.9 : 0.3 } : {}));
     const shapes = Object.keys(FACE).filter((k) => m.v.some((v) => v.m[k]));
     const mesh = doc.createMesh(part).addPrimitive(prim);
     if (shapes.length && spec.face !== false) {
@@ -221,10 +252,16 @@ async function write(name, spec) {
     tris += m.f.length; report[part] = m.f.length;
   }
   const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
-  await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14, quantizeNormal: 8, quantizeColor: 8, quantizeWeight: 8 }));
+  await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14, quantizeNormal: 8, quantizeColor: 8, quantizeTexcoord: 14, quantizeWeight: 8 }));
   const bin = await io.writeBinary(doc);
   const { writeFileSync } = await import('node:fs');
   writeFileSync(join(out, `${name}.glb`), bin);
   console.log(name, `${(bin.length / 1024).toFixed(0)} KB`, tris, 'tris', JSON.stringify(report), 'height', kit.H.toFixed(2));
+}
+// The two pictures all people share: a face in four grey sheets, and an eye.
+if (!only.length || only.includes('maps')) {
+  const S = 768, sheets = await Promise.all(drawFace(S).sheets.map((s) => sharp(Buffer.from(s)).grayscale().png().toBuffer()));
+  await sharp({ create: { width: S * 2, height: S * 2, channels: 3, background: '#000' } }).composite(sheets.map((input, i) => ({ input, left: (i % 2) * S, top: (i >> 1) * S }))).webp({ quality: 78, effort: 6 }).toFile(join(out, 'face.webp'));
+  await sharp(Buffer.from(drawEye(512))).resize(256).webp({ quality: 88, effort: 6 }).toFile(join(out, 'eye.webp'));
 }
 for (const [name, spec] of Object.entries(PEOPLE)) if (!only.length || only.includes(name)) await write(name, spec);

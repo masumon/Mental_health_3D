@@ -67,12 +67,13 @@ export const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(
 export const smooth = (a: number, b: number, x: number) => (a < b ? THREE.MathUtils.smoothstep(x, a, b) : 1 - THREE.MathUtils.smoothstep(x, b, a));
 
 /** Uniforms every surface of a place shares. */
-export interface PlaceUniforms { uDim: { value: number }; uMood: { value: number }; uGrey: { value: THREE.Color } }
-export const placeUniforms = (): PlaceUniforms => ({ uDim: { value: 0 }, uMood: { value: 0 }, uGrey: { value: new THREE.Color('#27404f') } });
-/** `uMood` drains colour and light while fear is high; `uDim` puts the place away when the lesson goes inside. */
+export interface PlaceUniforms { uDim: { value: number }; uMood: { value: number }; uPale: { value: number }; uGrey: { value: THREE.Color } }
+export const placeUniforms = (): PlaceUniforms => ({ uDim: { value: 0 }, uMood: { value: 0 }, uPale: { value: 0 }, uGrey: { value: new THREE.Color('#27404f') } });
+/** `uMood` drains colour and light while fear is high; `uPale` washes colour out and leaves the light, as when nothing feels real; `uDim` puts the place away when the lesson goes inside. */
 export const PLACE_TONE = /* glsl */ `
   { float g = dot(gl_FragColor.rgb, vec3(.3,.59,.11));
     gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(g), uGrey, .35) * .62, uMood * .8);
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.62,.645,.66) * (.30 + .86 * g), uPale * .9);
     gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrey * (.55 + .7 * g), uDim); }`;
 
 export function placeMaterial(u: PlaceUniforms, opt: THREE.MeshStandardMaterialParameters & { grain?: number } = {}) {
@@ -82,7 +83,7 @@ export function placeMaterial(u: PlaceUniforms, opt: THREE.MeshStandardMaterialP
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position;');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nuniform float uDim, uMood; uniform vec3 uGrey; varying vec3 vAt;
+      .replace('#include <common>', `#include <common>\nuniform float uDim, uMood, uPale; uniform vec3 uGrey; varying vec3 vAt;
         float h31(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
         float n31(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
           return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }`)

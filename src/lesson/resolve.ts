@@ -13,7 +13,10 @@ export function withCue(state: ResolvedState, cue: Cue | undefined): ResolvedSta
   if (!cue) return { ...state, overlay: null };
   const { parts, loop, overlay, stage, ...rest } = cue;
   const out: ResolvedState = { ...state, ...rest, parts: { ...state.parts, ...parts }, loop: loop ?? state.loop, overlay: overlay ?? null };
-  if (state.stage && stage) out.stage = { ...state.stage, inTurn: false, ...stage, poses: { ...state.stage.poses, ...stage.poses } };
+  if (state.stage && stage) {
+    const from = stage.place && stage.place !== state.stage.place ? { ...EMPTY_STAGE, stretch: state.stage.stretch, mood: state.stage.mood } : state.stage;
+    out.stage = { ...from, inTurn: false, ...stage, place: stage.place ?? state.stage.place, poses: { ...from.poses, ...stage.poses } };
+  }
   return out;
 }
 
@@ -33,7 +36,10 @@ export function resolveState(scene: LessonScene, segment: number): ResolvedState
 /** The picture while the learner is asked something. */
 export function askState(scene: LessonScene, picked: Cue | undefined): ResolvedState {
   let out = resolveState(scene, scene.segments.length - 1);
-  if (scene.interaction?.cue) out = withCue(out, scene.interaction.cue);
+  const ask = scene.interaction;
+  if (ask?.cue) out = withCue(out, ask.cue);
+  // Everything that can be touched waits, lit, with what the touches will bring back still missing.
+  if (ask?.type === 'touch' && !picked) out = withCue(out, { stage: { ...ask.from, touch: ask.spots.map((s) => s.mark), glow: [] } });
   if (picked) out = withCue(out, picked);
   if (out.stage) out.stage = { ...out.stage, talk: null };
   return out;

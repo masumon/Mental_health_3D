@@ -15,6 +15,8 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 | `lesson` | play, pause, seek, speed, resume, quiz and end |
 | `story` | Rakib's story from content note to end |
 | `tension` | Rahima's story: every scene drawn, all three choices |
+| `unreality` | Nabila's story: things in the picture are touched and colour returns |
+| `sleep` | Sohel's story: what a wife says at the bedside, and a day room that is turned into night by touch |
 | `model` | labels, cutaway and layers, touching a part, focus |
 | `body` | "Where does it hurt?" |
 | `voice` | recorded file first, then phone voice, then timed words |

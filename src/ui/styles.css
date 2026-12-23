@@ -214,6 +214,11 @@ html[data-place='world'] { background: var(--bg); }
 .over .ask > p { font: 600 1.24rem/1.5 var(--head); }
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.4rem, 1fr)); gap: 8px; width: 100%; }
 .picks button { min-height: 58px; padding: 8px 12px; border-radius: 18px; background: rgb(240 244 234 / 0.14); line-height: 1.35; display: flex; gap: 8px; align-items: center; justify-content: center; transition: background 0.3s, box-shadow 0.3s; }
+/* The things to touch are in the picture; their names stay small so that it can be seen. */
+.picks[data-kind='touch'] { display: flex; flex-wrap: wrap; justify-content: center; }
+.picks[data-kind='touch'] button { min-height: 44px; padding: 4px 16px; border-radius: 22px; }
+.ask:has([data-kind='touch']) { min-height: 0; gap: 8px; }
+.ask:has([data-kind='touch']) > p { font-size: 1.1rem; }
 .picks [data-lit='true'] { background: rgb(240 207 150 / 0.34); }
 .picks [aria-pressed='true'] { box-shadow: inset 0 0 0 2px #cfe6da; background: rgb(207 230 218 / 0.24); }
 .picks [data-fits='false'] { box-shadow: inset 0 0 0 2px #f4c9b6; background: rgb(244 201 182 / 0.2); }

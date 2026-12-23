@@ -19,16 +19,25 @@ export interface Pose {
   worry: number; ease: number; mouth: number;
   /** 0..1: feet and arms swing as in an easy walk. */
   walk: number;
+  /** 1 lies on the back with the head away from the front; the rest of the pose stays as if standing. */
+  lie: number;
+  /** Degrees turned onto the left side while lying. */
+  roll: number;
 }
 
 const sit: Pose = {
   hip: [0, 0.47, 0], lean: 1, turn: 0, tilt: 0, nod: 4, look: 0, headTilt: 0, eyes: [0, -4], shoulders: 0,
   handL: [0.095, 0.605, 0.235], handR: [-0.1, 0.595, 0.225], palmL: [-0.1, -1, -0.15], palmR: [0.1, -1, -0.15], aimL: [-0.8, -0.22, 0.55], aimR: [0.75, -0.2, 0.62], elbowL: [1, -0.5, -0.8], elbowR: [-1, -0.5, -0.8],
-  footL: [0.1, 0, 0.42], footR: [-0.1, 0, 0.4], curlL: 0.45, curlR: 0.4, worry: 0, ease: 0.35, mouth: 0, walk: 0,
+  footL: [0.1, 0, 0.42], footR: [-0.1, 0, 0.4], curlL: 0.45, curlR: 0.4, worry: 0, ease: 0.35, mouth: 0, walk: 0, lie: 0, roll: 0,
 };
 const stand: Pose = {
   ...sit, hip: [0, 0.83, 0], nod: 2, handL: [0.27, 0.73, 0.06], handR: [-0.27, 0.73, 0.06], palmL: [-1, 0, 0], palmR: [1, 0, 0], aimL: [0, -1, 0.15], aimR: [0, -1, 0.15], elbowL: [0.6, 0, -1], elbowR: [-0.6, 0, -1],
   footL: [0.09, 0, 0.03], footR: [-0.09, 0, -0.02], curlL: 0.35, curlR: 0.35,
+};
+/** On the back in bed, arms beside the body, head on a pillow. */
+const lie: Pose = {
+  ...stand, lie: 1, nod: 10, handL: [0.27, 0.77, 0.0], handR: [-0.27, 0.76, 0.0], palmL: [-0.3, 0, -1], palmR: [0.3, 0, -1], aimL: [0.1, -1, 0.05], aimR: [-0.1, -1, 0.05], elbowL: [1, 0, -0.35], elbowR: [-1, 0, -0.35],
+  footL: [0.11, 0, 0.0], footR: [-0.12, 0, 0.0], curlL: 0.4, curlR: 0.35, ease: 0,
 };
 const of = (base: Pose, p: Partial<Pose>): Pose => ({ ...base, ...p });
 
@@ -91,13 +100,27 @@ export const POSES = {
   cramp: of(sit, { lean: 14, nod: 14, eyes: [0, -13], shoulders: 0.02, worry: 0.95, ease: 0, mouth: 0.2, handR: [-0.06, 0.69, 0.235], palmR: [0.2, 0, -1], aimR: [1, 0.05, 0.15], elbowR: [-1, -0.5, 0], curlR: 0.25, handL: [0.07, 0.64, 0.235], palmL: [-0.2, 0, -1], aimL: [-1, 0.1, 0.12], elbowL: [1, -0.5, 0], curlL: 0.25 }),
   /** Wide awake at night, looking at nothing. */
   awake: of(sit, { lean: 4, nod: 1, look: 12, eyes: [5, 3], shoulders: 0.016, worry: 0.6, ease: 0, handL: [0.05, 0.63, 0.27], handR: [-0.05, 0.64, 0.275], palmL: [-1, -0.4, 0], palmR: [1, -0.4, 0], aimL: [-0.7, -0.05, 0.7], aimR: [0.7, -0.05, 0.7], curlL: 0.6, curlR: 0.6 }),
+  /** Looking at one's own hand as if it were someone else's. */
+  strange: of(sit, { lean: 6, nod: 15, look: -3, headTilt: 3, eyes: [-3, -8], shoulders: 0.012, worry: 0.6, ease: 0, mouth: 0.2, handR: [-0.055, 0.87, 0.33], palmR: [0.12, 0.25, -1], aimR: [0.1, 1, 0.12], elbowR: [-0.8, -1, 0], curlR: 0.18, handL: [0.12, 0.6, 0.25] }),
+  /** Awake but not quite here: the eyes rest on nothing. */
+  absent: of(sit, { lean: 2, nod: 3, look: -7, eyes: [-2, 1], worry: 0.2, ease: 0, mouth: 0.15, handL: [0.11, 0.6, 0.25], handR: [-0.11, 0.6, 0.24], aimL: [-0.3, -0.2, 1], aimR: [0.3, -0.2, 1], curlL: 0.3, curlR: 0.3 }),
+  /** Both hands around something cold, held at the chest. */
+  hold: of(sit, { lean: 4, nod: 14, eyes: [0, -10], worry: 0.15, ease: 0.3, handL: [0.05, 0.745, 0.285], palmL: [-1, 0, -0.25], aimL: [-0.45, 0.1, 1], elbowL: [1, -0.9, -0.1], curlL: 0.45, handR: [-0.05, 0.745, 0.285], palmR: [1, 0, -0.25], aimR: [0.45, 0.1, 1], elbowR: [-1, -0.9, -0.1], curlR: 0.45 }),
   /** Standing people: wondering at someone, and a night guard with his torch. */
   wonder: of(stand, { nod: 7, headTilt: 7, look: 5, worry: 0.4, ease: 0, eyes: [2, -5], handR: [-0.05, 0.93, 0.2], palmR: [0.1, 0.2, -1], aimR: [0.95, 0.2, 0.1], elbowR: [-1, -0.6, 0], curlR: 0.4 }),
   standing: of(stand, { nod: 5, look: -4, worry: 0.3, ease: 0.05, handL: [0.05, 0.8, 0.19], handR: [-0.05, 0.79, 0.2], palmL: [-0.6, 0, -0.7], palmR: [0.6, 0, -0.7], aimL: [-0.7, -0.6, 0.3], aimR: [0.7, -0.6, 0.3], curlL: 0.55, curlR: 0.55 }),
   guard: of(stand, { nod: -1, look: 16, eyes: [9, 2], shoulders: 0.022, worry: 0.65, ease: 0, handR: [-0.2, 0.98, 0.36], palmR: [0.8, -0.5, 0], aimR: [0.05, 0, 1], elbowR: [-0.9, -1, 0], curlR: 0.95, handL: [0.27, 1.02, 0.24], palmL: [-1, 0, 0], aimL: [-0.1, 0.1, 1], elbowL: [0.8, -1, 0], curlL: 0.95 }),
   whistle: of(stand, { nod: -4, look: 24, eyes: [10, 4], shoulders: 0.03, worry: 0.8, ease: 0, mouth: 0.4, handR: [-0.035, 1.325, 0.2], palmR: [0.35, 0.1, -0.9], aimR: [0.85, 0.5, 0.05], elbowR: [-1, -0.9, 0.2], curlR: 0.8, handL: [0.27, 1.02, 0.24], palmL: [-1, 0, 0], aimL: [-0.1, 0.1, 1], elbowL: [0.8, -1, 0], curlL: 0.95 }),
+  /** Small before something that goes on for ever; and the same person when it has let go. */
+  lost: of(stand, { nod: -9, look: 4, eyes: [2, 6], shoulders: 0.03, worry: 0.85, ease: 0, mouth: 0.3, handL: [0.04, 0.93, 0.2], handR: [-0.04, 0.92, 0.21], palmL: [-0.7, 0, -0.7], palmR: [0.7, 0, -0.7], aimL: [-0.7, 0.4, 0.2], aimR: [0.7, 0.4, 0.2], elbowL: [1, -0.6, 0], elbowR: [-1, -0.6, 0], curlL: 0.6, curlR: 0.6 }),
+  free: of(stand, { nod: -4, look: 5, eyes: [2, 3], shoulders: 0, worry: 0, ease: 0.7, handL: [0.25, 0.74, 0.05], handR: [-0.25, 0.74, 0.04] }),
   /** An easy morning walk. */
   stroll: of(stand, { nod: 1, look: 3, ease: 0.45, walk: 1, handL: [0.24, 0.75, 0.05], handR: [-0.24, 0.75, 0.05] }),
+  /** In bed: asleep on the back, awake but unable to move, asleep on one side, and stretched out at ease. */
+  asleep: of(lie, { eyes: [0, -28], ease: 0.35, headTilt: 5, handR: [-0.07, 0.95, 0.205], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
+  frozen: of(lie, { eyes: [0, -1], worry: 0.8, ease: 0, mouth: 0.25, nod: 8, handL: [0.29, 0.76, 0.0], handR: [-0.29, 0.75, 0.0] }),
+  side: of(lie, { roll: 72, eyes: [0, -28], ease: 0.5, nod: 14, handL: [0.15, 1.3, 0.2], palmL: [-0.9, 0.1, -0.3], aimL: [-0.15, 1, -0.1], elbowL: [0.3, -1, 0.5], handR: [0.13, 1.1, 0.2], palmR: [0.9, 0, -0.3], aimR: [0.5, 0.7, 0.15], elbowR: [-0.2, -1, 0.35], curlR: 0.5, footL: [0.05, 0.03, -0.1], footR: [-0.06, 0.06, -0.05] }),
+  rested: of(lie, { eyes: [0, -28], ease: 0.7, handL: [0.07, 0.93, 0.21], palmL: [-0.1, -0.1, -1], aimL: [-0.95, 0.1, -0.02], elbowL: [1, -0.3, -0.35], handR: [-0.08, 1.0, 0.215], palmR: [0.1, -0.1, -1], aimR: [0.95, 0.1, -0.02], elbowR: [-1, -0.3, -0.35] }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];
@@ -106,4 +129,5 @@ export type Held = 'phone' | 'pen' | 'torch';
 export const HOLDS: Partial<Record<PoseId, Held>> = { phone: 'phone', call: 'phone', write: 'pen', listen: 'pen', guard: 'torch' };
 /** Poses in which a cloth lies on the head, for people who carry one. */
 export const WRAPPED = new Set<PoseId>(['press', 'neck', 'cramp']);
+export const isLying = (id: PoseId) => (POSES[id] as Pose).lie > 0.5;
 export const isStanding = (id: PoseId) => (POSES[id] as Pose).hip[1] > 0.6;

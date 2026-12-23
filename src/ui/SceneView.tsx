@@ -19,6 +19,7 @@ interface Props {
   /** Still image to use when 3D is unavailable. */
   still: string;
   onSelect: (id: string | null) => void;
+  onTouch?: (mark: string) => void;
   onLayers?: () => void;
   /** Places the story visits, first one first, and who plays which part there. */
   places?: PlaceId[];
@@ -66,6 +67,7 @@ export function SceneView(p: Props) {
           canvas: canvas.current, labelRoot: labels.current, assetBase: import.meta.env.BASE_URL, tier, reducedMotion: reduced,
           parts: PARTS, paths: PATHS, views: VIEWS, labelText: partName,
           onSelect: (id) => latest.current.onSelect(id),
+          onTouch: (mark) => latest.current.onTouch?.(mark),
           onProgress: (f) => live && setProgress(f),
           onContextLost: () => live && setLost(true),
           onBeat: (s, inside) => { if (latest.current.beats && latest.current.motion) heartBeat(s, inside); },

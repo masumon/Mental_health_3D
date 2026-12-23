@@ -1,0 +1,2147 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "nightmares",
+ "version": "0.1.0",
+ "title": "স্বপ্ন ও দুঃস্বপ্ন",
+ "subtitle": "তুলির শেষ না হওয়া সিঁড়ি",
+ "audience": "যাঁর দুঃস্বপ্নে ঘুম ভাঙে, আর যিনি তাঁর পাশে ঘুমান",
+ "ages": [
+  "teen",
+  "adult"
+ ],
+ "contentNote": "শুরুতে একটা দুঃস্বপ্নের দৃশ্য আছে। কেউ আঘাত পায় না। ভয় লাগলে থামুন। তুলি বানানো চরিত্র।",
+ "objectives": [
+  "দুঃস্বপ্নে ভেতরে কী হয়",
+  "রাতে ঘুম ভাঙলে কী করবেন, দিনে কী করবেন",
+  "কখন ডাক্তার দেখাবেন"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি স্বপ্নের মানে বলে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "dr-onset",
+   "title": "সিঁড়ি শেষ হয় না",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "shopno",
+     "away": [
+      "near"
+     ],
+     "stretch": 0.35,
+     "mood": 0.1,
+     "poses": {
+      "hero": "lost"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-onset-1",
+     "text": "পরীক্ষার দিন। তুলি ক্লাসে যাবে।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-onset-2",
+     "text": "সিঁড়ি শেষ হয় না।",
+     "start": 3.6,
+     "end": 6.6,
+     "evidence": [],
+     "cue": {
+      "view": "up",
+      "ease": 5,
+      "stage": {
+       "stretch": 1,
+       "mood": 0.25
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-onset-3",
+     "text": "দেরি হয়ে গেল। দরজা কোথায়?",
+     "start": 6.6,
+     "end": 9.9,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "mood": 0.35,
+       "thoughts": [
+        "দেরি হয়ে গেল",
+        "দরজা কোথায়?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "dr-onset-4",
+     "text": "দরজাটা গলে যাচ্ছে।",
+     "start": 9.9,
+     "end": 12.9,
+     "evidence": [],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-onset-5",
+     "text": "পরীক্ষার খাতা পানিতে ভাসছে।",
+     "start": 12.9,
+     "end": 16.2,
+     "evidence": [],
+     "cue": {
+      "view": "paper"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 16.2
+  },
+  {
+   "id": "dr-wake",
+   "title": "রাত তিনটা",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khat",
+     "away": [
+      "near"
+     ],
+     "mood": 0.35,
+     "poses": {
+      "hero": "frozen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-wake-1",
+     "text": "ধড়ফড় করে ঘুম ভাঙল।",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "nhs-nightmares",
+      "cleveland-nightmare"
+     ],
+     "cue": {
+      "ease": 1.5
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-wake-2",
+     "text": "বুক জোরে কাঁপছে। শ্বাস দ্রুত। শরীর ঘামে ভেজা।",
+     "start": 3,
+     "end": 7.8,
+     "evidence": [
+      "cleveland-nightmare"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "near"
+       ],
+       "mood": 0.2,
+       "poses": {
+        "hero": "frozen"
+       }
+      },
+      "highlight": [
+       "heart-ventricles",
+       "airways"
+      ],
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-wake-3",
+     "text": "এটার মানে কী? খারাপ কিছু হবে?",
+     "start": 7.8,
+     "end": 11.2,
+     "evidence": [],
+     "cue": {
+      "view": "cheek",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "near"
+       ],
+       "mood": 0.2,
+       "poses": {
+        "hero": "frozen"
+       },
+       "thoughts": [
+        "খারাপ কিছু হবে?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "dr-wake-4",
+     "text": "এ ঘরে কোনো সিঁড়ি নেই। তুলি নিজের বিছানায়।",
+     "start": 11.2,
+     "end": 15.8,
+     "evidence": [
+      "nhsinform-grounding"
+     ],
+     "cue": {
+      "view": "wide",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "ease": 6,
+      "stage": {
+       "away": [
+        "near"
+       ],
+       "mood": 0.1,
+       "poses": {
+        "hero": "frozen"
+       },
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "একই স্বপ্ন বারবার আসে",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "away": [
+         "near"
+        ],
+        "mood": 0.2,
+        "poses": {
+         "hero": "frozen"
+        }
+       }
+      },
+      "reply": "অনেকেরই আসে। দিনের বেলা এর শেষটা বদলানো যায়, সামনেই দেখবেন।",
+      "evidence": [
+       "cleveland-nightmare",
+       "aasm-nightmare-2018"
+      ]
+     },
+     {
+      "text": "আবার ঘুমাতে ভয় লাগে",
+      "cue": {
+       "view": "cheek",
+       "stage": {
+        "away": [
+         "near"
+        ],
+        "mood": 0.2,
+        "poses": {
+         "hero": "frozen"
+        }
+       }
+      },
+      "reply": "ভয়টা সত্যি। আগে আলো জ্বালান, একটু বসুন।",
+      "evidence": [
+       "nhs-nightmares",
+       "nhsinform-grounding"
+      ]
+     },
+     {
+      "text": "সারা দিন মন ভার থাকে",
+      "cue": {
+       "view": "window",
+       "stage": {
+        "away": [
+         "near"
+        ],
+        "mood": 0.2,
+        "poses": {
+         "hero": "frozen"
+        }
+       }
+      },
+      "reply": "ঘন ঘন এমন হলে একা টানবেন না। ডাক্তারকে বলার মতোই কথা এটা।",
+      "evidence": [
+       "nhs-nightmares",
+       "cleveland-nightmare"
+      ]
+     },
+     {
+      "text": "আমার হয় না",
+      "cue": {
+       "view": "top",
+       "stage": {
+        "away": [
+         "near"
+        ],
+        "poses": {
+         "hero": "asleep"
+        },
+        "mood": 0
+       }
+      },
+      "reply": "তাহলে মিতুর জায়গা থেকে দেখুন। সে পাশেই ঘুমায়।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     }
+    ]
+   },
+   "duration": 15.8
+  },
+  {
+   "id": "dr-brain",
+   "title": "স্বপ্নের সময় মাথার ভেতর",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "top",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 60,
+     "breathRate": 11,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khat",
+     "away": [
+      "near"
+     ],
+     "poses": {
+      "hero": "asleep"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-brain-1",
+     "text": "ঘুমের একটা অংশে স্পষ্ট স্বপ্ন বেশি আসে।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [
+      "sharon-2024"
+     ],
+     "audio": null
+    },
+    {
+     "id": "dr-brain-2",
+     "text": "তখন চোখ নড়ে। হাত-পা প্রায় স্থির থাকে।",
+     "start": 4.3,
+     "end": 8.6,
+     "evidence": [
+      "sharon-2024",
+      "cleveland-rbd"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "near"
+       ],
+       "poses": {
+        "hero": "asleep"
+       }
+      },
+      "highlight": [
+       "brainstem"
+      ],
+      "labels": [
+       "brainstem"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-brain-3",
+     "text": "ছবি দেখার আর অনুভূতির জায়গাগুলো তখন খুব সচল।",
+     "start": 8.6,
+     "end": 13.4,
+     "evidence": [
+      "sharon-2024"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "cut": 0.6,
+      "highlight": [
+       "occipital",
+       "amygdala"
+      ],
+      "labels": [
+       "occipital",
+       "amygdala"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-brain-4",
+     "text": "হিসাব মেলানোর জায়গাটা তখন কম সচল।",
+     "start": 13.4,
+     "end": 17.2,
+     "evidence": [
+      "sharon-2024"
+     ],
+     "cue": {
+      "view": "head",
+      "cut": 0,
+      "highlight": [
+       "prefrontal"
+      ],
+      "labels": [
+       "prefrontal"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-brain-5",
+     "text": "তাই সিঁড়ি না ফুরালেও স্বপ্নে অবাক লাগে না। সবই সত্যি মনে হয়।",
+     "start": 17.2,
+     "end": 23.4,
+     "evidence": [
+      "sharon-2024"
+     ],
+     "cue": {
+      "view": "up",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "near"
+       ],
+       "stretch": 1,
+       "mood": 0.2,
+       "poses": {
+        "hero": "lost"
+       },
+       "place": "shopno"
+      },
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "note": "কেন আমরা স্বপ্ন দেখি, তা এখনো পুরো জানা নেই।",
+   "duration": 23.4
+  },
+  {
+   "id": "dr-outside",
+   "title": "মিতু যা দেখল",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "top",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khat",
+     "away": [
+      "near"
+     ],
+     "poses": {
+      "hero": "asleep"
+     },
+     "mood": 0.15
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-outside-1",
+     "text": "মিতুর ঘুম ভাঙে। পাশে তুলির শ্বাস দ্রুত, কপালে ঘাম।",
+     "start": 0,
+     "end": 5.2,
+     "evidence": [
+      "cleveland-nightmare"
+     ],
+     "audio": null
+    },
+    {
+     "id": "dr-outside-2",
+     "text": "ভেতরে শেষ না হওয়া সিঁড়ি। বাইরে ছোট্ট একটা ঘর।",
+     "start": 5.2,
+     "end": 10.1,
+     "evidence": [],
+     "cue": {
+      "view": "cheek"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-outside-3",
+     "text": "আমি আছি। পানি খাবি?",
+     "start": 10.1,
+     "end": 13.1,
+     "evidence": [],
+     "cue": {
+      "view": "near",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "away": [
+        "sister"
+       ],
+       "mood": 0,
+       "glow": [
+        "lamp"
+       ],
+       "poses": {
+        "hero": "rested",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "dr-outside-4",
+     "text": "আলো, পানি, চেনা গলা। তুলির শ্বাস ধীরে নামে।",
+     "start": 13.1,
+     "end": 17.7,
+     "evidence": [
+      "nhsinform-grounding",
+      "mindwell-helper"
+     ],
+     "cue": {
+      "view": "pair",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি মিতুর জায়গায় হলে কী বলতেন?",
+    "options": [
+     {
+      "text": "এটা স্বপ্ন ছিল। তুই ঘরেই আছিস।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "away": [
+         "sister"
+        ],
+        "mood": 0,
+        "glow": [
+         "lamp"
+        ],
+        "poses": {
+         "hero": "rested",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "সে এখন কোথায় আছে, সেটা মনে করিয়ে দেওয়া। এতে ভয় নামে।",
+      "evidence": [
+       "nhsinform-grounding",
+       "mindwell-helper"
+      ]
+     },
+     {
+      "text": "এত বড় মেয়ে, স্বপ্নে ভয় পায়!",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "away": [
+         "sister"
+        ],
+        "mood": 0.3,
+        "glow": [
+         "lamp"
+        ],
+        "poses": {
+         "hero": "frozen",
+         "near": "sit"
+        }
+       }
+      },
+      "reply": "লজ্জা পেলে সে আর বলবে না। দুঃস্বপ্ন বড়দেরও হয়।",
+      "evidence": [
+       "nhs-nightmares",
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "বলতে চাইলে শুনব। না চাইলেও বসছি।",
+      "fits": true,
+      "cue": {
+       "view": "near",
+       "stage": {
+        "away": [
+         "sister"
+        ],
+        "mood": 0,
+        "glow": [
+         "lamp"
+        ],
+        "poses": {
+         "hero": "rested",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "জোর নেই, তাড়া নেই। পাশে থাকাটাই বড়।",
+      "evidence": [
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "এমন স্বপ্ন মানেই বিপদ!",
+      "fits": false,
+      "cue": {
+       "view": "cheek",
+       "stage": {
+        "away": [
+         "sister"
+        ],
+        "mood": 0.35,
+        "glow": [
+         "lamp"
+        ],
+        "poses": {
+         "hero": "frozen",
+         "near": "sit"
+        }
+       }
+      },
+      "reply": "এতে ভয় আরও বাড়ে। এখন দরকার আলো আর একটু সময়।",
+      "evidence": [
+       "mindwell-helper"
+      ]
+     }
+    ]
+   },
+   "duration": 17.7
+  },
+  {
+   "id": "dr-belief",
+   "title": "বলতে নেই?",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khata",
+     "poses": {
+      "hero": "tired",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-belief-1",
+     "text": "স্বপ্নের কথা কাউকে বলতে নেই।",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "dr-belief-2",
+     "text": "অনেক ঘরেই এ কথা চলে। বলবে কি না, সেটা তুলির ইচ্ছা।",
+     "start": 3.3,
+     "end": 8.5,
+     "evidence": [],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-belief-3",
+     "text": "কেন স্বপ্ন দেখি, বিজ্ঞানও পুরো জানে না।",
+     "start": 8.5,
+     "end": 12.8,
+     "evidence": [
+      "sharon-2024"
+     ],
+     "cue": {
+      "view": "window"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-belief-4",
+     "text": "তবে চাপে থাকলে দুঃস্বপ্ন বাড়তে পারে। সামনে তুলির পরীক্ষা।",
+     "start": 12.8,
+     "end": 18.6,
+     "evidence": [
+      "nhs-nightmares"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tired"
+       },
+       "thoughts": [
+        "পরীক্ষা"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-belief-5",
+     "text": "মন চাইলে বলুন, এমন কাউকে যে হাসবে না।",
+     "start": 18.6,
+     "end": 22.7,
+     "evidence": [
+      "nhs-helping-others"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "by"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       },
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 22.7
+  },
+  {
+   "id": "dr-rewrite",
+   "title": "শেষটা বদলানো",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "desk",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khata",
+     "away": [
+      "by"
+     ],
+     "poses": {
+      "hero": "write",
+      "near": "toRight"
+     },
+     "stretch": 0
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-rewrite-1",
+     "text": "একই স্বপ্ন বারবার এলে দিনের আলোয় একটা কাজ করা যায়।",
+     "start": 0,
+     "end": 5.3,
+     "evidence": [
+      "aasm-nightmare-2018",
+      "aasm-irt-children"
+     ],
+     "audio": null
+    },
+    {
+     "id": "dr-rewrite-2",
+     "text": "স্বপ্নটা আঁকুন বা লিখুন। তারপর শেষটা বদলে দিন।",
+     "start": 5.3,
+     "end": 10.1,
+     "evidence": [
+      "aasm-nightmare-2018",
+      "cleveland-nightmare"
+     ],
+     "cue": {
+      "view": "page",
+      "stage": {
+       "poses": {
+        "hero": "sit",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-rewrite-3",
+     "text": "সিঁড়ির মাথায় একটা দরজা দিই।",
+     "start": 10.1,
+     "end": 13.5,
+     "evidence": [],
+     "cue": {
+      "view": "page",
+      "ease": 6,
+      "stage": {
+       "stretch": 1
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "dr-rewrite-4",
+     "text": "নতুন শেষটা রোজ দিনের বেলা একটু ভাবুন।",
+     "start": 13.5,
+     "end": 17.6,
+     "evidence": [
+      "cleveland-nightmare",
+      "aasm-nightmare-2018"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "by"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "এবার স্বপ্নটা বদলান। চারটা জিনিস ছুঁয়ে দিন।",
+    "note": "পদ্ধতিটা বেশি পরীক্ষা করা হয়েছে বড়দের ওপর। কোনো ভয়ংকর ঘটনার স্বপ্ন হলে একা নয়, বিশেষজ্ঞের সঙ্গে করুন।",
+    "done": "একই স্বপ্ন, নতুন শেষ।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "place": "shopno",
+      "away": [
+       "near"
+      ],
+      "poses": {
+       "hero": "free"
+      }
+     }
+    },
+    "from": {
+     "stretch": 1,
+     "mood": 0.35
+    },
+    "spots": [
+     {
+      "mark": "door",
+      "name": "দরজা",
+      "reply": "সিঁড়ি ছোট হলো। দরজার ওপাশে সকাল।",
+      "evidence": [
+       "cleveland-nightmare"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "lamp",
+      "name": "হারিকেন",
+      "reply": "হারিকেন জ্বলল। এখন পথ দেখা যায়।",
+      "evidence": [
+       "cleveland-nightmare"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "papers",
+      "name": "পরীক্ষার খাতা",
+      "reply": "খাতাগুলো কাগজের নৌকা হয়ে গেল।",
+      "evidence": [
+       "cleveland-nightmare"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "pond",
+      "name": "পানি",
+      "reply": "কালো পানিতে শাপলা ফুটল।",
+      "evidence": [
+       "cleveland-nightmare"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 17.6
+  },
+  {
+   "id": "dr-night",
+   "title": "রাতে আবার ভাঙলে",
+   "beat": "prepare",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "lamp",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khat",
+     "away": [
+      "near"
+     ],
+     "glow": [
+      "lamp"
+     ],
+     "poses": {
+      "hero": "rested"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-night-1",
+     "text": "আগে আলো জ্বালান।",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "nhsinform-grounding"
+     ],
+     "audio": null
+    },
+    {
+     "id": "dr-night-2",
+     "text": "নিজেকে বলুন, এটা স্বপ্ন ছিল। আমি আমার ঘরে।",
+     "start": 3,
+     "end": 7.5,
+     "evidence": [
+      "nhsinform-grounding"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-night-3",
+     "text": "আস্তে শ্বাস নিন। আরও আস্তে ছাড়ুন।",
+     "start": 7.5,
+     "end": 11.3,
+     "evidence": [
+      "nhs-breathing"
+     ],
+     "cue": {
+      "view": "breathing",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "near"
+       ],
+       "glow": [
+        "lamp"
+       ],
+       "poses": {
+        "hero": "rested"
+       }
+      },
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 7,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 5,
+      "highlight": [
+       "diaphragm"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-night-4",
+     "text": "রোজ একই সময়ে শোয়া, আর তার আগে একটু শান্ত সময়। এতেও লাভ হয়।",
+     "start": 11.3,
+     "end": 17.5,
+     "evidence": [
+      "nhs-nightmares",
+      "nhs-insomnia"
+     ],
+     "cue": {
+      "view": "window",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "near"
+       ],
+       "glow": [
+        "lamp"
+       ],
+       "poses": {
+        "hero": "rested"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 17.5
+  },
+  {
+   "id": "dr-worse",
+   "title": "যা করলে বাড়ে",
+   "beat": "urge",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "khat",
+     "away": [
+      "near"
+     ],
+     "mood": 0.2,
+     "poses": {
+      "hero": "frozen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-worse-1",
+     "text": "আজ আর ঘুমাবই না।",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "thoughts": [
+        "ঘুমাবই না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "dr-worse-2",
+     "text": "রাত জাগলে ভয় কমে না। শুধু পরের দিনটা ভারী হয়।",
+     "start": 3,
+     "end": 7.9,
+     "evidence": [
+      "nhs-insomnia"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "place": "khata",
+       "away": [
+        "near",
+        "by"
+       ],
+       "mood": 0.1,
+       "poses": {
+        "hero": "doze"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-worse-3",
+     "text": "শোয়ার আগে ফোন, চা আর সিগারেট বাদ।",
+     "start": 7.9,
+     "end": 11.7,
+     "evidence": [
+      "nhs-insomnia"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "by"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       },
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-worse-4",
+     "text": "স্বপ্ন দেখে পড়া, বিয়ে বা টাকার বড় সিদ্ধান্ত নেবেন না।",
+     "start": 11.7,
+     "end": 17.4,
+     "evidence": [],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "away": [],
+       "poses": {
+        "hero": "sit",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 17.4
+  },
+  {
+   "id": "dr-help",
+   "title": "ডাক্তারের ঘরে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-help-1",
+     "text": "দুঃস্বপ্ন নিয়মিত এলে, আর ঘুম বা দিন নষ্ট করলে ডাক্তার দেখান।",
+     "start": 0,
+     "end": 6.1,
+     "evidence": [
+      "nhs-nightmares",
+      "cleveland-nightmare"
+     ],
+     "audio": null
+    },
+    {
+     "id": "dr-help-2",
+     "text": "কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।",
+     "start": 6.1,
+     "end": 11.8,
+     "evidence": [
+      "nhs-nightmares"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "dr-help-3",
+     "text": "পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।",
+     "start": 11.8,
+     "end": 17.1,
+     "evidence": [
+      "nhs-nightmares",
+      "cleveland-nightmare"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-help-4",
+     "text": "কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।",
+     "start": 17.1,
+     "end": 22.4,
+     "evidence": [
+      "nhs-nightmares",
+      "aasm-nightmare-2018"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-help-5",
+     "text": "নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।",
+     "start": 22.4,
+     "end": 26.5,
+     "evidence": [
+      "nhs-antidepressant-stop"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "dr-help-6",
+     "text": "ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।",
+     "start": 26.5,
+     "end": 32.1,
+     "evidence": [
+      "cleveland-rbd"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 32.1
+  },
+  {
+   "id": "dr-close",
+   "title": "সিঁড়ির মাথায় সকাল",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "shopno",
+     "away": [
+      "near"
+     ],
+     "stretch": 0.3,
+     "mood": 0.1,
+     "poses": {
+      "hero": "lost"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "dr-close-1",
+     "text": "আবার সেই সিঁড়ি।",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "dr-close-2",
+     "text": "এবার মাথায় একটা দরজা আছে।",
+     "start": 3,
+     "end": 6.2,
+     "evidence": [
+      "cleveland-nightmare"
+     ],
+     "cue": {
+      "view": "door",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 6,
+      "stage": {
+       "stretch": 0,
+       "mood": 0,
+       "glow": [
+        "lamp"
+       ],
+       "poses": {
+        "hero": "free"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-close-3",
+     "text": "চল, একসঙ্গে উঠি।",
+     "start": 6.2,
+     "end": 9.2,
+     "evidence": [],
+     "cue": {
+      "view": "back",
+      "stage": {
+       "away": []
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "dr-close-4",
+     "text": "দুঃস্বপ্ন আবার আসতে পারে। এবার তুলি জানে কী করতে হয়।",
+     "start": 9.2,
+     "end": 14.6,
+     "evidence": [
+      "nhs-nightmares",
+      "aasm-nightmare-2018"
+     ],
+     "cue": {
+      "view": "touch"
+     },
+     "audio": null
+    },
+    {
+     "id": "dr-close-5",
+     "text": "দুই বোন ঘুমায়। আলোটা হাতের কাছেই।",
+     "start": 14.6,
+     "end": 18.4,
+     "evidence": [],
+     "cue": {
+      "view": "top",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "near"
+       ],
+       "poses": {
+        "hero": "asleep"
+       },
+       "place": "khat",
+       "stretch": 0,
+       "glow": []
+      },
+      "physiology": {
+       "heartRate": 60,
+       "breathRate": 11,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 18.4
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "tuli",
+   "near": "mitu"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "দুঃস্বপ্ন",
+   "en": "Nightmare",
+   "meaning": "এমন ভয়ের স্বপ্ন, যাতে ঘুম ভেঙে যায় আর স্বপ্নটা মনে থাকে।",
+   "evidence": [
+    "nhs-nightmares"
+   ]
+  },
+  {
+   "term": "স্বপ্নের শেষ বদলানো",
+   "en": "Imagery rehearsal therapy",
+   "meaning": "জেগে থাকা অবস্থায় দুঃস্বপ্নের নতুন একটা শেষ বানিয়ে রোজ একটু ভাবা।",
+   "evidence": [
+    "aasm-nightmare-2018",
+    "cleveland-nightmare"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "একই দুঃস্বপ্ন বারবার এলে কোনটা চেষ্টা করা যায়?",
+   "options": [
+    "সারা রাত জেগে থাকা",
+    "দিনে স্বপ্নের শেষটা বদলে ভাবা",
+    "কাউকে কিছু না বলা"
+   ],
+   "answer": 1,
+   "explain": "দিনের আলোয় নতুন শেষ ভাবলে অনেকের দুঃস্বপ্ন কমে।",
+   "scene": "dr-rewrite",
+   "evidence": [
+    "aasm-nightmare-2018",
+    "cleveland-nightmare"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "কোনটা হলে ডাক্তার দেখাবেন?",
+   "options": [
+    "একবার খারাপ স্বপ্ন দেখেছি",
+    "ভয়ের কোনো ঘটনার পর বারবার দুঃস্বপ্ন",
+    "স্বপ্ন মনে থাকে না"
+   ],
+   "answer": 1,
+   "explain": "ভয়ের ঘটনার পর বারবার দুঃস্বপ্ন এলে তার আলাদা চিকিৎসা আছে।",
+   "scene": "dr-help",
+   "evidence": [
+    "nhs-nightmares"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "ভয়টা সত্যি, সিঁড়িটা নয়।",
+   "still": "dr-onset-2"
+  },
+  {
+   "text": "আগে আলো, তারপর ধীর শ্বাস।",
+   "still": "dr-outside-4"
+  },
+  {
+   "text": "দিনের বেলা শেষটা বদলান।",
+   "still": "dr-rewrite-3"
+  },
+  {
+   "text": "নিয়মিত হলে ডাক্তার দেখান।",
+   "still": "dr-help-2"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "দুঃস্বপ্নের দৃশ্যে কেউ আঘাত পায় না, পড়ে যায় না, কেউ তাড়াও করে না।",
+  "স্বপ্নের মানে বলা হয়নি, \"বলতে নেই\" কথাটাকেও ছোট করা হয়নি।",
+  "শেষ বদলানোর পদ্ধতির বেশির ভাগ প্রমাণ বড়দের। ট্রমার দুঃস্বপ্নে একা না করার কথা অনুশীলনের পাশেই লেখা আছে। বিশেষজ্ঞ এই দুটো জায়গা আগে দেখবেন।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 198.8
+}

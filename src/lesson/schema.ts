@@ -13,9 +13,12 @@ const parts = z.record(z.string(), z.enum(['solid', 'ghost', 'hidden']));
 const level = z.number().min(0).max(1);
 /** People in a place. What is left out keeps its value from the sentence before. */
 const stageCue = z.strictObject({
-  inside: level.optional(), stare: level.optional(), stretch: level.optional(), mood: level.optional(),
+  /** Another place in the middle of a scene, as in waking from a dream. Nobody and nothing of the old place comes along. */
+  place: z.enum(PLACE_IDS).optional(),
+  inside: level.optional(), stare: level.optional(), stretch: level.optional(), mood: level.optional(), pale: level.optional(),
   poses: z.record(z.string(), z.enum(POSE_IDS as [PoseId, ...PoseId[]])).optional(),
   glow: z.array(z.string()).optional(),
+  touch: z.array(z.string()).optional(),
   /** The lights come one after another, the way a person names things. */
   inTurn: z.boolean().optional(),
   /** A few words each; this is the only writing inside the scene. */
@@ -61,6 +64,15 @@ const interaction = z.discriminatedUnion('type', [
   z.strictObject({ ...shown, type: z.literal('say'), prompt: z.string(), options: z.array(pick.required({ fits: true })).min(2) }),
   /** The learner's own taps bring the drawn heartbeat down, one step a tap. */
   z.strictObject({ ...shown, type: z.literal('settle'), prompt: z.string(), done: z.string(), note: z.string(), rates: z.array(z.number().min(40).max(160)).min(3) }),
+  /**
+   * Things in the scene itself are touched, in any order, and each touch brings something back:
+   * the levels in `from` fall to nothing in equal shares.
+   */
+  z.strictObject({
+    ...shown, type: z.literal('touch'), prompt: z.string(), done: z.string(), note: z.string(),
+    from: z.strictObject({ pale: level.optional(), mood: level.optional(), stretch: level.optional() }),
+    spots: z.array(z.strictObject({ mark: z.string(), name: z.string(), reply: z.string(), evidence: z.array(z.string()).min(1), ...shown })).min(2).max(6),
+  }),
 ]);
 /** The parts of an experience told from inside. Any topic can use them, in any order. */
 const beat = z.enum(['onset', 'body', 'help', 'thoughts', 'urge', 'clear-thinking', 'hope', 'steps', 'companion', 'aftermath', 'belief', 'prepare']);
