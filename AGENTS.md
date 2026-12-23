@@ -195,5 +195,6 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 | where new code goes | [architecture](docs/architecture.md#where-new-things-go) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
 | work only a PC or phone can do | [pc-and-phone-work](docs/pc-and-phone-work.md) |
+| making the human-sounding voice free on the PC, and what must be settled before it goes into the app | [voice-making](docs/voice-making.md) |
 | tests | [testing](docs/testing.md) |
 | **what nobody has run or looked at yet** | [not-tested](docs/not-tested.md) |

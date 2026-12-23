@@ -57,6 +57,7 @@ Then tell the coding agent:
 ## Not heard
 
 - [ ] The voice, its pace, and words said wrongly
+- [ ] `tools/voice` over the app's own lines, on Windows, and `pack` into the app; the character voices were chosen by measures, not by ear
 - [ ] Every sound and the music
 
 ## Not measured
