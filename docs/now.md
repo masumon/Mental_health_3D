@@ -28,6 +28,7 @@ Write your row **before** you start, commit and push it at once, so nobody else 
 | Cloud agent (faces) | Job ৪, faces, for **Rakib only**, seen in `panic-inside`; the two known faults of `Figure.ts` from ১খ (agreed: this file is held here, not in the row of the children) | `tools/people/build.mjs`, `src/stage/Figure.ts`, `public/models/people/rakib.glb` | 2026-12-24 05:35 | `feature/work` |
 | Cloud agent 2 | Job ১খ, what is left: proof of the found list, who stands where in each story, the unread places, `styles.css`, content lists, story tests, `tools/review`, `tools/docs`, `tools/assets` | `src/stage/places/*`, `src/ui/styles.css`, `src/ui/{Listen,TopicsPage}.tsx`, `tools/review/`, `tools/stills.mjs`, `tests/unit/` | 2026-12-24 05:35 | `feature/work` |
 | Cloud test agent | Items 1 and 5 of "Next": every browser suite after a change, and the full redraw of the stills | `public/fallback/`; results in `docs/pc-report.md`; no source files | 2026-12-24 05:28 | `feature/work` |
+| Cloud agent (body) | Job ৫, the human body: [body guide §১৫](body-guide.md) items 4 to 10, in order | `src/body/`, `src/engine/{forms,material,paths,lens,labels,types}.ts`, `src/content/{anatomy,body-scenes,scenes,inside,evidence}.json`, `src/content/{index,inside}.ts`, `src/ui/{BodyPage,InsidePage,InsideList}.tsx`, `src/ui/{useInside,frames}.ts`, `tools/content/body.mjs`, `tools/assets/`, `public/models/{body,brain}*.glb` | 2026-12-24 05:50 | `feature/work` |
 
 Rules when several work at once:
 
