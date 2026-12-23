@@ -19,3 +19,25 @@ export const leave = (view, stage = {}, { age = 'adult', body = 'rest', ...more 
   physiology: forAge(scenes, scenes.bodies[body], age), ...more, stage: { inside: 0, ...stage },
 });
 export const MOMENTS = Object.keys(scenes.moments);
+
+const inside = read('inside');
+const steps = (list, what) => (id, { only, age, stage, ...more } = {}) => {
+  const x = inside[list].find((s) => s.id === id);
+  if (!x) throw new Error(`Unknown ${what}: ${id}`);
+  const chosen = x.steps.filter((s) => !only || only.includes(s.kind));
+  if (!chosen.length) throw new Error(`${what} ${id} has none of the steps ${only}`);
+  return chosen.map((s) => ({ text: s.text, ev: [...s.evidence], cue: moment(s.moment, { age: age ?? x.age, stage, ...more }) }));
+};
+/**
+ * One feeling, step by step, ready to stand among a story's segments: `...sign('dizzy', { only: ['messenger', 'organ', 'feel'] })`.
+ * Steps: off brain messenger organ feel shows passes now. A story that uses a sign with `check` says when to see a doctor as well: `doctorOf('dizzy')`.
+ */
+export const sign = steps('signs', 'sign');
+/** One way through the body, the same way: `...journey('craving', { age: 'teen' })`. Steps can also be body and time. */
+export const journey = steps('journeys', 'journey');
+/** What a doctor has to look at first, and the signs that cannot wait, with their sources. */
+export const doctorOf = (id) => {
+  const d = inside.signs.find((s) => s.id === id)?.doctor;
+  if (!d) throw new Error(`Unknown sign: ${id}`);
+  return { first: d.first, alarms: d.alarms.map((a) => inside.alarms[a].text), ev: [...new Set([...d.evidence, ...d.alarms.flatMap((a) => inside.alarms[a].evidence)])] };
+};

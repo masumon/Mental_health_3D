@@ -7,12 +7,15 @@ The credits people see are in the app under "পরিচিতি" and in [NOTI
 | Brain, heart, lungs, skeleton, skin | `public/models/brain*.glb`, `body*.glb` | BodyParts3D 4.0 | CC BY 4.0 | yes, with credit | in use |
 | Twenty-nine people | `public/models/people/*.glb` | MakeHuman base mesh, clothes, hair | CC0 1.0 | yes | in use |
 | One still for every spoken line | `public/fallback/*.webp` | rendered from the two above | CC BY 4.0 applies to anatomy | yes, with credit | in use |
+| Lungs, bowel, striatum, arm bones (simplified) | `src/engine/forms.ts` | this project | owner's | yes | in use until real ones are put in, see the [body guide](body-guide.md) |
 | Places, water, boat, plants | code | this project | owner's | yes | in use |
 | River, rain, birds, night, music, heartbeat | code | this project | owner's | yes | in use |
 | Fonts | npm packages | Noto Sans Bengali, Baloo Da 2 | OFL 1.1 | yes | in use |
 | Libraries | npm packages | React, Three.js, three-mesh-bvh, Zod | MIT | yes | in use |
 
 Which BodyParts3D pieces make each part, and triangle counts: `tools/assets/build-report.json`.
+
+Better free anatomy models, with licences read at their own pages, are in the [body guide](body-guide.md), §১৪. None has been downloaded.
 
 **Code licence: not chosen.** Until the owner chooses one, all rights are reserved even though the repository can be read by anyone.
 
@@ -27,6 +30,7 @@ Status **BLOCKED** for a recorded voice: none may be bundled until its licence, 
 | Google Cloud Text-to-Speech | believed to be Indian Bengali, to confirm | service terms | Chirp 3 HD $30 per million characters, first million each month free (price page read 2026-12-22) | not possible at zero cost with certainty; needs an account |
 | Azure Speech, Bengali (Bangladesh) | Bangladesh | service terms | 500,000 characters a month free; paid price was not shown on the page | needs an account and the owner's approval |
 | Hosted voice services with natural Bangladeshi voices | Bangladesh | need the company's written approval for an app that teenagers may use | free plans do not allow use in an app | **not used**; no file of theirs belongs in this repository |
+| Libra-TTS (`Ekam/Libra-TTS`), voices Nina and Omar | the owner, from Bangladesh, says both are right | code and model Apache 2.0; **whose voices they are, and that they agreed, is stated nowhere** | free, runs on the owner's PC | the owner's choice on 2026-12-23; **not bundled** until the voices' origin is in writing. How to make them, and the risk: [voice-making.md](voice-making.md) |
 | A volunteer woman and man | Bangladesh | signed consent form | free | the zero-cost path to a real human voice |
 | A Bangladeshi voice artist | Bangladesh | written consent and full rights needed | depends on the artist | most natural; also gives real emotion |
 

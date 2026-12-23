@@ -196,11 +196,71 @@
       "still": "vo-outside-1",
       "evidence": ["nhs-psychosis", "nimh-psychosis"]
     },
+    "epilepsy": {
+      "sees": ["হঠাৎ পড়ে গিয়ে শরীর ঝাঁকি খায়", "কয়েক সেকেন্ড শূন্যে তাকিয়ে থাকে, ডাকলে সাড়া নেই"],
+      "taken": "জিনের আছর বা অমনোযোগ নয়",
+      "still": "ep-fall-2",
+      "evidence": ["who-epilepsy", "nidirect-epilepsy"]
+    },
+    "hurt-at-home": {
+      "sees": ["ফোন এলেই চমকে ওঠে", "আড্ডায় আর আসে না"],
+      "taken": "হাসির কথা নয়",
+      "still": "hm-mock-5",
+      "evidence": ["govuk-abuse", "mayo-men-abuse"]
+    },
+    "grief": {
+      "sees": ["চলে যাওয়া মানুষটার জন্যও কাপ সাজায়", "হঠাৎ হাসে, তারপর চুপ হয়ে যায়"],
+      "taken": "দুর্বলতা নয়",
+      "still": "gr-onset-3",
+      "evidence": ["nhs-grief", "sueryder-guilt"]
+    },
+    "adhd": {
+      "sees": ["পড়তে বসে জানালায় তাকিয়ে থাকে", "জিনিস হারায়, কাজ মাঝপথে রেখে ওঠে"],
+      "taken": "আলসেমি নয়",
+      "still": "ad-blame-2",
+      "evidence": ["nhs-adhd-young", "cdc-adhd-class"]
+    },
+    "food-and-body": {
+      "sees": ["সবার সঙ্গে খেতে বসতে চায় না", "শরীর নিয়ে কথা উঠলে চুপ হয়ে যায়"],
+      "taken": "জেদ বা শখ নয়",
+      "still": "fb-outside-2",
+      "evidence": ["nhs-eating", "nhs-eating-parents"]
+    },
     "child-away": {
       "sees": ["হঠাৎ চুপ হয়ে যায়, ঠিকমতো খায় না", "বারবার পেট বা মাথা ব্যথা বলে"],
       "taken": "বাহানা বা অকৃতজ্ঞতা নয়",
       "still": "cw-outside-3",
       "evidence": ["aboutkidshealth-homesick", "rch-anxiety"]
+    },
+    "attraction": {
+      "sees": ["আড্ডায় বসেও ফোনের দিকে তাকিয়ে থাকে", "টুং শব্দে চমকে ওঠে, তারপর চুপ"],
+      "taken": "শুধু ঢং বা প্রেমের নেশা নয়",
+      "still": "tn-seen-2",
+      "evidence": ["berridge-robinson-2016", "nhs-helping-others"]
+    },
+    "phobia": {
+      "sees": ["লিফট, কুকুর বা সুচ দেখলে জমে যায়", "ঘুরপথে যায়, কারণ বলে না"],
+      "taken": "ঢং বা জেদ নয়",
+      "still": "ph-mock-2",
+      "evidence": ["nhs-phobias", "mind-phobia-friends"]
+    },
+    "all-eyes": {
+      "sees": ["সবার সামনে চুপ হয়ে যায়", "দাওয়াত বা ক্লাস এড়িয়ে চলে"],
+      "taken": "অহংকার নয়",
+      "still": "ae-outside-2",
+      "evidence": ["nhs-social-anxiety"]
+    },
+    "online-threat": {
+      "sees": ["ফোন বাজলেই চমকে ওঠে", "হঠাৎ চুপ, খায় না, ঘুমায় না"],
+      "taken": "শুধু ফোনের নেশা নয়",
+      "still": "ot-outside-1",
+      "evidence": ["unicef-sextortion", "rahman-2023"]
+    },
+    "slow-learning": {
+      "sees": ["একই জিনিস বারবার শিখেও আটকে যায়", "বয়স বাড়ছে, কথা এক-দুই শব্দে থেমে আছে"],
+      "taken": "অলসতা বা মায়ের দোষ নয়",
+      "still": "lt-marks-3",
+      "evidence": ["rcpsych-slow-learning", "evelina-speech"]
     },
     "two-homes": {
       "sees": ["চুপ হয়ে গেছে, ঠিকমতো খায় না, ঘুমায় না", "সন্তানকে দিয়ে দুই ঘরে কথা পাঠায়"],

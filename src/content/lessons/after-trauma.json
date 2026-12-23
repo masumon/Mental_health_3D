@@ -902,6 +902,330 @@
    "duration": 27.6
   },
   {
+   "id": "at-road",
+   "title": "ঘুরপথ",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ghur",
+     "poses": {
+      "hero": "stand",
+      "ma": "stand"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "at-road-1",
+     "text": "সন্ধ্যা। হাসান বাড়ি ফিরছে, ঘুরপথে।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "at-road-2",
+     "text": "সোজা রাস্তাটা ছোট। এই পথটা অনেক লম্বা।",
+     "start": 4.3,
+     "end": 8.9,
+     "evidence": [],
+     "cue": {
+      "view": "ways",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "both"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "at-road-3",
+     "text": "দূরে একটা হর্ন। একটা আলো সরে গেল।",
+     "start": 8.9,
+     "end": 13,
+     "evidence": [],
+     "cue": {
+      "view": "road",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "glow": [
+        "light",
+        "horn"
+       ],
+       "poses": {
+        "hero": "jolt"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "at-road-4",
+     "text": "শরীরটা আবার সেইখানে।",
+     "start": 13,
+     "end": 16,
+     "evidence": [
+      "nhs-ptsd",
+      "brewin-2018"
+     ],
+     "cue": {
+      "view": "hero",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "ease": 5,
+      "stage": {
+       "pale": 0.8,
+       "stretch": 0.5,
+       "glow": [],
+       "poses": {
+        "hero": "rooted"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "at-road-5",
+     "text": "ওই রাস্তায় আর পারি না।",
+     "start": 16,
+     "end": 19.2,
+     "evidence": [
+      "nhs-ptsd"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "ওই পথে না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "at-road-6",
+     "text": "মনে করিয়ে দেয় এমন জায়গা এড়িয়ে চলা এরই একটা লক্ষণ।",
+     "start": 19.2,
+     "end": 25.2,
+     "evidence": [
+      "nhs-ptsd",
+      "nhs111w-ptsd"
+     ],
+     "cue": {
+      "view": "ways",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "pale": 0.3,
+       "stretch": 0,
+       "thoughts": [],
+       "glow": [
+        "both"
+       ],
+       "poses": {
+        "hero": "stand"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "at-road-7",
+     "text": "রোজ এত দেরি! আড্ডা ছাড়া আর কী?",
+     "start": 25.2,
+     "end": 29.1,
+     "evidence": [],
+     "cue": {
+      "view": "home",
+      "stage": {
+       "pale": 0,
+       "glow": [],
+       "poses": {
+        "ma": "wonder"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "ma",
+     "audio": null
+    },
+    {
+     "id": "at-road-8",
+     "text": "ঢাকার এক হাসপাতালে দুর্ঘটনায় আহত প্রতি দশজনে প্রায় চারজনের এমন লক্ষণ মিলেছে।",
+     "start": 29.1,
+     "end": 37.3,
+     "evidence": [
+      "jbcps-rta-2022"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "glow": [
+        "light"
+       ],
+       "poses": {
+        "hero": "heed"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "at-road-9",
+     "text": "দুর্ঘটনায় মাথায় জোরে লাগলে আগে হাসপাতাল। দেরি নয়, ৯৯৯।",
+     "start": 37.3,
+     "end": 43.6,
+     "evidence": [
+      "nhs-head-injury",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "road",
+      "overlay": "emergency",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "হাসপাতালের সংখ্যাটা ২০২ জন ভর্তি রোগীর প্রশ্নপত্রের বাছাই, রোগনির্ণয় নয়। সব আহত মানুষের কথা এতে বলা যায় না।",
+   "interaction": {
+    "type": "say",
+    "prompt": "মা দরজায় কী বললে ভালো হয়?",
+    "options": [
+     {
+      "text": "এত দেরি! কোথায় ছিলি?",
+      "fits": false,
+      "cue": {
+       "view": "home",
+       "stage": {
+        "glow": [],
+        "poses": {
+         "ma": "wonder"
+        }
+       }
+      },
+      "reply": "রাগ শুনে আসল কথাটা আর বলা হয় না।",
+      "evidence": [
+       "mind-ptsd-friends"
+      ]
+     },
+     {
+      "text": "পথে কষ্ট হয়, বাবা?",
+      "fits": true,
+      "cue": {
+       "view": "home",
+       "stage": {
+        "glow": [
+         "both"
+        ],
+        "poses": {
+         "ma": "heed"
+        }
+       }
+      },
+      "reply": "দোষ নেই, চাপও নেই। বলার একটা জায়গা হলো।",
+      "evidence": [
+       "mind-ptsd-friends"
+      ]
+     },
+     {
+      "text": "কাল ওই রাস্তা দিয়েই আসবি!",
+      "fits": false,
+      "cue": {
+       "view": "hero",
+       "stage": {
+        "pale": 0.8,
+        "stretch": 0.5,
+        "glow": [],
+        "poses": {
+         "hero": "rooted"
+        }
+       }
+      },
+      "reply": "জোর করলে ভয় বাড়তে পারে। ফেরাটা ধীরে, চিকিৎসকের সঙ্গে ঠিক করে।",
+      "evidence": [
+       "mind-ptsd-friends",
+       "nhs111w-ptsd"
+      ]
+     }
+    ]
+   },
+   "duration": 43.6
+  },
+  {
    "id": "at-outside",
    "title": "রাশেদ যা দেখে",
    "beat": "companion",
@@ -1763,10 +2087,25 @@
      "audio": null
     },
     {
+     "id": "at-help-2b",
+     "text": "এড়িয়ে চলা কাজে একটু একটু করে ফেরাও চিকিৎসার অংশ হতে পারে। যেমন, রাস্তায় চলা।",
+     "start": 13.2,
+     "end": 21.5,
+     "evidence": [
+      "nhs111w-ptsd"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
      "id": "at-help-3",
      "text": "ঘটনা অনেক বছর আগের হলেও চিকিৎসায় উপকার হতে পারে।",
-     "start": 13.2,
-     "end": 18.8,
+     "start": 21.5,
+     "end": 27.1,
      "evidence": [
       "nhs111w-ptsd"
      ],
@@ -1778,8 +2117,8 @@
     {
      "id": "at-help-3b",
      "text": "ছোটরা খেলার মধ্যে ঘটনাটা ফিরিয়ে আনতে পারে। বিছানা ভেজাতে পারে, একা ঘুমাতে চায় না।",
-     "start": 18.8,
-     "end": 27.4,
+     "start": 27.1,
+     "end": 35.7,
      "evidence": [
       "nhs-ptsd-children"
      ],
@@ -1791,8 +2130,8 @@
     {
      "id": "at-help-4",
      "text": "মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।",
-     "start": 27.4,
-     "end": 35.2,
+     "start": 35.7,
+     "end": 43.5,
      "evidence": [
       "nhs-ptsd",
       "who-ptsd"
@@ -1810,8 +2149,8 @@
     {
      "id": "at-help-5",
      "text": "কেউ এখনো আপনাকে কষ্ট দিলে ১০৯। শিশুর জন্য ১০৯৮।",
-     "start": 35.2,
-     "end": 40.6,
+     "start": 43.5,
+     "end": 48.9,
      "evidence": [
       "bd-109",
       "bd-1098"
@@ -1827,8 +2166,8 @@
     {
      "id": "at-help-6",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 40.6,
-     "end": 46.7,
+     "start": 48.9,
+     "end": 55,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -1839,7 +2178,7 @@
      "audio": null
     }
    ],
-   "duration": 46.7
+   "duration": 55
   },
   {
    "id": "at-close",
@@ -2117,6 +2456,7 @@
  ],
  "safetyNotes": [
   "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "দুর্ঘটনা দেখানো হয়নি, কোনো গাড়িও দেখা যায় না: শুধু একটা নরম আলো সরে যায়, আর হর্ন মানে মাটিতে আলোর বৃত্ত।",
   "ঘটনাটা দেখানো, বলা বা শোনানো হয়নি। শব্দটা শুধু মাটিতে ছড়ানো আলোর বৃত্ত, আর স্মৃতির কার্ডগুলো ফাঁকা।",
   "সতর্কবার্তা গল্পের আগে আসে, থামানোর পথ সব সময় খোলা। তবু গল্পটা কারও পুরোনো ভয় জাগাতে পারে, তাই পুরো দৃশ্য ট্রমা বিশেষজ্ঞ দেখবেন।",
   "যৌন বা ঘরের নির্যাতনের আলাদা গল্প আছে। এখানে শুধু ১০৯ ও ১০৯৮ বলা হয়েছে।",
@@ -2141,7 +2481,12 @@
    "version": "0.2.1",
    "date": "2026-12-23",
    "note": "ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-23",
+   "note": "সড়ক দুর্ঘটনার পরের একটা দৃশ্য যোগ: লম্বা ঘুরপথ, মায়ের ভুল বোঝা, মাথায় চোট লাগলে আগে হাসপাতাল। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 237.9
+ "duration": 289.8
 }

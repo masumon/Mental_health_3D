@@ -19,7 +19,6 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 
 Some topics need more care than the rest:
 
-- **T40 (food and body)**: no weights, calories, targets, diets, before-and-after bodies or ways of losing weight, not even as a bad example. Show the worry, the family table, the help.
 - **T43 (epilepsy)**: first aid word for word from a current guideline, opened that day; a neurologist reads it before a line is recorded.
 - **T47 (blackmail with pictures)**: never show the picture or how it is done; law and reporting only from an official page.
 - **T48 (storm of feelings)**: no name of a personality disorder, no self-harm shown, told or hinted at.
@@ -46,7 +45,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | 10 | Fear of going out at all | T36, T01 | open in `panic-inside`; T36 is being written |
 | 11 | People who had to flee, Rohingya people | T21, T22 | open; someone from the community reads it first |
 | 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | open |
-| 13 | Needles and blood (T36); weight and skin colour (T40, T15); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
+| 13 | Needles and blood (T36); skin colour at more length (T15; T40 has it); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
 
 ## 2b. Additions not placed yet
 
@@ -54,7 +53,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 
 | Part | Holds it now | State |
 |---|---|---|
-| A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `feature/body` | being written |
+| A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `#/inside`, `#/body`, [body guide](body-guide.md) | written, not run |
 | B1 first minutes; B3 who is who and where; B4 medicines in pictures; B5 mistakes to avoid; B6 after getting better; B7 the one who cares; B8 rights | `feature/care` | being written |
 | B2 the two emergencies | stories, see 2a | written, not run |
 | C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `main` | in the screens, read and not run. What is left of each: [design for everyone, 7](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it) |
@@ -66,7 +65,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 
 ## 3. The body and the hormones
 
-Branch `feature/body`. Until it is merged, `#/body` answers "where does it hurt?" for panic and worry only. What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
+Written on `feature/body`, not run: 31 feelings, 23 roads through the body and 20 bodily causes at `#/inside`, with four bodies from child to old age. What is left, in order: [body guide](body-guide.md), §১৫. Use: [body scene](body-scene.md). What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
 
 ## 4. Treatment, counselling, exercises, the part others play
 

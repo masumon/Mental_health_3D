@@ -43,8 +43,6 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Karim's yard (`body-pain`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The light of Shaon's phone (`breakup`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shefali, a wife at fifteen (`child-bride`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Parul and Yusuf, two children far from home (`child-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| One yard, two doors: a second marriage from all sides (`two-homes`); a lawyer reads `tw-belief` too | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Badol's phone shop (`voices`): the sound scene first, by a psychiatrist and by families who live with this; the uncle and imam scene also by a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 The reviewer's file, every line with its picture, sources and a box for the decision: [Word](review/clinical-review.docx), [PDF](review/clinical-review.pdf). It is built from the app's own content with `python3 tools/review/build.py`, so it cannot drift from what people hear. Questions for the reviewer: `tools/review/questions.json`.
@@ -58,6 +56,20 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | NHS mentions clonazepam; WHO advises against benzodiazepines for anxiety | no drug is named; do not take sleeping pills by yourself | dosing and choice belong to the doctor |
 | One study of imams in Bangladesh | "prayer and treatment together" is given as advice, not as a finding | the study does not test it |
 | NICE counts worry from six months on | "month after month, nearly every day" | nobody should count days before asking for help |
+| The field at tiffin (`epilepsy`), also a neurologist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Two chairs, 18+ (`marriage-health`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Wheel of four rooms, 18+ (`shame-cycle`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Faruk's room (`hurt-at-home`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Zohra's yard (`grief`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Zara's plate (`food-and-body`), also a clinician who treats eating disorders and a dietitian | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Lamia's kite (`adhd`), also teachers and a child and adolescent psychiatrist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Parul and Yusuf, two children far from home (`child-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| One yard, two doors: a second marriage from all sides (`two-homes`); a lawyer reads `tw-belief` too | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The path to one message (`attraction`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Tithi before the lift (`phobia`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Nusrat before the class, and a wedding evening (`all-eyes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The cold wind in Lina's window (`online-threat`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The clay veranda (`slow-learning`), also a paediatrician and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

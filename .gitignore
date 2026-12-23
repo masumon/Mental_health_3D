@@ -7,3 +7,5 @@ android/.gradle/
 *.jks
 .env*
 test-results/
+voice-build/
+.venv-voice/

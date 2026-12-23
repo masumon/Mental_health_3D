@@ -17,10 +17,9 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [the inner world](docs/inner-world.md) (Bengali) | how a thought, a feeling, a memory, a dream and an imagined figure each look, so nobody mistakes one for what is really there |
 | [the look of each scene](docs/scene-look/README.md) (Bengali) | one page a topic: the place, the light, the faces, what must never share a frame, a ready picture prompt |
 | [3D technology](docs/3d-technology.md) (Bengali) | real children, lips, cloth, light and speed: what to use, with its licence |
+| [the body guide](docs/body-guide.md) (Bengali) | brain, nerves, hormones, organs and feelings from child to old age: what each does, how it looks and moves, what is sure, simplified or disputed, better free models, the work in order |
 | [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
-
-Still being written: the body guide (`feature/body`).
 
 ## What this is
 
@@ -28,7 +27,7 @@ Still being written: the body guide (`feature/body`).
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** thirty-three lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** forty-six lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
@@ -196,5 +195,6 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 | where new code goes | [architecture](docs/architecture.md#where-new-things-go) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
 | work only a PC or phone can do | [pc-and-phone-work](docs/pc-and-phone-work.md) |
+| making the human-sounding voice free on the PC, and what must be settled before it goes into the app | [voice-making](docs/voice-making.md) |
 | tests | [testing](docs/testing.md) |
 | **what nobody has run or looked at yet** | [not-tested](docs/not-tested.md) |

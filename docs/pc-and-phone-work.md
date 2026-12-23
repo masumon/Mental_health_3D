@@ -62,6 +62,8 @@ On the phone: Settings > Accessibility (or System) > Text-to-speech, choose Goog
 
 The pace is in `src/narration/pace.ts`. Write down any word it says wrongly, with the line.
 
+More human voices can be made free on the PC: [voice-making.md](voice-making.md). Making and hearing them is fine now; putting them into the app waits for part 1 of that page.
+
 ## 6. Sound
 
 With the phone's speaker, then with headphones, at a low and a middle level: each place, rain, river, birds, music, the breathing page.
