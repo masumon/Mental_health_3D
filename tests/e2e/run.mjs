@@ -273,6 +273,25 @@ const suites = {
     await p.locator('.intro').or(p.locator('.dock')).first().waitFor();
     clean(p);
   },
+  async inside() {
+    const p = await open('#/inside', { settings: { ...LITE, muted: true } });
+    await p.locator('.insides a[href="#/body/dizzy"]').click();
+    // A sign that can also be an emergency asks about that before it explains anything.
+    await p.locator('main[data-sign="dizzy"][data-step="check"] .alarms li').first().waitFor();
+    assert.equal(await p.locator('.then a[href="tel:999"]').count(), 1);
+    await btn(p, 'এমন কিছু নেই, দেখি').click();
+    await ready(p);
+    const seen = [];
+    for (let i = 0; i < 20; i++) {
+      seen.push(await p.locator('main').getAttribute('data-step'));
+      if (await btn(p, 'পরের ধাপ').isDisabled()) break;
+      await btn(p, 'পরের ধাপ').click();
+    }
+    assert.deepEqual(seen.slice(-3), ['doctor', 'say', 'family']);
+    await btn(p, 'আরও জানুন').click();
+    await p.getByText('শরীরের কারণও হতে পারে').waitFor();
+    clean(p);
+  },
   async failure() {
     let block = true;
     const p = await lesson({ routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())), context: { serviceWorkers: 'block' } });

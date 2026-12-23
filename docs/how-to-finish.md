@@ -54,7 +54,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 
 | Part | Holds it now | State |
 |---|---|---|
-| A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `feature/body` | being written |
+| A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `#/inside`, `#/body`, [body guide](body-guide.md) | written, not run |
 | B1 first minutes; B3 who is who and where; B4 medicines in pictures; B5 mistakes to avoid; B6 after getting better; B7 the one who cares; B8 rights | `feature/care` | being written |
 | B2 the two emergencies | stories, see 2a | written, not run |
 | C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `main` | in the screens, read and not run. What is left of each: [design for everyone, 7](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it) |
@@ -66,7 +66,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 
 ## 3. The body and the hormones
 
-Branch `feature/body`. Until it is merged, `#/body` answers "where does it hurt?" for panic and worry only. What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
+Written on `feature/body`, not run: 31 feelings, 23 roads through the body and 20 bodily causes at `#/inside`, with four bodies from child to old age. What is left, in order: [body guide](body-guide.md), §১৫. Use: [body scene](body-scene.md). What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
 
 ## 4. Treatment, counselling, exercises, the part others play
 

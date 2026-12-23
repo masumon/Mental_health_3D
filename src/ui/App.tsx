@@ -11,6 +11,8 @@ import { ExplorePage } from './ExplorePage';
 import { FamilyPage } from './FamilyPage';
 import { FeelPage } from './FeelPage';
 import { HelpPage } from './HelpPage';
+import { InsideList } from './InsideList';
+import { InsidePage } from './InsidePage';
 import { hide, isHidden, onHide } from './hide';
 import { Home } from './Home';
 import { Icon } from './icons';
@@ -80,7 +82,8 @@ export function App() {
           : page === 'family' ? <FamilyPage id={arg} />
           : page === 'poster' ? <PosterPage />
           : page === 'explore' ? <ExplorePage />
-          : page === 'body' ? <BodyPage />
+          : page === 'body' ? (arg ? <InsidePage id={arg} /> : <BodyPage />)
+          : page === 'inside' ? <InsideList />
           : page === 'calm' ? <CalmPage />
           : help ? <HelpPage door={arg} />
           : page === 'sources' ? <Sources />

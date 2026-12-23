@@ -37,6 +37,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
           : <a className="btn big first" href="#/calm"><Icon name="leaf" /><span><b>এখনই হচ্ছে?</b><i>আগে শান্ত হই</i></span></a>}
         <a className="urgent" href="#/help/danger"><Icon name="emergency" />{beside ? 'জ্ঞান নেই, শ্বাসকষ্ট, বুকে ব্যথা হলে' : 'বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে'}</a>
       </div>
+      {!beside && <p className="row"><a className="btn quiet" href="#/inside"><Icon name="body" />শরীরের লক্ষণ ধরে দেখি, কেন হয়</a></p>}
       <Groups of={all} at={group} onPick={(id) => { last[key] = id; setGroup(id); }} />
       <ul className="feels">
         {list.map((t, i) => (
