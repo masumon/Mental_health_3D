@@ -47,6 +47,9 @@ const damp = THREE.MathUtils.damp;
 const HILITE = new THREE.Color('#f3c88a');
 const SELECT = new THREE.Color('#a9d3c0');
 
+/** How far a drag may take the camera, and how far it may step back to show every thing to touch. */
+const FAR = 4.2, FAR_FOR_TOUCH = 9;
+
 export class AnatomyEngine {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
@@ -142,7 +145,7 @@ export class AnatomyEngine {
     this.controls.enableDamping = !this.reduced;
     this.controls.dampingFactor = 0.09;
     this.controls.minDistance = 0.09;
-    this.controls.maxDistance = 4.2;
+    this.controls.maxDistance = FAR;
     this.controls.zoomSpeed = 0.8;
     this.controls.addEventListener('change', () => { this.dirty = true; });
     this.controls.addEventListener('start', () => { this.tween = null; });
@@ -357,6 +360,8 @@ export class AnatomyEngine {
     if (px === this.inset) return;
     this.inset = px;
     this.offsetView();
+    // The words came up over things to touch: frame them again for the room that is left.
+    if (this.touchKey && this.viewId && !this.isolated) this.setView(this.viewId, false);
     this.dirty = true;
   }
 
@@ -425,7 +430,13 @@ export class AnatomyEngine {
       cam.lookAt(target);
       cam.updateMatrixWorld();
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      for (const v of at) { p.copy(v).project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      // A thing behind the camera projects to the wrong side of the picture: count it as far off, on both sides.
+      let behind = false;
+      for (const v of at) {
+        if (p.copy(v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near) { behind = true; continue; }
+        p.copy(v).project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+      }
+      if (behind) { d = Math.min(d * 1.12, FAR_FOR_TOUCH); continue; }
       if (x0 >= -side && x1 <= side && y0 >= low && y1 <= top) break;
       const cx = (x0 + x1) / 2;
       if (Math.abs(cx) > 0.04) {
@@ -438,7 +449,7 @@ export class AnatomyEngine {
         const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
         target.addScaledVector(up, cy * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * d * 0.6);
       }
-      if (x1 - x0 > 2 * side * 0.95 || y1 - y0 > (top - low) * 0.95 || y0 < low || y1 > top || i > 4) d = Math.min(d * 1.06, this.controls.maxDistance);
+      if (x1 - x0 > 2 * side * 0.95 || y1 - y0 > (top - low) * 0.95 || y0 < low || y1 > top || i > 4) d = Math.min(d * 1.06, FAR_FOR_TOUCH);
     }
     return d;
   }
@@ -451,6 +462,8 @@ export class AnatomyEngine {
     if (shot) {
       const f = this.fitShot(shot.radius, shot.fov);
       const d = this.fitMarks(shot.target, shot.dir, f.fov, f.distance);
+      // A wide scene of things to touch may need the camera further back than a drag may take it.
+      this.controls.maxDistance = this.touchKey ? Math.max(FAR, d * 1.02) : FAR;
       return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, d);
     }
     if (!view) return;
