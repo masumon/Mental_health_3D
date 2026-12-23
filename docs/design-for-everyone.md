@@ -19,7 +19,7 @@ What is not the same for all is chosen by the person, in at most two touches:
 | Movement `motion` | like the phone, full, less | like the phone |
 | Words `captions` | when there is no voice, always, never | when there is no voice |
 | Voice speed `speed` | 0.75, 1, 1.25, 1.5 | 1, about 70 words a minute, which the owner chose |
-| Felt breathing `buzz` | off, on: the phone hums softly while breathing in, twice shortly at breathing out | off. Shown only on a phone that can |
+| Felt breathing `buzz` | off, on: the phone hums once when breathing in begins, twice shortly when breathing out begins | off. Shown only on a phone that can |
 | Remember where I stopped `keep` | on, off. Off for a phone that others also open | on |
 | Voice `muted` | on, silent | asked at the first opening, before there is any sound |
 
