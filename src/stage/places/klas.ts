@@ -158,7 +158,7 @@ export const klas: PlaceMaker = ({ high, u }) => {
         e.g.position.y = EYES[i]![1] + 0.025 * Math.sin(clock * 0.5 + e.s);
       });
       // The clouds over the heads: asked for all at once, or one by one as each head is touched.
-      const told = s.touch.length > 0 ? null : stretch < 0.05 && pose === 'footing';
+      const told = s.touch.length > 0 ? null : stretch < 0.05 && pose === 'stand';
       clouds.forEach((c) => {
         const open = on('heads') || (c.mark !== '' && on(c.mark)) || (told ?? (c.mark !== '' && ['plate', 'turn', 'boat'].some((q) => !s.touch.includes(q)) && !s.touch.includes(c.mark)));
         c.now = to(c.now, open ? 1 : 0, 3.2); c.q.visible = c.now > 0.01; const size = 0.5 * (0.6 + 0.4 * c.now); c.q.scale.set(size, size, 1); c.q.position.y = 1.64 + 0.012 * Math.sin(clock * 0.9 + c.s); c.q.material.opacity = 0.97 * c.now * dim;
@@ -172,13 +172,13 @@ const texture = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c)
 type Brush = CanvasRenderingContext2D;
 /** A chalk line: drawn three times, a little beside itself. */
 const stroke = (g: Brush, points: [number, number][], width = 4, col = 'rgba(244,240,226,.62)') => { const r = seeded(points.length * 7 + Math.round(points[0]![0])); g.strokeStyle = col; g.lineCap = g.lineJoin = 'round'; for (let q = 0; q < 3; q++) { g.lineWidth = width * (0.5 + 0.35 * q); g.globalAlpha = 0.5; g.beginPath(); points.forEach(([x, y], i) => { const a = x + (r() - 0.5) * 2.4, b = y + (r() - 0.5) * 2.4; if (i) g.lineTo(a, b); else g.moveTo(a, b); }); g.stroke(); } g.globalAlpha = 1; };
-const arc = (x: number, y: number, q: number, a: number, b: number, w = q): [number, number][] => Array.from({ length: 25 }, (_, i) => { const e = a + ((b - a) * i) / 24; return [x + Math.cos(e) * w, y + Math.sin(e) * q]; });
+const arc = (x: number, y: number, q: number, a: number, b: number, w = q): [number, number][] => Array.from({ length: 25 }, (_, i) => { const e = a + ((b - a) * i) / 24; return [x + Math.cos(e) * w, y + Math.sin(e) * q] as [number, number]; });
 
 /** Her drawing: two banks, a hut, palms, a sun, birds. The upper right corner is left empty for the three steps. */
 function landscape() {
   const { c, g } = canvas(1400, 600), Y = (y: number) => 300 - ((y - BOARD[1]) / BH) * 600;
   g.fillStyle = 'rgba(244,240,226,.9)'; g.font = '600 62px "Noto Serif Bengali", "Noto Sans Bengali", serif'; g.textAlign = 'center'; g.fillText('আমাদের নদী', 640, 92);
-  for (const [y, s] of [[Y(RIVER + 0.13), 0], [Y(RIVER - 0.13), 2]] as const) stroke(g, Array.from({ length: 60 }, (_, i) => [20 + i * 23, y + 7 * Math.sin(i * 0.4 + s)]), 5);
+  for (const [y, s] of [[Y(RIVER + 0.13), 0], [Y(RIVER - 0.13), 2]] as const) stroke(g, Array.from({ length: 60 }, (_, i) => [20 + i * 23, y + 7 * Math.sin(i * 0.4 + s)] as [number, number]), 5);
   const bank = Y(RIVER + 0.13);
   stroke(g, [[150, bank - 6], [150, bank - 78], [262, bank - 78], [262, bank - 6]], 4); stroke(g, [[128, bank - 74], [206, bank - 138], [286, bank - 74], [128, bank - 74]], 5, 'rgba(238,196,120,.7)'); stroke(g, [[192, bank - 6], [192, bank - 50], [222, bank - 50], [222, bank - 6]], 3);
   for (const [x, h] of [[330, 150], [388, 190], [1010, 96], [1190, 104]] as const) { stroke(g, [[x, bank - 4], [x + 8, bank - h * 0.5], [x + 4, bank - h]], 5); for (let i = 0; i < 6; i++) { const a = -2.9 + i * 0.52; stroke(g, [[x + 4, bank - h], [x + 4 + Math.cos(a) * 30, bank - h + Math.sin(a) * 22], [x + 4 + Math.cos(a) * 54, bank - h + Math.sin(a) * 20 + 16]], 4, 'rgba(178,214,160,.7)'); } }

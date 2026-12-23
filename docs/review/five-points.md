@@ -101,6 +101,7 @@ In `control-at-home` the one near is the neighbour, because the family is where 
 | `sleep-paralysis`, `nightmares` | how it shows the next day, and what the house makes of it | one line and one pose at breakfast |
 | `before-marriage` | the body is shown, the behaviour hardly, and "she is just being difficult" is not answered | one line of a relative, one answer |
 | `after-trauma` | what he avoids and does, more than what he feels | one shot: the longer road he now takes |
+| `all-eyes` | yes, by `feels` | yes, a long breath in which the eyes grow small | yes, nerves, hands, throat and brain | yes | now yes, family yes, when yes, where yes |
 | `child-fear` | the body is told through a bird, a cloud and an ember, never opened | right for a small child; the grown-up beside the child could be shown the real body |
 | `old-age` | the body behind low mood in old age is said, not shown | leave until the hormones are on `main` |
 

@@ -60,6 +60,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Very high, very low (bipolar): Tanvir, and a fan that sticks at five and at nought, 10 scenes | `#/lesson/bipolar` | written, not run yet, REVIEW REQUIRED |
 | Exams and bullying: Arko's blank page and the school field, 10 scenes | `#/lesson/exam-bullying` | written, not run yet, REVIEW REQUIRED |
 | Online gambling: Babul in his shop after closing time, 10 scenes | `#/lesson/gambling` | written, not run yet, REVIEW REQUIRED |
+| Fear in front of people: Nusrat, the class and the eyes, 10 scenes | `#/lesson/all-eyes` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |

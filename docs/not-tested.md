@@ -91,6 +91,7 @@ Then tell the coding agent:
 | 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
 | 2026-12-23 | `caught-between` | read only, not run | its browser suite `caught-between`, sound, a phone; its still pictures. Look at: the new yard `dori`, the shirt between the two cloths and how the rope tightens, the heads of the standing people against the cloths, all five things within reach of a finger on a phone; the anger lines and the two-week line by a psychiatrist |
 | 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
+| 2026-12-23 | `all-eyes` (Nusrat, Jui, Nayeem, Labib, Shirin; new places `klas` and `biye`, new poses `paper` and `recite`) | read only, not run | types, tests and build; its browser suite `all-eyes`, sound, a phone; its 56 still pictures; look at the painted eyes over the benches (soft, never frightening), the paper in her hands, the clouds over the heads, the chalk river when it runs, the three chalk steps, the ring of light on the wedding carpet, the plate in Shirin's hands |
 
 ## Look here first: the screens
 

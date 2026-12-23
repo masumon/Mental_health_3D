@@ -159,6 +159,12 @@
       "taken": "বদলে যাওয়া নয়, টানাপোড়েন",
       "still": "cb-outside-1",
       "evidence": ["repetti-2017", "mayo-male-depression"]
+    },
+    "all-eyes": {
+      "sees": ["সবার সামনে চুপ হয়ে যায়", "দাওয়াত বা ক্লাস এড়িয়ে চলে"],
+      "taken": "অহংকার নয়",
+      "still": "ae-outside-2",
+      "evidence": ["nhs-social-anxiety"]
     }
   }
 }
