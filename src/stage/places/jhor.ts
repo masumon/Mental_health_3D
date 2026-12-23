@@ -50,10 +50,11 @@ export const jhor: PlaceMaker = ({ high, u }) => {
   for (const z of [-0.9, 0.08, 0.5]) k.rod([X0 - 0.2, under(z), z], [X1 + 0.2, under(z), z], 0.03, BAMBOO);
   for (const x of [-2.6, -1.2, X1 - 0.1]) { k.rod([x, TOP - 0.05, 0.08], [x, under(0.08), 0.08], 0.04, (p) => mix(BAMBOO, '#8a6d42', 0.5 + 0.5 * Math.sin(p.y * 17))); for (const y of [0.85, 1.35, 1.85]) k.ring(0.041, 0.006, '#7d6439', { at: [x, y, 0.08], turn: [90, 0, 0] }); }
 
-  /* Things that are lived with: a cane tray and a gamcha on the wall, a jug and a tumbler, sandals, a stool in the yard. */
+  /* Things that are lived with: a cane tray and a calendar on the wall, a jug and a tumbler, sandals, a stool in the yard. */
   k.turned([[0, 0], [0.19, 0.004], [0.23, 0.03], [0.236, 0.045], [0.22, 0.036], [0, 0.012]], (p) => (Math.sin(Math.atan2(p.y - 1.72, p.x + 0.66) * 24) * Math.sin(Math.hypot(p.x + 0.66, p.y - 1.72) * 90) > 0 ? new THREE.Color('#c7a263') : new THREE.Color('#a17b43')), { at: [-0.66, 1.72, Z0 + 0.02], turn: [90, 0, 0], of: 'straw' }, high ? 44 : 26);
-  k.rod([-0.06, 1.72, Z0], [-0.06, 1.73, Z0 + 0.06], 0.006, '#5c5f5b');
-  { const rows: P3[][] = []; for (let i = 0; i <= 9; i++) rows.push(Array.from({ length: 11 }, (_, j) => [-0.06 + (j / 10 - 0.5) * (0.05 + 0.2 * Math.min(1, i / 4)), 1.73 - i * 0.062, Z0 + 0.04 + 0.014 * Math.sin(j * 1.7 + i * 0.3)] as P3)); k.sheet(rows, (p) => (Math.abs(((p.x + 5) % 0.05) - 0.025) < 0.006 || Math.abs((p.y % 0.07) - 0.035) < 0.007 ? new THREE.Color('#e4dbc2') : new THREE.Color('#a8423c')), { of: 'cloth' }); }
+  // A paper calendar, half the year torn away.
+  k.box([0.24, 0.33, 0.006], '#e6dcc4', { at: [-0.06, 1.58, Z0 + 0.012], of: 'plain' }).box([0.22, 0.15, 0.004], '#6f9a8c', { at: [-0.06, 1.655, Z0 + 0.018], of: 'plain' }).box([0.24, 0.018, 0.012], '#8a4a3c', { at: [-0.06, 1.745, Z0 + 0.016], of: 'plain' });
+  for (let i = 0; i < 4; i++) k.box([0.19, 0.006, 0.003], '#8f8878', { at: [-0.06, 1.55 - i * 0.03, Z0 + 0.018], of: 'plain' });
   metal.turned([[0, 0], [0.055, 0], [0.085, 0.05], [0.09, 0.11], [0.05, 0.17], [0.042, 0.2], [0.06, 0.225], [0.055, 0.225], [0.036, 0.2], [0, 0.19]], '#b6bdb8', { at: JUG }).pipe([[JUG[0] + 0.085, JUG[1] + 0.1, JUG[2]], [JUG[0] + 0.13, JUG[1] + 0.13, JUG[2]], [JUG[0] + 0.15, JUG[1] + 0.2, JUG[2]]], 0.011, '#aeb5b0', 10).turned([[0, 0], [0.028, 0], [0.034, 0.095], [0.031, 0.095], [0.025, 0.006], [0, 0.006]], '#c4cac5', { at: [JUG[0] + 0.21, TOP, JUG[2] + 0.12] });
   for (const [i, x] of [-0.26, -0.16].entries()) k.soft([0.085, 0.02, 0.24], 0.01, '#3a4b57', { at: [x, 0.012, EDGE + 0.2 + i * 0.05], turn: [0, 8 - i * 22, 0], of: 'plain' }).pipe([[x - 0.036, 0.02, EDGE + 0.2 + i * 0.05], [x, 0.055, EDGE + 0.24 + i * 0.05], [x + 0.036, 0.02, EDGE + 0.2 + i * 0.05]], 0.006, '#28353e', 8);
   const STOOL: P3 = [-1.05, 0, 0.95];
