@@ -56,6 +56,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | NHS mentions clonazepam; WHO advises against benzodiazepines for anxiety | no drug is named; do not take sleeping pills by yourself | dosing and choice belong to the doctor |
 | One study of imams in Bangladesh | "prayer and treatment together" is given as advice, not as a finding | the study does not test it |
 | NICE counts worry from six months on | "month after month, nearly every day" | nobody should count days before asking for help |
+| The field at tiffin (`epilepsy`), also a neurologist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

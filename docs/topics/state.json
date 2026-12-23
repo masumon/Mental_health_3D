@@ -43,7 +43,7 @@
   "T40": {"state": "building", "branch": "a story/ branch", "name": "খাওয়া আর শরীর নিয়ে কষ্ট"},
   "T41": {"state": "done", "in_app": ["caught-between"]},
   "T42": {"state": "building", "branch": "story/men-abuse", "name": "ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন"},
-  "T43": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "মৃগী: খিঁচুনি জিনের আছর নয়"},
+  "T43": {"state": "done", "in_app": ["epilepsy"]},
   "T44": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "শিখতে দেরি, কথা দেরিতে ফোটে"},
   "T45": {"state": "done", "in_app": ["breakup"]},
   "T46": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "যে মানুষটা সেবা করে"},

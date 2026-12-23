@@ -195,6 +195,12 @@
       "taken": "জিন নয়, ভান নয়",
       "still": "vo-outside-1",
       "evidence": ["nhs-psychosis", "nimh-psychosis"]
+    },
+    "epilepsy": {
+      "sees": ["হঠাৎ পড়ে গিয়ে শরীর ঝাঁকি খায়", "কয়েক সেকেন্ড শূন্যে তাকিয়ে থাকে, ডাকলে সাড়া নেই"],
+      "taken": "জিনের আছর বা অমনোযোগ নয়",
+      "still": "ep-fall-2",
+      "evidence": ["who-epilepsy", "nidirect-epilepsy"]
     }
   }
 }

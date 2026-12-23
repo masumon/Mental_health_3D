@@ -36,6 +36,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `gambling` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `child-bride` | yes, by `feels` | part, breakfast first and one small thing a day | yes, body, heart, belly and the growing front of the brain | yes | now yes, family yes, when yes, where yes |
 | `voices` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
+| `epilepsy` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
@@ -101,6 +102,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `breakup` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
 | `child-bride` | y | y | y | y | y | y | y | y | y | y | y | p | y | y |
 | `voices` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `epilepsy` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

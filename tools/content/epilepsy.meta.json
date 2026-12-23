@@ -1,0 +1,29 @@
+{
+  "names": {
+    "hero": "সজীব",
+    "near": "মনি",
+    "down": "সজীব",
+    "mate": "মনি",
+    "teacher": "রুবি আপা",
+    "by": "করিম চাচা",
+    "doctor": "ডাক্তার"
+  },
+  "noFact": [
+    "ep-onset-1",
+    "ep-onset-2",
+    "ep-onset-4",
+    "ep-onset-6",
+    "ep-fall-2",
+    "ep-fall-4",
+    "ep-aid-1",
+    "ep-belief-1",
+    "ep-belief-2",
+    "ep-wake-4",
+    "ep-doctor-2",
+    "ep-class-1",
+    "ep-class-2",
+    "ep-class-4",
+    "ep-close-1",
+    "ep-close-2"
+  ]
+}
