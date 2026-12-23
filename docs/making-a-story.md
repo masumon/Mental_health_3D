@@ -9,6 +9,7 @@ For whoever builds the next story. The format is in [content-format.md](content-
 - At least once the same event is seen through two people: the one who suffers, and one who does not understand yet. Someone who is well notices, and does one right thing.
 - One line each, if a source holds it: how it differs in a child and an adult, what society adds to it, what waiting can lead to (never a way of self-harm).
 - One person in one real Bangladeshi place, seen from inside and from outside. Before the first body scene the viewer should think "এটা তো আমার কথা".
+- Scene ids start with two letters of your own (`vo-onset`, `vo-body`). Take a pair no other story has (`grep -ho '"id": "[a-z]*-onset"' src/content/lessons/*.json`): still pictures and recorded lines of all stories lie in one folder and are filed by this name, so a shared pair shows the wrong person.
 - The order that works: what happens (onset), the body, the thoughts in their own words, what the brain does, how others see it, the common belief and its answer, what helps by hand, who sits beside them, when to see a doctor and why not to wait, a quieter ending.
 - One physical thing in the place carries the idea, and the viewer touches it: the kettle in the courtyard, the two switches in the bedroom. It must be made of the place, not a diagram.
 - At least three interactions, of different kinds, one of them a hand on the scene (`touch`).

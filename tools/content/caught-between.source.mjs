@@ -33,7 +33,7 @@ export default {
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না। কার সঙ্গে থাকবেন, তা এই app বলে না।',
   scenes: [
     {
-      id: 'cb-onset', title: 'একসঙ্গে তিন ডাক', beat: 'onset', lens: 'inside', setting: 'rural',
+      id: 'aj-onset', title: 'একসঙ্গে তিন ডাক', beat: 'onset', lens: 'inside', setting: 'rural',
       state: start('dori', 'wide', { ...three, stretch: 0.1 }),
       segments: [
         { text: 'সন্ধ্যা। আনিস কাজ থেকে ফিরলেন। পুরো ঘরের খরচ তাঁর কাঁধে।', ev: [], cue: { ease: 4 } },
@@ -44,7 +44,7 @@ export default {
       ],
     },
     {
-      id: 'cb-twice', title: 'একই সন্ধ্যা, দুই দরজা', beat: 'thoughts', lens: 'outside', setting: 'rural',
+      id: 'aj-twice', title: 'একই সন্ধ্যা, দুই দরজা', beat: 'thoughts', lens: 'outside', setting: 'rural',
       state: start('dori', 'bou', { ...wife, stretch: 0.6, mood: 0.1, glow: ['gitbou'], poses: { hero: 'ground', bou: 'wonder' } }),
       segments: [
         { text: 'একই সন্ধ্যা। এবার স্ত্রী লিপির চোখে।', ev: [] },
@@ -57,7 +57,7 @@ export default {
       note: 'কেউ এখানে খারাপ মানুষ নন। একই সন্ধ্যা দুজনের কাছে দুই রকম।',
     },
     {
-      id: 'cb-body', title: 'না বলা কথা শরীরে', beat: 'body', lens: 'inside', setting: 'rural',
+      id: 'aj-body', title: 'না বলা কথা শরীরে', beat: 'body', lens: 'inside', setting: 'rural',
       state: start('dori', 'body', { ...only, stretch: 1, mood: 0.15, glow: ['hot-neck', 'hot-belly'], poses: { hero: 'neck' } }, { physiology: worn }),
       segments: [
         { text: 'ঘাড় শক্ত। মাথা ধরা। পেটে মোচড়।', ev: ['nhs-stress', 'nimh-men'] },
@@ -68,7 +68,7 @@ export default {
       ],
     },
     {
-      id: 'cb-rope', title: 'দড়িটা কে টানছে?', beat: 'urge', lens: 'inside', setting: 'rural',
+      id: 'aj-rope', title: 'দড়িটা কে টানছে?', beat: 'urge', lens: 'inside', setting: 'rural',
       state: start('dori', 'shirt', { ...only, stretch: 1, mood: 0.2, glow: ['shirt'], poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
         { text: 'মাঝখানে তাঁর নিজের শার্ট। দুই হাতা দুই দিকে টানা।', ev: [] },
@@ -90,7 +90,7 @@ export default {
       },
     },
     {
-      id: 'cb-snap', title: 'একটা ছোট প্রশ্ন', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
+      id: 'aj-snap', title: 'একটা ছোট প্রশ্ন', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
       state: start('dori', 'baba', { away: ['ma', 'bou', 'bon', 'near', 'beside'], stretch: 0.8, mood: 0.2 }, { physiology: worn }),
       segments: [
         { text: 'কাল জমির কাগজে সই দিবি। কথা হয়ে গেছে।', ev: [], ...baba },
@@ -104,7 +104,7 @@ export default {
       ],
     },
     {
-      id: 'cb-outside', title: 'বিয়ের পর বদলে গেছে', beat: 'aftermath', lens: 'outside', setting: 'rural',
+      id: 'aj-outside', title: 'বিয়ের পর বদলে গেছে', beat: 'aftermath', lens: 'outside', setting: 'rural',
       state: start('dori', 'family', { ...house, stretch: 0.9, mood: 0.2, poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
         { text: 'বিয়ের পর ভাইয়া বদলে গেছে।', ev: [], ...bon, cue: { view: 'bon' } },
@@ -125,7 +125,7 @@ export default {
       },
     },
     {
-      id: 'cb-belief', title: 'চায়ের দোকানে', beat: 'belief', lens: 'outside', setting: 'rural',
+      id: 'aj-belief', title: 'চায়ের দোকানে', beat: 'belief', lens: 'outside', setting: 'rural',
       state: start('tong', 'pair', { mood: 0.1, poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
         { text: 'পুরুষ মানুষের আবার মন খারাপ কীসের!', ev: [], voice: 'other', who: 'seller', cue: { view: 'tea' } },
@@ -137,7 +137,7 @@ export default {
       ],
     },
     {
-      id: 'cb-say', title: 'নিজের কথা নিজের মুখে', beat: 'steps', lens: 'inside', setting: 'rural',
+      id: 'aj-say', title: 'নিজের কথা নিজের মুখে', beat: 'steps', lens: 'inside', setting: 'rural',
       state: start('dori', 'pair', { ...couple, stretch: 0.7, poses: { hero: 'toLeft' } }),
       segments: [
         { text: 'পরদিন, শান্ত একটা সময়ে।', ev: ['relate-family'] },
@@ -157,7 +157,7 @@ export default {
       },
     },
     {
-      id: 'cb-family', title: 'সবাই একটু করে ছাড়লে', beat: 'companion', lens: 'outside', setting: 'rural',
+      id: 'aj-family', title: 'সবাই একটু করে ছাড়লে', beat: 'companion', lens: 'outside', setting: 'rural',
       state: start('dori', 'family', { ...house, stretch: 0.6 }),
       segments: [
         { text: 'কাগজ থাক। আগে তোর কথাটা বল।', ev: [], ...baba, cue: { view: 'baba' } },
@@ -177,7 +177,7 @@ export default {
       },
     },
     {
-      id: 'cb-help', title: 'ডাক্তারের ঘরে', beat: 'help', lens: 'outside', setting: 'urban',
+      id: 'aj-help', title: 'ডাক্তারের ঘরে', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide'),
       segments: [
         { text: 'শরীর, ঘুম, মেজাজ, সবটা বলুন। শরীরের কারণও দেখব।', ev: ['nimh-men', 'nhs-depression'], ...doctor, cue: { view: 'doctor' } },
@@ -190,7 +190,7 @@ export default {
       ],
     },
     {
-      id: 'cb-close', title: 'শার্টটা ঢিলা হলো', beat: 'hope', lens: 'inside', setting: 'rural',
+      id: 'aj-close', title: 'শার্টটা ঢিলা হলো', beat: 'hope', lens: 'inside', setting: 'rural',
       state: start('dori', 'family', { ...house, stretch: 0.2, poses: { hero: 'sit' } }),
       segments: [
         { text: 'কয়েক সপ্তাহ পর। মতের অমিল আছে, টানটা কমেছে।', ev: [], cue: { ease: 5 } },
@@ -207,14 +207,14 @@ export default {
     { term: 'সীমা', en: 'Boundary', meaning: 'কোনটা পারব, কোনটা নয়, তা সম্মান রেখে পরিষ্কার করে বলা।', evidence: ['relate-family', 'usu-inlaws'] },
   ],
   checks: [
-    { id: 'q1', question: 'ভাই আগের মতো কথা বলে না, অল্পে রাগে। আগে কী করা যায়?', options: ['বিয়ের দোষ দেওয়া', 'একা পেলে জিজ্ঞেস করা, আর শোনা', 'সবার সামনে ধরা'], answer: 1, explain: 'বদলটা কষ্টের চিহ্নও হতে পারে। শোনা দিয়ে শুরু হয়।', scene: 'cb-outside', evidence: ['nhs-helping-others', 'mayo-male-depression'] },
-    { id: 'q2', question: 'মায়ের কাছে স্ত্রীর সঙ্গে নেওয়া সিদ্ধান্ত কীভাবে বলবেন?', options: ['ও রাজি না', 'আমরা দুজন ঠিক করেছি', 'কিছুই বলব না'], answer: 1, explain: 'দোষটা একজনের ঘাড়ে যায় না।', scene: 'cb-say', evidence: ['usu-inlaws'] },
+    { id: 'q1', question: 'ভাই আগের মতো কথা বলে না, অল্পে রাগে। আগে কী করা যায়?', options: ['বিয়ের দোষ দেওয়া', 'একা পেলে জিজ্ঞেস করা, আর শোনা', 'সবার সামনে ধরা'], answer: 1, explain: 'বদলটা কষ্টের চিহ্নও হতে পারে। শোনা দিয়ে শুরু হয়।', scene: 'aj-outside', evidence: ['nhs-helping-others', 'mayo-male-depression'] },
+    { id: 'q2', question: 'মায়ের কাছে স্ত্রীর সঙ্গে নেওয়া সিদ্ধান্ত কীভাবে বলবেন?', options: ['ও রাজি না', 'আমরা দুজন ঠিক করেছি', 'কিছুই বলব না'], answer: 1, explain: 'দোষটা একজনের ঘাড়ে যায় না।', scene: 'aj-say', evidence: ['usu-inlaws'] },
   ],
   summary: [
-    { text: 'চুপ থাকা বা রাগের পেছনে কষ্ট থাকতে পারে।', still: 'cb-outside-5' },
-    { text: 'কষ্ট কারণ বোঝায়, আঘাতের অনুমতি দেয় না।', still: 'cb-snap-8' },
-    { text: 'নিজের কথা নিজের মুখে, শান্ত সময়ে।', still: 'cb-say-5' },
-    { text: 'জিজ্ঞেস করুন, তুমি কেমন আছ?', still: 'cb-close-3' },
+    { text: 'চুপ থাকা বা রাগের পেছনে কষ্ট থাকতে পারে।', still: 'aj-outside-5' },
+    { text: 'কষ্ট কারণ বোঝায়, আঘাতের অনুমতি দেয় না।', still: 'aj-snap-8' },
+    { text: 'নিজের কথা নিজের মুখে, শান্ত সময়ে।', still: 'aj-say-5' },
+    { text: 'জিজ্ঞেস করুন, তুমি কেমন আছ?', still: 'aj-close-3' },
   ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
