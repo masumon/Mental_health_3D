@@ -48,6 +48,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T45](T45.md) | সম্পর্ক ভাঙা | 4 | done |
 | [T43](T43.md) | মৃগী: খিঁচুনি জিনের আছর নয় | 8 | being built now, on `story/epilepsy`: code written, not run yet |
 | [T44](T44.md) | শিখতে দেরি, কথা দেরিতে ফোটে | 8 | being built now, on `story/slow-learning`: code written, not run yet |
+| [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | being built now, on `story/quiet-child`: code written, not run yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T42 | ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন | added later | being built now, on story/men-abuse; its outline is not in the research file yet |
@@ -56,7 +57,6 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | T48 | আবেগের ঝড়: হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T50 | তালাক বা আলাদা হওয়ার পর | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
-| T51 | তোতলানো ও চুপ হয়ে যাওয়া শিশু | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T53 | পরের ঘরে ছোট মানুষ | added later | being built now, on story/child-away; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 

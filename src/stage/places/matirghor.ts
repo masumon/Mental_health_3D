@@ -33,7 +33,7 @@ export const matirghor: PlaceMaker = ({ high, u }) => {
   k.box([wide + 0.02, 0.07, 0.012], '#6f5a48', { at: [mid, 0.045, EDGE + 0.046], of: 'mud' });
 
   /* The wall: clay below, a white border painted by hand, a door and a small window with wooden bars. */
-  k.box([wide, 2.3, 0.22], (p) => (p.y < -0.72 ? mix('#8f6f52', '#a08060', 0.5 + 0.5 * Math.sin(p.x * 4)) : mix('#c7a47b', '#d8b88f', 0.5 + 0.5 * Math.sin(p.x * 2.3 + p.y * 3))), { at: [mid, TOP + 1.15, WALL - 0.11], of: 'mud' });
+  k.box([wide, 2.3, 0.22], (p) => (p.y < TOP + 0.43 ? mix('#8f6f52', '#a08060', 0.5 + 0.5 * Math.sin(p.x * 4)) : mix('#c7a47b', '#d8b88f', 0.5 + 0.5 * Math.sin(p.x * 2.3 + p.y * 3))), { at: [mid, TOP + 1.15, WALL - 0.11], of: 'mud' });
   for (let i = 0; i < 34; i++) k.add(new THREE.CircleGeometry(0.022, 7), '#efe3cc', { at: [X0 + 0.12 + i * 0.152, TOP + 0.44 + 0.012 * (i % 2), WALL + 0.004] });
   k.box([0.86, 1.72, 0.06], (p) => mix('#6b4a30', '#7f5b3d', 0.5 + 0.5 * Math.sin(p.x * 60)), { at: [1.75, TOP + 0.86, WALL + 0.02], of: 'wood' }).box([0.012, 1.66, 0.012], '#3e2b1d', { at: [1.75, TOP + 0.86, WALL + 0.055] });
   k.box([0.62, 0.62, 0.05], '#33302c', { at: [0.5, TOP + 1.22, WALL + 0.012] });

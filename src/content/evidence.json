@@ -4133,6 +4133,49 @@
    "doi": "10.7759/cureus.68640",
    "supports": "শিশু বিকাশ কেন্দ্রে আসা ৯০৬ অভিভাবকের ৭৮.৮% মাঝারি চাপে; ৭৭.৬% স্বামী বা স্ত্রীর সাহায্য পান",
    "limits": "২০১৯ সালে কেন্দ্রে আসা মানুষ; যারা আসতে পারেন না, তাঁদের কথা নেই"
+  },
+  {
+   "id": "nhs-selective-mutism",
+   "org": "NHS",
+   "title": "Selective mutism",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/selective-mutism/",
+   "reviewed": "2023-02-17",
+   "supports": "উদ্বেগের অবস্থা, কোনো কোনো জায়গায় কথা বলা যায় না, ইচ্ছে করে নয়; শরীর জমে যাওয়ার সাড়া; এক মাসের বেশি (নতুন জায়গায় দুই মাস); চাপ, লোভ ও সবার সামনে প্রশংসা নয়; ইশারা চলে; ধাপে ধাপে; অটিজম নয়, তবে একসঙ্গে থাকতে পারে",
+   "limits": "যুক্তরাজ্যের সেবা; বাংলাদেশের শিশুর হিসাব নেই"
+  },
+  {
+   "id": "nhs-stammering",
+   "org": "NHS",
+   "title": "Stammering",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/stammering/",
+   "reviewed": "2023-03-17",
+   "supports": "শব্দ বারবার, লম্বা বা আটকে যাওয়া; ছোটদের প্রায় ১২ জনে ১ জন, তিনজনে প্রায় দুজন পরে সাবলীল; বড়দের প্রায় ৫০ জনে ১ জন; মা-বাবার কাজে হয় না; মস্তিষ্কের কথার জায়গায় ছোট তফাত",
+   "limits": "যুক্তরাজ্যের হিসাব"
+  },
+  {
+   "id": "nhs111w-stammering",
+   "org": "NHS 111 Wales",
+   "title": "Stammering",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/Stammering/",
+   "reviewed": "2025-08-07",
+   "supports": "কথা শেষ করে না দেওয়া, তাড়া বা \"আস্তে বলো\" না বলা, নিজে ধীরে ছোট বাক্যে বলা; চোখ টেপা, ঠোঁট কাঁপা থাকতে পারে; কার কেটে যাবে আগে বলা কঠিন",
+   "limits": "যুক্তরাজ্যের জন্য লেখা"
+  },
+  {
+   "id": "ds-speech",
+   "org": "The Daily Star, Rising Stars",
+   "title": "Growing up and navigating life with speech disorders",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://tds-images.thedailystar.net/rising-stars/news/growing-and-navigating-life-speech-disorders-3683766",
+   "supports": "দেশে কথার সমস্যার ঠিক হিসাব নেই; থেরাপি সব জায়গায় মেলে না; ক্লাসে আটকে গেলে একজনের উত্তর শিক্ষক শোনেননি",
+   "limits": "সংবাদপত্রের লেখা, কয়েকজনের কথা; পাতায় তারিখ দেখা যায়নি"
   }
  ]
 }

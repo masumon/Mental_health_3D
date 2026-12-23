@@ -207,6 +207,12 @@
       "taken": "অলসতা বা মায়ের দোষ নয়",
       "still": "lt-marks-3",
       "evidence": ["rcpsych-slow-learning", "evelina-speech"]
+    },
+    "quiet-child": {
+      "sees": ["বাড়িতে কলকল করে, স্কুলে একটা কথাও না", "কথার শুরুতে শব্দ আটকে যায়"],
+      "taken": "জেদ, লজ্জা বা নার্ভাস স্বভাব নয়",
+      "still": "qc-door-3",
+      "evidence": ["nhs-selective-mutism", "nhs-stammering"]
     }
   }
 }

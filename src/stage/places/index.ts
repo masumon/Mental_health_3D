@@ -57,6 +57,8 @@ import { tuni } from './tuni';
 import { uthan } from './uthan';
 import { tiffin } from './tiffin';
 import { matirghor } from './matirghor';
+import { bencho } from './bencho';
+import { golpoghor } from './golpoghor';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -121,4 +123,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   maaghor,
   bazar,
   meramat,
+  bencho,
+  golpoghor,
 };

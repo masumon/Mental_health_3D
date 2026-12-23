@@ -29,6 +29,9 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   shaon: { from: 'rafi', look: { young: { size: 0.74, head: 1.22, slim: 0.83 }, tint: { cloth: '#ffe08a', pants: '#8a7a6a' } } },
   chotoshaon: { from: 'rafi', look: { young: { size: 0.6, head: 1.36, slim: 0.86 }, tint: { cloth: '#ffc9a0', pants: '#7e9ab0' } } },
   jhumur: { from: 'tuli', look: { young: { size: 0.83, head: 1.14, slim: 0.86 }, tint: { cloth: '#a8dcd0', scarf: '#f7e3b8' } } },
+  // Seven, talks all day at home and cannot at school; and a boy of eight whose words stick.
+  toya: { from: 'tuli', look: { young: { size: 0.74, head: 1.22, slim: 0.83 }, tint: { cloth: '#a9c8f2', scarf: '#ffffff' } } },
+  samir: { from: 'rafi', look: { young: { size: 0.76, head: 1.2, slim: 0.84 }, tint: { cloth: '#f7f7ff', pants: '#5f7fa8' } } },
   // Nineteen: grown, only thinner.
   sakib: { from: 'imran', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#b8c4d8', pants: '#a8b0b8' } } },
   // Fifteen, in a plain cotton kameez.

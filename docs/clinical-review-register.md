@@ -46,6 +46,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Badol's phone shop (`voices`): the sound scene first, by a psychiatrist and by families who live with this; the uncle and imam scene also by a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The field at tiffin (`epilepsy`), also a neurologist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The clay veranda (`slow-learning`), also a paediatrician and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The classroom bench and the front room (`quiet-child`), also a child psychiatrist and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 The reviewer's file, every line with its picture, sources and a box for the decision: [Word](review/clinical-review.docx), [PDF](review/clinical-review.pdf). It is built from the app's own content with `python3 tools/review/build.py`, so it cannot drift from what people hear. Questions for the reviewer: `tools/review/questions.json`.
 

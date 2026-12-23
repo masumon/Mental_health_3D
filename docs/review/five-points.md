@@ -45,6 +45,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
 | `epilepsy` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `slow-learning` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `quiet-child` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

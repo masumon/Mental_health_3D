@@ -1,0 +1,2194 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "quiet-child",
+ "version": "0.1.0",
+ "title": "কথা থেমে যায়, কথা আটকায়",
+ "subtitle": "তোয়া, সামির ও কাগজের পাখি",
+ "audience": "যে শিশু ঘরে কথা বলে কিন্তু স্কুলে পারে না, যে শিশু তোতলায়, আর তাদের মা-বাবা, নানি, শিক্ষক ও বন্ধু",
+ "ages": [
+  "child",
+  "adult",
+  "older"
+ ],
+ "contentNote": "দুই শিশুকে ভুল বোঝা হয়। তোতলানো অভিনয় করে শোনানো হয় না। কেউ বকে না, মারে না। চরিত্রগুলো বানানো।",
+ "objectives": [
+  "চুপ থাকা জেদ নয়, কেন",
+  "তোতলানো কারও দোষ নয়, কেন",
+  "কীভাবে শুনবেন, কখন দেখাবেন"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি শিশুর কোনো অবস্থা ধরে না। পরীক্ষা ও সিদ্ধান্ত বিশেষজ্ঞের সঙ্গে।",
+ "scenes": [
+  {
+   "id": "qc-onset",
+   "title": "সারা ঘরে পাখি",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "golpoghor",
+     "stretch": 0.3,
+     "poses": {
+      "hero": "tellLeft",
+      "near": "toRight",
+      "by": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-onset-1",
+     "text": "বিকেল। তোয়া নানিকে স্কুলের গল্প বলছে।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-onset-2",
+     "text": "তারপর সামির সব রং ঢেলে দিল! নানি, তুমি হাসবে না!",
+     "start": 4.6,
+     "end": 10.1,
+     "evidence": [],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "qc-onset-3",
+     "text": "তোয়ার কথা কাগজের পাখির মতো। সারা ঘরে ওড়ে।",
+     "start": 10.1,
+     "end": 15.1,
+     "evidence": [],
+     "cue": {
+      "view": "room",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-onset-4",
+     "text": "কাল আপাকে এই গল্পটা বলবি?",
+     "start": 15.1,
+     "end": 18.5,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "qc-onset-5",
+     "text": "সব পাখি নেমে চুপ করে বসল।",
+     "start": 18.5,
+     "end": 21.9,
+     "evidence": [],
+     "cue": {
+      "view": "table",
+      "stage": {
+       "glow": [
+        "hush"
+       ],
+       "poses": {
+        "hero": "hold",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-onset-6",
+     "text": "স্কুলে গেলে আমার গলা খোলে না।",
+     "start": 21.9,
+     "end": 25.6,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "স্কুলে পারি না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    }
+   ],
+   "duration": 25.6
+  },
+  {
+   "id": "qc-door",
+   "title": "ক্লাসের দরজা",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "door",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bencho",
+     "away": [
+      "hero",
+      "near",
+      "up"
+     ],
+     "stretch": 1,
+     "poses": {
+      "came": "rooted",
+      "ma": "standing",
+      "mate": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-door-1",
+     "text": "পাখিগুলো গলার কাছে জড়ো হলো।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-door-2",
+     "text": "তোয়া, নামটা বলো তো।",
+     "start": 3.6,
+     "end": 6.6,
+     "evidence": [],
+     "cue": {
+      "view": "teacher"
+     },
+     "voice": "companion",
+     "who": "teacher",
+     "audio": null
+    },
+    {
+     "id": "qc-door-3",
+     "text": "বলতে চাই। গলা খুলছে না।",
+     "start": 6.6,
+     "end": 9.8,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "came",
+      "stage": {
+       "thoughts": [
+        "বলতে চাই"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "came",
+     "audio": null
+    },
+    {
+     "id": "qc-door-4",
+     "text": "ও তো কথাই বলতে পারে না।",
+     "start": 9.8,
+     "end": 13,
+     "evidence": [],
+     "cue": {
+      "view": "mate",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "voice": "other",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "qc-door-5",
+     "text": "পারে। এখানে পারছে না।",
+     "start": 13,
+     "end": 16,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "came"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-door-6",
+     "text": "ভয়ে কোনো কোনো জায়গায় কথা বন্ধ হয়ে যায়। নাম সিলেক্টিভ মিউটিজম।",
+     "start": 16,
+     "end": 23.1,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "door"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.1
+  },
+  {
+   "id": "qc-freeze",
+   "title": "জেদ নয়, জমে যাওয়া",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "body",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bencho",
+     "away": [
+      "up",
+      "mate",
+      "teacher",
+      "came",
+      "ma"
+     ],
+     "stretch": 1,
+     "poses": {
+      "hero": "frozen",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-freeze-1",
+     "text": "দেখে মনে হয় জেদ। আসলে শরীরটা জমে গেছে।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "audio": null
+    },
+    {
+     "id": "qc-freeze-2",
+     "text": "মুখ স্থির, চোখ স্থির।",
+     "start": 4.6,
+     "end": 7.6,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-freeze-3",
+     "text": "ভয়ে গলায় চাপ লাগে।",
+     "start": 7.6,
+     "end": 10.6,
+     "evidence": [
+      "hey-globus"
+     ],
+     "cue": {
+      "view": "throat",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "ghost",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "solid",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "airways",
+       "neck-shoulder-muscles"
+      ],
+      "labels": [
+       "airways"
+      ],
+      "paths": [],
+      "physiology": {
+       "heartRate": 112,
+       "breathRate": 23,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-freeze-4",
+     "text": "মস্তিষ্ক ভাবছে, এখানে কথা বলা বিপদ।",
+     "start": 10.6,
+     "end": 14.9,
+     "evidence": [
+      "nhs-selective-mutism",
+      "kyriakoulis-2025",
+      "feinstein-2013",
+      "fanselow-2018"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "labels": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 112,
+       "breathRate": 23,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-freeze-5",
+     "text": "এই সাড়া নিজে থেকে আসে। তোয়া বেছে নেয়নি।",
+     "start": 14.9,
+     "end": 19.8,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "ghost",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "highlight": [
+       "amygdala"
+      ],
+      "labels": [
+       "amygdala"
+      ],
+      "paths": []
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "find",
+    "target": "amygdala",
+    "prompt": "বিপদের সাড়ায় কোন অংশ থাকে? খুঁজে ছুঁয়ে দিন।",
+    "success": "ঠিক। এটা অ্যামিগডালা। একা নয়, আরও অনেক অংশের সঙ্গে কাজ করে।"
+   },
+   "note": "সরল করা ছবি। অ্যামিগডালা \"ভয়ের সুইচ\" নয়। কোন শিশুর কেন এমন হয়, ছবিটা তা বলে না।",
+   "duration": 19.8
+  },
+  {
+   "id": "qc-boy",
+   "title": "পাশের বেঞ্চে সামির",
+   "beat": "onset",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "near",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bencho",
+     "away": [
+      "up",
+      "teacher",
+      "came",
+      "ma"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "sit",
+      "near": "tellLeft",
+      "mate": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-boy-1",
+     "text": "সামিরের কথাও আটকায়। তবে অন্যভাবে।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "audio": null
+    },
+    {
+     "id": "qc-boy-2",
+     "text": "কখনো একই শব্দ বারবার আসে।",
+     "start": 4.2,
+     "end": 7.6,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "cue": {
+      "view": "row",
+      "stage": {
+       "glow": [
+        "again"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-boy-3",
+     "text": "কখনো শব্দটা লম্বা হয়ে যায়।",
+     "start": 7.6,
+     "end": 11.2,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "long"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-boy-4",
+     "text": "কখনো শব্দ বেরোতেই চায় না।",
+     "start": 11.2,
+     "end": 14.7,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "block"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-boy-5",
+     "text": "তাড়াতাড়ি বল না!",
+     "start": 14.7,
+     "end": 17.7,
+     "evidence": [],
+     "cue": {
+      "view": "mate"
+     },
+     "voice": "other",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "qc-boy-6",
+     "text": "কী বলব, আমি জানি। শব্দটা শুধু আটকে আছে।",
+     "start": 17.7,
+     "end": 22.3,
+     "evidence": [],
+     "cue": {
+      "view": "near",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "voice": "inner",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "qc-boy-7",
+     "text": "দুটো আলাদা জিনিস। তোয়ার কথা ভয়ে থামে। সামিরেরটা বলার পথে আটকায়।",
+     "start": 22.3,
+     "end": 29.4,
+     "evidence": [
+      "nhs-selective-mutism",
+      "nhs-stammering"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 4
+     },
+     "audio": null
+    }
+   ],
+   "duration": 29.4
+  },
+  {
+   "id": "qc-why",
+   "title": "কারও দোষ নয়",
+   "beat": "clear-thinking",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "sit",
+      "near": "toRight",
+      "doctor": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-why-1",
+     "text": "আমরা কি কোনো ভুল করেছি?",
+     "start": 0,
+     "end": 3.2,
+     "evidence": [],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "qc-why-2",
+     "text": "না। মা-বাবার কোনো কাজে তোতলামি হয় না।",
+     "start": 3.2,
+     "end": 7.8,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "qc-why-3",
+     "text": "কথা বলতে মস্তিষ্কের কয়েকটা জায়গা একসঙ্গে কাজ করে।",
+     "start": 7.8,
+     "end": 13.5,
+     "evidence": [
+      "ninds-brain"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "highlight": [
+       "motor-sensory",
+       "temporal"
+      ],
+      "labels": [
+       "motor-sensory",
+       "temporal"
+      ],
+      "paths": []
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-why-4",
+     "text": "তোতলালে সেই কাজে ছোট তফাত থাকতে পারে।",
+     "start": 13.5,
+     "end": 18,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "cue": {
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-why-5",
+     "text": "যুক্তরাজ্যের হিসাবে ছোটদের ১২ জনে প্রায় ১ জন কোনো সময় তোতলায়।",
+     "start": 18,
+     "end": 24.9,
+     "evidence": [
+      "nhs-stammering"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 88,
+       "breathRate": 18,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-why-6",
+     "text": "তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন।",
+     "start": 24.9,
+     "end": 31.1,
+     "evidence": [
+      "nhs-stammering",
+      "nhs111w-stammering"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "qc-why-7",
+     "text": "তাই তোতলানো দেখলে স্পিচ থেরাপিস্টকে দেখান।",
+     "start": 31.1,
+     "end": 36,
+     "evidence": [
+      "evelina-speech",
+      "nhs-stammering"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "note": "বড়দেরও প্রায় ৫০ জনে ১ জন তোতলান, যুক্তরাজ্যের হিসাবে। দেশের হিসাব জানা নেই।",
+   "duration": 36
+  },
+  {
+   "id": "qc-belief",
+   "title": "চকলেট দেব",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "golpoghor",
+     "stretch": 0.8,
+     "glow": [
+      "hush"
+     ],
+     "poses": {
+      "hero": "hold",
+      "near": "toRight",
+      "by": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-belief-1",
+     "text": "লাজুক মেয়ে। বড় হলে ঠিক হয়ে যাবে।",
+     "start": 0,
+     "end": 4.3,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "qc-belief-2",
+     "text": "এটা শুধু লজ্জা নয়। বসে থাকলে নিজে থেকে না-ও কাটতে পারে।",
+     "start": 4.3,
+     "end": 10.5,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-belief-3",
+     "text": "কাল কথা বললে চকলেট পাবি।",
+     "start": 10.5,
+     "end": 13.8,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "qc-belief-4",
+     "text": "চকলেট চাই। গলা তবু খোলে না।",
+     "start": 13.8,
+     "end": 17.4,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "গলা খোলে না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "qc-belief-5",
+     "text": "লোভ নয়, চাপও নয়। আগে বোঝান, ভয়টা আপনি বুঝেছেন।",
+     "start": 17.4,
+     "end": 23,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "তোয়াকে কী বললে ভালো হয়?",
+    "cue": {
+     "view": "three"
+    },
+    "options": [
+     {
+      "text": "আজ স্কুলে একটা কথা বলতেই হবে!",
+      "fits": false,
+      "cue": {
+       "view": "body",
+       "stage": {
+        "stretch": 1,
+        "glow": [
+         "hush"
+        ]
+       }
+      },
+      "reply": "চাপ বাড়ল। একটা পাখিও নড়ল না।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ]
+     },
+     {
+      "text": "জানি, ওখানে বলতে ভয় লাগে। সময় নে।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.3,
+        "glow": [],
+        "poses": {
+         "hero": "toLeft"
+        }
+       }
+      },
+      "reply": "কেউ বুঝেছে। একটা একটা করে পাখি উঠল।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ]
+     },
+     {
+      "text": "মাথা নাড়লেও চলবে, হাত তুললেও।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.3,
+        "glow": [],
+        "poses": {
+         "hero": "toLeft"
+        }
+       }
+      },
+      "reply": "মুখে না বলেও বোঝানো যায়। সেটাও উত্তর।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ]
+     },
+     {
+      "text": "সবাই শোনো, তোয়া আজ কথা বলেছে!",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "stretch": 1,
+        "glow": [
+         "hush"
+        ]
+       }
+      },
+      "reply": "সবার সামনে নয়। পরে একা পেলে আস্তে বলুন।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ]
+     }
+    ]
+   },
+   "duration": 23
+  },
+  {
+   "id": "qc-wait",
+   "title": "আমরা শুনছি",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "class",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bencho",
+     "away": [
+      "near",
+      "came",
+      "ma"
+     ],
+     "stretch": 0.8,
+     "glow": [
+      "again"
+     ],
+     "poses": {
+      "hero": "sit",
+      "up": "standing",
+      "mate": "toRight",
+      "teacher": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-wait-1",
+     "text": "সামির, তোমার গল্পটা বলো।",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [],
+     "cue": {
+      "view": "teacher"
+     },
+     "voice": "companion",
+     "who": "teacher",
+     "audio": null
+    },
+    {
+     "id": "qc-wait-2",
+     "text": "সামির দাঁড়াল। প্রথম শব্দটাই আটকে গেল।",
+     "start": 3.3,
+     "end": 7.9,
+     "evidence": [],
+     "cue": {
+      "view": "stand",
+      "stage": {
+       "glow": [
+        "block"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-wait-3",
+     "text": "আমি বলে দিই?",
+     "start": 7.9,
+     "end": 10.9,
+     "evidence": [],
+     "cue": {
+      "view": "mate"
+     },
+     "voice": "other",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "qc-wait-4",
+     "text": "না। সামিরই বলবে। আমরা শুনছি।",
+     "start": 10.9,
+     "end": 14.5,
+     "evidence": [
+      "nhs111w-stammering"
+     ],
+     "cue": {
+      "view": "teacher"
+     },
+     "voice": "companion",
+     "who": "teacher",
+     "audio": null
+    },
+    {
+     "id": "qc-wait-5",
+     "text": "আপা তাড়া দিলেন না। কথা শেষও করে দিলেন না।",
+     "start": 14.5,
+     "end": 19.4,
+     "evidence": [
+      "nhs111w-stammering"
+     ],
+     "cue": {
+      "view": "up",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-wait-6",
+     "text": "শব্দগুলো এল। সব কটা, নিজের মতো।",
+     "start": 19.4,
+     "end": 23.3,
+     "evidence": [],
+     "cue": {
+      "view": "class",
+      "ease": 4,
+      "stage": {
+       "glow": [
+        "go"
+       ],
+       "stretch": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-wait-7",
+     "text": "দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক তাঁর উত্তর শোনেননি।",
+     "start": 23.3,
+     "end": 30,
+     "evidence": [
+      "ds-speech"
+     ],
+     "cue": {
+      "view": "up"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-wait-8",
+     "text": "নকল করা বা হাসা ঠাট্টা নয়। কেউ করলে শিক্ষককে বলুন।",
+     "start": 30,
+     "end": 35.7,
+     "evidence": [
+      "stopbullying-kids",
+      "childline-bullying"
+     ],
+     "cue": {
+      "view": "class"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "compare",
+    "prompt": "শব্দ আটকালে কে কী করে, ভেতরে কেমন লাগে মিলিয়ে দেখুন।",
+    "a": {
+     "label": "চুপ করে শোনে",
+     "physiology": {
+      "heartRate": 72,
+      "breathRate": 13,
+      "breathDepth": 0.45,
+      "tension": 0
+     }
+    },
+    "b": {
+     "label": "তাড়া দেয়",
+     "physiology": {
+      "heartRate": 98,
+      "breathRate": 19,
+      "breathDepth": 0.55,
+      "tension": 0.3
+     }
+    },
+    "cue": {
+     "view": "up"
+    }
+   },
+   "note": "মিনিটের স্পন্দনগুলো শুধু বোঝানোর জন্য নেওয়া উদাহরণ।",
+   "duration": 35.7
+  },
+  {
+   "id": "qc-steps",
+   "title": "ছোট ছোট ধাপ",
+   "beat": "steps",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bencho",
+     "away": [
+      "up",
+      "mate",
+      "teacher",
+      "came",
+      "ma"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "hold",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-steps-1",
+     "text": "এবার তোয়া। বলতেই হবে, এমন কোনো ধাপ নেই।",
+     "start": 0,
+     "end": 4.7,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "audio": null
+    },
+    {
+     "id": "qc-steps-2",
+     "text": "ভয় যেখানে কম, সেখান থেকে শুরু। তারপর একটু একটু।",
+     "start": 4.7,
+     "end": 10.2,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "body"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "কোন ধাপে কোন পাখি নামে? একে একে ছুঁয়ে দিন।",
+    "note": "ধাপগুলো উদাহরণ। আপনার শিশুর ধাপ বিশেষজ্ঞের সঙ্গে ঠিক করুন।",
+    "done": "কেউ তাড়া দেয়নি। পাখিগুলো একটা একটা করে নামল।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "stretch": 0,
+      "poses": {
+       "hero": "toLeft",
+       "near": "toRight"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.8
+    },
+    "spots": [
+     {
+      "mark": "card",
+      "name": "পানির কার্ড",
+      "reply": "কার্ড তুললেই আপা বোঝেন, পানি চাই।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ],
+      "cue": {
+       "view": "desk"
+      }
+     },
+     {
+      "mark": "nod",
+      "name": "মাথা নাড়া",
+      "reply": "হ্যাঁ বা না। গলা না খুললেও উত্তর হয়।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ],
+      "cue": {
+       "view": "body"
+      }
+     },
+     {
+      "mark": "whisper",
+      "name": "বন্ধুর কানে",
+      "reply": "শুধু সামিরের কানে, ছোট একটা শব্দ।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ],
+      "cue": {
+       "view": "pair"
+      }
+     },
+     {
+      "mark": "alone",
+      "name": "ফাঁকা ক্লাস",
+      "reply": "ছুটির পর মায়ের সঙ্গে, এই বেঞ্চেই গল্প।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 10.2
+  },
+  {
+   "id": "qc-when",
+   "title": "কখন দেখাবেন",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "golpoghor",
+     "stretch": 0.4,
+     "poses": {
+      "hero": "toLeft",
+      "near": "toRight",
+      "by": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-when-1",
+     "text": "স্কুলে এক মাসের বেশি চুপ? নতুন স্কুলে দুই মাস? ডাক্তারকে বলুন।",
+     "start": 0,
+     "end": 6.7,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "audio": null
+    },
+    {
+     "id": "qc-when-2",
+     "text": "তোতলালে, যে বয়সেই হোক, স্পিচ থেরাপিস্ট।",
+     "start": 6.7,
+     "end": 11.4,
+     "evidence": [
+      "evelina-speech"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-when-3",
+     "text": "আগে কথা বলত, এখন সব জায়গায় কমে গেছে? দেরি করবেন না।",
+     "start": 11.4,
+     "end": 17.3,
+     "evidence": [
+      "cdc-lost-skills"
+     ],
+     "cue": {
+      "view": "body"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-when-4",
+     "text": "হঠাৎ কথা জড়ালে বা মুখ বেঁকে গেলে এখনই ৯৯৯।",
+     "start": 17.3,
+     "end": 22.3,
+     "evidence": [
+      "nhs-stroke",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "three",
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-when-5",
+     "text": "স্পিচ থেরাপি দেশের সব জায়গায় নেই। কোথায় যাবেন, জানতে ১৬২৬৩।",
+     "start": 22.3,
+     "end": 29,
+     "evidence": [
+      "ds-speech",
+      "bd-16263"
+     ],
+     "cue": {
+      "view": "by"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার চেনা কোনো শিশুর কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "বাড়িতে কলকল, স্কুলে একদম চুপ",
+      "cue": {
+       "view": "room"
+      },
+      "reply": "জোর নয়। শিক্ষককে জানান, ডাক্তার দেখান। কারও কারও সঙ্গে অটিজমও থাকে।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ]
+     },
+     {
+      "text": "কথা বলতে বললে মুখ স্থির হয়ে যায়",
+      "cue": {
+       "view": "face"
+      },
+      "reply": "এটা বেয়াদবি নয়। চোখ সরিয়ে একটু সময় দিন।",
+      "evidence": [
+       "nhs-selective-mutism"
+      ]
+     },
+     {
+      "text": "শব্দের শুরুতে আটকায়",
+      "cue": {
+       "view": "pair"
+      },
+      "reply": "শেষ করে দেবেন না। নিজে ধীরে কথা বলুন।",
+      "evidence": [
+       "nhs111w-stammering"
+      ]
+     },
+     {
+      "text": "কথার সময় চোখ টেপে, ঠোঁট কাঁপে",
+      "cue": {
+       "view": "near"
+      },
+      "reply": "তোতলানোর সঙ্গে এমন হতে পারে। স্পিচ থেরাপিস্টকে বলুন।",
+      "evidence": [
+       "nhs111w-stammering"
+      ]
+     }
+    ]
+   },
+   "duration": 29
+  },
+  {
+   "id": "qc-close",
+   "title": "একটা পাখি",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bencho",
+     "away": [
+      "up",
+      "mate",
+      "teacher",
+      "came",
+      "ma"
+     ],
+     "stretch": 0.3,
+     "glow": [
+      "one"
+     ],
+     "poses": {
+      "hero": "toLeft",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "qc-close-1",
+     "text": "কয়েক মাস পরে। একটা পাখি নিজে থেকেই নামল।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-close-2",
+     "text": "তোয়া সেটা সামিরের সামনে রাখল।",
+     "start": 4.8,
+     "end": 8.6,
+     "evidence": [],
+     "cue": {
+      "view": "hand",
+      "stage": {
+       "glow": [
+        "gift"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-close-3",
+     "text": "তোর জন্য।",
+     "start": 8.6,
+     "end": 11.6,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tellLeft"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "qc-close-4",
+     "text": "তুই বল। আমি শুনছি।",
+     "start": 11.6,
+     "end": 14.6,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "qc-close-5",
+     "text": "কাল হয়তো আবার চুপ থাকবে। তাতেও ক্ষতি নেই।",
+     "start": 14.6,
+     "end": 19.5,
+     "evidence": [
+      "nhs-selective-mutism"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "qc-close-6",
+     "text": "দুজনের কথা দুভাবে থামে। দুজনেরই চাই একজন, যে অপেক্ষা করে।",
+     "start": 19.5,
+     "end": 25.8,
+     "evidence": [
+      "nhs-selective-mutism",
+      "nhs111w-stammering"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 25.8
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "samir",
+   "near": "karim"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "সিলেক্টিভ মিউটিজম",
+   "en": "Selective mutism",
+   "meaning": "শিশু এক জায়গায় সহজে কথা বলে, আরেক জায়গায় ভয়ে একদম পারে না। এটা উদ্বেগের একটা অবস্থা, জেদ নয়।",
+   "evidence": [
+    "nhs-selective-mutism"
+   ]
+  },
+  {
+   "term": "তোতলানো",
+   "en": "Stammering",
+   "meaning": "শব্দ বারবার আসে, লম্বা হয় বা আটকে যায়। মা-বাবার কোনো কাজে হয় না।",
+   "evidence": [
+    "nhs-stammering"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "তোয়া স্কুলে কথা বলে না। কোনটা ঠিক?",
+   "options": [
+    "সে জেদ করছে",
+    "ভয়ে গলা খুলছে না",
+    "সে কথা বলতে জানে না"
+   ],
+   "answer": 1,
+   "explain": "বাড়িতে সে কলকল করে। স্কুলে ভয়ে শরীর জমে যায়, ইচ্ছে করে নয়।",
+   "scene": "qc-freeze",
+   "evidence": [
+    "nhs-selective-mutism"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "সামিরের শব্দ আটকে গেছে। আপনি কী করবেন?",
+   "options": [
+    "কথাটা শেষ করে দেব",
+    "বলব, আস্তে বল",
+    "চুপ করে শুনব"
+   ],
+   "answer": 2,
+   "explain": "শেষ করে দেওয়া বা \"আস্তে বল\" বলা সাহায্য করে না। সময় দিন।",
+   "scene": "qc-wait",
+   "evidence": [
+    "nhs111w-stammering"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "স্কুলে চুপ থাকা জেদ নয়, ভয়ে জমে যাওয়া।",
+   "still": "qc-door-3"
+  },
+  {
+   "text": "তোতলানো কারও দোষ নয়।",
+   "still": "qc-boy-2"
+  },
+  {
+   "text": "কথা শেষ করে দেবেন না। শুনুন।",
+   "still": "qc-wait-5"
+  },
+  {
+   "text": "লোভ বা চাপ নয়, ছোট ছোট ধাপ।",
+   "still": "qc-steps-1"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়। শিক্ষকের উত্তর না শোনার কথাটা দেশের এক সংবাদপত্রের লেখা থেকে।",
+  "তোতলানো কোনো কণ্ঠে অভিনয় করা হয় না, লেখাতেও ভাঙা শব্দ নেই। কাগজের পাখি তা দেখায়।",
+  "সিলেক্টিভ মিউটিজম আর তোতলানো দুটো আলাদা জিনিস। গল্প তা মুখে বলে।",
+  "শেষে তোয়া সেরে যায় না। একটা কথা বলে, আর বলা হয় কাল আবার চুপ থাকতে পারে।",
+  "সংখ্যাগুলো যুক্তরাজ্যের। বাংলাদেশের হিসাব পাওয়া যায়নি, গল্প তা বলে।",
+  "শিশু মনোরোগ বিশেষজ্ঞ ও স্পিচ থেরাপিস্টের দেখা বাকি।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "তোয়া ও সামিরের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 257.6
+}
