@@ -25,6 +25,7 @@ Write your row **before** you start, commit and push it at once, so nobody else 
 | Who | Job | Files or folders held | Since | Branch |
 |---|---|---|---|---|
 | Cloud agent | Items 2, 3, 4 and 7 of "Next": the three failing suites, and the 25 children's own bodies | `src/engine/AnatomyEngine.ts`, `src/stage/young.ts`, `src/stage/Stage.ts`, `src/stage/Figure.ts`, `src/ui/LessonPage.tsx`, `src/narration/`, `tests/e2e/run.mjs`, `tests/e2e/stories/{two-mirrors,hurt-at-home}*` | 2026-12-24 05:35 | `feature/work` |
+| Cloud agent (faces) | Job ৪, faces, for **Rakib only**, seen in `panic-inside`; the two known faults of `Figure.ts` from ১খ (agreed: this file is held here, not in the row of the children) | `tools/people/build.mjs`, `src/stage/Figure.ts`, `public/models/people/rakib.glb` | 2026-12-24 05:35 | `feature/work` |
 
 Rules when several work at once:
 
