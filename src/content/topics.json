@@ -290,12 +290,19 @@
   "group": "loss"
  },
  {
-  "id": "t22",
+  "id": "after-trauma",
   "title": "ট্রমার পর",
-  "line": "",
+  "line": "হাসানের মোড়",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "at-time-3",
+  "beside": "at-outside",
+  "group": "loss",
+  "feels": [
+   "হঠাৎ শব্দে চমকে উঠি",
+   "পুরোনো ভয়ের সময়টা ফিরে আসে",
+   "কিছু জায়গা এড়িয়ে চলি"
+  ]
  },
  {
   "id": "t23",
