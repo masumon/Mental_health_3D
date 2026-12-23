@@ -178,6 +178,20 @@ export const POSES = {
   explain: of(sit, { lean: 6, nod: 5, ease: 0.5, mouth: 0.25, handR: [-0.15, 0.78, 0.33], palmR: [0.25, 1, 0.1], aimR: [-0.2, 0.15, 1], elbowR: [-0.9, -1, -0.2], curlR: 0.2 }),
   /** A child bent over a low table, both hands busy. */
   play: of(sit, { lean: 14, nod: 20, eyes: [0, -14], ease: 0.35, handL: [0.12, 0.6, 0.42], handR: [-0.1, 0.6, 0.44], aimL: [-0.25, -0.3, 1], aimR: [0.25, -0.3, 1], curlL: 0.55, curlR: 0.6 }),
+  /** His voice has slipped: a hand goes to the throat, standing. */
+  voice: of(stand, { lean: 2, nod: 5, look: 3, eyes: [2, -2], shoulders: 0.016, worry: 0.55, ease: 0, mouth: 0.18, handR: [-0.055, 1.26, 0.19], palmR: [0.1, -0.1, -1], aimR: [0.6, 0.8, -0.1], elbowR: [-1, -0.8, 0.1], curlR: 0.28 }),
+  /** A school bag held before the chest with both arms, standing and on a seat. */
+  bagHeld: of(stand, { lean: 3, nod: 8, eyes: [0, -6], shoulders: 0.028, worry: 0.5, ease: 0, handL: [-0.07, 1.06, 0.3], palmL: [0.1, 0, -1], aimL: [-0.96, 0.18, 0.1], elbowL: [1, -0.7, 0.1], curlL: 0.35, handR: [0.07, 0.96, 0.31], palmR: [-0.1, 0, -1], aimR: [0.96, 0.12, 0.1], elbowR: [-1, -0.8, 0.1], curlR: 0.35, footL: [0.075, 0, 0.01], footR: [-0.075, 0, 0] }),
+  bagSit: of(sit, { lean: 2, nod: 9, eyes: [0, -7], shoulders: 0.03, worry: 0.6, ease: 0, handL: [-0.06, 0.9, 0.3], palmL: [0.1, 0, -1], aimL: [-0.96, 0.18, 0.1], elbowL: [1, -0.7, 0.1], curlL: 0.35, handR: [0.06, 0.81, 0.31], palmR: [-0.1, 0, -1], aimR: [0.96, 0.12, 0.1], elbowR: [-1, -0.8, 0.1], curlR: 0.35 }),
+  /** In a small boat, an oar on the right side, or on the left. */
+  row: of(sit, { lean: 6, turn: -8, nod: 2, look: 4, ease: 0.45, handL: [-0.075, 0.985, 0.27], palmL: [0.2, -0.9, -0.3], aimL: [-0.9, 0.05, 0.35], elbowL: [1, -0.5, 0.1], curlL: 0.8, handR: [-0.335, 0.665, 0.315], palmR: [0.6, 0.2, -0.75], aimR: [0.75, 0.1, 0.6], elbowR: [-1, -0.6, -0.3], curlR: 0.85 }),
+  rowLeft: of(sit, { lean: 6, turn: 8, nod: 2, look: -4, ease: 0.45, handR: [0.075, 0.985, 0.27], palmR: [-0.2, -0.9, -0.3], aimR: [0.9, 0.05, 0.35], elbowR: [-1, -0.5, 0.1], curlR: 0.8, handL: [0.335, 0.665, 0.315], palmL: [-0.6, 0.2, -0.75], aimL: [-0.75, 0.1, 0.6], elbowL: [1, -0.6, -0.3], curlL: 0.85 }),
+  /** A child who holds on to the cloth of somebody at her left, with both hands. */
+  cling: of(stand, { lean: 2, turn: 24, look: 14, eyes: [-8, 6], nod: -4, shoulders: 0.026, worry: 0.8, ease: 0, handL: [0.24, 1.0, 0.13], palmL: [0.7, 0, -0.7], aimL: [0.6, 0.4, 0.7], curlL: 0.8, handR: [0.18, 0.88, 0.2], palmR: [0.7, 0, -0.7], aimR: [0.8, 0.2, 0.6], elbowR: [-0.7, -1, 0.1], curlR: 0.8 }),
+  /** Down on the knees to be as low as a child in front, one hand on the child's arm. */
+  atEye: of(stand, { hip: [0, 0.42, -0.02], lean: 4, nod: 4, eyes: [0, -2], ease: 0.6, worry: 0.02, handR: [-0.1, 0.8, 0.38], palmR: [0.5, -0.8, 0.1], aimR: [0.1, 0.05, 1], elbowR: [-1, -0.8, -0.2], curlR: 0.25, handL: [0.13, 0.45, 0.2], palmL: [-0.1, -1, 0], aimL: [-0.3, -0.2, 1], elbowL: [1, -0.2, -0.6], curlL: 0.3, footL: [0.11, 0, -0.34], footR: [-0.11, 0, -0.34] }),
+  /** One hand up to wave, from a little way off. */
+  bye: of(stand, { nod: 3, look: 2, ease: 0.75, worry: 0, handR: [-0.3, 1.5, 0.16], palmR: [0.1, 0, 1], aimR: [-0.05, 1, 0.05], elbowR: [-1, -0.8, 0], curlR: 0.1 }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];

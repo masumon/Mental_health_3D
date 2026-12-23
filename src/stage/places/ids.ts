@@ -96,6 +96,11 @@ export const PLACE_IDS = [
   'dorji',
   'dorjiraat',
   'dialysis',
+  'ayna',
+  'iskul',
+  'chador',
+  'bichana',
+  'nouka',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 
@@ -153,6 +158,7 @@ export const WHO = [
   'titli',
   'toya',
   'samir',
+  'tunirma',
   'sajeda',
   'kajol',
   'motin',

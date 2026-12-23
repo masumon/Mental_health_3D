@@ -85,16 +85,14 @@ import { tong } from './stall';
 import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
-import { tiffin } from './tiffin';
-import { matirghor } from './matirghor';
-import { bencho } from './bencho';
-import { golpoghor } from './golpoghor';
-import { pukur } from './pukur';
-import { khela, kotha } from './kotha';
 import { sebaghor, sebaraat } from './sebaghor';
 import { ward } from './ward';
 import { dorji, dorjiraat } from './dorji';
 import { dialysis } from './dialysis';
+import { ayna, bichana } from './ayna';
+import { chador } from './chador';
+import { iskul } from './iskul';
+import { nouka } from './nouka';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -193,4 +191,9 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   dorji,
   dorjiraat,
   dialysis,
+  ayna,
+  iskul,
+  chador,
+  bichana,
+  nouka,
 };

@@ -5,6 +5,8 @@ import type { PlaceId } from './ids';
 export const SOUND: Record<PlaceId, Nature | null> = {
   mess: 'night',
   tong: 'morning',
+  iskul: 'morning',
+  chador: 'morning',
   stall: 'morning',
   chamber: 'off',
   bus: 'off',
@@ -96,4 +98,7 @@ export const SOUND: Record<PlaceId, Nature | null> = {
   dorji: 'morning',
   dorjiraat: 'night',
   dialysis: 'off',
+  ayna: 'morning',
+  bichana: 'morning',
+  nouka: 'morning',
 };

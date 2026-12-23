@@ -54,7 +54,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | After flood and cyclone: Sufia's yard, 10 scenes | `#/lesson/after-flood` | written, not run yet, REVIEW REQUIRED |
 | Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | written, not run yet, REVIEW REQUIRED |
 | After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | written, not run yet, REVIEW REQUIRED |
-| Small children's fear and anger: Tuni's room, 10 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
+| Small children's fear and anger: Tuni's room, 12 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
 | The first visit: behind the counsellor's and the psychiatrist's door, 9 scenes | `#/lesson/first-visit` | written, not run yet, REVIEW REQUIRED |
 | The first few minutes beside someone in distress, 11 scenes | `#/lesson/first-minutes` | written, not run yet, REVIEW REQUIRED |
 | When to see a doctor, and when it cannot wait, 9 scenes | `#/lesson/when-to-go` | written, not run yet, REVIEW REQUIRED |
@@ -91,7 +91,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Silent at school, or words that stick: Toya, Samir and the paper birds, 10 scenes | `#/lesson/quiet-child` | written, not run yet, REVIEW REQUIRED |
 | A husband marries again, seen by all four sides: Sajeda, Kajol, Motin and ten-year-old Jhuma, one yard with two doors, 10 scenes | `#/lesson/two-homes` | written, not run yet, REVIEW REQUIRED |
 | Phone and games: Sakib, the mosquito net and the doors, 10 scenes | `#/lesson/one-more` | written, not run yet, REVIEW REQUIRED |
-| Everybody asks about the body: Hashem the tailor and the shutter of his shop, 10 scenes | `#/lesson/long-illness` | written, not run yet, REVIEW REQUIRED |
+| Growing up: Raju and Meem, two mirrors and a boat, 10 scenes | `#/lesson/two-mirrors` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Practice for good days: letting muscles go, time for worry, before sleep, one small task | `#/practice` | written, not run yet, REVIEW REQUIRED |
@@ -101,6 +101,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Recorded Bangladeshi voice | [voice](docs/assets-and-licences.md#voice) | BLOCKED: uses the phone's own Bengali voice |
 | All other topics | [docs/topics](docs/topics/README.md) | each has a builder on its own branch; all are listed on the home page |
 | The one who cares for everyone: Halima and the tea that goes cold, 10 scenes | `#/lesson/carer` | written, not run yet, REVIEW REQUIRED |
+| Everybody asks about the body: Hashem the tailor and the shutter of his shop, 10 scenes | `#/lesson/long-illness` | written, not run yet, REVIEW REQUIRED |
 
 ## Run
 

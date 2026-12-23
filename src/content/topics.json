@@ -8,6 +8,7 @@
   "main": true,
   "still": "in-onset-2",
   "beside": "in-companion",
+  "more": { "to": "#/lesson/panic-attack", "say": "শরীরের ভেতর আরও গভীরে", "icon": "body" },
   "group": "mind",
   "feels": [
    "বুক ধড়ফড় করে",
@@ -22,6 +23,7 @@
   "area": "mental",
   "status": "PROTOTYPE",
   "still": "brain-3",
+  "more": { "to": "#/lesson/panic-inside", "say": "রাকিবের গল্প: বাইরে কেমন দেখায়", "icon": "show" },
   "group": "mind"
  },
  {
@@ -398,20 +400,30 @@
   "status": "PROTOTYPE",
   "still": "cf-torch-1",
   "beside": "cf-torch",
+  "more": { "to": "#/body/child", "say": "বড়দের জন্য: ছোটদের শরীরে কী হয়", "icon": "body" },
   "group": "young",
   "feels": [
    "অন্ধকারে ভয় পায়",
    "রেগে গিয়ে কাঁদে",
-   "ভয়ে পেট ব্যথা করে"
+   "ভয়ে পেট ব্যথা করে",
+   "স্কুলে মাকে ছাড়তে চায় না",
+   "রাতে বিছানা ভেজায়"
   ]
  },
  {
-  "id": "t15",
-  "title": "কৈশোর: শরীর, মন, পরিচয়",
-  "line": "",
+  "id": "two-mirrors",
+  "title": "কৈশোর: শরীর ও মন",
+  "line": "আমি কি স্বাভাবিক?",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "kb-voice-5",
+  "beside": "kb-mother",
+  "group": "young",
+  "feels": [
+   "শরীর বদলে যাচ্ছে, লজ্জা লাগে",
+   "আমি কি স্বাভাবিক?",
+   "চেহারা নিয়ে কথা শুনতে হয়"
+  ]
  },
  {
   "id": "exam-bullying",
@@ -630,6 +642,7 @@
   "status": "PROTOTYPE",
   "still": "oa-onset-2",
   "beside": "oa-outside",
+  "more": { "to": "#/body/older", "say": "বয়স হলে শরীরে কী বদলায়", "icon": "body" },
   "group": "loss",
   "feels": [
    "একই গল্প আবার বলি",

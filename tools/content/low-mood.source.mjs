@@ -20,7 +20,7 @@ const at = (view, stage, rest = {}) => { const { place, ...s } = stage; return s
 export default {
   schemaVersion: '1.1.0',
   id: 'low-mood',
-  version: '0.1.0',
+  version: '0.3.0',
   title: 'মন খারাপ থেকে বিষণ্নতা',
   subtitle: 'দুটো ঘর, একই ভার',
   audience: 'যাঁর কিছুই আর ভালো লাগে না, আর যিনি তাঁর পাশে থাকেন',
@@ -73,6 +73,7 @@ export default {
         { text: 'মন এত নেমে গেলে মাথা নিজের দোষটাই বেশি দেখে।', ev: ['who-depression', 'nhs-depression-symptoms'], cue: { view: 'face' } },
         { text: 'কথাগুলো সত্যি মনে হয়। কিন্তু এগুলো মন খারাপের কথা, মানুষটার পরিচয় নয়।', ev: ['who-mhgap-dep', 'rcpsych-depression'], cue: { view: 'face', ease: 5, stage: { mood: 0.6, thoughts: [] } } },
         { text: 'এক-দুই দিন মন খারাপ থাকা কিন্তু রোগ নয়। সবারই হয়, আবার হালকাও হয়ে আসে।', ev: ['nhs-low-mood'], cue: { view: 'three', physiology: calm, ease: 6, stage: { away: [], mood: 0.1, poses: { hero: 'stir', near: 'toRight', by: 'standing' } } } },
+        { id: 'lo-thoughts-6b', text: 'জীবনে বড় বদলের পর কিছুদিন কষ্ট পাওয়াও রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।', ev: ['nhs-low-mood'], cue: { view: 'face' } },
       ],
     },
     {
@@ -208,5 +209,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই ঘরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই ঘরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'বদলের পরের স্বাভাবিক কষ্টের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

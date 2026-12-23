@@ -15,7 +15,7 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 3. Follow [making-a-story](making-a-story.md) from step 1 to 6.
 4. Hold it to [the owner's points and the five promises](review/five-points.md) and add its row there.
 5. `npm run content`, then `npm run check -- quick`, then `npm run e2e -- <lesson id>`. Look at every new picture in `public/fallback/`.
-6. Set `done` in `state.json`, `npm run specs`, merge into `main`, push.
+6. Set `done` in `state.json`, `npm run specs`, `npm run sheets`, merge into `main`, push.
 
 Some topics need more care than the rest:
 
@@ -34,18 +34,18 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | | What | Where | State |
 |---|---|---|---|
 | **1, emergency** | A new mother suddenly confused, sleepless, hearing or believing strange things: hospital today, not "আছর" | T08 | written: `pp-urgent` in `postpartum`. To be looked at, and read by a psychiatrist |
-| **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written in both: `old-age` (`oa-help-4`) and `memory` (its help scene, with 999). `memory` does not yet say **why** (infection, medicine): one line |
-| 3 | Child who cannot leave the mother; the school gate | T14 | open |
-| 4 | Bed-wetting: never the child's fault, never punishment | T14 | open |
-| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | open in `child-fear`; T27 is being written |
-| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03 | open in `sleep-paralysis`; T19 is being written |
-| 7 | Hair pulling, skin picking, never throwing away | T25 | open |
-| 8 | Mood before the period | T15, T28 | open in `children-away`; T15 is being written |
-| 9 | Those a migrant worker leaves behind | T11, T28 | open in `children-away`; T11 is being written |
-| 10 | Fear of going out at all | T36, T01 | open in `panic-inside`; T36 is being written |
+| **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written: `oa-help-4` in `old-age`; `me-doctor-5b` (why) and `me-doctor-6` (999) in `memory` |
+| 3 | Child who cannot leave the mother; the school gate | T14 | in `child-fear`, scene `cf-gate` |
+| 4 | Bed-wetting: never the child's fault, never punishment | T14 | in `child-fear`, scene `cf-wet` |
+| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | written: `cf-anger-3b`, `-3c` and `cf-doctor-5d` in `child-fear`; `an-help-3b`, `-3c` in `anger` |
+| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03, T02 | written: pills in `sleep-paralysis` (`sl-worse-4`), `after-flood`, `two-homes`, `therapies`; painkillers in `tension` (`te-belief-4`); jarda, gul, cigarettes in `tension` (`te-belief-4b`, `-4c`). No source of ours is about jarda or gul themselves: look for one from Bangladesh |
+| 7 | Hair pulling, skin picking, never throwing away | T25 | written, two lines: `oc-outside-5b`, `-5c` in `ocd` |
+| 8 | Mood before the period | T15, T28 | written in `two-mirrors` (`kb-steps-2`, `-3`) and in `#/inside` (`cycle`) |
+| 9 | Those a migrant worker leaves behind | T11, T28 | one line in `men` (`mn-abroad-3b`). A wife's own story at home is not written; the one study we opened from Matlab ([West 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7440486)) found no clear difference in depression, so nothing on screen says there is one |
+| 10 | Fear of going out at all | T36, T01 | written: `ph-avoid-4b` in `phobia`; `panic-attack` (`help-3`) |
 | 11 | People who had to flee, Rohingya people | T21, T22 | open; someone from the community reads it first |
-| 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | open |
-| 13 | Needles and blood (T36); skin colour at more length (T15; T40 has it); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
+| 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | written: `lo-thoughts-6b` in `low-mood` |
+| 13 | Needles and blood; skin colour; "ধাতু ক্ষয়"; a death by suicide in the family; hearing things after fever, no sleep or drugs | T36, T15, T40, T12, T23, T30 | written: `phobia`, `two-mirrors` and `food-and-body`, `marriage-health`, `grief`, `voices` (`vo-doctor-2`, `-2b`) |
 
 ## 2b. Additions not placed yet
 
@@ -65,7 +65,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 
 ## 3. The body and the hormones
 
-Written on `feature/body`, not run: 31 feelings, 23 roads through the body and 20 bodily causes at `#/inside`, with four bodies from child to old age. What is left, in order: [body guide](body-guide.md), §১৫. Use: [body scene](body-scene.md). What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
+On `main`, not run: 31 feelings, 23 roads through the body and 20 bodily causes at `#/inside`, with four bodies from child to old age. What is left, in order: [body guide](body-guide.md), §১৫. Use: [body scene](body-scene.md). What it must end up showing: the brain, heart, lungs, gut, bones and muscles that a person can turn and touch; adrenaline, cortisol, dopamine, serotonin, oxytocin and melatonin, each with where it is made, where it goes, what one feels, and what is **not** known. Rules: never one hormone for one illness, never "chemical imbalance", never "dopamine detox"; every line has a source; say that it is a picture of an idea.
 
 ## 4. Treatment, counselling, exercises, the part others play
 

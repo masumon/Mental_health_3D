@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Kit, board, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
+import { satchel } from './ayna';
 import { fields, sky } from './outside';
 import type { PlaceMaker } from './types';
 
@@ -130,6 +131,9 @@ export const bus: PlaceMaker = ({ high, u }) => {
   outside.add(dome, right, left, road, passing);
   group.add(outside);
 
+  // A school bag held before the chest, for a girl on her way home.
+  const bag = satchel(high, u); bag.position.set(0, 0.86, 0.2); group.add(bag);
+
   let slide = 0;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
   return {
@@ -159,7 +163,8 @@ export const bus: PlaceMaker = ({ high, u }) => {
     marks: {
       window: [-0.36, 1.1, 0.42], handle: [0.66, 1.5, 0.23], bag: [0.72, 0.2, 0.42], bottle: [-0.24, 0.1, 0.44], sign: [-0.35, 1.51, 0.1], flowers: [0.28, 0.9, 3.15], door: [1.95, 0.8, 1.65], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28], near: [0.46, 0.98, 0.1],
     },
-    update(t, dt, moving, stretch) {
+    update(t, dt, moving, stretch, s) {
+      bag.visible = s.poses.hero === 'bagSit';
       if (moving) slide = (slide + dt * 9.5) % SPAN;
       passing.position.z = -slide;
       (right.material as THREE.ShaderMaterial).uniforms.uSlide!.value = slide;

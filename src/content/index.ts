@@ -36,6 +36,8 @@ export interface Topic {
   feels?: string[];
   /** Never listed next to material for teenagers. */
   adultOnly?: boolean;
+  /** Where the last page leads on to: the same thing from the other side, or the real body for the grown-up beside a child. */
+  more?: { to: string; say: string; icon: 'body' | 'show' };
 }
 export const TOPICS = topics as Topic[];
 /** The order people meet the topics in. The adult group is never named on a page teenagers can open. */

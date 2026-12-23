@@ -16,7 +16,7 @@ const asleep = { heartRate: 60, breathRate: 11, breathDepth: 0.45, tension: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'nightmares',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'স্বপ্ন ও দুঃস্বপ্ন',
   subtitle: 'তুলির শেষ না হওয়া সিঁড়ি',
   audience: 'যাঁর দুঃস্বপ্নে ঘুম ভাঙে, আর যিনি তাঁর পাশে ঘুমান',
@@ -139,6 +139,8 @@ export default {
       segments: [
         { text: 'আজ আর ঘুমাবই না।', ev: [], ...inner, cue: { stage: { thoughts: ['ঘুমাবই না'] } } },
         { text: 'রাত জাগলে ভয় কমে না। শুধু পরের দিনটা ভারী হয়।', ev: ['nhs-insomnia'], cue: { ...back('face', { place: 'khata', away: ['near', 'by'], mood: 0.1, poses: { hero: 'doze' } }) } },
+        { id: 'dr-worse-2b', text: 'বই খুলে ঝিমাচ্ছিস? পড়ায় একদম মন নেই!', ev: [], ...khala, cue: { view: 'by', stage: { away: ['near'] } } },
+        { id: 'dr-worse-2c', text: 'মন আছে। ভাঙা ঘুমের পর চোখ লেগে আসে। আগে জিজ্ঞেস করুন, রাতটা কেমন গেল।', ev: ['nhs-insomnia', 'nhs-helping-others'], cue: { view: 'face' } },
         { text: 'শোয়ার আগে ফোন, চা আর সিগারেট বাদ।', ev: ['nhs-insomnia'], cue: { view: 'pair', stage: { ...two, mood: 0 } } },
         { text: 'ভয়ের স্বপ্ন দেখে তাড়াহুড়া করে কিছু ঠিক করবেন না। আগে মনটা শান্ত হোক।', ev: [], cue: { view: 'three', stage: { away: [], poses: { hero: 'sit', near: 'toRight' } } } },
       ],
@@ -192,5 +194,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন ঝিমানো আর ঘরের মানুষের ভুল বোঝা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

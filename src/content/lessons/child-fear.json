@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "child-fear",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "টুনির ঘরে ছায়া",
  "subtitle": "ছোটদের ভয় ও রাগ, মা-বাবার সঙ্গে বসে দেখার গল্প",
  "audience": "৫ থেকে ৯ বছরের শিশু, সঙ্গে একজন বড় মানুষ",
@@ -12,7 +12,8 @@
  "objectives": [
   "ভয় আর রাগ সবারই হয়, আসে আবার যায়, এটা দেখা",
   "ভয় পেলে শরীরে কী হয়, ছবিতে চেনা",
-  "ভয় পেলে কাকে বলতে হয় আর একসঙ্গে কী করা যায়, জানা"
+  "ভয় পেলে কাকে বলতে হয় আর একসঙ্গে কী করা যায়, জানা",
+  "মাকে ছাড়তে ভয় আর বিছানা ভেজানো শিশুর দোষ নয়, এটা বোঝা"
  ],
  "disclaimer": "এটি বোঝার জন্য তৈরি গল্প। চিকিৎসার বিকল্প নয়।",
  "scenes": [
@@ -1011,10 +1012,36 @@
      "audio": null
     },
     {
+     "id": "cf-anger-3b",
+     "text": "জিনিস ভাঙলে আগে জিজ্ঞেস করুন, কী হয়েছে ওর?",
+     "start": 14.4,
+     "end": 19.4,
+     "evidence": [
+      "nhs-child-anger"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-anger-3c",
+     "text": "শাস্তির ভয়ে শিশু মিথ্যাও বলে। সত্যি বললে তাকে নিরাপদ রাখুন।",
+     "start": 19.4,
+     "end": 26,
+     "evidence": [
+      "raisingchildren-lies"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
      "id": "cf-anger-4",
      "text": "মোমবাতি নেভানোর মতো ধীরে ফুঁ দাও।",
-     "start": 14.4,
-     "end": 18.5,
+     "start": 26,
+     "end": 30.1,
      "evidence": [
       "nhs-child-anger",
       "nhs-breathing"
@@ -1055,7 +1082,7 @@
      }
     }
    },
-   "duration": 18.5
+   "duration": 30.1
   },
   {
    "id": "cf-belief",
@@ -1494,6 +1521,583 @@
    "duration": 12.6
   },
   {
+   "id": "cf-gate",
+   "title": "স্কুলের গেট",
+   "beat": "urge",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "iskul",
+     "away": [
+      "kache",
+      "dure"
+     ],
+     "stretch": 0.3,
+     "glow": [],
+     "poses": {
+      "hero": "cling",
+      "ma": "stayRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "cf-gate-1",
+     "text": "সকাল। স্কুলের গেটে টুনি মায়ের ওড়না ছাড়ে না।",
+     "start": 0,
+     "end": 5.3,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "cf-gate-2",
+     "text": "গেটটা কত বড়!",
+     "start": 5.3,
+     "end": 8.3,
+     "evidence": [],
+     "cue": {
+      "view": "gate",
+      "ease": 5,
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "stretch": 1
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "cf-gate-3",
+     "text": "মা যদি আর না আসে?",
+     "start": 8.3,
+     "end": 11.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "thoughts": [
+        "মা আসবে তো?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "cf-gate-4",
+     "text": "এটা জেদ নয়। মাকে ছেড়ে থাকতে ওর ভয় লাগে।",
+     "start": 11.3,
+     "end": 16.2,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "hands",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-gate-5",
+     "text": "মা লুকিয়ে চলে যান না। নিচু হয়ে বসেন।",
+     "start": 16.2,
+     "end": 20.8,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "eye",
+      "ease": 4,
+      "stage": {
+       "away": [
+        "ma",
+        "dure"
+       ],
+       "stretch": 0.6,
+       "poses": {
+        "hero": "hearLeft",
+        "kache": "atEye"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-gate-6",
+     "text": "ছুটির ঘণ্টা বাজলেই আমি এখানে থাকব।",
+     "start": 20.8,
+     "end": 25,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "stretch": 0.3
+      }
+     },
+     "voice": "companion",
+     "who": "kache",
+     "audio": null
+    },
+    {
+     "id": "cf-gate-7",
+     "text": "আপাকে আগেই বলা আছে। তিনি টুনির পাশে থাকেন।",
+     "start": 25,
+     "end": 29.9,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "teacher",
+      "stage": {
+       "poses": {
+        "hero": "stayRight",
+        "kache": "atEye"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-gate-8",
+     "text": "বিদায়টা ছোট। মা হাসিমুখে হাত নাড়েন।",
+     "start": 29.9,
+     "end": 34.4,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "leave",
+      "ease": 5,
+      "stage": {
+       "away": [
+        "ma",
+        "kache"
+       ],
+       "stretch": 0.15,
+       "poses": {
+        "hero": "hearLeft",
+        "dure": "bye"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-gate-9",
+     "text": "ছুটির ঘণ্টা বাজে।",
+     "start": 34.4,
+     "end": 37.4,
+     "evidence": [],
+     "cue": {
+      "view": "bell",
+      "ease": 4,
+      "stage": {
+       "glow": [
+        "bell"
+       ],
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-gate-10",
+     "text": "মা এসেছেন। কথা রাখলে ভরসা বাড়ে।",
+     "start": 37.4,
+     "end": 41.4,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "stage": {
+       "away": [
+        "kache",
+        "dure"
+       ],
+       "glow": [
+        "bell"
+       ],
+       "poses": {
+        "hero": "hearLeft",
+        "ma": "stayRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-gate-11",
+     "text": "শুরুতে অল্প সময়। তারপর একটু একটু করে বেশি।",
+     "start": 41.4,
+     "end": 46.4,
+     "evidence": [
+      "raisingchildren-separation"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "duration": 46.4
+  },
+  {
+   "id": "cf-wet",
+   "title": "ভেজা চাদর",
+   "beat": "aftermath",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chador",
+     "stretch": 0,
+     "glow": [
+      "wet"
+     ],
+     "poses": {
+      "hero": "standing",
+      "near": "kneelCalm",
+      "by": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "cf-wet-1",
+     "text": "আরেক সকালে টুনির বিছানা ভেজা।",
+     "start": 0,
+     "end": 3.7,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "cf-wet-2",
+     "text": "আমি তো ইচ্ছা করে করিনি।",
+     "start": 3.7,
+     "end": 6.9,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "cf-wet-3",
+     "text": "এত বড় মেয়ে, ছি!",
+     "start": 6.9,
+     "end": 9.9,
+     "evidence": [],
+     "cue": {
+      "view": "by",
+      "ease": 4
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "cf-wet-4",
+     "text": "ঘুমে অনেক শিশু প্রস্রাবের চাপ টের পায় না। বালতি ভরে, উপচে পড়ে।",
+     "start": 9.9,
+     "end": 16.8,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "cue": {
+      "view": "bucket",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "wet",
+        "pot"
+       ],
+       "stretch": 1
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-wet-5",
+     "text": "এটা ওর দোষ নয়। শাস্তি দিলে আরও বাড়তে পারে।",
+     "start": 16.8,
+     "end": 21.9,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "wet"
+       ],
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-wet-6",
+     "text": "কিছু হয়নি, মা। চলো, একসঙ্গে ধুই।",
+     "start": 21.9,
+     "end": 26,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "cue": {
+      "view": "near",
+      "stage": {
+       "poses": {
+        "hero": "heed",
+        "near": "kneelCalm",
+        "by": "notice"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "cf-wet-7",
+     "text": "দিনে ঠিকমতো পানি। ঘুমের আগে একবার টয়লেট।",
+     "start": 26,
+     "end": 30.8,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "cue": {
+      "view": "path",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-wet-8",
+     "text": "রাতে একটা ছোট আলো থাকুক, যাতে ডাকতে বা যেতে সহজ হয়।",
+     "start": 30.8,
+     "end": 36.6,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "audio": null
+    },
+    {
+     "id": "cf-wet-9",
+     "text": "বেশির ভাগ শিশুর এটা সময়ের সঙ্গে কমে আসে।",
+     "start": 36.6,
+     "end": 41.4,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "cue": {
+      "view": "fence",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "open"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "বড়রা বলুন: বিছানা ভেজা দেখলে কোনটা বলবেন?",
+    "options": [
+     {
+      "text": "তোমার দোষ নয়। চলো, চাদরটা ধুই।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "glow": [
+         "wet"
+        ],
+        "poses": {
+         "hero": "heed",
+         "near": "kneelCalm",
+         "by": "sit"
+        }
+       }
+      },
+      "reply": "লজ্জা কমল। শিশু নিজেও হাত লাগাতে পারে।",
+      "evidence": [
+       "nhs-bedwetting"
+      ]
+     },
+     {
+      "text": "সবাইকে বলে দেব।",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "glow": [
+         "wet"
+        ],
+        "poses": {
+         "hero": "standing",
+         "near": "kneelCalm",
+         "by": "sit"
+        }
+       }
+      },
+      "reply": "এতে লজ্জা আর ভয় বাড়ে। চাপ থেকেও বিছানা ভিজতে পারে।",
+      "evidence": [
+       "nhs-bedwetting"
+      ]
+     },
+     {
+      "text": "ঘুমের আগে টয়লেটে গেলে, খুব ভালো।",
+      "fits": true,
+      "cue": {
+       "view": "path",
+       "stage": {
+        "glow": [
+         "open"
+        ],
+        "poses": {
+         "hero": "heed",
+         "near": "kneelCalm",
+         "by": "sit"
+        }
+       }
+      },
+      "reply": "যেটা ওর হাতে আছে, সেটার জন্য বাহবা দিন।",
+      "evidence": [
+       "nhs-bedwetting"
+      ]
+     }
+    ]
+   },
+   "duration": 41.4
+  },
+  {
    "id": "cf-doctor",
    "title": "কখন ডাক্তার",
    "beat": "help",
@@ -1624,10 +2228,48 @@
      "audio": null
     },
     {
+     "id": "cf-doctor-5b",
+     "text": "চেষ্টার পরও বিছানা ভেজে? বা ছয় মাস শুকনো থেকে আবার শুরু? ডাক্তার দেখান।",
+     "start": 29.1,
+     "end": 36.7,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "cf-doctor-5c",
+     "text": "ডায়াবেটিস বা কোষ্ঠকাঠিন্য থেকেও এমন হয়।",
+     "start": 36.7,
+     "end": 41.5,
+     "evidence": [
+      "nhs-bedwetting"
+     ],
+     "audio": null
+    },
+    {
+     "id": "cf-doctor-5d",
+     "text": "বারবার চুরি, আগুন দেওয়া, প্রাণীকে কষ্ট দেওয়া হলেও বলুন।",
+     "start": 41.5,
+     "end": 47.8,
+     "evidence": [
+      "raisingchildren-lies"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
      "id": "cf-doctor-6",
      "text": "ছোটবেলায় সাহায্য পেলে পথটা সহজ হয়।",
-     "start": 29.1,
-     "end": 33.5,
+     "start": 47.8,
+     "end": 52.2,
      "evidence": [
       "cdc-act-early"
      ],
@@ -1639,8 +2281,8 @@
     {
      "id": "cf-doctor-7",
      "text": "কেউ মারলে বা ভয় দেখালে বিশ্বাসের একজনকে বলো। ১০৯৮ শিশুদের ফোন।",
-     "start": 33.5,
-     "end": 40.3,
+     "start": 52.2,
+     "end": 59,
      "evidence": [
       "bd-1098"
      ],
@@ -1655,7 +2297,7 @@
      "audio": null
     }
    ],
-   "duration": 40.3
+   "duration": 59
   },
   {
    "id": "cf-close",
@@ -1898,6 +2540,23 @@
     "nhs-child-anxiety",
     "rch-anxiety"
    ]
+  },
+  {
+   "term": "ছেড়ে থাকার ভয়",
+   "en": "Separation anxiety",
+   "meaning": "মা-বাবার কাছ থেকে দূরে থাকতে ভয়। অনেক দিন চললে আর স্কুল আটকে দিলে সাহায্য লাগে।",
+   "evidence": [
+    "raisingchildren-separation",
+    "nhs-child-anxiety"
+   ]
+  },
+  {
+   "term": "বিছানা ভেজানো",
+   "en": "Bedwetting",
+   "meaning": "ঘুমের ভেতর নিজের অজান্তে প্রস্রাব হয়ে যাওয়া। শিশুর দোষ নয়।",
+   "evidence": [
+    "nhs-bedwetting"
+   ]
   }
  ],
  "checks": [
@@ -1932,6 +2591,21 @@
     "nhs-child-anxiety",
     "rch-anxiety"
    ]
+  },
+  {
+   "id": "q3",
+   "question": "বড়দের জন্য: স্কুলের গেটে শিশু কাঁদলে কী করবেন?",
+   "options": [
+    "না বলে চলে যাব",
+    "কখন ফিরব বলে, ছোট করে বিদায় নেব",
+    "বকে ভেতরে পাঠাব"
+   ],
+   "answer": 1,
+   "explain": "কখন যাচ্ছেন আর কখন ফিরবেন, দুটোই বলুন। তারপর কথাটা রাখুন।",
+   "scene": "cf-gate",
+   "evidence": [
+    "raisingchildren-separation"
+   ]
   }
  ],
  "summary": [
@@ -1948,6 +2622,10 @@
    "still": "cf-belief-6"
   },
   {
+   "text": "মাকে ছাড়তে ভয়, ভেজা বিছানা: শিশুর দোষ নয়।",
+   "still": "cf-wet-5"
+  },
+  {
    "text": "অনেক দিন চললে শিশু ডাক্তার দেখান।",
    "still": "cf-doctor-1"
   }
@@ -1957,6 +2635,8 @@
   "ছায়াটা শুরু থেকেই জামার আকারের। হঠাৎ কিছু আসে না, জোরে শব্দ হয় না। ছবিটা নতুন ভয় তৈরি করে কি না, শিশু মনোবিজ্ঞানী আগে দেখবেন।",
   "পাখি, মেঘ, আগুনের বল আর পাহারাদার শেখানোর ছবি, মস্তিষ্কের সত্যিকার অংশের ছবি নয়। শিশুর শরীর খুলে দেখানো হয়নি।",
   "শিশুকে কোনো কথা গোপন রাখতে বলা হয়নি, নাম বা ঠিকানাও চাওয়া হয়নি।",
+  "বিছানা ভেজানোর দৃশ্যে শুধু চাদর আর বালতি দেখানো হয়। টুনি পুরো গল্পে কাপড় পরা, শরীর নিয়ে কোনো ছবি নেই।",
+  "মায়ের শরীর এখন লাবণীর মডেল, অন্য রঙে।",
   "টুনির শরীর এখন বড়দের একটা মডেল ছোট করে বানানো। সত্যিকার শিশুর মডেল এলে src/stage/young.ts থেকে তার লাইনটা মুছে দিতে হবে।"
  ],
  "review": {
@@ -1973,7 +2653,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "টুনির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "স্কুলের গেটে মাকে ছাড়তে ভয়, বিছানা ভেজানো, আর জিনিস ভাঙা ও মিথ্যা বলা যোগ হয়েছে। নতুন অংশও কেউ দেখেননি।"
   }
  ],
- "duration": 217
+ "duration": 335.1
 }

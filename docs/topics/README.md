@@ -24,10 +24,10 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done |
 | [T27](T27.md) | কাজের চাপ ও রাগ | 5 | done |
-| [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on `story/marriage-health`: code written, not run yet |
+| [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | done |
 | [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | done |
 | [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
-| [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | being built now, on a story/ branch, by story builder 6 |
+| [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | done |
 | [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done |
 | [T26](T26.md) | লোকের সামনে ভয় | 6 | done |
 | [T17](T17.md) | মোবাইল ও গেম | 7 | done |
@@ -55,8 +55,8 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
 | [T50](T50.md) | তালাক বা আলাদা হওয়ার পর | 4 | done |
 | [T51](T51.md) | তোতলানো ও চুপ হয়ে যাওয়া শিশু | 8 | done |
-| [T46](T46.md) | যে মানুষটা সেবা করে | 8 | being built now, on `story/carer`: code written, not run yet |
-| [T49](T49.md) | শরীরের খবর সবাই নেয় | 8 | being built now, on `story/long-illness`: code written, not run yet |
+| [T46](T46.md) | যে মানুষটা সেবা করে | 8 | done |
+| T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T52 | বয়সের আগে বউ: অল্প বয়সে বিয়ে | added later | done; its outline is not in the research file yet |
 | T53 | পড়ার বয়সে কাজ আর দূরে থাকা শিশু | added later | done; its outline is not in the research file yet |
 | T54 | এক উঠান, দুই দরজা: স্বামীর দ্বিতীয় বিয়ে | added later | done; its outline is not in the research file yet |

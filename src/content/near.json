@@ -95,10 +95,10 @@
       "evidence": ["nhs-memory-loss"]
     },
     "child-fear": {
-      "sees": ["বাচ্চা অন্ধকারে একা থাকে না", "রেগে জিনিস ছুঁড়ে, কাঁদে"],
+      "sees": ["বাচ্চা অন্ধকারে একা থাকে না", "রেগে জিনিস ছুঁড়ে, কাঁদে", "স্কুলের গেটে মাকে ছাড়ে না"],
       "taken": "জেদ নয়",
       "still": "cf-torch-1",
-      "evidence": ["nhs-child-anxiety"]
+      "evidence": ["nhs-child-anxiety", "raisingchildren-separation"]
     },
     "after-flood": {
       "sees": ["মেঘ দেখলেই অস্থির হয়", "কথার মাঝে থেমে যায়"],
@@ -315,6 +315,12 @@
       "taken": "আলসেমি বা বদমেজাজ নয়, আর \"সে তো বাড়িতেই থাকে\" নয়",
       "still": "cg-onset-6",
       "evidence": ["owh-caregiver", "alz-carers"]
+    },
+    "two-mirrors": {
+      "sees": ["হঠাৎ রেগে যায়, দরজা বন্ধ করে থাকে", "আয়না বা ছবি নিয়ে মন খারাপ করে"],
+      "taken": "বেয়াদবি নয়",
+      "still": "kb-looks-1",
+      "evidence": ["raisingchildren-puberty", "nimh-teen-brain", "unicef-body-image"]
     },
     "long-illness": {
       "sees": ["শরীরের কথা জিজ্ঞেস করলে শুধু বলে, \"ভালো আছি\"", "নিজের যত্ন ও ডাক্তারের তারিখ ছেড়ে দিচ্ছে"],

@@ -1,4 +1,4 @@
 {
   "names": {"hero": "তুলি", "near": "মিতু", "by": "খালা", "doctor": "ডাক্তার"},
-  "noFact": ["dr-onset-1", "dr-onset-2", "dr-onset-3", "dr-onset-4", "dr-onset-5", "dr-wake-3", "dr-outside-3", "dr-belief-1", "dr-belief-2", "dr-rewrite-3", "dr-worse-1", "dr-worse-4", "dr-close-1", "dr-close-3", "dr-close-5"]
+  "noFact": ["dr-onset-1", "dr-onset-2", "dr-onset-3", "dr-onset-4", "dr-onset-5", "dr-wake-3", "dr-outside-3", "dr-belief-1", "dr-belief-2", "dr-rewrite-3", "dr-worse-1", "dr-worse-4", "dr-close-1", "dr-close-3", "dr-close-5", "dr-worse-2b"]
 }

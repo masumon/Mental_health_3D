@@ -27,7 +27,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** fifty-eight lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** sixty lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
@@ -105,7 +105,7 @@ An agent that finds a gap by itself does the same: it adds what belongs to its o
 - Never claim that alpha, beta or gamma sounds change mood.
 - Never copy a real person's voice, and never add a sound, model, picture or font without its licence in [docs/assets-and-licences.md](docs/assets-and-licences.md).
 - Never commit secrets, keys, keystores or anyone's personal details. This repository can be read by anyone.
-- Never edit `src/content/lessons/*.json`, `docs/topics/T*.md` or `docs/evidence-register.md` by hand: they are generated.
+- Never edit `src/content/lessons/*.json`, `docs/topics/T*.md`, `docs/voice/*`, `tools/voice/speakers.json` or `docs/evidence-register.md` by hand: they are generated.
 - Never skip a failing test, force-push, or rewrite `main`.
 - Never report a check as done if it was not run. Say "not tested".
 
@@ -133,6 +133,7 @@ Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev
 | `npm run content` | lessons from `tools/content/*.source.mjs` |
 | `npm run stills -- te-knot-4 te-knot-5` | pictures used when 3D cannot run; `--missing` draws only the new ones, no names draws all |
 | `npm run specs` | topic pages in `docs/topics` |
+| `npm run sheets` | who says each line, a woman or a man, in `docs/voice` |
 
 On Windows and macOS the browser tests use the Chrome or Edge that is installed. If neither is found, set `CHROMIUM_PATH` to the browser's file. If PowerShell refuses to run `npm`, use `npm.cmd` or a Command Prompt.
 
@@ -169,7 +170,7 @@ More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 6. Register the story in the places that `making-a-story.md` lists.
 7. Look at every scene on a phone-shaped and a wide window. Hold it to the [quality bar](docs/quality-bar.md).
 8. `npm run check -- quick`, then `npm run e2e -- <its suite>`.
-9. Set the topic to `done`, `npm run specs`, commit, push the branch, and say what was not tested.
+9. Set the topic to `done`, `npm run specs`, `npm run sheets`, commit, push the branch, and say what was not tested.
 
 ## Before you say it is finished
 

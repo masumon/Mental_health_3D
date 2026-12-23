@@ -14,7 +14,7 @@ const alone = { away: ['near', 'mate'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'men',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'পুরুষের চাপ',
   subtitle: '"কিছু হয়নি"',
   audience: 'যে পুরুষ সব একা বয়ে চলেছেন, আর যাঁরা তাঁকে শুধু চুপ বা রাগী দেখেন',
@@ -41,6 +41,7 @@ export default {
         { text: 'হাজার মাইল দূরে মিজান। ঘরভরা মানুষ, তবু একা।', ev: [], cue: { ease: 4 } },
         { text: 'আব্বু, তুমি কবে আসবা?', ev: [], ...caller, cue: { view: 'call', stage: { glow: ['phone'] } } },
         { text: 'খুব তাড়াতাড়ি, মা। আমি ভালো আছি। কিছু হয়নি।', ev: [], ...me, cue: { view: 'face', stage: { glow: [] } } },
+        { id: 'mn-abroad-3b', text: 'দেশে যিনি একা সব সামলান, তাঁর দিনও ভারী। দুজনেই বলেন, ভালো আছি।', ev: [], cue: { view: 'call' } },
         { text: 'ফোন কাটল। ঘরটা চুপ হয়ে গেল।', ev: [], cue: { view: 'wide', physiology: heavy, stage: { poses: { hero: 'ground' }, stretch: 0.7, mood: 0.35 } } },
         { text: 'বিদেশে টাকা আসে। মনের ভার কমে, এমন নয়। মতলবের এক গবেষণাও তাই বলে।', ev: ['kuhn-2020'], cue: { view: 'picture', stage: { glow: ['picture'] } } },
       ],
@@ -197,5 +198,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দেশে যিনি একা থাকেন, তাঁর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

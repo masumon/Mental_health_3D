@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "sleep-paralysis",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "ঘুম ও বোবায় ধরা",
  "subtitle": "সোহেলের ভোর",
  "audience": "যাঁর ঘুম ভাঙে কিন্তু শরীর নড়ে না, আর যিনি তাঁর পাশে ঘুমান",
@@ -1320,7 +1320,7 @@
    "lens": "inside",
    "setting": "urban",
    "state": {
-    "view": "face",
+    "view": "three",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -1373,26 +1373,56 @@
     "stage": {
      "place": "bela",
      "poses": {
-      "hero": "tired"
+      "hero": "tired",
+      "by": "sit"
      },
      "stretch": 0.6
     }
    },
    "segments": [
     {
+     "id": "sl-why-0a",
+     "text": "সারা দিন ঝিমাস। রাত জেগে মোবাইল দেখিস, না?",
+     "start": 0,
+     "end": 4.9,
+     "evidence": [],
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "sl-why-0b",
+     "text": "মোবাইল নয়। ভয়ে ঘুমটাই ভেঙে গিয়েছিল। কথাটা সে বলতে পারে না।",
+     "start": 4.9,
+     "end": 11.5,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
      "id": "sl-why-1",
      "text": "আমারই কেন হয়?",
-     "start": 0,
-     "end": 3,
+     "start": 11.5,
+     "end": 14.5,
      "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
      "voice": "inner",
      "audio": null
     },
     {
      "id": "sl-why-2",
      "text": "শুধু আপনার নয়। জীবনে একবার হলেও অনেকের হয়।",
-     "start": 3,
-     "end": 8.1,
+     "start": 14.5,
+     "end": 19.6,
      "evidence": [
       "cleveland-sleep-paralysis",
       "olunu-2018"
@@ -1410,8 +1440,8 @@
     {
      "id": "sl-why-3",
      "text": "রাতের শিফট, কম ঘুম, একেক দিন একেক সময়ে শোয়া। এতে বেশি হয়।",
-     "start": 8.1,
-     "end": 14.7,
+     "start": 19.6,
+     "end": 26.2,
      "evidence": [
       "nhs-sleep-paralysis",
       "cleveland-sleep-paralysis",
@@ -1430,8 +1460,8 @@
     {
      "id": "sl-why-4",
      "text": "দুশ্চিন্তা, প্যানিক বা পুরোনো আঘাতের সঙ্গেও এর যোগ আছে।",
-     "start": 14.7,
-     "end": 20.8,
+     "start": 26.2,
+     "end": 32.3,
      "evidence": [
       "nhs-sleep-paralysis",
       "denis-2018"
@@ -1448,7 +1478,7 @@
      "audio": null
     }
    ],
-   "duration": 20.8
+   "duration": 32.3
   },
   {
    "id": "sl-room",
@@ -2280,6 +2310,11 @@
  "publishStatus": "PROTOTYPE",
  "revisions": [
   {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "পরের দিন কেমন দেখায় আর ঘরের মানুষ কী ভাবেন, সেই দুটি কথা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।"
+  },
+  {
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "সোহেলের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
@@ -2290,5 +2325,5 @@
    "note": "ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 259.5
+ "duration": 271
 }

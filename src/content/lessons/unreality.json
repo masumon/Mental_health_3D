@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "unreality",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "সব অবাস্তব লাগা",
  "subtitle": "নাবিলার কাচের দেয়াল",
  "audience": "যাঁর হঠাৎ চারপাশ বা নিজেকে অচেনা লাগে, আর যিনি তাঁর পাশে থাকেন",
@@ -639,18 +639,226 @@
      "audio": null
     },
     {
+     "id": "un-radio-2b",
+     "text": "চাপ বেশি হলে মস্তিষ্ক আগে বিপদের সংকেত দেয়।",
+     "start": 6.7,
+     "end": 11.8,
+     "evidence": [
+      "kyriakoulis-2025",
+      "feinstein-2013",
+      "fanselow-2018"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "labels": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "un-radio-2c",
+     "text": "রক্তে অ্যাড্রিনালিন মেশে। বুক জোরে চলে।",
+     "start": 11.8,
+     "end": 16.4,
+     "evidence": [
+      "openstax-adrenal",
+      "carter-goldstein-2015"
+     ],
+     "cue": {
+      "view": "adrenal",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "solid",
+       "kidneys": "ghost",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "adrenals"
+      ],
+      "labels": [
+       "adrenals"
+      ],
+      "paths": [
+       "sympathetic",
+       "adrenaline"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "un-radio-3",
      "text": "খুব চাপে মনও হয়তো তা-ই করে। ভয় কমাতে গিয়ে সব অনুভূতির আওয়াজ কমিয়ে দেয়।",
-     "start": 6.7,
-     "end": 14.7,
+     "start": 16.4,
+     "end": 24.4,
      "evidence": [
       "medford-2016",
       "nhs-dissociative"
      ],
      "cue": {
       "view": "glass",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
       "stage": {
-       "glow": []
+       "inside": 0,
+       "glow": [],
+       "stretch": 1,
+       "pale": 0.6
       }
      },
      "audio": null
@@ -658,8 +866,8 @@
     {
      "id": "un-radio-4",
      "text": "যাঁদের এমন অনেক দিন ধরে চলে, তাঁদের শরীরের অনুভূতি টের পাওয়ার জায়গাটা কম সাড়া দেয়।",
-     "start": 14.7,
-     "end": 23.6,
+     "start": 24.4,
+     "end": 33.3,
      "evidence": [
       "medford-2016",
       "khalsa-2018"
@@ -722,8 +930,8 @@
     {
      "id": "un-radio-5",
      "text": "সামনের একটা অংশ বেশি সাড়া দেয়, যেন রাশ টেনে ধরে।",
-     "start": 23.6,
-     "end": 29.2,
+     "start": 33.3,
+     "end": 38.9,
      "evidence": [
       "medford-2016"
      ],
@@ -742,8 +950,8 @@
     {
      "id": "un-radio-6",
      "text": "গবেষণাগুলো ছোট। পুরোটা এখনো জানা যায়নি।",
-     "start": 29.2,
-     "end": 33.9,
+     "start": 38.9,
+     "end": 43.6,
      "evidence": [
       "medford-2016"
      ],
@@ -805,7 +1013,7 @@
     }
    ],
    "note": "রেডিও একটা উপমা। মস্তিষ্কের একটা মাত্র জায়গা থেকে এই অনুভূতি আসে না।",
-   "duration": 33.9
+   "duration": 43.6
   },
   {
    "id": "un-outside",
@@ -1943,6 +2151,11 @@
  "publishStatus": "PROTOTYPE",
  "revisions": [
   {
+   "version": "0.2.0",
+   "date": "2026-12-23",
+   "note": "চাপে মস্তিষ্কের সংকেত আর অ্যাড্রিনালিন এখন শরীরের ভেতরে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।"
+  },
+  {
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
@@ -1953,5 +2166,5 @@
    "note": "ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 237.9
+ "duration": 247.6
 }
