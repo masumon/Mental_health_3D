@@ -59,7 +59,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `main` | in the screens, read and not run. What is left of each: [design for everyone, 7](design-for-everyone.md#7-what-we-added-and-what-is-left-of-it) |
 | C2 cheap phones, no internet; C5 privacy | `main` | offline, private, "হালকা" and "3D ছাড়া" in the settings; the welcome says aloud that nothing leaves the phone; traces can be taken away. Not measured on a phone |
 | C3 regional speech, other languages | nobody | open. The text is data, one file per lesson, so a language is another set of files; each waits for a speaker of it |
-| C4 different lives, faiths and places | story builders | part; check the cast when all stories are in |
+| C4 different lives, faiths and places | PC agent, [work list](pc-agent-work-list.md) | part. Checked over all 62: no main story yet in a Hindu, Buddhist or Christian home, in the hills, a haor, a char or a tea garden, and none about a hijra person; each needs a reader from that life first |
 | C9 who made it, what is checked, reporting a mistake | `main` ("পরিচিতি") | written, not run |
 | D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | story builders | written; check each against [the owner's points](review/five-points.md#the-owners-points) |
 

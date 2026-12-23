@@ -99,7 +99,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 | 25 | A professional's review first, then the owner's final yes; no release before | owner | [who looks at what](review/experts.md), [clinical register](clinical-review-register.md) |
 | 29 | Bangladesh first, international later | done | |
 | 30 | What is irrelevant or unproven is left out, with the reason | done | [roadmap](risks-and-roadmap.md#roadmap) |
-| 31 | People, places and movement more real, alive and professional, in old stories too | part | 26 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). A pass over all finished stories has **no owner yet** |
+| 31 | People, places and movement more real, alive and professional, in old stories too | part | 26 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). The pass over all finished stories is steps 6 and 7 of that work list, on the PC, where the pictures can be seen |
 | 32 | A strict check of bugs, clinical and narrative faults | part | [self-review](review/self-review.md) of the first six; later stories only read against their sources; not by a clinician |
 | 33 | The expert sees the finished app at the very end | owner | |
 | 34 | All topics visible in the app, unfinished ones marked | done | `#/topics`, one touch from the home page |
