@@ -315,6 +315,12 @@
       "taken": "আলসেমি বা বদমেজাজ নয়, আর \"সে তো বাড়িতেই থাকে\" নয়",
       "still": "cg-onset-6",
       "evidence": ["owh-caregiver", "alz-carers"]
+    },
+    "two-mirrors": {
+      "sees": ["হঠাৎ রেগে যায়, দরজা বন্ধ করে থাকে", "আয়না বা ছবি নিয়ে মন খারাপ করে"],
+      "taken": "বেয়াদবি নয়",
+      "still": "kb-looks-1",
+      "evidence": ["raisingchildren-puberty", "nimh-teen-brain", "unicef-body-image"]
     }
   }
 }
