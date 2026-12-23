@@ -134,7 +134,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
           { id: 'hero', who: 'sakib', at: [0, BED - 0.01, 0], turn: 0, pose: 'late' },
           { id: 'near', who: 'khala', at: [1.42, 0, 1.44], turn: 226, pose: 'standing', look: { tint: { cloth: '#d6f0c8', scarf: '#fff0cf' } } },
           // The little brother twice: asleep, and in the morning on his way to school. A lesson shows one of the two.
-          { id: 'bhai', who: 'tutul', at: [0.6, BED - 0.07, 0.12], turn: 0, pose: 'side', look: { young: { size: 0.75, head: 1.2, slim: 0.82 }, tint: { cloth: '#ffe2a8', pants: '#7e8fb8' } } },
+          { id: 'bhai', who: 'tutul', at: [0.6, BED - 0.07, 0.12], turn: 0, pose: 'side', look: { tint: { cloth: '#ffe2a8' } } },
           { id: 'by', who: 'tutul', at: BOY, turn: BOYTURN, pose: 'stand' },
         ],
     light: day

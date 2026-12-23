@@ -67,7 +67,7 @@ export const golpoghor: PlaceMaker = ({ high, u }) => {
   return {
     group, hero: 'hero',
     cast: [
-      { id: 'hero', who: 'toya', at: [0, 0, 0], turn: 0, pose: 'sit', look: { tint: { cloth: '#ffcf6e', scarf: '#ffe6b8' } } },
+      { id: 'hero', who: 'toya', at: [0, 0, 0], turn: 0, pose: 'sit', look: { tint: { cloth: '#ffc4dc' } } },
       { id: 'near', who: 'shashuri', at: [0.68, 0, 0], turn: -8, pose: 'toRight', look: { tint: { cloth: '#e7ddc6' } } },
       { id: 'by', who: 'salma', at: [-0.95, 0, 0.62], turn: 112, pose: 'standing', look: { tint: { cloth: '#cfa8d8' } } },
     ],

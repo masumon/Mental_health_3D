@@ -95,7 +95,7 @@ export const biye: PlaceMaker = ({ high, u }) => {
     group, hero: 'hero',
     cast: [
       { id: 'hero', who: 'moyna', at: [0, 0, 0], turn: 0, pose: 'heed' },
-      { id: 'near', who: 'nusrat', at: [-0.56, 0, 0.0], turn: 8, pose: 'hearLeft', look: { tint: { cloth: '#ffcf9e', scarf: '#ffa7b4' } } },
+      { id: 'near', who: 'nusrat', at: [-0.56, 0, 0.0], turn: 8, pose: 'hearLeft', look: { tint: { cloth: '#ff9ec4', scarf: '#ffa7b4' } } },
       { id: 'by', who: 'khala', at: [0.95, 0, 0.78], turn: 230, pose: 'wonder' },
       { id: 'two', who: 'shashuri', at: [-1.02, 0, 0.98], turn: 134, pose: 'standing' },
       { id: 'three', who: 'rahima', at: [1.62, 0, -0.05], turn: 268, pose: 'stand', extra: true },
