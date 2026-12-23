@@ -2603,7 +2603,7 @@
    "year": "2024",
    "kind": "official",
    "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
-   "supports": "পাশে থাকা, শক্ত জিনিস সরানো, এক পাশে কাত করা, মাথার নিচে নরম কিছু, সময় দেখা; চেপে না ধরা, মুখে কিছু না দেওয়া, পুরো সজাগ না হলে পানি বা খাবার নয়; ৫ মিনিটের বেশি, পরপর দুবার, প্রথমবার, গর্ভবতী, আঘাত বা পানিতে হলে জরুরি নম্বর",
+   "supports": "পাশে থাকা, শক্ত জিনিস সরানো, এক পাশে কাত করা, মাথার নিচে নরম কিছু, সময় দেখা; চেপে না ধরা, মুখে কিছু না দেওয়া (দাঁত বা চোয়ালে আঘাত লাগতে পারে), পুরো সজাগ না হলে পানি বা খাবার নয়; ৫ মিনিটের বেশি, পরপর দুবার, প্রথমবার, গর্ভবতী, আঘাত বা পানিতে হলে জরুরি নম্বর",
    "limits": "যুক্তরাষ্ট্রের পাতা; জরুরি নম্বর আলাদা"
   },
   {
@@ -2718,6 +2718,86 @@
    "url": "https://nimh.gov.bd/english/?p=680",
    "supports": "বহির্বিভাগ সকাল ৮টা থেকে দুপুর ২টা ৩০; শুক্রবার ও সরকারি ছুটিতে বন্ধ; টিকিট ১০ টাকা",
    "limits": "পাতায় তারিখ নেই, ভেতরের সংখ্যা ২০১৯ সালের; যাওয়ার আগে জেনে নিতে হবে"
+  },
+  {
+   "id": "who-epilepsy",
+   "org": "WHO",
+   "title": "Epilepsy",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+   "supports": "মস্তিষ্কের একদল কোষে অতিরিক্ত বৈদ্যুতিক সংকেতে খিঁচুনি হয়; ছোঁয়াচে নয়; ঠিকমতো চিকিৎসায় ৭০ শতাংশ পর্যন্ত মানুষ খিঁচুনিমুক্ত থাকতে পারেন; ভুল ধারণা চিকিৎসা থেকে দূরে রাখে",
+   "limits": "মৃগী রোগের কথা; সব খিঁচুনি মৃগী নয়"
+  },
+  {
+   "id": "pabna-outdoor",
+   "org": "মানসিক হাসপাতাল, পাবনা",
+   "title": "কি সেবা কিভাবে পাবেন",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://mentalhospital.pabna.gov.bd/pages/static-pages/697ff42335ce18e1c06dca58",
+   "supports": "বহির্বিভাগ সকাল ৮টা থেকে দুপুর ২টা ৩০; টিকিট দুপুর ১২টার মধ্যে, ১০ টাকা; সরকারি ছুটিতে বন্ধ; সাত দিনের ওষুধ বিনা মূল্যে; ভর্তিতে অভিভাবক, নাগরিকত্ব সনদ, দুটি ছবি ও অভিভাবকের পরিচয়পত্র লাগে; কাউন্সেলিং আছে",
+   "limits": "পাতাটি ২০২৬ সালের ২১ জানুয়ারি হালনাগাদ, ২০২৬-১২-২৩ তারিখে দেখা; নিয়ম ও দাম বদলাতে পারে"
+  },
+  {
+   "id": "pabna-contact",
+   "org": "মানসিক হাসপাতাল, পাবনা",
+   "title": "যোগাযোগ",
+   "year": "2025",
+   "kind": "official",
+   "url": "https://mentalhospital.pabna.gov.bd/pages/static-pages/697f6df335ce18e1c06b2fa5",
+   "supports": "ঠিকানা: হিমায়েতপুর, পাবনা সদর, পাবনা",
+   "limits": "২০২৬-১২-২৩ তারিখে দেখা"
+  },
+  {
+   "id": "dnc-centres",
+   "org": "মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর",
+   "title": "চিকিৎসা কেন্দ্রের তালিকা",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://dnc.gov.bd/pages/static-pages/6922db9d933eb65569e0b50d",
+   "supports": "নেশার সরকারি চিকিৎসাকেন্দ্র ঢাকার তেজগাঁও, চট্টগ্রাম, রাজশাহী ও খুলনায়; লাইসেন্স পাওয়া বেসরকারি কেন্দ্রের তালিকা একই পাতায় আছে",
+   "limits": "২০২৬ সালের ২১ সেপ্টেম্বর হালনাগাদ, ২০২৬-১২-২৩ তারিখে দেখা; বেসরকারি তালিকার ফাইলটা পড়া হয়নি"
+  },
+  {
+   "id": "hpra-medicines",
+   "org": "HPRA (Ireland)",
+   "title": "Taking medicines safely",
+   "year": "",
+   "kind": "official",
+   "url": "https://www.hpra.ie/safety-information/how-we-monitor-safety/medicines/taking-medicines-safely",
+   "supports": "নিজের ওষুধ অন্যকে না দেওয়া, অন্যের ওষুধ না খাওয়া; অন্য ও ভেষজ ওষুধ আর গর্ভের কথা ডাক্তারকে বলা; ডাক্তার না বললে বন্ধ না করা",
+   "limits": "আয়ারল্যান্ডের ওষুধ নিয়ন্ত্রকের সাধারণ পরামর্শ"
+  },
+  {
+   "id": "evelina-school",
+   "org": "Guy's and St Thomas' NHS",
+   "title": "Returning to school after illness",
+   "year": "2022",
+   "kind": "guideline",
+   "url": "https://www.evelinalondon.nhs.uk/resources/patient-information/Back-to-school-after-illness.pdf",
+   "supports": "অল্প অল্প করে স্কুলে ফেরা; বন্ধুদের কী বলবে, আগে দুই-এক লাইন ঠিক করে নেওয়া; স্কুলের সঙ্গে কথা বলা",
+   "limits": "যেকোনো অসুখের পরের কথা, শুধু মনের নয়; পুনঃপর্যালোচনার তারিখ জুলাই ২০২৫ পার হয়েছে"
+  },
+  {
+   "id": "youngminds-school",
+   "org": "YoungMinds",
+   "title": "Problems at school",
+   "year": "",
+   "kind": "charity",
+   "url": "https://www.youngminds.org.uk/young-person/coping-with-life/problems-at-school/",
+   "supports": "কোনটা কঠিন, শিক্ষককে আগে জানানো; ধীরে ফেরা, কম ক্লাস, বাড়তি বিরতি চাওয়া যায়; যা বলতে চায় না, তা বলতে হয় না",
+   "limits": "যুক্তরাজ্যের স্কুলের কথা"
+  },
+  {
+   "id": "who-simh-bd-2020",
+   "org": "WHO",
+   "title": "Special Initiative for Mental Health: Bangladesh situational assessment",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://www.who.int/docs/default-source/mental-health/special-initiative/who-special-initiative-country-report---bangladesh---2020.pdf",
+   "supports": "দেশে ৫৬টি সরকারি হাসপাতালে মানসিক রোগের বহির্বিভাগ; চিকিৎসা দরকার এমন প্রাপ্তবয়স্কদের ৯২ শতাংশের মতো চিকিৎসা পান না; লজ্জা, যাতায়াতের খরচ ও \"ভূতের আছর\" ভাবা বড় বাধা; অনেকে আগে ওঝা-কবিরাজের কাছে যান",
+   "limits": "২০২০ সালের হিসাব; কোন ৫৬টি হাসপাতাল, তার তালিকা এখানে নেই"
   }
  ]
 }

@@ -24,6 +24,8 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 | `first-visit` | part | yes | yes | yes | now part, family yes, when yes, where yes |
+| `first-minutes` | part | part | now | yes | now yes, family yes, when yes, where part |
+| `when-to-go` | yes (`recognise`) | part | now | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
