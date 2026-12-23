@@ -3487,6 +3487,90 @@
    "reviewed": "2026-09-15",
    "supports": "বেশি কাজ বা গতি, কম সহায়তা, হয়রানি, চাকরি হারানোর ভয় ও কম বেতন মনের ঝুঁকি বাড়ায়; কাজের পরিবেশ বদলানো আর ব্যবস্থাপকদের শেখানো মালিকের কাজ",
    "limits": "সারা দুনিয়ার জন্য লেখা; বাংলাদেশের শ্রম আইন বা বকেয়া বেতনের পথ এতে নেই"
+  },
+  {
+   "id": "umich-dopamine",
+   "org": "University of Michigan Psychology",
+   "title": "Dopamine, explained",
+   "year": "2024",
+   "kind": "institution",
+   "url": "https://prod.lsa.umich.edu/psych/news-events/all-news/faculty-news/dopamine--explained.html",
+   "supports": "ডোপামিন সরাসরি আনন্দ নয়, চাওয়া ও এগিয়ে যাওয়ার তাগিদের সঙ্গে বেশি যুক্ত",
+   "limits": "একটি সংবাদ লেখার অংশ; বড় ভিত্তি প্রাণীর ওপর গবেষণা"
+  },
+  {
+   "id": "harvard-dopamine",
+   "org": "Harvard Health Publishing",
+   "title": "Do you need a dopamine detox?",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.health.harvard.edu/brain-health/do-you-need-a-dopamine-detox",
+   "reviewed": "2026-10-14",
+   "supports": "মস্তিষ্কের কাজে ডোপামিন লাগে, তাই তা বাদ দেওয়া যায় না; অভ্যাস ও চারপাশ বদলানো কাজের কথা",
+   "limits": "লেখার যে অংশ খোলা আছে, শুধু তা পড়া হয়েছে"
+  },
+  {
+   "id": "blumenthal-2023",
+   "org": "Blumenthal ও Young",
+   "title": "The Neurobiology of Love and Pair Bonding from Human and Animal Perspectives",
+   "year": "2023",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10295201/",
+   "supports": "প্রেমে মস্তিষ্কের অনেক জায়গা ও একাধিক সংকেত একসঙ্গে জড়িত; দূরে থাকলে মন বারবার সেদিকে যায়",
+   "limits": "অনেক ব্যাখ্যা প্রাণী গবেষণা থেকে; মানুষের fMRI-তে কারণ প্রমাণ হয় না"
+  },
+  {
+   "id": "headspace-breakup",
+   "org": "headspace, Australia",
+   "title": "Dealing with relationship breakups",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.headspace.org.au/young-people/dealing-with-relationship-breakups/",
+   "reviewed": "2025-12",
+   "supports": "দুঃখ, রাগ, একা লাগা সবই হতে পারে; দূরত্ব, অনলাইনে কম দেখা বা মিউট, খাওয়া, বিশ্রাম, নড়াচড়া, পাশের মানুষ; মন খারাপের মাথায় যোগাযোগ না করা",
+   "limits": "সম্পর্ক ভাঙা নিয়ে তরুণদের জন্য লেখা; কত সপ্তাহ, তা বলা নেই"
+  },
+  {
+   "id": "owh-dating-abuse",
+   "org": "Office on Women's Health, U.S.",
+   "title": "Dating violence and abuse",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://womenshealth.gov/relationships-and-safety/other-types/dating-violence-and-abuse",
+   "reviewed": "2026-12-03",
+   "supports": "ফোন, ইমেইল ও সামাজিক মাধ্যম দেখতে চাওয়া, পাসওয়ার্ড চাওয়া, ব্যক্তিগত ছবি পাঠাতে চাপ দেওয়া নির্যাতনের চিহ্ন",
+   "limits": "যুক্তরাষ্ট্রের নারীদের জন্য লেখা; পুরুষও শিকার হতে পারেন, সে কথা আলাদা করে নেই"
+  },
+  {
+   "id": "brook-consent",
+   "org": "Brook, UK",
+   "title": "How to give and get consent",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.brook.org.uk/your-life/how-to-give-and-get-consent/",
+   "reviewed": "2026-10-27",
+   "supports": "সম্মতি চাপ ছাড়া নিজে থেকে দেওয়া; \"না\" না বলা মানে হ্যাঁ নয়; যেকোনো সময় মন বদলানো যায়; অন্যের ইচ্ছা সঙ্গে সঙ্গে মানতে হয়",
+   "limits": "যৌন সম্মতি নিয়ে যুক্তরাজ্যের তরুণদের জন্য লেখা; তারিখটা পাতার শেষ বদলের"
+  },
+  {
+   "id": "nca-sextortion",
+   "org": "National Crime Agency, UK",
+   "title": "Sextortion",
+   "year": "তারিখ নেই",
+   "kind": "official",
+   "url": "https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
+   "supports": "ছবি নিয়ে হুমকিতে টাকা না দেওয়া, যোগাযোগ বন্ধ করা, প্রমাণ না মোছা, জানানো; দোষ ভুক্তভোগীর নয়; টাকা দিলেও হুমকি থামবে, এমন নিশ্চয়তা নেই",
+   "limits": "যুক্তরাজ্যের পাতা; সেখানকার নম্বর এই app-এ নেই"
+  },
+  {
+   "id": "bd-cyber-2026",
+   "org": "বাংলাদেশ সরকার",
+   "title": "সাইবার সুরক্ষা আইন, ২০২৬ (২০২৬ সনের ৮১ নং আইন), ধারা ২৫",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-1710/section-57966.html",
+   "supports": "ব্ল্যাকমেইল, যৌন হয়রানি বা প্রতিশোধের জন্য ক্ষতিকর ছবি বা ভিডিও ছড়ানো, বা ছড়ানোর হুমকি দেওয়া অপরাধ",
+   "limits": "আইনের পাতার সারাংশ পড়া হয়েছে; ভাষা একজন আইনজানা মানুষ মেলাবেন"
   }
  ]
 }

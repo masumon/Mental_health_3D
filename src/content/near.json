@@ -159,6 +159,12 @@
       "taken": "বদলে যাওয়া নয়, টানাপোড়েন",
       "still": "cb-outside-1",
       "evidence": ["repetti-2017", "mayo-male-depression"]
+    },
+    "attraction": {
+      "sees": ["আড্ডায় বসেও ফোনের দিকে তাকিয়ে থাকে", "টুং শব্দে চমকে ওঠে, তারপর চুপ"],
+      "taken": "শুধু ঢং বা প্রেমের নেশা নয়",
+      "still": "at-seen-2",
+      "evidence": ["berridge-robinson-2016", "nhs-helping-others"]
     }
   }
 }

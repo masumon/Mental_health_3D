@@ -110,6 +110,7 @@ export const korridor: PlaceMaker = ({ high, u }) => {
 /* ---------- The path of lights at night ---------- */
 /** Where the path is after `d` metres. It leaves her feet straight and bends slowly away. */
 const along = (d: number): readonly [number, number] => [-0.034 * Math.max(0, d - 0.7) ** 2, d];
+const AWAY: P3 = [0.52, 0.012, 1.42];
 const NEARBY: P3 = [-0.52, 1.2, 0.72];
 const THINGS = { boi: [-0.88, 0.44, 0.44], thala: [0.86, 0.44, 0.44], balish: [-0.62, 0.5, -0.32], cha: [0.64, 0.43, -0.28] } as const;
 type Thing = keyof typeof THINGS;
@@ -147,6 +148,11 @@ export const poth: PlaceMaker = ({ high, u }) => {
   const words = new Kit(high).of('plain'); words.soft([0.3, 0.19, 0.05], 0.05, '#fff1cf').add(new THREE.ConeGeometry(0.036, 0.09, 4), '#fff1cf', { at: [-0.1, -0.115, 0], turn: [180, 0, -22] }); for (const x of [-0.075, 0, 0.075]) words.ball(0.017, '#c98a3c', { at: [x, 0, 0.026] });
   const face = new THREE.MeshBasicMaterial({ vertexColors: true }), bubble = new THREE.Mesh(words.merge(), face); bubble.frustumCulled = false; group.add(bubble);
   const around = light([0, 0, 0], 1.1, '#ffc46e', 0.5), onFace = light([-0.16, 1.1, 0.24], 0.5, '#ffd9a0', 0), screen = light([-0.06, 0.82, 0.32], 0.26, '#a9d3ff', 0.3);
+  // The phone when she has put it away, across the room, and the book she then opens.
+  const lone = new Kit(high).of('plain'); lone.soft([0.075, 0.012, 0.15], 0.006, '#20242e').box([0.066, 0.002, 0.138], '#7fa3cf', { at: [0, 0.007, 0] });
+  const put = solid(group, lone.merge(), placeMaterial(u, { grain: 0 })); put.position.set(AWAY[0], AWAY[1], AWAY[2]); put.rotation.y = 0.4;
+  const pages = new Kit(high).of('plain'); for (const s of [-1, 1]) pages.box([0.125, 0.006, 0.175], '#3f7f8c', { at: [s * 0.062, -0.006, 0], turn: [0, 0, s * 9] }).box([0.118, 0.01, 0.168], '#f5efdc', { at: [s * 0.06, 0.002, 0], turn: [0, 0, s * 9] });
+  const book = solid(group, pages.merge(), placeMaterial(u, { grain: 0.03 })); book.position.set(0.01, 0.815, 0.32); book.rotation.x = 0.62;
   // One small lamp beside each thing of her own life.
   const bulb = new THREE.SphereGeometry(0.017, 12, 8), lamps = NAMES.map((n) => {
     const [x, y, z] = THINGS[n], side = x < 0 ? -0.13 : 0.13, mat = new THREE.MeshBasicMaterial({ color: '#ffd38a' }), o = new THREE.Mesh(bulb, mat); o.position.set(x + side, y + 0.12, z); o.frustumCulled = false; group.add(o);
@@ -185,7 +191,9 @@ export const poth: PlaceMaker = ({ high, u }) => {
       bubble.position.set(px + (NEARBY[0] - px) * here, 0.78 + (NEARBY[1] - 0.78) * here + bob, pz + (NEARBY[2] - pz) * here); bubble.scale.setScalar(1.25 - 0.45 * here);
       bubble.rotation.y = 0.35 * here; face.color.setScalar((0.55 + 0.45 * Math.max(here, 1 - 0.6 * far)) * dim);
       around.position.copy(bubble.position); around.scale.setScalar(1.5 - 0.55 * here); around.material.opacity = (0.35 + 0.3 * here) * dim * (live ? 0.93 + 0.07 * Math.sin(t * 1.3) : 1);
-      onFace.material.opacity = 0.34 * here * dim; screen.material.opacity = (s.poses.hero === undefined || s.poses.hero === 'phone' ? 0.32 : 0) * dim;
+      onFace.material.opacity = 0.34 * here * dim;
+      const held = (s.poses.hero ?? 'phone') === 'phone'; put.visible = !held; book.visible = s.poses.hero === 'read';
+      screen.position.set(held ? -0.06 : AWAY[0], held ? 0.82 : 0.06, held ? 0.32 : AWAY[2]); screen.material.opacity = (held ? 0.32 : 0.24) * dim;
       // The path is lit as far as the message is; past it there is nothing.
       glows.forEach((g, i) => { const d = 0.78 + i * 0.44, end = (2.5 + 5.2 * far) * (1 - 0.75 * here); g.material.opacity = (0.05 + 0.3 * smooth(end + 0.5, end - 0.3, d)) * dim * (live ? 0.85 + 0.15 * Math.sin(t * 0.8 - i * 0.55) : 1); });
       const asked = s.touch.length > 0;

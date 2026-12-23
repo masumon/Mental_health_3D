@@ -39,6 +39,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
 | Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
 | Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
+| Attraction, dopamine, cortisol: one message at the end of a path of light, and four small lamps of her own life, 10 scenes | `#/lesson/attraction` | written, not yet run or seen, REVIEW REQUIRED |
 | Work stress and anger: a day of heat, one pot, and a child who hears only the shout, 10 scenes | `#/lesson/anger` | written, not yet run or seen, REVIEW REQUIRED |
 | Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not run yet, REVIEW REQUIRED |
 | Pressure on men: four men, one sentence, and the sack nobody sees, 10 scenes | `#/lesson/men` | written, not yet run or seen, REVIEW REQUIRED |

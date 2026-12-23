@@ -25,7 +25,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done |
 | [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on story/anger: written in full, not yet type-checked, tested or seen |
 | [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on a story/ branch, by story builder 8 |
-| [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on a story/ branch, by story builder 5 |
+| [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on story/dopamine: written in full, not yet type-checked, tested or seen |
 | [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
 | [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done |
