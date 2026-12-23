@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { LabelLayer } from './labels';
+import { buildForm } from './forms';
 import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
 import { FlowPath } from './paths';
 import { Lens, OVERLAY } from './lens';
@@ -182,7 +183,9 @@ export class AnatomyEngine {
       if (this.disposed) return;
       for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
         const node = gltf.scene.getObjectByName(spec.id);
-        const source = node && ((node as THREE.Mesh).isMesh ? (node as THREE.Mesh) : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
+        const found = node && ((node as THREE.Mesh).isMesh ? (node as THREE.Mesh) : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
+        // A real mesh always wins over one drawn in code.
+        const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
         if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
         this.addPart(spec, source);
       }

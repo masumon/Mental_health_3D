@@ -11,19 +11,58 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 [The table of topics](topics/README.md) says which are `done`, `building` and `open`. For each that is not done:
 
 1. If a branch `story/<name>` exists, take that branch and finish it. Otherwise make one from `main`.
-2. Read its page `docs/topics/T__.md`. If it has none (T37 to T42 came later; T43 to T51 are only named, in [gaps](research/gaps.md)), write its outline first in `docs/research/topics.json`, in the shape of its neighbours, from two or more guidelines (WHO, NICE, NHS, DGHS) that you have opened, and add those to `docs/research/source-register.json`. Then `npm run specs`.
+2. Read its page `docs/topics/T__.md`. If it has none (T37 to T42 came later; T43 to T53 are named, with one line each, in [gaps](research/gaps.md)), write its outline first in `docs/research/topics.json`, in the shape of its neighbours, from two or more guidelines (WHO, NICE, NHS, DGHS) that you have opened, and add those to `docs/research/source-register.json`. Then `npm run specs`.
 3. Follow [making-a-story](making-a-story.md) from step 1 to 6.
 4. Hold it to [the owner's points and the five promises](review/five-points.md) and add its row there.
-5. `npm run content && npm test && npm run build && npm run stills -- --missing && npm run e2e -- <lesson id>`. Look at every new picture in `public/fallback/`.
+5. `npm run content`, then `npm run check -- quick`, then `npm run e2e -- <lesson id>`. Look at every new picture in `public/fallback/`.
 6. Set `done` in `state.json`, `npm run specs`, merge into `main`, push.
 
-Two topics need more care than the rest:
+Some topics need more care than the rest:
 
 - **T40 (food and body)**: no weights, calories, targets, diets, before-and-after bodies or ways of losing weight, not even as a bad example. Show the worry, the family table, the help.
+- **T43 (epilepsy)**: first aid word for word from a current guideline, opened that day; a neurologist reads it before a line is recorded.
+- **T47 (blackmail with pictures)**: never show the picture or how it is done; law and reporting only from an official page.
+- **T48 (storm of feelings)**: no name of a personality disorder, no self-harm shown, told or hinted at.
 
 ## 2. Gaps in the stories that exist
 
 [five-points](review/five-points.md) lists them by letter. To close one: change the line in `tools/content/<story>.source.mjs` (a new line between two others gets its own `id`, so that nothing else is renumbered), `npm run content`, `npm run build`, `npm run stills -- <the new ids>`, look at the pictures, delete the row.
+
+## 2a. Small additions to stories that exist
+
+From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next touches the story adds it. **Emergencies first.** An addition needs its own source, opened that day.
+
+| | What | Where | State |
+|---|---|---|---|
+| **1, emergency** | A new mother suddenly confused, sleepless, hearing or believing strange things: hospital today, not "আছর" | T08 | written: `pp-urgent` in `postpartum`. To be looked at, and read by a psychiatrist |
+| **2, emergency** | An old person confused within hours or days: hospital now, often an infection or a medicine, not age | T31, T29 | written in both: `old-age` (`oa-help-4`) and `memory` (its help scene, with 999). `memory` does not yet say **why** (infection, medicine): one line |
+| 3 | Child who cannot leave the mother; the school gate | T14 | open |
+| 4 | Bed-wetting: never the child's fault, never punishment | T14 | open |
+| 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | open in `child-fear`; T27 is being written |
+| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03 | open in `sleep-paralysis`; T19 is being written |
+| 7 | Hair pulling, skin picking, never throwing away | T25 | open |
+| 8 | Mood before the period | T15, T28 | open in `children-away`; T15 is being written |
+| 9 | Those a migrant worker leaves behind | T11, T28 | open in `children-away`; T11 is being written |
+| 10 | Fear of going out at all | T36, T01 | open in `panic-inside`; T36 is being written |
+| 11 | People who had to flee, Rohingya people | T21, T22 | open; someone from the community reads it first |
+| 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | open |
+| 13 | Needles and blood (T36); weight and skin colour (T40, T15); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
+
+## 2b. Additions not placed yet
+
+[Additions](research/additions.md) is a longer list made for items 51 and 52: what the owner did not know to ask for. Its lines are ours, not the owner's, and most are leads whose source has not been opened. A line leaves this table when it is in the app, or dropped with the reason.
+
+| Part | Holds it now | State |
+|---|---|---|
+| A1 physical causes that feel like a mental problem; A2 every feeling people name; A3 body systems; A4 the body over a life; A5 what changes on the way back; A6 honest limits | `feature/body` | being written |
+| B1 first minutes; B3 who is who and where; B4 medicines in pictures; B5 mistakes to avoid; B6 after getting better; B7 the one who cares; B8 rights | `feature/care` | being written |
+| B2 the two emergencies | stories, see 2a | written, not run |
+| C1 cannot see, hear or read; C6 coming back; C7 choice before a hard scene; C8 showing it to someone; C10 under 18 | `design/ui-ux` | rules in [design for everyone](design-for-everyone.md); screens being written |
+| C2 cheap phones, no internet; C5 privacy | `main` | offline and private already; not measured on a phone. The one spoken line on privacy is open |
+| C3 regional speech, other languages | nobody | open. The text is data, one file per lesson, so a language is another set of files; each waits for a speaker of it |
+| C4 different lives, faiths and places | story builders | part; check the cast when all stories are in |
+| C9 who made it, what is checked, reporting a mistake | `main` (credits page) | part: a way to report a mistake is open |
+| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | story builders | being written; check each against [the owner's points](review/five-points.md#the-owners-points) |
 
 ## 3. The body and the hormones
 
@@ -44,13 +83,13 @@ The phone's own Bengali voice speaks now. To put in recordings:
 
 ## 6. People and places that look less real than they should
 
-The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.
+Nobody holds this now. The guide for it (visual direction, 3D technology, the look of each scene) comes on `docs/vision-and-look`. The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.
 
 ## 7. What only the owner can do
 
 | What | How |
 |---|---|
-| A clinical review | Give a psychiatrist or clinical psychologist the finished app and [the review file](review/clinical-review.docx). Their remarks go line by line into the [clinical register](clinical-review-register.md), with their name and the date |
+| A clinical review | Give a psychiatrist or clinical psychologist the finished app and [the review file](review/clinical-review.docx). The review file was last made for the first six lessons; make it again before giving it (`python tools/review/build.py`; the packages it needs are named at its top). Their remarks go line by line into the [clinical register](clinical-review-register.md), with their name and the date |
 | GitHub Actions | It is off because the account has a billing problem. GitHub > Settings > Billing shows it. The app can be built on a PC without it |
 | Release key, app id, web address, licence of the code | [setup-and-release](setup-and-release.md) |
 | The final yes | After the review, in writing |

@@ -1,0 +1,38 @@
+{
+ "names": {
+  "hero": "রিফাত, মিজান, জাহাঙ্গীর ও কামাল",
+  "near": "সেলিম ও নাসরিন",
+  "mate": "মেসের বন্ধু",
+  "seller": "চা-ওয়ালা",
+  "doctor": "ডাক্তার"
+ },
+ "noFact": [
+  "mn-onset-1",
+  "mn-onset-2",
+  "mn-onset-3",
+  "mn-onset-4",
+  "mn-onset-5",
+  "mn-abroad-1",
+  "mn-abroad-2",
+  "mn-abroad-3",
+  "mn-abroad-4",
+  "mn-sack-1",
+  "mn-sack-2",
+  "mn-sack-5",
+  "mn-father-1",
+  "mn-father-2",
+  "mn-father-3",
+  "mn-belief-1",
+  "mn-belief-2",
+  "mn-belief-3",
+  "mn-belief-5",
+  "mn-friend-3",
+  "mn-friend-4",
+  "mn-steps-1",
+  "mn-doctor-2",
+  "mn-close-1",
+  "mn-close-2",
+  "mn-close-3",
+  "mn-close-4"
+ ]
+}

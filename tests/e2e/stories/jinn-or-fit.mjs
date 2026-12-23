@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 /** Rehana's yard: every mark of the two touch scenes can be reached, and both reach their end. */
-export default async ({ lesson, btn, engine, until, step, clean, ready, LITE }) => {
+export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) => {
   const p = await lesson({ id: 'jinn-or-fit', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);

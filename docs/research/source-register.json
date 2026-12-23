@@ -3071,6 +3071,215 @@
    "last_verified": "2026-12-23"
   },
   {
+   "id": "BD-228",
+   "source_key": "NIMHUSBP",
+   "claim_bn": "বেশির ভাগের বাইপোলার কৈশোরের শেষে বা তরুণ বয়সে শুরু হয়; শুধু বিষণ্নতার ওষুধ একা দিলে উঁচু পর্ব শুরু হতে পারে, তাই একা দেওয়া হয় না।",
+   "source_title": "Bipolar Disorder",
+   "publisher": "National Institute of Mental Health (US)",
+   "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "তথ্যপাতা",
+   "strength_bn": "সরকারি প্রতিষ্ঠানের তথ্যপাতা",
+   "limitations_bn": "যুক্তরাষ্ট্রের তথ্য; কারও ওষুধ ঠিক করার জন্য নয়",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "ডাক্তারকে দুই দিকের কথাই বলা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-229",
+   "source_key": "DEBTASIA",
+   "claim_bn": "এশিয়ার ৯টি গবেষণায় দেনার সঙ্গে বিষণ্নতা, উদ্বেগ, চাপ বা আত্মহত্যার চিন্তার সম্পর্ক পাওয়া গেছে।",
+   "source_title": "Relationship Between Debt and Depression, Anxiety, Stress, or Suicide Ideation in Asia: A Systematic Review",
+   "publisher": "Frontiers in Psychology (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7381269",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "পদ্ধতিগত পর্যালোচনা, ৯টি গবেষণা",
+   "limitations_bn": "বাংলাদেশের কোনো গবেষণা নেই; বেশির ভাগ এক সময়ের জরিপ, কারণ প্রমাণ করে না",
+   "related_topics": [
+    "T11",
+    "T20",
+    "T04"
+   ],
+   "app_use_bn": "কিস্তির দিনের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-230",
+   "source_key": "ADOLWIFE",
+   "claim_bn": "১৫-১৯ বছরের ২,৪০৮ বিবাহিত মেয়ের ১৪.৬%-এর বিষণ্নতার মাপ ছুঁয়েছে; স্বামীর মারধর, হয়রানি ও গর্ভাবস্থায় বেশি, স্বামী ও শাশুড়ির সঙ্গে কাছের সম্পর্কে কম।",
+   "source_title": "Depression among married female adolescents in Bangladesh: the toll of marriage, pregnancy, and violence",
+   "publisher": "Journal of Global Health (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12247659",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "২০১৯-২০ জাতীয় জরিপের তথ্য",
+   "limitations_bn": "এক সময়ের জরিপ; প্রশ্নমালার মাপ, রোগ নির্ণয় নয়",
+   "related_topics": [
+    "T52",
+    "T06",
+    "T41"
+   ],
+   "app_use_bn": "বাল্যবিয়ের গল্পের ভিত্তি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-231",
+   "source_key": "BUSHARASS",
+   "claim_bn": "ঢাকায় গণপরিবহনে চলা ৮০৫ জন মেয়ে ও নারীর ৪৬.৫% ছয় মাসে যৌন হয়রানির কথা বলেছেন; ২৯.৪% ভয় পাওয়ার কথা বলেছেন।",
+   "source_title": "Study: Nearly 47% of women on public transport experience sexual harassment",
+   "publisher": "Aachol Foundation, via Dhaka Tribune",
+   "url": "https://www.dhakatribune.com/amp/bangladesh/289151/study-nearly-47%25-of-women-on-public-transport",
+   "doi": "",
+   "published": "2022-06-03",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "এনজিওর জরিপ, সংবাদপত্রে",
+   "limitations_bn": "বাছাইয়ের পদ্ধতি জানা নেই; পর্যালোচিত গবেষণা নয়",
+   "related_topics": [
+    "T15",
+    "T27",
+    "T26"
+   ],
+   "app_use_bn": "বাসের দৃশ্য, কোনো স্পর্শ না দেখিয়ে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-232",
+   "source_key": "CHILDDOM",
+   "claim_bn": "১৭টি গবেষণায় শিশু গৃহকর্মীদের সবচেয়ে বেশি বলা কষ্ট ছিল কটু কথা ও মানসিক আঘাত (মাঝামাঝি ৫৬.২%); ভারত ও টোগোতে তাদের মন ভালো থাকার মাপ অন্য শিশুদের চেয়ে কম।",
+   "source_title": "Child Domestic Work, Violence, and Health Outcomes: A Rapid Systematic Review",
+   "publisher": "Int J Environ Res Public Health (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8744913",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "দ্রুত পদ্ধতিগত পর্যালোচনা; বাংলাদেশের ২০০৬-এর জরিপও আছে",
+   "limitations_bn": "বেশির ভাগ দুর্বল বা মাঝারি মানের; কারণ প্রমাণ করে না",
+   "related_topics": [
+    "T53"
+   ],
+   "app_use_bn": "পরের ঘরে থাকা শিশুর গল্প",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-233",
+   "source_key": "MADRASAQ",
+   "claim_bn": "ঢাকার মিরপুরের ৬ মাদ্রাসার ৩৭৩ ছাত্রছাত্রীর ৫৬%-এর জীবনমান ভালো; নিরাপদ লাগলে ভালো থাকার সম্ভাবনা বেশি; আবাসিক কি না তাতে স্পষ্ট তফাত পাওয়া যায়নি।",
+   "source_title": "Madrasa student's health-related quality of life and its associated factors: a cross-sectional study from Bangladesh",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11297253",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সরাসরি ছাত্রদের প্রশ্ন করা",
+   "limitations_bn": "শুধু ঢাকা, ৯১% ছেলে; মনের রোগ মাপা হয়নি",
+   "related_topics": [
+    "T53"
+   ],
+   "app_use_bn": "মাদ্রাসাকে দোষ না দিয়ে দেখানো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-234",
+   "source_key": "RTAPTSD",
+   "claim_bn": "ঢাকার এক হাসপাতালে ভর্তি ২০২ জন সড়ক দুর্ঘটনার রোগীর ৪১.১% ট্রমা-পরবর্তী চাপের বাছাই-পরীক্ষায় ধরা পড়েছেন।",
+   "source_title": "Assessment of Post Traumatic Stress Disorder and the Associated Socio Demographic Parameters of Road Traffic Accident Victims",
+   "publisher": "Journal of Bangladesh College of Physicians and Surgeons",
+   "url": "https://www.banglajol.info/index.php/JBCPS/article/view/61888",
+   "doi": "",
+   "published": "2022-12-31",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "দেশের হাসপাতালের তথ্য",
+   "limitations_bn": "এক হাসপাতাল, শুধু ভর্তি রোগী; বাছাই-তালিকা, রোগ নির্ণয় নয়",
+   "related_topics": [
+    "T22"
+   ],
+   "app_use_bn": "দুর্ঘটনার পরের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-235",
+   "source_key": "POLYREV",
+   "claim_bn": "একাধিক স্ত্রীর সংসারে থাকা নারীদের বিষণ্নতার odds প্রায় ২.২৫ গুণ; শিশুদেরও মানসিক কষ্টের মাপ একটু বেশি।",
+   "source_title": "Psychological impact of polygamous marriage on women and children: a systematic review and meta-analysis",
+   "publisher": "BMC Pregnancy and Childbirth (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8667458/",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "২৩টি গবেষণার মেটা-বিশ্লেষণ",
+   "limitations_bn": "বেশির ভাগ আরব দেশের, বাংলাদেশের নেই; কারণ প্রমাণ করে না; উদ্বেগে স্পষ্ট তফাত নেই",
+   "related_topics": [
+    "T41",
+    "T09"
+   ],
+   "app_use_bn": "প্রত্যেকের কষ্ট, কারও বিচার নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-236",
+   "source_key": "RAGGING",
+   "claim_bn": "২০১৯-এ বুয়েটের তদন্ত কমিটির বরাতে সংবাদ: হলের র‍্যাগিংয়ে অনেক ছাত্র বিষণ্ন হয়েছেন, পড়াশোনার ক্ষতি হয়েছে।",
+   "source_title": "Ragging took heavy toll on Buet students",
+   "publisher": "The Daily Star",
+   "url": "https://www.thedailystar.net/backpage/news/ragging-took-heavy-toll-buet-students-1833673",
+   "doi": "",
+   "published": "2019-11-29",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "বিশ্ববিদ্যালয়ের তিন তদন্ত কমিটির কথা",
+   "limitations_bn": "নাম প্রকাশ না করা সদস্যদের কথা; কোনো মাপ নেই",
+   "related_topics": [
+    "T16",
+    "T26"
+   ],
+   "app_use_bn": "কারও নাম বা ঘটনার উল্লেখ নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-237",
+   "source_key": "HCWBD",
+   "claim_bn": "২০২১-এ দেশের ৪ হাসপাতালের ২,৭০৫ ডাক্তার ও নার্সের ৩৯-৫৪%-এর বিষণ্নতা ও ৫২-৬৮%-এর কিছু উদ্বেগ পাওয়া যায় (হাসপাতাল ভেদে)।",
+   "source_title": "Did the COVID-19 pandemic affect levels of burnout, anxiety and depression among doctors and nurses in Bangladesh? A cross-sectional survey study",
+   "publisher": "BMJ Open (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10921535/",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "৯০% সাড়া, বড় নমুনা",
+   "limitations_bn": "মহামারির সময়ের এক জরিপ; গড় বার্নআউট স্বাভাবিক সীমায় ছিল",
+   "related_topics": [
+    "T27",
+    "T46"
+   ],
+   "app_use_bn": "যে সেবা দেয়, তারও ক্লান্তি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
    "id": "BD-301",
    "source_key": "FDSS",
    "claim_bn": "হঠাৎ ফাঁকা হয়ে যাওয়া, কাঁপা বা পড়ে যাওয়া; সব বয়সে, সব সংস্কৃতিতে হয়; মস্তিষ্কের ক্ষতি করে না; একজনের মৃগী ও এটি দুটোই থাকতে পারে; শান্ত থাকা, নরম কিছু দেওয়া, জিনিস সরানো",

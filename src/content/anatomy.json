@@ -810,6 +810,114 @@
    "evidence": [
     "openstax-ans",
     "apa-stress"
+   ],
+   "motion": "gut"
+  },
+  {
+   "id": "lungs",
+   "asset": "body",
+   "name": "ফুসফুস",
+   "term": "Lungs",
+   "color": "#cf9a94",
+   "roughness": 0.62,
+   "texture": "lung",
+   "motion": "lung",
+   "form": "lungs",
+   "group": "breath",
+   "anchors": [
+    [
+     0.09,
+     1.31,
+     0.06
+    ],
+    [
+     -0.09,
+     1.31,
+     0.06
+    ]
+   ],
+   "info": "শ্বাস নিলে ফোলে, ছাড়লে ছোট হয়। আকারটি সরল করে আঁকা, আসল শ্বাসনালির চারপাশে বসানো।",
+   "evidence": [
+    "openstax-breathing"
+   ]
+  },
+  {
+   "id": "bowel",
+   "asset": "body",
+   "name": "অন্ত্র",
+   "term": "Small and large intestine",
+   "color": "#c79384",
+   "roughness": 0.5,
+   "texture": "organ",
+   "motion": "gut",
+   "form": "bowel",
+   "group": "digest",
+   "anchors": [
+    [
+     0.02,
+     1.04,
+     0.07
+    ]
+   ],
+   "info": "খাবার ধীরে সামনে ঠেলে নেয়। চাপের সময় এই চলা কমতে বা বদলাতে পারে। ভাঁজগুলো সরল করে আঁকা।",
+   "evidence": [
+    "statpearls-stress",
+    "konturek-2011"
+   ]
+  },
+  {
+   "id": "striatum",
+   "asset": "brain",
+   "name": "স্ট্রায়াটাম (টান ও অভ্যাস)",
+   "term": "Striatum: caudate, putamen, accumbens",
+   "color": "#c99a86",
+   "roughness": 0.5,
+   "texture": "organ",
+   "form": "striatum",
+   "group": "deep",
+   "anchors": [
+    [
+     0.011,
+     1.623,
+     0.02
+    ],
+    [
+     -0.011,
+     1.623,
+     0.02
+    ]
+   ],
+   "info": "নড়াচড়া, অভ্যাস আর কিছু পাওয়ার টানে কাজ করে। একা কোনো অনুভূতি তৈরি করে না। আকার সরল করে আঁকা।",
+   "evidence": [
+    "ninds-brain",
+    "berridge-robinson-2016"
+   ]
+  },
+  {
+   "id": "arm-bones",
+   "asset": "body",
+   "name": "হাতের হাড়",
+   "term": "Humerus, radius and ulna",
+   "color": "#d9cdb4",
+   "roughness": 0.6,
+   "texture": "bone",
+   "form": "arm-bones",
+   "group": "bone",
+   "anchors": [
+    [
+     0.206,
+     1.25,
+     -0.02
+    ],
+    [
+     -0.206,
+     1.25,
+     -0.02
+    ]
+   ],
+   "info": "হাতের নড়াচড়া, কাঁপুনি আর ঝিনঝিন কোথায়, তা বোঝাতে আঁকা। হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
+   "evidence": [
+    "bodyparts3d"
    ]
   }
  ],
@@ -893,6 +1001,34 @@
     "pituitary",
     "brainstem",
     "cerebellum"
+   ]
+  },
+  {
+   "id": "lungs",
+   "name": "ফুসফুস",
+   "parts": [
+    "lungs"
+   ]
+  },
+  {
+   "id": "gut",
+   "name": "অন্ত্র",
+   "parts": [
+    "bowel"
+   ]
+  },
+  {
+   "id": "reward",
+   "name": "টান ও অভ্যাসের অংশ",
+   "parts": [
+    "striatum"
+   ]
+  },
+  {
+   "id": "arms",
+   "name": "হাতের হাড়",
+   "parts": [
+    "arm-bones"
    ]
   }
  ]

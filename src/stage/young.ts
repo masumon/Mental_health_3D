@@ -20,6 +20,8 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   nayeem: { from: 'sohel', look: { young: { size: 0.95, head: 1.04, slim: 0.93 }, tint: { cloth: '#fff1d6' } } },
   labib: { from: 'imran', look: { young: { size: 0.94, head: 1.04, slim: 0.92 }, tint: { cloth: '#e4ffe9', hair: '#d8c8b8' } } },
   jui: { from: 'nabila', look: { young: { size: 0.95, head: 1.04, slim: 0.94 }, tint: { cloth: '#a9c8ff', scarf: '#f4f4ff' } } },
+  // The friend who comes and stands beside him.
+  himel: { from: 'tanvir', look: { young: { size: 0.95, head: 1.04, slim: 0.93 }, tint: { cloth: '#dcecff' } } },
   // Nineteen: grown, only thinner.
   sakib: { from: 'imran', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#b8c4d8', pants: '#a8b0b8' } } },
 };
