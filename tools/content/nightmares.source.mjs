@@ -29,7 +29,7 @@ export default {
       id: 'dr-onset', title: 'সিঁড়ি শেষ হয় না', beat: 'onset', lens: 'inside', setting: 'urban',
       state: start('shopno', 'wide', { ...lost, stretch: 0.35, mood: 0.1 }, { physiology: rising }),
       segments: [
-        { text: 'পরীক্ষার দিন। তুলি ক্লাসে যাবে।', ev: [], cue: { ease: 4 } },
+        { text: 'পরীক্ষার দিন। তুলি হলে ঢুকবে।', ev: [], cue: { ease: 4 } },
         { text: 'সিঁড়ি শেষ হয় না।', ev: [], cue: { view: 'up', ease: 5, stage: { stretch: 1, mood: 0.25 } } },
         { text: 'দেরি হয়ে গেল। দরজা কোথায়?', ev: [], ...inner, cue: { view: 'face', physiology: high, stage: { mood: 0.35, thoughts: ['দেরি হয়ে গেল', 'দরজা কোথায়?'] } } },
         { text: 'দরজাটা গলে যাচ্ছে।', ev: [], cue: { view: 'door', stage: { thoughts: [] } } },
@@ -41,7 +41,7 @@ export default {
       state: start('khat', 'face', { ...woken, mood: 0.35 }, { physiology: high }),
       segments: [
         { text: 'ধড়ফড় করে ঘুম ভাঙল।', ev: ['nhs-nightmares', 'cleveland-nightmare'], cue: { ease: 1.5 } },
-        { text: 'বুক জোরে কাঁপছে। শ্বাস দ্রুত। শরীর ঘামে ভেজা।', ev: ['cleveland-nightmare'], cue: { ...into('person', person, woken), highlight: ['heart-ventricles', 'airways'], ease: 4 } },
+        { text: 'বুক ঢিপঢিপ করছে। শ্বাস দ্রুত। শরীর ঘামে ভেজা।', ev: ['cleveland-nightmare'], cue: { ...into('person', person, woken), highlight: ['heart-ventricles', 'airways'], ease: 4 } },
         { text: 'এটার মানে কী? খারাপ কিছু হবে?', ev: [], ...inner, cue: { ...back('cheek', { ...woken, thoughts: ['খারাপ কিছু হবে?'] }) } },
         { text: 'এ ঘরে কোনো সিঁড়ি নেই। তুলি নিজের বিছানায়।', ev: ['nhsinform-grounding'], cue: { view: 'wide', physiology: rising, ease: 6, stage: { ...woken, mood: 0.1, thoughts: [] } } },
       ],
@@ -73,7 +73,7 @@ export default {
       state: start('khat', 'top', { ...bed, mood: 0.15 }, { physiology: high }),
       segments: [
         { text: 'মিতুর ঘুম ভাঙে। পাশে তুলির শ্বাস দ্রুত, কপালে ঘাম।', ev: ['cleveland-nightmare'] },
-        { text: 'ভেতরে শেষ না হওয়া সিঁড়ি। বাইরে ছোট্ট একটা ঘর।', ev: [], cue: { view: 'cheek' } },
+        null,
         { text: 'আমি আছি। পানি খাবি?', ev: [], ...mitu, cue: { view: 'near', physiology: rising, stage: { ...sitting } } },
         { text: 'আলো, পানি, চেনা গলা। তুলির শ্বাস ধীরে নামে।', ev: ['nhsinform-grounding', 'mindwell-helper'], cue: { view: 'pair', physiology: calm, ease: 6 } },
       ],
@@ -103,13 +103,14 @@ export default {
       state: start('khata', 'desk', { ...two, stretch: 0, poses: { hero: 'write', near: 'toRight' } }),
       segments: [
         { text: 'একই স্বপ্ন বারবার এলে দিনের আলোয় একটা কাজ করা যায়।', ev: ['aasm-nightmare-2018', 'aasm-irt-children'] },
+        { id: 'dr-rewrite-1b', text: 'তবে সত্যি কোনো ভয়ের ঘটনা স্বপ্নে ফিরে এলে একা করবেন না। বিশেষজ্ঞের সঙ্গে করুন।', ev: ['nhs-nightmares', 'aasm-nightmare-2018'] },
         { text: 'স্বপ্নটা আঁকুন বা লিখুন। তারপর শেষটা বদলে দিন।', ev: ['aasm-nightmare-2018', 'cleveland-nightmare'], cue: { view: 'page', stage: { poses: { hero: 'sit', near: 'toRight' } } } },
         { text: 'সিঁড়ির মাথায় একটা দরজা দিই।', ev: [], ...inner, cue: { view: 'page', ease: 6, stage: { stretch: 1 } } },
         { text: 'নতুন শেষটা রোজ দিনের বেলা একটু ভাবুন।', ev: ['cleveland-nightmare', 'aasm-nightmare-2018'], cue: { view: 'pair', stage: { ...two } } },
       ],
       interaction: {
         type: 'touch', prompt: 'এবার স্বপ্নটা বদলান। চারটা জিনিস ছুঁয়ে দিন।',
-        note: 'পদ্ধতিটা বেশি পরীক্ষা করা হয়েছে বড়দের ওপর। কোনো ভয়ংকর ঘটনার স্বপ্ন হলে একা নয়, বিশেষজ্ঞের সঙ্গে করুন।',
+        note: 'পদ্ধতিটা বেশি পরীক্ষা করা হয়েছে বড়দের ওপর।',
         done: 'একই স্বপ্ন, নতুন শেষ।',
         cue: { view: 'touch', stage: { place: 'shopno', away: ['near'], poses: { hero: 'free' } } },
         from: { stretch: 1, mood: 0.35 },
@@ -127,7 +128,7 @@ export default {
       segments: [
         { text: 'আগে আলো জ্বালান।', ev: ['nhsinform-grounding'] },
         { text: 'নিজেকে বলুন, এটা স্বপ্ন ছিল। আমি আমার ঘরে।', ev: ['nhsinform-grounding'], cue: { view: 'wide' } },
-        { text: 'আস্তে শ্বাস নিন। আরও আস্তে ছাড়ুন।', ev: ['nhs-breathing'], cue: { ...into('breathing', lungs, { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }), physiology: { ...calm, breathRate: 7 }, ease: 5, highlight: ['diaphragm'] } },
+        { text: 'হালকা করে শ্বাস নিন। আরও আস্তে ছাড়ুন।', ev: ['nhs-breathing'], cue: { ...into('breathing', lungs, { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }), physiology: { ...calm, breathRate: 7 }, ease: 5, highlight: ['diaphragm'] } },
         { text: 'রোজ একই সময়ে শোয়া, আর তার আগে একটু শান্ত সময়। এতেও লাভ হয়।', ev: ['nhs-nightmares', 'nhs-insomnia'], cue: { ...back('window', { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }) } },
       ],
     },
@@ -138,7 +139,7 @@ export default {
         { text: 'আজ আর ঘুমাবই না।', ev: [], ...inner, cue: { stage: { thoughts: ['ঘুমাবই না'] } } },
         { text: 'রাত জাগলে ভয় কমে না। শুধু পরের দিনটা ভারী হয়।', ev: ['nhs-insomnia'], cue: { ...back('face', { place: 'khata', away: ['near', 'by'], mood: 0.1, poses: { hero: 'doze' } }) } },
         { text: 'শোয়ার আগে ফোন, চা আর সিগারেট বাদ।', ev: ['nhs-insomnia'], cue: { view: 'pair', stage: { ...two, mood: 0 } } },
-        { text: 'স্বপ্ন দেখে পড়া, বিয়ে বা টাকার বড় সিদ্ধান্ত নেবেন না।', ev: [], cue: { view: 'three', stage: { away: [], poses: { hero: 'sit', near: 'toRight' } } } },
+        { text: 'ভয়ের স্বপ্ন দেখে তাড়াহুড়া করে কিছু ঠিক করবেন না। আগে মনটা শান্ত হোক।', ev: [], cue: { view: 'three', stage: { away: [], poses: { hero: 'sit', near: 'toRight' } } } },
       ],
     },
     {
@@ -150,8 +151,8 @@ export default {
         { text: 'পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।', ev: ['nhs-nightmares', 'cleveland-nightmare'], cue: { view: 'talk' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।', ev: ['nhs-nightmares', 'aasm-nightmare-2018'], cue: { view: 'face' } },
         { text: 'নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।', ev: ['nhs-antidepressant-stop'], ...doctor, cue: { view: 'pair' } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair' } },
         { text: 'ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।', ev: ['cleveland-rbd'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
       ],
     },
     {

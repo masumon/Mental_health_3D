@@ -33,7 +33,7 @@ export function CalmPage() {
           <div className="pair"><button className="btn glass" disabled={i === 0} onClick={() => setI(i - 1)}>আগেরটা</button><button className="btn" onClick={() => setI(i + 1)}>পরেরটা</button></div>
         )}
         <details className="about"><summary>এই ধাপগুলো নিয়ে</summary>
-          <p>এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই app আপনার শ্বাস বা হৃদস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন।</p>
+          <p>এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই অ্যাপ আপনার শ্বাস বা হৃৎস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন।</p>
           <SourceList ids={STEPS.flatMap((s) => s.evidence)} />
         </details>
       </div>
@@ -48,7 +48,7 @@ function Breath({ text, more }: { text: string; more: string }) {
   const [run, setRun] = useState(false);
   const [phase, setPhase] = useState<'in' | 'out'>('out');
   const count = useRef(0);
-  const cue = (inward: boolean) => { if (count.current++ < VOICED * 2) say([{ id: inward ? 'breath-in' : 'breath-out', text: inward ? 'আরামে নিন' : 'ধীরে ছাড়ুন' }], {}, 'calm'); };
+  const cue = (inward: boolean) => { if (count.current++ < VOICED * 2) say([{ id: inward ? 'breath-in' : 'breath-out', text: inward ? 'হালকা করে নিন' : 'ধীরে ছাড়ুন' }], {}, 'calm'); };
   useEffect(() => {
     if (!run) { setGuide(null); return; }
     count.current = 0;
@@ -64,7 +64,7 @@ function Breath({ text, more }: { text: string; more: string }) {
   const own = () => { const next = phase === 'in' ? 'out' : 'in'; setPhase(next); setGuide({ to: next === 'in' ? 1 : 0.12, seconds: 3.5 }); };
   return (
     <div className="say breath" data-run={run} data-phase={phase}>
-      {run ? <h1 className="guide" role="status">{phase === 'in' ? 'আরামে নিন' : 'ধীরে ছাড়ুন'}</h1> : <><h1>{text}</h1><p>{more}</p></>}
+      {run ? <h1 className="guide" role="status">{phase === 'in' ? 'হালকা করে নিন' : 'ধীরে ছাড়ুন'}</h1> : <><h1>{text}</h1><p>{more}</p></>}
       {run && <p>মাথা ঘুরলে থামুন, স্বাভাবিক শ্বাস নিন।</p>}
       <div className="row">
         {run && pace === 0 && <button className="btn" onClick={own}>{phase === 'in' ? 'এখন ছাড়ছি' : 'এখন নিচ্ছি'}</button>}

@@ -80,9 +80,9 @@
    "segments": [
     {
      "id": "dr-onset-1",
-     "text": "পরীক্ষার দিন। তুলি ক্লাসে যাবে।",
+     "text": "পরীক্ষার দিন। তুলি হলে ঢুকবে।",
      "start": 0,
-     "end": 3.6,
+     "end": 3.7,
      "evidence": [],
      "cue": {
       "ease": 4
@@ -92,8 +92,8 @@
     {
      "id": "dr-onset-2",
      "text": "সিঁড়ি শেষ হয় না।",
-     "start": 3.6,
-     "end": 6.6,
+     "start": 3.7,
+     "end": 6.7,
      "evidence": [],
      "cue": {
       "view": "up",
@@ -108,8 +108,8 @@
     {
      "id": "dr-onset-3",
      "text": "দেরি হয়ে গেল। দরজা কোথায়?",
-     "start": 6.6,
-     "end": 9.9,
+     "start": 6.7,
+     "end": 10.3,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -133,8 +133,8 @@
     {
      "id": "dr-onset-4",
      "text": "দরজাটা গলে যাচ্ছে।",
-     "start": 9.9,
-     "end": 12.9,
+     "start": 10.3,
+     "end": 13.3,
      "evidence": [],
      "cue": {
       "view": "door",
@@ -147,8 +147,8 @@
     {
      "id": "dr-onset-5",
      "text": "পরীক্ষার খাতা পানিতে ভাসছে।",
-     "start": 12.9,
-     "end": 16.2,
+     "start": 13.3,
+     "end": 16.9,
      "evidence": [],
      "cue": {
       "view": "paper"
@@ -156,7 +156,7 @@
      "audio": null
     }
    ],
-   "duration": 16.2
+   "duration": 16.9
   },
   {
    "id": "dr-wake",
@@ -234,9 +234,9 @@
     },
     {
      "id": "dr-wake-2",
-     "text": "বুক জোরে কাঁপছে। শ্বাস দ্রুত। শরীর ঘামে ভেজা।",
+     "text": "বুক ঢিপঢিপ করছে। শ্বাস দ্রুত। শরীর ঘামে ভেজা।",
      "start": 3,
-     "end": 7.8,
+     "end": 8.2,
      "evidence": [
       "cleveland-nightmare"
      ],
@@ -294,8 +294,8 @@
     {
      "id": "dr-wake-3",
      "text": "এটার মানে কী? খারাপ কিছু হবে?",
-     "start": 7.8,
-     "end": 11.2,
+     "start": 8.2,
+     "end": 11.9,
      "evidence": [],
      "cue": {
       "view": "cheek",
@@ -352,8 +352,8 @@
     {
      "id": "dr-wake-4",
      "text": "এ ঘরে কোনো সিঁড়ি নেই। তুলি নিজের বিছানায়।",
-     "start": 11.2,
-     "end": 15.8,
+     "start": 11.9,
+     "end": 16.9,
      "evidence": [
       "nhsinform-grounding"
      ],
@@ -466,7 +466,7 @@
      }
     ]
    },
-   "duration": 15.8
+   "duration": 16.9
   },
   {
    "id": "dr-brain",
@@ -531,7 +531,7 @@
      "id": "dr-brain-1",
      "text": "ঘুমের একটা অংশে স্পষ্ট স্বপ্ন বেশি আসে।",
      "start": 0,
-     "end": 4.3,
+     "end": 4.6,
      "evidence": [
       "sharon-2024"
      ],
@@ -540,8 +540,8 @@
     {
      "id": "dr-brain-2",
      "text": "তখন চোখ নড়ে। হাত-পা প্রায় স্থির থাকে।",
-     "start": 4.3,
-     "end": 8.6,
+     "start": 4.6,
+     "end": 9.2,
      "evidence": [
       "sharon-2024",
       "cleveland-rbd"
@@ -600,8 +600,8 @@
     {
      "id": "dr-brain-3",
      "text": "ছবি দেখার আর অনুভূতির জায়গাগুলো তখন খুব সচল।",
-     "start": 8.6,
-     "end": 13.4,
+     "start": 9.2,
+     "end": 14.4,
      "evidence": [
       "sharon-2024"
      ],
@@ -652,8 +652,8 @@
     {
      "id": "dr-brain-4",
      "text": "হিসাব মেলানোর জায়গাটা তখন কম সচল।",
-     "start": 13.4,
-     "end": 17.2,
+     "start": 14.4,
+     "end": 18.6,
      "evidence": [
       "sharon-2024"
      ],
@@ -672,8 +672,8 @@
     {
      "id": "dr-brain-5",
      "text": "তাই সিঁড়ি না ফুরালেও স্বপ্নে অবাক লাগে না। সবই সত্যি মনে হয়।",
-     "start": 17.2,
-     "end": 23.4,
+     "start": 18.6,
+     "end": 25.3,
      "evidence": [
       "sharon-2024"
      ],
@@ -730,7 +730,7 @@
     }
    ],
    "note": "কেন আমরা স্বপ্ন দেখি, তা এখনো পুরো জানা নেই।",
-   "duration": 23.4
+   "duration": 25.3
   },
   {
    "id": "dr-outside",
@@ -796,28 +796,17 @@
      "id": "dr-outside-1",
      "text": "মিতুর ঘুম ভাঙে। পাশে তুলির শ্বাস দ্রুত, কপালে ঘাম।",
      "start": 0,
-     "end": 5.2,
+     "end": 5.6,
      "evidence": [
       "cleveland-nightmare"
      ],
      "audio": null
     },
     {
-     "id": "dr-outside-2",
-     "text": "ভেতরে শেষ না হওয়া সিঁড়ি। বাইরে ছোট্ট একটা ঘর।",
-     "start": 5.2,
-     "end": 10.1,
-     "evidence": [],
-     "cue": {
-      "view": "cheek"
-     },
-     "audio": null
-    },
-    {
      "id": "dr-outside-3",
      "text": "আমি আছি। পানি খাবি?",
-     "start": 10.1,
-     "end": 13.1,
+     "start": 5.6,
+     "end": 8.6,
      "evidence": [],
      "cue": {
       "view": "near",
@@ -848,8 +837,8 @@
     {
      "id": "dr-outside-4",
      "text": "আলো, পানি, চেনা গলা। তুলির শ্বাস ধীরে নামে।",
-     "start": 13.1,
-     "end": 17.7,
+     "start": 8.6,
+     "end": 13.6,
      "evidence": [
       "nhsinform-grounding",
       "mindwell-helper"
@@ -971,7 +960,7 @@
      }
     ]
    },
-   "duration": 17.7
+   "duration": 13.6
   },
   {
    "id": "dr-belief",
@@ -1034,7 +1023,7 @@
      "id": "dr-belief-1",
      "text": "স্বপ্নের কথা কাউকে বলতে নেই।",
      "start": 0,
-     "end": 3.3,
+     "end": 3.6,
      "evidence": [],
      "cue": {
       "view": "by"
@@ -1046,8 +1035,8 @@
     {
      "id": "dr-belief-2",
      "text": "অনেক ঘরেই এ কথা চলে। বলবে কি না, সেটা তুলির ইচ্ছা।",
-     "start": 3.3,
-     "end": 8.5,
+     "start": 3.6,
+     "end": 9.2,
      "evidence": [],
      "cue": {
       "view": "three"
@@ -1057,8 +1046,8 @@
     {
      "id": "dr-belief-3",
      "text": "কেন স্বপ্ন দেখি, বিজ্ঞানও পুরো জানে না।",
-     "start": 8.5,
-     "end": 12.8,
+     "start": 9.2,
+     "end": 13.8,
      "evidence": [
       "sharon-2024"
      ],
@@ -1070,8 +1059,8 @@
     {
      "id": "dr-belief-4",
      "text": "তবে চাপে থাকলে দুঃস্বপ্ন বাড়তে পারে। সামনে তুলির পরীক্ষা।",
-     "start": 12.8,
-     "end": 18.6,
+     "start": 13.8,
+     "end": 20.2,
      "evidence": [
       "nhs-nightmares"
      ],
@@ -1091,8 +1080,8 @@
     {
      "id": "dr-belief-5",
      "text": "মন চাইলে বলুন, এমন কাউকে যে হাসবে না।",
-     "start": 18.6,
-     "end": 22.7,
+     "start": 20.2,
+     "end": 24.7,
      "evidence": [
       "nhs-helping-others"
      ],
@@ -1112,7 +1101,7 @@
      "audio": null
     }
    ],
-   "duration": 22.7
+   "duration": 24.7
   },
   {
    "id": "dr-rewrite",
@@ -1179,7 +1168,7 @@
      "id": "dr-rewrite-1",
      "text": "একই স্বপ্ন বারবার এলে দিনের আলোয় একটা কাজ করা যায়।",
      "start": 0,
-     "end": 5.3,
+     "end": 5.8,
      "evidence": [
       "aasm-nightmare-2018",
       "aasm-irt-children"
@@ -1187,10 +1176,21 @@
      "audio": null
     },
     {
+     "id": "dr-rewrite-1b",
+     "text": "তবে সত্যি কোনো ভয়ের ঘটনা স্বপ্নে ফিরে এলে একা করবেন না। বিশেষজ্ঞের সঙ্গে করুন।",
+     "start": 5.8,
+     "end": 14.1,
+     "evidence": [
+      "nhs-nightmares",
+      "aasm-nightmare-2018"
+     ],
+     "audio": null
+    },
+    {
      "id": "dr-rewrite-2",
      "text": "স্বপ্নটা আঁকুন বা লিখুন। তারপর শেষটা বদলে দিন।",
-     "start": 5.3,
-     "end": 10.1,
+     "start": 14.1,
+     "end": 19.4,
      "evidence": [
       "aasm-nightmare-2018",
       "cleveland-nightmare"
@@ -1209,8 +1209,8 @@
     {
      "id": "dr-rewrite-3",
      "text": "সিঁড়ির মাথায় একটা দরজা দিই।",
-     "start": 10.1,
-     "end": 13.5,
+     "start": 19.4,
+     "end": 23.1,
      "evidence": [],
      "cue": {
       "view": "page",
@@ -1225,8 +1225,8 @@
     {
      "id": "dr-rewrite-4",
      "text": "নতুন শেষটা রোজ দিনের বেলা একটু ভাবুন।",
-     "start": 13.5,
-     "end": 17.6,
+     "start": 23.1,
+     "end": 27.6,
      "evidence": [
       "cleveland-nightmare",
       "aasm-nightmare-2018"
@@ -1249,7 +1249,7 @@
    "interaction": {
     "type": "touch",
     "prompt": "এবার স্বপ্নটা বদলান। চারটা জিনিস ছুঁয়ে দিন।",
-    "note": "পদ্ধতিটা বেশি পরীক্ষা করা হয়েছে বড়দের ওপর। কোনো ভয়ংকর ঘটনার স্বপ্ন হলে একা নয়, বিশেষজ্ঞের সঙ্গে করুন।",
+    "note": "পদ্ধতিটা বেশি পরীক্ষা করা হয়েছে বড়দের ওপর।",
     "done": "একই স্বপ্ন, নতুন শেষ।",
     "cue": {
      "view": "touch",
@@ -1314,7 +1314,7 @@
      }
     ]
    },
-   "duration": 17.6
+   "duration": 27.6
   },
   {
    "id": "dr-night",
@@ -1392,7 +1392,7 @@
      "id": "dr-night-2",
      "text": "নিজেকে বলুন, এটা স্বপ্ন ছিল। আমি আমার ঘরে।",
      "start": 3,
-     "end": 7.5,
+     "end": 7.9,
      "evidence": [
       "nhsinform-grounding"
      ],
@@ -1403,9 +1403,9 @@
     },
     {
      "id": "dr-night-3",
-     "text": "আস্তে শ্বাস নিন। আরও আস্তে ছাড়ুন।",
-     "start": 7.5,
-     "end": 11.3,
+     "text": "হালকা করে শ্বাস নিন। আরও আস্তে ছাড়ুন।",
+     "start": 7.9,
+     "end": 12.5,
      "evidence": [
       "nhs-breathing"
      ],
@@ -1470,8 +1470,8 @@
     {
      "id": "dr-night-4",
      "text": "রোজ একই সময়ে শোয়া, আর তার আগে একটু শান্ত সময়। এতেও লাভ হয়।",
-     "start": 11.3,
-     "end": 17.5,
+     "start": 12.5,
+     "end": 19.2,
      "evidence": [
       "nhs-nightmares",
       "nhs-insomnia"
@@ -1527,7 +1527,7 @@
      "audio": null
     }
    ],
-   "duration": 17.5
+   "duration": 19.2
   },
   {
    "id": "dr-worse",
@@ -1609,7 +1609,7 @@
      "id": "dr-worse-2",
      "text": "রাত জাগলে ভয় কমে না। শুধু পরের দিনটা ভারী হয়।",
      "start": 3,
-     "end": 7.9,
+     "end": 8.4,
      "evidence": [
       "nhs-insomnia"
      ],
@@ -1666,8 +1666,8 @@
     {
      "id": "dr-worse-3",
      "text": "শোয়ার আগে ফোন, চা আর সিগারেট বাদ।",
-     "start": 7.9,
-     "end": 11.7,
+     "start": 8.4,
+     "end": 12.6,
      "evidence": [
       "nhs-insomnia"
      ],
@@ -1688,9 +1688,9 @@
     },
     {
      "id": "dr-worse-4",
-     "text": "স্বপ্ন দেখে পড়া, বিয়ে বা টাকার বড় সিদ্ধান্ত নেবেন না।",
-     "start": 11.7,
-     "end": 17.4,
+     "text": "ভয়ের স্বপ্ন দেখে তাড়াহুড়া করে কিছু ঠিক করবেন না। আগে মনটা শান্ত হোক।",
+     "start": 12.6,
+     "end": 20.2,
      "evidence": [],
      "cue": {
       "view": "three",
@@ -1705,7 +1705,7 @@
      "audio": null
     }
    ],
-   "duration": 17.4
+   "duration": 20.2
   },
   {
    "id": "dr-help",
@@ -1764,7 +1764,7 @@
      "id": "dr-help-1",
      "text": "দুঃস্বপ্ন নিয়মিত এলে, আর ঘুম বা দিন নষ্ট করলে ডাক্তার দেখান।",
      "start": 0,
-     "end": 6.1,
+     "end": 6.6,
      "evidence": [
       "nhs-nightmares",
       "cleveland-nightmare"
@@ -1774,8 +1774,8 @@
     {
      "id": "dr-help-2",
      "text": "কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।",
-     "start": 6.1,
-     "end": 11.8,
+     "start": 6.6,
+     "end": 12.8,
      "evidence": [
       "nhs-nightmares"
      ],
@@ -1789,8 +1789,8 @@
     {
      "id": "dr-help-3",
      "text": "পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।",
-     "start": 11.8,
-     "end": 17.1,
+     "start": 12.8,
+     "end": 18.6,
      "evidence": [
       "nhs-nightmares",
       "cleveland-nightmare"
@@ -1803,8 +1803,8 @@
     {
      "id": "dr-help-4",
      "text": "কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।",
-     "start": 17.1,
-     "end": 22.4,
+     "start": 18.6,
+     "end": 24.4,
      "evidence": [
       "nhs-nightmares",
       "aasm-nightmare-2018"
@@ -1817,8 +1817,8 @@
     {
      "id": "dr-help-5",
      "text": "নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।",
-     "start": 22.4,
-     "end": 26.5,
+     "start": 24.4,
+     "end": 28.9,
      "evidence": [
       "nhs-antidepressant-stop"
      ],
@@ -1831,22 +1831,9 @@
     },
     {
      "id": "dr-help-6",
-     "text": "আর বাঁচতে ইচ্ছে না করলে আজই কাউকে বলুন। একা থাকবেন না।",
-     "start": 26.5,
-     "end": 32,
-     "evidence": [
-      "nhs-suicidal-thoughts"
-     ],
-     "cue": {
-      "view": "pair"
-     },
-     "audio": null
-    },
-    {
-     "id": "dr-help-7",
      "text": "ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।",
-     "start": 32,
-     "end": 37.6,
+     "start": 28.9,
+     "end": 35,
      "evidence": [
       "cleveland-rbd"
      ],
@@ -1859,9 +1846,26 @@
       }
      },
      "audio": null
+    },
+    {
+     "id": "dr-help-7",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 35,
+     "end": 41.1,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
     }
    ],
-   "duration": 37.6
+   "duration": 41.1
   },
   {
    "id": "dr-close",
@@ -1936,7 +1940,7 @@
      "id": "dr-close-2",
      "text": "এবার মাথায় একটা দরজা আছে।",
      "start": 3,
-     "end": 6.2,
+     "end": 6.5,
      "evidence": [
       "cleveland-nightmare"
      ],
@@ -1965,8 +1969,8 @@
     {
      "id": "dr-close-3",
      "text": "চল, একসঙ্গে উঠি।",
-     "start": 6.2,
-     "end": 9.2,
+     "start": 6.5,
+     "end": 9.5,
      "evidence": [],
      "cue": {
       "view": "back",
@@ -1981,8 +1985,8 @@
     {
      "id": "dr-close-4",
      "text": "দুঃস্বপ্ন আবার আসতে পারে। এবার তুলি জানে কী করতে হয়।",
-     "start": 9.2,
-     "end": 14.6,
+     "start": 9.5,
+     "end": 15.4,
      "evidence": [
       "nhs-nightmares",
       "aasm-nightmare-2018"
@@ -1995,8 +1999,8 @@
     {
      "id": "dr-close-5",
      "text": "দুই বোন ঘুমায়। আলোটা হাতের কাছেই।",
-     "start": 14.6,
-     "end": 18.4,
+     "start": 15.4,
+     "end": 19.6,
      "evidence": [],
      "cue": {
       "view": "top",
@@ -2055,7 +2059,7 @@
      "audio": null
     }
    ],
-   "duration": 18.4
+   "duration": 19.6
   }
  ],
  "casting": {
@@ -2156,5 +2160,5 @@
    "note": "তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 204.3
+ "duration": 225.1
 }

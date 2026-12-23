@@ -78,7 +78,7 @@
      "id": "un-onset-1",
      "text": "দুপুরের ক্যাম্পাস। কৃষ্ণচূড়ার নিচে আড্ডা।",
      "start": 0,
-     "end": 4.5,
+     "end": 4.9,
      "evidence": [],
      "cue": {
       "ease": 4
@@ -88,8 +88,8 @@
     {
      "id": "un-onset-2",
      "text": "নাবিলার সামনে পরীক্ষা। কয়েক রাত ঠিকমতো ঘুম হয়নি।",
-     "start": 4.5,
-     "end": 9.7,
+     "start": 4.9,
+     "end": 10.5,
      "evidence": [
       "sleep-dissociation-2015",
       "cleveland-dpdr"
@@ -107,8 +107,8 @@
     {
      "id": "un-onset-3",
      "text": "হঠাৎ সব কথা দূরে সরে গেল। যেন কাচের ওপাশে।",
-     "start": 9.7,
-     "end": 14.2,
+     "start": 10.5,
+     "end": 15.4,
      "evidence": [
       "nhs-dissociative",
       "cleveland-dpdr"
@@ -136,8 +136,8 @@
     {
      "id": "un-onset-4",
      "text": "বন্ধুরা একই আছে। তবু অচেনা, রংগুলোও ফিকে।",
-     "start": 14.2,
-     "end": 18.6,
+     "start": 15.4,
+     "end": 20.2,
      "evidence": [
       "msd-dpdr",
       "cleveland-dpdr"
@@ -155,8 +155,8 @@
     {
      "id": "un-onset-5",
      "text": "এটা কি স্বপ্ন?",
-     "start": 18.6,
-     "end": 21.6,
+     "start": 20.2,
+     "end": 23.2,
      "evidence": [
       "cleveland-dpdr",
       "msd-dpdr"
@@ -173,7 +173,7 @@
      "audio": null
     }
    ],
-   "duration": 21.6
+   "duration": 23.2
   },
   {
    "id": "un-self",
@@ -238,7 +238,7 @@
      "id": "un-self-1",
      "text": "হাতটা তারই। তবু মনে হয়, অন্য কারও।",
      "start": 0,
-     "end": 3.9,
+     "end": 4.3,
      "evidence": [
       "msd-dpdr",
       "cleveland-dpdr"
@@ -248,8 +248,8 @@
     {
      "id": "un-self-2",
      "text": "হাত-পা হালকা। মাথার ভেতরটা ফাঁকা।",
-     "start": 3.9,
-     "end": 7.7,
+     "start": 4.3,
+     "end": 8.4,
      "evidence": [
       "msd-dpdr"
      ],
@@ -266,8 +266,8 @@
     {
      "id": "un-self-3",
      "text": "যেন ওপর থেকে কেউ দেখছে। আর সেই কেউ সে নিজেই।",
-     "start": 7.7,
-     "end": 12.4,
+     "start": 8.4,
+     "end": 13.5,
      "evidence": [
       "nhs-dissociative",
       "msd-dpdr"
@@ -280,8 +280,8 @@
     {
      "id": "un-self-4",
      "text": "আমার মাথা কি ঠিক আছে?",
-     "start": 12.4,
-     "end": 15.4,
+     "start": 13.5,
+     "end": 16.5,
      "evidence": [
       "hunter-2003",
       "msd-dpdr"
@@ -379,7 +379,7 @@
      }
     ]
    },
-   "duration": 15.4
+   "duration": 16.5
   },
   {
    "id": "un-know",
@@ -444,7 +444,7 @@
      "id": "un-know-1",
      "text": "আমি জানি এটা সত্যি না। তবু এমন লাগছে।",
      "start": 0,
-     "end": 4.1,
+     "end": 4.5,
      "evidence": [
       "msd-dpdr",
       "cleveland-dpdr"
@@ -455,8 +455,8 @@
     {
      "id": "un-know-2",
      "text": "এই জানাটুকু দামি। তার মন এখনো বাস্তব চেনে।",
-     "start": 4.1,
-     "end": 8.6,
+     "start": 4.5,
+     "end": 9.4,
      "evidence": [
       "msd-dpdr"
      ],
@@ -472,8 +472,8 @@
     {
      "id": "un-know-3",
      "text": "অনেকের জীবনেই এমন মুহূর্ত আসে। সাধারণত অল্প পরে চলেও যায়।",
-     "start": 8.6,
-     "end": 14.4,
+     "start": 9.4,
+     "end": 15.8,
      "evidence": [
       "hunter-2004",
       "msd-dpdr"
@@ -489,9 +489,9 @@
     },
     {
      "id": "un-know-4",
-     "text": "তবে কেউ যা নেই তা শুনলে বা দেখলে, আর সেটাকেই সত্যি ভাবলে, সেটা আলাদা।",
-     "start": 14.4,
-     "end": 21.2,
+     "text": "কিন্তু কেউ যদি এমন কিছু শোনে বা দেখে যা সেখানে নেই, আর সেটাকেই সত্যি মানে, সেটা আলাদা।",
+     "start": 15.8,
+     "end": 24.7,
      "evidence": [
       "nhs-psychosis",
       "msd-dpdr"
@@ -507,9 +507,9 @@
     },
     {
      "id": "un-know-5",
-     "text": "সেটাও চিকিৎসার বিষয়, আর সেখানে দেরি করা যায় না।",
-     "start": 21.2,
-     "end": 26.3,
+     "text": "তারও চিকিৎসা আছে। দেরি না করে তাকে ডাক্তারের কাছে নিয়ে যান।",
+     "start": 24.7,
+     "end": 31.3,
      "evidence": [
       "nhs-psychosis"
      ],
@@ -519,7 +519,7 @@
      "audio": null
     }
    ],
-   "duration": 26.3
+   "duration": 31.3
   },
   {
    "id": "un-radio",
@@ -584,15 +584,15 @@
      "id": "un-radio-1",
      "text": "রেডিও খুব জোরে বাজলে কী করেন?",
      "start": 0,
-     "end": 3.4,
+     "end": 3.7,
      "evidence": [],
      "audio": null
     },
     {
      "id": "un-radio-2",
      "text": "আওয়াজ কমিয়ে দেন।",
-     "start": 3.4,
-     "end": 6.4,
+     "start": 3.7,
+     "end": 6.7,
      "evidence": [],
      "cue": {
       "stage": {
@@ -605,8 +605,8 @@
     {
      "id": "un-radio-3",
      "text": "খুব চাপে মনও হয়তো তা-ই করে। ভয় কমাতে গিয়ে সব অনুভূতির আওয়াজ কমিয়ে দেয়।",
-     "start": 6.4,
-     "end": 13.7,
+     "start": 6.7,
+     "end": 14.7,
      "evidence": [
       "medford-2016",
       "nhs-dissociative"
@@ -621,9 +621,9 @@
     },
     {
      "id": "un-radio-4",
-     "text": "শরীরের অনুভূতি টের পাওয়ার জায়গাটা তখন কম সাড়া দেয়।",
-     "start": 13.7,
-     "end": 19.2,
+     "text": "যাঁদের এমন অনেক দিন ধরে চলে, তাঁদের শরীরের অনুভূতি টের পাওয়ার জায়গাটা কম সাড়া দেয়।",
+     "start": 14.7,
+     "end": 23.6,
      "evidence": [
       "medford-2016",
       "khalsa-2018"
@@ -677,8 +677,8 @@
     {
      "id": "un-radio-5",
      "text": "সামনের একটা অংশ বেশি সাড়া দেয়, যেন রাশ টেনে ধরে।",
-     "start": 19.2,
-     "end": 24.4,
+     "start": 23.6,
+     "end": 29.2,
      "evidence": [
       "medford-2016"
      ],
@@ -697,8 +697,8 @@
     {
      "id": "un-radio-6",
      "text": "গবেষণাগুলো ছোট। পুরোটা এখনো জানা যায়নি।",
-     "start": 24.4,
-     "end": 28.7,
+     "start": 29.2,
+     "end": 33.9,
      "evidence": [
       "medford-2016"
      ],
@@ -751,7 +751,7 @@
     }
    ],
    "note": "রেডিও একটা উপমা। মস্তিষ্কের একটা মাত্র জায়গা থেকে এই অনুভূতি আসে না।",
-   "duration": 28.7
+   "duration": 33.9
   },
   {
    "id": "un-outside",
@@ -823,7 +823,7 @@
      "id": "un-outside-2",
      "text": "চোখ এক জায়গায় আটকে। ডাকলে সাড়া আসে দেরিতে।",
      "start": 3,
-     "end": 7.8,
+     "end": 8.2,
      "evidence": [
       "mind-dissociation-friends",
       "nhs-dissociative"
@@ -836,8 +836,8 @@
     {
      "id": "un-outside-3",
      "text": "ও কি রাগ করেছে?",
-     "start": 7.8,
-     "end": 10.8,
+     "start": 8.2,
+     "end": 11.2,
      "evidence": [],
      "cue": {
       "view": "eyes"
@@ -849,8 +849,8 @@
     {
      "id": "un-outside-4",
      "text": "রাগ নয়। কাচটা শুধু সে একাই দেখছে।",
-     "start": 10.8,
-     "end": 14.6,
+     "start": 11.2,
+     "end": 15.4,
      "evidence": [
       "cleveland-dpdr",
       "nhs-dissociative"
@@ -949,7 +949,7 @@
      }
     ]
    },
-   "duration": 14.6
+   "duration": 15.4
   },
   {
    "id": "un-belief",
@@ -1011,7 +1011,7 @@
      "id": "un-belief-1",
      "text": "মা রে, ওর ওপর কিছু ভর করেনি তো?",
      "start": 0,
-     "end": 3.6,
+     "end": 3.9,
      "evidence": [],
      "voice": "other",
      "who": "seller",
@@ -1020,8 +1020,8 @@
     {
      "id": "un-belief-2",
      "text": "চাচা মায়া থেকেই বলছেন। চোখ দুটো দেখলে ভয় লাগারই কথা।",
-     "start": 3.6,
-     "end": 9.1,
+     "start": 3.9,
+     "end": 9.9,
      "evidence": [],
      "cue": {
       "view": "group"
@@ -1031,8 +1031,8 @@
     {
      "id": "un-belief-3",
      "text": "তবে এর চেনা কারণ আছে। রাত জাগা, প্রচণ্ড চাপ, ভয়, পুরোনো কোনো আঘাত।",
-     "start": 9.1,
-     "end": 15.7,
+     "start": 9.9,
+     "end": 17.1,
      "evidence": [
       "cleveland-dpdr",
       "msd-dpdr",
@@ -1046,8 +1046,8 @@
     {
      "id": "un-belief-4",
      "text": "দোয়া মনকে শান্ত করলে পড়ুন। সঙ্গে ঘুম, আর বারবার হলে ডাক্তারও লাগবে।",
-     "start": 15.7,
-     "end": 22.5,
+     "start": 17.1,
+     "end": 24.5,
      "evidence": [
       "nhs-dissociative",
       "sleep-dissociation-2015"
@@ -1064,7 +1064,7 @@
      "audio": null
     }
    ],
-   "duration": 22.5
+   "duration": 24.5
   },
   {
    "id": "un-ground",
@@ -1130,30 +1130,10 @@
      "id": "un-ground-1",
      "text": "আমি পাশেই আছি। পা দুটো মাটিতে রাখ।",
      "start": 0,
-     "end": 3.8,
+     "end": 4.2,
      "evidence": [
       "mind-dissociation-friends",
       "mind-dissociation-self"
-     ],
-     "cue": {
-      "stage": {
-       "poses": {
-        "hero": "toLeft"
-       }
-      }
-     },
-     "voice": "companion",
-     "who": "near",
-     "audio": null
-    },
-    {
-     "id": "un-ground-2",
-     "text": "নিচে শক্ত মাটি। সেটা টের পান।",
-     "start": 3.8,
-     "end": 7.2,
-     "evidence": [
-      "mind-dissociation-self",
-      "nhsinform-grounding"
      ],
      "cue": {
       "view": "feet",
@@ -1168,13 +1148,15 @@
        "pale": 0.7
       }
      },
+     "voice": "companion",
+     "who": "near",
      "audio": null
     },
     {
      "id": "un-ground-3",
-     "text": "আরামে শ্বাস নিন। আস্তে ছাড়ুন।",
-     "start": 7.2,
-     "end": 10.7,
+     "text": "হালকা করে শ্বাস নিন। আস্তে ছাড়ুন।",
+     "start": 4.2,
+     "end": 8.4,
      "evidence": [
       "nhs-breathing",
       "cleveland-dpdr"
@@ -1201,8 +1183,8 @@
     {
      "id": "un-ground-4",
      "text": "এবার চারপাশের জিনিস একটা একটা করে ছুঁয়ে দেখুন।",
-     "start": 10.7,
-     "end": 15.6,
+     "start": 8.4,
+     "end": 13.8,
      "evidence": [
       "mind-dissociation-self",
       "nhsinform-grounding"
@@ -1324,7 +1306,7 @@
      }
     ]
    },
-   "duration": 15.6
+   "duration": 13.8
   },
   {
    "id": "un-worse",
@@ -1388,7 +1370,7 @@
      "id": "un-worse-1",
      "text": "এখনো কি অচেনা লাগছে? এখন?",
      "start": 0,
-     "end": 3.1,
+     "end": 3.4,
      "evidence": [
       "hunter-2003"
      ],
@@ -1403,9 +1385,9 @@
     },
     {
      "id": "un-worse-2",
-     "text": "বারবার নিজেকে পরখ করলে ভয় বাড়ে, অনুভূতিটাও থেকে যায়।",
-     "start": 3.1,
-     "end": 8.7,
+     "text": "বারবার নিজেকে পরখ করলে ভয় বাড়তে পারে, অনুভূতিটাও থেকে যেতে পারে।",
+     "start": 3.4,
+     "end": 10.5,
      "evidence": [
       "hunter-2003"
      ],
@@ -1422,8 +1404,8 @@
     {
      "id": "un-worse-3",
      "text": "তার চেয়ে হাতের কাজে মন দিন।",
-     "start": 8.7,
-     "end": 12,
+     "start": 10.5,
+     "end": 14.1,
      "evidence": [
       "mind-dissociation-self",
       "hunter-2003"
@@ -1444,8 +1426,8 @@
     {
      "id": "un-worse-4",
      "text": "গাঁজা বা অন্য নেশা থেকেও এমন লাগা শুরু হতে পারে।",
-     "start": 12,
-     "end": 17,
+     "start": 14.1,
+     "end": 19.6,
      "evidence": [
       "cleveland-dpdr",
       "msd-dpdr"
@@ -1463,8 +1445,8 @@
     {
      "id": "un-worse-5",
      "text": "একা ঘরে আটকে থাকবেন না। একজনকে বলুন।",
-     "start": 17,
-     "end": 21,
+     "start": 19.6,
+     "end": 24,
      "evidence": [
       "mind-dissociation-self",
       "mind-dissociation-friends"
@@ -1483,7 +1465,7 @@
      "audio": null
     }
    ],
-   "duration": 21
+   "duration": 24
   },
   {
    "id": "un-help",
@@ -1539,20 +1521,10 @@
    },
    "segments": [
     {
-     "id": "un-help-1",
-     "text": "তিথি সঙ্গে এসেছে।",
-     "start": 0,
-     "end": 3,
-     "evidence": [
-      "nhs-helping-others"
-     ],
-     "audio": null
-    },
-    {
      "id": "un-help-2",
      "text": "কত দিন ধরে হচ্ছে? ঘুম কেমন? শরীরের কারণ আছে কি না, আগে দেখি।",
-     "start": 3,
-     "end": 9,
+     "start": 0,
+     "end": 6.6,
      "evidence": [
       "msd-dpdr",
       "cleveland-dpdr"
@@ -1567,8 +1539,8 @@
     {
      "id": "un-help-3",
      "text": "কথা বলে এর চিকিৎসা হয়। অনেকেই ভালো হয়েছেন।",
-     "start": 9,
-     "end": 13.7,
+     "start": 6.6,
+     "end": 11.7,
      "evidence": [
       "nhs-dissociative",
       "msd-dpdr"
@@ -1582,9 +1554,9 @@
     },
     {
      "id": "un-help-4",
-     "text": "বারবার হলে, অনেকক্ষণ থাকলে, বা পড়া, কাজ, সম্পর্ক আটকে গেলে দেরি নয়।",
-     "start": 13.7,
-     "end": 20.5,
+     "text": "বারবার হলে, অনেকক্ষণ থাকলে, বা পড়া, কাজ, মেলামেশা কঠিন হলে দেরি নয়।",
+     "start": 11.7,
+     "end": 19.1,
      "evidence": [
       "nhs-dissociative",
       "cleveland-dpdr"
@@ -1597,8 +1569,8 @@
     {
      "id": "un-help-5",
      "text": "পেছনে প্যানিক, পুরোনো আঘাত বা শরীরের অসুখ থাকতে পারে। তাই ফেলে রাখবেন না।",
-     "start": 20.5,
-     "end": 27.6,
+     "start": 19.1,
+     "end": 26.8,
      "evidence": [
       "hunter-2004",
       "cleveland-dpdr",
@@ -1612,8 +1584,8 @@
     {
      "id": "un-help-6",
      "text": "হঠাৎ কথা জড়ানো, শরীরের এক পাশ অবশ, বা প্রথমবার খিঁচুনি হলে এখনই ৯৯৯।",
-     "start": 27.6,
-     "end": 34.4,
+     "start": 26.8,
+     "end": 34.2,
      "evidence": [
       "nhs-stroke",
       "nhs-seizure",
@@ -1631,7 +1603,7 @@
      "audio": null
     }
    ],
-   "duration": 34.4
+   "duration": 34.2
   },
   {
    "id": "un-close",
@@ -1727,7 +1699,7 @@
      "id": "un-close-3",
      "text": "এমন আবার লাগতেও পারে। এবার সে চেনে।",
      "start": 6,
-     "end": 9.9,
+     "end": 10.3,
      "evidence": [
       "msd-dpdr"
      ],
@@ -1743,9 +1715,9 @@
     },
     {
      "id": "un-close-4",
-     "text": "মাটি আছে। মানুষ আছে। আজ এটুকুই যথেষ্ট।",
-     "start": 9.9,
-     "end": 14.1,
+     "text": "মাটি আছে। মানুষ আছে।",
+     "start": 10.3,
+     "end": 13.3,
      "evidence": [],
      "cue": {
       "view": "wide"
@@ -1753,7 +1725,7 @@
      "audio": null
     }
    ],
-   "duration": 14.1
+   "duration": 13.3
   }
  ],
  "casting": {
@@ -1855,5 +1827,5 @@
    "note": "নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 214.2
+ "duration": 230.1
 }

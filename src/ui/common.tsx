@@ -25,7 +25,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
 
 /** The one plain notice that no clinician has checked this yet. It comes off only when a named reviewer is in the data. */
 export const ReviewNote = () => (
-  <p className="review">কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এই app দেখে দেননি। শেখার জন্য দেখুন, চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে নিন।</p>
+  <p className="review">কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এই অ্যাপ দেখে দেননি। শেখার জন্য দেখুন, চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে নিন।</p>
 );
 
 export const SourceList = ({ ids }: { ids: string[] }) => (
@@ -119,7 +119,7 @@ export function SoundChoices({ tone }: { tone?: boolean }) {
         <Level name="natureLevel" label="প্রকৃতির শব্দ" />
         <Toggle name="music" label="শান্ত সুর" />
         {s.music && <Level name="musicLevel" label="সুরের জোর" />}
-        <Toggle name="heart" label="ছবির হৃদপিণ্ডের শব্দ" />
+        <Toggle name="heart" label="ছবির হৃৎপিণ্ডের শব্দ" />
       </>}
       {tone && <Tones />}
     </>
@@ -151,7 +151,7 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
       <Choice name="textScale" legend="লেখার আকার" options={[{ value: 1, label: 'সাধারণ' }, { value: 1.15, label: 'বড়' }, { value: 1.3, label: 'আরও বড়' }, { value: 1.5, label: 'সবচেয়ে বড়' }]} />
       <Choice name="motion" legend="নড়াচড়া" options={[{ value: 'auto', label: 'ফোনের মতো' }, { value: 'full', label: 'চালু' }, { value: 'reduced', label: 'কম' }]} />
       <Choice name="quality" legend="3D মান" options={[{ value: 'auto', label: 'নিজে বাছবে' }, { value: 'high', label: 'উঁচু' }, { value: 'lite', label: 'হালকা' }, { value: 'off', label: '3D ছাড়া' }]} />
-      <p className="note"><span><b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে app-টি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার ছুঁন।</span></p>
+      <p className="note"><span><b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার চাপুন।</span></p>
       {voice === false && <VoiceHelp />}
       <p className="fine">এই পছন্দগুলো শুধু আপনার যন্ত্রেই থাকে। আপনার কোনো তথ্য কোথাও পাঠানো হয় না।</p>
     </Sheet>
