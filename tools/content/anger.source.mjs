@@ -13,7 +13,7 @@ const doctor = { voice: 'other', who: 'doctor' };
 export default {
   schemaVersion: '1.1.0',
   id: 'anger',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'কাজের চাপ ও রাগ',
   subtitle: 'সারা দিনের আঁচ',
   audience: 'যাঁর রাগ কাজের জায়গায় জমে আর ঘরে ফেটে পড়ে, আর যাঁরা তাঁর সঙ্গে থাকেন বা কাজ করেন',
@@ -156,6 +156,7 @@ export default {
         { id: 'an-help-3b', text: 'ছোট কেউ রোজ রেগে ওঠে, কথা মানে না, জিনিস ভাঙে? আগে দেখুন, ওর সঙ্গে কী ঘটেছে।', ev: ['cdc-child-behaviour'], ...doctor, cue: { view: 'doctor' } },
         { id: 'an-help-3c', text: 'মারধর দেখলে বা সইলে এমন হওয়ার ঝুঁকি বাড়ে। ওকে আগেভাগে ডাক্তার দেখানো ভালো।', ev: ['cdc-child-behaviour'], ...doctor, cue: { view: 'talk' } },
         { text: 'কাউকে আঘাত করলে, বা করার ভয় হলে, আজই। একবারও কম নয়।', ev: ['nhs-anger', 'mind-anger'], cue: { view: 'pair' } },
+        { id: 'an-help-3d', text: 'রাগ এভাবে চলতে থাকলে সম্পর্ক, কাজ, নিজের মন, সবখানেই ছাপ পড়তে পারে।', ev: ['nhsinform-anger'], cue: { view: 'pair' } },
         { text: 'ঘরে কেউ আপনাকে ভয় পেয়ে চললে, সেটা শুধু রাগ নয়। সেটা নির্যাতন হতে পারে।', ev: ['nhs-abuse', 'who-vaw'], cue: { view: 'pair', stage: { mood: 0.15 } } },
         { text: 'কেউ এখন বিপদে থাকলে, বা বুকে হঠাৎ জোর ব্যথা হলে, ৯৯৯।', ev: ['bd-999', 'nhs-heart-attack'], cue: { overlay: 'emergency' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { overlay: 'alone' } },
@@ -200,5 +201,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শিউলি আর আসিফের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'কথা না মানা শিশুর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শিউলি আর আসিফের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'কথা না মানা শিশুর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

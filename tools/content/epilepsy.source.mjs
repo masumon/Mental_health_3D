@@ -14,7 +14,7 @@ const seated = ['down', 'mate', 'teacher', 'by', 'boy', 'girl'], ground = ['hero
 export default {
   schemaVersion: '1.1.0',
   id: 'epilepsy',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'মৃগী: খিঁচুনি জিনের আছর নয়',
   subtitle: 'টিফিনের মাঠে সজীব',
   audience: 'যার খিঁচুনি হয়, আর যে সামনে দাঁড়িয়ে ভয় পায়',
@@ -158,7 +158,7 @@ export default {
         { text: 'মৃগী নিয়ে ভয় আর ভুল ধারণা বহু শতাব্দীর।', ev: ['who-epilepsy'], cue: { view: 'wide', stage: { thoughts: [] } } },
         { text: 'আমি বসব। কী করতে হয়, এখন জানি।', ev: [], ...friend, cue: { view: 'pair', physiology: calm, stage: { away: seated, stretch: 0.1, poses: { hero: 'tellLeft', near: 'toRight' } } } },
         { text: 'খেলা চলবে। শুধু একা সাঁতার নয়, আর ঘুম যেন কম না হয়।', ev: ['cdc-epilepsy-safety'], cue: { view: 'field' } },
-        { id: 'ep-class-5b', text: 'পুকুরঘাটে বা চুলার পাশে একা নয়। কেউ কাছে থাকলে ডোবা আর পোড়া দুটোই এড়ানো যায়।', ev: ['who-epilepsy', 'cdc-epilepsy-safety'], cue: { view: 'pair' } },
+        { id: 'ep-class-5b', text: 'পুকুরঘাটে বা চুলার পাশে একা নয়। কেউ কাছে থাকলে ডোবা আর পোড়া অনেকটাই এড়ানো যায়।', ev: ['who-epilepsy'], cue: { view: 'pair' } },
         { text: 'মন ভার বা একা লাগলে সেটাও ডাক্তারকে বলুন।', ev: ['cdc-epilepsy-safety'], cue: { view: 'pair' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'face', overlay: 'alone' } },
       ],
@@ -198,5 +198,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সজীবের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সজীবের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'জ্বরের খিঁচুনি, মা হওয়া আর আগুন ও পানির পাশে থাকা নিয়ে তিন লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
 };

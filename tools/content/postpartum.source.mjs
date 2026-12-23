@@ -18,7 +18,7 @@ const at = (view, stage, rest = {}) => { const { place, ...s } = stage; return s
 export default {
   schemaVersion: '1.1.0',
   id: 'postpartum',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'সন্তান জন্মের পর',
   subtitle: 'যে আলো শুধু বাচ্চার গায়ে পড়ে',
   audience: 'নতুন মা ও বাবা, আর যাঁরা তাঁদের ঘরে থাকেন',
@@ -145,6 +145,7 @@ export default {
       segments: [
         { text: 'প্রথম কদিন কান্না, মন খারাপ খুব চেনা। সাধারণত দুই সপ্তাহের মধ্যে কমে আসে।', ev: ['nhs-postnatal-depression'] },
         { text: 'না কমলে, বা বাড়তে থাকলে, ডাক্তার দেখান। এক বছরের মধ্যে যেকোনো সময় শুরু হতে পারে।', ev: ['nhs-postnatal-depression'], cue: { view: 'face' } },
+        { id: 'pp-help-2b', text: 'কষ্টটা তীব্র হলে আর ফেলে রাখলে মায়ের বিপদ হতে পারে। এটা মায়ের দোষ নয়, একটা অসুখ।', ev: ['who-perinatal', 'rcpsych-pnd-carers'], cue: { view: 'pair' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। কোথাও কোথাও প্রশিক্ষণ পাওয়া স্বাস্থ্যকর্মী ঘরে এসেও করেন।', ev: ['nhs-postnatal-depression', 'eappen-2018'], cue: { view: 'talk' } },
         { text: 'ওষুধ লাগলে বলব। বুকের দুধ খাওয়ান, সেটা জানাবেন। নিজে শুরু বা বন্ধ করবেন না।', ev: ['nhs-postnatal-depression', 'womenshealth-ppd', 'nhs-antidepressant-stop'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আমি ভাবতাম, ও শুধু ক্লান্ত। আমিও ভালো ছিলাম না।', ev: [], ...rafiq, cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight', doctor: 'listen' } } } },
@@ -204,5 +205,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রোজিনা ও রফিকের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চোখে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রোজিনা ও রফিকের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চোখে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হতে পারে, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

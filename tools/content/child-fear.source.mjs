@@ -16,7 +16,7 @@ const together = { away: ['up', 'by'], poses: { hero: 'toLeft', near: 'toRight' 
 export default {
   schemaVersion: '1.1.0',
   id: 'child-fear',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'টুনির ঘরে ছায়া',
   subtitle: 'ছোটদের ভয় ও রাগ, মা-বাবার সঙ্গে বসে দেখার গল্প',
   audience: '৫ থেকে ৯ বছরের শিশু, সঙ্গে একজন বড় মানুষ',
@@ -198,6 +198,7 @@ export default {
         { text: 'অনেক দিন ভয় কমছে না? স্কুল, খাওয়া বা ঘুম আটকে যাচ্ছে?', ev: ['nhs-child-anxiety', 'rch-anxiety'], ...doctor, cue: { view: 'doctor' } },
         { text: 'তাহলে শিশু ডাক্তার বা শিশু মনোবিজ্ঞানীর কাছে আসুন।', ev: ['nhs-child-anxiety-disorders'], cue: { view: 'talk' } },
         { text: 'কাছে না পেলে সদর হাসপাতালের শিশু বিভাগ দিয়ে শুরু করুন।', ev: ['rch-anxiety'] },
+        { id: 'cf-doctor-3b', text: 'এড়িয়ে যেতে যেতে অভ্যাসটা শক্ত হয়ে যায়। সাহায্য না পেলে কারও কারও কষ্টটা থেকেই যায়।', ev: ['rch-anxiety'], cue: { view: 'pair' } },
         { text: 'কথা, খেলা আর ছোট ছোট ধাপে চিকিৎসা হয়। বাবা-মাও শেখেন।', ev: ['nhs-child-anxiety-disorders'], ...doctor, cue: { view: 'pair' } },
         { text: 'আগে পারত, এখন আর কথা বলে না, এমন হলে দেরি নয়।', ev: ['cdc-lost-skills'], cue: { view: 'face' } },
         { id: 'cf-doctor-5b', text: 'চেষ্টার পরও বিছানা ভেজে? বা ছয় মাস শুকনো থেকে আবার শুরু? ডাক্তার দেখান।', ev: ['nhs-bedwetting'], ...doctor, cue: { view: 'doctor' } },
@@ -249,5 +250,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'টুনির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'স্কুলের গেটে মাকে ছাড়তে ভয়, বিছানা ভেজানো, আর জিনিস ভাঙা ও মিথ্যা বলা যোগ হয়েছে। নতুন অংশও কেউ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'টুনির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'স্কুলের গেটে মাকে ছাড়তে ভয়, বিছানা ভেজানো, আর জিনিস ভাঙা ও মিথ্যা বলা যোগ হয়েছে। নতুন অংশও কেউ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

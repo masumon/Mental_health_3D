@@ -22,7 +22,7 @@ const nightWithout = (...here) => ['hero', 'mother', 'up', 'asleep'].filter((id)
 export default {
   schemaVersion: '1.1.0',
   id: 'carer',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'যে মানুষটা সেবা করে',
   subtitle: 'হালিমার জুড়িয়ে যাওয়া চা',
   audience: 'যিনি বছরের পর বছর ঘরের কারও সেবা করছেন, আর তাঁর ভাই-বোন, স্বামী, প্রতিবেশী; নার্স ও ডাক্তার',
@@ -221,5 +221,5 @@ export default {
   casting: { chamber: { hero: 'rahima', near: 'khala' } },
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া: সেবাকারীর ক্লান্তি, রাগ ও কাজ ভাগ।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া: সেবাকারীর ক্লান্তি, রাগ ও কাজ ভাগ।' }, { version: '0.2.0', date: '2026-12-23', note: 'ছোট সেবাকারী আর সেবা শেষ হওয়ার পরের কথা নিয়ে দুই লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
 };

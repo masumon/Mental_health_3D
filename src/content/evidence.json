@@ -3994,7 +3994,7 @@
    "kind": "guideline",
    "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
    "reviewed": "2024-02-07",
-   "supports": "মস্তিষ্কের একদল কোষের অতিরিক্ত বিদ্যুৎ সংকেত; এক অংশ বা পুরো শরীর নড়তে পারে; একবার খিঁচুনি মানেই মৃগী নয়; ছোঁয়াচে নয়; ঠিক চিকিৎসায় ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন; শতাব্দীর ভয় ও কলঙ্ক; মস্তিষ্কের একদল কোষে অতিরিক্ত বৈদ্যুতিক সংকেতে খিঁচুনি হয়; ছোঁয়াচে নয়; ঠিকমতো চিকিৎসায় ৭০ শতাংশ পর্যন্ত মানুষ খিঁচুনিমুক্ত থাকতে পারেন; ভুল ধারণা চিকিৎসা থেকে দূরে রাখে",
+   "supports": "মস্তিষ্কের একদল কোষের অতিরিক্ত বিদ্যুৎ সংকেত; এক অংশ বা পুরো শরীর নড়তে পারে; একবার খিঁচুনি মানেই মৃগী নয়; ছোঁয়াচে নয়; ঠিক চিকিৎসায় ৭০% পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন; শতাব্দীর ভয় ও কলঙ্ক; মস্তিষ্কের একদল কোষে অতিরিক্ত বৈদ্যুতিক সংকেতে খিঁচুনি হয়; ছোঁয়াচে নয়; ঠিকমতো চিকিৎসায় ৭০ শতাংশ পর্যন্ত মানুষ খিঁচুনিমুক্ত থাকতে পারেন; ভুল ধারণা চিকিৎসা থেকে দূরে রাখে; পড়ে যাওয়া, ডোবা, পোড়া ও লম্বা খিঁচুনির মৃত্যু অনেকটাই ঠেকানো যায়",
    "limits": "৭০% একটা ঊর্ধ্বসীমা, একজন মানুষের জন্য কথা নয়; বহু দেশের গড় ছবি; মৃগী রোগের কথা; সব খিঁচুনি মৃগী নয়"
   },
   {
@@ -6607,6 +6607,76 @@
    "reviewed": "2025-03-31",
    "supports": "ঝামেলা এড়াতে শিশু মিথ্যা বলে; মিথ্যাবাদী বলে ডাকা নয়; সত্যি বললে প্রশংসা; বুলিং বা নির্যাতনের শিকার শিশু শাস্তির ভয়ে লুকাতে পারে, তাকে বলতে হবে সে নিরাপদ থাকবে; ঘন ঘন মিথ্যার সঙ্গে চুরি, আগুন দেওয়া, প্রাণীকে কষ্ট দেওয়া থাকলে সাহায্য",
    "limits": "অস্ট্রেলিয়ার মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "childline-unreal",
+   "org": "Childline, NSPCC",
+   "title": "Depersonalisation and derealisation",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.childline.org.uk/info-advice/your-feelings/mental-health/depersonalisation-derealisation/",
+   "supports": "নিজের শরীর ও মনের বাইরে লাগা, বুদবুদ বা কাচের ওপারে থাকার মতো লাগা; কৈশোরের উদ্বেগ, আঘাত, নেশা বা মন খারাপের সঙ্গে আসতে পারে; বেশির ভাগের নিজে নিজেই কমে; কয়েক সপ্তাহ থাকলে ডাক্তার; মা-বাবাকে জানানো",
+   "limits": "যুক্তরাজ্যের ছেলেমেয়েদের জন্য লেখা; পাতার হারগুলো পর্দায় বলা হয়নি"
+  },
+  {
+   "id": "childmind-dissociation",
+   "org": "Child Mind Institute",
+   "title": "Dissociation: Signs and Causes in Children",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://childmind.org/article/dissociation-signs-and-causes-in-children/",
+   "supports": "বাইরে থেকে অন্যমনস্কতা বা দিবাস্বপ্নের মতো দেখাতে পারে; শিশু অস্বাভাবিক চুপ, সাড়াহীন বা নিজের মতো নয় মনে হতে পারে; চাপ, আঘাত, উদ্বেগ বা প্যানিকের সঙ্গে আসে",
+   "limits": "যুক্তরাষ্ট্রের অলাভজনক সংস্থার লেখা, নির্দেশিকা নয়"
+  },
+  {
+   "id": "cdc-child-anxiety",
+   "org": "Centers for Disease Control and Prevention (USA)",
+   "title": "Anxiety and Depression in Children",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "official",
+   "url": "https://www.cdc.gov/children-mental-health/about/about-anxiety-and-depression-in-children.html",
+   "supports": "শিশুরও হঠাৎ তীব্র ভয় বারবার আসতে পারে, সঙ্গে বুক ধড়ফড়, শ্বাস নিতে কষ্ট, মাথা ঘোরা, কাঁপুনি বা ঘাম; উদ্বেগে শিশু খিটখিটে ও রাগী হতে পারে; ঘুমের কষ্ট, ক্লান্তি, মাথা ও পেট ব্যথা",
+   "limits": "যুক্তরাষ্ট্রের পাতা"
+  },
+  {
+   "id": "nimh-gad",
+   "org": "National Institute of Mental Health (USA)",
+   "title": "Generalized Anxiety Disorder: What You Need to Know",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+   "supports": "দুশ্চিন্তা মাস, এমনকি বছর ধরে থাকতে পারে; ঠিক চিকিৎসা ও পাশে মানুষ থাকলে সামলানো যায়, জীবনের মান ভালো হয়; কিশোরদের চিন্তা পড়া, বন্ধু ও ভবিষ্যৎ নিয়ে",
+   "limits": "চিকিৎসা না হলে কী হয়, পাতায় তা লেখা নেই; তাই বলা হয়নি"
+  },
+  {
+   "id": "who-perinatal",
+   "org": "World Health Organization",
+   "title": "Perinatal mental health",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "official",
+   "url": "https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/perinatal-mental-health",
+   "supports": "তীব্র কষ্ট ফেলে রাখলে মায়ের আত্মহত্যার ঝুঁকি হতে পারে; তীব্র বা লম্বা অসুখে মা কাজ সামলাতে পারেন না, বুকের দুধ, যত্ন ও বাচ্চার সঙ্গে টান কঠিন হয়, বাচ্চার বেড়ে ওঠায় ছাপ পড়তে পারে",
+   "limits": "শিশুর বেড়ে ওঠার কথাটা মাকে ভয় দেখাবে বলে পর্দায় বলা হয়নি"
+  },
+  {
+   "id": "alz-benefits",
+   "org": "Alzheimer's Society",
+   "title": "Benefits of getting a dementia diagnosis",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/about-dementia/symptoms-and-diagnosis/dementia-diagnosis/benefits-of-getting-dementia-diagnosis",
+   "supports": "আগে জানলে মানিয়ে নেওয়ার ও দরকারি জিনিস গোছানোর সময় মেলে, লক্ষণ কমানোর চিকিৎসা ও সহায়তা মেলে; তাদের জরিপে পাঁচজনে তিনজন আরও আগে জানতে চেয়েছিলেন",
+   "limits": "যুক্তরাজ্যের সংস্থার নিজের জরিপ; সংখ্যাটা পর্দায় বলা হয়নি"
+  },
+  {
+   "id": "nhsinform-anger",
+   "org": "NHS inform (Scotland)",
+   "title": "Problems with anger self-help guide",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-self-help-guides/problems-with-anger-self-help-guide/",
+   "supports": "রাগের সমস্যায় সম্পর্ক, কাজ বা পড়ার ক্ষতি হতে পারে, নিজেকে নিয়ে ভাবনা ও মনের ওপরও ছাপ পড়ে; শরীর টানটান থাকে",
+   "limits": "যুক্তরাজ্যের পরামর্শ"
   },
   {
    "id": "nice-cg91-public",

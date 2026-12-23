@@ -20,7 +20,7 @@ const pupils = ['down', 'mate', 'teacher', 'boy', 'girl'];
 export default {
   schemaVersion: '1.1.0',
   id: 'slow-learning',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'শিখতে দেরি, কথা দেরিতে ফোটে',
   subtitle: 'রতনের ছোট চারা',
   audience: 'যে শিশুর শিখতে বা কথা বলতে দেরি হয়, তার মা-বাবা, দাদি আর শিক্ষক',
@@ -209,5 +209,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রতনের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রতনের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'শুধু পড়তে কষ্ট হওয়া (ডিসলেক্সিয়া) নিয়ে দুই লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
 };
