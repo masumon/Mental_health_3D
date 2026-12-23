@@ -49,5 +49,6 @@ When something passes, write the date, device and commit beside it. When it fail
 
 | Merged | What | Checked before the merge | Left for the PC |
 |---|---|---|---|
-| `story/abuse` | T09, Salma's room (`control-at-home`) | the content tests, with a stand-in for vitest; no package was installed | the still pictures (`npm run stills`, ids that begin `co-`), typecheck, build, `npm run e2e -- control`, and a look at every scene |
-| | | | |
+| 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 48 still pictures looked at | its browser suite `before-marriage`, sound, a phone; the law lines by a lawyer |
+| 2026-12-23 | `control-at-home` (Salma) | types, unit tests, build | its browser suite `control-at-home`, sound, a phone; the law and safety lines by a lawyer and a women's support organisation |
+| 2026-12-23 | `low-mood` | types, unit tests, build | its browser suite `low-mood`, sound, a phone |

@@ -150,9 +150,9 @@ const yard = (dusk: boolean): PlaceMaker => ({ high, u }) => {
   return {
     group, hero: 'hero',
     cast: dusk
-      ? [{ id: 'hero', who: 'tithi', at: [0, 0, 0], turn: 4, pose: 'sit' }, { id: 'near', who: 'rakib', at: [0.62, 0, 0], turn: -6, pose: 'toRight' }]
+      ? [{ id: 'hero', who: 'tithi', at: [0, 0, 0], turn: 4, pose: 'sit' }, { id: 'near', who: 'tanvir', at: [0.62, 0, 0], turn: -6, pose: 'toRight' }]
       : [
-        { id: 'hero', who: 'tithi', at: [0, 0, 0], turn: 0, pose: 'hold' }, { id: 'near', who: 'rakib', at: [0.62, 0, 0], turn: -4, pose: 'sit' },
+        { id: 'hero', who: 'tithi', at: [0, 0, 0], turn: 0, pose: 'hold' }, { id: 'near', who: 'tanvir', at: [0.62, 0, 0], turn: -4, pose: 'sit' },
         { id: 'by', who: 'rahima', at: [1.42, 0, 0.7], turn: -106, pose: 'wonder', look: { tint: { cloth: '#f0b7a0' } } },
         { id: 'guest', who: 'chacha', at: [1.95, 0, -0.14], turn: -34, pose: 'around', extra: true }, { id: 'aunt', who: 'jamila', at: [-1.72, 0, -0.12], turn: 38, pose: 'toLeft', extra: true },
       ],

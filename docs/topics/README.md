@@ -12,9 +12,9 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T33](T33.md) | সব অবাস্তব লাগা | 2 | done |
 | [T03](T03.md) | ঘুম ও বোবায় ধরা | 2 | done |
 | [T32](T32.md) | স্বপ্ন ও দুঃস্বপ্ন | 2 | done |
-| [T04](T04.md) | মন খারাপ থেকে বিষণ্নতা | 2 | being built now, on a story/ branch, by story builder 1 |
-| [T09](T09.md) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | 3 | being built now, on story/abuse |
-| [T05](T05.md) | বিয়ের আগে | 3 | being built now, on a story/ branch, by story builder 3 |
+| [T04](T04.md) | মন খারাপ থেকে বিষণ্নতা | 2 | done |
+| [T09](T09.md) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | 3 | done |
+| [T05](T05.md) | বিয়ের আগে | 3 | done |
 | [T06](T06.md) | বিয়ের পরের প্রথম বছর | 3 | being built now, on a story/ branch, by story builder 3 |
 | [T07](T07.md) | গর্ভাবস্থা | 3 | being built now, on a story/ branch, by story builder 4 |
 | [T08](T08.md) | সন্তান জন্মের পর | 3 | being built now, on a story/ branch, by story builder 1 |
