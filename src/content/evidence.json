@@ -2589,6 +2589,368 @@
    "reviewed": "2023-06-02",
    "supports": "ক্লান্তির কারণ: কম ঘুম, চাপ, বিষণ্নতা, শোক, হরমোনের বদল, রক্তশূন্যতা, ডায়াবেটিস, থাইরয়েড; কয়েক সপ্তাহ থাকলে ডাক্তার; নিজে নিজে রোগ ধরা নয়",
    "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-overactive-thyroid",
+   "org": "NHS",
+   "title": "Overactive thyroid (hyperthyroidism)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+   "reviewed": "2023-04-11",
+   "supports": "থাইরয়েড বেশি কাজ করলে উদ্বেগ, খিটখিটে মেজাজ, ঘুমের কষ্ট, বুক ধড়ফড়, হাত কাঁপা, গরম সহ্য না হওয়া, ওজন কমা, গলা ফোলা; রক্ত পরীক্ষা; ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhsw-underactive-thyroid",
+   "org": "NHS 111 Wales",
+   "title": "Thyroid, underactive",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/t/article/thyroid,underactive",
+   "reviewed": "2025-06-06",
+   "supports": "থাইরয়েড কম কাজ করলে ক্লান্তি, শীত লাগা, ওজন বাড়া, কোষ্ঠকাঠিন্য, মন খারাপ, মন দিতে না পারা, শুকনো ত্বক; রক্ত পরীক্ষা",
+   "limits": "একই লক্ষণ অন্য কারণেও হয়; যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-b12",
+   "org": "NHS",
+   "title": "Vitamin B12 or folate deficiency anaemia: symptoms",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/vitamin-b12-or-folate-deficiency-anaemia/symptoms/",
+   "reviewed": "2023-02-20",
+   "supports": "বি১২ কম হলে ক্লান্তি, ধড়ফড়, হাত-পা ঝিনঝিন, টাল হারানো, ভুলে যাওয়া, হালকা মন খারাপ বা উদ্বেগ থেকে বিভ্রান্তি; রক্ত পরীক্ষা; দেরিতে কিছু ক্ষতি থেকে যেতে পারে",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-iron-anaemia",
+   "org": "NHS",
+   "title": "Iron deficiency anaemia",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+   "reviewed": "2024-01-26",
+   "supports": "আয়রন কমে রক্তশূন্যতায় ক্লান্তি, শ্বাস ছোট লাগা, ধড়ফড়, ফ্যাকাশে ত্বক, মাথাব্যথা; বেশি মাসিক, গর্ভাবস্থা বা রক্তপাত কারণ; রক্ত পরীক্ষা",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-low-sugar",
+   "org": "NHS",
+   "title": "Low blood sugar (hypoglycaemia)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+   "reviewed": "2023-08-03",
+   "supports": "রক্তে চিনি কমলে খিদে, মাথা ঘোরা, উদ্বেগ, ঘাম, কাঁপুনি, ঠোঁট ঝিনঝিন, ধড়ফড়, ঝাপসা দেখা, বিভ্রান্তি; বেশির ভাগ ডায়াবেটিসের ওষুধে; মিষ্টি কিছু খাওয়া, ১০ থেকে ১৫ মিনিট পরে আবার মাপা; অজ্ঞান হলে মুখে কিছু নয়, জরুরি সেবা",
+   "limits": "ডায়াবেটিস ছাড়া বিরল; যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "cleveland-hidden-anxiety",
+   "org": "Cleveland Clinic",
+   "title": "Is a hidden medical condition causing your anxiety?",
+   "year": "2018",
+   "kind": "clinical reference",
+   "url": "https://health.clevelandclinic.org/is-a-hidden-medical-condition-causing-your-anxiety/",
+   "supports": "উদ্বেগের মতো লাগতে পারে: থাইরয়েড, অ্যাড্রিনাল, বি১২, মাথায় আঘাত, লম্বা ব্যথা, অর্গানোফসফেট কীটনাশকের লম্বা সংস্পর্শ, ওষুধ, ক্যাফেইন, মদ বা নেশা ছাড়া; বড় বয়সে প্রথমবার, হঠাৎ, জীবনে বদল ছাড়া, বিভ্রান্তি বা ওষুধ বদলের পরে হলে ডাক্তার",
+   "limits": "একজন চিকিৎসকের সাধারণ লেখা, গবেষণা নয়; ২০১৮ সালের"
+  },
+  {
+   "id": "nhs-alcohol-disorder",
+   "org": "NHS",
+   "title": "Alcohol use disorder",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/alcohol-use-disorder/",
+   "reviewed": "2026-04-24",
+   "supports": "মদ হঠাৎ ছাড়লে ৬ থেকে ১২ ঘণ্টার মধ্যে অস্থিরতা, ঘুম না আসা, দ্রুত হৃৎস্পন্দন, ঘাম, কাঁপুনি, কখনো বিভ্রান্তি ও খিঁচুনি; হঠাৎ ছাড়া বিপজ্জনক হতে পারে, আগে চিকিৎসকের সাহায্য",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-caffeine",
+   "org": "Cleveland Clinic",
+   "title": "Caffeine overdose",
+   "year": "2024",
+   "kind": "clinical reference",
+   "url": "https://my.clevelandclinic.org/health/diseases/caffeine-overdose",
+   "reviewed": "2024-12-04",
+   "supports": "বেশি ক্যাফেইনে দ্রুত হৃৎস্পন্দন, ধড়ফড়, উদ্বেগ, অস্থিরতা, ঘুম না আসা, ঘন ঘন প্রস্রাব, পাতলা পায়খানা; বেশির ভাগ বড় মানুষের জন্য দিনে ৪০০ মিলিগ্রাম পর্যন্ত নিরাপদ ধরা হয়; শ্বাসকষ্ট, বিভ্রান্তি, খিঁচুনিতে জরুরি সেবা",
+   "limits": "শিশুর জন্য কোনো নিরাপদ মাত্রা দেওয়া নেই; যুক্তরাষ্ট্রের তথ্য"
+  },
+  {
+   "id": "pesticide-depression-2023",
+   "org": "Environmental Research",
+   "title": "Systematic review of pesticide exposure and depressive symptoms",
+   "year": "2023",
+   "kind": "systematic review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37217130/",
+   "supports": "২৭টি গবেষণার ৭৮ শতাংশে কীটনাশকের সংস্পর্শের সঙ্গে বিষণ্নতার লক্ষণের যোগ; ১৭টি অর্গানোফসফেট নিয়ে",
+   "limits": "যোগ মানে কারণ নয়; লম্বা সময় ধরে দেখা গবেষণা কম; শুধু সারাংশ পড়া"
+  },
+  {
+   "id": "nhs-head-injury",
+   "org": "NHS",
+   "title": "Head injury and concussion",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+   "reviewed": "2025-05-29",
+   "supports": "মাথায় আঘাতের পরে মাথাব্যথা, মাথা ঘোরা, মেজাজ বদল দুই সপ্তাহ পর্যন্ত থাকতে পারে, বেশি হলে ডাক্তার; জ্ঞান হারানো, জেগে থাকতে না পারা, খিঁচুনি, কান বা নাক দিয়ে পানি, অবশ ভাব, কথা জড়ানো, আচরণ বদলে জরুরি সেবা",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-epilepsy-symptoms",
+   "org": "NHS",
+   "title": "Epilepsy: symptoms",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/epilepsy/symptoms/",
+   "reviewed": "2025-03-06",
+   "supports": "কিছু খিঁচুনিতে শুধু অদ্ভুত গন্ধ, ঝিনঝিন বা হঠাৎ তীব্র ভয় লাগে, জ্ঞান থাকে; প্রথম খিঁচুনি বা পাঁচ মিনিটের বেশি হলে জরুরি সেবা",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-ibs",
+   "org": "NHS",
+   "title": "Irritable bowel syndrome (IBS): symptoms",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/symptoms/",
+   "reviewed": "2025-03-17",
+   "supports": "পেট কামড়ানো, ফাঁপা, পাতলা পায়খানা বা কোষ্ঠকাঠিন্য; মানসিক চাপ ও উদ্বেগে বাড়তে পারে; ওজন কমা, পায়খানায় রক্ত, পেটে চাকায় দ্রুত ডাক্তার; চার সপ্তাহের বেশি হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-pms",
+   "org": "NHS",
+   "title": "PMS (premenstrual syndrome)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+   "reviewed": "2024-06-18",
+   "supports": "মাসিকের আগে মেজাজ বদল, উদ্বেগ, ক্লান্তি; কারণ পুরো জানা নয়, হরমোনের ওঠানামায় কেউ বেশি সংবেদনশীল হতে পারেন; দুই মাসিকের ডায়েরি; ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-menopause-symptoms",
+   "org": "NHS",
+   "title": "Menopause and perimenopause: symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+   "reviewed": "2026-05-19",
+   "supports": "মন খারাপ, উদ্বেগ, মাথা কাজ না করা, ধড়ফড়, গরমের ঝলক, ঘুমের কষ্ট; সাধারণত ৭ থেকে ৯ বছর; ধড়ফড় হলে বা মাসিক থামার পরে রক্ত গেলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-confusion",
+   "org": "NHS",
+   "title": "Sudden confusion",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/confusion/",
+   "reviewed": "2024-05-28",
+   "supports": "হঠাৎ বিভ্রান্তি: সংক্রমণ, স্ট্রোক, চিনি কমা, মাথায় আঘাত, ওষুধ, মদ; সঙ্গে সঙ্গে সাহায্য; ধীরে হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-blushing",
+   "org": "NHS",
+   "title": "Blushing",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/blushing/",
+   "reviewed": "2025-07-25",
+   "supports": "লজ্জা, গরম বা উদ্বেগে মুখ লাল হয়; রোসেশিয়া, মেনোপজ, থাইরয়েড বা ওষুধেও হতে পারে; জীবনে বাধা দিলে ডাক্তার",
+   "limits": "কীভাবে হয়, তা পাতায় লেখা নেই; যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-tmd",
+   "org": "NHS",
+   "title": "Temporomandibular disorder (TMD)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+   "reviewed": "2023-06-20",
+   "supports": "চোয়াল, কান ও কপালের পাশে ব্যথা, মুখ খুলতে কষ্ট; দাঁত চাপা ও চাপের সঙ্গে যোগ; নরম খাবার, হালকা মালিশ, ঢিলা দেওয়া; খেতে না পারলে, মাথার ত্বকে ব্যথাসহ তীব্র মাথাব্যথা বা দৃষ্টির সমস্যায় জরুরি",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-tinnitus",
+   "org": "NHS",
+   "title": "Tinnitus",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/tinnitus/",
+   "reviewed": "2024-01-12",
+   "supports": "কানে ভোঁ ভোঁ: কারণ সব সময় স্পষ্ট নয়; কানে কম শোনা, থাইরয়েড, ডায়াবেটিস, উদ্বেগ বা বিষণ্নতা, কিছু ওষুধ; চাপে বাড়ে; মাথায় আঘাতের পরে, হঠাৎ কানে না শুনলে, মুখ দুর্বল হলে জরুরি সেবা; নাড়ির তালে হলে দ্রুত ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-hyperacusis",
+   "org": "NHS",
+   "title": "Noise sensitivity (hyperacusis)",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/hyperacusis/",
+   "reviewed": "2026-05-11",
+   "supports": "রোজকার শব্দও অনেক জোরে লাগা; কারণ অস্পষ্ট, মাইগ্রেন, মাথায় আঘাত বা কানের ভোঁ ভোঁর সঙ্গে থাকতে পারে; কথার চিকিৎসা, ঢিলা দেওয়া; ডাক্তার",
+   "limits": "উদ্বেগকে সরাসরি কারণ বলা নেই; যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "leicspart-needles",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Overcoming your fear of needles",
+   "year": "2021",
+   "kind": "guideline",
+   "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2021/08/overcoming-your-fear-of-needlesv1.pdf",
+   "supports": "রক্ত বা সুচ দেখলে হৃৎস্পন্দন ও রক্তচাপ আগে বাড়ে, পরে হঠাৎ নামে, তাই অজ্ঞান হওয়া; হাত, পা, শরীর ১০ থেকে ১৫ সেকেন্ড শক্ত করা, ২০ থেকে ৩০ সেকেন্ড ছাড়া, পাঁচবার",
+   "limits": "অসুখ বা গর্ভাবস্থায় আগে ডাক্তারকে জিজ্ঞাসা"
+  },
+  {
+   "id": "nhs-unexplained-symptoms",
+   "org": "NHS",
+   "title": "Medically unexplained symptoms",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/medically-unexplained-symptoms/",
+   "reviewed": "2024-06-05",
+   "supports": "পরীক্ষায় কারণ না মিললেও কষ্ট আসল, বানানো নয়; ডাক্তার আগে অন্য রোগ দেখেন; কথার চিকিৎসা ও চলাফেরা; অনেকের সময়ের সঙ্গে কমে",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-depression-treatment",
+   "org": "NHS",
+   "title": "Treatment: depression in adults",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/treatment/",
+   "reviewed": "2023-07-05",
+   "supports": "ওষুধে সাধারণত চার সপ্তাহের মধ্যে উন্নতি; ভালো লাগার পরেও ৪ থেকে ৬ মাস; হঠাৎ বন্ধ নয়; কথার চিকিৎসা ৮ থেকে ১৬ বার; হালকা বিষণ্নতায় ব্যায়াম",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "crying-review-2018",
+   "org": "Clinical Autonomic Research",
+   "title": "The neurobiology of human crying",
+   "year": "2018",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201288",
+   "supports": "চোখের পানি আনে মস্তিষ্ককাণ্ড থেকে আসা প্যারাসিমপ্যাথেটিক স্নায়ু; ইনসুলা, সামনের অংশ, অ্যামিগডালা, হাইপোথ্যালামাস জড়িত; কেঁদে হালকা লাগা অনেকটা নির্ভর করে পাশের মানুষের সাড়ার ওপর",
+   "limits": "বেশির ভাগ প্রমাণ প্রাণী ও রোগীদের থেকে; বিষণ্নতায় কান্নার পরে হালকা না-ও লাগতে পারে"
+  },
+  {
+   "id": "mind-anxiety-symptoms",
+   "org": "Mind",
+   "title": "Anxiety: signs and symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anxiety-and-panic-attacks/symptoms/",
+   "supports": "উদ্বেগে পেট মোচড়, মাথা হালকা, ঝিনঝিন, অস্থিরতা, মাথা ও পেশি ব্যথা, দ্রুত শ্বাস, ধড়ফড়, ঘাম বা গরমের ঝলক, ঘুমের কষ্ট, দাঁত চাপা, টয়লেট বেশি বা কম লাগা",
+   "limits": "সবার সব লক্ষণ হয় না; যুক্তরাজ্যের দাতব্য সংস্থার লেখা"
+  },
+  {
+   "id": "nhs-arrhythmia",
+   "org": "NHS",
+   "title": "Arrhythmia",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/arrhythmia/",
+   "reviewed": "2024-10-28",
+   "supports": "হৃৎপিণ্ডের ছন্দের সমস্যায় ধড়ফড়, শ্বাসকষ্ট, মাথা হালকা, ক্লান্তি, বুকে অস্বস্তি; ধড়ফড়ের সঙ্গে বুকব্যথা, শ্বাসকষ্ট, মাথা ঘোরা বা জ্ঞান হারানোর ভাব হলে জরুরি সেবা; না হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-asthma-symptoms",
+   "org": "NHS",
+   "title": "Asthma: symptoms",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/asthma/symptoms/",
+   "reviewed": "2025-04-07",
+   "supports": "শোঁ শোঁ, কাশি, দম কম, বুকে চাপ; রাতে ও ভোরে বেশি; ধুলা, ধোঁয়া, ঠান্ডা, পরিশ্রমে বাড়ে; ইনহেলারে না কমলে জরুরি সেবা",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-exercise-depression",
+   "org": "NHS",
+   "title": "Exercise for depression",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/exercise-for-depression/",
+   "reviewed": "2026-04-16",
+   "supports": "নিয়মিত চলাফেরায় মন ভালো হতে পারে, হালকা বিষণ্নতায় বেশি কাজে লাগে; ১০ মিনিট হাঁটাও মন হালকা করতে পারে",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cochrane-exercise-2026",
+   "org": "Cochrane",
+   "title": "Exercise to treat depression yields similar results to therapy",
+   "year": "2026",
+   "kind": "systematic review",
+   "url": "https://www.cochrane.org/about-us/news/exercise-treat-depression-yields-similar-results-therapy",
+   "supports": "৭৩টি পরীক্ষা, প্রায় ৫ হাজার মানুষ: ব্যায়ামে বিষণ্নতার লক্ষণ মাঝারি মাত্রায় কমে; কথার চিকিৎসার কাছাকাছি ফল",
+   "limits": "সংস্থার খবরের পাতা পড়া, মূল গবেষণা নয়; পরীক্ষাগুলো ছোট; লম্বা সময়ের ফল অজানা; ওষুধের সঙ্গে তুলনার প্রমাণ দুর্বল"
+  },
+  {
+   "id": "anderson-floresco-2022",
+   "org": "Neuropsychopharmacology",
+   "title": "Prefrontal-hippocampal interactions supporting the extinction of emotional memories: the retrieval stopping model",
+   "year": "2022",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8616908",
+   "supports": "ভয় কমাতে শেখায় সামনের মস্তিষ্ক, হিপোক্যাম্পাস ও অ্যামিগডালা জড়িত; থামানো বারবার হলে ভয় কমে; পুরোনো ভয় আবার ফিরতেও পারে",
+   "limits": "এটা একটা ধারণার মডেল; প্রাণীর গবেষণা বেশি, মানুষে পুরো প্রমাণ নেই"
+  },
+  {
+   "id": "dantzer-2006",
+   "org": "Neurologic Clinics",
+   "title": "Cytokine, sickness behavior, and depression",
+   "year": "2006",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2909644",
+   "supports": "সংক্রমণে রোগ প্রতিরোধের সংকেত রক্ত ও ভেগাস স্নায়ু দিয়ে মস্তিষ্কে যায়; ক্লান্তি, খিদে কমা ও গুটিয়ে থাকা আনে",
+   "limits": "বেশির ভাগ প্রমাণ প্রাণীর; বিষণ্নতা আর অসুখের ক্লান্তি এক জিনিস নয়; ২০০৬ সালের"
+  },
+  {
+   "id": "nhs-diabetes",
+   "org": "NHS",
+   "title": "Diabetes",
+   "year": "2025",
+   "kind": "health service",
+   "url": "https://www.nhs.uk/conditions/diabetes/",
+   "supports": "সব সময় পিপাসা, বেশি প্রস্রাব, খুব ক্লান্তি, চেষ্টা ছাড়া ওজন কমা ডায়াবেটিসের লক্ষণ হতে পারে; এমন হলে তাড়াতাড়ি ডাক্তার দেখাতে বলে",
+   "limits": "সাধারণ তথ্যের পাতা; যুক্তরাজ্যের সেবা ধরে লেখা"
+  },
+  {
+   "id": "nhs-uti",
+   "org": "NHS",
+   "title": "Urinary tract infections (UTIs)",
+   "year": "2025",
+   "kind": "health service",
+   "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+   "supports": "জ্বালা, ঘন ঘন প্রস্রাব, রক্ত, তলপেটে ব্যথা, জ্বর; বয়স্কদের আচরণ বদল বা বিভ্রান্তি হতে পারে; এলোমেলো কথা বা ঝিমুনি হলে জরুরি",
+   "limits": "সাধারণ তথ্যের পাতা; যুক্তরাজ্যের সেবা ধরে লেখা"
+  },
+  {
+   "id": "nhs-sad-treatment",
+   "org": "NHS",
+   "title": "Treatment: Seasonal affective disorder (SAD)",
+   "year": "2025",
+   "kind": "health service",
+   "url": "https://www.nhs.uk/mental-health/conditions/seasonal-affective-disorder-sad/treatment",
+   "supports": "রোজ দিনের আলোয় বাইরে যেতে বলে; আলোর বাক্স অনেকের ভালো লাগে, তবে কাজ করে কি না বলার মতো প্রমাণ নেই",
+   "limits": "শীতের মনমরা ভাবের পাতা, সব বিষণ্নতার নয়; দিনের আলোর কথাটি পরামর্শ, প্রমাণিত চিকিৎসা নয়"
+  },
+  {
+   "id": "rees-2018",
+   "org": "European Child & Adolescent Psychiatry",
+   "title": "The impact of maternal prenatal and postnatal anxiety on children's emotional problems: a systematic review",
+   "year": "2018",
+   "kind": "systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6510846",
+   "supports": "১৪টি গবেষণা: গর্ভের সময় মায়ের উদ্বেগের সঙ্গে শিশুর আবেগের সমস্যার যোগ আছে, অন্য কারণ বাদ দিলে সেটা ছোট",
+   "limits": "যোগ, কারণ নয়; মা নিজেই দুটোর কথা বলেছেন; ফল একসঙ্গে গোনা যায়নি; সাধারণ চাপ নয়, উদ্বেগ নিয়ে; পাতার বেশির ভাগ পড়া হয়েছে, শেষটুকু নয়"
   }
  ]
 }

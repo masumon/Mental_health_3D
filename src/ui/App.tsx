@@ -8,6 +8,8 @@ import { CalmPage } from './CalmPage';
 import { ReviewNote, SettingsSheet } from './common';
 import { ExplorePage } from './ExplorePage';
 import { HelpPage } from './HelpPage';
+import { InsideList } from './InsideList';
+import { InsidePage } from './InsidePage';
 import { hide, isHidden, onHide } from './hide';
 import { Icon } from './icons';
 import { LessonPage } from './LessonPage';
@@ -56,7 +58,8 @@ export function App() {
         {home ? <Home />
           : page === 'lesson' && arg && TOPICS.some((t) => t.id === arg && t.status !== 'NOT STARTED') ? <LessonPage key={`${arg}/${more ?? ''}`} id={arg} from={more} />
           : page === 'explore' ? <ExplorePage />
-          : page === 'body' ? <BodyPage />
+          : page === 'body' ? (arg ? <InsidePage id={arg} /> : <BodyPage />)
+          : page === 'inside' ? <InsideList />
           : page === 'calm' ? <CalmPage />
           : help ? <HelpPage door={arg} />
           : page === 'sources' ? <Sources />

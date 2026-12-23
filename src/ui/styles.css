@@ -210,6 +210,27 @@ html[data-place='world'] { background: var(--bg); }
 .spots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .spots button { min-height: 48px; padding: 8px 14px; border-radius: 24px; background: rgb(240 244 234 / 0.15); font-weight: 600; }
 .spots [aria-pressed='true'] { background: #cfe6da; color: #14302b; }
+/* What is happening inside: one step at a time, few words, the picture above them. */
+.signs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scroll-snap-type: x proximity; }
+.signs a { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; min-height: 48px; padding: 6px 16px; border-radius: 24px; border: 1px solid rgb(207 230 218 / 0.4); color: #f2f4ec; text-decoration: none; }
+.signs a:only-child { margin: 0 auto; }
+.inside .stage-tag { display: grid; font-size: 0.8rem; max-width: 60vw; }
+.inside .stage-tag b { font: 600 1.1rem/1.4 var(--head); }
+.kind { font-size: 0.95rem; color: #cfe6da; }
+.heard small { display: block; font-size: 0.86rem; color: #d3dbd3; }
+.heard[data-kind='say'] p:last-child { font: 600 1.34rem/1.6 var(--head); color: #f6dcb3; }
+.heard[data-kind='family'] { gap: 8px; }
+.alarms { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 1.04rem; line-height: 1.5; }
+.alarms li { padding: 6px 12px; border-radius: 14px; background: rgb(244 201 182 / 0.18); }
+.ages button { min-height: 44px; padding: 4px 12px; font-weight: 400; }
+.age-note { text-align: center; font-size: 0.98rem; color: #d3dbd3; }
+.inside .dock .icon:disabled { opacity: 0.35; }
+.cause summary { min-height: 48px; display: flex; align-items: center; }
+.insides { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.insides a { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 80px; height: 100%; border-radius: 20px; overflow: hidden; background: var(--surface); color: var(--text); text-decoration: none; }
+.insides img { width: 80px; height: 100%; min-height: 80px; object-fit: cover; background: #24383d; }
+.insides a > span { padding: 10px 14px 10px 0; display: grid; gap: 2px; line-height: 1.4; }
+.insides i { color: var(--dim); font-size: 0.96rem; }
 .where .over details { text-align: center; font-size: 0.95rem; }
 .rest { text-align: center; }
 .rest a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }

@@ -8,6 +8,7 @@ import { SourceList } from './common';
 import { Icon } from './icons';
 import { SceneView } from './SceneView';
 import { useSettings } from './settings';
+import { useInside } from './useInside';
 
 type Spot = (typeof body.spots)[number];
 const layer = (id: string) => LAYERS.find((l) => l.id === id)!.parts;
@@ -33,6 +34,8 @@ export function BodyPage() {
   const { muted } = useSettings();
   const spot = body.spots.find((s) => s.id === id);
   const state = useMemo(() => (spot ? near(spot) : WHOLE), [spot]);
+  const { data } = useInside();
+  const signs = data?.signs.filter((s) => s.group === id) ?? [];
   const story = TOPICS.find((t) => t.main)!.id;
   useEffect(() => { const o = new ResizeObserver(() => setInset(over.current?.offsetHeight ?? 0)); if (over.current) o.observe(over.current); return () => o.disconnect(); }, []);
   // While the voice speaks, only the line being said is shown. Without a voice, or after it, all three stay.
@@ -62,6 +65,9 @@ export function BodyPage() {
         <div className="spots" role="group" aria-label="শরীরের জায়গা">
           {body.spots.map((s) => <button key={s.id} aria-pressed={s.id === id} onClick={() => setId(s.id === id ? null : s.id)}>{s.name}</button>)}
         </div>
+        {signs.length > 0
+          ? <nav className="signs" aria-label="কোনটা মেলে?">{signs.map((s) => <a key={s.id} href={`#/body/${s.id}`}>{s.name}</a>)}</nav>
+          : <nav className="signs" aria-label="সব অনুভূতি"><a href="#/inside">কেমন লাগছে, কথা থেকে বাছি</a></nav>}
         <details><summary>এটা রোগ মাপে না</summary>
           <p>এটি শুধু শরীরের সাড়া দেখায়। কী হয়েছে, তা ডাক্তারই দেখে বলতে পারেন। কোথায় ছুঁলেন, সেটা কোথাও রাখা হয় না।</p>
           <SourceList ids={(spot ? [spot] : body.spots).flatMap((s) => s.evidence)} />
