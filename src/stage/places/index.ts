@@ -1,13 +1,15 @@
 import { bhara } from './bhara';
-import { baranda, nishi } from './baranda';
+import { baranda, nishi, ghat, kotha, khela } from './baranda';
 import { bus } from './bus';
 import { campus } from './campus';
 import { chamber } from './chamber';
 import { aal } from './aal';
 import { bela, ghor } from './ghor';
+import { ghat } from './ghat';
 import { ghupchi, rodela } from './ghupchi';
 import { khat, khata } from './khat';
 import { kone } from './kone';
+import { khela, kotha } from './kotha';
 import { kol } from './kol';
 import { mess } from './mess';
 import { stall, tong } from './stall';
