@@ -26,7 +26,7 @@ for (const [id, file] of makers) {
   const how = text.match(new RegExp(`export const ${id}\\b[^\\n]*= \\w+\\((true|false)\\)`))?.[1];
   const own = how ? null : text.indexOf(`export const ${id}`), next = own === null ? -1 : text.indexOf('\nexport const ', own + 5);
   const part = own === null || own < 0 ? text : text.slice(own, next < 0 ? undefined : next);
-  const lists = part.split(/(?=id: 'hero', who:)/).slice(1), list = lists.length > 1 && how === 'false' ? lists[1] : lists[0] ?? '';
+  const lists = part.split(/(?=id: 'hero', who:)/).slice(1), list = lists.length > 1 && how === 'false' ? lists[1] : lists[0] ?? part;
   const named = (q) => { const two = q.match(/\? '(\w+)' : '(\w+)'/); return two ? two[how === 'false' ? 2 : 1] : q.match(/^'(\w+)'/)?.[1]; };
   castOf[id] = Object.fromEntries([...list.matchAll(/id: '(\w+)', who: (.+?), at:/g)].map((m) => [m[1], named(m[2]) ?? named(text.match(new RegExp(`const ${m[2]} = (.+?);`))?.[1] ?? '')]));
 }

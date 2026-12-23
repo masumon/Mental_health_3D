@@ -85,6 +85,8 @@ import { tong } from './stall';
 import { tul } from './tul';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
+import { sebaghor, sebaraat } from './sebaghor';
+import { ward } from './ward';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -172,6 +174,9 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   matirghor,
   jhor,
   adha,
+  sebaghor,
+  sebaraat,
+  ward,
   bencho,
   golpoghor,
   duighor,
