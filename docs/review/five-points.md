@@ -36,6 +36,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
+| `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
 
 ## Gaps
 
