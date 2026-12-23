@@ -69,6 +69,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | How getting better really goes, 10 scenes | `#/lesson/recovery` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
+| Practice for good days: letting muscles go, time for worry, before sleep, one small task | `#/practice` | written, not run yet, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |
 | Free 3D explorer | `#/explore` | works |
 | Quick hide (turns the app into a calendar) | button on every page | works |

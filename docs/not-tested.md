@@ -127,7 +127,7 @@ Nobody has seen these drawn. The contrast in the tables has been chosen, not mea
 | Four threads: in one ball, then four neat coils, lying on the table | `fv-room`, `th-onset`, `th-cbt`, `th-close` | `coil`, `tangled` in `src/stage/places/kotha.ts` |
 | Two people on the counsellor's chairs, knees not through the table, both faces seen | `fv-room`, `fv-asked` | chairs and spots in `kotha.ts` |
 | The child on the mat, toys at the right size | `fv-child`, `th-child`, `rc-child` | `khela` in `kotha.ts` |
-| Hands close and open; shoulders rise and fall | `pc-muscle` | `src/stage/people/poses.ts` |
+| Hands close and open; shoulders rise and fall | `pc-muscle` | `src/stage/poses.ts` |
 | Lying on one side looks like rest, not like death | `fm-drunk`, `fm-fit` | the pose, and the light of the scene |
 | The seated circle: nobody inside another | `th-family`, `wh-close` | casting and spots |
 | The flower closes for 5 seconds and opens for 10 | `#/practice/muscle` | `Squeeze` in `src/ui/PracticePage.tsx` |
