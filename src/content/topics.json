@@ -168,12 +168,19 @@
   "group": "home"
  },
  {
-  "id": "t10",
+  "id": "childless",
   "title": "সন্তান না হওয়া, বা হারানো",
-  "line": "",
+  "line": "শাহিদার কাঁথা",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "ch-onset-3",
+  "beside": "ch-outside",
+  "group": "home",
+  "feels": [
+   "সবাই একই প্রশ্ন করে",
+   "নিজের দাম নেই মনে হয়",
+   "কষ্টটা কেউ দেখে না"
+  ]
  },
  {
   "id": "t41",

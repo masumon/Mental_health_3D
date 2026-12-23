@@ -74,6 +74,16 @@ export default {
         { text: 'গর্ভের সন্তান হারানো খুব কম সময়ই কারও কোনো কাজের জন্য হয়।', ev: ['govscot-partners'], cue: { view: 'watch', stage: { glow: [] } } },
         { text: 'কাঁদা, রাগ, চুপ হয়ে যাওয়া। শোকের কোনো একটা ঠিক নিয়ম নেই।', ev: ['nhs-grief'], cue: { view: 'face', stage: { mood: 0.2, pale: 0.25 } } },
       ],
+      interaction: {
+        type: 'recognise', prompt: 'আপনার কোনটা চেনা লাগে?',
+        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        options: [
+          { text: 'নিজেকে দোষ দেওয়া', cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } }, reply: 'শোকে অপরাধবোধ আসতে পারে। তার মানে এই নয় যে দোষ আপনার।', evidence: ['nhs-grief', 'govscot-partners'] },
+          { text: 'বুক ভার, ঘুম নেই', cue: { view: 'body', stage: { glow: ['hot-throat', 'hot-chest'], poses: { hero: 'hold' } } }, reply: 'শোক শরীরেও লাগে। চলতে থাকলে, বা হঠাৎ তীব্র হলে ডাক্তার দেখান।', evidence: ['mariecurie-grief'] },
+          { text: 'মুখ ফুটে বলতে পারি না', cue: { view: 'near', stage: { glow: ['tug-quiet'], poses: { near: 'tired' } } }, reply: 'অনেকেই পারেন না, পুরুষরাও। সামনে মামুনের কথা আছে।', evidence: ['hexi-men'] },
+          { text: 'কোনোটাই না', cue: { view: 'lap', stage: { glow: ['lap'], poses: { hero: 'sit' } } }, reply: 'সেটাও ঠিক আছে। একেকজনের শোক একেক রকম।', evidence: ['nhs-grief'] },
+        ],
+      },
     },
     {
       id: 'ch-tugs', title: 'তিনটা টান', beat: 'urge', lens: 'inside', setting: 'urban',
@@ -103,11 +113,11 @@ export default {
       segments: [
         { text: 'দূর থেকে মনে হয়, ওরা মিশতে চায় না।', ev: [] },
         { text: 'আসলে এই ভিড়টাই আজ ওদের কাছে ভারী।', ev: [], cue: { view: 'pair' } },
-        { text: 'দেশের এক গবেষণায় নিঃসন্তান নারীরা বলেছেন, অনুষ্ঠান থেকেও তাঁদের দূরে রাখা হয়।', ev: ['nahar-2014'], cue: { view: 'cradle' } },
+        { text: 'গ্রামের কিছু নিঃসন্তান নারী এক গবেষণায় বলেছেন, অনুষ্ঠান থেকেও তাঁদের দূরে রাখা হয়।', ev: ['nahar-2014'], cue: { view: 'cradle' } },
         { text: 'সন্তান না হওয়া অশুভ কিছু নয়। এটা শরীরের একটা সমস্যা।', ev: ['who-infertility'], cue: { view: 'face' } },
         { text: 'সুখবরের কথা নয়। জিজ্ঞেস করুন, "কেমন আছ?" তারপর শুনুন।', ev: ['nhs-helping-others'], cue: { view: 'three', stage: { poses: { hero: 'toLeft' } } } },
       ],
-      note: 'গবেষণাটি ২০ জন নারীর কথা নিয়ে, আর পুরোনো। সব পরিবার এমন করে না।',
+      note: 'গবেষণাটি ২০ জন নারীর কথা নিয়ে, ২০০৩-০৪ সালের। সব পরিবার এমন করে না।',
     },
     {
       id: 'ch-belief', title: 'লোকে যা বলে', beat: 'belief', lens: 'outside', setting: 'urban',
@@ -143,11 +153,11 @@ export default {
       state: start('chamber', 'wide', { poses: { hero: 'sit', near: 'toRight', doctor: 'listen' } }),
       segments: [
         { text: 'এক বছর চেষ্টার পরও না হলে দুজনে একসঙ্গে ডাক্তার দেখান।', ev: ['nhs-infertility', 'nhs-infertility-tests', 'who-infertility'] },
-        { text: 'মেয়েদের বয়স ৩৫ পেরোলে, বা আগে থেকে সমস্যা জানা থাকলে আরও আগে।', ev: ['nhs-infertility'], cue: { view: 'pair' } },
+        { text: 'নারীর বয়স ৩৫ পেরোলে, বা আগে থেকে সমস্যা জানা থাকলে আরও আগে।', ev: ['nhs-infertility'], cue: { view: 'pair' } },
         { text: 'পরীক্ষা দুজনেরই। একজনের রক্ত, আরেকজনের বীর্য পরীক্ষা দিয়ে শুরু হতে পারে।', ev: ['nhs-infertility-tests'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কখনো কারণ খুঁজে পাওয়া যায় না। চিকিৎসাও সব সময় সফল হয় না।', ev: ['nhs-infertility'], ...doctor, cue: { view: 'talk' } },
         { text: 'গর্ভের সন্তান হারানোর পর বেশি রক্ত, তীব্র ব্যথা বা জ্বর হলে এখনই হাসপাতাল। দরকারে ৯৯৯।', ev: ['hse-miscarriage', 'govscot-miscarriage', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
-        { text: 'মন দুই সপ্তাহের বেশি ভার থাকলে মনের ডাক্তারও। কাউন্সেলিং অনেক দম্পতির কাজে লেগেছে।', ev: ['nhs-grief', 'hexi-counselling'], cue: { view: 'pair', stage: { glow: [], poses: { near: 'offerRight', hero: 'toLeft' } } } },
+        { text: 'মন দুই সপ্তাহের বেশি ভার থাকলে মনের ডাক্তারও। কাউন্সেলিং কারও কারও কাজে লেগেছে।', ev: ['nhs-grief', 'hexi-counselling'], cue: { view: 'pair', stage: { glow: [], poses: { near: 'offerRight', hero: 'toLeft' } } } },
         { text: 'কোথায় যাবেন বুঝতে না পারলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'], cue: { view: 'wide' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'talk', overlay: 'alone' } },
       ],
