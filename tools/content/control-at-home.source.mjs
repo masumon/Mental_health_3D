@@ -111,7 +111,7 @@ export default {
     },
     {
       id: 'co-door', title: 'দরজাটা একটু খুলল', beat: 'companion', lens: 'inside', setting: 'urban',
-      state: start('bhara', 'pair', { ...beside, poses: { hero: 'hold', near: 'listen' }, stretch: 0.8, mood: 0.2 }, { physiology: wary }),
+      state: start('bhara', 'pair', { ...beside, poses: { hero: 'hold', near: 'toRight' }, stretch: 0.8, mood: 0.2 }, { physiology: wary }),
       segments: [
         { text: 'বললে আপনি বিশ্বাস করবেন?', ev: ['who-lives-2014'], ...salma, cue: { view: 'face' } },
         { text: 'আমি আপনাকে বিশ্বাস করি।', ev: ['womensaid-talk', 'refuge-supporter'], ...jamila, cue: { view: 'near', stage: { poses: { near: 'offerRight', hero: 'toLeft' } } } },
@@ -122,9 +122,9 @@ export default {
         type: 'say', prompt: 'আপনি জমিলার জায়গায় হলে কী বলতেন?',
         options: [
           { text: 'আমি শুনছি। দোষ আপনার নয়।', fits: true, cue: { view: 'pair', stage: { stretch: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বিশ্বাস আর শোনা, দুটোই আগে। খুঁটিয়ে জেরা নয়।', evidence: ['who-lives-2014', 'refuge-supporter'] },
-          { text: 'দুজনকে বসিয়ে মিটমাট করে দিই?', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'hold', near: 'listen' } } }, reply: 'সামনে বসিয়ে কথা তুললে পরে তাঁর বিপদ বাড়তে পারে।', evidence: ['who-lives-2014', 'womensaid-talk'] },
+          { text: 'দুজনকে বসিয়ে মিটমাট করে দিই?', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'hold', near: 'toRight' } } }, reply: 'সামনে বসিয়ে কথা তুললে পরে তাঁর বিপদ বাড়তে পারে।', evidence: ['who-lives-2014', 'womensaid-talk'] },
           { text: 'আপনি কী চান? আমি আছি।', fits: true, cue: { view: 'pair', stage: { stretch: 0, poses: { hero: 'tellLeft', near: 'toRight' } } }, reply: 'সিদ্ধান্ত তাঁর হাতে থাকলে তিনি নিজের জোরটা ফিরে পান।', evidence: ['who-lives-2014', 'refuge-supporter'] },
-          { text: 'আমি গিয়ে ওকে ধরছি!', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'brace', near: 'listen' } } }, reply: 'রাগটা বোঝা যায়। কিন্তু এতে সালমার আর আপনার, দুজনেরই বিপদ হতে পারে।', evidence: ['ndah-supporter', 'womensaid-talk'] },
+          { text: 'আমি গিয়ে ওকে ধরছি!', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'brace', near: 'toRight' } } }, reply: 'রাগটা বোঝা যায়। কিন্তু এতে সালমার আর আপনার, দুজনেরই বিপদ হতে পারে।', evidence: ['ndah-supporter', 'womensaid-talk'] },
         ],
       },
     },
@@ -157,6 +157,7 @@ export default {
         { text: 'আঘাত লাগলে হাসপাতালে যান। যেটুকু বলতে চান, সেটুকুই বলুন।', ev: ['who-lives-2014'] },
         { text: 'আমি একা আপনার সঙ্গে কথা বলব। তাড়া নেই।', ev: ['who-lives-2014'], ...doctor, cue: { view: 'doctor' } },
         { text: 'হাসপাতালের কাগজগুলো নিরাপদ জায়গায় রাখুন। পরে কাজে লাগতে পারে।', ev: ['who-lives-2014', 'bd-dv-act-2010'], cue: { view: 'talk' } },
+        { id: 'co-help-3b', text: 'যে ঘরে মারধর চলে, সেখানে শিশুর মন আর আচরণেও ছাপ পড়তে পারে।', ev: ['who-vaw'], cue: { view: 'face' } },
         { text: 'এখনই বিপদ হলে ৯৯৯।', ev: ['bd-999'], cue: { view: 'wide', overlay: 'emergency' } },
         { text: 'নারী ও শিশু নির্যাতনে ১০৯। আইনি সহায়তায় ১৬৬৯৯।', ev: ['bd-109', 'mowca-109', 'bd-16699'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'ভয়, না ঘুমানো বা মন ভার না কাটলে মনের ডাক্তারও দেখান। চিকিৎসা আছে।', ev: ['who-lives-2014', 'who-vaw'], cue: { view: 'face', stage: { glow: [] } } },
@@ -202,6 +203,5 @@ export default {
   publishStatus: 'PROTOTYPE',
   revisions: [
     { version: '0.1.0', date: '2026-12-23', note: 'সালমার গল্পের প্রথম খসড়া। ভাষা, নিরাপত্তা ও আইনের দিক বিশেষজ্ঞ দেখেননি।' },
-    { version: '0.1.1', date: '2026-12-23', note: 'সব সূত্র মূল পাতায় আবার মিলিয়ে দেখা। প্রতিবেশীকে ইশারার বদলে আগে বলে রাখার কথা, WHO-র বইয়ে যেমন আছে। ১০৯-এর "শিশু" কথাটার জন্য মন্ত্রণালয়ের সূত্র যোগ।' },
-  ],
+    { version: '0.1.1', date: '2026-12-23', note: 'সব সূত্র মূল পাতায় আবার মিলিয়ে দেখা। প্রতিবেশীকে ইশারার বদলে আগে বলে রাখার কথা, WHO-র বইয়ে যেমন আছে। ১০৯-এর "শিশু" কথাটার জন্য মন্ত্রণালয়ের সূত্র যোগ।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

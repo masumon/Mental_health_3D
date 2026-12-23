@@ -11,12 +11,18 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `sleep-paralysis` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `nightmares` | no | part | yes | part | now yes, family yes, when yes, where no |
 | `before-marriage` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `memory` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `before-marriage` | part | part | yes | part | now yes, family yes, when yes, where part |
 | `control-at-home` | part | part | yes | yes | now yes, family yes (the neighbour), when yes, where part |
 | `low-mood` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
+| `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
+| `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

@@ -1,0 +1,2011 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "memory",
+ "version": "0.1.0",
+ "title": "ভুলে যাওয়া ও স্মৃতি",
+ "subtitle": "ফারহানার রান্নাঘর",
+ "audience": "যিনি আজকাল অনেক কিছু ভুলে যান, আর যাঁর ঘরে কেউ ভুলে যাচ্ছেন",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে ভুলে যাওয়া, আর বয়স্ক মানুষের স্মৃতির সমস্যার কথা আছে। ফারহানা, অয়ন আর দাদি বানানো চরিত্র।",
+ "objectives": [
+  "তাড়া আর কম ঘুমে মনে করা কেন কঠিন হয়",
+  "মনে রাখার চারটা সহজ অভ্যাস",
+  "কোন ভুলে যাওয়ায় ডাক্তার, আর কোনটায় এখনই ৯৯৯"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "me-onset",
+   "title": "এখানে কেন এলাম",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ranna",
+     "away": [
+      "near",
+      "ma"
+     ],
+     "poses": {
+      "hero": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "me-onset-1",
+     "text": "দুপুর। স্কুল থেকে ফিরেই ফারহানা রান্নাঘরে ঢুকলেন।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "me-onset-2",
+     "text": "কুকারে সিটি।",
+     "start": 5.6,
+     "end": 8.6,
+     "evidence": [],
+     "cue": {
+      "view": "stove",
+      "stage": {
+       "glow": [
+        "cooker"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-onset-3",
+     "text": "ফোনে স্কুলের কল।",
+     "start": 8.6,
+     "end": 11.6,
+     "evidence": [],
+     "cue": {
+      "view": "phone",
+      "stage": {
+       "glow": [
+        "phone"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-onset-4",
+     "text": "মা, আমার চার্জারটা কোথায়?",
+     "start": 11.6,
+     "end": 15.1,
+     "evidence": [],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": []
+      }
+     },
+     "voice": "other",
+     "who": "door",
+     "audio": null
+    },
+    {
+     "id": "me-onset-5",
+     "text": "আমি এখানে কেন এসেছিলাম?",
+     "start": 15.1,
+     "end": 18.3,
+     "evidence": [
+      "nia-memory"
+     ],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 86,
+       "breathRate": 17,
+       "breathDepth": 0.45,
+       "tension": 0.35
+      },
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "wonder"
+       },
+       "thoughts": [
+        "কেন এলাম?"
+       ],
+       "mood": 0.15
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "duration": 18.3
+  },
+  {
+   "id": "me-body",
+   "title": "চোখে ঘুম, ঘাড় শক্ত",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "window",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 86,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ranna",
+     "away": [
+      "near",
+      "ma"
+     ],
+     "poses": {
+      "hero": "standing"
+     },
+     "glow": [
+      "khata"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "me-body-1",
+     "text": "কাল রাত একটা পর্যন্ত খাতা দেখেছেন।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "me-body-2",
+     "text": "চোখে ঘুম। ঘাড় শক্ত হয়ে আছে।",
+     "start": 4.2,
+     "end": 7.9,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "neck",
+      "stage": {
+       "glow": [
+        "hot-neck"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-body-3",
+     "text": "তাড়া এলে শরীর তৈরি হয়ে ওঠে। বুক একটু জোরে চলে।",
+     "start": 7.9,
+     "end": 13.4,
+     "evidence": [
+      "openstax-ans"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "solid",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "paths": [
+       "sympathetic"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "me-body-4",
+     "text": "কিডনির ওপরের গ্রন্থি কর্টিসল ছাড়ে। কাজের শক্তি জোগাতে।",
+     "start": 13.4,
+     "end": 19.5,
+     "evidence": [
+      "openstax-adrenal"
+     ],
+     "cue": {
+      "view": "adrenal",
+      "highlight": [
+       "adrenals"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "me-body-5",
+     "text": "শরীর শত্রু নয়। শুধু অনেকক্ষণ ছুটছে।",
+     "start": 19.5,
+     "end": 23.9,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "wonder"
+       }
+      },
+      "physiology": {
+       "heartRate": 86,
+       "breathRate": 17,
+       "breathDepth": 0.45,
+       "tension": 0.35
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.9
+  },
+  {
+   "id": "me-library",
+   "title": "বই সব আছে",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "hall",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 86,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "boighor",
+     "stretch": 0.45,
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "me-library-1",
+     "text": "মাথার ভেতরটা যেন একটা পাঠাগার।",
+     "start": 0,
+     "end": 3.8,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "me-library-2",
+     "text": "বই সব আছে। কিন্তু আলো কাঁপছে।",
+     "start": 3.8,
+     "end": 7.5,
+     "evidence": [
+      "shields-2017"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0.7
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-library-3",
+     "text": "প্রতিটা কাজ একটা করে চিরকুট। সব একসঙ্গে উড়ছে।",
+     "start": 7.5,
+     "end": 12.8,
+     "evidence": [
+      "greene-2021"
+     ],
+     "cue": {
+      "view": "slips",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "stretch": 1,
+       "mood": 0.2,
+       "poses": {
+        "hero": "lost"
+       },
+       "thoughts": [
+        "গ্যাস?",
+        "খাতা",
+        "ফোনটা!",
+        "চার্জার"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-library-4",
+     "text": "যে বইটা চাই, সেটা ওই দূরে জ্বলছে।",
+     "start": 12.8,
+     "end": 16.9,
+     "evidence": [
+      "shields-2017"
+     ],
+     "cue": {
+      "view": "reach",
+      "stage": {
+       "thoughts": [],
+       "glow": [
+        "book"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-library-5",
+     "text": "বইটা হারায়নি। হাতে আসছে না।",
+     "start": 16.9,
+     "end": 20.5,
+     "evidence": [
+      "shields-2017"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "wonder"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "note": "পাঠাগার একটা উপমা। মাথার ভেতরে বই বা চিরকুট নেই।",
+   "duration": 20.5
+  },
+  {
+   "id": "me-brain",
+   "title": "আগে মনোযোগ, পরে মনে রাখা",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "drawers",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 86,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "boighor",
+     "stretch": 0.6,
+     "glow": [
+      "drawer"
+     ]
+    }
+   },
+   "segments": [
+    {
+     "id": "me-brain-1",
+     "text": "কোন বই কোথায়, তা জানে এই ছোট দেরাজগুলো।",
+     "start": 0,
+     "end": 4.7,
+     "evidence": [
+      "ninds-brain"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "me-brain-2",
+     "text": "মস্তিষ্কে এমন একটা জায়গা আছে। নাম হিপোক্যাম্পাস।",
+     "start": 4.7,
+     "end": 10.3,
+     "evidence": [
+      "ninds-brain"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0,
+       "glow": []
+      },
+      "cut": 1,
+      "highlight": [
+       "hippocampus"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "me-brain-3",
+     "text": "মন চার ভাগ হয়ে থাকলে নতুন কথা ভালো করে জমা হয় না।",
+     "start": 10.3,
+     "end": 16,
+     "evidence": [
+      "greene-2021"
+     ],
+     "cue": {
+      "highlight": [
+       "prefrontal",
+       "hippocampus"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "me-brain-4",
+     "text": "তাড়ার মুহূর্তে জানা কথাও মনে করা কঠিন হয়।",
+     "start": 16,
+     "end": 21,
+     "evidence": [
+      "shields-2017"
+     ],
+     "cue": {
+      "view": "brain",
+      "highlight": [
+       "hippocampus",
+       "amygdala"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "me-brain-5",
+     "text": "মনের চাপ থেকে হওয়া ভুলে যাওয়া সাধারণত থাকে না। চাপ কমলে কমে আসে।",
+     "start": 21,
+     "end": 28.1,
+     "evidence": [
+      "nia-forgetfulness"
+     ],
+     "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.15,
+       "poses": {
+        "hero": "free"
+       }
+      },
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "ছবিটা সরল করা। মনে রাখায় মস্তিষ্কের আরও অনেক অংশ কাজ করে।",
+   "duration": 28.1
+  },
+  {
+   "id": "me-outside",
+   "title": "তুমি কিছুই মনে রাখো না",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 86,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ranna",
+     "away": [
+      "near",
+      "door"
+     ],
+     "poses": {
+      "hero": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "me-outside-1",
+     "text": "বউমা, লবণ দাওনি। তুমি তো কিছুই মনে রাখো না।",
+     "start": 0,
+     "end": 5,
+     "evidence": [],
+     "cue": {
+      "view": "ma"
+     },
+     "voice": "other",
+     "who": "ma",
+     "audio": null
+    },
+    {
+     "id": "me-outside-2",
+     "text": "সবাই ভুলটা দেখে।",
+     "start": 5,
+     "end": 8,
+     "evidence": [],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    },
+    {
+     "id": "me-outside-3",
+     "text": "মাথায় একসঙ্গে কটা কাজ ঘুরছে, তা কেউ দেখে না।",
+     "start": 8,
+     "end": 13.2,
+     "evidence": [
+      "greene-2021"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "lost"
+       },
+       "thoughts": [
+        "লবণ",
+        "খাতা",
+        "ওষুধ",
+        "বিল"
+       ],
+       "mood": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-outside-4",
+     "text": "আমার মাথাটা কি নষ্ট হয়ে যাচ্ছে?",
+     "start": 13.2,
+     "end": 17.2,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "neck",
+      "stage": {
+       "thoughts": [],
+       "mood": 0.3
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনি বেশি কী ভুলে যান?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "ঘরে ঢুকে কেন এলাম",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "poses": {
+         "hero": "wonder"
+        }
+       }
+      },
+      "reply": "মাঝেমধ্যে এমন হয়। এক মুহূর্ত থেমে, আগের জায়গাটা ভেবে দেখুন।",
+      "evidence": [
+       "nia-memory"
+      ]
+     },
+     {
+      "text": "চাবি বা চশমা কোথায়",
+      "cue": {
+       "view": "list",
+       "stage": {
+        "glow": [
+         "keys"
+        ]
+       }
+      },
+      "reply": "মাঝে মাঝে জিনিস হারানো স্বাভাবিক। একটা ঠিক জায়গা থাকলে খোঁজা কমে।",
+      "evidence": [
+       "nia-memory",
+       "nia-memory-guide"
+      ]
+     },
+     {
+      "text": "কারও বলা কথা",
+      "cue": {
+       "view": "phone",
+       "stage": {
+        "glow": [
+         "phone"
+        ]
+       }
+      },
+      "reply": "কথাটা হয়তো ঢোকেইনি, মন তখন অন্য কাজে। চাইলে আবার বলতে বলুন।",
+      "evidence": [
+       "greene-2021"
+      ]
+     },
+     {
+      "text": "চেনা রাস্তা, বা টাকার হিসাব",
+      "cue": {
+       "view": "window",
+       "stage": {
+        "glow": [
+         "window"
+        ]
+       }
+      },
+      "reply": "এটা একা সামলানোর নয়। কাউকে সঙ্গে নিয়ে ডাক্তার দেখান।",
+      "evidence": [
+       "nia-memory",
+       "nia-memory-guide"
+      ]
+     }
+    ]
+   },
+   "duration": 17.2
+  },
+  {
+   "id": "me-belief",
+   "title": "দুটো কথাই অর্ধেক",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "ma",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "ranna",
+     "away": [
+      "near",
+      "door"
+     ],
+     "poses": {
+      "hero": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "me-belief-1",
+     "text": "অয়ন ভাত খেয়েছে?",
+     "start": 0,
+     "end": 3,
+     "evidence": [
+      "nia-memory"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "voice": "other",
+     "who": "ma",
+     "audio": null
+    },
+    {
+     "id": "me-belief-2",
+     "text": "খেয়েছে মা। দাদি প্রশ্নটা আজ চারবার করলেন।",
+     "start": 3,
+     "end": 7.9,
+     "evidence": [
+      "nia-memory",
+      "nhs-alzheimers-symptoms"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    },
+    {
+     "id": "me-belief-3",
+     "text": "বয়স হলে মানুষ ভোলে। দেখানোর কী আছে?",
+     "start": 7.9,
+     "end": 12.3,
+     "evidence": [],
+     "cue": {
+      "view": "ma"
+     },
+     "voice": "other",
+     "who": "ma",
+     "audio": null
+    },
+    {
+     "id": "me-belief-4",
+     "text": "এই কথাটা অর্ধেক ঠিক। বারবার একই প্রশ্ন, চেনা পথ হারানো, এগুলো দেখাতে হয়।",
+     "start": 12.3,
+     "end": 20,
+     "evidence": [
+      "nia-memory",
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "glow": [
+        "ma"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-belief-5",
+     "text": "আবার ভুলে যাওয়া মানেই বড় রোগ, সেটাও নয়।",
+     "start": 20,
+     "end": 24.9,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "wonder"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-belief-6",
+     "text": "চাপ, কম ঘুম, দুশ্চিন্তা, মন খারাপেও মানুষ ভোলে।",
+     "start": 24.9,
+     "end": 30.3,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "glow": [
+        "khata"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 30.3
+  },
+  {
+   "id": "me-son",
+   "title": "তালিকাটা আমি লিখি",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bikel",
+     "away": [
+      "door",
+      "ma"
+     ],
+     "poses": {
+      "hero": "standing",
+      "near": "standing"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "me-son-1",
+     "text": "সন্ধ্যায় অয়ন একটা কাগজ নিয়ে এল।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "me-son-2",
+     "text": "মা, তালিকাটা আমি লিখি। তুমি শুধু বলো।",
+     "start": 4.2,
+     "end": 8.7,
+     "evidence": [
+      "nia-memory-guide"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "free"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "me-son-3",
+     "text": "মাথার চিরকুটগুলো একটা একটা করে দেয়ালে উঠল।",
+     "start": 8.7,
+     "end": 13.7,
+     "evidence": [
+      "nia-memory-guide"
+     ],
+     "cue": {
+      "view": "list",
+      "stage": {
+       "glow": [
+        "list"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-son-4",
+     "text": "চাবি এখন থেকে এই হুকে। আর কোথাও নয়।",
+     "start": 13.7,
+     "end": 18.1,
+     "evidence": [
+      "nia-memory-guide"
+     ],
+     "cue": {
+      "view": "list",
+      "stage": {
+       "glow": [
+        "keys"
+       ]
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "me-son-5",
+     "text": "কাজটা কমেনি। একা বওয়াটা কমেছে।",
+     "start": 18.1,
+     "end": 22,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": []
+      },
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "দাদি একই কথা আবার জিজ্ঞেস করলে কী বলবেন?",
+    "options": [
+     {
+      "text": "এইমাত্র তো বললাম!",
+      "fits": false,
+      "cue": {
+       "view": "three",
+       "stage": {
+        "away": [
+         "door"
+        ],
+        "poses": {
+         "near": "standing"
+        }
+       }
+      },
+      "reply": "মনে করিয়ে দিলেও উত্তরটা মনে থাকে না। শুধু কষ্ট হয়।",
+      "evidence": [
+       "alzheimers-society-say"
+      ]
+     },
+     {
+      "text": "খেয়েছি দাদি। তুমি খেয়েছ?",
+      "fits": true,
+      "cue": {
+       "view": "three",
+       "stage": {
+        "away": [
+         "door"
+        ],
+        "poses": {
+         "near": "free"
+        }
+       }
+      },
+      "reply": "শান্ত গলায় আবার উত্তর। দাদি ইচ্ছে করে এমন করেন না।",
+      "evidence": [
+       "alzheimers-society-say"
+      ]
+     },
+     {
+      "text": "তোমার মাথা গেছে!",
+      "fits": false,
+      "cue": {
+       "view": "three",
+       "stage": {
+        "away": [
+         "door"
+        ],
+        "poses": {
+         "near": "standing"
+        }
+       }
+      },
+      "reply": "এতে মানুষটা কষ্ট পান। সমস্যাটা থেকেই যায়।",
+      "evidence": [
+       "alzheimers-society-say"
+      ]
+     },
+     {
+      "text": "চলো, একদিন ডাক্তারের কাছে যাই। আমিও যাব।",
+      "fits": true,
+      "cue": {
+       "view": "three",
+       "stage": {
+        "away": [
+         "door"
+        ],
+        "poses": {
+         "near": "free"
+        }
+       }
+      },
+      "reply": "ভালো। যিনি সঙ্গে থাকেন, তিনি ডাক্তারকে বলতে পারেন কী বদলেছে।",
+      "evidence": [
+       "nhs-memory-loss"
+      ]
+     }
+    ]
+   },
+   "duration": 22
+  },
+  {
+   "id": "me-steps",
+   "title": "আলোগুলো স্থির করি",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 86,
+     "breathRate": 17,
+     "breathDepth": 0.45,
+     "tension": 0.35
+    },
+    "cut": 0,
+    "stage": {
+     "place": "boighor",
+     "stretch": 0.8,
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "me-steps-1",
+     "text": "কেন এলাম মনে না পড়লে আগে একটু থামুন। একটা লম্বা শ্বাস ছাড়ুন।",
+     "start": 0,
+     "end": 6.7,
+     "evidence": [
+      "nhs-breathing"
+     ],
+     "cue": {
+      "ease": 4,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "stretch": 0.6
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-steps-2",
+     "text": "ঘুম আগে। কম ঘুমে নতুন কথা মনে বসে না।",
+     "start": 6.7,
+     "end": 11.2,
+     "evidence": [
+      "newbury-2021"
+     ],
+     "cue": {
+      "view": "hall",
+      "stage": {
+       "stretch": 0.45
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-steps-3",
+     "text": "নিজেকে গালি দেবেন না। তাতে চিরকুট আরও ওড়ে।",
+     "start": 11.2,
+     "end": 16.2,
+     "evidence": [
+      "shields-2017"
+     ],
+     "cue": {
+      "view": "slips",
+      "stage": {
+       "stretch": 0.75
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-steps-4",
+     "text": "মাথার টনিক কেনার আগে ডাক্তারকে জিজ্ঞেস করুন। স্মৃতির রোগ ঠেকায়, এমন প্রমাণ নেই।",
+     "start": 16.2,
+     "end": 24.6,
+     "evidence": [
+      "nia-memory",
+      "nccih-dementia"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0.6
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "পাঠাগারটা শান্ত করি। চারটা জিনিস ছুঁয়ে দেখুন।",
+    "note": "এটা শুধু অভ্যাসগুলো দেখানো। স্মৃতির পরীক্ষা নয়।",
+    "done": "আলো স্থির। বইটা হাতের কাছে।",
+    "cue": {
+     "view": "wide",
+     "stage": {
+      "poses": {
+       "hero": "free"
+      }
+     }
+    },
+    "from": {
+     "stretch": 1,
+     "mood": 0.3,
+     "pale": 0.4
+    },
+    "spots": [
+     {
+      "mark": "lamp",
+      "name": "আলো",
+      "reply": "ঘুম পুরো হলে আলো আর কাঁপে না।",
+      "evidence": [
+       "newbury-2021"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     },
+     {
+      "mark": "tray",
+      "name": "চিরকুট",
+      "reply": "কাজগুলো কাগজে লেখা হলো। মাথায় আর ওড়ে না।",
+      "evidence": [
+       "nia-memory-guide"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     },
+     {
+      "mark": "drawer",
+      "name": "দেরাজ",
+      "reply": "চাবি, চশমা, ফোন। প্রতিটার একটাই জায়গা।",
+      "evidence": [
+       "nia-memory-guide"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     },
+     {
+      "mark": "book",
+      "name": "বই",
+      "reply": "একবারে একটা কাজ। বইটা হাতে এল।",
+      "evidence": [
+       "greene-2021"
+      ],
+      "cue": {
+       "view": "wide"
+      }
+     }
+    ]
+   },
+   "duration": 24.6
+  },
+  {
+   "id": "me-doctor",
+   "title": "দুজনেই গেলেন",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "toLeft",
+      "near": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "me-doctor-1",
+     "text": "সঙ্গে এসে ভালো করেছেন। কী বদলেছে, কাছের মানুষই আগে দেখেন।",
+     "start": 0,
+     "end": 6.3,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "me-doctor-2",
+     "text": "থাইরয়েড, ভিটামিনের অভাব, কম ঘুম, কোনো কোনো ওষুধ থেকেও মানুষ ভোলে।",
+     "start": 6.3,
+     "end": 13.4,
+     "evidence": [
+      "nia-memory"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "me-doctor-3",
+     "text": "এমন কিছু কারণের চিকিৎসা আছে। তাই দেখিয়ে নেওয়া ভালো।",
+     "start": 13.4,
+     "end": 19.3,
+     "evidence": [
+      "nia-memory",
+      "nia-forgetfulness"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "me-doctor-4",
+     "text": "একই প্রশ্ন বারবার, চেনা পথ হারানো, রান্না বা টাকা সামলাতে না পারা, দেরি নয়।",
+     "start": 19.3,
+     "end": 27.3,
+     "evidence": [
+      "nia-memory",
+      "nia-memory-guide"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "me-doctor-5",
+     "text": "আপনার ভুলে যাওয়াও যদি বারবার হয়, দিনের কাজ আটকায়, আপনিও দেখান।",
+     "start": 27.3,
+     "end": 34.3,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "me-doctor-6",
+     "text": "হঠাৎ বিভ্রান্তি, মুখ বেঁকে যাওয়া বা কথা জড়িয়ে গেলে দেরি নয়। ৯৯৯ নম্বরে ফোন করুন।",
+     "start": 34.3,
+     "end": 43,
+     "evidence": [
+      "nhs-wales-confusion",
+      "nhs-stroke",
+      "bd-999"
+     ],
+     "cue": {
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "me-doctor-7",
+     "text": "কাছের হাসপাতাল, মেডিসিন বা স্নায়ুরোগের ডাক্তার দিয়ে শুরু করুন।",
+     "start": 43,
+     "end": 49.9,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 49.9
+  },
+  {
+   "id": "me-close",
+   "title": "ও হ্যাঁ, চা",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bikel",
+     "away": [
+      "door"
+     ],
+     "poses": {
+      "hero": "free",
+      "near": "free"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "me-close-1",
+     "text": "দাদির পরীক্ষা চলছে। বাড়ির সবাই এখন জানে।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "me-close-2",
+     "text": "অয়ন ভাত খেয়েছে?",
+     "start": 4.8,
+     "end": 7.8,
+     "evidence": [
+      "nia-memory"
+     ],
+     "cue": {
+      "view": "ma"
+     },
+     "voice": "other",
+     "who": "ma",
+     "audio": null
+    },
+    {
+     "id": "me-close-3",
+     "text": "খেয়েছি দাদি।",
+     "start": 7.8,
+     "end": 10.8,
+     "evidence": [
+      "alzheimers-society-say"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "me-close-4",
+     "text": "আমি এখানে কেন এসেছিলাম?",
+     "start": 10.8,
+     "end": 14,
+     "evidence": [
+      "nia-memory"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "wonder"
+       },
+       "thoughts": [
+        "কেন এলাম?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "me-close-5",
+     "text": "একটু থামলেন। শ্বাস নিলেন। ও হ্যাঁ, চা।",
+     "start": 14,
+     "end": 18.6,
+     "evidence": [
+      "nhs-breathing"
+     ],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 8,
+      "stage": {
+       "poses": {
+        "hero": "free"
+       },
+       "thoughts": [
+        "চা!"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-close-6",
+     "text": "ভুলে যাওয়া লজ্জার নয়। বলা যায়, দেখানোও যায়।",
+     "start": 18.6,
+     "end": 24,
+     "evidence": [
+      "nhs-memory-loss"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 24
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "jamila",
+   "near": "dadi"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "মনোযোগ",
+   "en": "Attention",
+   "meaning": "কোনো কথা মনে জমা হওয়ার আগে যেটুকু মন সেখানে থাকতে হয়।",
+   "evidence": [
+    "greene-2021"
+   ]
+  },
+  {
+   "term": "হিপোক্যাম্পাস",
+   "en": "Hippocampus",
+   "meaning": "মস্তিষ্কের যে অংশ স্মৃতির সূচির মতো কাজ করে।",
+   "evidence": [
+    "ninds-brain"
+   ]
+  },
+  {
+   "term": "ডিমেনশিয়া",
+   "en": "Dementia",
+   "meaning": "এমন রোগ, যাতে স্মৃতি আর চিন্তার সমস্যা বাড়তে থাকে আর দিনের কাজ আটকায়। এটা শুধু বয়স নয়।",
+   "evidence": [
+    "nhs-alzheimers-symptoms",
+    "nia-memory"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "কোন ভুলে যাওয়াটা ডাক্তারকে দেখানো দরকার?",
+   "options": [
+    "একদিন চশমা খুঁজে না পাওয়া",
+    "চেনা রাস্তা হারিয়ে ফেলা",
+    "ঘরে ঢুকে একবার কারণ ভুলে যাওয়া"
+   ],
+   "answer": 1,
+   "explain": "চেনা জায়গায় পথ হারানো বয়সের সাধারণ ভুল নয়।",
+   "scene": "me-belief",
+   "evidence": [
+    "nia-memory"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "কেউ একই প্রশ্ন বারবার করলে কী ভালো?",
+   "options": [
+    "মনে করিয়ে দেওয়া যে বলা হয়েছে",
+    "শান্ত গলায় আবার উত্তর দেওয়া",
+    "উত্তর না দেওয়া"
+   ],
+   "answer": 1,
+   "explain": "তিনি ইচ্ছে করে এমন করেন না।",
+   "scene": "me-son",
+   "evidence": [
+    "alzheimers-society-say"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "বইটা হারায়নি, তাড়ায় হাতে আসছে না।",
+   "still": "me-library-4"
+  },
+  {
+   "text": "একবারে একটা কাজ, বাকিটা কাগজে।",
+   "still": "me-son-3"
+  },
+  {
+   "text": "ঘুম আগে। জিনিসের একটাই জায়গা।",
+   "still": "me-son-4"
+  },
+  {
+   "text": "একই প্রশ্ন বারবার হলে ডাক্তার দেখান।",
+   "still": "me-doctor-1"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "দাদির রোগের নাম বলা হয়নি। কারও স্মৃতি এখানে মাপা হয় না।",
+  "হঠাৎ বিভ্রান্তি, মুখ বেঁকে যাওয়া আর কথা জড়ানোকে চাপ বলে উড়িয়ে দেওয়া হয়নি, ৯৯৯ বলা আছে।",
+  "কোনো ওষুধ বন্ধ করতে বলা হয়নি। টনিকের আগে ডাক্তারকে জিজ্ঞেস করতে বলা হয়েছে।",
+  "পাঠাগার একটা উপমা, মস্তিষ্কের হুবহু ছবি নয়।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 258.8
+}

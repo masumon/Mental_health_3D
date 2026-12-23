@@ -162,9 +162,11 @@ export default {
       segments: [
         { text: 'প্রায় রোজ, দিনের বেশির ভাগ সময় মন খারাপ বা আগ্রহ নেই?', ev: ['who-depression'] },
         { text: 'দুই সপ্তাহ বা তার বেশি এমন চললে ডাক্তার দেখান। বেশি ভারী লাগলে আগেই।', ev: ['who-depression', 'nhs-low-mood'], cue: { view: 'face' } },
+        { id: 'lo-help-2b', text: 'ছোটদের বেলায় কান্নার বদলে সারাক্ষণ খিটখিটে ভাবও হতে পারে।', ev: ['nhs-child-depression'], cue: { view: 'talk' } },
         { text: 'শরীরে অন্য কোনো কারণ আছে কি না, সেটাও দেখব।', ev: ['nhs-low-mood'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। অনেকের তাতে কষ্ট কমে।', ev: ['who-depression'], cue: { view: 'talk' } },
         { text: 'ওষুধ সবার লাগে না। ডাক্তার দিলে নিয়ম মেনে খাবেন, হঠাৎ বন্ধ করবেন না।', ev: ['who-depression', 'nhs-antidepressant-stop'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'lo-help-5b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-low-mood', 'who-depression'], cue: { view: 'wide' } },
         { text: 'আমি ভাবতাম, কাজে মন নেই। বুঝিনি।', ev: [], voice: 'other', who: 'near', cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight', doctor: 'listen' } } } },
         { text: 'মরে যাওয়ার কথা মাথায় এলে আজই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', ease: 5 } },
         { text: 'সাহায্যের পাতায় ফোন নম্বর আছে। এখনই বিপদ মনে হলে ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
@@ -206,5 +208,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই ঘরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই ঘরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ site, lesson, at, btn, engine, step, clean, ready }) => {
+export default async ({ site, lesson, at, btn, engine, step, clean, ready, LITE }) => {
   // The story of one night: every place loads, people stand in it, and each scene can be asked for by address.
   const p = await lesson({ id: 'panic-inside', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
