@@ -1,0 +1,4 @@
+{
+  "names": {"hero": "শেফালি", "near": "শাশুড়ি বা মা", "jaa": "জা", "miss": "স্কুলের আপা", "doctor": "ডাক্তার"},
+  "noFact": ["cb-onset-1", "cb-onset-2", "cb-onset-3", "cb-onset-4", "cb-onset-5", "cb-onset-6", "cb-body-1", "cb-body-2", "cb-body-7", "cb-thoughts-1", "cb-thoughts-2", "cb-thoughts-3", "cb-thoughts-4", "cb-thoughts-5", "cb-outside-1", "cb-outside-2", "cb-outside-4", "cb-outside-6", "cb-belief-1", "cb-belief-2", "cb-belief-5", "cb-belief-6", "cb-bag-1", "cb-bag-2", "cb-bag-3", "cb-help-1", "cb-stop-1", "cb-stop-2", "cb-close-1", "cb-close-2", "cb-close-3", "cb-close-5", "cb-close-6"]
+}

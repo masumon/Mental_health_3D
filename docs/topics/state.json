@@ -52,6 +52,6 @@
   "T49": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা"},
   "T50": {"state": "building", "branch": "a story/ branch, by the second builder of the gaps", "name": "তালাক বা আলাদা হওয়ার পর"},
   "T51": {"state": "building", "branch": "a story/ branch, by the first builder of the gaps", "name": "তোতলানো ও চুপ হয়ে যাওয়া শিশু"},
-  "T52": {"state": "building", "branch": "story/child-bride", "name": "বয়সের আগে বউ"},
+  "T52": {"state": "done", "in_app": ["child-bride"], "name": "বয়সের আগে বউ"},
   "T53": {"state": "building", "branch": "story/child-away", "name": "পরের ঘরে ছোট মানুষ"}
 }
