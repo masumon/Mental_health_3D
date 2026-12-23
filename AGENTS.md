@@ -109,7 +109,7 @@ The APK on Windows: `npm run build`, then `cd android`, then `.\gradlew.bat asse
 | `tests` | `unit` and `e2e` |
 | `android` | the app shell |
 
-**Who is changing what now.** Design of the web and Android screens (`src/ui`, `src/styles`, icons, `docs/design-system.md`, `android/app/src/main/res`) is being redone on a design branch. Stories are on `story/` branches. `src/engine`, `src/stage`, `src/lesson` and `tools/people` are kept by whoever keeps `main`. If you change a file that someone else holds, keep the change small and commit it alone.
+**Who is changing what now.** Design of the web and Android screens (`src/ui`, with its `styles.css`, icons, `docs/design-system.md`, `android/app/src/main/res`) is being redone on a design branch. Stories are on `story/` branches. `src/engine`, `src/stage`, `src/lesson` and `tools/people` are kept by whoever keeps `main`. If you change a file that someone else holds, keep the change small and commit it alone.
 
 More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 
@@ -145,6 +145,8 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 | what is unfinished, and the steps to finish it | [how to finish](docs/how-to-finish.md) |
 | a topic | [docs/topics](docs/topics/README.md), [research files](docs/research/README.md) |
 | how good it must be | [quality bar](docs/quality-bar.md), [design system](docs/design-system.md) |
+| where a button, card or page goes, and why | [ux-psychology](docs/ux-psychology.md), before touching `src/ui` |
+| how to fit someone who cannot read, a child, an older person, a helper | [design for everyone](docs/design-for-everyone.md) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
 | work only a PC or phone can do | [pc-and-phone-work](docs/pc-and-phone-work.md) |
 | tests | [testing](docs/testing.md) |

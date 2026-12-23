@@ -1,0 +1,25 @@
+import type { FigureLook } from './Figure';
+import type { Who } from './places/ids';
+
+/**
+ * Children and teenagers who have no figure of their own yet. Each wears the figure of a grown person, made smaller, with a larger head
+ * for the body and a slimmer trunk, in other colours. When `tools/people` has built a real one, delete the line: the file with that name is used.
+ */
+export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
+  // Seven years old. About 1.18 m tall; the head of a child is nearly as large as that of a grown person.
+  tuni: { from: 'tuli', look: { young: { size: 0.74, head: 1.22, slim: 0.84 }, tint: { cloth: '#ffb9a4', scarf: '#ffd9b0' } } },
+  // Eight, in a school shirt.
+  tutul: { from: 'rafi', look: { young: { size: 0.75, head: 1.2, slim: 0.82 }, tint: { cloth: '#ffffff', pants: '#7e8fb8' } } },
+  // Thirteen to seventeen.
+  meem: { from: 'shiuli', look: { young: { size: 0.93, head: 1.05, slim: 0.92 }, tint: { cloth: '#b9d8ff', scarf: '#ffffff' } } },
+  raju: { from: 'imran', look: { young: { size: 0.92, head: 1.05, slim: 0.9 }, tint: { cloth: '#ffe0a8' } } },
+  arko: { from: 'rafi', look: { young: { size: 0.96, head: 1.03, slim: 0.93 }, tint: { cloth: '#fff4e2', pants: '#8f9cc0' } } },
+  nusrat: { from: 'mitu', look: { young: { size: 0.97, head: 1.03, slim: 0.95 }, tint: { cloth: '#a9c8ff', scarf: '#f4f4ff' } } },
+  // Boys and girls of the same class.
+  shihab: { from: 'rakib', look: { young: { size: 0.97, head: 1.03, slim: 0.95 }, tint: { cloth: '#e8ecff' } } },
+  nayeem: { from: 'sohel', look: { young: { size: 0.95, head: 1.04, slim: 0.93 }, tint: { cloth: '#fff1d6' } } },
+  labib: { from: 'imran', look: { young: { size: 0.94, head: 1.04, slim: 0.92 }, tint: { cloth: '#e4ffe9', hair: '#d8c8b8' } } },
+  jui: { from: 'nabila', look: { young: { size: 0.95, head: 1.04, slim: 0.94 }, tint: { cloth: '#a9c8ff', scarf: '#f4f4ff' } } },
+  // Nineteen: grown, only thinner.
+  sakib: { from: 'imran', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#b8c4d8', pants: '#a8b0b8' } } },
+};

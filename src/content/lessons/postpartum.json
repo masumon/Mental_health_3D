@@ -1,0 +1,2246 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "postpartum",
+ "version": "0.1.0",
+ "title": "সন্তান জন্মের পর",
+ "subtitle": "যে আলো শুধু বাচ্চার গায়ে পড়ে",
+ "audience": "নতুন মা ও বাবা, আর যাঁরা তাঁদের ঘরে থাকেন",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে সন্তান জন্মের পরের কষ্টের কথা আছে। শেষের দিকে মরে যাওয়ার চিন্তা আর বাচ্চার ক্ষতির ভয়ের কথাও একবার করে আসে, কিছু দেখানো হয় না। ভার লাগলে থামুন। রোজিনা ও রফিক বানানো চরিত্র।",
+ "objectives": [
+  "সন্তান জন্মের পর শরীর আর মনে কী হয়",
+  "কেন এটা মায়ের দোষ নয়",
+  "ঘরের মানুষ আজ রাতেই কী করতে পারেন",
+  "কখন ডাক্তার, আর কখন এক রাতও দেরি নয়"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "pp-onset",
+   "title": "রাত তিনটা",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "near",
+      "by",
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "cradleAway"
+     },
+     "stretch": 1,
+     "glow": [
+      "kanna"
+     ],
+     "mood": 0.1
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-onset-1",
+     "text": "রাত তিনটা। রোজিনার বাচ্চার বয়স আজ একুশ দিন।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-onset-2",
+     "text": "বাচ্চা আবার কাঁদছে।",
+     "start": 5.1,
+     "end": 8.1,
+     "evidence": [],
+     "cue": {
+      "view": "baby",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-onset-3",
+     "text": "দিনভর সবাই বাচ্চাকে দেখে। কোলে নেয়, নাম রাখে।",
+     "start": 8.1,
+     "end": 13.4,
+     "evidence": [],
+     "cue": {
+      "view": "three",
+      "ease": 5,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "absent",
+        "by": "cradleStand"
+       },
+       "stretch": 1,
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-onset-4",
+     "text": "ঘরের আলোটাও বাচ্চার গায়ে। মা থাকে ছায়ায়।",
+     "start": 13.4,
+     "end": 18.4,
+     "evidence": [],
+     "cue": {
+      "view": "room",
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-onset-5",
+     "text": "আমি কেমন আছি, কেউ জিজ্ঞেস করে না।",
+     "start": 18.4,
+     "end": 22.5,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "cradleAway"
+       },
+       "stretch": 1,
+       "mood": 0.3,
+       "thoughts": [
+        "কেউ দেখে না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "duration": 22.5
+  },
+  {
+   "id": "pp-body",
+   "title": "শরীর যা টানছে",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "lap",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "near",
+      "by",
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "cradleAway"
+     },
+     "stretch": 1,
+     "mood": 0.25
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-body-1",
+     "text": "কত রাত টানা ঘুম নেই। চোখ জ্বলে, শরীর যেন ভেজা কাঁথা।",
+     "start": 0,
+     "end": 5.8,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-body-2",
+     "text": "বুকের দুধ দিতে গেলে ব্যথা। প্রথম কদিন অনেক মায়ের হয়।",
+     "start": 5.8,
+     "end": 11.8,
+     "evidence": [
+      "nhs-sore-nipples"
+     ],
+     "cue": {
+      "view": "lap",
+      "stage": {
+       "poses": {
+        "hero": "cradleWeep"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-body-3",
+     "text": "প্রতিবার ব্যথা হলে বা ফেটে গেলে সহ্য করে যাবেন না। সাহায্য নিন।",
+     "start": 11.8,
+     "end": 18.6,
+     "evidence": [
+      "nhs-sore-nipples"
+     ],
+     "cue": {
+      "view": "lap"
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-body-4",
+     "text": "এবার বাচ্চা ঘুমাল। রোজিনার চোখে তবু ঘুম আসে না।",
+     "start": 18.6,
+     "end": 24,
+     "evidence": [
+      "nhs-postnatal-depression"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6,
+      "stage": {
+       "poses": {
+        "hero": "absent"
+       },
+       "mood": 0.35
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার, বা আপনার ঘরের কারও কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "কান্না পায়, কারণ খুঁজে পাই না",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "near",
+         "by",
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "cradleWeep"
+        },
+        "stretch": 1,
+        "mood": 0.3
+       }
+      },
+      "reply": "প্রথম কদিন এটা খুব চেনা। দুই সপ্তাহেও না কমলে, বা বাড়লে, ডাক্তার দেখান।",
+      "evidence": [
+       "nhs-postnatal-depression"
+      ]
+     },
+     {
+      "text": "বাচ্চার জন্য কিছু টের পাই না",
+      "cue": {
+       "view": "lap",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "near",
+         "by",
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "cradleAway"
+        },
+        "stretch": 1,
+        "mood": 0.35
+       }
+      },
+      "reply": "টানটা সবার সঙ্গে সঙ্গে আসে না। সময় নিয়ে গড়ে ওঠে। এতে লজ্জার কিছু নেই।",
+      "evidence": [
+       "syb-bonding",
+       "womenshealth-ppd"
+      ]
+     },
+     {
+      "text": "সারাক্ষণ ভয়, ওর কিছু হয়ে যাবে",
+      "cue": {
+       "view": "baby",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "near",
+         "by",
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "cradle"
+        },
+        "stretch": 1
+       }
+      },
+      "reply": "ভয় আর দুশ্চিন্তাও এই কষ্টের একটা চেহারা। একা চেপে রাখবেন না, কাউকে বলুন।",
+      "evidence": [
+       "nhs-postnatal-depression",
+       "edhborg-2015"
+      ]
+     },
+     {
+      "text": "আমি বাবা। আমারও আর পারি না মনে হয়",
+      "cue": {
+       "view": "alone",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "near",
+         "by",
+         "bed"
+        ],
+        "poses": {
+         "hero": "cradleAway",
+         "far": "huddle"
+        },
+        "stretch": 1,
+        "mood": 0.35
+       }
+      },
+      "reply": "বাবারও এমন হয়। সামনে রফিকের রাতটা দেখুন।",
+      "evidence": [
+       "nhs-postnatal-depression",
+       "mind-perinatal-partners"
+      ]
+     }
+    ]
+   },
+   "duration": 24
+  },
+  {
+   "id": "pp-thoughts",
+   "title": "মাথার ভেতরের কথা",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "near",
+      "by",
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "cradleAway"
+     },
+     "stretch": 1,
+     "mood": 0.4
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-thoughts-1",
+     "text": "আমি ভালো মা না।",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "ease": 5,
+      "stage": {
+       "thoughts": [
+        "ভালো মা না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "pp-thoughts-2",
+     "text": "নিজের বাচ্চা। তবু কিছুই টের পাচ্ছি না কেন?",
+     "start": 3,
+     "end": 7.9,
+     "evidence": [],
+     "cue": {
+      "view": "lap",
+      "stage": {
+       "thoughts": [
+        "ভালো মা না",
+        "কিছু টের পাই না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "pp-thoughts-3",
+     "text": "সবাই বলে, মা হলে নাকি শুধু আনন্দ।",
+     "start": 7.9,
+     "end": 12,
+     "evidence": [],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "absent",
+        "by": "cradleStand"
+       },
+       "stretch": 1,
+       "mood": 0.35,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-thoughts-4",
+     "text": "অনেকেরই প্রথমে সেই টান আসে না। এক বছর ধরেও একটু একটু করে গড়ে ওঠে।",
+     "start": 12,
+     "end": 19.1,
+     "evidence": [
+      "syb-bonding"
+     ],
+     "cue": {
+      "view": "baby",
+      "ease": 5,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "cradle"
+       },
+       "stretch": 1,
+       "mood": 0.2
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-thoughts-5",
+     "text": "\"আমি খারাপ মা\": কথাটা এই কষ্টের একটা চিহ্ন। রোজিনার পরিচয় নয়।",
+     "start": 19.1,
+     "end": 25.9,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "rcpsych-pnd-carers"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 25.9
+  },
+  {
+   "id": "pp-why",
+   "title": "এত বড় বদল, এত কম ঘুম",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "lap",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "near",
+      "by",
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "cradleAway"
+     },
+     "stretch": 1,
+     "mood": 0.25
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-why-1",
+     "text": "জন্মের পর প্রথম এক দিনেই কিছু হরমোন খুব দ্রুত নেমে আসে।",
+     "start": 0,
+     "end": 6.1,
+     "evidence": [
+      "womenshealth-ppd"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "atur",
+       "away": [
+        "near",
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "cradleAway"
+       },
+       "stretch": 1,
+       "mood": 0.15
+      },
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-why-2",
+     "text": "এই হঠাৎ বদল কারও কারও মনেও বড় ঢেউ তোলে।",
+     "start": 6.1,
+     "end": 10.8,
+     "evidence": [
+      "womenshealth-ppd"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "hidden",
+       "thalamus": "solid",
+       "hippocampus": "hidden",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "insula": "solid",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "highlight": [
+       "hypothalamus",
+       "amygdala",
+       "prefrontal"
+      ],
+      "labels": [
+       "hypothalamus",
+       "amygdala",
+       "prefrontal"
+      ],
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-why-3",
+     "text": "তার ওপর ভাঙা ভাঙা ঘুম। যাঁর ঘুম খারাপ, তাঁর মনও বেশি নেমে থাকতে দেখা যায়।",
+     "start": 10.8,
+     "end": 18.6,
+     "evidence": [
+      "witkowska-2024"
+     ],
+     "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "place": "atur",
+       "away": [
+        "near",
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "cradleAway"
+       },
+       "stretch": 1,
+       "glow": [
+        "kanna"
+       ],
+       "mood": 0.35
+      },
+      "labels": [],
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-why-4",
+     "text": "ঘরে অশান্তি বা নির্যাতন থাকলে, মেয়ে হলো বলে কথা শুনতে হলে ঝুঁকি আরও বাড়ে।",
+     "start": 18.6,
+     "end": 26.5,
+     "evidence": [
+      "bd-pnd-review-2025"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "absent",
+        "by": "cradleStand"
+       },
+       "stretch": 1,
+       "glow": [],
+       "mood": 0.4
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-why-5",
+     "text": "দশজন মায়ের অন্তত একজনের এমন হয়। রোজিনা একা নয়।",
+     "start": 26.5,
+     "end": 32.1,
+     "evidence": [
+      "who-mhgap-dep",
+      "rcpsych-pnd-carers"
+     ],
+     "cue": {
+      "view": "room",
+      "ease": 5,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "cradleAway"
+       },
+       "stretch": 1,
+       "mood": 0.25
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-why-6",
+     "text": "কারণ একটা নয়, অনেকগুলো একসঙ্গে। দোষ মায়ের নয়।",
+     "start": 32.1,
+     "end": 37.6,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "rcpsych-pnd-carers"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "cradle"
+       },
+       "mood": 0.15
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "মস্তিষ্কের আলোগুলো বোঝানোর জন্য। কোনো একটা জায়গা বা একটা হরমোনকে একমাত্র কারণ বলা যায় না।",
+   "duration": 37.6
+  },
+  {
+   "id": "pp-belief",
+   "title": "যা শুনতে হয়",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "near",
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "absent",
+      "by": "cradleStand"
+     },
+     "stretch": 1,
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-belief-1",
+     "text": "আমরাও তো বাচ্চা মানুষ করেছি। এত কান্না কিসের?",
+     "start": 0,
+     "end": 5.2,
+     "evidence": [],
+     "cue": {
+      "view": "by",
+      "ease": 4
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "pp-belief-2",
+     "text": "পাশের ঘর থেকে হাসি ভেসে আসে। \"ঢং!\"",
+     "start": 5.2,
+     "end": 9.4,
+     "evidence": [],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "mood": 0.35
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-belief-3",
+     "text": "রোজিনা আরও চুপ হয়ে যায়। কান্নাটা এবার লুকিয়ে।",
+     "start": 9.4,
+     "end": 14.9,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "cradleWeep"
+       },
+       "stretch": 1,
+       "mood": 0.45
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-belief-4",
+     "text": "আঁতুড়ঘরে বাতাস লেগেছে মনে হয়।",
+     "start": 14.9,
+     "end": 18.8,
+     "evidence": [],
+     "cue": {
+      "view": "by",
+      "stage": {
+       "place": "atur",
+       "away": [
+        "near",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "absent",
+        "by": "cradleStand"
+       },
+       "stretch": 1,
+       "mood": 0.25
+      }
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "pp-belief-5",
+     "text": "দোয়া করুন, আর সঙ্গে ডাক্তারও দেখান।",
+     "start": 18.8,
+     "end": 23.2,
+     "evidence": [
+      "nhs-postnatal-depression"
+     ],
+     "cue": {
+      "view": "three",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-belief-6",
+     "text": "এটা শাস্তি নয়, নাটকও নয়। এটা একটা অসুখ, আর এর চিকিৎসা আছে।",
+     "start": 23.2,
+     "end": 29.8,
+     "evidence": [
+      "rcpsych-pnd-carers"
+     ],
+     "cue": {
+      "view": "room",
+      "ease": 5,
+      "stage": {
+       "mood": 0.15
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "রাতে উঠে দেখলেন, রোজিনা কাঁদছে। কী বলবেন?",
+    "options": [
+     {
+      "text": "সবাই তো মা হয়। তোমার এত কী?",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "near",
+         "by",
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "cradleWeep"
+        },
+        "stretch": 1,
+        "mood": 0.5
+       }
+      },
+      "reply": "এটা ইচ্ছা করে হয় না। শুনলে মনে হয়, দোষটা আমার।",
+      "evidence": [
+       "rcpsych-pnd-carers",
+       "nhs-postnatal-depression"
+      ]
+     },
+     {
+      "text": "তুমি কেমন আছ? আজ তোমার কথা শুনি।",
+      "fits": true,
+      "cue": {
+       "view": "three",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "absent",
+         "near": "toRight",
+         "by": "cradleStand"
+        },
+        "stretch": 0.3,
+        "mood": 0.1
+       }
+      },
+      "reply": "একুশ দিনে এই প্রথম কেউ মায়ের কথা জিজ্ঞেস করল।",
+      "evidence": [
+       "nhs-helping-others",
+       "nhs-postnatal-depression"
+      ]
+     },
+     {
+      "text": "শুকরিয়া করো, কত মানুষের সন্তান হয় না!",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "near",
+         "by",
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "cradleAway"
+        },
+        "stretch": 1,
+        "mood": 0.5
+       }
+      },
+      "reply": "সন্তানের জন্য শুকরিয়া আর নিজের কষ্ট, দুটোই একসঙ্গে থাকতে পারে। এতে শুধু অপরাধবোধ বাড়ে।",
+      "evidence": [
+       "nhs-postnatal-depression",
+       "rcpsych-depression"
+      ]
+     },
+     {
+      "text": "ওকে আমার কাছে দাও। তুমি একটু শোও।",
+      "fits": true,
+      "cue": {
+       "view": "three",
+       "stage": {
+        "place": "atur",
+        "away": [
+         "bed",
+         "far"
+        ],
+        "poses": {
+         "hero": "toRight",
+         "near": "toRight",
+         "by": "cradleStand"
+        },
+        "stretch": 0.3,
+        "mood": 0.1
+       }
+      },
+      "reply": "কথার চেয়েও বড় সাহায্য। মায়ের ঘুমটা সত্যিই দরকার।",
+      "evidence": [
+       "nhs-postnatal-depression",
+       "womenshealth-ppd"
+      ]
+     }
+    ]
+   },
+   "duration": 29.8
+  },
+  {
+   "id": "pp-father",
+   "title": "রফিকের রাত",
+   "beat": "urge",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "room",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "near",
+      "by",
+      "bed"
+     ],
+     "poses": {
+      "hero": "cradleAway",
+      "far": "huddle"
+     },
+     "stretch": 1,
+     "mood": 0.3
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-father-1",
+     "text": "ঘরের কোণে আরেকজন জেগে। রফিক।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "view": "alone",
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-father-2",
+     "text": "ভোরে কাজ, মাথায় ধারের টাকা, ঘুম নেই। বাবার মনেও এসবের চাপ পড়ে।",
+     "start": 3.6,
+     "end": 10.5,
+     "evidence": [
+      "mind-perinatal-partners"
+     ],
+     "cue": {
+      "view": "alone",
+      "stage": {
+       "mood": 0.4
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-father-3",
+     "text": "আমি পুরুষ মানুষ। আমার ভেঙে পড়লে চলে?",
+     "start": 10.5,
+     "end": 15,
+     "evidence": [],
+     "cue": {
+      "stage": {
+       "thoughts": [
+        "কাকে বলব?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "far",
+     "audio": null
+    },
+    {
+     "id": "pp-father-4",
+     "text": "সন্তান জন্মের পর বাবারও বিষণ্নতা হতে পারে। তাঁরও সাহায্য লাগে।",
+     "start": 15,
+     "end": 21.7,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "mind-perinatal-partners"
+     ],
+     "cue": {
+      "view": "room",
+      "ease": 5,
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-father-5",
+     "text": "কান্না থামে না। রাগ উঠে আসে, বেরিয়ে যেতে ইচ্ছে করে।",
+     "start": 21.7,
+     "end": 27.5,
+     "evidence": [
+      "nhs-best-start-crying"
+     ],
+     "cue": {
+      "view": "alone",
+      "physiology": {
+       "heartRate": 96,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.45
+      },
+      "stage": {
+       "glow": [
+        "kanna"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-father-6",
+     "text": "তখন বাচ্চাকে নিরাপদ জায়গায় শুইয়ে কয়েক মিনিট সরে যান। শ্বাস নিন, আর দেখে যান।",
+     "start": 27.5,
+     "end": 35.9,
+     "evidence": [
+      "icon-crying",
+      "nhs-best-start-crying"
+     ],
+     "cue": {
+      "view": "bed",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 7,
+      "stage": {
+       "poses": {
+        "hero": "absent",
+        "far": "huddleLook"
+       },
+       "mood": 0.25
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-father-7",
+     "text": "বাচ্চাকে কখনো ঝাঁকাবেন না। ছোট বাচ্চা কাঁদেই, এটা আপনার হার নয়।",
+     "start": 35.9,
+     "end": 42.8,
+     "evidence": [
+      "icon-crying"
+     ],
+     "cue": {
+      "view": "bed",
+      "ease": 5,
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 42.8
+  },
+  {
+   "id": "pp-lamp",
+   "title": "দুই ঘণ্টা আমি আছি",
+   "beat": "steps",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "by",
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "cradleWeep",
+      "near": "toRight"
+     },
+     "stretch": 0.9,
+     "mood": 0.25
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-lamp-1",
+     "text": "দাও, ওকে আমি ধরি।",
+     "start": 0,
+     "end": 3,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "ease": 4
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "pp-lamp-2",
+     "text": "তুমি ঘুমাও। দুই ঘণ্টা আমি আছি।",
+     "start": 3,
+     "end": 6.8,
+     "evidence": [],
+     "cue": {
+      "view": "held",
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 6,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "by",
+        "bed",
+        "far"
+       ],
+       "poses": {
+        "hero": "toLeft",
+        "near": "cradle"
+       },
+       "stretch": 0.6,
+       "mood": 0.15
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "pp-lamp-3",
+     "text": "রোজিনা শুয়ে পড়ে। কত দিন পর, কান খাড়া না রেখে।",
+     "start": 6.8,
+     "end": 12.3,
+     "evidence": [],
+     "cue": {
+      "view": "bed",
+      "ease": 7,
+      "stage": {
+       "place": "atur",
+       "away": [
+        "hero",
+        "by",
+        "far"
+       ],
+       "poses": {
+        "near": "cradle"
+       },
+       "stretch": 0.7,
+       "mood": 0.1
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-lamp-4",
+     "text": "সব কাজ একা মায়ের নয়। হাত লাগাতে বলা যায়, নিজে থেকেও লাগানো যায়।",
+     "start": 12.3,
+     "end": 19.5,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "womenshealth-ppd"
+     ],
+     "cue": {
+      "view": "room",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "আলোটা শুধু বাচ্চার গায়ে। একটা একটা করে ছুঁয়ে মায়ের দিকেও আনুন।",
+    "note": "এগুলো কষ্ট হালকা করতে সাহায্য করে, চিকিৎসার বদলি নয়। দুই সপ্তাহেও না কমলে ডাক্তার দেখান।",
+    "done": "আলো এবার মায়ের গায়েও।",
+    "cue": {
+     "view": "touch",
+     "stage": {
+      "place": "atur",
+      "away": [
+       "near",
+       "by",
+       "bed",
+       "far"
+      ],
+      "poses": {
+       "hero": "cradle"
+      },
+      "stretch": 1
+     }
+    },
+    "from": {
+     "stretch": 0.95,
+     "mood": 0.35
+    },
+    "spots": [
+     {
+      "mark": "ghum",
+      "name": "ঘুম",
+      "reply": "রাতটা ভাগ করুন। একজন বাচ্চা দেখবেন, মা তখন টানা ঘুমাবে।",
+      "evidence": [
+       "nhs-postnatal-depression",
+       "womenshealth-ppd"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "khabar",
+      "name": "খাবার",
+      "reply": "গরম ভাতটা আগে মায়ের সামনে। তার শরীরও সারছে।",
+      "evidence": [
+       "womenshealth-ppd"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "kaj",
+      "name": "কাজ",
+      "reply": "কাঁথা ধোয়া, রান্না, বাজার। আজ এর একটা অন্য কেউ করুক।",
+      "evidence": [
+       "nhs-postnatal-depression"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "kotha",
+      "name": "কথা",
+      "reply": "মোড়া টেনে পাশে বসুন। শুনুন, উপদেশ পরে।",
+      "evidence": [
+       "nhs-postnatal-depression",
+       "nhs-helping-others"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 19.5
+  },
+  {
+   "id": "pp-help",
+   "title": "ডাক্তারের ঘরে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "tired",
+      "near": "toRight",
+      "doctor": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-help-1",
+     "text": "প্রথম কদিন কান্না, মন খারাপ খুব চেনা। সাধারণত দুই সপ্তাহের মধ্যে কমে আসে।",
+     "start": 0,
+     "end": 7.7,
+     "evidence": [
+      "nhs-postnatal-depression"
+     ],
+     "audio": null
+    },
+    {
+     "id": "pp-help-2",
+     "text": "না কমলে, বা বাড়তে থাকলে, ডাক্তার দেখান। এক বছরের মধ্যে যেকোনো সময় শুরু হতে পারে।",
+     "start": 7.7,
+     "end": 16.3,
+     "evidence": [
+      "nhs-postnatal-depression"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-help-3",
+     "text": "কথা বলে করার চিকিৎসা আছে। কোথাও কোথাও প্রশিক্ষণ পাওয়া স্বাস্থ্যকর্মী ঘরে এসেও করেন।",
+     "start": 16.3,
+     "end": 25,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "eappen-2018"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-help-4",
+     "text": "ওষুধ লাগলে বলব। বুকের দুধ খাওয়ান, সেটা জানাবেন। নিজে শুরু বা বন্ধ করবেন না।",
+     "start": 25,
+     "end": 33,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "womenshealth-ppd",
+      "nhs-antidepressant-stop"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "pp-help-5",
+     "text": "আমি ভাবতাম, ও শুধু ক্লান্ত। আমিও ভালো ছিলাম না।",
+     "start": 33,
+     "end": 38.4,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight",
+        "doctor": "listen"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "pp-help-6",
+     "text": "ঠিক সাহায্য পেলে বেশির ভাগ মা আবার ভালো বোধ করেন। কয়েক মাস লাগতে পারে।",
+     "start": 38.4,
+     "end": 46,
+     "evidence": [
+      "nhs-postnatal-depression"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-help-7",
+     "text": "মরে যাওয়ার কথা মাথায় এলে আজই কাউকে বলুন। একা থাকবেন না।",
+     "start": 46,
+     "end": 52.3,
+     "evidence": [
+      "nhs-suicidal-thoughts",
+      "nhs-postnatal-depression"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 52.3
+  },
+  {
+   "id": "pp-urgent",
+   "title": "যখন এক রাতও দেরি নয়",
+   "beat": "prepare",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 74,
+     "breathRate": 13,
+     "breathDepth": 0.35,
+     "tension": 0.2
+    },
+    "cut": 0,
+    "stage": {
+     "place": "atur",
+     "away": [
+      "bed",
+      "far"
+     ],
+     "poses": {
+      "hero": "absent",
+      "near": "toRight",
+      "by": "cradleStand"
+     },
+     "stretch": 0.5,
+     "mood": 0.2
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-urgent-1",
+     "text": "খুব কম মায়ের, হাজারে একজনের মতো, হঠাৎ অন্য কিছু হয়। বেশির ভাগ প্রথম দুই সপ্তাহে।",
+     "start": 0,
+     "end": 8.6,
+     "evidence": [
+      "nhs-postpartum-psychosis"
+     ],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-urgent-2",
+     "text": "হঠাৎ এলোমেলো কথা। এমন কিছু দেখা বা শোনা, যা আর কেউ পায় না।",
+     "start": 8.6,
+     "end": 15.1,
+     "evidence": [
+      "nhs-postpartum-psychosis",
+      "rcpsych-pp-carers"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-urgent-3",
+     "text": "খুব গুলিয়ে যাওয়া। একদম না ঘুমানো। নিজের বা বাচ্চার ক্ষতির চিন্তা।",
+     "start": 15.1,
+     "end": 22.3,
+     "evidence": [
+      "rcpsych-pp-carers",
+      "cdc-hear-her"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-urgent-4",
+     "text": "এটা মায়ের দোষ নয়, তার মনের আসল কথাও নয়। এটা অসুখের লক্ষণ।",
+     "start": 22.3,
+     "end": 28.9,
+     "evidence": [
+      "rcpsych-pp",
+      "rcpsych-pp-carers"
+     ],
+     "cue": {
+      "view": "three",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-urgent-5",
+     "text": "একজন মা আর বাচ্চার সঙ্গে থাকুন। আরেকজন এখনই হাসপাতালে নেওয়ার ব্যবস্থা করুন।",
+     "start": 28.9,
+     "end": 36.9,
+     "evidence": [
+      "app-pp-partners",
+      "rcpsych-pp-carers",
+      "cdc-hear-her"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-urgent-6",
+     "text": "বকাঝকা নয়, ঝাড়ফুঁকের অপেক্ষাও নয়। আজই। দরকারে ৯৯৯।",
+     "start": 36.9,
+     "end": 42.8,
+     "evidence": [
+      "nhs-postpartum-psychosis",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "room",
+      "overlay": "emergency",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "note": "এই অংশের প্রতিটি কথা মনোরোগ বিশেষজ্ঞ দেখবেন। এখানে কোনো ওষুধের পরামর্শ নেই।",
+   "duration": 42.8
+  },
+  {
+   "id": "pp-close",
+   "title": "সকালের আলো",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bhor",
+     "away": [
+      "hero",
+      "near"
+     ],
+     "poses": {
+      "by": "cradleStand"
+     },
+     "mood": 0.12
+    }
+   },
+   "segments": [
+    {
+     "id": "pp-close-1",
+     "text": "সকাল। দুই ঘণ্টা রফিক, দুই ঘণ্টা শাশুড়ি। রোজিনা একটানা ঘুমিয়েছে।",
+     "start": 0,
+     "end": 7,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-close-2",
+     "text": "আগে তুমি খাও, মা। বাচ্চা আমার কাছে।",
+     "start": 7,
+     "end": 11.3,
+     "evidence": [],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "place": "bhor",
+       "away": [
+        "bed"
+       ],
+       "poses": {
+        "hero": "toRight",
+        "near": "toRight",
+        "by": "cradleStand"
+       },
+       "mood": 0.08
+      }
+     },
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "pp-close-3",
+     "text": "তারপর রোজিনা নিজেই হাত বাড়ায়।",
+     "start": 11.3,
+     "end": 15.2,
+     "evidence": [],
+     "cue": {
+      "view": "lap",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "cradle",
+        "near": "toRight",
+        "by": "free"
+       },
+       "mood": 0.05
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-close-4",
+     "text": "টানটা আসছে। একটু একটু করে।",
+     "start": 15.2,
+     "end": 18.7,
+     "evidence": [],
+     "cue": {
+      "view": "baby",
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-close-5",
+     "text": "আজ রাতও ভারী হতে পারে। তবে আজ তিনজন জানে।",
+     "start": 18.7,
+     "end": 23.5,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "pp-close-6",
+     "text": "বাচ্চাকে যেমন দেখি, মাকেও দেখি। আপনি একা নন, সাহায্য আছে।",
+     "start": 23.5,
+     "end": 29.8,
+     "evidence": [
+      "nhs-postnatal-depression",
+      "syb-bonding"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 7,
+      "stage": {
+       "mood": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 29.8
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "shiuli",
+   "near": "sohel"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "প্রথম কদিনের কান্না",
+   "en": "Baby blues",
+   "meaning": "সন্তান জন্মের কয়েক দিন পরের কান্না ও মন খারাপ। খুব চেনা, সাধারণত দুই সপ্তাহের মধ্যে কমে আসে।",
+   "evidence": [
+    "nhs-postnatal-depression"
+   ]
+  },
+  {
+   "term": "সন্তান জন্মের পরের বিষণ্নতা",
+   "en": "Postnatal depression",
+   "meaning": "মন খারাপ, আনন্দ না পাওয়া, অপরাধবোধ যখন কমে না বা বাড়ে। গর্ভাবস্থায় বা জন্মের পর এক বছরের মধ্যে শুরু হতে পারে, বাবারও হতে পারে।",
+   "evidence": [
+    "nhs-postnatal-depression",
+    "rcpsych-pnd-carers"
+   ]
+  },
+  {
+   "term": "জন্মের পরের হঠাৎ জরুরি অবস্থা",
+   "en": "Postpartum psychosis",
+   "meaning": "বিরল, হঠাৎ শুরু হয়। এলোমেলো কথা, অন্যরা পায় না এমন কিছু দেখা বা শোনা, খুব গুলিয়ে যাওয়া। এখনই হাসপাতাল।",
+   "evidence": [
+    "nhs-postpartum-psychosis",
+    "rcpsych-pp"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "সন্তান জন্মের পর মায়ের কান্না কত দিনে কমে আসার কথা?",
+   "options": [
+    "সাধারণত দুই সপ্তাহে",
+    "বাচ্চা হাঁটা শিখলে",
+    "কখনো না"
+   ],
+   "answer": 0,
+   "explain": "দুই সপ্তাহেও না কমলে, বা বাড়লে, ডাক্তার দেখান।",
+   "scene": "pp-help",
+   "evidence": [
+    "nhs-postnatal-depression"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "মা হঠাৎ এলোমেলো কথা বলছেন, এমন কিছু শুনছেন যা কেউ শোনে না। কী করবেন?",
+   "options": [
+    "সকাল পর্যন্ত দেখবেন",
+    "একা ঘরে বিশ্রাম দেবেন",
+    "সঙ্গে থেকে এখনই হাসপাতালে নেবেন"
+   ],
+   "answer": 2,
+   "explain": "এটা জরুরি অবস্থা। মা আর বাচ্চার সঙ্গে একজন থাকুন, আজই হাসপাতাল।",
+   "scene": "pp-urgent",
+   "evidence": [
+    "nhs-postpartum-psychosis",
+    "rcpsych-pp-carers"
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "বাচ্চার কান্নায় মাথা গরম হয়ে গেলে?",
+   "options": [
+    "ঝাঁকিয়ে থামাবেন",
+    "নিরাপদে শুইয়ে কয়েক মিনিট সরে যাবেন",
+    "ধমক দেবেন"
+   ],
+   "answer": 1,
+   "explain": "নিরাপদ জায়গায় শুইয়ে একটু সরে যাওয়া ঠিক আছে। কয়েক মিনিট পর পর দেখে যান। কখনো ঝাঁকাবেন না।",
+   "scene": "pp-father",
+   "evidence": [
+    "icon-crying"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "দোষ মায়ের নয়।",
+   "still": "pp-why-6"
+  },
+  {
+   "text": "আজ রাতে দুই ঘণ্টা আপনি বাচ্চা দেখুন।",
+   "still": "pp-lamp-2"
+  },
+  {
+   "text": "দুই সপ্তাহেও না কমলে ডাক্তার।",
+   "still": "pp-help-2"
+  },
+  {
+   "text": "হঠাৎ এলোমেলো হলে আজই হাসপাতাল।",
+   "still": "pp-urgent-5"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "মরে যাওয়ার চিন্তা আর বাচ্চার ক্ষতির চিন্তার কথা একবার করে আসে। কোনো উপায় বলা বা দেখানো হয়নি, সঙ্গে সঙ্গেই কী করতে হবে তা বলা আছে।",
+  "প্রথম কদিনের কান্নাকে রোগ বলা হয়নি।",
+  "জরুরি অংশ (pp-urgent), ওষুধের লাইন (pp-help-4) আর \"দোয়া করুন, আর সঙ্গে ডাক্তারও দেখান\" বিশেষজ্ঞ আগে দেখবেন।",
+  "ঘুম কম আর মন খারাপের সম্পর্ক গবেষণায় একসঙ্গে দেখা গেছে, একটাকে আরেকটার একমাত্র কারণ বলা হয়নি।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "রোজিনা ও রফিকের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চোখে দেখা হয়নি।"
+  }
+ ],
+ "duration": 327
+}
