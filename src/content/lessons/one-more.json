@@ -1,0 +1,2385 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "one-more",
+ "version": "0.1.0",
+ "title": "আর একটা, তারপর ঘুমাব",
+ "subtitle": "মোবাইল ও গেমের টান, সাকিবের চোখে",
+ "audience": "১০ থেকে ১৯ বছরের ছেলেমেয়ে, তাদের মা-বাবা, আর রাতে যাঁদের হাত থেকে ফোন নামে না",
+ "ages": [
+  "teen",
+  "adult"
+ ],
+ "contentNote": "রাত জেগে গেম খেলার দৃশ্য আছে। কোনো আসল গেমের নাম বা ছবি নেই। কেউ কাউকে মারে না, ফোনও ভাঙে না।",
+ "objectives": [
+  "একটার পর একটা কেন চলতেই থাকে, মাথার ভেতরে দেখা",
+  "বেশি খেলা আর সমস্যার তফাত জানা",
+  "পুরো বন্ধ না করে, সবাই মিলে একটা নিয়ম বানানো"
+ ],
+ "disclaimer": "এটি বোঝার জন্য তৈরি গল্প। চিকিৎসার বিকল্প নয়।",
+ "scenes": [
+  {
+   "id": "om-night",
+   "title": "রাত দুইটা",
+   "beat": "onset",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "moshari",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0,
+     "poses": {
+      "hero": "late"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-night-1",
+     "text": "রাত দুইটা। মশারির ভেতরে শুধু ফোনের নীল আলো।",
+     "start": 0,
+     "end": 5,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "om-night-2",
+     "text": "সাকিবের বয়স উনিশ। পাশে ঘুমিয়ে আছে ছোট ভাই মাহিন।",
+     "start": 5,
+     "end": 10.6,
+     "evidence": [],
+     "cue": {
+      "view": "sleeper",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "om-night-3",
+     "text": "আর একটা। তারপর ঘুমাব।",
+     "start": 10.6,
+     "end": 13.6,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "thoughts": [
+        "আর একটা"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-night-4",
+     "text": "সে একটুও নড়েনি। শুধু ঘড়ির কাঁটা দৌড়াচ্ছে।",
+     "start": 13.6,
+     "end": 18.7,
+     "evidence": [],
+     "cue": {
+      "view": "clock",
+      "ease": 5,
+      "stage": {
+       "thoughts": [],
+       "glow": [
+        "clock"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-night-5",
+     "text": "রাতে হাতে ফোন থাকলে অনেকেরই ঘুম পিছিয়ে যায়।",
+     "start": 18.7,
+     "end": 23.9,
+     "evidence": [
+      "lebourgeois-2017",
+      "apa-youth-social-2024"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.9
+  },
+  {
+   "id": "om-doors",
+   "title": "দরজার পর দরজা",
+   "beat": "urge",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "doors",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "moshari",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0.1,
+     "poses": {
+      "hero": "late"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-doors-1",
+     "text": "একটা দরজা খোলে। ভেতরে আরেকটা দরজা।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [],
+     "cue": {
+      "ease": 5,
+      "stage": {
+       "stretch": 0.26
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-doors-2",
+     "text": "পরেরটায় কী আছে, জানা নেই। তাই হাত থামে না।",
+     "start": 4.2,
+     "end": 9.2,
+     "evidence": [
+      "brevers-2013",
+      "berridge-robinson-2016"
+     ],
+     "cue": {
+      "ease": 6,
+      "stage": {
+       "stretch": 0.5
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-doors-3",
+     "text": "কোনো কোনোটায় সত্যিই ভালো কিছু থাকে।",
+     "start": 9.2,
+     "end": 13.6,
+     "evidence": [
+      "brevers-2013"
+     ],
+     "cue": {
+      "ease": 5,
+      "stage": {
+       "stretch": 0.72
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-doors-4",
+     "text": "কখন আসবে, বলা যায় না। টানটা এখানেই।",
+     "start": 13.6,
+     "end": 18,
+     "evidence": [
+      "brevers-2013",
+      "berridge-robinson-2016"
+     ],
+     "cue": {
+      "view": "hands",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "om-doors-5",
+     "text": "ছোট ভিডিওতেও তাই। একটা শেষ হলে আরেকটা নিজেই আসে।",
+     "start": 18,
+     "end": 23.5,
+     "evidence": [
+      "apa-youth-social-2024"
+     ],
+     "cue": {
+      "view": "both",
+      "ease": 6,
+      "stage": {
+       "stretch": 1
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-doors-6",
+     "text": "এই দরজার শেষ নেই। থামার জায়গাও কেউ বানায়নি।",
+     "start": 23.5,
+     "end": 28.7,
+     "evidence": [
+      "apa-youth-social-2024"
+     ],
+     "cue": {
+      "view": "doors",
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "duration": 28.7
+  },
+  {
+   "id": "om-brain",
+   "title": "টান আর ব্রেক",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "both",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "moshari",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0.7,
+     "glow": [
+      "clock"
+     ],
+     "poses": {
+      "hero": "late"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-brain-1",
+     "text": "জিতলে ভালো লাগে। টানটা কিন্তু শুরু হয় তারও আগে।",
+     "start": 0,
+     "end": 5.5,
+     "evidence": [
+      "berridge-robinson-2016"
+     ],
+     "audio": null
+    },
+    {
+     "id": "om-brain-2",
+     "text": "মাথার এই পথটা চাওয়ার। সে শুধু বলে, আর একবার।",
+     "start": 5.5,
+     "end": 10.7,
+     "evidence": [
+      "berridge-robinson-2016"
+     ],
+     "cue": {
+      "view": "reward",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "striatum",
+       "prefrontal"
+      ],
+      "labels": [
+       "striatum"
+      ],
+      "paths": [
+       "reward"
+      ],
+      "physiology": {
+       "heartRate": 100.4,
+       "breathRate": 19,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-brain-3",
+     "text": "থামতে সাহায্য করে সামনের অংশ। এই বয়সে সেটা এখনো তৈরি হচ্ছে।",
+     "start": 10.7,
+     "end": 17.3,
+     "evidence": [
+      "nimh-teen-brain",
+      "buhle-2014"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "prefrontal",
+       "cingulate"
+      ],
+      "labels": [
+       "prefrontal"
+      ],
+      "paths": [
+       "top-down"
+      ],
+      "physiology": {
+       "heartRate": 91.6,
+       "breathRate": 14,
+       "breathDepth": 0.6,
+       "tension": 0.28
+      },
+      "cut": 0,
+      "ease": 8,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-brain-4",
+     "text": "ঘুম কম হলে নিজেকে থামানো আরও কঠিন হয়।",
+     "start": 17.3,
+     "end": 21.9,
+     "evidence": [
+      "nimh-teen-brain",
+      "arnsten-2009",
+      "yang-2018"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "amygdala"
+      ],
+      "labels": [
+       "amygdala"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 100.4,
+       "breathRate": 19,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0.35,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-brain-5",
+     "text": "আমি কি তাহলে খারাপ?",
+     "start": 21.9,
+     "end": 24.9,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 100.4,
+       "breathRate": 19,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "ease": 5,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.5,
+       "thoughts": [
+        "আমি দুর্বল",
+        "পারি না কেন"
+       ],
+       "poses": {
+        "hero": "late"
+       }
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-brain-6",
+     "text": "না। টানটা জোরালো, আর ব্রেকটা এখনো তৈরি হচ্ছে।",
+     "start": 24.9,
+     "end": 30.1,
+     "evidence": [
+      "berridge-robinson-2016",
+      "nimh-teen-brain"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "stage": {
+       "thoughts": [],
+       "stretch": 0.35
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 30.1
+  },
+  {
+   "id": "om-body",
+   "title": "শরীর কী বলছে",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "moshari",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0.3,
+     "glow": [
+      "clock"
+     ],
+     "poses": {
+      "hero": "late"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-body-1",
+     "text": "চোখ জ্বলছে। পর্দার দিকে তাকিয়ে থাকলে পলক কম পড়ে।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [
+      "cleveland-eye-strain"
+     ],
+     "audio": null
+    },
+    {
+     "id": "om-body-2",
+     "text": "মাথা ঝুঁকে আছে অনেকক্ষণ। ঘাড় আর কাঁধ শক্ত।",
+     "start": 5.6,
+     "end": 10.6,
+     "evidence": [
+      "cleveland-eye-strain",
+      "apa-stress",
+      "nhs-wales-headache"
+     ],
+     "cue": {
+      "view": "neck",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "ghost",
+       "spine": "solid",
+       "ribcage": "ghost",
+       "shoulder-girdle": "solid",
+       "neck-shoulder-muscles": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "ghost"
+      },
+      "highlight": [
+       "neck-shoulder-muscles"
+      ],
+      "labels": [
+       "neck-shoulder-muscles"
+      ],
+      "paths": [
+       "motor"
+      ],
+      "physiology": {
+       "heartRate": 100.4,
+       "breathRate": 19,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-body-3",
+     "text": "অন্ধকার নামলে মাথা শরীরকে জানায়, রাত হয়েছে।",
+     "start": 10.6,
+     "end": 15.8,
+     "evidence": [
+      "statpearls-melatonin"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden"
+      },
+      "highlight": [
+       "hypothalamus"
+      ],
+      "labels": [],
+      "paths": [],
+      "physiology": {
+       "heartRate": 100.4,
+       "breathRate": 19,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 6,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-body-4",
+     "text": "চোখে আলো পড়লে খবরটা দেরিতে যায়।",
+     "start": 15.8,
+     "end": 19.9,
+     "evidence": [
+      "statpearls-melatonin",
+      "lebourgeois-2017"
+     ],
+     "cue": {
+      "view": "hands",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 100.4,
+       "breathRate": 19,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "ease": 5,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.3,
+       "poses": {
+        "hero": "late"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "তোমার কোনটা হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবে, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "চোখ জ্বলে বা ঝাপসা দেখি",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "poses": {
+         "hero": "late"
+        }
+       }
+      },
+      "reply": "বিশ মিনিট পরপর একটু দূরে তাকাও, বিশ সেকেন্ড। চোখের স্থায়ী ক্ষতি হয় না।",
+      "evidence": [
+       "cleveland-eye-strain"
+      ]
+     },
+     {
+      "text": "ঘাড় বা মাথা ব্যথা করে",
+      "cue": {
+       "view": "both",
+       "stage": {
+        "poses": {
+         "hero": "late"
+        }
+       }
+      },
+      "reply": "অনেকক্ষণ একভাবে থাকলে এমন হতে পারে। বারবার হলে ডাক্তার দেখাও।",
+      "evidence": [
+       "cleveland-eye-strain",
+       "nhs-wales-headache"
+      ]
+     },
+     {
+      "text": "সকালে উঠতে পারি না",
+      "cue": {
+       "view": "clock",
+       "stage": {
+        "poses": {
+         "hero": "late"
+        }
+       }
+      },
+      "reply": "তেরো থেকে আঠারো বছরে রোজ আট থেকে দশ ঘণ্টা ঘুম লাগে।",
+      "evidence": [
+       "cdc-sleep"
+      ]
+     },
+     {
+      "text": "থামব ভেবেও থামতে পারি না",
+      "cue": {
+       "view": "doors",
+       "stage": {
+        "stretch": 0.6,
+        "poses": {
+         "hero": "late"
+        }
+       }
+      },
+      "reply": "এটা অনেকের হয়। কী করা যায়, সামনে দেখবে। একা পারতেই হবে, এমন নয়।",
+      "evidence": [
+       "youngminds-gaming",
+       "raisingchildren-gaming"
+      ]
+     }
+    ]
+   },
+   "duration": 19.9
+  },
+  {
+   "id": "om-morning",
+   "title": "একই সকাল, মায়ের চোখে",
+   "beat": "aftermath",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "window",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "moshari",
+     "away": [
+      "near",
+      "bhai"
+     ],
+     "stretch": 0.2,
+     "glow": [
+      "clock"
+     ],
+     "poses": {
+      "hero": "late"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-morning-1",
+     "text": "দূরে ফজরের আজান। জানালাটা ফিকে হয়ে এল।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "dawn"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-morning-2",
+     "text": "মাহিন স্কুলে যাচ্ছে। সাকিব এখনো ঘুমায়নি।",
+     "start": 4.6,
+     "end": 9.4,
+     "evidence": [],
+     "cue": {
+      "view": "morning",
+      "ease": 5,
+      "stage": {
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-morning-3",
+     "text": "ভাইয়া, তুমি সারা রাত জেগে ছিলে?",
+     "start": 9.4,
+     "end": 13.4,
+     "evidence": [],
+     "cue": {
+      "view": "bhai",
+      "ease": 4
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "om-morning-4",
+     "text": "এবার দরজায় মা।",
+     "start": 13.4,
+     "end": 16.4,
+     "evidence": [],
+     "cue": {
+      "view": "morning",
+      "ease": 4,
+      "stage": {
+       "away": [
+        "bhai",
+        "by"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-morning-5",
+     "text": "সারা রাত ফোন, সারা দিন ঘুম। অলস হয়ে গেছে।",
+     "start": 16.4,
+     "end": 21.3,
+     "evidence": [],
+     "cue": {
+      "view": "ma",
+      "ease": 4
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "om-morning-6",
+     "text": "মা দেখেন একটা ছেলে আর একটা ফোন। দরজাগুলো দেখেন না।",
+     "start": 21.3,
+     "end": 26.9,
+     "evidence": [],
+     "cue": {
+      "view": "both",
+      "ease": 6,
+      "stage": {
+       "away": [
+        "bhai",
+        "by",
+        "near"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-morning-7",
+     "text": "কী হচ্ছে, আমিও তো বলতে পারি না।",
+     "start": 26.9,
+     "end": 30.8,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "stretch": 0.5,
+       "thoughts": [
+        "কীভাবে বলি"
+       ]
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    }
+   ],
+   "duration": 30.8
+  },
+  {
+   "id": "om-why",
+   "title": "সে কী খুঁজছিল",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dupur",
+     "away": [
+      "near",
+      "by"
+     ],
+     "stretch": 0,
+     "poses": {
+      "hero": "phone"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-why-1",
+     "text": "কলেজের ফলটা ভালো হয়নি। বন্ধুরাও দূরে চলে গেছে।",
+     "start": 0,
+     "end": 5.4,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "om-why-2",
+     "text": "গেমে ঢুকলে কেউ ফলের কথা জিজ্ঞেস করে না।",
+     "start": 5.4,
+     "end": 10,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-why-3",
+     "text": "মন খারাপ, চাপ বা একা লাগা ভুলতে অনেকে গেমে ডুবে যায়।",
+     "start": 10,
+     "end": 15.9,
+     "evidence": [
+      "raisingchildren-gaming"
+     ],
+     "cue": {
+      "view": "hands",
+      "ease": 5,
+      "stage": {
+       "stretch": 0.3
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-why-4",
+     "text": "লোকে বলে, গেম খেললেই আসক্ত।",
+     "start": 15.9,
+     "end": 19.5,
+     "evidence": [
+      "who-gaming"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "stage": {
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-why-5",
+     "text": "তা নয়। যারা খেলে, তাদের অল্প কজনেরই এই সমস্যা হয়।",
+     "start": 19.5,
+     "end": 25.2,
+     "evidence": [
+      "who-gaming"
+     ],
+     "cue": {
+      "view": "things",
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "om-why-6",
+     "text": "খেলায় আনন্দ আছে, বন্ধুও হয়। খেলা দোষের নয়।",
+     "start": 25.2,
+     "end": 30.4,
+     "evidence": [
+      "youngminds-gaming"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "om-why-7",
+     "text": "প্রশ্ন দুটো। থামাতে পারছ কি না। আর ক্ষতি হচ্ছে কি না।",
+     "start": 30.4,
+     "end": 36.3,
+     "evidence": [
+      "who-gaming"
+     ],
+     "cue": {
+      "view": "hands",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 36.3
+  },
+  {
+   "id": "om-mother",
+   "title": "কী খেলিস, আমাকে দেখা",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dupur",
+     "away": [
+      "by"
+     ],
+     "stretch": 0.3,
+     "poses": {
+      "hero": "phone",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-mother-1",
+     "text": "মা এবার ফোন কেড়ে নেন না। পাশে এসে বসেন।",
+     "start": 0,
+     "end": 4.7,
+     "evidence": [
+      "raisingchildren-gaming"
+     ],
+     "cue": {
+      "ease": 4,
+      "stage": {
+       "stretch": 0.15
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-mother-2",
+     "text": "কী খেলিস? আমাকে একটু দেখা।",
+     "start": 4.7,
+     "end": 8.2,
+     "evidence": [
+      "youngminds-gaming"
+     ],
+     "cue": {
+      "view": "near",
+      "ease": 4
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "om-mother-3",
+     "text": "এই দলে আমরা চারজন। একজন রাজশাহীর।",
+     "start": 8.2,
+     "end": 12.3,
+     "evidence": [],
+     "cue": {
+      "view": "hands",
+      "ease": 4,
+      "stage": {
+       "stretch": 0
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-mother-4",
+     "text": "মা বকেন না। শোনেন।",
+     "start": 12.3,
+     "end": 15.3,
+     "evidence": [
+      "raisingchildren-gaming"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-mother-5",
+     "text": "ফলটার পর থেকে খুব একা লাগে, মা।",
+     "start": 15.3,
+     "end": 19.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "tellLeft"
+       }
+      }
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-mother-6",
+     "text": "ফোনের পেছনের কষ্টটা এই প্রথম কেউ দেখল।",
+     "start": 19.2,
+     "end": 23.8,
+     "evidence": [
+      "raisingchildren-gaming"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "রাত জেগে ফোনে ডুবে থাকে, এমন কাউকে কোনটা বলবে?",
+    "options": [
+     {
+      "text": "ফোনটা আজই ভেঙে ফেলব।",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "stretch": 0.6,
+        "poses": {
+         "hero": "phone"
+        }
+       }
+      },
+      "reply": "রাগে কথা বন্ধ হয়ে যায়। শান্ত গলায়, পাশে বসে শুরু করা যায়।",
+      "evidence": [
+       "raisingchildren-gaming"
+      ]
+     },
+     {
+      "text": "কোনটা খেলতে ভালো লাগে, বলবি?",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "tellLeft"
+        }
+       }
+      },
+      "reply": "সে কী খুঁজছে, এখান থেকেই জানা যায়।",
+      "evidence": [
+       "youngminds-gaming",
+       "raisingchildren-gaming"
+      ]
+     },
+     {
+      "text": "তোর জীবন শেষ।",
+      "fits": false,
+      "cue": {
+       "view": "hands",
+       "stage": {
+        "stretch": 0.6,
+        "poses": {
+         "hero": "phone"
+        }
+       }
+      },
+      "reply": "কথাটায় ভয় আছে, রাস্তা নেই। সে আবার দরজার ভেতরে ঢুকে যায়।",
+      "evidence": [
+       "raisingchildren-gaming"
+      ]
+     },
+     {
+      "text": "কখন থামবি, দুজনে মিলে ঠিক করি।",
+      "fits": true,
+      "cue": {
+       "view": "near",
+       "stage": {
+        "stretch": 0,
+        "poses": {
+         "hero": "toLeft"
+        }
+       }
+      },
+      "reply": "নিয়মটা এখন দুজনের। একটা ধাপ শেষ হলে থামা সহজ লাগে।",
+      "evidence": [
+       "youngminds-gaming"
+      ]
+     }
+    ]
+   },
+   "duration": 23.8
+  },
+  {
+   "id": "om-rules",
+   "title": "সবার জন্য এক নিয়ম",
+   "beat": "steps",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "dupur",
+     "away": [
+      "by"
+     ],
+     "stretch": 0.4,
+     "poses": {
+      "hero": "sit",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "om-rules-1",
+     "text": "পুরো বন্ধ নয়। একটা নিয়ম, বাড়ির সবার জন্য।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [
+      "raisingchildren-gaming",
+      "youngminds-gaming"
+     ],
+     "audio": null
+    },
+    {
+     "id": "om-rules-2",
+     "text": "রাত দশটায় সব ফোন এই ঝুড়িতে। আমারটাও।",
+     "start": 5.1,
+     "end": 9.7,
+     "evidence": [
+      "lebourgeois-2017",
+      "raisingchildren-gaming"
+     ],
+     "cue": {
+      "view": "charge",
+      "ease": 5
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "om-rules-3",
+     "text": "থামার জায়গা ফোন দেয় না। আমরা বানিয়ে নিই।",
+     "start": 9.7,
+     "end": 14.7,
+     "evidence": [
+      "apa-youth-social-2024"
+     ],
+     "cue": {
+      "view": "things",
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "চারটা জিনিস ছুঁয়ে দাও। দরজাগুলো একে একে বন্ধ হোক।",
+    "note": "একদিনে সব করতে হবে না। একটা দিয়ে শুরু করলেও হয়।",
+    "done": "সব দরজা বন্ধ। ঘরটা আবার দেখা যায়।",
+    "cue": {
+     "view": "things",
+     "stage": {
+      "glow": [
+       "charge",
+       "ball"
+      ],
+      "poses": {
+       "hero": "sit"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.4
+    },
+    "spots": [
+     {
+      "mark": "ping",
+      "name": "ফোনের ডাকাডাকি",
+      "reply": "অকারণ ডাকগুলো বন্ধ। মন টেনে নেওয়ার জিনিস কমল।",
+      "evidence": [
+       "apa-youth-social-2024"
+      ],
+      "cue": {
+       "view": "bedphone"
+      }
+     },
+     {
+      "mark": "charge",
+      "name": "ঘরের বাইরে চার্জার",
+      "reply": "ফোন চার্জ হবে শোবার ঘরের বাইরে।",
+      "evidence": [
+       "lebourgeois-2017"
+      ],
+      "cue": {
+       "view": "charge"
+      }
+     },
+     {
+      "mark": "alarm",
+      "name": "লাল ঘড়ি",
+      "reply": "সকালে ঘড়িই ডাকবে। বিছানায় ফোন লাগবে না।",
+      "evidence": [
+       "lebourgeois-2017"
+      ],
+      "cue": {
+       "view": "alarm"
+      }
+     },
+     {
+      "mark": "ball",
+      "name": "ফুটবল",
+      "reply": "বিকেলটা মাহিনের সঙ্গে মাঠে। দিনেও ভালো কিছু থাকুক।",
+      "evidence": [
+       "raisingchildren-gaming"
+      ],
+      "cue": {
+       "view": "ball"
+      }
+     }
+    ]
+   },
+   "duration": 14.7
+  },
+  {
+   "id": "om-help",
+   "title": "কখন সাহায্য লাগে",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {}
+    }
+   },
+   "segments": [
+    {
+     "id": "om-help-1",
+     "text": "অনেক মাস ধরে থামাতে পারছ না? পড়া, ঘুম বা সম্পর্ক নষ্ট হচ্ছে?",
+     "start": 0,
+     "end": 6.6,
+     "evidence": [
+      "who-gaming"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "om-help-2",
+     "text": "তাহলে মনোবিজ্ঞানী, মনোরোগ বিশেষজ্ঞ বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করো।",
+     "start": 6.6,
+     "end": 14.8,
+     "evidence": [
+      "raisingchildren-gaming",
+      "who-gaming"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "om-help-3",
+     "text": "পেছনে মন খারাপ বা একা লাগা থাকতে পারে। সেটাও বলো।",
+     "start": 14.8,
+     "end": 20.4,
+     "evidence": [
+      "raisingchildren-gaming"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "om-help-4",
+     "text": "অনলাইনে কেউ ভয় দেখালে দোষ তোমার নয়। ১০৯৮, শিশুদের জন্য, দিনরাত।",
+     "start": 20.4,
+     "end": 27.4,
+     "evidence": [
+      "bd-1098"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-help-5",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 27.4,
+     "end": 33.5,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-help-6",
+     "text": "এখনই বিপদ হলে পাশের মানুষকে ডাকো, আর ফোন করো ৯৯৯।",
+     "start": 33.5,
+     "end": 39.1,
+     "evidence": [
+      "bd-999",
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "om-help-7",
+     "text": "দেরি হলে ঘুম, পড়া আর বন্ধুত্বে ক্ষতি জমতে পারে। আগে বলা ভালো।",
+     "start": 39.1,
+     "end": 45.8,
+     "evidence": [
+      "who-gaming"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 45.8
+  },
+  {
+   "id": "om-close",
+   "title": "ফোনটা আজ বাইরে ঘুমায়",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "maath",
+     "away": [
+      "by",
+      "two",
+      "three",
+      "teacher"
+     ],
+     "stretch": 0,
+     "poses": {}
+    }
+   },
+   "segments": [
+    {
+     "id": "om-close-1",
+     "text": "বিকেল। মাঠে পুরোনো বন্ধু ইমন।",
+     "start": 0,
+     "end": 3.7,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "om-close-2",
+     "text": "কত দিন পর এলি!",
+     "start": 3.7,
+     "end": 6.7,
+     "evidence": [],
+     "cue": {
+      "view": "near",
+      "ease": 4
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "om-close-3",
+     "text": "গেমে ওর নাম রোজ দেখতাম। মুখটা দেখিনি অনেক দিন।",
+     "start": 6.7,
+     "end": 12,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-close-4",
+     "text": "রাত দশটা। ফোনটা ঘরের বাইরে, চার্জে।",
+     "start": 12,
+     "end": 16.3,
+     "evidence": [
+      "lebourgeois-2017"
+     ],
+     "cue": {
+      "view": "charge",
+      "ease": 5,
+      "stage": {
+       "place": "moshari",
+       "away": [
+        "near",
+        "by"
+       ],
+       "glow": [
+        "charge"
+       ],
+       "stretch": 0,
+       "poses": {
+        "hero": "knees",
+        "bhai": "rested"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-close-5",
+     "text": "একটা দরজা তবু ডাকে। সে দেখে, উঠে যায় না।",
+     "start": 16.3,
+     "end": 21.1,
+     "evidence": [
+      "berridge-robinson-2016"
+     ],
+     "cue": {
+      "view": "both",
+      "ease": 6,
+      "stage": {
+       "stretch": 0.14
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "om-close-6",
+     "text": "ভাইয়া, কাল আবার মাঠে যাবে?",
+     "start": 21.1,
+     "end": 24.7,
+     "evidence": [],
+     "cue": {
+      "view": "sleeper",
+      "ease": 5,
+      "stage": {
+       "stretch": 0
+      }
+     },
+     "voice": "other",
+     "who": "bhai",
+     "audio": null
+    },
+    {
+     "id": "om-close-7",
+     "text": "যাব। এখন ঘুমা।",
+     "start": 24.7,
+     "end": 27.7,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "voice": "inner",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "om-close-8",
+     "text": "আজ রাতে তোমার ফোনটা কোথায় ঘুমাবে?",
+     "start": 27.7,
+     "end": 31.9,
+     "evidence": [
+      "lebourgeois-2017"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "duration": 31.9
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "sakib",
+   "near": "khala"
+  },
+  "maath": {
+   "hero": "sakib",
+   "near": "emon"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "গেমিং ডিসঅর্ডার",
+   "en": "Gaming disorder",
+   "meaning": "খেলা থামাতে না পারা, সবকিছুর আগে খেলা, আর ক্ষতি হলেও চালিয়ে যাওয়া। সাধারণত অন্তত এক বছর ধরে চললে তবেই এই নাম। ঠিক করেন বিশেষজ্ঞ।",
+   "evidence": [
+    "who-gaming"
+   ]
+  },
+  {
+   "term": "চাওয়া আর ভালো লাগা",
+   "en": "Wanting and liking",
+   "meaning": "মাথায় দুটো আলাদা। কোনো কিছু তেমন ভালো না লাগলেও তার দিকে টান থাকতে পারে।",
+   "evidence": [
+    "berridge-robinson-2016"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "বেশি খেলা কখন সমস্যা?",
+   "options": [
+    "খেললেই",
+    "থামাতে না পারলে আর ক্ষতি হতে থাকলে",
+    "বড়রা রাগ করলে"
+   ],
+   "answer": 1,
+   "explain": "শুধু কত ঘণ্টা, তা নয়। থামাতে পারা আর ক্ষতি, এই দুটো দেখা হয়।",
+   "scene": "om-why",
+   "evidence": [
+    "who-gaming"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "রাতে ঘুমের জন্য কোনটা দিয়ে শুরু করা যায়?",
+   "options": [
+    "ফোনটা ভেঙে ফেলা",
+    "ফোন শোবার ঘরের বাইরে চার্জে রাখা",
+    "বালিশের নিচে ফোন রাখা"
+   ],
+   "answer": 1,
+   "explain": "হাতের কাছে না থাকলে দরজাগুলো খোলে কম, আলোও চোখে পড়ে না।",
+   "scene": "om-rules",
+   "evidence": [
+    "lebourgeois-2017"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "পরেরটায় কী আছে, জানা নেই। টানটা সেখানেই।",
+   "still": "om-doors-2"
+  },
+  {
+   "text": "ব্রেকটা এখনো তৈরি হচ্ছে। তুমি খারাপ নও।",
+   "still": "om-brain-6"
+  },
+  {
+   "text": "কেড়ে নেওয়া নয়, পাশে বসা।",
+   "still": "om-mother-1"
+  },
+  {
+   "text": "রাতে সবার ফোন ঘরের বাইরে।",
+   "still": "om-close-4"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়। কোনো আসল গেম বা অ্যাপের নাম বা ছবি নেই।",
+  "দরজাগুলো মনের ছবি, মস্তিষ্কের ভেতরের সত্যিকার ছবি নয়।",
+  "কখন ভালো কিছু আসবে জানা না থাকলে টান বাড়ে, এই গবেষণা মূলত জুয়া আর প্রাণীর ওপর। গেম আর ফোনে মিলটা ধারণা হিসেবে দেখানো হয়েছে।",
+  "গেমিং ডিসঅর্ডার নাম দিতে পারেন শুধু বিশেষজ্ঞ। গল্পের সাকিবকে সেই নাম দেওয়া হয়নি।",
+  "হঠাৎ সব বন্ধ করা, ফোন ভাঙা বা মারধরকে সমাধান হিসেবে দেখানো হয়নি।",
+  "টাকা দিয়ে খেলা বা জুয়া আলাদা বিষয়, তার জন্য আলাদা গল্প আছে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "সাকিবের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 285.9
+}

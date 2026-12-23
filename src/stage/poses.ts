@@ -82,6 +82,9 @@ export const POSES = {
   tellLeft: of(sit, { turn: 14, look: 38, eyes: [6, -2], nod: 6, ease: 0.3, worry: 0.25, handR: [-0.07, 0.79, 0.22], palmR: [0.15, 0, -1], aimR: [0.9, 0.45, 0.1], elbowR: [-1, -0.7, 0], curlR: 0.2 }),
   /** Leaning in to the person on the right, one open hand offered but not touching. */
   offerRight: of(sit, { lean: 7, turn: -22, look: -40, eyes: [-6, -2], nod: 6, ease: 0.45, worry: 0.2, handR: [0.0, 0.7, 0.35], palmR: [0.1, 1, 0.1], aimR: [-0.2, 0.15, 1], elbowR: [-0.8, -1, -0.3], curlR: 0.15 }),
+  // On a bed with the knees drawn up: bent over a phone, and with the phone put away.
+  late: of(sit, { hip: [0, 0.11, 0], lean: 13, nod: 25, headTilt: 2, eyes: [0, -13], shoulders: 0.01, ease: 0.1, handR: [-0.05, 0.53, 0.33], palmR: [0.2, 0.75, -0.75], aimR: [0.4, 0.8, 0.5], handL: [0.08, 0.46, 0.38], palmL: [-0.2, 0.3, -0.9], aimL: [-0.75, 0.1, 0.35], elbowL: [1, -0.7, 0], elbowR: [-0.8, -1, 0], footL: [0.12, 0, 0.5], footR: [-0.12, 0, 0.47], curlL: 0.5, curlR: 0.8 }),
+  knees: of(sit, { hip: [0, 0.11, 0], lean: 7, nod: 3, eyes: [0, -2], ease: 0.3, handL: [0.02, 0.42, 0.5], handR: [-0.05, 0.43, 0.49], palmL: [0, -0.75, 0.55], palmR: [0, -0.75, 0.55], aimL: [-0.75, -0.55, 0.35], aimR: [0.8, -0.5, 0.35], elbowL: [1, -0.5, 0], elbowR: [-1, -0.5, 0], footL: [0.12, 0, 0.5], footR: [-0.12, 0, 0.47], curlL: 0.4, curlR: 0.4 }),
   /** On a mattress on the floor, back against the wall, feet over its edge: knees up, arms hung over them, eyes on nothing; and beside someone, turned to them with the hands at rest. */
   huddle: of(sit, { hip: [0, 0.11, 0], lean: 9, nod: 17, look: -7, headTilt: 5, eyes: [-2, -9], shoulders: 0.012, worry: 0.45, ease: 0, mouth: 0.1, handL: [0.03, 0.44, 0.5], handR: [-0.06, 0.45, 0.5], palmL: [0, -0.75, 0.55], palmR: [0, -0.75, 0.55], aimL: [-0.75, -0.55, 0.35], aimR: [0.8, -0.5, 0.35], elbowL: [1, -0.5, 0], elbowR: [-1, -0.5, 0], footL: [0.12, -0.12, 0.5], footR: [-0.12, -0.12, 0.47], curlL: 0.4, curlR: 0.4 }),
   huddleLook: of(sit, { hip: [0, 0.11, 0], lean: 9, nod: 21, look: 34, headTilt: 5, eyes: [6, -10], shoulders: 0.014, worry: 0.6, ease: 0, mouth: 0.15, handL: [0.03, 0.44, 0.5], handR: [-0.06, 0.45, 0.5], palmL: [0, -0.75, 0.55], palmR: [0, -0.75, 0.55], aimL: [-0.75, -0.55, 0.35], aimR: [0.8, -0.5, 0.35], elbowL: [1, -0.5, 0], elbowR: [-1, -0.5, 0], footL: [0.12, -0.12, 0.5], footR: [-0.12, -0.12, 0.47], curlL: 0.4, curlR: 0.4 }),
@@ -163,7 +166,7 @@ export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];
 /** What is in the right hand. */
 export type Held = 'phone' | 'pen' | 'torch';
-export const HOLDS: Partial<Record<PoseId, Held>> = { phone: 'phone', call: 'phone', write: 'pen', listen: 'pen', guard: 'torch' };
+export const HOLDS: Partial<Record<PoseId, Held>> = { phone: 'phone', late: 'phone', call: 'phone', write: 'pen', listen: 'pen', guard: 'torch' };
 /** Poses in which a cloth lies on the head, for people who carry one. */
 export const WRAPPED = new Set<PoseId>(['press', 'neck', 'cramp']);
 export const isLying = (id: PoseId) => (POSES[id] as Pose).lie > 0.5;

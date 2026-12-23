@@ -26,4 +26,6 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   sakib: { from: 'imran', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#b8c4d8', pants: '#a8b0b8' } } },
   // Fifteen, in a plain cotton kameez.
   shefali: { from: 'shiuli', look: { young: { size: 0.94, head: 1.045, slim: 0.92 }, tint: { cloth: '#ffd2a0', scarf: '#fff0d8' } } },
+  // Nineteen, Sakib's old friend.
+  emon: { from: 'tanvir', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#cfe3b4', pants: '#8c8a86' } } },
 };

@@ -3974,6 +3974,69 @@
    "url": "https://www.medrxiv.org/content/10.1101/2023.06.01.23290855v1",
    "supports": "ঢাকার ১৭৫ জন যত্নকারী: গড় চাপ মাঝারি থেকে বেশি",
    "limits": "অন্য গবেষকেরা এখনো যাচাই করেননি এমন খসড়া; ২০২০ সালের তথ্য"
+  },
+  {
+   "id": "who-gaming",
+   "org": "World Health Organization",
+   "title": "Gaming disorder: frequently asked questions",
+   "year": "2020",
+   "kind": "official",
+   "url": "https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder",
+   "supports": "খেলা থামাতে না পারা, সবকিছুর আগে খেলা, ক্ষতি হলেও চালিয়ে যাওয়া, সাধারণত অন্তত ১২ মাস; যারা খেলে তাদের অল্প অংশের এই সমস্যা; সময় আর শরীর, মন ও সম্পর্কের বদল খেয়াল রাখা",
+   "limits": "পাতায় প্রকাশের তারিখ স্পষ্ট নেই, সাল মিলিয়ে নিতে হবে; বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "lebourgeois-2017",
+   "org": "LeBourgeois, Hale, Chang, Akacem, Montgomery-Downs, Buxton",
+   "title": "Digital Media and Sleep in Childhood and Adolescence, Pediatrics 140(Suppl 2):S92-S96",
+   "year": "2017",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5658795",
+   "supports": "পর্দার আলো মেলাটোনিন কমায়; বেশি পর্দার সঙ্গে দেরিতে শোয়া ও কম ঘুমের সম্পর্ক; শোবার ঘরে যন্ত্র না রাখা",
+   "limits": "বেশির ভাগ গবেষণা একসময়ের জরিপ, তাই কোনটা কারণ আর কোনটা ফল সব সময় বলা যায় না"
+  },
+  {
+   "id": "youngminds-gaming",
+   "org": "YoungMinds",
+   "title": "Gaming: a guide for parents",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.youngminds.org.uk/parent/a-z-guide/gaming",
+   "reviewed": "2026-08",
+   "supports": "গেমে আরাম, বন্ধু ও আত্মবিশ্বাস মিলতে পারে; কী খেলে, কী ভালো লাগে জিজ্ঞেস করা; সীমা একসঙ্গে ঠিক করা; ধাপের শেষে থামা; থামাতে কষ্ট, ঘুম কমা খেয়াল করা",
+   "limits": "যুক্তরাজ্যের সংস্থার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "raisingchildren-gaming",
+   "org": "Raising Children Network (Australia)",
+   "title": "Video gaming problems and addiction: pre-teens and teenagers",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/teens/entertainment-technology/gaming-gambling/video-gaming-problems-addiction-pre-teens-teenagers",
+   "reviewed": "2024-03-15",
+   "supports": "চাপ, মন খারাপ বা একঘেয়েমি সামলাতে গেম; গুটিয়ে যাওয়া, পড়া খারাপ হওয়া, লুকানো, থামতে কষ্ট; শান্তভাবে সামনাসামনি কথা; পরিবারের সবার পর্দাছাড়া সময়; অন্য কাজ ও শখ; না হলে ডাক্তার, মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞ",
+   "limits": "অস্ট্রেলিয়ার সেবা ধরে লেখা"
+  },
+  {
+   "id": "cleveland-eye-strain",
+   "org": "Cleveland Clinic",
+   "title": "Computer vision syndrome (digital eye strain)",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://my.clevelandclinic.org/health/diseases/24802-computer-vision-syndrome",
+   "reviewed": "2025-12-19",
+   "supports": "পর্দায় তাকালে পলক কম পড়ে, চোখ শুকায়, ঝাপসা দেখা, মাথাব্যথা; ঘাড়, কাঁধ, পিঠ শক্ত; ২০-২০-২০ নিয়ম; স্থায়ী ক্ষতি হয় না",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা; চোখের অন্য রোগ আছে কি না, ডাক্তার দেখেন"
+  },
+  {
+   "id": "apa-youth-social-2024",
+   "org": "American Psychological Association",
+   "title": "Potential risks of content, features, and functions: The science of how social media affects youth",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.apa.org/topics/social-media-internet/youth-social-media-2024",
+   "supports": "শেষহীন স্ক্রল কিশোরদের জন্য বেশি ঝুঁকির, কারণ নিজেকে থামানোর ক্ষমতা তখনো সীমিত; নোটিফিকেশন মন টানে; রাতের সীমা না থাকায় ঘুম কমে",
+   "limits": "সামাজিক মাধ্যম নিয়ে লেখা, গেম নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
   }
  ]
 }

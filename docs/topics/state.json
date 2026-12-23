@@ -17,7 +17,7 @@
   "T14": {"state": "done", "in_app": ["child-fear"]},
   "T15": {"state": "building", "branch": "a story/ branch, by story builder 6"},
   "T16": {"state": "done", "in_app": ["exam-bullying"]},
-  "T17": {"state": "building", "branch": "a story/ branch, by story builder 6"},
+  "T17": {"state": "done", "in_app": ["one-more"]},
   "T18": {"state": "building", "branch": "a story/ branch, by story builder 8"},
   "T19": {"state": "done", "in_app": ["coming-back"]},
   "T20": {"state": "done", "in_app": ["gambling"]},
