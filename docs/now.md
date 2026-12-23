@@ -12,6 +12,12 @@ The live board of this project. **Every agent and every developer reads this pag
 - **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 half done (25 children built, not yet used). Everything else ☐. [work list](pc-agent-work-list.md)
 - **Nothing is clinically reviewed, nothing is released.**
 
+## Before you start
+
+1. `git switch feature/work && git pull`.
+2. See what changed since the PC last tested: `git log --oneline <commit>..HEAD`, the commit is at the top of [pc-report](pc-report.md#last-commit-the-pc-tested). Read the newest [work-log](work-log.md) entries for why.
+3. Write your row below, commit, push. Then begin.
+
 ## Who is doing what right now
 
 Write your row **before** you start, commit and push it at once, so nobody else takes the same job. Remove it when you stop. One job and its files per row.

@@ -2,6 +2,10 @@
 
 The meeting place of the cloud agent and the PC agent ([cloud-agent.md](cloud-agent.md)). Newest on top. No personal details: anyone can read this repository.
 
+## Last commit the PC tested
+
+**`a8cb5e08`** (2026-12-24). The PC agent starts each session with `git fetch && git log --oneline a8cb5e08..origin/feature/work` to see what others did since, then runs what is waiting below. It changes this number after every test round.
+
 ## Waiting for the PC
 
 The cloud agent adds a line here for each thing to run; the PC agent moves it to its results when done.
