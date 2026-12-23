@@ -5,7 +5,7 @@ import { PARTS, PATHS, VIEWS, partName } from '../content';
 import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
 import { heartBeat } from '../world/ambient';
-import { bn, hasWebGL, isReduced, pickTier, useSettings } from './settings';
+import { hasWebGL, isReduced, pickTier, useSettings } from './settings';
 import { Icon } from './icons';
 
 interface Props {
@@ -44,6 +44,9 @@ export function SceneView(p: Props) {
   const [progress, setProgress] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [lost, setLost] = useState(false);
+  /** Pictures were chosen because the scene was slow to come. */
+  const [skipped, setSkipped] = useState(false);
+  const [slow, setSlow] = useState(false);
   const latest = useRef(p);
   latest.current = p;
   const reduced = isReduced(settings);
@@ -51,7 +54,7 @@ export function SceneView(p: Props) {
   const off = settings.quality === 'off';
 
   useEffect(() => {
-    if (off || lost || !hasWebGL()) {
+    if (off || lost || skipped || !hasWebGL()) {
       setPhase('fallback');
       return;
     }
@@ -98,9 +101,17 @@ export function SceneView(p: Props) {
       engine?.dispose();
     };
     // A quality change needs new assets and materials, so the engine is rebuilt for it.
-  }, [tier, off, lost, attempt]);
+  }, [tier, off, lost, skipped, attempt]);
 
   useEffect(() => { if (phase === 'ready' || phase === 'fallback') latest.current.onReady?.(); }, [phase]);
+
+  // Nobody has to wait for a slow phone or a weak line: the story is complete with pictures too.
+  useEffect(() => {
+    setSlow(false);
+    if (phase !== 'loading') return;
+    const t = setTimeout(() => setSlow(true), 8000);
+    return () => clearTimeout(t);
+  }, [phase]);
 
   const ready = phase === 'ready';
   const e = p.engine;
@@ -115,19 +126,21 @@ export function SceneView(p: Props) {
 
   useEffect(() => { if (ready) e.current?.setInset(p.inset ?? 0); }, [ready, p.inset, e]);
 
-  const retry = useCallback(() => { setLost(false); setAttempt((n) => n + 1); }, []);
+  const retry = useCallback(() => { setLost(false); setSkipped(false); setAttempt((n) => n + 1); }, []);
   const seen = p.state.labels.map(partName).join(', ');
 
   return (
     <div className="stage" data-phase={phase}>
       {/* A canvas that once lost or failed its context cannot be reused, hence the key. */}
-      <canvas key={`${tier}-${attempt}-${off}-${lost}`} ref={canvas} tabIndex={ready ? 0 : -1} role="application" hidden={phase === 'fallback'}
+      <canvas key={`${tier}-${attempt}-${off}-${lost}-${skipped}`} ref={canvas} tabIndex={ready ? 0 : -1} role="application" hidden={phase === 'fallback'}
         aria-label={`3D মডেল।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান, যোগ ও বিয়োগ দিয়ে কাছে বা দূরে আনুন, শূন্য দিয়ে আগের জায়গায় ফিরুন।`} />
       <div ref={labels} className="labels" hidden={!ready} />
       {phase === 'loading' && (
         <div className="stage-msg" role="status">
+          <img className="soon-seen" src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`} alt="" />
           <div className="bar"><i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} /></div>
-          <p>দৃশ্য আসছে, {bn(Math.round(progress * 100))}%</p>
+          <p>দৃশ্য আসছে</p>
+          {slow && <button className="btn quiet" onClick={() => setSkipped(true)}>ছবি দিয়ে দেখুন</button>}
         </div>
       )}
       {phase === 'error' && (
@@ -143,7 +156,7 @@ export function SceneView(p: Props) {
         <figure className="still">
           <img src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`} alt={seen ? `স্থির ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের স্থির ছবি'} />
           <figcaption>
-            {off ? 'আপনি 3D বন্ধ রেখেছেন, তাই স্থির ছবি দেখানো হচ্ছে।' : 'এই যন্ত্রে 3D চলছে না, তাই স্থির ছবি দেখানো হচ্ছে।'}
+            {off ? 'আপনি 3D বন্ধ রেখেছেন, তাই স্থির ছবি দেখানো হচ্ছে।' : skipped ? 'ছবি দিয়ে চলছে।' : 'এই যন্ত্রে 3D চলছে না, তাই স্থির ছবি দেখানো হচ্ছে।'}
             {!off && <button className="link" onClick={retry}>আবার 3D চেষ্টা</button>}
           </figcaption>
         </figure>
