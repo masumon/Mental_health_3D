@@ -163,6 +163,10 @@ describe('the living body', () => {
 });
 
 describe('catalogue', () => {
+  it('gives every scene in the whole app its own name, since pictures and recorded lines are filed by it', () => {
+    const seen = new Map<string, string>();
+    for (const l of LESSONS) for (const { id } of l.scenes) { expect(seen.get(id), `${id} is in ${l.id} too`).toBeUndefined(); seen.set(id, l.id); }
+  });
   it('has unique ids and complete sources', () => {
     for (const list of [PARTS, PATHS, SOURCES, LAYERS] as { id: string }[][]) expect(new Set(list.map((x) => x.id)).size).toBe(list.length);
     for (const s of SOURCES) expect(s.url, s.id).toMatch(/^https:\/\//);

@@ -3,6 +3,7 @@ import { akika } from './akika';
 import { atur } from './atur';
 import { badh } from './badh';
 import { baranda } from './baranda';
+import { bazar } from './bazar';
 import { bela } from './ghor';
 import { bhara } from './bhara';
 import { bhor } from './atur';
@@ -15,24 +16,32 @@ import { bus } from './bus';
 import { campus } from './campus';
 import { chamber } from './chamber';
 import { chhauni } from './chhauni';
+import { chorki } from './chorki';
+import { chula } from './chula';
+import { chulo } from './chulo';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
 import { dori } from './dori';
 import { ghat } from './ghat';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
+import { hall } from './hall';
 import { heshel } from './heshel';
+import { karkhana } from './karkhana';
 import { khabar } from './khabar';
 import { khat } from './khat';
 import { khata } from './khat';
 import { khola } from './dokan';
 import { kol } from './kol';
 import { kone } from './kone';
+import { maaghor } from './chula';
 import { maath } from './maath';
+import { meramat } from './bazar';
 import { mess } from './mess';
 import { mor } from './mor';
 import { nishi } from './baranda';
 import { nishut } from './heshel';
+import { phatok } from './karkhana';
 import { porar } from './porar';
 import { raat } from './uthan';
 import { ranna } from './ranna';
@@ -46,8 +55,8 @@ import { stall } from './stall';
 import { tong } from './stall';
 import { tuni } from './tuni';
 import { uthan } from './uthan';
-import { chorki } from './chorki';
 import { shreni } from './shreni';
+import { thala } from './thala';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -100,7 +109,16 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   dokan,
   khola,
   khabar,
-  chorki,
   shreni,
   dori,
+  karkhana,
+  phatok,
+  chulo,
+  chorki,
+  hall,
+  chula,
+  maaghor,
+  bazar,
+  meramat,
+  thala,
 };

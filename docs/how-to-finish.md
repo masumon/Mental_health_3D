@@ -19,7 +19,6 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 
 Some topics need more care than the rest:
 
-- **T40 (food and body)**: no weights, calories, targets, diets, before-and-after bodies or ways of losing weight, not even as a bad example. Show the worry, the family table, the help.
 - **T43 (epilepsy)**: first aid word for word from a current guideline, opened that day; a neurologist reads it before a line is recorded.
 - **T47 (blackmail with pictures)**: never show the picture or how it is done; law and reporting only from an official page.
 - **T48 (storm of feelings)**: no name of a personality disorder, no self-harm shown, told or hinted at.
@@ -46,7 +45,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | 10 | Fear of going out at all | T36, T01 | open in `panic-inside`; T36 is being written |
 | 11 | People who had to flee, Rohingya people | T21, T22 | open; someone from the community reads it first |
 | 12 | Short, understandable distress after a change: "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" | T04, T00 | open |
-| 13 | Needles and blood (T36); weight and skin colour (T40, T15); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
+| 13 | Needles and blood (T36); skin colour at more length (T15; T40 has it); "ধাতু ক্ষয়" (T12); grief that does not move, and a death by suicide in the family (T23); hearing things after fever, no sleep or drugs (T30, T19) | stories not written yet | with their builders |
 
 ## 2b. Additions not placed yet
 

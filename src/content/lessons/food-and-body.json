@@ -1,0 +1,2431 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "food-and-body",
+ "version": "0.1.0",
+ "title": "খাবার যখন ভারী লাগে",
+ "subtitle": "জারার থালার পাথর",
+ "audience": "খাওয়া বা শরীর নিয়ে যাঁর কষ্ট, তাঁর মা, বাবা, আত্মীয় আর বন্ধু",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে শরীর আর গায়ের রং নিয়ে আত্মীয়ের কটু কথা আছে। এক জায়গায় বাঁচতে ইচ্ছে না করার কথা বলা হয়েছে। জারা বানানো চরিত্র।",
+ "objectives": [
+  "শরীর নিয়ে একটা কথা ভেতরে কোথায় গিয়ে লাগে",
+  "কেন এটা জেদ বা শখ নয়, আর পাশের মানুষ কী বলবেন, কী বলবেন না",
+  "কখন, কোথায় দেখাবেন, আর কোন লক্ষণে এখনই হাসপাতাল"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "fb-onset",
+   "title": "কথাগুলো থালায় পড়ে",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu"
+     ],
+     "stretch": 0.02
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-onset-1",
+     "text": "রাতের খাবার। ফুফু বেড়াতে এসেছেন। জারার বয়স ষোলো।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-onset-2",
+     "text": "ও মা, কত মোটা হয়ে গেছিস!",
+     "start": 5.6,
+     "end": 9,
+     "evidence": [],
+     "cue": {
+      "view": "over",
+      "stage": {
+       "stretch": 0.2,
+       "poses": {
+        "by": "toLeft",
+        "hero": "notice"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "fb-onset-3",
+     "text": "তোর ফুফাতো বোনকে দেখ। কী সুন্দর!",
+     "start": 9,
+     "end": 13,
+     "evidence": [],
+     "cue": {
+      "view": "father",
+      "stage": {
+       "stretch": 0.4,
+       "poses": {
+        "by": "sit",
+        "hero": "ground"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "father",
+     "audio": null
+    },
+    {
+     "id": "fb-onset-4",
+     "text": "রংটাও কেমন চাপা হয়ে গেছে।",
+     "start": 13,
+     "end": 16.5,
+     "evidence": [],
+     "cue": {
+      "view": "plate",
+      "stage": {
+       "stretch": 0.6
+      }
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "fb-onset-5",
+     "text": "এমন থাকলে বিয়ে দেব কী করে?",
+     "start": 16.5,
+     "end": 20.1,
+     "evidence": [],
+     "cue": {
+      "view": "plate",
+      "stage": {
+       "stretch": 0.8
+      }
+     },
+     "voice": "other",
+     "who": "father",
+     "audio": null
+    },
+    {
+     "id": "fb-onset-6",
+     "text": "সবাই হাসে। জারার থালায় একটা একটা করে পাথর জমে।",
+     "start": 20.1,
+     "end": 25.5,
+     "evidence": [
+      "anchal-2022",
+      "ds-eating"
+     ],
+     "cue": {
+      "view": "hers",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "note": "পাথর একটা উপমা। সবার অভিজ্ঞতা এক রকম নয়।",
+   "duration": 25.5
+  },
+  {
+   "id": "fb-body",
+   "title": "গলা দিয়ে নামে না",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "ground"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-body-1",
+     "text": "গলা দিয়ে ভাত নামে না।",
+     "start": 0,
+     "end": 3.1,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "stage": {
+       "poses": {
+        "hero": "huddle"
+       },
+       "glow": [
+        "hot-chest"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-body-2",
+     "text": "মন বিপদ ভাবলে পেটের কাজ ধীর হয়ে আসে। এটা ভান নয়।",
+     "start": 3.1,
+     "end": 8.7,
+     "evidence": [
+      "openstax-ans",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "torso",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "highlight": [
+       "stomach"
+      ],
+      "labels": [
+       "stomach"
+      ],
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-body-3",
+     "text": "খাওয়ার কষ্ট চলতে থাকলে শীত লাগে, মাথা ঘোরে, শরীর ভেঙে আসে।",
+     "start": 8.7,
+     "end": 15.2,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "body",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "tired"
+       },
+       "glow": [
+        "hands",
+        "head"
+       ]
+      },
+      "labels": [],
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-body-4",
+     "text": "মাসিক বন্ধ হতে পারে। হৃৎপিণ্ড ধীর হতে পারে, হাড় দুর্বল হতে পারে।",
+     "start": 15.2,
+     "end": 22.2,
+     "evidence": [
+      "nhs-eating",
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "torso",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "solid",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "ghost"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "physiology": {
+       "heartRate": 58,
+       "breathRate": 11,
+       "breathDepth": 0.35,
+       "tension": 0.1
+      },
+      "highlight": [
+       "heart-ventricles",
+       "spine"
+      ],
+      "labels": [
+       "heart-ventricles",
+       "spine"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-body-5",
+     "text": "অন্য অসুখেও এমন হয়। তাই আগে ডাক্তার।",
+     "start": 22.2,
+     "end": 26.7,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "pair",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "tired",
+        "near": "toRight"
+       }
+      },
+      "labels": [],
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার বা আপনার কাছের কারও কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "খেতে বসলেই বুক ভার লাগে",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "stretch": 0.6,
+        "glow": [
+         "hot-chest"
+        ],
+        "poses": {
+         "hero": "huddle"
+        }
+       }
+      },
+      "reply": "কষ্টটা সত্যি। যাঁর সঙ্গে সহজে কথা বলা যায়, তাঁকে একজনকে বলুন।",
+      "evidence": [
+       "nhs-eating",
+       "nhs-eating-parents"
+      ]
+     },
+     {
+      "text": "মন খারাপ হলে খাওয়া বদলে যায়",
+      "cue": {
+       "view": "body",
+       "stage": {
+        "stretch": 0.4,
+        "poses": {
+         "hero": "tired"
+        }
+       }
+      },
+      "reply": "মাঝে মাঝে সবারই হয়। বারবার হলে আর লজ্জায় ডুবলে দেখিয়ে নিন।",
+      "evidence": [
+       "nhs-eating",
+       "apa-stress"
+      ]
+     },
+     {
+      "text": "সবার সামনে খেতে চাই না",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "stretch": 0.8,
+        "poses": {
+         "hero": "around"
+        }
+       }
+      },
+      "reply": "অনেকে এভাবে দূরে সরে যান। একা নন। পাশে একজন চেনা মানুষ থাকলে সহজ লাগতে পারে।",
+      "evidence": [
+       "nhs-eating",
+       "ds-eating"
+      ]
+     },
+     {
+      "text": "আমার এমন হয় না",
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.2,
+        "poses": {
+         "hero": "notice",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "এ দেশের দুই বিশ্ববিদ্যালয়ের এক জরিপে প্রতি ১০ জনে প্রায় ৩ জন ঝুঁকিতে ছিলেন। আপনার চেনা কেউ হতে পারে।",
+      "evidence": [
+       "eating-bd-2023"
+      ]
+     }
+    ]
+   },
+   "duration": 26.7
+  },
+  {
+   "id": "fb-thoughts",
+   "title": "টেবিল ফাঁকা, কথা যায়নি",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu",
+      "by",
+      "near",
+      "father"
+     ],
+     "stretch": 0.8,
+     "mood": 0.3,
+     "poses": {
+      "hero": "ground"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-thoughts-1",
+     "text": "সবাই উঠে গেছে। কথাগুলো ওঠেনি।",
+     "start": 0,
+     "end": 3.7,
+     "evidence": [],
+     "cue": {
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-thoughts-2",
+     "text": "আমাকে কেউ এভাবে চায় না।",
+     "start": 3.7,
+     "end": 7,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0.9,
+       "poses": {
+        "hero": "huddle"
+       },
+       "thoughts": [
+        "সবাই দেখছে",
+        "সবাই হাসবে",
+        "আমারই দোষ",
+        "কোথায় লুকাই?"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "fb-thoughts-3",
+     "text": "দাওয়াত এলে সে বলে, মাথা ধরেছে।",
+     "start": 7,
+     "end": 10.9,
+     "evidence": [
+      "ds-eating",
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "thoughts": [],
+       "poses": {
+        "hero": "floorBy"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-thoughts-4",
+     "text": "সব যখন হাতের বাইরে, তখন মনে হয় শুধু খাবারটাই হাতে আছে।",
+     "start": 10.9,
+     "end": 17,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "hers",
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-thoughts-5",
+     "text": "কারও কষ্ট দেখা যায় কম খাওয়ায়, কারও বেশি খাওয়ায়। দুটোর পেছনেই কষ্ট।",
+     "start": 17,
+     "end": 24.6,
+     "evidence": [
+      "nhs-eating",
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "plate"
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-thoughts-6",
+     "text": "ছেলে, মেয়ে, যেকোনো গড়নের মানুষের হতে পারে। দেখে বোঝা যায় না।",
+     "start": 24.6,
+     "end": 31.4,
+     "evidence": [
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 31.4
+  },
+  {
+   "id": "fb-brain",
+   "title": "চিন্তা কেন আটকে যায়",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu",
+      "by",
+      "near",
+      "father"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "huddle"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-brain-1",
+     "text": "অন্যের বিচারের মুখে পড়লে শরীরে চাপের হরমোন বাড়ে।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [
+      "dickerson-kemeny-2004"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "solid",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0.8
+      },
+      "highlight": [
+       "hypothalamus",
+       "pituitary",
+       "adrenals"
+      ],
+      "labels": [
+       "hypothalamus",
+       "adrenals"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-brain-2",
+     "text": "মস্তিষ্ক চলে খাবারের শক্তিতে। শক্তি কমলে মন বসে না, চিন্তা এক জায়গায় ঘোরে।",
+     "start": 5.6,
+     "end": 13.6,
+     "evidence": [
+      "cci-starvation"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "ghost",
+       "thalamus": "ghost",
+       "hippocampus": "ghost",
+       "amygdala": "ghost",
+       "hypothalamus": "ghost",
+       "pituitary": "ghost",
+       "cingulate": "ghost",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [
+       "prefrontal"
+      ],
+      "labels": [
+       "prefrontal"
+      ],
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-brain-3",
+     "text": "তখন খাবারের ভাবনাই সারাক্ষণ ঘোরে। এটা মনের জোর কম থাকা নয়।",
+     "start": 13.6,
+     "end": 20.1,
+     "evidence": [
+      "cci-starvation",
+      "nimh-eating"
+     ],
+     "cue": {
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-brain-4",
+     "text": "সাহায্য নিয়ে শরীর শক্তি ফিরে পেলে এই জট অনেকটাই খোলে।",
+     "start": 20.1,
+     "end": 26.1,
+     "evidence": [
+      "cci-starvation"
+     ],
+     "cue": {
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-brain-5",
+     "text": "বংশ, মন, মানুষের কথা, চারপাশ: কারণ একটা নয়। কারও একার দোষও নয়।",
+     "start": 26.1,
+     "end": 33,
+     "evidence": [
+      "nimh-eating",
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "plate",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.8,
+       "poses": {
+        "hero": "tired"
+       }
+      },
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "note": "এটা সরল করা ছবি। কার শরীরে কতটা হচ্ছে, তা শুধু ডাক্তার দেখে বলতে পারেন।",
+   "duration": 33
+  },
+  {
+   "id": "fb-outside",
+   "title": "মা যা দেখেন",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu"
+     ],
+     "stretch": 0,
+     "poses": {
+      "hero": "ground",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-outside-1",
+     "text": "জেদ করিস না তো। সবাই দেখছে।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "fb-outside-2",
+     "text": "বাইরে থেকে দেখায় জেদ। ভেতরে ভয় আর লজ্জা।",
+     "start": 3.6,
+     "end": 8.5,
+     "evidence": [
+      "nhs-eating-parents"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "stretch": 0.8,
+       "poses": {
+        "hero": "huddle"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-outside-3",
+     "text": "এ দেশে অনেকে ভাবেন, এমন কষ্ট শুধু বিদেশে হয়।",
+     "start": 8.5,
+     "end": 13.7,
+     "evidence": [
+      "ds-eating"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "stretch": 0.8,
+       "poses": {
+        "hero": "ground",
+        "near": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-outside-4",
+     "text": "ফুফু খারাপ মানুষ নন। তিনিও ছোটবেলায় এসব শুনেই বড় হয়েছেন।",
+     "start": 13.7,
+     "end": 20.2,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-outside-5",
+     "text": "এক জরিপে মেয়েরা বলেছেন, এমন কথা বন্ধুর চেয়ে আত্মীয়ের মুখেই বেশি শোনেন।",
+     "start": 20.2,
+     "end": 27.9,
+     "evidence": [
+      "anchal-2022"
+     ],
+     "cue": {
+      "view": "over"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি মায়ের জায়গায়। কী বলবেন?",
+    "cue": {
+     "view": "pair",
+     "stage": {
+      "stretch": 0.8,
+      "poses": {
+       "hero": "ground",
+       "near": "toRight"
+      }
+     }
+    },
+    "options": [
+     {
+      "text": "\"না খেয়ে উঠতে পারবি না।\"",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "physiology": {
+        "heartRate": 98,
+        "breathRate": 19,
+        "breathDepth": 0.55,
+        "tension": 0.3
+       },
+       "stage": {
+        "stretch": 1,
+        "poses": {
+         "hero": "huddle"
+        }
+       }
+      },
+      "reply": "জোর করলে টেবিলটাই ভয়ের জায়গা হয়ে যায়। কথাটা খাবার নিয়ে নয়, মন নিয়ে শুরু করুন।",
+      "evidence": [
+       "oxford-eating",
+       "nhs-eating-parents"
+      ]
+     },
+     {
+      "text": "\"তোকে তো এখন সুন্দর লাগছে।\"",
+      "fits": false,
+      "cue": {
+       "view": "plate",
+       "stage": {
+        "stretch": 0.9,
+        "poses": {
+         "hero": "ground"
+        }
+       }
+      },
+      "reply": "ভালো মনেই বলা। তবু চোখ আবার শরীরেই ফেরে। চেহারা নিয়ে ভালো-মন্দ কিছুই না বলা ভালো।",
+      "evidence": [
+       "nhs-eating-parents"
+      ]
+     },
+     {
+      "text": "\"তোকে মনমরা লাগছে। আমার চিন্তা হচ্ছে।\"",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "physiology": {
+        "heartRate": 72,
+        "breathRate": 13,
+        "breathDepth": 0.45,
+        "tension": 0
+       },
+       "stage": {
+        "stretch": 0.5,
+        "poses": {
+         "hero": "toLeft",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "দোষ দেওয়া নেই, শুধু নিজের চিন্তাটা আছে। এভাবে শুরু করলে কথা বলা সহজ হয়।",
+      "evidence": [
+       "nhs-eating-parents"
+      ]
+     },
+     {
+      "text": "\"এখন বলতে না চাইলে থাক। আমি আছি।\"",
+      "fits": true,
+      "cue": {
+       "view": "near",
+       "physiology": {
+        "heartRate": 72,
+        "breathRate": 13,
+        "breathDepth": 0.45,
+        "tension": 0
+       },
+       "stage": {
+        "stretch": 0.5,
+        "poses": {
+         "hero": "notice",
+         "near": "toRight"
+        }
+       }
+      },
+      "reply": "প্রথমবারেই সে মুখ না খুলতে পারে। রাগ না করে আবার জিজ্ঞেস করুন।",
+      "evidence": [
+       "nhs-eating-parents",
+       "nhs-eating"
+      ]
+     }
+    ]
+   },
+   "duration": 27.9
+  },
+  {
+   "id": "fb-belief",
+   "title": "শখ, নজর, নাকি অসুখ",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "by",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "ground",
+      "by": "toLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-belief-1",
+     "text": "কারও নজর লেগেছে। আয়, একটু দোয়া পড়ে দিই।",
+     "start": 0,
+     "end": 4.9,
+     "evidence": [],
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "fb-belief-2",
+     "text": "দোয়া মনে শান্তি দেয়। চলুক। পাশে ডাক্তারও লাগবে।",
+     "start": 4.9,
+     "end": 10.5,
+     "evidence": [
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "over",
+      "stage": {
+       "poses": {
+        "hero": "notice",
+        "by": "toLeft"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-belief-3",
+     "text": "এসব শখ। ইচ্ছা করলেই ঠিক হয়।",
+     "start": 10.5,
+     "end": 14.1,
+     "evidence": [],
+     "cue": {
+      "view": "father"
+     },
+     "voice": "other",
+     "who": "father",
+     "audio": null
+    },
+    {
+     "id": "fb-belief-4",
+     "text": "শখ নয়, ইচ্ছাও নয়। এটা অসুখ, আর এর চিকিৎসা আছে।",
+     "start": 14.1,
+     "end": 19.6,
+     "evidence": [
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tired",
+        "by": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-belief-5",
+     "text": "ফোনের ছবি দেখে নিজেকে মাপলে নিজের শরীর নিয়ে কষ্ট বাড়তে পারে।",
+     "start": 19.6,
+     "end": 26.3,
+     "evidence": [
+      "hhs-social-2023"
+     ],
+     "cue": {
+      "view": "plate"
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-belief-6",
+     "text": "গায়ের রং কোনো দোষ নয়। শরীর কারও মন্তব্যের জিনিস নয়।",
+     "start": 26.3,
+     "end": 32.3,
+     "evidence": [],
+     "cue": {
+      "view": "hers",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 32.3
+  },
+  {
+   "id": "fb-stones",
+   "title": "পাথর নামানোর বাটি",
+   "beat": "steps",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "ground",
+      "near": "offerRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-stones-1",
+     "text": "মা থালার পাশে একটা মাটির বাটি রাখেন।",
+     "start": 0,
+     "end": 4.4,
+     "evidence": [],
+     "cue": {
+      "view": "bowl",
+      "stage": {
+       "glow": [
+        "bati"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-stones-2",
+     "text": "খাবারের কথা থাক। আগে এই কথাগুলো নামাই।",
+     "start": 4.4,
+     "end": 9,
+     "evidence": [
+      "nhs-eating-parents",
+      "oxford-eating"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "fb-stones-3",
+     "text": "মেয়েটাকে নয়, টেবিলের কথাগুলো বদলান।",
+     "start": 9,
+     "end": 13.5,
+     "evidence": [
+      "nhs-eating-parents"
+     ],
+     "cue": {
+      "view": "touch"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "জারার থালা থেকে পাথরগুলো নামান। একে একে ছুঁয়ে দিন।",
+    "note": "এক রাতে সব নামে না। রোজ একটু একটু করে।",
+    "done": "থালাটা এখন আবার শুধুই থালা।",
+    "cue": {
+     "view": "pair",
+     "physiology": {
+      "heartRate": 72,
+      "breathRate": 13,
+      "breathDepth": 0.45,
+      "tension": 0
+     },
+     "parts": {
+      "prefrontal": "hidden",
+      "motor-sensory": "hidden",
+      "parietal": "hidden",
+      "temporal": "hidden",
+      "occipital": "hidden",
+      "corpus-callosum": "hidden",
+      "thalamus": "hidden",
+      "hippocampus": "hidden",
+      "amygdala": "hidden",
+      "hypothalamus": "hidden",
+      "pituitary": "hidden",
+      "cingulate": "hidden",
+      "heart-ventricles": "hidden",
+      "heart-atria": "hidden",
+      "coronary-arteries": "hidden",
+      "great-arteries": "hidden",
+      "pulmonary-arteries": "hidden",
+      "great-veins": "hidden",
+      "white-matter": "hidden",
+      "skull": "hidden",
+      "shoulder-girdle": "hidden",
+      "neck-shoulder-muscles": "hidden",
+      "kidneys": "hidden",
+      "lungs": "hidden",
+      "bowel": "hidden",
+      "striatum": "hidden",
+      "arm-bones": "hidden",
+      "insula": "hidden",
+      "brainstem": "hidden",
+      "cerebellum": "hidden",
+      "airways": "hidden",
+      "diaphragm": "hidden",
+      "spine": "hidden",
+      "adrenals": "hidden",
+      "stomach": "hidden",
+      "skin": "hidden",
+      "ribcage": "hidden"
+     },
+     "ease": 10,
+     "stage": {
+      "stretch": 0,
+      "glow": [
+       "kept"
+      ],
+      "poses": {
+       "hero": "toLeft",
+       "near": "toRight"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.8
+    },
+    "spots": [
+     {
+      "mark": "goron",
+      "name": "শরীরের কথা",
+      "reply": "মা বললেন, \"এই টেবিলে কারও শরীর নিয়ে কথা হবে না।\"",
+      "evidence": [
+       "nhs-eating-parents",
+       "oxford-eating"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "tulona",
+      "name": "তুলনা",
+      "reply": "আব্বা বললেন, \"তোকে আর কারও মতো হতে হবে না।\"",
+      "evidence": [
+       "nhs-eating-parents"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "rong",
+      "name": "রঙের কথা",
+      "reply": "ফুফু বললেন, \"কথাটা বলা আমার ঠিক হয়নি রে।\"",
+      "evidence": [
+       "anchal-2022"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "biye",
+      "name": "বিয়ের কথা",
+      "reply": "আব্বা বললেন, \"বিয়ের চিন্তা থাক। তুই ভালো থাক।\"",
+      "evidence": [
+       "ds-eating"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 13.5
+  },
+  {
+   "id": "fb-ludo",
+   "title": "তন্বী আপুর লুডু",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "over",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "by",
+      "father"
+     ],
+     "stretch": 0.2,
+     "poses": {
+      "hero": "notice",
+      "apu": "toLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-ludo-1",
+     "text": "পরের শুক্রবার আসে খালাতো বোন তন্বী। খাওয়া শেষে সে লুডু পাতে।",
+     "start": 0,
+     "end": 6.6,
+     "evidence": [
+      "nhs-eating-parents",
+      "oxford-eating"
+     ],
+     "cue": {
+      "view": "board",
+      "stage": {
+       "glow": [
+        "ludo"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-ludo-2",
+     "text": "আমারও এমন হয়েছিল। ভাবতাম, আমি একাই এমন।",
+     "start": 6.6,
+     "end": 11.3,
+     "evidence": [
+      "ds-eating"
+     ],
+     "cue": {
+      "view": "over",
+      "stage": {
+       "glow": [
+        "ludo"
+       ],
+       "poses": {
+        "hero": "toRight",
+        "apu": "toLeft"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "apu",
+     "audio": null
+    },
+    {
+     "id": "fb-ludo-3",
+     "text": "তুমি আগে কাকে বলেছিলে?",
+     "start": 11.3,
+     "end": 14.4,
+     "evidence": [],
+     "cue": {
+      "view": "face"
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "fb-ludo-4",
+     "text": "মাকে। তারপর ডাক্তারকে। তুই চাইলে আমি সঙ্গে যাব।",
+     "start": 14.4,
+     "end": 19.8,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "over"
+     },
+     "voice": "companion",
+     "who": "apu",
+     "audio": null
+    },
+    {
+     "id": "fb-ludo-5",
+     "text": "চিকিৎসা পেলে বেশির ভাগ মানুষ ভালো হয়ে উঠতে পারেন। সময় লাগে, একেকজনের একেক রকম।",
+     "start": 19.8,
+     "end": 28.2,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "board",
+      "stage": {
+       "stretch": 0.05,
+       "poses": {
+        "hero": "notice",
+        "apu": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-ludo-6",
+     "text": "তার শরীর নয়, তার গুণের কথা বলুন। \"তুই সবার কথা মন দিয়ে শুনিস।\"",
+     "start": 28.2,
+     "end": 35.1,
+     "evidence": [
+      "nhs-eating-parents"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight",
+        "apu": "sit"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 35.1
+  },
+  {
+   "id": "fb-doctor",
+   "title": "কখন দেখাবেন",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-doctor-1",
+     "text": "খাওয়া বা শরীর নিয়ে ভয় আর লজ্জা দিনের পর দিন চললে অপেক্ষা নয়।",
+     "start": 0,
+     "end": 6.9,
+     "evidence": [
+      "nhs-eating",
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-2",
+     "text": "মেয়েটার হাত ঠান্ডা থাকে, মাথা ঘোরে। আগের মতো হাসে না।",
+     "start": 6.9,
+     "end": 12.9,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-3",
+     "text": "আগে শরীরটা দেখব। তারপর মনের কথা শুনব। দুটোই লাগে।",
+     "start": 12.9,
+     "end": 18.5,
+     "evidence": [
+      "nhs-eating",
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-4",
+     "text": "কথা বলার চিকিৎসা আছে। তোমার বয়সে পরিবার সঙ্গে থাকলে কাজে দেয়।",
+     "start": 18.5,
+     "end": 25.3,
+     "evidence": [
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-5",
+     "text": "মেডিকেল কলেজের মেডিসিন বা মানসিক রোগ বিভাগ। ঢাকায় জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট।",
+     "start": 25.3,
+     "end": 34.2,
+     "evidence": [
+      "nimh-contact"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-6",
+     "text": "দেরি হলে শরীর আর মন দুটোই ভোগে। আগে গেলে ভালো হওয়া সহজ হয়।",
+     "start": 34.2,
+     "end": 40.8,
+     "evidence": [
+      "oxford-eating-help",
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-7",
+     "text": "জ্ঞান হারালে, বুকে ব্যথা হলে বা কথা এলোমেলো হলে এখনই হাসপাতাল। ৯৯৯।",
+     "start": 40.8,
+     "end": 48,
+     "evidence": [
+      "lothian-eating",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "emergency"
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-doctor-8",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 48,
+     "end": 54.1,
+     "evidence": [
+      "nhs-suicidal-thoughts",
+      "nimh-eating"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 54.1
+  },
+  {
+   "id": "fb-close",
+   "title": "আবার এক টেবিলে",
+   "beat": "prepare",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "thala",
+     "away": [
+      "apu"
+     ],
+     "stretch": 0.45,
+     "poses": {
+      "hero": "notice",
+      "by": "toLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fb-close-1",
+     "text": "আজ স্কুলে কী হলো, বল তো।",
+     "start": 0,
+     "end": 3.3,
+     "evidence": [
+      "nhs-eating-parents"
+     ],
+     "cue": {
+      "view": "over"
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "fb-close-2",
+     "text": "পুরোনো কথা আজও মাঝে মাঝে এসে পড়ে।",
+     "start": 3.3,
+     "end": 7.5,
+     "evidence": [
+      "nhs-eating"
+     ],
+     "cue": {
+      "view": "plate",
+      "stage": {
+       "stretch": 0.45,
+       "poses": {
+        "hero": "ground",
+        "by": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fb-close-3",
+     "text": "এটা ওদের কথা। আমার ভার নয়।",
+     "start": 7.5,
+     "end": 11.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "awake"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "settle",
+    "prompt": "লম্বা করে শ্বাস ছাড়ুন, একবার ছোঁয়া। প্রতিবার ভার একটু নামে।",
+    "done": "থালার পাশে মায়ের হাত। আজ এটুকুই যথেষ্ট।",
+    "note": "লম্বা করে শ্বাস ছাড়লে আপনার শরীরও একটু ধীর হতে পারে।",
+    "rates": [
+     94,
+     87,
+     80,
+     74
+    ],
+    "cue": {
+     "view": "pair",
+     "stage": {
+      "stretch": 0,
+      "glow": [
+       "kept"
+      ],
+      "poses": {
+       "hero": "toLeft",
+       "near": "offerRight",
+       "by": "sit"
+      }
+     }
+    }
+   },
+   "duration": 11.1
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "nusrat",
+   "near": "jamila"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "খাওয়ার অসুখ",
+   "en": "Eating disorder",
+   "meaning": "খাবার আর শরীর নিয়ে কষ্ট এত বড় হয়ে যায় যে মন, শরীর আর রোজকার জীবন ভোগে। শখ বা জেদ নয়। যেকোনো গড়নের মানুষের হতে পারে, আর চিকিৎসা আছে।",
+   "evidence": [
+    "nimh-eating",
+    "nhs-eating"
+   ]
+  },
+  {
+   "term": "পরিবারভিত্তিক চিকিৎসা",
+   "en": "Family-based treatment",
+   "meaning": "কিশোর-কিশোরীর চিকিৎসার একটা পথ, যেখানে মা-বাবাকে দোষ না দিয়ে সঙ্গে নেওয়া হয়।",
+   "evidence": [
+    "nimh-eating"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "জারা মাথা নিচু করে বসে আছে। কোন কথাটা সাহায্য করে?",
+   "options": [
+    "\"তোকে এখন ভালো দেখাচ্ছে।\"",
+    "\"তোকে মনমরা লাগছে। আমার চিন্তা হচ্ছে।\"",
+    "\"তোর বোনকে দেখে শেখ।\""
+   ],
+   "answer": 1,
+   "explain": "চেহারা বা খাবার নয়, মনের কথা দিয়ে শুরু করলে কথা বলা সহজ হয়।",
+   "scene": "fb-outside",
+   "evidence": [
+    "nhs-eating-parents"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "কার খাওয়ার কষ্ট হতে পারে?",
+   "options": [
+    "শুধু শহরের মেয়েদের",
+    "যেকোনো গড়নের ছেলে বা মেয়ের",
+    "যাদের মনের জোর কম"
+   ],
+   "answer": 1,
+   "explain": "দেখে বোঝা যায় না। এটা ইচ্ছা করে নেওয়া কিছু নয়।",
+   "scene": "fb-thoughts",
+   "evidence": [
+    "nimh-eating",
+    "nhs-eating"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "শরীর নিয়ে একটা কথাও ভার হয়ে জমে।",
+   "still": "fb-onset-6"
+  },
+  {
+   "text": "শখ বা জেদ নয়। চিকিৎসা আছে।",
+   "still": "fb-belief-4"
+  },
+  {
+   "text": "চেহারা নয়, মনের কথা জিজ্ঞেস করুন।",
+   "still": "fb-stones-2"
+  },
+  {
+   "text": "আগে শরীর দেখান, সঙ্গে মনের ডাক্তার।",
+   "still": "fb-doctor-3"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "ওজন, মাপ, খাবারের পরিমাণ, খাবারের নিয়ম বা ব্যায়ামের কোনো সংখ্যা বা পরামর্শ কোথাও নেই, ভুল উদাহরণ হিসেবেও নয়।",
+  "কম বা বেশি খাওয়ার কোনো উপায় দেখানো বা বলা হয়নি। আয়না, আগে-পরের শরীর বা শরীরের গড়ন বদলানোর ছবি নেই।",
+  "আত্মীয়ের কটু কথাগুলো শুধু প্রথম দৃশ্যে শোনা যায়। পরে সেগুলোর উত্তর দেওয়া হয়, আর যাঁরা বলেছেন তাঁরাও কথা বদলান।",
+  "দর্শকের অসুখ আছে কি না, তা কোথাও বলা হয়নি। শীত লাগা, মাথা ঘোরা ও মাসিক বন্ধের অন্য কারণ আগে ডাক্তারকে দেখতে বলা হয়েছে।",
+  "যাঁর এই কষ্ট এখন চলছে, তাঁর জন্য প্রথম দৃশ্যটা কঠিন হতে পারে। শুরুর নোটে তা বলা আছে, আর যেকোনো সময় থামা যায়।",
+  "সেবার জায়গা বদলাতে পারে। প্রকাশের আগে আবার মিলিয়ে নিতে হবে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "জারার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 290.6
+}

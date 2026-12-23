@@ -50,9 +50,18 @@ export const PLACE_IDS = [
   'dokan',
   'khola',
   'khabar',
-  'chorki',
   'shreni',
   'dori',
+  'karkhana',
+  'phatok',
+  'chulo',
+  'chorki',
+  'hall',
+  'chula',
+  'maaghor',
+  'bazar',
+  'meramat',
+  'thala',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 
@@ -95,5 +104,9 @@ export const WHO = [
   'jui',
   'sakib',
   'himel',
+  'shefali',
+  'badol',
+  'laboni',
+  'imam',
 ] as const;
 export type Who = (typeof WHO)[number];

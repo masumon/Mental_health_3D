@@ -32,6 +32,8 @@ const OWN = new Set([
   'cloud',
   'ember',
   'bell',
+  'sounds',
+  'whisper',
 ]);
 /** Turns a standing body onto its back, head away from the front. */
 export const LAID = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);

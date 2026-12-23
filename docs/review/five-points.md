@@ -10,6 +10,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `unreality` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `sleep-paralysis` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `nightmares` | words ready (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `anger` | yes (`feels`) | yes, pot | yes | yes | now yes, family yes, when yes, where yes |
 | `tension` | part | part | yes | yes | now yes, family part, when yes, where yes |
 | `unreality` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `sleep-paralysis` | no | part | yes | yes | now yes, family yes, when yes, where no |
@@ -25,6 +26,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `food-and-body` | yes, by `feels` | part | yes | yes | now yes (pebbles into the clay bowl, by touch), family yes, when yes, where yes |
 | `adhd` | yes, by `feels` | part | yes | yes | now yes (window, one line, sand clock, a small job, by touch), school yes, when yes, where yes |
 | `autism` | yes, by `feels` | part | yes | yes | now yes (quiet, room, few words, by touch), family yes, when yes, where yes |
 | `jinn-or-fit` | yes, by `feels` | part | yes | yes | now yes, family yes (first aid by touch), when yes, where yes |
@@ -34,11 +36,15 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
 | `gambling` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `child-bride` | yes, by `feels` | part, breakfast first and one small thing a day | yes, body, heart, belly and the growing front of the brain | yes | now yes, family yes, when yes, where yes |
+| `voices` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
+| `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
+| `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
 
 ## Gaps
 
@@ -91,6 +97,12 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
 | `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
+| `anger` | y | y | y | y | y | y | y | p | y | p | y | y | y | y |
+| `body-pain` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
+| `autism` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+| `breakup` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+| `child-bride` | y | y | y | y | y | y | y | y | y | y | y | p | y | y |
+| `voices` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
