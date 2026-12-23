@@ -98,6 +98,22 @@
   ]
  },
  {
+  "id": "t35",
+  "title": "শরীরে কষ্ট, রিপোর্ট স্বাভাবিক",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mind"
+ },
+ {
+  "id": "t36",
+  "title": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mind"
+ },
+ {
   "id": "control-at-home",
   "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
   "line": "সালমার ঘর",
@@ -190,6 +206,22 @@
   "group": "mistaken"
  },
  {
+  "id": "t34",
+  "title": "খুব উঁচু, খুব নিচু মন (বাইপোলার)",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mistaken"
+ },
+ {
+  "id": "t37",
+  "title": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "mistaken"
+ },
+ {
   "id": "t11",
   "title": "পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা",
   "line": "",
@@ -249,6 +281,30 @@
  {
   "id": "t26",
   "title": "লোকের সামনে ভয়",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "young"
+ },
+ {
+  "id": "t38",
+  "title": "অটিজম: অন্যভাবে দেখা একটা মন",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "young"
+ },
+ {
+  "id": "t39",
+  "title": "মন বসে না, স্থির থাকা যায় না (ADHD)",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "young"
+ },
+ {
+  "id": "t40",
+  "title": "খাওয়া আর শরীর নিয়ে কষ্ট",
   "line": "",
   "area": "mental",
   "status": "NOT STARTED",

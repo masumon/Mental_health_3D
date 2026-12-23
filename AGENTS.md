@@ -8,7 +8,13 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** six stories work. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** ten lessons work, the others are being built. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+
+## What the owner wants, in their words
+
+> "মূল উদ্দেশ্য এই ধরনের মানুষকে বুঝানো। … লেখা কম, বাস্তব 3D … যাতে মানুষ বুঝতে পারে কেন হয়, কীভাবে হয়, কোনটির জন্য কী দায়ী, কী মনে হয়, পরিবেশ কী রকম ফিল হয়, … মানুষের উপহাস, সঠিক চিকিৎসা।"
+
+So every story shows, in 3D and with few words: why it happens and how, what it feels like inside, what others see and say, what the body, the brain and the hormones do, the part of the family, the doctor and society, what neglect can lead to (never a method of self-harm), the right treatment, how people recover, when to see a doctor and when it is an emergency. All eleven points and where each is answered: [requirements](docs/requirements.md#the-owners-own-words-43).
 
 ## The core goal
 
@@ -133,6 +139,7 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 | For | Read |
 |---|---|
 | what is wanted, and what is done | [requirements](docs/requirements.md), [roadmap and risks](docs/risks-and-roadmap.md) |
+| what is unfinished, and the steps to finish it | [how to finish](docs/how-to-finish.md) |
 | a topic | [docs/topics](docs/topics/README.md), [research files](docs/research/README.md) |
 | how good it must be | [quality bar](docs/quality-bar.md), [design system](docs/design-system.md) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
