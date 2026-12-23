@@ -249,6 +249,12 @@
       "taken": "অহংকার নয়",
       "still": "ae-outside-2",
       "evidence": ["nhs-social-anxiety"]
+    },
+    "online-threat": {
+      "sees": ["ফোন বাজলেই চমকে ওঠে", "হঠাৎ চুপ, খায় না, ঘুমায় না"],
+      "taken": "শুধু ফোনের নেশা নয়",
+      "still": "ot-outside-1",
+      "evidence": ["unicef-sextortion", "rahman-2023"]
     }
   }
 }

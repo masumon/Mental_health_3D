@@ -4427,6 +4427,126 @@
    "app_use_bn": "খাওয়া আর শরীর নিয়ে কষ্ট",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-413",
+   "source_key": "UNICEF_SEXTORTION",
+   "claim_bn": "একা চেপে রেখো না; বাবা মা শান্ত থেকে দোষ না দিয়ে একসঙ্গে কাজ করবেন।",
+   "source_title": "What is sextortion?",
+   "publisher": "UNICEF",
+   "url": "https://www.unicef.org/parenting/child-care/digital-parenting/what-is-sextortion",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "প্রথম কথাটা কী হবে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-414",
+   "source_key": "NCA_SEXTORTION",
+   "claim_bn": "টাকা দিলে থামার নিশ্চয়তা নেই, আরও চাইতে পারে; প্রমাণ রেখে জানাও; ছেলেরাও ঝুঁকিতে।",
+   "source_title": "Sextortion",
+   "publisher": "National Crime Agency",
+   "url": "https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের অভিজ্ঞতা",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "টাকা না দেওয়ার কারণ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-415",
+   "source_key": "ESAFETY_SEXTORTION",
+   "claim_bn": "প্রমাণ রাখা, বন্ধুদেরও ব্লক করতে বলা, অ্যাকাউন্ট মুছে না ফেলা; টাকা দিলে দ্রুত ব্যাংককে জানানো।",
+   "source_title": "How to deal with sextortion",
+   "publisher": "eSafety Commissioner",
+   "url": "https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "অস্ট্রেলিয়া; দেশের মোবাইল ব্যাংকিংয়ে কতটা কাজ হয় জানা নেই",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "ধাপগুলো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-416",
+   "source_key": "TAKE_IT_DOWN",
+   "claim_bn": "আঠারোর আগে তোলা ছবি না পাঠিয়েই কিছু অ্যাপে আটকাতে বলা যায়।",
+   "source_title": "Take It Down FAQ",
+   "publisher": "NCMEC",
+   "url": "https://takeitdown.ncmec.org/faq/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সব অ্যাপে নয়; পুরো মুছে যাওয়ার নিশ্চয়তা নেই",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "ছবি আটকানোর পথ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-417",
+   "source_key": "STOPNCII",
+   "claim_bn": "আঠারো বা তার বেশি বয়সে তোলা ছবির জন্য একই রকম সেবা।",
+   "source_title": "StopNCII FAQ",
+   "publisher": "StopNCII.org",
+   "url": "https://stopncii.org/faq/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "শুধু অংশ নেওয়া অ্যাপে",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "ধাপের নিচের টীকা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-418",
+   "source_key": "RAHMAN2023",
+   "claim_bn": "৪৯১ জন বিশ্ববিদ্যালয় শিক্ষার্থীর মধ্যে অনলাইন হয়রানির সঙ্গে বিষণ্নতা ও উদ্বেগের লক্ষণ বেশি মিলেছে।",
+   "source_title": "Cyber-victimisation among university students in Bangladesh",
+   "publisher": "J Health Popul Nutr (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629170/",
+   "doi": "",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "অনলাইনে সুবিধামতো বাছাই, একবারের মাপ, ছকে কিছু অমিল",
+   "related_topics": [
+    "T47"
+   ],
+   "app_use_bn": "একা চেপে রাখার ভার",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

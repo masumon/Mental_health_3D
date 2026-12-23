@@ -34,6 +34,7 @@ import { ghur } from './ghur';
 import { hall } from './hall';
 import { heshel } from './heshel';
 import { hostel } from './meje';
+import { janala } from './janala';
 import { karkhana } from './karkhana';
 import { kash } from './kash';
 import { khabar } from './khabar';
@@ -153,4 +154,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   cabin,
   klas,
   biye,
+  janala,
 };
