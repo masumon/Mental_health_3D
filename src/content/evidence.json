@@ -6805,6 +6805,71 @@
    "url": "https://www.rand.org/pubs/external_publications/EP67104.html",
    "supports": "৫,১৪৭ জন কিশোর-কিশোরী: লম্বা শরীরের অসুখ থাকলে মন খারাপ ও দুশ্চিন্তার লক্ষণ একটু বেশি",
    "limits": "যুক্তরাষ্ট্রের; পার্থক্য ছোট; কারণ প্রমাণ করে না; সারাংশ পড়া হয়েছে; শিরোনাম সংক্ষেপে লেখা"
+  },
+  {
+   "id": "cuh-febrile",
+   "org": "Cambridge University Hospitals NHS Foundation Trust",
+   "title": "Febrile convulsions",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://www.cuh.nhs.uk/patient-information/febrile-convulsions/",
+   "reviewed": "2026-08-28",
+   "supports": "সাধারণত ছয় মাস থেকে পাঁচ বছরে; মৃগী মানেই নয়; চেপে ধরা নয়, কাত করে রাখা; পাঁচ মিনিটের বেশি হলে ৯৯৯; প্রথমবার হলে সেদিনই ডাক্তার",
+   "limits": "এক হাসপাতালের পাতা, যুক্তরাজ্যের; পরে মৃগীর ঝুঁকি সামান্য বেশি থাকে"
+  },
+  {
+   "id": "royalfree-epilepsy-pregnancy",
+   "org": "Royal Free London NHS Foundation Trust",
+   "title": "Pregnancy, birth and postnatal advice for women with epilepsy",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/pregnancy-birth-and-postnatal-advice-for-women-with-epilepsy",
+   "supports": "মৃগী আছে এমন ৯০ শতাংশের বেশি মা সুস্থ সন্তান জন্ম দেন; আগে থেকে ডাক্তারের সঙ্গে পরিকল্পনা; ওষুধ নিজে বন্ধ নয়",
+   "limits": "এক হাসপাতালের পাতা; আবার দেখার তারিখ ৩০ নভেম্বর ২০২৫ পেরিয়ে গেছে; কোন ওষুধ নিরাপদ তা শুধু ডাক্তার বলবেন"
+  },
+  {
+   "id": "nhs-dyslexia",
+   "org": "NHS",
+   "title": "Dyslexia",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/dyslexia/",
+   "reviewed": "2026-03-11",
+   "supports": "পড়া, লেখা ও সংখ্যায় অসুবিধা; বুদ্ধিতে প্রভাব নেই; আগে স্কুলের সঙ্গে কথা, চোখ ও কান দেখা",
+   "limits": "যুক্তরাজ্যের স্কুলের পথ; বাংলা পড়ায় লক্ষণ একটু আলাদা হতে পারে"
+  },
+  {
+   "id": "nhs-stammering-care",
+   "org": "NHS",
+   "title": "Stammering: treatment",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/stammering/treatment/",
+   "reviewed": "2023-03-17",
+   "supports": "বড়দেরও স্পিচ থেরাপি; কথা শেষ করে না দেওয়া, সময় দেওয়া, কী বলছে তাতে মন দেওয়া",
+   "limits": "যুক্তরাজ্যের সেবা; আবার দেখার তারিখ মার্চ ২০২৬ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-young-carers",
+   "org": "NHS",
+   "title": "Help for young carers",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/social-care-and-support/support-and-benefits-for-carers/help-for-young-carers/",
+   "reviewed": "2024-02-26",
+   "supports": "১৮-র কম বয়সে কারও সেবা করলে স্কুল, বন্ধু ও খেলা বাদ পড়তে পারে; বিশ্বাসের একজন শিক্ষককে জানানো",
+   "limits": "যুক্তরাজ্যের সেবা ও অধিকার"
+  },
+  {
+   "id": "mariecurie-after-caring",
+   "org": "Marie Curie",
+   "title": "Life after caring",
+   "year": "2024",
+   "kind": "institution",
+   "url": "https://www.mariecurie.org.uk/information/end-of-life/life-after-caring",
+   "reviewed": "2024-08-04",
+   "supports": "সেবা শেষ হলে শোক, ফাঁকা লাগা, স্বস্তি, অপরাধবোধ ও ক্লান্তি আসতে পারে; কারও সঙ্গে কথা; ঘুম বা খাওয়া না হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সংস্থা"
   }
  ]
 }

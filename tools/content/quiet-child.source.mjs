@@ -157,6 +157,7 @@ export default {
       segments: [
         { text: 'স্কুলে এক মাসের বেশি চুপ? নতুন স্কুলে দুই মাস? ডাক্তারকে বলুন।', ev: ['nhs-selective-mutism'] },
         { text: 'তোতলালে, যে বয়সেই হোক, স্পিচ থেরাপিস্ট।', ev: ['evelina-speech'], cue: { view: 'near' } },
+        { id: 'qc-when-2b', text: 'বড়রাও তোতলান। কাজে বা ফোনে আটকালে কথাটা তাঁকেই শেষ করতে দিন।', ev: ['nhs-stammering', 'nhs-stammering-care'], cue: { view: 'three' } },
         { text: 'আগে কথা বলত, এখন সব জায়গায় কমে গেছে? দেরি করবেন না।', ev: ['cdc-lost-skills'], cue: { view: 'body' } },
         { text: 'হঠাৎ কথা জড়ালে বা মুখ বেঁকে গেলে এখনই ৯৯৯।', ev: ['nhs-stroke', 'bd-999'], cue: { view: 'three', overlay: 'emergency' } },
         { text: 'স্পিচ থেরাপি দেশের সব জায়গায় নেই। কোথায় যাবেন, জানতে ১৬২৬৩।', ev: ['ds-speech', 'bd-16263'], cue: { view: 'by' } },

@@ -713,6 +713,19 @@
       "view": "three"
      },
      "audio": null
+    },
+    {
+     "id": "cg-brother-7b",
+     "text": "কোথাও সেবা করে একটা শিশুও। তার স্কুল আর খেলা যেন না হারায়। একজন শিক্ষককে জানান।",
+     "start": 35.2,
+     "end": 43.6,
+     "evidence": [
+      "nhs-young-carers"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
     }
    ],
    "interaction": {
@@ -741,7 +754,7 @@
     }
    },
    "note": "মিনিটের স্পন্দনগুলো শুধু বোঝানোর জন্য নেওয়া উদাহরণ।",
-   "duration": 35.2
+   "duration": 43.6
   },
   {
    "id": "cg-snap",
@@ -1708,10 +1721,23 @@
      "audio": null
     },
     {
+     "id": "cg-doctor-6b",
+     "text": "একদিন সেবা থামে। তখন শোক, ফাঁকা লাগা, এমনকি স্বস্তিও আসতে পারে। এতে দোষ নেই।",
+     "start": 35.3,
+     "end": 43.3,
+     "evidence": [
+      "mariecurie-after-caring"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
      "id": "cg-doctor-7",
      "text": "নিজের বা যাঁর সেবা করেন তাঁর ক্ষতি করে ফেলার ভয় হলে এখনই ৯৯৯।",
-     "start": 35.3,
-     "end": 42,
+     "start": 43.3,
+     "end": 50,
      "evidence": [
       "bd-999",
       "nhs-suicidal-thoughts"
@@ -1724,8 +1750,8 @@
     {
      "id": "cg-doctor-8",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 42,
-     "end": 48.1,
+     "start": 50,
+     "end": 56.1,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -1786,7 +1812,7 @@
      }
     ]
    },
-   "duration": 48.1
+   "duration": 56.1
   },
   {
    "id": "cg-list",
@@ -2498,5 +2524,5 @@
    "note": "প্রথম খসড়া: সেবাকারীর ক্লান্তি, রাগ ও কাজ ভাগ।"
   }
  ],
- "duration": 329.5
+ "duration": 345.9
 }

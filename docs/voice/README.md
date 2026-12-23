@@ -9,7 +9,7 @@
 - **ছোটদের কথা:** কোনো শিশুর গলা রেকর্ড করা হবে না। একজন নারী হালকা গলায় পড়বেন, নকল না করে।
 - **গতি:** মিনিটে প্রায় ৭০ শব্দ, থামাসহ। বিপদের কথা ধীরে টানবেন না, স্পষ্ট করে।
 
-সব মিলিয়ে ৪৯২০টি লাইন: নারীর গলায় ২৬০৪, পুরুষের গলায় ২৩১৬।
+সব মিলিয়ে ৪৯২৮টি লাইন: নারীর গলায় ২৬০৮, পুরুষের গলায় ২৩২০।
 
 | তালিকা | বিষয় | নারী | পুরুষ |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 | [`bipolar`](bipolar.csv) | খুব উঁচু, খুব নিচু মন | ৫ | ৭৩ |
 | [`body-pain`](body-pain.csv) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | ৪ | ৭০ |
 | [`breakup`](breakup.csv) | সম্পর্ক ভেঙে গেলে | ২ | ৭৬ |
-| [`carer`](carer.csv) | যে মানুষটা সেবা করে | ৯০ | ৪ |
+| [`carer`](carer.csv) | যে মানুষটা সেবা করে | ৯২ | ৪ |
 | [`caught-between`](caught-between.csv) | মাঝখানে আটকে পড়া মানুষ | ১৪ | ৭৮ |
 | [`child-away`](child-away.csv) | দুইটা কাঁথা, এক চাঁদ | ১১ | ৭৮ |
 | [`child-bride`](child-bride.csv) | মায়ের ঘরে ঝোলা স্কুলব্যাগ | ৮৬ | ০ |
@@ -37,7 +37,7 @@
 | [`children-away`](children-away.csv) | সন্তান দূরে, মাসিক বন্ধ | ৬৯ | ৪ |
 | [`coming-back`](coming-back.csv) | মাদক থেকে ফেরা | ৩ | ৭৩ |
 | [`control-at-home`](control-at-home.csv) | ঘরে নির্যাতন ও নিয়ন্ত্রণ | ৭৮ | ০ |
-| [`epilepsy`](epilepsy.csv) | মৃগী: খিঁচুনি জিনের আছর নয় | ৮ | ৬৮ |
+| [`epilepsy`](epilepsy.csv) | মৃগী: খিঁচুনি জিনের আছর নয় | ৯ | ৭০ |
 | [`exam-bullying`](exam-bullying.csv) | সাদা পাতার দেয়াল | ৪ | ৭৭ |
 | [`first-minutes`](first-minutes.csv) | প্রথম কয়েক মিনিট | ২ | ৭৩ |
 | [`first-visit`](first-visit.csv) | প্রথম দেখা | ১০ | ৫৫ |
@@ -63,11 +63,11 @@
 | [`postpartum`](postpartum.csv) | সন্তান জন্মের পর | ৭৬ | ৪ |
 | [`practice`](practice.csv) | নিজে করার চর্চা | ৫৯ | ০ |
 | [`pregnancy`](pregnancy.csv) | গর্ভাবস্থা | ৮৫ | ২ |
-| [`quiet-child`](quiet-child.csv) | কথা থেমে যায়, কথা আটকায় | ৮৩ | ১ |
+| [`quiet-child`](quiet-child.csv) | কথা থেমে যায়, কথা আটকায় | ৮৪ | ১ |
 | [`recovery`](recovery.csv) | সেরে ওঠা আসলে কেমন | ৪৯ | ২ |
 | [`shame-cycle`](shame-cycle.csv) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | ০ | ৮৬ |
 | [`sleep-paralysis`](sleep-paralysis.csv) | ঘুম ও বোবায় ধরা | ৭ | ৬৬ |
-| [`slow-learning`](slow-learning.csv) | শিখতে দেরি, কথা দেরিতে ফোটে | ১৬ | ৬৬ |
+| [`slow-learning`](slow-learning.csv) | শিখতে দেরি, কথা দেরিতে ফোটে | ১৬ | ৬৮ |
 | [`storm-inside`](storm-inside.csv) | হঠাৎ আবেগের ঝড়, তারপর ফাঁকা | ৩ | ৭০ |
 | [`tension`](tension.csv) | টেনশন ও দুশ্চিন্তা | ৭৯ | ৩ |
 | [`therapies`](therapies.csv) | কোন চিকিৎসায় কী হয় | ৭ | ৬৫ |

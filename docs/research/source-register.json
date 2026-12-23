@@ -5407,6 +5407,126 @@
    "app_use_bn": "শরীরের খবর সবাই নেয়",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-491",
+   "source_key": "CUH-FEBRILE",
+   "claim_bn": "সাধারণত ছয় মাস থেকে পাঁচ বছরে; মৃগী মানেই নয়; চেপে ধরা নয়, কাত করে রাখা; পাঁচ মিনিটের বেশি হলে ৯৯৯; প্রথমবার হলে সেদিনই ডাক্তার",
+   "source_title": "Febrile convulsions",
+   "publisher": "Cambridge University Hospitals NHS Foundation Trust",
+   "url": "https://www.cuh.nhs.uk/patient-information/febrile-convulsions/",
+   "doi": "",
+   "published": "2026-08-28",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "এক হাসপাতালের পাতা, যুক্তরাজ্যের; পরে মৃগীর ঝুঁকি সামান্য বেশি থাকে",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-492",
+   "source_key": "RFL-EPI-PREG",
+   "claim_bn": "মৃগী আছে এমন ৯০ শতাংশের বেশি মা সুস্থ সন্তান জন্ম দেন; আগে থেকে ডাক্তারের সঙ্গে পরিকল্পনা; ওষুধ নিজে বন্ধ নয়",
+   "source_title": "Pregnancy, birth and postnatal advice for women with epilepsy",
+   "publisher": "Royal Free London NHS Foundation Trust",
+   "url": "https://www.royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/pregnancy-birth-and-postnatal-advice-for-women-with-epilepsy",
+   "doi": "",
+   "published": "",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "এক হাসপাতালের পাতা; আবার দেখার তারিখ ৩০ নভেম্বর ২০২৫ পেরিয়ে গেছে; কোন ওষুধ নিরাপদ তা শুধু ডাক্তার বলবেন",
+   "related_topics": [
+    "T43"
+   ],
+   "app_use_bn": "মৃগী: খিঁচুনি জিনের আছর নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-493",
+   "source_key": "NHS-DYSLEXIA",
+   "claim_bn": "পড়া, লেখা ও সংখ্যায় অসুবিধা; বুদ্ধিতে প্রভাব নেই; আগে স্কুলের সঙ্গে কথা, চোখ ও কান দেখা",
+   "source_title": "Dyslexia",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/dyslexia/",
+   "doi": "",
+   "published": "2026-03-11",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের স্কুলের পথ; বাংলা পড়ায় লক্ষণ একটু আলাদা হতে পারে",
+   "related_topics": [
+    "T44"
+   ],
+   "app_use_bn": "শিখতে দেরি, কথা দেরিতে ফোটে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-494",
+   "source_key": "NHS-STAMMER-CARE",
+   "claim_bn": "বড়দেরও স্পিচ থেরাপি; কথা শেষ করে না দেওয়া, সময় দেওয়া, কী বলছে তাতে মন দেওয়া",
+   "source_title": "Stammering: treatment",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/stammering/treatment/",
+   "doi": "",
+   "published": "2023-03-17",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের সেবা; আবার দেখার তারিখ মার্চ ২০২৬ পেরিয়ে গেছে",
+   "related_topics": [
+    "T51"
+   ],
+   "app_use_bn": "তোতলানো ও চুপ হয়ে যাওয়া শিশু",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-495",
+   "source_key": "NHS-YOUNG-CARERS",
+   "claim_bn": "১৮-র কম বয়সে কারও সেবা করলে স্কুল, বন্ধু ও খেলা বাদ পড়তে পারে; বিশ্বাসের একজন শিক্ষককে জানানো",
+   "source_title": "Help for young carers",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/social-care-and-support/support-and-benefits-for-carers/help-for-young-carers/",
+   "doi": "",
+   "published": "2024-02-26",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি নির্দেশনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের সেবা ও অধিকার",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-496",
+   "source_key": "MC-AFTER-CARE",
+   "claim_bn": "সেবা শেষ হলে শোক, ফাঁকা লাগা, স্বস্তি, অপরাধবোধ ও ক্লান্তি আসতে পারে; কারও সঙ্গে কথা; ঘুম বা খাওয়া না হলে ডাক্তার",
+   "source_title": "Life after caring",
+   "publisher": "Marie Curie",
+   "url": "https://www.mariecurie.org.uk/information/end-of-life/life-after-caring",
+   "doi": "",
+   "published": "2024-08-04",
+   "accessed": "2026-12-23",
+   "evidence_type": "প্রতিষ্ঠানের নির্দেশনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের সংস্থা",
+   "related_topics": [
+    "T46"
+   ],
+   "app_use_bn": "যে মানুষটা সেবা করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }
