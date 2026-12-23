@@ -30,6 +30,16 @@ describe('lesson player', () => {
     p.next();
     expect(p.getSnapshot()).toMatchObject({ scene: 2, status: 'playing' });
   });
+  it('plays a step chosen while a question is open, instead of waiting there paused', () => {
+    const p = make();
+    p.play();
+    run(p, lesson.scenes[0]!.duration + lesson.scenes[1]!.duration + 1.2);
+    expect(p.getSnapshot()).toMatchObject({ scene: 1, status: 'interaction' });
+    p.goTo(3);
+    expect(p.getSnapshot()).toMatchObject({ scene: 3, segment: 0, status: 'playing' });
+    run(p, lesson.scenes[3]!.segments[0]!.end - lesson.scenes[3]!.segments[0]!.start + 0.2);
+    expect(p.getSnapshot().segment).toBe(1);
+  });
   it('plays the whole lesson to its end in its stated time', () => {
     const p = make();
     let t = 0;

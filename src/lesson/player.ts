@@ -91,7 +91,8 @@ export class LessonPlayer {
 
   goTo(scene: number, segment = 0) {
     const s = Math.max(0, Math.min(this.lesson.scenes.length - 1, scene));
-    const playing = this.snap.status === 'playing';
+    // Someone answering a question is watching, not resting: a step chosen then plays, as it does while playing.
+    const playing = this.snap.status === 'playing' || this.snap.status === 'interaction';
     this.hush();
     const target = this.lesson.scenes[s]!;
     this.t = target.segments[segment]!.start;
