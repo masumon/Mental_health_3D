@@ -176,6 +176,22 @@
   "group": "home"
  },
  {
+  "id": "t41",
+  "title": "মাঝখানে আটকে পড়া মানুষ",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "home"
+ },
+ {
+  "id": "t42",
+  "title": "ঘরে অপমানিত মানুষ",
+  "line": "",
+  "area": "mental",
+  "status": "NOT STARTED",
+  "group": "home"
+ },
+ {
   "id": "t30",
   "title": "কেউ নেই, অথচ কথা শোনা যায়",
   "line": "",

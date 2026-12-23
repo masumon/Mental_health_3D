@@ -16,6 +16,8 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 So every story shows, in 3D and with few words: why it happens and how, what it feels like inside, what others see and say, what the body, the brain and the hormones do, the part of the family, the doctor and society, what neglect can lead to (never a method of self-harm), the right treatment, how people recover, when to see a doctor and when it is an emergency. All eleven points and where each is answered: [requirements](docs/requirements.md#the-owners-own-words-43).
 
+It is also for people who have no problem themselves (46): whoever watches should come away able to understand, and to notice the person beside them. Every story therefore also shows what someone near can see and say.
+
 ## The core goal
 
 *This is an agent's summary of what the owner has said. The owner has seen it and has not yet confirmed it; their word replaces it.*
@@ -41,6 +43,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 7. **Zero cost.** Only free assets, tools and hosting whose licence allows this use. No paid service, trial or store fee.
 8. **No public release** before a qualified mental health professional has reviewed the finished app **and** the owner has then said yes. The expert sees the whole finished app at the end.
 9. **Ask the owner first** for: money, new accounts, accepting terms, release keys, a public deployment. Decide the rest yourself and write down why.
+10. **For those who are well, too.** Every story also speaks to the parent, wife, husband, brother, friend or teacher who watches: what can be noticed from outside, what to say, what not to say. Nobody in a story is the villain unless they do harm.
 
 The full list, with the state of each: [docs/requirements.md](docs/requirements.md). The owner's original brief, in Bengali: [docs/brief](docs/brief/master-instruction-bn.md).
 

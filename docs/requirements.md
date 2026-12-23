@@ -14,7 +14,7 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 
 | # | Asked | Where it is answered |
 |---|---|---|
-| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T40 added for it |
+| 43.1 | Every mental health problem people have now; usable by anyone | [topics](topics/README.md), T34 to T42 added for it |
 | 43.2 | 3D like real events, few words | every story, [quality bar](quality-bar.md) |
 | 43.3 | For each problem: why, how, what is to blame, what it feels like, the surroundings, real and unreal, the pain, the mockery, behaviour, thoughts, bodily signs, right treatment | every story, checked in [the owner's points](review/five-points.md#the-owners-points) |
 | 43.4 | The part of the family, the doctor and society; addiction; that it can end in death, told safely and without any method | every story; T17 to T20; `#/help/alone` |
@@ -25,6 +25,14 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 | 43.9 | World class, something not made before | [quality bar](quality-bar.md) |
 | 43.10 | All code finished and pushed; for whatever is not, written steps to finish it | [how to finish](how-to-finish.md) |
 | 43.11 | The agents think as the product's owner and share out the work. Money, accounts, terms and public release stay with the owner | [AGENTS.md](../AGENTS.md) |
+
+## Added after it (44 to 46)
+
+| # | Asked | State | Where it is answered |
+|---|---|---|---|
+| 44 | Write code only; run nothing here. The owner runs, tests and fixes on their own PC. Fast, a clear structure, results of the research turned into code, and nothing said so far left out | done, and kept to | `npm run check`, [not-tested](not-tested.md), [architecture](architecture.md), this list |
+| 45 | Men's unspoken distress, as real stories: earning yet hurt at home by a wife, family politics, saving one and hurting another, unable to decide for himself, humiliation, short temper, "he changed after marriage"; what he can do, and how his wife, mother, father, brothers and sisters can understand him | open | T41 (branch `story/caught-between`), T42 (branch `story/men-abuse`); work, debt and fatherhood in T25 to T27 and T10 |
+| 46 | It is also for people who have no problem themselves: to understand, to notice someone near them, and to know the way out | part | rule 10 in [AGENTS.md](../AGENTS.md), checked in [the owner's points](review/five-points.md#the-owners-points) |
 
 ## Goal (42)
 
@@ -57,7 +65,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 
 | # | Wanted | State | Topics |
 |---|---|---|---|
-| 8 | Panic attack first, then all the others | part | 10 lessons done, see [topics](topics/README.md) |
+| 8 | Panic attack first, then all the others | part | the finished ones are listed, see [topics](topics/README.md) |
 | 9 | The inner experience: thoughts, hope, wanting to flee, why the brain fails then, what to do, who can help how | done for 6 | every story |
 | 10 | Bangladesh: village, city, surroundings, food, society, state services, today's life | part | all |
 | 11 | All ages from childhood on, girls and boys | part | T14 to T16, T26, T17, T29, T31 |
