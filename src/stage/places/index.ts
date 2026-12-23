@@ -1,3 +1,4 @@
+import { atur, bhor } from './atur';
 import { bhara } from './bhara';
 import { bus } from './bus';
 import { campus } from './campus';
@@ -14,4 +15,4 @@ import { raat, uthan } from './uthan';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
-export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela };
+export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela, atur, bhor };
