@@ -4,7 +4,7 @@
 // What the blackmailer shouts blows a shutter open: pay, tell nobody, wipe everything. Each right step closes one.
 // Law and reporting steps come from the official pages alone. It may be watched by teenagers.
 import { calm, inner, start } from './shared.mjs';
-import { leave, moment, sourcesOf } from './body.mjs';
+import { moment, sourcesOf } from './body.mjs';
 
 const fear = { heartRate: 112, breathRate: 24, breathDepth: 0.4, tension: 0.65 };
 const worn = { heartRate: 88, breathRate: 16, breathDepth: 0.3, tension: 0.4 };
@@ -46,7 +46,6 @@ export default {
         { text: 'হাত কাঁপে, ঘাম হয়।', ev: sourcesOf('shaking'), cue: moment('shaking', { ...teen }) },
         { text: 'আর ঠিক তখনই গুছিয়ে ভাবা কঠিন হয়। বড় সিদ্ধান্ত এখন নয়।', ev: sourcesOf('thinking-dims'), cue: moment('thinking-dims', { ...teen }) },
         { text: 'আগে একবার ধীরে শ্বাস ছাড়া। তারপর বাকি সব।', ev: sourcesOf('slow-breath'), cue: moment('slow-breath', { ...teen }) },
-        { text: 'লিনা ভয় পেয়েছে। এটা দুর্বলতা নয়, শরীরের পাহারা।', ev: ['openstax-ans'], cue: leave('chest', { ...alone, poses: { hero: 'hold' }, glow: ['hush'], mood: 0.25, pale: 0.1 }, { age: 'teen' }) },
       ],
     },
     {
@@ -56,7 +55,7 @@ export default {
         { text: 'স্কুলের সবাই দেখে ফেলবে।', ev: [], ...inner, cue: { stage: { thoughts: ['সবাই দেখবে'] } } },
         { text: 'মা জানলে কী হবে?', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['সবাই দেখবে', 'মা জানলে?'] } } },
         { text: 'সব আমার দোষ। কাউকে বলা যাবে না।', ev: [], ...inner, cue: { view: 'wide', stage: { mood: 0.5, thoughts: ['সবাই দেখবে', 'মা জানলে?', 'আমার দোষ', 'বলা যাবে না'] } } },
-        { text: 'ভয় আর লজ্জা মিলে মুখ বন্ধ করে দেয়। যে ভয় দেখায়, সে এটাই চায়।', ev: [], cue: { view: 'window', ease: 6, stage: { thoughts: ['বলা যাবে না'] } } },
+        { text: 'ভয় পাওয়া দুর্বলতা নয়। তবু ভয় আর লজ্জা মিলে মুখ বন্ধ করে দেয়। যে ভয় দেখায়, সে এটাই চায়।', ev: [], cue: { view: 'window', ease: 6, stage: { thoughts: ['বলা যাবে না'] } } },
         { text: 'দোষ লিনার নয়। ছবিটা আসল হোক বা বানানো, দোষ যে ভয় দেখায় তার।', ev: ['ceop-blackmail', 'esafety-sextortion'], cue: { view: 'face', ease: 7, stage: { thoughts: [], mood: 0.2, pale: 0.1, glow: ['hush'], poses: { hero: 'absent' } } } },
       ],
     },
@@ -66,7 +65,6 @@ export default {
       segments: [
         { text: 'টাকাটা দিলেই হয়তো থামবে।', ev: [], ...inner },
         { text: 'দিলেও থামার কোনো নিশ্চয়তা নেই। অনেক সময় আরও চায়।', ev: ['nca-sextortion'], cue: { view: 'window', stage: { glow: ['pay', 'hush'] } } },
-        { text: 'উত্তর দিলে, আরেকটা ছবি দিলে, তার হাতটাই শক্ত হয়।', ev: ['ceop-blackmail', 'unicef-sextortion'], cue: { view: 'wide', stage: { glow: ['pay', 'hush', 'erase'], mood: 0.35 } } },
         { text: 'দেশের ৪৯১ জন শিক্ষার্থীর এক গবেষণায় অনলাইন হয়রানির সঙ্গে উদ্বেগ আর বিষণ্নতার লক্ষণ বেশি মিলেছে।', ev: ['rahman-2023'], cue: { view: 'face', ease: 7, stage: { glow: ['hush'], mood: 0.25 } } },
         { text: 'তাই একা চেপে রাখাটাই বাড়তি ভার। একজন জানলে ভার ভাগ হয়।', ev: ['unicef-sextortion', 'ceop-blackmail'], cue: { view: 'chest', stage: { glow: [], poses: { hero: 'hold' } } } },
       ],

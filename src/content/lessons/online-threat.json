@@ -672,87 +672,9 @@
       }
      },
      "audio": null
-    },
-    {
-     "id": "ot-body-7",
-     "text": "লিনা ভয় পেয়েছে। এটা দুর্বলতা নয়, শরীরের পাহারা।",
-     "start": 27.4,
-     "end": 33,
-     "evidence": [
-      "openstax-ans"
-     ],
-     "cue": {
-      "view": "chest",
-      "parts": {
-       "prefrontal": "hidden",
-       "motor-sensory": "hidden",
-       "parietal": "hidden",
-       "temporal": "hidden",
-       "occipital": "hidden",
-       "white-matter": "hidden",
-       "cingulate": "hidden",
-       "insula": "hidden",
-       "corpus-callosum": "hidden",
-       "thalamus": "hidden",
-       "hippocampus": "hidden",
-       "amygdala": "hidden",
-       "hypothalamus": "hidden",
-       "pituitary": "hidden",
-       "brainstem": "hidden",
-       "cerebellum": "hidden",
-       "skin": "hidden",
-       "skull": "hidden",
-       "spine": "hidden",
-       "ribcage": "hidden",
-       "shoulder-girdle": "hidden",
-       "neck-shoulder-muscles": "hidden",
-       "heart-ventricles": "hidden",
-       "heart-atria": "hidden",
-       "coronary-arteries": "hidden",
-       "great-arteries": "hidden",
-       "pulmonary-arteries": "hidden",
-       "great-veins": "hidden",
-       "airways": "hidden",
-       "diaphragm": "hidden",
-       "adrenals": "hidden",
-       "kidneys": "hidden",
-       "stomach": "hidden",
-       "lungs": "hidden",
-       "bowel": "hidden",
-       "striatum": "hidden",
-       "arm-bones": "hidden"
-      },
-      "highlight": [],
-      "labels": [],
-      "paths": [],
-      "cut": 0,
-      "narrow": 0,
-      "physiology": {
-       "heartRate": 74,
-       "breathRate": 14,
-       "breathDepth": 0.45,
-       "tension": 0
-      },
-      "stage": {
-       "inside": 0,
-       "away": [
-        "near",
-        "by"
-       ],
-       "poses": {
-        "hero": "hold"
-       },
-       "glow": [
-        "hush"
-       ],
-       "mood": 0.25,
-       "pale": 0.1
-      }
-     },
-     "audio": null
     }
    ],
-   "duration": 33
+   "duration": 27.4
   },
   {
    "id": "ot-thoughts",
@@ -886,9 +808,9 @@
     },
     {
      "id": "ot-thoughts-4",
-     "text": "ভয় আর লজ্জা মিলে মুখ বন্ধ করে দেয়। যে ভয় দেখায়, সে এটাই চায়।",
+     "text": "ভয় পাওয়া দুর্বলতা নয়। তবু ভয় আর লজ্জা মিলে মুখ বন্ধ করে দেয়। যে ভয় দেখায়, সে এটাই চায়।",
      "start": 10.2,
-     "end": 17.2,
+     "end": 19.8,
      "evidence": [],
      "cue": {
       "view": "window",
@@ -904,8 +826,8 @@
     {
      "id": "ot-thoughts-5",
      "text": "দোষ লিনার নয়। ছবিটা আসল হোক বা বানানো, দোষ যে ভয় দেখায় তার।",
-     "start": 17.2,
-     "end": 23.9,
+     "start": 19.8,
+     "end": 26.5,
      "evidence": [
       "ceop-blackmail",
       "esafety-sextortion"
@@ -928,7 +850,7 @@
      "audio": null
     }
    ],
-   "duration": 23.9
+   "duration": 26.5
   },
   {
    "id": "ot-why",
@@ -1033,31 +955,9 @@
     },
     {
      "id": "ot-why-3",
-     "text": "উত্তর দিলে, আরেকটা ছবি দিলে, তার হাতটাই শক্ত হয়।",
-     "start": 9.1,
-     "end": 14.7,
-     "evidence": [
-      "ceop-blackmail",
-      "unicef-sextortion"
-     ],
-     "cue": {
-      "view": "wide",
-      "stage": {
-       "glow": [
-        "pay",
-        "hush",
-        "erase"
-       ],
-       "mood": 0.35
-      }
-     },
-     "audio": null
-    },
-    {
-     "id": "ot-why-4",
      "text": "দেশের ৪৯১ জন শিক্ষার্থীর এক গবেষণায় অনলাইন হয়রানির সঙ্গে উদ্বেগ আর বিষণ্নতার লক্ষণ বেশি মিলেছে।",
-     "start": 14.7,
-     "end": 24.6,
+     "start": 9.1,
+     "end": 19,
      "evidence": [
       "rahman-2023"
      ],
@@ -1074,10 +974,10 @@
      "audio": null
     },
     {
-     "id": "ot-why-5",
+     "id": "ot-why-4",
      "text": "তাই একা চেপে রাখাটাই বাড়তি ভার। একজন জানলে ভার ভাগ হয়।",
-     "start": 24.6,
-     "end": 30.8,
+     "start": 19,
+     "end": 25.2,
      "evidence": [
       "unicef-sextortion",
       "ceop-blackmail"
@@ -1177,7 +1077,7 @@
      }
     ]
    },
-   "duration": 30.8
+   "duration": 25.2
   },
   {
    "id": "ot-wind",
@@ -2493,5 +2393,5 @@
    "note": "লিনা ও শিলার গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।"
   }
  ],
- "duration": 314.5
+ "duration": 305.9
 }
