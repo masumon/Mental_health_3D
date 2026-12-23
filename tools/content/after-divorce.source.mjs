@@ -92,7 +92,7 @@ export default {
     },
     {
       id: 'tl-man', title: '"ভালো আছি"', beat: 'aftermath', lens: 'outside', setting: 'urban',
-      state: start('tong', 'wide', { away: ['beside'], poses: { hero: 'toLeft', near: 'tired', seller: 'pour' } }, { physiology: calm }),
+      state: start('tong', 'wide', { poses: { hero: 'toLeft', near: 'tired', seller: 'pour' } }, { physiology: calm }),
       segments: [
         { text: 'জাহিদ এখন ভাড়া ঘরে একা থাকে। সন্ধ্যায় চায়ের দোকানে বসে।', ev: [], cue: { ease: 5 } },
         { text: 'ভালো আছি। কাজের চাপ একটু।', ev: [], ...jahid, cue: { view: 'from', stage: { poses: { near: 'toRight', hero: 'toLeft' } } } },

@@ -5459,6 +5459,96 @@
    "limits": "২০১৯ সালে কেন্দ্রে আসা মানুষ; যারা আসতে পারেন না, তাঁদের কথা নেই"
   },
   {
+   "id": "nhs-mood-swings-empty",
+   "org": "NHS",
+   "title": "Symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/symptoms/",
+   "supports": "অল্প সময়ে মেজাজের বড় ওঠানামা, দীর্ঘদিনের ফাঁকা লাগা, দরকারের সময় সবাই ছেড়ে যাবে এই ভয় ও তার থেকে রাগ, মানুষকে হয় পুরো ভালো নয় পুরো খারাপ মনে হওয়া",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; গল্প সেই রোগের নাম বলে না, আর এমন হওয়া মানেই সেই রোগ নয়; যুক্তরাজ্যের পাঠকের জন্য"
+  },
+  {
+   "id": "nhs-mood-causes",
+   "org": "NHS",
+   "title": "Causes",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/causes/",
+   "supports": "একটা কারণ নেই, কয়েকটা জিনিস মিলে হয়: জন্মগত ঝোঁক, পরিবার, ছোটবেলার লম্বা ভয় বা কষ্ট",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; পাতার মস্তিষ্কের রাসায়নিকের কথাটা অনুমান হিসেবে লেখা, তাই গল্পে নেওয়া হয়নি; ছোটবেলার নির্যাতনের কথা পাতায় আছে, গল্পে বিস্তারিত নেই"
+  },
+  {
+   "id": "camhs-regulation",
+   "org": "Manchester University NHS Foundation Trust, CAMHS",
+   "title": "Emotional regulation",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mft.nhs.uk/camhs/advice/emotional-regulation",
+   "supports": "কারও অনুভূতি কয়েক সেকেন্ডে শূন্য থেকে একশোতে ওঠে; অনুভূতির নাম দেওয়া, ঘটনা মিলিয়ে দেখা, তাগিদটা চিনে ধীর শ্বাসে পার হতে দেওয়া, উল্টো কাজ করা, পরে ফিরে দেখা",
+   "limits": "যুক্তরাজ্যের কিশোর সেবার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "mind-managing-anger",
+   "org": "Mind",
+   "title": "Managing anger",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/managing-anger/",
+   "supports": "সাড়া দিতে একটু দেরি করা, ধীরে শ্বাস, সরে যাওয়া, ফোন বা কম্পিউটার থেকে ওঠা, সামলে নিয়ে আবার কথায় ফেরা",
+   "limits": "যুক্তরাজ্যের একটি দাতব্য সংস্থার সাধারণ পরামর্শ"
+  },
+  {
+   "id": "mind-friends-limits",
+   "org": "Mind",
+   "title": "For friends and family",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/borderline-personality-disorder-bpd/for-friends-and-family/",
+   "supports": "গরম মুহূর্তে তর্ক না করা, একটু সরে গিয়ে ফেরা, শান্ত সময়ে পরিষ্কার সীমা ঠিক করা, কী হলে শুরু হয় তা চেনা, নিজের যত্ন নেওয়া",
+   "limits": "একটি নির্দিষ্ট রোগের পাতা, নাম গল্পে নেই; পরামর্শ, পরীক্ষা করা ফল নয়"
+  },
+  {
+   "id": "burklund-2014",
+   "org": "Burklund LJ, Creswell JD, Irwin MR, Lieberman MD. Frontiers in Psychology 2014;5:221",
+   "title": "The common and distinct neural bases of affect labeling and reappraisal in healthy adults",
+   "year": "2014",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970015/",
+   "supports": "নিজের অনুভূতির নাম বললে কষ্ট কিছুটা কমেছে, অ্যামিগডালার সাড়া কমেছে, সামনের অংশ বেশি জেগেছে",
+   "limits": "মাত্র ৩৯ জন সুস্থ মানুষ, বয়স ৫৫ থেকে ৭৫, বেশির ভাগ নারী; ছবি দেখে মাপা, সত্যিকারের ঝগড়ায় নয়"
+  },
+  {
+   "id": "miller-2020-empty",
+   "org": "Miller CE, Townsend ML, Day NJS, Grenyer BFS. PLoS ONE 2020;15(7):e0233970",
+   "title": "Measuring the shadows: A systematic review of chronic emptiness …",
+   "year": "2020",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329066/",
+   "supports": "৯৯টি গবেষণা মিলিয়ে: ফাঁকা লাগা মানে নিজের থেকে ও অন্যদের থেকে বিচ্ছিন্ন বোধ; বোঝা ও মাপা কঠিন, গবেষণা কম",
+   "limits": "একটি নির্দিষ্ট রোগের মানুষদের নিয়ে; সবার বেলায় খাটে কি না জানা নেই"
+  },
+  {
+   "id": "nice-talk-team",
+   "org": "NICE, UK",
+   "title": "What treatment should I be offered?",
+   "year": "2009",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/cg78/ifp/chapter/What-treatment-should-I-be-offered-for-borderline-personality-disorder",
+   "supports": "কথা বলে চিকিৎসা, একটি দলের সঙ্গে; সাধারণত এক বছর বা বেশি সময় লাগতে পারে",
+   "limits": "একটি নির্দিষ্ট রোগের নির্দেশিকা; বাংলাদেশে এমন সেবা কোথায় আছে, আলাদা করে দেখা বাকি"
+  },
+  {
+   "id": "nhs-thyroid-over",
+   "org": "NHS",
+   "title": "Overactive thyroid (hyperthyroidism): Symptoms",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/",
+   "supports": "থাইরয়েড বেশি চললে অস্থিরতা, খিটখিটে মেজাজ, মেজাজের ওঠানামা, ঘুমের কষ্ট, বুক ধড়ফড়; রক্ত পরীক্ষায় বোঝা যায়",
+   "limits": "অনেকের এসব লক্ষণ থাইরয়েড ছাড়াও হয়"
+  },
+  {
    "id": "healthdirect-divorce",
    "org": "Healthdirect Australia",
    "title": "Coping with divorce or breakup",

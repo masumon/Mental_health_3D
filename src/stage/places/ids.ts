@@ -80,6 +80,7 @@ export const PLACE_IDS = [
   'biye',
   'janala',
   'matirghor',
+  'jhor',
   'adha',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];

@@ -262,6 +262,12 @@
       "still": "lt-marks-3",
       "evidence": ["rcpsych-slow-learning", "evelina-speech"]
     },
+    "storm-inside": {
+      "sees": ["ছোট কথায় ফেটে পড়ে, পরে চুপ", "আজ সবচেয়ে আপন, কাল সবচেয়ে খারাপ"],
+      "taken": "নাটক নয়, মাথা গরমও নয়",
+      "still": "ji-burst-3",
+      "evidence": ["nhs-mood-swings-empty", "camhs-regulation"]
+    },
     "after-divorce": {
       "sees": ["কলপাড়ে বা দাওয়াতে আর আসে না", "\"ভালো আছি\" বলে, একা বসে থাকে"],
       "taken": "অহংকার নয়, লোকের প্রশ্নের ভয়",

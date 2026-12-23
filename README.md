@@ -79,6 +79,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Fear in front of people: Nusrat, the class and the eyes, 10 scenes | `#/lesson/all-eyes` | written, not run yet, REVIEW REQUIRED |
 | Threatened with a picture online: the cold wind in Lina's window, 10 scenes | `#/lesson/online-threat` | written, not run yet, REVIEW REQUIRED |
 | Slow to learn, late to talk: Roton counts seeds and gets stuck at three, 10 scenes | `#/lesson/slow-learning` | written, not run yet, REVIEW REQUIRED |
+| Feelings that arrive at full strength, then emptiness: the nor'wester in Sabbir's yard, 10 scenes | `#/lesson/storm-inside` | written, not run yet, REVIEW REQUIRED |
 | After divorce or separation: Mousumi's room with half its things gone, 11 scenes | `#/lesson/after-divorce` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |

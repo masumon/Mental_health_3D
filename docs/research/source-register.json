@@ -4649,6 +4649,186 @@
    "last_verified": "2026-12-23"
   },
   {
+   "id": "BD-450",
+   "source_key": "NHS_MOOD_EMPTY",
+   "claim_bn": "অল্প সময়ে মেজাজের বড় ওঠানামা, ফাঁকা লাগা, ছেড়ে যাওয়ার ভয়, মানুষকে পুরো ভালো বা পুরো খারাপ মনে হওয়া একসঙ্গে থাকতে পারে।",
+   "source_title": "Symptoms",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/symptoms/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "একটি রোগের পাতা; গল্পে রোগের নাম নেই",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "ঝড় ও ফাঁকার ছবি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-451",
+   "source_key": "NHS_MOOD_CAUSES",
+   "claim_bn": "একটা কারণ নেই, কয়েকটা জিনিস মিলে হয়।",
+   "source_title": "Causes",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/causes/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি রোগের পাতা; মস্তিষ্কের রাসায়নিকের অনুমান নেওয়া হয়নি",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "কেন হয়, এক লাইনে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-452",
+   "source_key": "CAMHS_REGULATION",
+   "claim_bn": "কারও অনুভূতি কয়েক সেকেন্ডে শূন্য থেকে একশোতে ওঠে; নাম দেওয়া ও তাগিদ পার হতে দেওয়া শেখা যায়।",
+   "source_title": "Emotional regulation",
+   "publisher": "Manchester University NHS Foundation Trust, CAMHS",
+   "url": "https://mft.nhs.uk/camhs/advice/emotional-regulation",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "কিশোর সেবার পরামর্শ",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "শরীরের দৃশ্য ও তিনটা কাজ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-453",
+   "source_key": "MIND_MANAGING_ANGER",
+   "claim_bn": "সাড়া দিতে একটু দেরি, সরে যাওয়া, ধীর শ্বাস, পরে কথায় ফেরা।",
+   "source_title": "Managing anger",
+   "publisher": "Mind",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/managing-anger/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "তিনটা কাজ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-454",
+   "source_key": "MIND_FRIENDS_LIMITS",
+   "claim_bn": "গরম মুহূর্তে তর্ক নয়; সরে গিয়ে ফেরা, শান্ত সময়ে সীমা, নিজের যত্ন।",
+   "source_title": "For friends and family",
+   "publisher": "Mind",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/borderline-personality-disorder-bpd/for-friends-and-family/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি রোগের পাতা; পরীক্ষা করা ফল নয়",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "রুমার কাজ ও সীমা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-455",
+   "source_key": "BURKLUND2014",
+   "claim_bn": "নিজের অনুভূতির নাম বললে কষ্ট কিছুটা কমেছে।",
+   "source_title": "The common and distinct neural bases of affect labeling and reappraisal in healthy adults",
+   "publisher": "Frontiers in Psychology (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970015/",
+   "doi": "",
+   "published": "2014",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "৩৯ জন সুস্থ বয়স্ক মানুষ, ছবি দেখে মাপা",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "\"আমি ভয় পেয়েছি\" বলার কারণ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-456",
+   "source_key": "MILLER2020",
+   "claim_bn": "ফাঁকা লাগা মানে নিজের ও অন্যদের থেকে বিচ্ছিন্ন বোধ; মাপা কঠিন, গবেষণা কম।",
+   "source_title": "Measuring the shadows: A systematic review of chronic emptiness",
+   "publisher": "PLoS ONE (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329066/",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি রোগের মানুষদের নিয়ে",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "ফাঁকা কাচের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-457",
+   "source_key": "NICE_TALK_TEAM",
+   "claim_bn": "কথা বলে চিকিৎসা, একটি দলের সঙ্গে, এক বছর বা বেশি লাগতে পারে।",
+   "source_title": "What treatment should I be offered?",
+   "publisher": "NICE",
+   "url": "https://www.nice.org.uk/guidance/cg78/ifp/chapter/What-treatment-should-I-be-offered-for-borderline-personality-disorder",
+   "doi": "",
+   "published": "2009",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "বাংলাদেশে কোথায় আছে দেখা বাকি",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "চিকিৎসার লাইন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-458",
+   "source_key": "NHS_THYROID_OVER",
+   "claim_bn": "থাইরয়েড বেশি চললে মেজাজ ওঠানামা ও বুক ধড়ফড় হতে পারে; রক্ত পরীক্ষায় বোঝা যায়।",
+   "source_title": "Overactive thyroid: Symptoms",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "নির্দেশিকা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "লক্ষণ অন্য কারণেও হয়",
+   "related_topics": [
+    "T48"
+   ],
+   "app_use_bn": "আগে শরীর দেখা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
    "id": "BD-460",
    "source_key": "HEALTHDIRECT_DIVORCE",
    "claim_bn": "সংসার ভাঙলে শরীর ও মনে জোরালো সাড়া স্বাভাবিক; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার।",

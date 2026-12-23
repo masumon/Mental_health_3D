@@ -1194,9 +1194,6 @@
     "cut": 0,
     "stage": {
      "place": "tong",
-     "away": [
-      "beside"
-     ],
      "poses": {
       "hero": "toLeft",
       "near": "tired",

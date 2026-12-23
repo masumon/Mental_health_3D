@@ -80,5 +80,6 @@ export const SOUND: Record<PlaceId, Nature | null> = {
   biye: 'night',
   janala: 'night',
   matirghor: 'morning',
+  jhor: 'morning',
   adha: 'morning',
 };

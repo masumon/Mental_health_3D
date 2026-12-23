@@ -56,6 +56,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `all-eyes` | yes, by `feels` | yes, a long breath in which the eyes grow small | yes, nerves, hands, throat and brain | yes | now yes, family yes, when yes, where yes |
 | `online-threat` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `slow-learning` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
+| `storm-inside` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 | `after-divorce` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
