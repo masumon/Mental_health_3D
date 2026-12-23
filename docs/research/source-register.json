@@ -2526,6 +2526,549 @@
    "app_use_bn": "পাশের মানুষ",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-22"
+  },
+  {
+   "id": "BD-201",
+   "source_key": "ICD11",
+   "claim_bn": "WHO-র ICD-11-এর মানসিক রোগের ক্লিনিক্যাল বই ২০২৪-এর মার্চে বেরিয়েছে; কোন সমস্যাকে আলাদা ধরা হয়, তার সবচেয়ে নতুন আন্তর্জাতিক তালিকা এটি।",
+   "source_title": "Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders",
+   "publisher": "WHO",
+   "url": "https://www.who.int/southeastasia/publications/i/item/9789240077263",
+   "doi": "",
+   "published": "2024-03-08",
+   "accessed": "2026-12-23",
+   "evidence_type": "আন্তর্জাতিক শ্রেণিবিভাগ",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "শ্রেণিবিভাগ, বাংলাদেশে কতজনের আছে তা বলে না",
+   "related_topics": [
+    "T00"
+   ],
+   "app_use_bn": "বিষয়ের তালিকা মেলানো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-202",
+   "source_key": "ICD11G",
+   "claim_bn": "ICD-11-এ মানসিক সমস্যার ২১টা দল আছে; নতুন এসেছে বাইপোলার ২, দীর্ঘ শোক, জটিল PTSD, গেমিং, শরীরের গড়ন নিয়ে অতিরিক্ত কষ্ট ইত্যাদি।",
+   "source_title": "Innovations and changes in the ICD-11 classification",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6313247/",
+   "doi": "",
+   "published": "2019",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "বর্ণনামূলক পর্যালোচনা",
+   "related_topics": [
+    "T00"
+   ],
+   "app_use_bn": "বিষয়ের তালিকা মেলানো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-203",
+   "source_key": "NMHS2",
+   "claim_bn": "জাতীয় জরিপে প্রাপ্তবয়স্কদের ২.১%-এর শরীরের কষ্ট-কেন্দ্রিক সমস্যা, ০.৫%-এর বাইপোলার ও কাছাকাছি সমস্যা; ৭-১৭ বছরের ০.৬%-এর নির্দিষ্ট জিনিসের তীব্র ভয়।",
+   "source_title": "National Mental Health Survey of Bangladesh 2018-19, report",
+   "publisher": "NIMH, Bangladesh",
+   "url": "https://nimh.gov.bd/english/wp-content/uploads/2021/11/Mental-Health-Survey-Report.pdf",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "জাতীয় জরিপ",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "২০১৮-১৯-এর তথ্য; প্রাপ্তবয়স্কদের ফোবিয়ার আলাদা হার পাওয়া যায়নি",
+   "related_topics": [
+    "T34",
+    "T35",
+    "T36"
+   ],
+   "app_use_bn": "কত মানুষের হয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-204",
+   "source_key": "NHSBP",
+   "claim_bn": "বাইপোলারে মন কিছুদিন বা কয়েক সপ্তাহ খুব উঁচু, আবার খুব নিচু থাকে, মাঝে স্বাভাবিক সময়ও থাকে; উঁচু সময়ে শক্তি বেশি, চিন্তা দৌড়ায়, না ভেবে খরচ, ঘুমের দরকার কম লাগে।",
+   "source_title": "Bipolar disorder: overview and symptoms",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/bipolar-disorder/overview/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "কী হয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-205",
+   "source_key": "NHSBPL",
+   "claim_bn": "বাইপোলার পুরো মুছে যায় না, তবে ওষুধ ও কথা বলার চিকিৎসায় সামলানো যায়; নিয়মিত রুটিন, ভালো ঘুম, রাতজাগা কাজ এড়ানো সাহায্য করে; ভালো লাগলেও ডাক্তার না বললে ওষুধ বন্ধ নয়।",
+   "source_title": "Living with bipolar disorder",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/bipolar-disorder/living-with/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "কী সাহায্য করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-206",
+   "source_key": "RCPBP",
+   "claim_bn": "বাইপোলার সাধারণত ১৫ থেকে ২৫ বছরে শুরু হয়, ৫০-এর পরে কম; প্রথমবার উঁচু সময়টা মানুষ নিজে টের না-ও পেতে পারে, অন্যরা পায়।",
+   "source_title": "Bipolar disorder",
+   "publisher": "Royal College of Psychiatrists",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/bipolar-disorder",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা; বাংলা অনুবাদও আছে",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "কার হয়, কে আগে টের পায়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-207",
+   "source_key": "MINDBP",
+   "claim_bn": "ভালো থাকার সময়েই আগে থেকে পরিকল্পনা করা, আগাম লক্ষণ চেনা, \"তুমি কী করেছিলে\" না বলে \"কী হয়েছিল\" বলা, আর সব মন বদলকে রোগ না ভাবা পরিবারের কাজে লাগে।",
+   "source_title": "Bipolar disorder: for friends and family",
+   "publisher": "Mind (UK)",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/bipolar-disorder/for-friends-family/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "দাতব্য সংস্থার তথ্যপাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "পরিবারের ভূমিকা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-208",
+   "source_key": "BPNEURO",
+   "claim_bn": "মস্তিষ্কের ছবির গবেষণায় বাইপোলারে সামলানোর অংশের (প্রিফ্রন্টাল) কাজ কম আর অনুভূতির অংশের (অ্যামিগডালা, পুরস্কারের জাল) কাজ বেশি দেখা গেছে।",
+   "source_title": "A critical appraisal of neuroimaging studies of bipolar disorder",
+   "publisher": "American Journal of Psychiatry (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119497/",
+   "doi": "",
+   "published": "2014",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "ছোট নমুনা; দলের গড়, একজনের রোগ ধরার উপায় নয়; কারণ প্রমাণ করে না",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "মস্তিষ্কের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-209",
+   "source_key": "DSMANIA",
+   "claim_bn": "দেশের মনোরোগ চিকিৎসক বলেছেন, ম্যানিয়ার সময় তর্ক ও কড়া আচরণ না করে খেয়াল রাখা, নিয়মিত খাওয়া ও ঘুমে সাহায্য করা দরকার; ওষুধ শুধু চিকিৎসকের পরামর্শে।",
+   "source_title": "বাইপোলার ডিজঅর্ডার কী, চিকিৎসায় করণীয়",
+   "publisher": "The Daily Star বাংলা",
+   "url": "https://bangla.thedailystar.net/life-living/news-507531",
+   "doi": "",
+   "published": "2023-08-21",
+   "accessed": "2026-12-23",
+   "evidence_type": "চিকিৎসকের মত, সংবাদপত্র",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একজন চিকিৎসকের মত",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "দেশি ভাষা ও পরিবারের ভূমিকা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-210",
+   "source_key": "NHSMUS",
+   "claim_bn": "ডাক্তারের কাছে আসা প্রায় চারজনে একজনের শরীরের কষ্টের কারণ পরীক্ষায় ধরা পড়ে না। কষ্টটা সত্যি, বানানো নয়, \"সবই মনে\" নয়; অনেকের সময়ের সঙ্গে কমে।",
+   "source_title": "Medically unexplained symptoms",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/medically-unexplained-symptoms/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা; হারটা যুক্তরাজ্যের",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "মূল কথা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-211",
+   "source_key": "RCPMUS",
+   "claim_bn": "স্নায়ু শরীর ও মস্তিষ্কের মাঝে দুই দিকেই সংকেত নেয়; চাপ, মন খারাপ, রোগের ভয়, বারবার আশ্বাস ও অপ্রয়োজনীয় পরীক্ষা কষ্ট বাড়াতে পারে; ধীরে চলাফেরা, ঘুম ও কথা বলার চিকিৎসা সাহায্য করে।",
+   "source_title": "Medically unexplained symptoms",
+   "publisher": "Royal College of Psychiatrists",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/medically-unexplained-symptoms",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "কেন হয়, কী বাড়ায়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-212",
+   "source_key": "LANCETPPS",
+   "claim_bn": "টিকে থাকা শরীরের কষ্টে মস্তিষ্ক শরীরের সংকেতের সঙ্গে নিজের আগাম ধারণা মেলায়; আগে সত্যি রোগ খুঁজে চিকিৎসা, তারপর কষ্টকে বিশ্বাস করা ও বোঝানো; CBT-তে ছোট থেকে মাঝারি উপকার।",
+   "source_title": "Persistent physical symptoms: definition, genesis, and management",
+   "publisher": "The Lancet",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/213570/1/PIIS0140673624006238.pdf",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "পর্যালোচনা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "কারণের মডেল, সবার বেলায় এক নয়",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "মস্তিষ্কের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-213",
+   "source_key": "NHSHA",
+   "claim_bn": "রোগের ভয়ে মানুষ বারবার শরীর দেখে, আশ্বাস চায়, ইন্টারনেটে খোঁজে; ডায়েরি রেখে ধীরে কমানো আর হাঁটা বা কাউকে ফোন করা সাহায্য করে; জীবন আটকে গেলে ডাক্তার।",
+   "source_title": "Health anxiety",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/health-anxiety/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "রোগের ভয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-214",
+   "source_key": "CNTWHA",
+   "claim_bn": "শরীরের এক জায়গায় মন দিলে সেখানকার অনুভূতি বেশি টের পাওয়া যায়; বারবার টিপলে ব্যথা হয়; আশ্বাসে স্বস্তি অল্পক্ষণ থাকে।",
+   "source_title": "Health anxiety: self-help guide",
+   "publisher": "Cumbria, Northumberland, Tyne and Wear NHS",
+   "url": "https://selfhelp.cntw.nhs.uk/self-help-guides/health-anxiety/print/659",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "চক্রটা বোঝানো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-215",
+   "source_key": "NHSINDI",
+   "claim_bn": "বদহজমে বুক জ্বালা, পেট ভরা বা ফাঁপা, বমি ভাব হয়; ওজন কমা, গিলতে কষ্ট, বারবার বমি, রক্তশূন্যতা, পেটে চাকা, বমি বা পায়খানায় রক্ত থাকলে দেরি না করে ডাক্তার।",
+   "source_title": "Indigestion",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/indigestion/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "কখন আগে শরীরের ডাক্তার",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-216",
+   "source_key": "NIMHSOM",
+   "claim_bn": "ঢাকার NIMH-এর বহির্বিভাগে শরীরের কষ্ট নিয়ে আসা রোগীদের ৪০.৭% আগে চিকিৎসক নন এমন কারও কাছে গিয়েছিলেন।",
+   "source_title": "Somatic symptoms among psychiatric outpatients (71928)",
+   "publisher": "Bangladesh Journal of Psychiatry",
+   "url": "https://banglajol.info/index.php/bjpsy/article/view/71928",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "এক হাসপাতালের রোগী, সারা দেশের ছবি নয়",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "দেশের বাস্তবতা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-217",
+   "source_key": "SSD12BD",
+   "claim_bn": "বাংলাদেশে শরীরের কষ্ট মাপার প্রশ্নমালার যাচাইয়ে ব্যথার কথাই সবচেয়ে বেশি এসেছে; শিশু-কিশোরদের পেটব্যথা বেশি দেখা যায় বলে উল্লেখ আছে।",
+   "source_title": "Bangla validation of the SSD-12",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11760037/",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "২০০ জনের নমুনা",
+   "related_topics": [
+    "T35"
+   ],
+   "app_use_bn": "কোন কষ্ট বেশি, শিশুদের বেলায়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-218",
+   "source_key": "NHSPHO",
+   "claim_bn": "ফোবিয়া হলো কোনো জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবন আটকে দেয়; মানুষ সেটা এড়াতে জীবন সাজিয়ে নেয়।",
+   "source_title": "Phobias: overview",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/mental-health/conditions/phobias/overview/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "কী হয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-219",
+   "source_key": "WALPHO",
+   "claim_bn": "ভয় পরিবারে দেখে শেখা, পুরোনো খারাপ অভিজ্ঞতা বা বংশের ধাত থেকে আসতে পারে; এড়ালে ভয় বাড়ে; অল্প অল্প করে সামনে যাওয়া ও CBT খুব কাজের; বেশির ভাগ ফোবিয়ার চিকিৎসা আছে।",
+   "source_title": "Phobias",
+   "publisher": "NHS 111 Wales",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/p/article/phobias/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "শক্ত",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "কেন হয়, কী সাহায্য করে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-220",
+   "source_key": "MINDPHO",
+   "claim_bn": "ভয়টাকে গুরুত্ব দেওয়া, নিজের গতিতে এগোতে দেওয়া, জোর না করা, চমকে না দেওয়া পাশের মানুষের কাজ।",
+   "source_title": "Phobias: for friends and family",
+   "publisher": "Mind (UK)",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/phobias/for-friends-family/",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "দাতব্য সংস্থার তথ্যপাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "পাশের মানুষ",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-221",
+   "source_key": "FIFEPHO",
+   "claim_bn": "শিশুর ভয় সত্যি; বড়দের ভয় দেখেও শিশু শেখে; ছোট ছোট ধাপে, প্রশংসা করে এগোনো সাহায্য করে।",
+   "source_title": "Phobias (children)",
+   "publisher": "NHS Fife",
+   "url": "https://www.nhsfife.org/services/all-services/child-and-adolescent-mental-health-service-camhs/a-to-z/phobias",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "ক্লিনিক্যাল তথ্যপাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশে সেবার পথ আলাদা",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "শিশুদের ভয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-222",
+   "source_key": "BIIPHO",
+   "claim_bn": "রক্ত, সুচ বা আঘাতের ভয়ে অনেকের রক্তচাপ পড়ে মাথা ঘুরে যায়; হাত-পা-পেট শক্ত করে ১৫-২০ সেকেন্ড ধরা আর ছাড়া, কয়েকবার, একটা শেখানো কৌশল।",
+   "source_title": "Blood-injection-injury phobia: applied tension",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4346072/",
+   "doi": "",
+   "published": "2015",
+   "accessed": "2026-12-23",
+   "evidence_type": "একজনের কেস রিপোর্ট ও পর্যালোচনা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একজন রোগী; কৌশলটা প্রশিক্ষিত মানুষের কাছে শেখার",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "সুচের ভয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-223",
+   "source_key": "HAUNER",
+   "claim_bn": "মাকড়সার তীব্র ভয়ের ১২ জনে, ধাপে ধাপে সামনে যাওয়ার প্রায় দুই ঘণ্টার চিকিৎসার পর অ্যামিগডালাসহ ভয়ের অংশের সাড়া কমেছে; ছয় মাস পরেও কম ছিল।",
+   "source_title": "Exposure therapy triggers lasting reorganization of neural fear processing",
+   "publisher": "PNAS (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3384187/",
+   "doi": "",
+   "published": "2012",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "মাত্র ১২ জন; চিকিৎসকের সঙ্গে করা",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "মস্তিষ্কের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-224",
+   "source_key": "DSLIFT",
+   "claim_bn": "দেশের মনোরোগ চিকিৎসক লিফটের ভয়ে ধাপে ধাপে লিফটে থাকার সময় বাড়ানো ও CBT-র কথা বলেছেন; ওষুধের ভূমিকা অল্প।",
+   "source_title": "লিফটে উঠতে ভয়? কাটাবেন যেভাবে",
+   "publisher": "The Daily Star বাংলা",
+   "url": "https://bangla.thedailystar.net/life-living/wellness/news-702896",
+   "doi": "",
+   "published": "2025-09-30",
+   "accessed": "2026-12-23",
+   "evidence_type": "চিকিৎসকের মত, সংবাদপত্র",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একজন চিকিৎসকের মত",
+   "related_topics": [
+    "T36"
+   ],
+   "app_use_bn": "দেশি প্রেক্ষাপট",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-225",
+   "source_key": "EPIBD",
+   "claim_bn": "২০১৭-র ঘরে ঘরে জরিপে প্রতি হাজারে প্রায় ৮.৪ জনের মৃগী পাওয়া যায়; সক্রিয় মৃগীর ৯৫.৩% চিকিৎসার বাইরে।",
+   "source_title": "Prevalence of epilepsy in Bangladesh: a household survey",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7733657/",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "ঘরে ঘরে জরিপ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "৮৬ জন রোগীর হিসাব; EEG করা হয়নি",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "মৃগী আর \"ভর করা\" আলাদা করা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-226",
+   "source_key": "BODYSH",
+   "claim_bn": "২০২২-এ প্রায় ১,০১৪ তরুণীর অনলাইন জরিপে ৬৯.৯% শরীর নিয়ে কটু কথা শুনেছেন; ওজন ও গায়ের রং নিয়ে সবচেয়ে বেশি, আর বলেছেন বেশি আত্মীয়রাই।",
+   "source_title": "70 per cent girls face body shaming and other harassment",
+   "publisher": "Prothom Alo English (আঁচল ফাউন্ডেশনের জরিপ)",
+   "url": "https://en.prothomalo.com/bangladesh/70-per-cent-girls-face-body-shaming-and-other-harassment",
+   "doi": "",
+   "published": "2022-03-06",
+   "accessed": "2026-12-23",
+   "evidence_type": "অনলাইন জরিপ, সংবাদপত্র",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "নিজে থেকে যোগ দেওয়া মানুষ; সারা দেশের ছবি নয়",
+   "related_topics": [
+    "T40"
+   ],
+   "app_use_bn": "মানুষের উপহাস",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-227",
+   "source_key": "NIMHPATH",
+   "claim_bn": "NIMH-এর ৪০ জনের মাত্র ২৭.৫% প্রথমেই মানসিক সেবায় গেছেন; মাঝামাঝি দেরি এক বছর।",
+   "source_title": "Pathways to psychiatric care in Bangladesh",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6052552/",
+   "doi": "",
+   "published": "2016",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "মাত্র ৪০ জন, এক হাসপাতাল",
+   "related_topics": [
+    "T00",
+    "T34"
+   ],
+   "app_use_bn": "দেরির ছবি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }
