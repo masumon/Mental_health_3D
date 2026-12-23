@@ -18,7 +18,7 @@ Then tell the coding agent:
 
 > Read AGENTS.md and docs/not-tested.md. Then open test-results/check.txt and fix what it shows, one cause at a time, with the smallest change. Do not skip or weaken a test. Run `npm run check -- quick` after each fix. When it is clean, go through "Not looked at" with me and update docs/not-tested.md.
 
-**Pictures that are missing now**: 2149 of them (`adhd` all 50, `after-flood` all 50, `after-trauma` all 58, `all-eyes` all 56, `anger` all 55, `attraction` all 64, `autism` all 46, `bipolar` all 53, `body-pain` all 49, `breakup` all 55, `caught-between` all 58, `child-away` all 62, `child-bride` all 60, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `epilepsy` all 52, `exam-bullying` all 56, `first-year` all 53, `food-and-body` all 53, `gambling` all 55, `grief` all 60, `hurt-at-home` all 55, `jinn-or-fit` all 45, `low-mood` 42, `marriage-health` all 64, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `online-threat` all 56, `panic-inside` 3, `phobia` all 58, `postpartum` all 56, `pregnancy` all 59, `shame-cycle` all 62, `sleep-paralysis` 1, `slow-learning` all 55, `tension` 2, `unreality` 1, `voices` all 67). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
+**Pictures that are missing now**: 2573 of them (`adhd` all 50, `after-divorce` all 53, `after-flood` all 50, `after-trauma` all 58, `all-eyes` all 56, `anger` all 55, `attraction` all 64, `autism` all 46, `bipolar` all 53, `body-pain` all 49, `breakup` all 55, `caught-between` all 58, `child-away` all 62, `child-bride` all 60, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `epilepsy` all 52, `exam-bullying` all 56, `first-minutes` all 56, `first-visit` all 49, `first-year` all 53, `food-and-body` all 53, `gambling` all 55, `grief` all 60, `hurt-at-home` all 55, `jinn-or-fit` all 45, `low-mood` 42, `marriage-health` all 64, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `online-threat` all 56, `panic-inside` 3, `phobia` all 58, `postpartum` all 56, `practice` all 42, `pregnancy` all 59, `recovery` all 38, `shame-cycle` all 62, `sleep-paralysis` 1, `slow-learning` all 55, `storm-inside` all 50, `tension` 2, `therapies` all 49, `unreality` 1, `voices` all 67, `when-to-go` all 43, `who-helps` all 44). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
 
 ## What was checked, and when
 
@@ -43,7 +43,7 @@ Then tell the coding agent:
 
 ## Not looked at
 
-- [ ] All forty-six lessons played from start to end by a person, at the calm pace, with sound
+- [ ] All fifty-five lessons played from start to end by a person, at the calm pace, with sound
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
@@ -85,6 +85,10 @@ Then tell the coding agent:
 | 2026-12-23 | `pregnancy` | read only, not run | its browser suite `pregnancy`, sound, a phone; its still pictures. Look at: her hand on the belly, the quilts, the light in the belly, the bowl and its drops, the van at the door, all six things within reach of a finger on a phone; the danger signs by an obstetrician |
 | 2026-12-23 | `postpartum` | read only, not run | its browser suite `postpartum`, sound, a phone; see "Look here first: postpartum"; its still pictures; the urgent and medicine lines by a psychiatrist |
 | 2026-12-23 | `child-fear` | read only, not run | its browser suite `child-fear`, sound, a phone; its 50 still pictures. Look at: Tuni's proportions and her clothes at the neck, her feet hanging from the bed, the shirt's shadow, father's torch beam, the bird and the guard at phone size; the shadow scene by a child psychologist |
+| 2026-12-23 | `first-visit` | read only, not run | its browser suite `first-visit`, sound, a phone; its 49 still pictures; the privacy lines by a lawyer; the hospital hours and ticket by phone |
+| 2026-12-23 | `first-minutes` | read only, not run | its browser suite `first-minutes`, sound, a phone; its 56 still pictures; the fit, faint and drink scenes by a first-aid trainer; the scene about not wanting to live by a psychiatrist |
+| 2026-12-23 | `when-to-go` | read only, not run | its browser suite `when-to-go`, sound, a phone; its 43 still pictures; the new mother and the old person by a psychiatrist and a physician; the line on early death by the reviewer |
+| 2026-12-23 | `therapies` | read only, not run | its browser suite `therapies`, sound, a phone; its 49 still pictures; a psychologist for the talking treatments, a psychiatrist for the two scenes on medicine |
 | 2026-12-23 | `old-age` | read only, not run | its browser suite `old-age`, sound, a phone; its still pictures; the yard now and fifty years ago, the five windows that shut and open |
 | 2026-12-23 | `coming-back` | read only, not run | its browser suite `coming-back`, sound, a phone; its still pictures; the bus stand and its touch targets |
 | 2026-12-23 | `first-year` (Tania's first year) | read only, not run | types, unit tests, build, its browser suite `first-year`, sound, a phone; its still pictures. Look at: the five names on the jars from the `touch` view, the shadow on the night wall beside the partition, the hands on the pots, Arif's two places (at the door and at the stove) never both showing. The line between the strain of a new home and abuse by a specialist |
@@ -93,6 +97,9 @@ Then tell the coding agent:
 | 2026-12-23 | `bipolar` | read only, not run | types, unit tests, build, its browser suite `bipolar`, sound, a phone; its 53 still pictures (`npm run stills -- --missing`). Look at: the regulator's six numbers and its pointer (0 to 5 must match the line), the papers around the fan and on the floor, whether they pass through the lamp or a face, the fan at nought really stopped, all five touch spots inside `steady` on a tall phone, and that the mess in `panic-inside` and `ocd` looks as before |
 | 2026-12-23 | `exam-bullying` (Arko, Himel; new places `porar` and `maath`) | read only, not run | types, tests and build; its browser suite `exam-bullying`, sound, a phone; its 56 still pictures; look at the page growing behind the table, the four doors in it, father's plate on the bed, the boys seated on the ring round the tree, the phone's red light, the paper scraps round him, the kite and the flag; the lines on thoughts of not living by a specialist |
 | 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
+| 2026-12-23 | `practice` | read only, not run | its browser suite `practice`, sound, a phone; its 42 still pictures; a psychologist or physiotherapist for the breathing and muscle scenes |
+| 2026-12-23 | `who-helps` | read only, not run | its browser suite `who-helps`, sound, a phone; its 44 still pictures; a psychiatrist and an imam for the scenes on faith and on harmful cures |
+| 2026-12-23 | `recovery` | read only, not run | its browser suite `recovery`, sound, a phone; its 38 still pictures; a psychiatrist for relapse, a lawyer for the scene on rights |
 | 2026-12-23 | `caught-between` | read only, not run | its browser suite `caught-between`, sound, a phone; its still pictures. Look at: the new yard `dori`, the shirt between the two cloths and how the rope tightens, the heads of the standing people against the cloths, all five things within reach of a finger on a phone; the anger lines and the two-week line by a psychiatrist |
 | 2026-12-23 | `anger` | read only, not run | its browser suite `anger`, sound, a phone; its still pictures. Look at: the lid when it lifts, the child's face in `an-home`, the lock and the tiffin box; the lines on harassment and unpaid wages by someone who knows labour law |
 | 2026-12-23 | `body-pain` | read only, not run | types, unit tests, build, its browser suite `body-pain`, sound, a phone; its 49 still pictures (`npm run stills -- --missing`). Look at: the radio and its rings by Karim, the thick file on the floor and in his lap (it must not cut through his hands or knees), that the worry threads are off in this story and still there in `tension`, that the radio in `campus` looks as before, and all five touch spots inside `turn` on a tall phone |
@@ -107,6 +114,7 @@ Then tell the coding agent:
 | 2026-12-23 | `grief` | read only, not run | its browser suite `grief`, sound, a phonex |
 | 2026-12-23 | `food-and-body` (Zara; new place `thala`, the meal of `khabar` from a girl's seat) | read only, not run | types, tests and build; its browser suite `food-and-body`, sound, a phone; its still pictures; look at the pebbles: do they come from the mouth of the one who speaks, lie on the plate and not in it, and read as stones and not as food; whether the four can be touched on an upright phone (`touch`); whether `hers` looks down past her own head; whether the aunt and the cousin are never there together; whether the ludo board touches the glass beside it; that no picture makes a body the subject; the medical lines by a clinician who treats eating disorders |
 | 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
+| 2026-12-23 | the page `#/practice`, `#/topics/care`, links from the help and calm pages, four addresses | read only, not run | types, build, `npm test`, suites `quiet` and `access` (both now open them), a phone; the hospital times by phone |
 | 2026-12-23 | `quiet-child` (Toya (seven), Samir (eight); new places `bencho`, `golpoghor`; new helper `birds.ts`; no new pose) | read only, not run | types, unit tests, build; its browser suite `quiet-child`, sound, a phone; its still pictures (`npm run stills -- --missing`). Look at: the paper birds (round the room at home, tight at the collar in class, each of Samir's three ways: again, long, block), the birds that come down one by one on touch, Toya in the doorway and at the bench never in one picture, the one bird on Samir's side at the end |
 
 ## Look here first: the screens
@@ -127,6 +135,21 @@ Nobody has seen these drawn. The contrast in the tables has been chosen, not mea
 | Splash, icon, one-colour icon, bars | Android 8, 12 and newer | `android/app/src/main/res` |
 | The phone hums with the breath | `#/calm` on a phone, after switching it on | `buzz` in `src/ui/CalmPage.tsx`, `VIBRATE` in the manifest |
 
+## Look here first: help and recovery
+
+| Look at | Where | If it is wrong |
+|---|---|---|
+| The water climbs over the steps and falls, no gap at the edge, the lamps stand on the steps | `pc-onset`, `rc-onset`, `th-ladder` | `LOW`, `HIGH`, `tread` in `src/stage/places/pukur.ts` |
+| Nobody stands or sits in the water | every scene at `pukur` | the spots in `pukur.ts` |
+| Four threads: in one ball, then four neat coils, lying on the table | `fv-room`, `th-onset`, `th-cbt`, `th-close` | `coil`, `tangled` in `src/stage/places/kotha.ts` |
+| Two people on the counsellor's chairs, knees not through the table, both faces seen | `fv-room`, `fv-asked` | chairs and spots in `kotha.ts` |
+| The child on the mat, toys at the right size | `fv-child`, `th-child`, `rc-child` | `khela` in `kotha.ts` |
+| Hands close and open; shoulders rise and fall | `pc-muscle` | `src/stage/poses.ts` |
+| Lying on one side looks like rest, not like death | `fm-drunk`, `fm-fit` | the pose, and the light of the scene |
+| The seated circle: nobody inside another | `th-family`, `wh-close` | casting and spots |
+| The flower closes for 5 seconds and opens for 10 | `#/practice/muscle` | `Squeeze` in `src/ui/PracticePage.tsx` |
+| The first door on `#/practice` is not red | `#/practice` | `.doors.soft` in `src/ui/styles.css` |
+
 ## Look here first: `postpartum`
 
 New code that nobody has seen drawn. `npm run check`, then open `#/lesson/postpartum`, and look at these:
@@ -146,5 +169,7 @@ New code that nobody has seen drawn. `npm run check`, then open `#/lesson/postpa
 | 2026-12-23 | `all-eyes` (Nusrat, Jui, Nayeem, Labib, Shirin; new places `klas` and `biye`, new poses `paper` and `recite`) | read only, not run | types, tests and build; its browser suite `all-eyes`, sound, a phone; its 56 still pictures; look at the painted eyes over the benches (soft, never frightening), the paper in her hands, the clouds over the heads, the chalk river when it runs, the three chalk steps, the ring of light on the wedding carpet, the plate in Shirin's hands |
 | 2026-12-23 | `online-threat` | read only, not run | its browser suite `online-threat`, sound, a phone; its still pictures; the new room `janala`. Look at: the three shutters and which way each opens, the curtain and the lifting pages, that the lamp dims and comes back, the window she opens herself; the law line by a lawyer, the words for a girl of sixteen by a child specialist |
 | 2026-12-23 | `slow-learning` (Roton (seven, and three), Morzina, Jhumur; new place `matirghor`; no new pose) | read only, not run | types, unit tests, build; its browser suite `slow-learning`, sound, a phone; its still pictures (`npm run stills -- --missing`). Look at: the small seedling (it bends at each joint and never leaves the pot), the seeds in a row, the lump that becomes a clay bird, the two charcoal marks on the wall, the feet of the boy above the low step, the boy at three beside the hen |
+| 2026-12-23 | `storm-inside` | read only, not run | its browser suite `storm-inside`, sound, a phone; its still pictures; the new yard `jhor`. Look at: the palm and the rain at full strength, that the soot really hides what is behind the glass and clears again, the mat on its way to the fence and back, that the empty yard is quiet and not frightening; the words by a psychiatrist, since the story names no disorder on purpose |
+| 2026-12-23 | `after-divorce` | read only, not run | its browser suite `after-divorce`, sound, a phone; its still pictures; the new room and yard `adha`. Look at: that the outlines of the missing things read as memory and not as ghosts, that the camera at the tubewell stays outside the wall on a tall screen, that Titli (a smaller copy of an older girl) sits right on the bed, that the drawing on the wall is clear; the child's scene by a child specialist |
 
 `low-mood`: 19 of its pictures are in `public/fallback`; `npm run stills -- --missing` draws the rest, and all of `postpartum`.

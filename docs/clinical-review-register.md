@@ -35,6 +35,10 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Rehana's yard (`jinn-or-fit`), also a neurologist and a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Sufia's yard (`after-flood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tuni's room (`child-fear`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The first visit: behind the counsellor's and the psychiatrist's door (`first-visit`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The first few minutes beside someone in distress (`first-minutes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| When to see a doctor, and when it cannot wait (`when-to-go`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| What happens in each kind of treatment (`therapies`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Grandfather's yard (`old-age`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shafiq's bus stand (`coming-back`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tanvir's fan (`bipolar`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
@@ -44,6 +48,9 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | The light of Shaon's phone (`breakup`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shefali, a wife at fifteen (`child-bride`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Badol's phone shop (`voices`): the sound scene first, by a psychiatrist and by families who live with this; the uncle and imam scene also by a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Things to practise by yourself (`practice`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| What each person can do, and what mockery does (`who-helps`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| How getting better really goes (`recovery`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 The reviewer's file, every line with its picture, sources and a box for the decision: [Word](review/clinical-review.docx), [PDF](review/clinical-review.pdf). It is built from the app's own content with `python3 tools/review/build.py`, so it cannot drift from what people hear. Questions for the reviewer: `tools/review/questions.json`.
 
@@ -69,6 +76,8 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | Nusrat before the class, and a wedding evening (`all-eyes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The cold wind in Lina's window (`online-threat`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The clay veranda (`slow-learning`), also a paediatrician and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The nor'wester in Sabbir's yard (`storm-inside`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Mousumi's half empty room (`after-divorce`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The classroom bench and the front room (`quiet-child`), also a child psychiatrist and a speech therapist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps

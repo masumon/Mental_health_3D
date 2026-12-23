@@ -196,6 +196,14 @@ const suites = {
     await p.locator('.guide', { hasText: 'ধীরে ছাড়ুন' }).waitFor({ timeout: 9000 });
     await btn(p, 'থামান').click();
     await btn(p, 'ছন্দ চালান').waitFor();
+    // A practice for a good day: chosen from the list, one squeeze held and let go.
+    await p.goto(`${site.url}#/practice`);
+    await p.getByRole('link', { name: 'শরীর ঢিলা করা' }).click();
+    await btn(p, 'পরেরটা').click();
+    await btn(p, 'একবার করি').click();
+    await p.locator('.guide', { hasText: 'এবার ছেড়ে দিন' }).waitFor({ timeout: 9000 });
+    await btn(p, 'থামান').click();
+    await btn(p, 'একবার করি').waitFor();
     clean(p);
   },
   async ways() {
@@ -359,7 +367,7 @@ async function access(which) {
       problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
     };
     const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/feel', '#/near', '#/topics', '#/adults', '#/family', '#/poster', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
+    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/practice', '#/practice/muscle', '#/topics/care', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/feel', '#/near', '#/topics', '#/adults', '#/family', '#/poster', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
       await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
       await check(p, hash);

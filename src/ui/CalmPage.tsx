@@ -33,6 +33,7 @@ export function CalmPage() {
           <div className="pair"><button className="btn glass" disabled={i === 0} onClick={() => setI(i - 1)}>আগেরটা</button><button className="btn" onClick={() => setI(i + 1)}>পরেরটা</button></div>
         )}
         <details className="about"><summary>এই ধাপগুলো নিয়ে</summary>
+          {last && <p><a href="#/practice">ভালো দিনের জন্য আরও চর্চা</a></p>}
           <p>এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই অ্যাপ আপনার শ্বাস বা হৃৎস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন।</p>
           <SourceList ids={STEPS.flatMap((s) => s.evidence)} />
         </details>

@@ -246,6 +246,21 @@
   ]
  },
  {
+  "id": "after-divorce",
+  "title": "তালাক বা আলাদা হওয়ার পর",
+  "line": "মৌসুমীর অর্ধেক খালি ঘর",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "tl-half-3",
+  "beside": "tl-aunt",
+  "group": "home",
+  "feels": [
+   "সংসারটা ভেঙে গেছে",
+   "লোকে কী বলবে?",
+   "ঘরটা ফাঁকা লাগে"
+  ]
+ },
+ {
   "id": "voices",
   "title": "কেউ নেই, অথচ কথা শোনা যায়",
   "line": "বাদলের দোকান",
@@ -616,6 +631,98 @@
   ]
  },
  {
+  "id": "first-visit",
+  "title": "প্রথম দেখা",
+  "line": "কাউন্সেলর আর ডাক্তারের দরজার ওপাশে",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "fv-room-5",
+  "group": "care",
+  "feels": [
+   "যেতে লজ্জা লাগে",
+   "কার কাছে যাব জানি না",
+   "গিয়ে কী বলব"
+  ]
+ },
+ {
+  "id": "first-minutes",
+  "title": "প্রথম কয়েক মিনিট",
+  "line": "ভয়, রাগ, কান্না, খিঁচুনি: পাশের মানুষ কী করবেন",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "fm-onset-4",
+  "group": "care",
+  "feels": [
+   "পাশের কেউ হঠাৎ ভেঙে পড়ে",
+   "কী বলব বুঝি না"
+  ]
+ },
+ {
+  "id": "when-to-go",
+  "title": "কখন আর দেরি নয়",
+  "line": "কখন ডাক্তার, কখন আজই, কখন এখনই",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "wg-signs-4",
+  "group": "care",
+  "feels": [
+   "আর কটা দিন দেখি",
+   "ডাক্তার দেখাব কি না বুঝি না"
+  ]
+ },
+ {
+  "id": "therapies",
+  "title": "কোন চিকিৎসায় কী হয়",
+  "line": "কথা, চর্চা আর ওষুধ, একটা একটা করে",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "th-cbt-5",
+  "group": "care",
+  "feels": [
+   "চিকিৎসায় কী হয়, জানি না",
+   "ওষুধ নিয়ে ভয় লাগে"
+  ]
+ },
+ {
+  "id": "practice",
+  "title": "নিজে করার চর্চা",
+  "line": "শ্বাস, শরীর, ঘুম, হাঁটা, একটা একটা করে",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "pc-breath-1",
+  "group": "care",
+  "feels": [
+   "নিজে কিছু করতে চাই",
+   "শান্ত হতে পারছি না"
+  ]
+ },
+ {
+  "id": "who-helps",
+  "title": "কে কী করতে পারেন",
+  "line": "বন্ধু, শিক্ষক, পরিবার, ইমাম, ডাক্তার আর পাড়া",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "wh-friend-3",
+  "group": "care",
+  "feels": [
+   "আমার কাছের একজন কষ্টে আছে",
+   "সবাই হাসে, তাই বলি না"
+  ]
+ },
+ {
+  "id": "recovery",
+  "title": "সেরে ওঠা আসলে কেমন",
+  "line": "ওঠা, নামা, আবার ওঠা",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "rc-onset-4",
+  "group": "care",
+  "feels": [
+   "আবার খারাপ লাগছে",
+   "কবে ভালো হব"
+  ]
+ },
+ {
   "id": "epilepsy",
   "title": "মৃগী ও খিঁচুনি",
   "line": "টিফিনের মাঠ",
@@ -628,6 +735,21 @@
    "হঠাৎ মাঝখানটা মনে নেই",
    "জেগে দেখি মাটিতে",
    "লোকে ভয় পেয়ে সরে যায়"
+  ]
+ },
+ {
+  "id": "storm-inside",
+  "title": "হঠাৎ আবেগের ঝড়, তারপর ফাঁকা",
+  "line": "সাব্বিরের উঠানে কালবৈশাখী",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "ji-thoughts-4",
+  "beside": "ji-stay",
+  "group": "mistaken",
+  "feels": [
+   "ছোট কথায় ফেটে পড়ি",
+   "সবাই আমাকে ছেড়ে যায়",
+   "ভেতরটা ফাঁকা লাগে"
   ]
  },
  {

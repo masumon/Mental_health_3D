@@ -22,6 +22,9 @@ Each one can be reversed; the last column says what that costs.
 | 16 | "বড় ও সহজ" is one switch for text, buttons and reading aloud | A separate mode or app for older people | One app for everyone; one touch is easier than five settings | low |
 | 17 | The family card is not offered in sensitive stories | Offering it everywhere | At home the reader may be the danger | keep |
 | 18 | The answer at the door for adults is never stored | Remembering it | Others open the same phone. It cannot be checked, so nothing that depends on the age being true stands behind it | low |
+| 19 | Help and recovery are lessons in a group of their own, watched like stories | Text pages about treatment | The owner's core rule: understand by watching. They can also be opened from the help page at the moment they are needed | low |
+| 20 | Two pictures carry them all: four tangled threads, and pond steps under rising water | A new picture for each therapy; a brain that lights up | Seen again and again, a picture becomes a word. Neither claims to show what happens in the brain | medium |
+| 21 | Practice for good days (`#/practice`) is apart from calm for bad moments (`#/calm`) | One page with everything | In a bad moment a choice is a burden; on a good day it is welcome | low |
 
 ## How the engine was chosen
 
