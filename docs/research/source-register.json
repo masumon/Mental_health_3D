@@ -3069,6 +3069,415 @@
    "app_use_bn": "দেরির ছবি",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-228",
+   "source_key": "NIMHUSBP",
+   "claim_bn": "বেশির ভাগের বাইপোলার কৈশোরের শেষে বা তরুণ বয়সে শুরু হয়; শুধু বিষণ্নতার ওষুধ একা দিলে উঁচু পর্ব শুরু হতে পারে, তাই একা দেওয়া হয় না।",
+   "source_title": "Bipolar Disorder",
+   "publisher": "National Institute of Mental Health (US)",
+   "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "তথ্যপাতা",
+   "strength_bn": "সরকারি প্রতিষ্ঠানের তথ্যপাতা",
+   "limitations_bn": "যুক্তরাষ্ট্রের তথ্য; কারও ওষুধ ঠিক করার জন্য নয়",
+   "related_topics": [
+    "T34"
+   ],
+   "app_use_bn": "ডাক্তারকে দুই দিকের কথাই বলা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-229",
+   "source_key": "DEBTASIA",
+   "claim_bn": "এশিয়ার ৯টি গবেষণায় দেনার সঙ্গে বিষণ্নতা, উদ্বেগ, চাপ বা আত্মহত্যার চিন্তার সম্পর্ক পাওয়া গেছে।",
+   "source_title": "Relationship Between Debt and Depression, Anxiety, Stress, or Suicide Ideation in Asia: A Systematic Review",
+   "publisher": "Frontiers in Psychology (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7381269",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "পদ্ধতিগত পর্যালোচনা, ৯টি গবেষণা",
+   "limitations_bn": "বাংলাদেশের কোনো গবেষণা নেই; বেশির ভাগ এক সময়ের জরিপ, কারণ প্রমাণ করে না",
+   "related_topics": [
+    "T11",
+    "T20",
+    "T04"
+   ],
+   "app_use_bn": "কিস্তির দিনের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-230",
+   "source_key": "ADOLWIFE",
+   "claim_bn": "১৫-১৯ বছরের ২,৪০৮ বিবাহিত মেয়ের ১৪.৬%-এর বিষণ্নতার মাপ ছুঁয়েছে; স্বামীর মারধর, হয়রানি ও গর্ভাবস্থায় বেশি, স্বামী ও শাশুড়ির সঙ্গে কাছের সম্পর্কে কম।",
+   "source_title": "Depression among married female adolescents in Bangladesh: the toll of marriage, pregnancy, and violence",
+   "publisher": "Journal of Global Health (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12247659",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "২০১৯-২০ জাতীয় জরিপের তথ্য",
+   "limitations_bn": "এক সময়ের জরিপ; প্রশ্নমালার মাপ, রোগ নির্ণয় নয়",
+   "related_topics": [
+    "T52",
+    "T06",
+    "T41"
+   ],
+   "app_use_bn": "বাল্যবিয়ের গল্পের ভিত্তি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-231",
+   "source_key": "BUSHARASS",
+   "claim_bn": "ঢাকায় গণপরিবহনে চলা ৮০৫ জন মেয়ে ও নারীর ৪৬.৫% ছয় মাসে যৌন হয়রানির কথা বলেছেন; ২৯.৪% ভয় পাওয়ার কথা বলেছেন।",
+   "source_title": "Study: Nearly 47% of women on public transport experience sexual harassment",
+   "publisher": "Aachol Foundation, via Dhaka Tribune",
+   "url": "https://www.dhakatribune.com/amp/bangladesh/289151/study-nearly-47%25-of-women-on-public-transport",
+   "doi": "",
+   "published": "2022-06-03",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "এনজিওর জরিপ, সংবাদপত্রে",
+   "limitations_bn": "বাছাইয়ের পদ্ধতি জানা নেই; পর্যালোচিত গবেষণা নয়",
+   "related_topics": [
+    "T15",
+    "T27",
+    "T26"
+   ],
+   "app_use_bn": "বাসের দৃশ্য, কোনো স্পর্শ না দেখিয়ে",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-232",
+   "source_key": "CHILDDOM",
+   "claim_bn": "১৭টি গবেষণায় শিশু গৃহকর্মীদের সবচেয়ে বেশি বলা কষ্ট ছিল কটু কথা ও মানসিক আঘাত (মাঝামাঝি ৫৬.২%); ভারত ও টোগোতে তাদের মন ভালো থাকার মাপ অন্য শিশুদের চেয়ে কম।",
+   "source_title": "Child Domestic Work, Violence, and Health Outcomes: A Rapid Systematic Review",
+   "publisher": "Int J Environ Res Public Health (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8744913",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "দ্রুত পদ্ধতিগত পর্যালোচনা; বাংলাদেশের ২০০৬-এর জরিপও আছে",
+   "limitations_bn": "বেশির ভাগ দুর্বল বা মাঝারি মানের; কারণ প্রমাণ করে না",
+   "related_topics": [
+    "T53"
+   ],
+   "app_use_bn": "পরের ঘরে থাকা শিশুর গল্প",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-233",
+   "source_key": "MADRASAQ",
+   "claim_bn": "ঢাকার মিরপুরের ৬ মাদ্রাসার ৩৭৩ ছাত্রছাত্রীর ৫৬%-এর জীবনমান ভালো; নিরাপদ লাগলে ভালো থাকার সম্ভাবনা বেশি; আবাসিক কি না তাতে স্পষ্ট তফাত পাওয়া যায়নি।",
+   "source_title": "Madrasa student's health-related quality of life and its associated factors: a cross-sectional study from Bangladesh",
+   "publisher": "Peer-reviewed (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11297253",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সরাসরি ছাত্রদের প্রশ্ন করা",
+   "limitations_bn": "শুধু ঢাকা, ৯১% ছেলে; মনের রোগ মাপা হয়নি",
+   "related_topics": [
+    "T53"
+   ],
+   "app_use_bn": "মাদ্রাসাকে দোষ না দিয়ে দেখানো",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-234",
+   "source_key": "RTAPTSD",
+   "claim_bn": "ঢাকার এক হাসপাতালে ভর্তি ২০২ জন সড়ক দুর্ঘটনার রোগীর ৪১.১% ট্রমা-পরবর্তী চাপের বাছাই-পরীক্ষায় ধরা পড়েছেন।",
+   "source_title": "Assessment of Post Traumatic Stress Disorder and the Associated Socio Demographic Parameters of Road Traffic Accident Victims",
+   "publisher": "Journal of Bangladesh College of Physicians and Surgeons",
+   "url": "https://www.banglajol.info/index.php/JBCPS/article/view/61888",
+   "doi": "",
+   "published": "2022-12-31",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "দেশের হাসপাতালের তথ্য",
+   "limitations_bn": "এক হাসপাতাল, শুধু ভর্তি রোগী; বাছাই-তালিকা, রোগ নির্ণয় নয়",
+   "related_topics": [
+    "T22"
+   ],
+   "app_use_bn": "দুর্ঘটনার পরের দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-235",
+   "source_key": "POLYREV",
+   "claim_bn": "একাধিক স্ত্রীর সংসারে থাকা নারীদের বিষণ্নতার odds প্রায় ২.২৫ গুণ; শিশুদেরও মানসিক কষ্টের মাপ একটু বেশি।",
+   "source_title": "Psychological impact of polygamous marriage on women and children: a systematic review and meta-analysis",
+   "publisher": "BMC Pregnancy and Childbirth (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8667458/",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "২৩টি গবেষণার মেটা-বিশ্লেষণ",
+   "limitations_bn": "বেশির ভাগ আরব দেশের, বাংলাদেশের নেই; কারণ প্রমাণ করে না; উদ্বেগে স্পষ্ট তফাত নেই",
+   "related_topics": [
+    "T41",
+    "T09"
+   ],
+   "app_use_bn": "প্রত্যেকের কষ্ট, কারও বিচার নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-236",
+   "source_key": "RAGGING",
+   "claim_bn": "২০১৯-এ বুয়েটের তদন্ত কমিটির বরাতে সংবাদ: হলের র‍্যাগিংয়ে অনেক ছাত্র বিষণ্ন হয়েছেন, পড়াশোনার ক্ষতি হয়েছে।",
+   "source_title": "Ragging took heavy toll on Buet students",
+   "publisher": "The Daily Star",
+   "url": "https://www.thedailystar.net/backpage/news/ragging-took-heavy-toll-buet-students-1833673",
+   "doi": "",
+   "published": "2019-11-29",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "বিশ্ববিদ্যালয়ের তিন তদন্ত কমিটির কথা",
+   "limitations_bn": "নাম প্রকাশ না করা সদস্যদের কথা; কোনো মাপ নেই",
+   "related_topics": [
+    "T16",
+    "T26"
+   ],
+   "app_use_bn": "কারও নাম বা ঘটনার উল্লেখ নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-237",
+   "source_key": "HCWBD",
+   "claim_bn": "২০২১-এ দেশের ৪ হাসপাতালের ২,৭০৫ ডাক্তার ও নার্সের ৩৯-৫৪%-এর বিষণ্নতা ও ৫২-৬৮%-এর কিছু উদ্বেগ পাওয়া যায় (হাসপাতাল ভেদে)।",
+   "source_title": "Did the COVID-19 pandemic affect levels of burnout, anxiety and depression among doctors and nurses in Bangladesh? A cross-sectional survey study",
+   "publisher": "BMJ Open (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10921535/",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "৯০% সাড়া, বড় নমুনা",
+   "limitations_bn": "মহামারির সময়ের এক জরিপ; গড় বার্নআউট স্বাভাবিক সীমায় ছিল",
+   "related_topics": [
+    "T27",
+    "T46"
+   ],
+   "app_use_bn": "যে সেবা দেয়, তারও ক্লান্তি",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-301",
+   "source_key": "FDSS",
+   "claim_bn": "হঠাৎ ফাঁকা হয়ে যাওয়া, কাঁপা বা পড়ে যাওয়া; সব বয়সে, সব সংস্কৃতিতে হয়; মস্তিষ্কের ক্ষতি করে না; একজনের মৃগী ও এটি দুটোই থাকতে পারে; শান্ত থাকা, নরম কিছু দেওয়া, জিনিস সরানো",
+   "source_title": "What are dissociative seizures?",
+   "publisher": "NHS Scotland Right Decisions",
+   "url": "https://www.rightdecisions.scot.nhs.uk/dissociative-seizures/what-are-dissociative-seizures/?topic=neurology",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "স্কটল্যান্ডের তথ্যপাতা; রোগ নির্ণয় শুধু বিশেষজ্ঞ করবেন",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-302",
+   "source_key": "EPSO",
+   "claim_bn": "মৃগীর মতো বিদ্যুৎ সংকেতের গোলমাল থেকে নয়; ভান নয়, ইচ্ছে করে নয়; শোক, নির্যাতন, চাপের সঙ্গে যোগ থাকতে পারে, কারণ সব সময় জানা যায় না; কোনো একটি লক্ষণে নিশ্চিত আলাদা করা যায় না, পরীক্ষা লাগে; কথা বলে চিকিৎসা; মাথার নিচে নরম কিছু, চেপে না ধরা, পাশে থাকা",
+   "source_title": "Functional or dissociative seizures",
+   "publisher": "Epilepsy Society (UK)",
+   "url": "https://epilepsysociety.org.uk/node/3084",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "দাতব্য সংস্থার তথ্যপাতা",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "যুক্তরাজ্যের দাতব্য সংস্থার পাতা",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-303",
+   "source_key": "NIND",
+   "claim_bn": "মস্তিষ্কের গঠনে ক্ষতি নয়, জায়গাগুলোর একসঙ্গে কাজ করার ধরনে বদল; আবেগের জায়গার সাড়া বেশি দেখা যায়; কষ্ট সত্যি; ছোট ও বড় দুই বয়সেই হয়; কথা বলে চিকিৎসা; আবারও হতে পারে",
+   "source_title": "Functional Neurologic Disorder",
+   "publisher": "NINDS, US National Institutes of Health",
+   "url": "https://www.ninds.nih.gov/functional-neurologic-disorder",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য (যুক্তরাষ্ট্র)",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "সাধারণ পরিচিতি; সঠিক কারণ এখনো গবেষণায়",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-304",
+   "source_key": "SHEF",
+   "claim_bn": "ইচ্ছে করে করা নয়; ঘটনার ভিডিও ডাক্তারকে বুঝতে সাহায্য করে",
+   "source_title": "What are functional seizures (non-epileptic seizures)?",
+   "publisher": "Sheffield Teaching Hospitals NHS",
+   "url": "https://www.sth.nhs.uk/neurosciences/neurology/our-services/neurology-psychotherapy-service/what-are-functional-seizures-non-epileptic-seizures",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "হাসপাতালের তথ্যপাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "এক হাসপাতালের পাতা",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-305",
+   "source_key": "EPBD",
+   "claim_bn": "হাজারে প্রায় ৮ জনের মৃগী; সক্রিয় মৃগীর প্রায় ৬৩% মানুষ চিকিৎসার বাইরে; চিকিৎসা নেওয়াদের প্রায় পাঁচজনে একজন কবিরাজের কাছে গেছেন",
+   "source_title": "Prevalence of epilepsy in Bangladesh: Results from a national household survey",
+   "publisher": "Epilepsia Open 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7733657",
+   "doi": "10.1002/epi4.12430",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "জাতীয় জরিপ",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "মস্তিষ্কের তরঙ্গের পরীক্ষা হয়নি, তাই অন্য রকম খিঁচুনিও গোনা হয়ে থাকতে পারে",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-306",
+   "source_key": "KORH",
+   "claim_bn": "কড়াইলের ধর্মীয় ও লোকজ চিকিৎসকেরা হঠাৎ শুরু, খিঁচুনি বা এলোমেলো কথাকে জিনের লক্ষণ ধরেন; অল্প কজন হাসপাতালে পাঠান; গবেষকেরা দুই পক্ষের একসঙ্গে কাজ চান",
+   "source_title": "Exploring the Distinction Between Jinn Possession and Serious Mental Disorders Through the Lens of the Traditional and Faith-Based Healers in Korail Slum",
+   "publisher": "Soron TR, et al. BJPsych Open 2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738708/",
+   "doi": "10.1192/bjo.2024.86",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "গুণগত গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি বস্তির গবেষণা, সম্মেলনের সারাংশ; চিকিৎসকদের নয়, নিরাময়কারীদের কথা",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-307",
+   "source_key": "GOPA",
+   "claim_bn": "২০১৩ সালে গোপালগঞ্জের এক বালিকা বিদ্যালয়ে ৯৩ ছাত্রী একসঙ্গে অসুস্থ হয়; বিষের প্রমাণ মেলেনি, আশ্বাসে ভালো হয়; ভিড় ও প্রচারে বেড়েছিল",
+   "source_title": "Mass Psychogenic Illness: Demography and Symptom Profile of an Episode",
+   "publisher": "Psychiatry Journal 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4884863",
+   "doi": "10.1155/2016/2810143",
+   "published": "2016",
+   "accessed": "2026-12-23",
+   "evidence_type": "এক এলাকার গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "একটি ঘটনা",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-308",
+   "source_key": "NMH2",
+   "claim_bn": "৭ থেকে ১৭ বছরে স্নায়ুবিকাশের ভিন্নতা ৫.১%, ADHD ১.১%, কনভার্সন ০.৪%; ৯৪.৩% কোনো সেবা পায় না",
+   "source_title": "National Mental Health Survey of Bangladesh 2018-19: report (children 7-17)",
+   "publisher": "NIMH, Bangladesh",
+   "url": "https://nimh.gov.bd/english/wp-content/uploads/2021/11/Mental-Health-Survey-Report.pdf",
+   "doi": "",
+   "published": "2021",
+   "accessed": "2026-12-23",
+   "evidence_type": "জাতীয় জরিপ",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "কোভিডের আগের জরিপ",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-309",
+   "source_key": "DSCO",
+   "claim_bn": "লক্ষণ সত্যি, অভিনয় নয়; বারবার খিঁচুনি হলে মৃগী কি না ডাক্তার দেখবেন; বকা, ভয় দেখানো বা শুধু ঝাড়ফুঁক ভুল ধারণা; মনোরোগ বিশেষজ্ঞ ও কাউন্সেলিং",
+   "source_title": "কনভার্সন ডিসঅর্ডার নিয়ে চিকিৎসকের ব্যাখ্যা",
+   "publisher": "The Daily Star বাংলা, অধ্যাপক হেলাল উদ্দিন আহমেদ",
+   "url": "https://bangla.thedailystar.net/life-living/wellness/news-726696",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "চিকিৎসকের বক্তব্যসহ সংবাদ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সংবাদপত্রে একজন বিশেষজ্ঞের কথা",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-310",
+   "source_key": "ILAE",
+   "claim_bn": "কেউ কেউ বলেন, সব শোনা যায় অথচ নড়া যায় না; অভিনয় বলা হলে কষ্ট বাড়ে; ডাক্তার বিশ্বাস করলে ভরসা লাগে",
+   "source_title": "Inside the world of psychogenic seizures: diagnosis, treatment and stigma",
+   "publisher": "ILAE Epigraph 21(2)",
+   "url": "https://www.ilae.org/journals/epigraph/epigraph-vol-21-issue-2-spring-2019/inside-the-world-of-psychogenic-seizures-diagnosis-treatment-and-stigma",
+   "doi": "",
+   "published": "2019",
+   "accessed": "2026-12-23",
+   "evidence_type": "পেশাজীবী সংস্থার তথ্য",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "অভিজ্ঞতার কথা; চিকিৎসার প্রমাণ নয়",
+   "related_topics": [
+    "T37"
+   ],
+   "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

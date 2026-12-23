@@ -55,6 +55,35 @@ One or two lines, or one short scene, is enough. Whoever next touches that story
 | Hearing or seeing things after no sleep, fever or drugs | T30, T19 | A doctor first |
 | Short, understandable distress after a change | T00, T04 | "এটা রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।" |
 
+## Themes that were still thin, and where each one goes
+
+*Added 23 December 2026 for requirements 51 and 52: "find what is missing and add it". The themes are our additions, not the owner's words. Where a story is not finished, its writer adds the scene; where it is in the app already, whoever next touches it does.*
+
+**Two of them need a story of their own**, after T43 to T51:
+
+| Next | Topic | The story in one line | Why it cannot sit inside another | Watch out |
+|---|---|---|---|---|
+| **T52** | বয়সের আগে বউ | A girl of 15 whose school bag still hangs in her mother's room, and a kitchen where everyone is older | T05 and T06 are about grown women who could say yes or no. Nearly half are married before 18 (BD-014). Among married girls of 15 to 19, 14.6% met the cut-off for depression; a husband's violence and pregnancy went with more of it, feeling close to husband and mother-in-law with less (BD-230) | She is a child: no wedding night, no hint of it. The law and 1098 are in the story (BD-047) |
+| **T53** | পরের ঘরে ছোট মানুষ | Two children far from home: a girl who works in a flat, a boy in a hostel or madrasa. Both cry only under the blanket | Every other child story has a parent in the next room. Here nobody asks. Harsh words were the commonest harm to child domestic workers, reported by about half in the middle study (BD-232) | No blame on madrasas as such: in one Dhaka study 56% of madrasa pupils had good quality of life, and feeling safe made the most difference (BD-233). Show one adult who does it well. No beating on screen. 1098 |
+
+**The rest go inside:**
+
+| Theme | Where | What the viewer sees |
+|---|---|---|
+| Loan and instalment pressure | T11 (Jahangir's instalment book), T20, a line in T04 | Collection day: the same knock at the same hour, the breath stops before it comes. Debt goes together with low mood, worry and thoughts of not living across nine studies in Asia, none from here (BD-229). Never "the poor should not borrow" |
+| Dismissed or unpaid worker | T27, T11 | The factory gate shut, the lunch box still full. He walks about all day so that the family does not know |
+| Daughter-in-law and mother-in-law, each from inside | T06 and T41 | One evening twice: once through the young woman, once through the older one who is afraid of losing her son. No villain. Closeness between the two protects a young wife (BD-230) |
+| Harassment on the road and on the bus | T15 (Meem on her way), T27 (Shiuli after work), T26 | The view narrows, the bag is held to the chest, she gets off two stops early. In a survey of 805 girls and women in Dhaka 46.5% named sexual harassment on public transport in six months (BD-231, an NGO's own survey). Show faces and distance, never a touch. "দোষ যে করে তার" |
+| A boss who humiliates or harasses | T27 | The voice from behind grows, the machine does not stop. Bullying by a supervisor went with poorer health among garment workers (BD-106) |
+| Second wife, first wife and the children | T41, T09 | One plate too many, one too few. Depression was about twice as likely among women in such marriages, mostly in studies from Arab countries (BD-235). Show each person's hurt, judge none |
+| Mocked for being unmarried | T05, one scene in T26 | A wedding where every aunt asks the same question. For a man too. No good study from here was found: write it as feeling, with no figure |
+| Ragging | T16, or T26 for first-year students | A room at night, laughter from above. University inquiries in 2019 tied ragging in the halls to depression and lost study (BD-236). Show the friend who stays, and whom to tell. The act itself is not shown |
+| After a road accident | T22, one scene | Horn, light, and the body is back there. 41% of 202 people in one Dhaka hospital screened positive for post-traumatic stress (BD-234; a screening, not a diagnosis) |
+| Worn-out teacher, doctor or nurse | T27; T46 for those who care at home | She smiles at the fortieth patient and cannot answer her own child. In four hospitals 39% to 54% of doctors and nurses reached the mark for depression during the pandemic (BD-237) |
+| Lonely in a full house | T29, T28, T06 | Everyone at one table, every face lit by a phone |
+
+**In each of these**, as in every story: the same moment once through the one who suffers and once through the one who does not understand; one person with no problem who notices; and what set it off, before what is wrong.
+
 ## Left out on purpose
 
 - **Sexual disorders that harm others, factitious disorder, impulse disorders such as fire-setting:** rare, easily turned into gossip about someone, and a story could hurt more than it teaches. A doctor's door in `#/help` is enough.
@@ -76,6 +105,6 @@ Heard again and again in the articles and accounts, in many people's mouths. The
 
 ## For whoever checks this
 
-1. Open BD-201 to BD-227 again at their source. Several figures come from a summary of the page. Some titles are shortened.
+1. Open BD-201 to BD-237 again at their source. Several figures come from a summary of the page. Some titles are shortened.
 2. Ask a psychiatrist whether the order above is right, and whether T34 should name the illness in its title.
 3. Ask a neurologist to read T43 before a line of it is recorded.
