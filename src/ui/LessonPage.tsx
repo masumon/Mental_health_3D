@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { PART, loadLesson } from '../content';
+import family from '../content/family.json';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, Physiology } from '../engine/types';
 import { LessonPlayer } from '../lesson/player';
@@ -109,6 +110,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   useEffect(() => { if (place) setPlaceSound(SOUND[place]); return () => setPlaceSound(null); }, [place]);
   useEffect(() => { if (!snap.voice) return; duckAmbient(true); return () => duckAmbient(false); }, [snap.voice !== null]);
   useEffect(() => { player.setVolume(settings.volume); }, [settings.volume]);
+  useEffect(() => { player.setMuted(settings.muted); }, [settings.muted]);
 
   // Each step starts from the author's framing; personal layer choices last for one step.
   useEffect(() => { setOverrides({}); setCut(null); setBody(null); setCue(undefined); setFound('no'); setTouched(null); setSelected(null); setIsolated(null); }, [snap.scene]);
@@ -168,8 +170,9 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
             <h2>{lesson.subtitle}</h2>
             <p>{lesson.contentNote}</p>
             <button className="btn big" onClick={start}><Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}</button>
+            <a className="before" href="#/calm"><Icon name="leaf" />এখন এমন হচ্ছে? আগে শান্ত হই</a>
             {from && <ReviewNote />}
-            <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা যায়।</small>
+            <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা বা কোনো দৃশ্য এড়িয়ে যাওয়া যায়।</small>
           </section>
         ) : (
           <>
@@ -197,11 +200,11 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               ))}
             </ol>
             <div className="dock" role="group" aria-label="পাঠ নিয়ন্ত্রণ">
-              <a className="icon" href="#/calm" aria-label="একটু শান্ত হই"><Icon name="leaf" /></a>
-              <button className="icon" onClick={() => player.previous()} aria-label="আগের ধাপ"><Icon name="prev" fill /></button>
-              <button className="icon main" onClick={() => { setSelected(null); setIsolated(null); player.toggle(); }} aria-label={playing ? 'থামান' : 'চালান'}><Icon name={playing ? 'pause' : 'play'} fill={!playing} /></button>
-              <button className="icon" onClick={() => player.next()} aria-label="পরের ধাপ"><Icon name="next" fill /></button>
-              <button className="icon" onClick={() => setSheet('more')} aria-label="আরও"><Icon name="more" /></button>
+              <a className="icon" href="#/calm" aria-label="একটু শান্ত হই"><Icon name="leaf" /><small>শান্ত</small></a>
+              <button className="icon" onClick={() => player.previous()} aria-label="আগের ধাপ"><Icon name="prev" fill /><small>আগের</small></button>
+              <button className="icon main" onClick={() => { setSelected(null); setIsolated(null); player.toggle(); }} aria-label={playing ? 'থামান' : 'চালান'}><Icon name={playing ? 'pause' : 'play'} fill={!playing} /><small>{playing ? 'থামান' : 'চালান'}</small></button>
+              <button className="icon" onClick={() => player.next()} aria-label="পরের ধাপ"><Icon name="next" fill /><small>পরের</small></button>
+              <button className="icon" onClick={() => setSheet('more')} aria-label="আরও"><Icon name="more" /><small>আরও</small></button>
             </div>
           </>
         )}
@@ -212,19 +215,19 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
             <button className="btn quiet" onClick={toggleMute} aria-pressed={snap.muted}><Icon name={snap.muted ? 'mute' : 'volume'} />{snap.muted ? 'কণ্ঠ বন্ধ আছে' : 'কণ্ঠ চালু আছে'}</button>
             <button className="btn quiet" onClick={() => updateSettings({ captions: caption ? 'off' : 'on' })} aria-pressed={caption}><Icon name="captions" />কথার লেখা</button>
             <button className="btn quiet" onClick={() => { setSheet(null); player.replayScene(); }}><Icon name="replay" />এই ধাপ আবার</button>
-            <button className="btn quiet" onClick={() => setSheet('layers')}><Icon name="layers" />স্তর</button>
           </div>
+          {!voiceOk && <VoiceHelp />}
           <fieldset className="seg"><legend>কথার গতি</legend>
             {SPEEDS.map((v) => <label key={v}><input type="radio" name="speed" checked={snap.speed === v} onChange={() => setSpeed(v)} /><span>{v === 1 ? 'সাধারণ' : `${bn(v)}×`}</span></label>)}
           </fieldset>
           <label className="range">কণ্ঠের জোর<input type="range" min={0} max={1} step={0.1} value={snap.muted ? 0 : snap.volume} onChange={(e) => { const v = Number(e.target.value); updateSettings({ volume: v || 1, muted: v === 0 }); if (v) { player.setVolume(v); player.setMuted(false); } else player.setMuted(true); }} /></label>
-          <SoundChoices />
           <fieldset className="seg"><legend>দৃশ্যটা কাছে বা দূরে</legend>
             <button className="btn quiet" onClick={() => engine.current?.zoomBy(0.8)} aria-label="কাছে আনুন"><Icon name="plus" /></button>
             <button className="btn quiet" onClick={() => engine.current?.zoomBy(1.25)} aria-label="দূরে নিন"><Icon name="minus" /></button>
             <button className="btn quiet" onClick={() => engine.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন"><Icon name="reset" /></button>
+            <button className="btn quiet" onClick={() => setSheet('layers')}><Icon name="layers" />স্তর</button>
           </fieldset>
-          {!voiceOk && <VoiceHelp />}
+          <SoundChoices />
           <div className="row"><button className="link" onClick={() => setSheet('sources')}>এই ধাপের সূত্র</button><button className="link" onClick={() => setSheet('settings')}>সব সেটিংস</button></div>
           <p className="fine">{scene.note} {lesson.disclaimer}</p>
         </Sheet>
@@ -244,7 +247,18 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
     <main className="page end" tabIndex={-1}>
       <h1 ref={top} tabIndex={-1}>আজ এটুকুই যথেষ্ট</h1>
       <ul className="cards">{lesson.summary.map((s) => <li key={s.text}><img src={`${import.meta.env.BASE_URL}fallback/${s.still}.webp`} alt="" loading="lazy" /><span>{s.text}</span></li>)}</ul>
-      <div className="row"><a className="btn" href="#/help"><Icon name="together" />সাহায্য নিই</a><a className="btn quiet" href="#/calm"><Icon name="leaf" />একটু শান্ত হই</a><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button></div>
+      <section className="then-what" aria-labelledby="then">
+        <h2 id="then">আপনি একা নন। সাহায্য আছে।</h2>
+        <ul className="tiles">
+          <li><a className="tile" href="#/help/doctor"><Icon name="doctor" /><b>ডাক্তার দেখাতে চাই</b></a></li>
+          <li><a className="tile" href="#/help/talk"><Icon name="talk" /><b>কারও সঙ্গে কথা বলি</b></a></li>
+          {lesson.sensitive
+            ? <li><a className="tile" href="#/help/danger"><Icon name="emergency" /><b>এখনই বিপদ হলে</b></a></li>
+            : !family.never.includes(lesson.id) && <li><a className="tile" href={`#/family/${lesson.id}`}><Icon name="show" /><b>কাছের মানুষকে দেখাই</b></a></li>}
+          <li><a className="tile" href="#/calm"><Icon name="leaf" /><b>একটু শান্ত হই</b></a></li>
+        </ul>
+        <p className="row"><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button></p>
+      </section>
       <a className="lowline" href="#/help/alone">আর বাঁচতে ইচ্ছে করছে না? এখানে চাপুন</a>
       <details><summary>কতটা বুঝলাম</summary>
         <p className="fine">এটি শুধু শেখার জন্য। এখান থেকে কোনো রোগ মাপা হয় না, উত্তরও কোথাও রাখা হয় না।</p>

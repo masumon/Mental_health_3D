@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { hush, say, type Line } from '../narration/say';
 import { Icon } from './icons';
-import { getSettings, updateSettings } from './settings';
+import { getSettings, isReduced, updateSettings } from './settings';
 
 /** Reads a page's choices one by one, so that nobody has to be able to read. `onLine` says which one is being read, -1 for none. */
 export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) => void }) {
@@ -9,11 +9,16 @@ export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) 
   const [none, setNone] = useState(false);
   const tell = useRef(onLine);
   tell.current = onLine;
-  const stop = () => { hush(); setOn(false); tell.current?.(-1); };
+  const light = (i: number) => {
+    tell.current?.(i);
+    // The one being read comes into sight by itself, for eyes that follow the voice.
+    if (i >= 0) setTimeout(() => document.querySelector('[data-now="true"]')?.scrollIntoView({ block: 'nearest', behavior: isReduced(getSettings()) ? 'auto' : 'smooth' }), 60);
+  };
+  const stop = () => { hush(); setOn(false); light(-1); };
   const start = () => {
     // Pressing "listen" is asking for the voice, so silence chosen earlier gives way.
     if (getSettings().muted) updateSettings({ muted: false });
-    const ok = say(lines, { line: (i) => tell.current?.(i), done: () => { setOn(false); tell.current?.(-1); } }, 'calm');
+    const ok = say(lines, { line: light, done: () => { setOn(false); light(-1); } }, 'calm');
     setOn(ok);
     setNone(!ok);
   };
