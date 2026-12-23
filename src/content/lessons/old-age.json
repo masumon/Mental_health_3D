@@ -827,9 +827,9 @@
   },
   {
    "id": "oa-outside",
-   "title": "সামনেই, তবু বাদ",
+   "title": "ভরা ঘরে একা",
    "beat": "companion",
-   "lens": "outside",
+   "lens": "inside",
    "setting": "rural",
    "state": {
     "view": "wide",
@@ -874,45 +874,119 @@
     },
     "cut": 0,
     "stage": {
-     "place": "dawa",
-     "stretch": 1,
-     "mood": 0.1,
+     "place": "khabar",
      "poses": {
-      "hero": "sit",
-      "near": "phone",
-      "by": "standing"
+      "hero": "sit"
      }
     }
    },
    "segments": [
     {
      "id": "oa-outside-1",
-     "text": "বুড়ো বয়সের ভুল। ধরো না।",
+     "text": "রাতের খাবারে আজ সবাই আছে।",
      "start": 0,
      "end": 3.4,
      "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "oa-outside-2",
+     "text": "আজ হাটে একটা কথা শুনলাম।",
+     "start": 3.4,
+     "end": 6.7,
+     "evidence": [],
      "cue": {
-      "view": "over"
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "oa-outside-3",
+     "text": "কেউ মুখ তুলল না।",
+     "start": 6.7,
+     "end": 9.7,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "screens"
+       ],
+       "mood": 0.2,
+       "poses": {
+        "hero": "around"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oa-outside-4",
+     "text": "ঘর ভরা। তবু আমি একা।",
+     "start": 9.7,
+     "end": 12.7,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "আমি কি আছি?"
+       ],
+       "mood": 0.35,
+       "poses": {
+        "hero": "ground"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "oa-outside-5",
+     "text": "একা থাকা আর একা লাগা এক নয়। অনেক মানুষের মাঝেও একা লাগে।",
+     "start": 12.7,
+     "end": 19,
+     "evidence": [
+      "nia-connect"
+     ],
+     "cue": {
+      "view": "wide"
+     },
+     "audio": null
+    },
+    {
+     "id": "oa-outside-6",
+     "text": "পুবের জমিটা এ মাসেই বেচে দিই? আব্বা তো ভুলে যান।",
+     "start": 19,
+     "end": 24.5,
+     "evidence": [],
+     "cue": {
+      "view": "over",
+      "stage": {
+       "thoughts": [],
+       "poses": {
+        "hero": "notice",
+        "by": "toLeft"
+       }
+      }
      },
      "voice": "other",
      "who": "by",
      "audio": null
     },
     {
-     "id": "oa-outside-2",
-     "text": "পুবের জমিটা এ মাসেই বেচে দিই?",
-     "start": 3.4,
-     "end": 7.1,
-     "evidence": [],
-     "voice": "other",
-     "who": "by",
-     "audio": null
-    },
-    {
-     "id": "oa-outside-3",
+     "id": "oa-outside-7",
      "text": "জমিটা তাঁর। তিনি পাশেই বসা। কেউ জিজ্ঞেস করল না।",
-     "start": 7.1,
-     "end": 12.5,
+     "start": 24.5,
+     "end": 29.9,
      "evidence": [
       "nhs-dementia-talk"
      ],
@@ -921,28 +995,10 @@
       "stage": {
        "poses": {
         "hero": "ground",
-        "near": "phone",
-        "by": "standing"
-       },
-       "mood": 0.3
+        "by": "phone"
+       }
       }
      },
-     "audio": null
-    },
-    {
-     "id": "oa-outside-4",
-     "text": "আমি কি এখানে আছি?",
-     "start": 12.5,
-     "end": 15.5,
-     "evidence": [],
-     "cue": {
-      "stage": {
-       "thoughts": [
-        "আমি কি আছি?"
-       ]
-      }
-     },
-     "voice": "inner",
      "audio": null
     }
    ],
@@ -959,9 +1015,11 @@
         "thoughts": [],
         "poses": {
          "hero": "blank",
-         "near": "toRight",
-         "by": "standing"
+         "near": "toRight"
         },
+        "glow": [
+         "screens"
+        ],
         "mood": 0.35
        }
       },
@@ -980,8 +1038,11 @@
         "poses": {
          "hero": "ground",
          "near": "phone",
-         "by": "standing"
+         "by": "phone"
         },
+        "glow": [
+         "screens"
+        ],
         "mood": 0.35
        }
       },
@@ -1000,10 +1061,12 @@
         "poses": {
          "hero": "tellLeft",
          "near": "listen",
-         "by": "standing"
+         "by": "phone"
         },
-        "mood": 0,
-        "stretch": 0.8
+        "glow": [
+         "screens"
+        ],
+        "mood": 0
        }
       },
       "reply": "ছোট একটা প্রশ্ন। তিনি আবার গল্পের মানুষটা হয়ে ওঠেন।",
@@ -1021,10 +1084,10 @@
         "poses": {
          "hero": "toLeft",
          "near": "toRight",
-         "by": "standing"
+         "by": "toLeft"
         },
-        "mood": 0,
-        "stretch": 0.8
+        "glow": [],
+        "mood": 0
        }
       },
       "reply": "নিজের বিষয়ে তাঁর কথাটাই আগে। ধীরে, একটা একটা করে বলুন।",
@@ -1034,7 +1097,8 @@
      }
     ]
    },
-   "duration": 15.5
+   "note": "মুখে নীল আলো আর মাঝখানে অন্ধকার, ভেতরে কেমন লাগে তার ছবি।",
+   "duration": 29.9
   },
   {
    "id": "oa-record",
@@ -1859,15 +1923,42 @@
     },
     {
      "id": "oa-close-5",
-     "text": "কাল হয়তো গল্পটা আবার বলবেন। নাতি আবার শুনবে।",
+     "text": "রাতে ফোনগুলো থাকে ঝুড়িতে। খেতে খেতে সবাই গল্প করে।",
      "start": 17.6,
-     "end": 22.8,
+     "end": 23.3,
+     "evidence": [
+      "nia-connect"
+     ],
+     "cue": {
+      "view": "wide",
+      "stage": {
+       "place": "khabar",
+       "glow": [
+        "basket"
+       ],
+       "poses": {
+        "hero": "tellLeft",
+        "near": "toRight",
+        "by": "toLeft",
+        "guest": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "oa-close-6",
+     "text": "কাল হয়তো গল্পটা আবার বলবেন। নাতি আবার শুনবে।",
+     "start": 23.3,
+     "end": 28.5,
      "evidence": [
       "alz-talk"
      ],
      "cue": {
       "view": "pair",
       "stage": {
+       "place": "dawa",
+       "stretch": 0.25,
        "poses": {
         "hero": "tellLeft",
         "near": "listen",
@@ -1878,10 +1969,10 @@
      "audio": null
     },
     {
-     "id": "oa-close-6",
+     "id": "oa-close-7",
      "text": "আপনার গল্পটাও কেউ শুনুক। আজ একজনকে বলুন।",
-     "start": 22.8,
-     "end": 27.5,
+     "start": 28.5,
+     "end": 33.2,
      "evidence": [
       "nia-connect"
      ],
@@ -1891,7 +1982,7 @@
      "audio": null
     }
    ],
-   "duration": 27.5
+   "duration": 33.2
   }
  ],
  "casting": {
@@ -1999,5 +2090,5 @@
    "note": "দাদুর গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 263.1
+ "duration": 283.2
 }
