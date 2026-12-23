@@ -386,12 +386,20 @@
   "group": "habit"
  },
  {
-  "id": "t20",
+  "id": "gambling",
   "title": "অনলাইন জুয়া",
-  "line": "",
+  "line": "বাবুলের দোকান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "gm-onset-4",
+  "beside": "gm-steps",
+  "group": "habit",
+  "feels": [
+   "হারানো টাকা তুলতে আবার খেলি",
+   "দেনার কথা কাউকে বলতে পারছি না",
+   "কিস্তির দিন এলেই বুক কাঁপে",
+   "ঘরের কেউ জুয়ায় আটকে গেছে"
+  ]
  },
  {
   "id": "after-flood",
