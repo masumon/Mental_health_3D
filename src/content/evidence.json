@@ -3352,6 +3352,122 @@
    "supports": "২০২৬ সালের জুয়া প্রতিরোধ আইনে অনলাইন জুয়ায় অংশ নেওয়াও শাস্তিযোগ্য",
    "limits": "সংবাদ প্রতিবেদন; কবে থেকে কার্যকর তা লেখা নেই; আইনজীবীর দেখা দরকার",
    "reviewed": "2026-07-01"
+  },
+  {
+   "id": "bd-men-worry-2022",
+   "org": "J Health Popul Nutr",
+   "title": "Azmi et al., sexual health concerns of men in Bangladesh",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426265/",
+   "supports": "৩১১ জন বিবাহিত পুরুষের ৪৮.৬% এক বছরে অন্তত একটি যৌন স্বাস্থ্য সমস্যার কথা বলেছেন; ৬৩.৪% আগে গেছেন অপ্রশিক্ষিত চিকিৎসকের কাছে; রাস্তার বিক্রেতারা বীর্য ক্ষয়ের সমস্যা বলে ওষুধ বেচেন",
+   "limits": "তথ্য ২০০৮ থেকে ২০০৯ সালের, তিনটি এলাকা; সারা দেশের হার নয়"
+  },
+  {
+   "id": "strong-dhat-2022",
+   "org": "Health Psychology Research",
+   "title": "Strong et al., Dhat syndrome review",
+   "year": "2022",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680840/",
+   "supports": "বীর্য ক্ষয়ে শরীরের স্থায়ী ক্ষতি হবে, এই ভয়; আগে শরীরের কারণ দেখা; বিষণ্নতার মতো করে চিকিৎসা; আগেভাগে সঠিক শিক্ষা",
+   "limits": "বাংলাদেশ নিয়ে আলাদা গবেষণা নয়"
+  },
+  {
+   "id": "nhs-norfolk-body",
+   "org": "NHS Norfolk (FYI Norfolk)",
+   "title": "Masturbation",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.fyinorfolk.nhs.uk/friendships-relationships/masturbation/",
+   "supports": "হস্তমৈথুনে স্বাস্থ্যের ঝুঁকি নেই, শরীরে স্থায়ী কোনো বদল হয় না; কাজ, পড়া বা সম্পর্কে বাধা হলে সাহায্য",
+   "limits": "যুক্তরাজ্যের তরুণদের জন্য লেখা; পর্যালোচনার তারিখ নেই"
+  },
+  {
+   "id": "nhs-erection",
+   "org": "NHS",
+   "title": "Erection problems (erectile dysfunction)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/erection-problems-erectile-dysfunction/",
+   "reviewed": "2023-07-28",
+   "supports": "মাঝেমধ্যে হলে বেশির ভাগ সময় চাপ, ক্লান্তি বা মদ; বারবার হলে উচ্চ রক্তচাপ, ডায়াবেটিস বা বিষণ্নতার লক্ষণ হতে পারে; চিকিৎসা আছে; ওয়েবসাইটে নকল ওষুধ বিক্রি হয়",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "nhs-vaginismus",
+   "org": "NHS",
+   "title": "Vaginismus",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/vaginismus",
+   "reviewed": "2024-05-13",
+   "supports": "শরীর নিজে থেকে শক্ত হয়, নিজের হাতে নেই; ভয়, আগের ব্যথা, লজ্জার ধারণা কারণ হতে পারে; চিকিৎসা আছে; ব্যথার অন্য কারণ সংক্রমণ, মাসিক বন্ধ হওয়া, এন্ডোমেট্রিওসিস",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "ouh-anxiety-sex",
+   "org": "Oxford University Hospitals NHS",
+   "title": "Anxiety and Your Sex Life",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.ouh.nhs.uk/media/wiengchw/92098anxiety.pdf",
+   "supports": "দুশ্চিন্তায় আগ্রহ কমা ও সাড়া কঠিন হওয়া; কেমন করছি আর সঙ্গী কী ভাবছে, এই চিন্তা; উদ্বেগেরও চিকিৎসা দরকার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "phw-psychosexual",
+   "org": "Public Health Wales",
+   "title": "Psychosexual help",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://phw.nhs.wales/knowledge-article/sexual-health-information/psychosexual-help",
+   "reviewed": "2025-11-05",
+   "supports": "যে কারও হতে পারে, মানুষ যা ভাবেন তার চেয়ে বেশি দেখা যায়; কথা বলে চিকিৎসা, একা বা সঙ্গীর সঙ্গে; আগে শরীরের কারণ দেখাতে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
+  },
+  {
+   "id": "healthy-respect-consent",
+   "org": "Healthy Respect (NHS Lothian)",
+   "title": "Consent explained",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.healthyrespect.co.uk/something-else-is-on-my-mind/consent-explained/",
+   "supports": "প্রতিবার সম্মতি লাগে, সম্পর্কের ভেতরেও; \"না\" না বলা মানে সম্মতি নয়; যেকোনো সময় মন বদলানো যায়, তখন থামতে হয়",
+   "limits": "তরুণদের জন্য লেখা; বিয়ের কথা আলাদা করে নেই"
+  },
+  {
+   "id": "unwomen-vaw-faq",
+   "org": "UN Women",
+   "title": "FAQs: Types of violence against women and girls",
+   "year": "2025",
+   "kind": "official",
+   "url": "https://www.unwomen.org/en/articles/faqs/faqs-types-of-violence-against-women-and-girls",
+   "reviewed": "2025-11-17",
+   "supports": "বিয়ের ভেতরে জোর করে মিলনও যৌন সহিংসতা",
+   "limits": "আন্তর্জাতিক সংজ্ঞা; বাংলাদেশের আইনে কী বলে, আইনজীবীর দেখা দরকার"
+  },
+  {
+   "id": "tbs-street-cure-2022",
+   "org": "The Business Standard",
+   "title": "How to cash in on the sexual insecurities of men",
+   "year": "2022",
+   "kind": "commentary",
+   "url": "https://www.tbsnews.net/features/panorama/how-cash-sexual-insecurities-men-505142",
+   "reviewed": "2022-09-29",
+   "supports": "রাস্তা ও ফেসবুকের বিক্রেতারা এক ওষুধে সব সমস্যা সারার কথা বলেন; একজন চিকিৎসকের মতে যকৃৎ, কিডনি ও হাড়ের ক্ষতি হতে পারে",
+   "limits": "সংবাদ প্রতিবেদন, একজন চিকিৎসকের মত; পরীক্ষাগারের ফল নয়"
+  },
+  {
+   "id": "nhs-bleeding-after",
+   "org": "NHS",
+   "title": "Vaginal bleeding between periods or after sex",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+   "reviewed": "2024-08-13",
+   "supports": "মিলনের পরে রক্ত গেলে ডাক্তার; মাসিক বাদ যাওয়া, অস্বাভাবিক রক্ত ও পেটব্যথা একসঙ্গে হলে জরুরি, জরায়ুর বাইরে গর্ভধারণ হতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
   }
  ]
 }
