@@ -1,0 +1,2422 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "bipolar",
+ "version": "0.1.0",
+ "title": "খুব উঁচু, খুব নিচু মন",
+ "subtitle": "মনের রেগুলেটর যখন আটকে যায়",
+ "audience": "যাঁর মন কখনো থামতে চায় না, কখনো উঠতে চায় না, আর যিনি তাঁর পাশে থাকেন",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে কয়েক রাত না ঘুমানো, খুব অস্থির মন আর খুব ভারী মনের কথা আছে। একবার বাঁচতে ইচ্ছে না করার কথাও আসে। ভার লাগলে থামুন। তানভীর ও রাকিব বানানো চরিত্র।",
+ "objectives": [
+  "মন খুব উঁচু বা খুব নিচুতে আটকে গেলে কেমন লাগে",
+  "কেন উঁচু সময়টা চেনা কঠিন",
+  "পাশের মানুষ কী করতে পারেন",
+  "কখন ডাক্তার, কখন আজই"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "bi-onset",
+   "title": "পাখা পাঁচে",
+   "beat": "onset",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near"
+     ],
+     "stretch": 0,
+     "glow": [
+      "dial-5"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "write",
+      "mate": "tired"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-onset-1",
+     "text": "রাত তিনটা। মেসের সবার চোখে ঘুম। তানভীর জেগে।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-onset-2",
+     "text": "তিন রাত প্রায় ঘুম নেই। তবু ক্লান্ত লাগে না।",
+     "start": 5.1,
+     "end": 10.2,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "desk",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-onset-3",
+     "text": "আমি সব পারি!",
+     "start": 10.2,
+     "end": 13.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "notice",
+        "mate": "tired"
+       },
+       "thoughts": [
+        "আমি সব পারি"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "bi-onset-4",
+     "text": "একসঙ্গে দশটা কাজ ধরা। একটাও শেষ হয় না।",
+     "start": 13.2,
+     "end": 17.8,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "fan",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "write",
+        "mate": "tired"
+       },
+       "thoughts": [
+        "গান লিখব",
+        "দোকান খুলব",
+        "এখনই!"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-onset-5",
+     "text": "ভাবুন, মনেরও একটা রেগুলেটর আছে। সবার মন মাঝামাঝি ওঠে-নামে।",
+     "start": 17.8,
+     "end": 24.2,
+     "evidence": [
+      "mind-bipolar-friends"
+     ],
+     "cue": {
+      "view": "dial",
+      "ease": 4,
+      "stage": {
+       "glow": [
+        "dial-3"
+       ],
+       "mood": 0,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-onset-6",
+     "text": "তানভীরেরটা উঠে গেছে পাঁচে। আর নামছে না।",
+     "start": 24.2,
+     "end": 28.8,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "dial",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "রেগুলেটর একটা উপমা। মাথার ভেতরে এমন কোনো চাবি নেই।",
+   "duration": 28.8
+  },
+  {
+   "id": "bi-body",
+   "title": "শরীর থামে না",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "chest",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near"
+     ],
+     "stretch": 0,
+     "glow": [
+      "dial-5"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "write",
+      "mate": "tired"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-body-1",
+     "text": "কথা দৌড়ায়, পা নাচে, বসে থাকা যায় না।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "mess",
+       "away": [
+        "near"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0
+      },
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-body-2",
+     "text": "খাওয়ার কথা মনে থাকে না।",
+     "start": 4.6,
+     "end": 7.9,
+     "evidence": [
+      "rcpsych-bipolar"
+     ],
+     "cue": {
+      "view": "from",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "place": "mess",
+       "away": [
+        "near"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0,
+       "poses": {
+        "hero": "write",
+        "mate": "tired"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-body-3",
+     "text": "কেউ থামাতে গেলে অল্পেই রাগ।",
+     "start": 7.9,
+     "end": 11.5,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "mate",
+      "stage": {
+       "poses": {
+        "hero": "startle",
+        "mate": "shrug"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-body-4",
+     "text": "গবেষণায় দেখা গেছে, অনুভূতির অংশটা তখন বেশি সাড়া দেয়।",
+     "start": 11.5,
+     "end": 17.6,
+     "evidence": [
+      "phillips-2014"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "hidden",
+       "thalamus": "solid",
+       "hippocampus": "hidden",
+       "amygdala": "solid",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "solid",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "mess",
+       "away": [
+        "near"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0
+      },
+      "highlight": [
+       "amygdala"
+      ],
+      "labels": [
+       "amygdala"
+      ],
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-body-5",
+     "text": "সামলানোর অংশটা তাল রাখতে পারে না।",
+     "start": 17.6,
+     "end": 21.7,
+     "evidence": [
+      "phillips-2014"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "mess",
+       "away": [
+        "near"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0
+      },
+      "highlight": [
+       "prefrontal"
+      ],
+      "labels": [
+       "prefrontal"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-body-6",
+     "text": "এটা চরিত্রের দোষ নয়। কেন হয়, পুরোটা এখনও জানা যায়নি।",
+     "start": 21.7,
+     "end": 27.8,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "place": "mess",
+       "away": [
+        "near"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0,
+       "poses": {
+        "hero": "write",
+        "mate": "tired"
+       }
+      },
+      "labels": []
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার বা কাছের কারও কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "কয়েক রাত প্রায় না ঘুমিয়েও শক্তি কমে না",
+      "cue": {
+       "view": "desk",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "near"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-5"
+        ],
+        "mood": 0
+       }
+      },
+      "reply": "এটা ফেলে রাখার নয়। ভালো লাগলেও ডাক্তারকে বলুন।",
+      "evidence": [
+       "nhs-bipolar",
+       "rcpsych-bipolar"
+      ]
+     },
+     {
+      "text": "হঠাৎ অনেক খরচ, বড় বড় পরিকল্পনা",
+      "cue": {
+       "view": "fan",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "near"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-5"
+        ],
+        "mood": 0
+       }
+      },
+      "reply": "কয়েক দিন ধরে নিজের স্বভাবের বাইরে গেলে কাছের কাউকে জিজ্ঞেস করুন: আমি কি বদলে গেছি?",
+      "evidence": [
+       "nhs-bipolar",
+       "mind-bipolar-friends"
+      ]
+     },
+     {
+      "text": "অনেক দিন কিছুই ভালো লাগে না",
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "near"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-0"
+        ],
+        "mood": 0.7,
+        "poses": {
+         "hero": "absent",
+         "mate": "tired"
+        }
+       }
+      },
+      "reply": "কষ্টটা সত্যি। আগে কখনো খুব উঁচু সময় গেছে কি না, সেটাও ডাক্তারকে বলবেন।",
+      "evidence": [
+       "nimh-bipolar"
+      ]
+     },
+     {
+      "text": "আমার হয় না",
+      "cue": {
+       "view": "wide",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "near"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-3"
+        ],
+        "mood": 0
+       }
+      },
+      "reply": "তাহলে রাকিবের চোখ দিয়ে দেখুন। সবার আগে টের পায় পাশের মানুষ।",
+      "evidence": [
+       "rcpsych-bipolar"
+      ]
+     }
+    ]
+   },
+   "duration": 27.8
+  },
+  {
+   "id": "bi-thoughts",
+   "title": "ভালোই তো লাগছে!",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "stretch": 0,
+     "glow": [
+      "dial-5"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "phone"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-thoughts-1",
+     "text": "আমার কিছু হয়নি। জীবনে এত ভালো লাগেনি।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4,
+      "stage": {
+       "thoughts": [
+        "আমি অন্য রকম"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "bi-thoughts-2",
+     "text": "এখানেই ভুলটা হয়। নিজের কাছে ভালো লাগে, তাই কেউ সাহায্য চায় না।",
+     "start": 4.6,
+     "end": 11.5,
+     "evidence": [
+      "rcpsych-bipolar",
+      "nimh-bipolar"
+     ],
+     "cue": {
+      "view": "fan",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-thoughts-3",
+     "text": "রাত চারটায় ফোনে একটার পর একটা অর্ডার। টিউশনির জমানো টাকা শেষ।",
+     "start": 11.5,
+     "end": 18.2,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "chest",
+      "stage": {
+       "glow": [
+        "dial-5",
+        "lap"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-thoughts-4",
+     "text": "কেউ কেউ তখন এমন কিছু শোনে বা বিশ্বাস করে, যা অন্যরা পায় না।",
+     "start": 18.2,
+     "end": 24.8,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "back",
+      "stage": {
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0,
+       "stretch": 0.8,
+       "poses": {
+        "hero": "startle"
+       },
+       "thoughts": [
+        "সবাই আমাকে দেখছে"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-thoughts-5",
+     "text": "আনন্দটা কখন চলে গেছে। আছে শুধু ঝড়।",
+     "start": 24.8,
+     "end": 29.1,
+     "evidence": [],
+     "cue": {
+      "view": "fan",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "storm"
+       },
+       "thoughts": [
+        "থামছে না"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 29.1
+  },
+  {
+   "id": "bi-down",
+   "title": "তারপর শূন্য",
+   "beat": "aftermath",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "dial",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 64,
+     "breathRate": 11,
+     "breathDepth": 0.35,
+     "tension": 0.1
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "stretch": 0,
+     "glow": [
+      "dial-5"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "absent"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-down-1",
+     "text": "তারপর একদিন পাখা থেমে যায়।",
+     "start": 0,
+     "end": 3.6,
+     "evidence": [],
+     "cue": {
+      "view": "dial",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "dial-0"
+       ],
+       "mood": 0.7
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-down-2",
+     "text": "এখন উঠে বসতেই কষ্ট। ক্লাস, গোসল, ফোন: সব অনেক দূরে।",
+     "start": 3.6,
+     "end": 9.3,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "desk",
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-down-3",
+     "text": "আমি কিছুই পারি না।",
+     "start": 9.3,
+     "end": 12.3,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "thoughts": [
+        "কিছুই পারি না"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "bi-down-4",
+     "text": "কী কী করেছি! মুখ দেখাব কীভাবে?",
+     "start": 12.3,
+     "end": 16.1,
+     "evidence": [],
+     "cue": {
+      "view": "back",
+      "stage": {
+       "poses": {
+        "hero": "blank"
+       },
+       "thoughts": [
+        "কিছুই পারি না",
+        "কী লজ্জা"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "bi-down-5",
+     "text": "এক একটা সময় কয়েক দিন বা কয়েক সপ্তাহ চলে। মাঝে স্বাভাবিক দিনও আসে।",
+     "start": 16.1,
+     "end": 23.4,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "dial",
+      "ease": 5,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "glow": [
+        "dial-3"
+       ],
+       "mood": 0,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-down-6",
+     "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
+     "start": 23.4,
+     "end": 29.5,
+     "evidence": [
+      "nhs-suicidal-thoughts"
+     ],
+     "cue": {
+      "view": "pair",
+      "overlay": "alone",
+      "ease": 5,
+      "stage": {
+       "place": "mess",
+       "away": [
+        "mate"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-0"
+       ],
+       "mood": 0.35,
+       "poses": {
+        "hero": "tired",
+        "near": "offerRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 29.5
+  },
+  {
+   "id": "bi-outside",
+   "title": "চায়ের দোকানের কথা",
+   "beat": "urge",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "tong",
+     "away": [],
+     "mood": 0,
+     "poses": {
+      "hero": "toLeft",
+      "near": "toRight",
+      "beside": "phone"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-outside-1",
+     "text": "তানভীরের ভাব বেড়েছে। নেশা ধরল নাকি?",
+     "start": 0,
+     "end": 4.4,
+     "evidence": [],
+     "cue": {
+      "view": "from"
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bi-outside-2",
+     "text": "এত বড় বড় কথা বলত। এখন দেখি মুখে রা নেই!",
+     "start": 4.4,
+     "end": 9.2,
+     "evidence": [],
+     "cue": {
+      "view": "tea"
+     },
+     "voice": "other",
+     "who": "seller",
+     "audio": null
+    },
+    {
+     "id": "bi-outside-3",
+     "text": "হাসবেন না। ও তিন রাত ঘুমায়নি। আমি দেখেছি।",
+     "start": 9.2,
+     "end": 14.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "tellLeft",
+        "near": "toRight",
+        "beside": "listen"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "bi-outside-4",
+     "text": "মানুষটা নিজে টের পায় না। টের পায় ঘরের লোক, বন্ধু।",
+     "start": 14.1,
+     "end": 19.8,
+     "evidence": [
+      "rcpsych-bipolar"
+     ],
+     "cue": {
+      "view": "trio",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-outside-5",
+     "text": "লোকে কী বলবে, সেই ভয়ে অনেকে সাহায্য চায় না। হাসিটা তাই কাঁটা।",
+     "start": 19.8,
+     "end": 26.6,
+     "evidence": [
+      "shohel-2022"
+     ],
+     "cue": {
+      "view": "back",
+      "ease": 5,
+      "stage": {
+       "place": "mess",
+       "away": [
+        "near",
+        "mate"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-0"
+       ],
+       "mood": 0.7,
+       "poses": {
+        "hero": "absent"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 26.6
+  },
+  {
+   "id": "bi-belief",
+   "title": "মুড তো সবারই বদলায়",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 64,
+     "breathRate": 11,
+     "breathDepth": 0.35,
+     "tension": 0.1
+    },
+    "cut": 0,
+    "stage": {
+     "place": "bela",
+     "stretch": 0,
+     "glow": [],
+     "mood": 0.25,
+     "poses": {
+      "hero": "tired",
+      "near": "toRight",
+      "by": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-belief-1",
+     "text": "ছেলেটার ওপর কিছু একটা ভর করেছে।",
+     "start": 0,
+     "end": 3.9,
+     "evidence": [],
+     "cue": {
+      "view": "by"
+     },
+     "voice": "other",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "bi-belief-2",
+     "text": "মুড তো সবারই বদলায়। দুদিনে ঠিক হবে।",
+     "start": 3.9,
+     "end": 8.3,
+     "evidence": [],
+     "cue": {
+      "view": "near"
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bi-belief-3",
+     "text": "সবার মন বদলায়, আবার নিজেই মাঝখানে ফেরে।",
+     "start": 8.3,
+     "end": 13,
+     "evidence": [
+      "mind-bipolar-friends"
+     ],
+     "cue": {
+      "view": "dial",
+      "ease": 4,
+      "stage": {
+       "place": "mess",
+       "away": [
+        "near",
+        "mate"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-3"
+       ],
+       "mood": 0,
+       "poses": {
+        "hero": "tired"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-belief-4",
+     "text": "এখানে দিনের পর দিন আটকে থাকে। ঘুম আর বিচারবুদ্ধিও বদলে যায়।",
+     "start": 13,
+     "end": 19.6,
+     "evidence": [
+      "nhs-bipolar",
+      "rcpsych-bipolar"
+     ],
+     "cue": {
+      "view": "dial",
+      "ease": 4,
+      "stage": {
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-belief-5",
+     "text": "দোয়া মনে জোর দিতে পারে। সঙ্গে ডাক্তারও লাগে।",
+     "start": 19.6,
+     "end": 24.8,
+     "evidence": [
+      "star-bipolar-2023"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "place": "bela",
+       "stretch": 0,
+       "glow": [],
+       "away": [],
+       "mood": 0.15,
+       "poses": {
+        "hero": "tired",
+        "near": "offerRight",
+        "by": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-belief-6",
+     "text": "ঠিক জায়গায় পৌঁছাতে অনেকের বছর ঘুরে যায়। আপনার যেন না যায়।",
+     "start": 24.8,
+     "end": 31.4,
+     "evidence": [
+      "nimh-pathways-2018"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "duration": 31.4
+  },
+  {
+   "id": "bi-beside",
+   "title": "যে আগে টের পায়",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "mate",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near"
+     ],
+     "stretch": 0,
+     "glow": [
+      "dial-5"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "write",
+      "mate": "notice"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-beside-1",
+     "text": "রাকিব সব দেখছে। খাতা, থালা, না ঘুমানো চোখ।",
+     "start": 0,
+     "end": 4.9,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bi-beside-2",
+     "text": "তিন রাত ঘুমাসনি। আমার চিন্তা হচ্ছে।",
+     "start": 4.9,
+     "end": 9.2,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "place": "mess",
+       "away": [
+        "mate"
+       ],
+       "stretch": 0,
+       "glow": [
+        "dial-5"
+       ],
+       "mood": 0,
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bi-beside-3",
+     "text": "আমি একদম ঠিক আছি! তুই বুঝবি না!",
+     "start": 9.2,
+     "end": 13.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "startle",
+        "near": "offerRight"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    },
+    {
+     "id": "bi-beside-4",
+     "text": "রাকিব তর্ক করে না। আলো কমায়, ভাত আনে, বাড়িতে ফোন করে।",
+     "start": 13.1,
+     "end": 19.2,
+     "evidence": [
+      "star-bipolar-2023",
+      "mind-bipolar-friends"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "stage": {
+       "glow": [
+        "dial-4",
+        "near"
+       ],
+       "poses": {
+        "hero": "tired",
+        "near": "offerRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি রাকিবের জায়গায় হলে কী বলতেন?",
+    "options": [
+     {
+      "text": "নাটক বন্ধ কর!",
+      "fits": false,
+      "cue": {
+       "view": "face",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "mate"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-5"
+        ],
+        "mood": 0,
+        "poses": {
+         "hero": "storm",
+         "near": "shrug"
+        }
+       }
+      },
+      "reply": "ঝড়ের মধ্যে কড়া কথা ঝড়টাই বাড়ায়।",
+      "evidence": [
+       "star-bipolar-2023"
+      ]
+     },
+     {
+      "text": "কাল সকালে আমি তোর সঙ্গে ডাক্তারের কাছে যাব।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "mate"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-4"
+        ],
+        "poses": {
+         "hero": "toLeft",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "একা যেতে হবে না জানলে রাজি হওয়া সহজ।",
+      "evidence": [
+       "rcpsych-bipolar",
+       "nhs-helping-others"
+      ]
+     },
+     {
+      "text": "এত শক্তি! চালিয়ে যা, এবার ফার্স্ট হবি।",
+      "fits": false,
+      "cue": {
+       "view": "fan",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "mate"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-5"
+        ],
+        "mood": 0,
+        "poses": {
+         "hero": "write",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "বাইরে থেকে ভালো দেখায়। কিন্তু ঘুম ছাড়া এই গতি ক্ষতি করে।",
+      "evidence": [
+       "rcpsych-bipolar",
+       "nhs-bipolar-living"
+      ]
+     },
+     {
+      "text": "আলোটা কমাই? তুই শুয়ে থাক, আমি পাশে আছি।",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "place": "mess",
+        "away": [
+         "mate"
+        ],
+        "stretch": 0,
+        "glow": [
+         "dial-3"
+        ],
+        "poses": {
+         "hero": "tired",
+         "near": "offerRight"
+        }
+       }
+      },
+      "reply": "কম আলো, কম কথা, পাশে একজন। এটাই তখন বড় সাহায্য।",
+      "evidence": [
+       "mind-bipolar-friends",
+       "star-bipolar-2023"
+      ]
+     }
+    ]
+   },
+   "duration": 19.2
+  },
+  {
+   "id": "bi-help",
+   "title": "দুই দিকের কথাই বলা",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber",
+     "poses": {
+      "hero": "tired",
+      "near": "toRight",
+      "doctor": "listen"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-help-1",
+     "text": "শুধু মন খারাপের কথা নয়, উঁচু দিনগুলোর কথাও বলুন।",
+     "start": 0,
+     "end": 5.6,
+     "evidence": [
+      "nimh-bipolar"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "bi-help-2",
+     "text": "এক দিকের কথা জানলে চিকিৎসা ভুল পথে যেতে পারে।",
+     "start": 5.6,
+     "end": 10.8,
+     "evidence": [
+      "nimh-bipolar"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-help-3",
+     "text": "আমি ভাবতাম, ছেলেটা বদলে গেছে। বুঝিনি, ও কষ্টে আছে।",
+     "start": 10.8,
+     "end": 16.4,
+     "evidence": [],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight",
+        "doctor": "listen"
+       }
+      }
+     },
+     "voice": "other",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "bi-help-4",
+     "text": "ওষুধ আর কথা বলার চিকিৎসায় অনেকের মন মাঝামাঝি থাকে।",
+     "start": 16.4,
+     "end": 22.1,
+     "evidence": [
+      "nhs-bipolar-living",
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-help-5",
+     "text": "ভালো লাগলেও নিজে থেকে ওষুধ বন্ধ করবেন না।",
+     "start": 22.1,
+     "end": 26.9,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "bi-help-6",
+     "text": "কয়েক দিন প্রায় ঘুম নেই, খাওয়া নেই, বেপরোয়া কাজ? আজই ডাক্তার।",
+     "start": 26.9,
+     "end": 33.8,
+     "evidence": [
+      "rcpsych-bipolar",
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "face",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-help-7",
+     "text": "নিজের বা অন্যের বিপদ মনে হলে এখনই ৯৯৯।",
+     "start": 33.8,
+     "end": 38.4,
+     "evidence": [
+      "bd-999",
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "door",
+      "overlay": "emergency",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    }
+   ],
+   "note": "সন্তান নেওয়ার কথা থাকলে বা গর্ভে সন্তান এলে, ওষুধের কথা আগে ডাক্তারকে জানান।",
+   "duration": 38.4
+  },
+  {
+   "id": "bi-steady",
+   "title": "যা মাঝখানে ধরে রাখে",
+   "beat": "steps",
+   "lens": "inside",
+   "setting": "urban",
+   "state": {
+    "view": "fan",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "mate"
+     ],
+     "stretch": 0.5,
+     "glow": [
+      "dial-3"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "listen",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-steady-1",
+     "text": "মাস দুই পরে। পাখা কখনো একটু জোরে, কখনো ধীরে।",
+     "start": 0,
+     "end": 5.1,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bi-steady-2",
+     "text": "ভালো সময়েই ওরা ঠিক করে রাখে: কোন লক্ষণে কে কী করবে।",
+     "start": 5.1,
+     "end": 10.9,
+     "evidence": [
+      "mind-bipolar-friends"
+     ],
+     "cue": {
+      "view": "pair",
+      "ease": 4,
+      "stage": {
+       "stretch": 0,
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-steady-3",
+     "text": "কিশোর বয়সেও শুরু হতে পারে। বড় বদলকে শুধু বয়সের দোষ ভাববেন না।",
+     "start": 10.9,
+     "end": 17.8,
+     "evidence": [
+      "rcpsych-bipolar",
+      "nimh-bipolar"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 5
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "রেগুলেটর আবার উঠছে। ঘরের পাঁচটা জিনিস ছুঁয়ে দিন।",
+    "note": "এগুলো চিকিৎসার সঙ্গী, চিকিৎসার বদলে নয়।",
+    "done": "পাখা আবার তিনে। একটা জিনিসে নয়, সব মিলিয়ে।",
+    "cue": {
+     "view": "steady",
+     "stage": {
+      "place": "mess",
+      "away": [
+       "mate"
+      ],
+      "stretch": 0,
+      "glow": [
+       "dial-3"
+      ],
+      "poses": {
+       "hero": "listen",
+       "near": "toRight"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.9
+    },
+    "spots": [
+     {
+      "mark": "lamp",
+      "name": "আলো নেভানো",
+      "reply": "রোজ একই সময়ে ঘুম, একই সময়ে ওঠা। রাতজাগা যত কম, তত ভালো।",
+      "evidence": [
+       "nhs-bipolar-living"
+      ],
+      "cue": {
+       "view": "steady"
+      }
+     },
+     {
+      "mark": "glass",
+      "name": "ওষুধের পানি",
+      "reply": "ডাক্তার যেমন বলেছেন, তেমন। ভালো লাগলেও নিজে থেকে বন্ধ নয়।",
+      "evidence": [
+       "nhs-bipolar"
+      ],
+      "cue": {
+       "view": "steady"
+      }
+     },
+     {
+      "mark": "lap",
+      "name": "ফোন আর টাকা",
+      "reply": "বড় খরচ বা বড় পরিকল্পনার আগে ভরসার একজনকে জিজ্ঞেস।",
+      "evidence": [
+       "mind-bipolar-friends"
+      ],
+      "cue": {
+       "view": "steady"
+      }
+     },
+     {
+      "mark": "near",
+      "name": "রাকিব",
+      "reply": "সে জানে, কোন লক্ষণটা আগে আসে। তাকে বলার অনুমতিও দেওয়া আছে।",
+      "evidence": [
+       "mind-bipolar-friends",
+       "rcpsych-bipolar"
+      ],
+      "cue": {
+       "view": "steady"
+      }
+     },
+     {
+      "mark": "dial",
+      "name": "রোজ একটা নম্বর",
+      "reply": "খাতায় রোজ লেখা: আজ মন কত নম্বরে? বদলটা আগেই চোখে পড়ে।",
+      "evidence": [
+       "rcpsych-bipolar"
+      ],
+      "cue": {
+       "view": "steady"
+      }
+     }
+    ]
+   },
+   "duration": 17.8
+  },
+  {
+   "id": "bi-close",
+   "title": "পাখা তিনে",
+   "beat": "hope",
+   "lens": "inside",
+   "setting": "any",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near"
+     ],
+     "stretch": 0,
+     "glow": [
+      "dial-3"
+     ],
+     "mood": 0,
+     "poses": {
+      "hero": "read",
+      "mate": "phone"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "bi-close-1",
+     "text": "আবার পরীক্ষার রাত। বই খোলা, পাখা তিনে।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "audio": null
+    },
+    {
+     "id": "bi-close-2",
+     "text": "চল, বাতি নেভাই। কাল একসঙ্গে বেরোব।",
+     "start": 4.6,
+     "end": 8.8,
+     "evidence": [],
+     "cue": {
+      "view": "mate",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "read",
+        "mate": "notice"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "mate",
+     "audio": null
+    },
+    {
+     "id": "bi-close-3",
+     "text": "মন উঠবে, নামবে। শব্দটা এখন আমি চিনি।",
+     "start": 8.8,
+     "end": 13.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "ground",
+        "mate": "notice"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "bi-close-4",
+     "text": "অসুখটা পুরো মুছে যায় না। তবু সামলে পড়া যায়, কাজ করা যায়।",
+     "start": 13.2,
+     "end": 19.8,
+     "evidence": [
+      "nhs-bipolar-living"
+     ],
+     "cue": {
+      "view": "fan",
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "bi-close-5",
+     "text": "আপনি একা নন। সাহায্য আছে।",
+     "start": 19.8,
+     "end": 23.2,
+     "evidence": [
+      "nhs-bipolar"
+     ],
+     "cue": {
+      "view": "wide",
+      "ease": 6
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.2
+  }
+ ],
+ "casting": {
+  "mess": {
+   "hero": "tanvir",
+   "mate": "rakib",
+   "near": "rakib"
+  },
+  "tong": {
+   "hero": "rakib",
+   "near": "imran",
+   "beside": "rafi"
+  },
+  "bela": {
+   "hero": "tanvir",
+   "near": "khala",
+   "by": "dadi"
+  },
+  "chamber": {
+   "hero": "tanvir",
+   "near": "khala"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "বাইপোলার",
+   "en": "Bipolar disorder",
+   "meaning": "মন কিছুদিন বা কয়েক সপ্তাহ খুব উঁচুতে, আবার কখনো খুব নিচুতে আটকে থাকার অসুখ। মাঝে স্বাভাবিক সময়ও থাকে।",
+   "evidence": [
+    "nhs-bipolar"
+   ]
+  },
+  {
+   "term": "আগাম লক্ষণ",
+   "en": "Early warning signs",
+   "meaning": "বড় বদলের আগে যে ছোট বদল আসে, যেমন ঘুম কমে যাওয়া। একেকজনের একেক রকম।",
+   "evidence": [
+    "mind-bipolar-friends",
+    "rcpsych-bipolar"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "কয়েক রাত প্রায় ঘুম নেই, তবু ক্লান্তি নেই। কী করবেন?",
+   "options": [
+    "ভালো লাগছে, তাই চলতে থাকুক",
+    "আজই কাছের কাউকে ও ডাক্তারকে জানানো",
+    "পরীক্ষা শেষ হওয়ার অপেক্ষা"
+   ],
+   "answer": 1,
+   "explain": "উঁচু সময়টা ভালো লাগে বলেই দেরি হয়। কাছের কেউ সঙ্গে থাকলে সহজ।",
+   "scene": "bi-help",
+   "evidence": [
+    "rcpsych-bipolar",
+    "nhs-bipolar"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "পাশের মানুষ কী করলে সাহায্য হয়?",
+   "options": [
+    "তর্ক করে ভুল ধরিয়ে দিলে",
+    "ভালো সময়ে একসঙ্গে পরিকল্পনা করে রাখলে",
+    "সবাইকে বলে হাসলে"
+   ],
+   "answer": 1,
+   "explain": "ভালো সময়ে ঠিক করা থাকলে ঝড়ের সময় তর্ক লাগে না।",
+   "scene": "bi-steady",
+   "evidence": [
+    "mind-bipolar-friends",
+    "star-bipolar-2023"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "মন পাঁচে বা শূন্যে আটকে যেতে পারে।",
+   "still": "bi-onset-6"
+  },
+  {
+   "text": "আগে টের পায় পাশের মানুষ।",
+   "still": "bi-beside-2"
+  },
+  {
+   "text": "দুই দিকের কথাই ডাক্তারকে বলুন।",
+   "still": "bi-help-1"
+  },
+  {
+   "text": "ঘুম, রুটিন আর চিকিৎসা মাঝখানে রাখে।",
+   "still": "bi-close-4"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "কোনো ওষুধের নাম নেই, কাউকে শুরু বা বন্ধ করতে বলা হয়নি।",
+  "বাঁচতে ইচ্ছে না করার কথা একবার আসে, কোনো উপায় বলা বা দেখানো হয়নি।",
+  "বিশেষজ্ঞ আগে দেখবেন: উঁচু সময়টা লোভনীয় দেখাচ্ছে কি না, আর রেগুলেটরের উপমাটা ভুল ধারণা দেয় কি না।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "তানভীরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 271.8
+}
