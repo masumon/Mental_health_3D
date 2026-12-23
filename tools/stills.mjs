@@ -34,6 +34,8 @@ async function worker(n) {
       open = job.lesson;
       await page.goto('about:blank');
       await page.goto(`${site.url}#/lesson/${open}`);
+      // A story for adults has a door that asks for the age first.
+      if (lessons.find((l) => l.id === open)?.adultOnly) await page.getByRole('button', { name: '১৮ বা তার বেশি' }).click();
       await page.addStyleTag({ content: '.over,.top,.chapter,.edges,.stage-tag{display:none!important}*{transition:none!important}' });
       await ready(page);
       await page.evaluate(() => window.__engine.complete);
