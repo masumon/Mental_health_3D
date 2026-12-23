@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import emergency from '../../src/config/emergency.json';
 import { DEVELOPER } from '../../src/config/developer';
-import { LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS } from '../../src/content';
+import { BODY, LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS, moment } from '../../src/content';
 import inside from '../../src/content/lessons/panic-inside.json';
 import { lessonSchema } from '../../src/lesson/schema';
 import { askState, resolveState } from '../../src/lesson/resolve';
@@ -135,6 +135,33 @@ describe('help and calm', () => {
   });
 });
 
+describe('the living body', () => {
+  const paths = new Set(PATHS.map((p) => p.id));
+  it.each(Object.entries(BODY.moments))('draws the moment %s at every age', (id, m) => {
+    expect(m.evidence.length && m.evidence.every((e) => SOURCE.has(e)), 'has sources').toBeTruthy();
+    expect(m.simple.length, 'says what is simplified').toBeGreaterThan(10);
+    expect(m.labels.length).toBeLessThanOrEqual(3);
+    for (const age of BODY.ages) {
+      const c = moment(id, age.id);
+      expect(c.view in VIEWS, c.view).toBe(true);
+      expect(Object.keys(c.parts).sort()).toEqual(PARTS.map((p) => p.id).sort());
+      for (const p of [...c.highlight, ...c.labels]) expect(c.parts[p] ?? 'hidden', p).not.toBe('hidden');
+      for (const p of c.paths) expect(paths.has(p), p).toBe(true);
+      expect(c.physiology.heartRate).toBeGreaterThanOrEqual(40);
+      expect(c.physiology.heartRate).toBeLessThanOrEqual(160);
+      expect(c.physiology.tension).toBeLessThanOrEqual(1);
+    }
+  });
+  it('gives no messenger a single feeling, and says what each does not do', () => {
+    for (const x of BODY.messengers) {
+      expect(x.not.length, x.id).toBeGreaterThan(5);
+      expect(x.moment in BODY.moments, x.id).toBe(true);
+      expect(x.evidence.every((e) => SOURCE.has(e)), x.id).toBe(true);
+    }
+    for (const w of ['পাগল', '—', ...HARD]) expect(JSON.stringify(BODY)).not.toContain(w);
+  });
+});
+
 describe('catalogue', () => {
   it('has unique ids and complete sources', () => {
     for (const list of [PARTS, PATHS, SOURCES, LAYERS] as { id: string }[][]) expect(new Set(list.map((x) => x.id)).size).toBe(list.length);
@@ -151,7 +178,8 @@ describe('catalogue', () => {
       const b = readFileSync(`public/models/${asset}${tier}.glb`);
       const json = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
       const names = new Set(json.nodes.map((n: { name: string }) => n.name));
-      for (const p of PARTS.filter((x) => x.asset === asset)) expect(names.has(p.id), `${asset}${tier} ${p.id}`).toBe(true);
+      // A part with a form is drawn in code until a model file holds it.
+      for (const p of PARTS.filter((x) => x.asset === asset && !x.form)) expect(names.has(p.id), `${asset}${tier} ${p.id}`).toBe(true);
       expect(b.length).toBeLessThan(1_000_000);
     }
   });

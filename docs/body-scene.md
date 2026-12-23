@@ -1,0 +1,81 @@
+# The living body, for every story
+
+One 3D body that any story, page or test can call by name. A name is a **moment**: "adrenaline", "breath-fast", "settled". The moment sets the camera, which organs are clear and which are glass, what glows, which nerve or hormone runs, and how heart, breath and tension go. No story builds its own body scene.
+
+Status: written, never run. Clinical review: REVIEW REQUIRED. What to look at first is at the end.
+
+## In a story
+
+```js
+import { moment, sourcesOf, leave } from './body.mjs';
+
+segments: [
+  { text: 'স্নায়ুর ডাক পৌঁছাল প্রায় সঙ্গে সঙ্গে।', ev: sourcesOf('nerve-rush'), cue: moment('nerve-rush') },
+  { text: 'হৃৎপিণ্ড জোরে চলে।', ev: sourcesOf('heart-race'), cue: moment('heart-race', { age: 'teen' }) },
+  { text: 'আস্তে শ্বাস ছাড়ে।', ev: sourcesOf('slow-breath'), cue: moment('slow-breath', { ease: 14 }) },
+  { text: 'উঠানে ফিরে আসে।', cue: leave('wide', { light: 0.6 }) },
+]
+```
+
+- `moment(name, {age, stage, ...})`: `age` is `child`, `teen`, `adult` or `older`. `stage` is added to the story's stage. Anything else (`ease`, `labels`, `overlay`, `view`) replaces the moment's own.
+- `sourcesOf(name)`: the sources of the picture. A line that claims more than the picture needs its own source.
+- `leave(view, stage)`: back out to the place, with every organ put away. Use it after a moment in place of `back` from `shared.mjs`, which does not know the newer organs.
+- `labels: []` keeps the picture clean when the line already names the organ.
+
+## In the app
+
+```ts
+import { moment } from '../content';
+const picture = moment('belly-knot', 'child'); // the same picture, as state for SceneView
+```
+
+## The moments
+
+| To show | Moments |
+|---|---|
+| A thought becomes a feeling | `a-thought` `alarm-brain` `nerve-rush` `adrenaline` `slow-hormones` `cortisol` |
+| What each organ does | `heart-race` `breath-fast` `belly-knot` `muscles-tight` `shaking` `throat-tight` `head-tight` |
+| What it feels like | `light-head` `hands-tingle` `thinking-dims` `body-watched` `fear-loop` `far-away` `on-guard` |
+| Anger, low days, wanting | `anger-rises` `low-energy` `little-pull` `pull` `fond` |
+| Memory, night, dreams | `memory-rings` `asleep` `dreaming` `wide-awake` |
+| How it settles again | `slow-breath` `vagus-heart` `second-look` `own-brake` `gut-wakes` `leaning-close` `settled` |
+| The still body | `at-rest` |
+
+For attraction and craving use `fond`, `pull`, `cortisol` and `second-look`. Dopamine is drawn as wanting, not as pleasure, and nothing says that love is a hormone.
+
+## Where it lives
+
+| File | What is in it |
+|---|---|
+| `src/content/body-scenes.json` | looks, bodies (heart, breath, tension), moments, ages, messengers. Change pictures here. |
+| `src/body/picture.mjs` | turns a name into a full picture. The app and the story tools both use it, so they cannot differ. |
+| `tools/content/body.mjs` | the helpers above |
+| `src/content/scenes.json` | camera views and the paths of nerves and hormones |
+| `src/content/anatomy.json` | every part: name, colour, surface, movement, source |
+| `src/engine/forms.ts` | lungs, bowel, striatum and arm bones, drawn in code inside the real skeleton |
+| `src/engine/material.ts` | tissue and movement: 9 is the filling lung, 10 the squeezing bowel, surface 5 is spongy lung |
+
+A new moment: copy the nearest one in `body-scenes.json`, change it, write in `simple` what the picture simplifies, give sources that are in `evidence.json`. The tests check the rest.
+
+## Putting real organs in the place of the drawn ones
+
+The engine uses a mesh from the model file whenever it finds a node with the part's id, and only draws the form when it does not. So a better model needs no change of code.
+
+BodyParts3D holds real shapes for three of the four. Add these nodes to `tools/assets/groups.json` and build the models as `docs/assets-and-licences.md` says:
+
+| Node | Ids in the atlas |
+|---|---|
+| `striatum` | caudate FJ1754 FJ1802, putamen FJ1776 FJ1823 (no accumbens in the atlas) |
+| `bowel` | colon FJ2566 FJ2572 FJ2567, rectum FJ2571, duodenum FJ2573, small bowel FJ2574 to FJ2628 (FJ2599 is missing) |
+| `arm-bones` | humerus FJ3262 FJ3368, radius FJ3277 FJ3349, ulna FJ3286 FJ3391 |
+| `lungs` | not in the atlas. Use the HuBMAP lung, CC BY 4.0, scaled to our ribcage: see `docs/body-guide.md` |
+
+Keep each model file under 1 MB; a test holds that. Afterwards leave `form` in `anatomy.json`: it stays as the way out if a file lacks the part.
+
+## Never run: look here first
+
+1. `npx tsc --noEmit -p . && npm test`. `src/body/picture.d.mts` gives the types of `picture.mjs`.
+2. Body page, moment `at-rest`: do the lungs sit inside the ribs, on the diaphragm, without cutting the heart? Shape and place are in `lungs()` in `forms.ts`.
+3. `breath-fast` and `slow-breath`: lungs and diaphragm must move together. The amounts are under `MOTION == 9` in `material.ts`.
+4. `belly-knot`: the bowel must stay behind the skin. `shaking` and `hands-tingle`: the arm bones must stay inside the arms, and the two hand nerves on them.
+5. A cheap phone: `body` is the heaviest look. If it drops frames, take `bowel` and `arm-bones` out of its `ghost` list.
