@@ -18,6 +18,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `autism` | yes, by `feels` | part | yes | yes | now yes (quiet, room, few words, by touch), family yes, when yes, where yes |
 | `jinn-or-fit` | yes, by `feels` | part | yes | yes | now yes, family yes (first aid by touch), when yes, where yes |
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |

@@ -3269,6 +3269,206 @@
    "app_use_bn": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-311",
+   "source_key": "NHSA",
+   "claim_bn": "মস্তিষ্ক অন্যভাবে গড়ে ওঠে; জন্ম থেকেই; অসুখ নয়; টিকা বা লালনপালন থেকে নয়; সারানোর কিছু নেই, সহায়তা আছে",
+   "source_title": "What is autism?",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/autism/what-is-autism/",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "ব্রিটিশ সাধারণ তথ্য; ঠিক কারণ অজানা বলে লেখা",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-312",
+   "source_key": "WHOA",
+   "claim_bn": "২০২১ সালে পৃথিবীতে প্রতি ১২৭ জনে প্রায় একজন; সামর্থ্য ও প্রয়োজন একেকজনের একেক রকম; টিকা কারণ নয়; তাড়াতাড়ি সহায়তা যোগাযোগে সাহায্য করে; পরিবারেরও সহায়তা লাগে",
+   "source_title": "Autism (fact sheet)",
+   "publisher": "WHO",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "বৈশ্বিক গড়; অনেক দেশের হিসাব জানা নেই",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-313",
+   "source_key": "NASM",
+   "claim_bn": "চাপ সইতে না পেরে সাময়িক নিয়ন্ত্রণ হারানো, দুষ্টুমি নয়; বিচার না করা, সময় দেওয়া, তাকাতে মানা করা, আলো ও শব্দ কমানো",
+   "source_title": "Meltdowns: a guide for all audiences",
+   "publisher": "National Autistic Society (UK)",
+   "url": "https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংস্থার পরামর্শ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সংস্থার পরামর্শ; মারধর বা ভিডিও করা নিয়ে আলাদা কথা নেই",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-314",
+   "source_key": "NASS",
+   "claim_bn": "শব্দ, আলো, ছোঁয়া, ভিড় বেশি বা কম টের পাওয়া; কানঢাকা, আগে থেকে জানানো, কম কথা; ক্ষতি না হলে নিজেকে শান্ত করার নড়াচড়া না থামানো",
+   "source_title": "Sensory processing",
+   "publisher": "National Autistic Society (UK)",
+   "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংস্থার পরামর্শ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সংস্থার পরামর্শ",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-315",
+   "source_key": "MELT",
+   "claim_bn": "৩২ জন বড় মানুষ বলেছেন, ইন্দ্রিয়, তথ্য ও আবেগের চাপে ভেসে যাওয়ার মতো লাগে, একা থাকতে চান",
+   "source_title": "The lived experience of meltdowns for autistic adults",
+   "publisher": "Autism 2023;27(6):1817-1825",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36632658/",
+   "doi": "10.1177/13623613221145783",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "গুণগত গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "ছোট গবেষণা; সারাংশ পড়া হয়েছে; শিশুদের নয়",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-316",
+   "source_key": "SYLA",
+   "claim_bn": "সিলেটের ২২ জন মা-বাবা: প্রথমে নজর, জিন বা ভাগ্য ভাবা; তাবিজ, পরে ডাক্তার; মাকে দোষ দেওয়া; বেশির ভাগ দায়িত্ব মায়ের",
+   "source_title": "Parenting in context: parents of autistic children in Sylhet",
+   "publisher": "International Journal of Anthropology and Ethnology 2023",
+   "url": "https://link.springer.com/article/10.1186/s41257-023-00089-w",
+   "doi": "10.1186/s41257-023-00089-w",
+   "published": "2023",
+   "accessed": "2026-12-23",
+   "evidence_type": "গুণগত গবেষণা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "২২ জন, এক এলাকা, ২০১৯; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-317",
+   "source_key": "DSAU",
+   "claim_bn": "ঢাকায় ইপনা (বিএমইউ); জেলা হাসপাতালে প্রাথমিক সেবা; বিশেষ সেবা শহরের বাইরে কম",
+   "source_title": "Autism care in Bangladesh (April 2024)",
+   "publisher": "The Daily Star",
+   "url": "https://www.thedailystar.net/node/3579956",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "সংবাদ; ফোন করে মিলিয়ে নিতে হবে",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-318",
+   "source_key": "DSBK",
+   "claim_bn": "সরকারি হাসপাতালে শিশু বিকাশ কেন্দ্র আছে, ২০০৮ থেকে; সেবা কমানোর খবর",
+   "source_title": "Shishu Bikash centres: specialist care for children with special needs",
+   "publisher": "The Daily Star",
+   "url": "https://tds-images.thedailystar.net/news/bangladesh/news/shishu-bikash-centres-govt-cuts-specialist-care-children-special-needs-3985071",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "কেন্দ্রগুলো কমছে, তাই \"আছে কি না জিজ্ঞেস করুন\" বলা হয়েছে",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-319",
+   "source_key": "PAAU",
+   "claim_bn": "অটিজম লুকানো হয়, মাকে দোষ দেওয়া হয়",
+   "source_title": "অটিজম ও মায়ের ওপর দোষ চাপানো নিয়ে লেখা",
+   "publisher": "প্রথম আলো (মতামত)",
+   "url": "https://www.prothomalo.com/opinion/column/cl7cywqjjx",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "মতামত",
+   "strength_bn": "দুর্বল",
+   "limitations_bn": "একজন লেখকের মত",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-320",
+   "source_key": "NHSG",
+   "claim_bn": "নামে সাড়া না দেওয়া, কথা দেরিতে আসা, কম ইশারা, শব্দ-আলো-কাপড়ে অস্বস্তি; মেয়েদের লক্ষণ চোখে পড়া কঠিন",
+   "source_title": "Signs of autism in children",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/autism/signs-in-children/",
+   "doi": "",
+   "published": "2026",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি স্বাস্থ্য তথ্য",
+   "strength_bn": "শক্তিশালী",
+   "limitations_bn": "লক্ষণ থাকলেই অটিজম নয়",
+   "related_topics": [
+    "T38"
+   ],
+   "app_use_bn": "অটিজম: অন্যভাবে গড়া একটা মন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

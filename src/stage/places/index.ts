@@ -22,7 +22,8 @@ import { brishti, sokal } from './tinghor';
 import { atur, bhor } from './atur';
 import { tuni } from './tuni';
 import { sondhya } from './sondhya';
+import { chorki } from './chorki';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
-export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela, kol, mor, baranda, nishi, akika, sanjh, ranna, bikel, boighor, badh, brishti, sokal, atur, bhor, tuni, sondhya };
+export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela, kol, mor, baranda, nishi, akika, sanjh, ranna, bikel, boighor, badh, brishti, sokal, atur, bhor, tuni, sondhya, chorki };

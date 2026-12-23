@@ -1,0 +1,1905 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "autism",
+ "version": "0.1.0",
+ "title": "অটিজম: জগৎটা যখন বেশি জোরে",
+ "subtitle": "আয়ানের চরকি",
+ "audience": "অটিস্টিক মানুষ, তাঁদের মা, বাবা, শিক্ষক, আর বাসে পাশে বসা যে কেউ",
+ "ages": [
+  "teen",
+  "adult",
+  "older"
+ ],
+ "contentNote": "এখানে শব্দ আর ভিড়ে একটি শিশুর কষ্ট পাওয়ার ছোট দৃশ্য আছে। আলো ও শব্দের ছবি ধীরে ওঠানামা করে। আয়ান বানানো চরিত্র।",
+ "objectives": [
+  "একজন অটিস্টিক শিশুর ভেতর থেকে জগৎটা কেমন লাগতে পারে",
+  "কানে হাত দিয়ে কেঁদে ওঠা কেন জেদ নয়, আর তখন কী করবেন",
+  "কখন, কোথায় আর কেন তাড়াতাড়ি সাহায্য নেবেন"
+ ],
+ "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।",
+ "scenes": [
+  {
+   "id": "au-onset",
+   "title": "চারটা রং",
+   "beat": "onset",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.05
+    }
+   },
+   "segments": [
+    {
+     "id": "au-onset-1",
+     "text": "লোকাল বাস। জানালার পাশে আয়ান, বয়স আট।",
+     "start": 0,
+     "end": 4.6,
+     "evidence": [],
+     "cue": {
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "au-onset-2",
+     "text": "লাল, হলুদ, নীল, সবুজ। আবার লাল।",
+     "start": 4.6,
+     "end": 8.5,
+     "evidence": [],
+     "cue": {
+      "view": "wheel",
+      "stage": {
+       "glow": [
+        "wheel"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "au-onset-3",
+     "text": "ঘুরতে দেখলে ওর মন শান্ত হয়। একই জিনিস বারবার দেখায় ভরসা আছে।",
+     "start": 8.5,
+     "end": 15.2,
+     "evidence": [
+      "leics-sensory",
+      "leics-differences"
+     ],
+     "cue": {
+      "view": "window",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-onset-4",
+     "text": "মা ডাকলে সে সব সময় ফেরে না। তবে শোনে।",
+     "start": 15.2,
+     "end": 19.8,
+     "evidence": [
+      "leics-differences"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-onset-5",
+     "text": "হঠাৎ হর্ন। গান। কারও ফোন। সব একসঙ্গে।",
+     "start": 19.8,
+     "end": 24.3,
+     "evidence": [],
+     "cue": {
+      "view": "noise",
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "ease": 5,
+      "stage": {
+       "stretch": 0.55,
+       "poses": {
+        "hero": "startle"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 24.3
+  },
+  {
+   "id": "au-body",
+   "title": "সব শব্দ সমান জোরে",
+   "beat": "body",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "noise",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.6,
+     "poses": {
+      "hero": "startle"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-body-1",
+     "text": "আপনার কানে বাসের শব্দ পেছনে পড়ে থাকে। আয়ানের কানে সব সামনে।",
+     "start": 0,
+     "end": 6.6,
+     "evidence": [
+      "nas-sensory"
+     ],
+     "audio": null
+    },
+    {
+     "id": "au-body-2",
+     "text": "আলো চোখে লাগে। জামার কলার ঘাড়ে খোঁচা দেয়।",
+     "start": 6.6,
+     "end": 11.6,
+     "evidence": [
+      "nas-sensory",
+      "leics-sensory"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "glow": [
+        "hot-neck"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-body-3",
+     "text": "বুক ধড়ফড় করে, শ্বাস ছোট হয়ে আসে।",
+     "start": 11.6,
+     "end": 15.9,
+     "evidence": [
+      "openstax-ans",
+      "nhs-anxiety-fear-panic"
+     ],
+     "cue": {
+      "stage": {
+       "glow": [
+        "hot-chest"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-body-4",
+     "text": "কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান।",
+     "start": 15.9,
+     "end": 21.2,
+     "evidence": [
+      "nas-sensory"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "recognise",
+    "prompt": "আপনার বা আপনার শিশুর কি এমন হয়?",
+    "note": "এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।",
+    "options": [
+     {
+      "text": "অনেক শব্দে মাথা ভরে যায়",
+      "cue": {
+       "view": "noise",
+       "stage": {
+        "stretch": 0.85,
+        "poses": {
+         "hero": "cover"
+        }
+       }
+      },
+      "reply": "অনেক অটিস্টিক মানুষ এমনটাই বলেন। অন্যদেরও ক্লান্ত থাকলে হতে পারে।",
+      "evidence": [
+       "nas-sensory",
+       "meltdown-2023"
+      ]
+     },
+     {
+      "text": "রোজকার নিয়ম বদলালে খুব কষ্ট হয়",
+      "cue": {
+       "view": "wheel",
+       "stage": {
+        "stretch": 0.5
+       }
+      },
+      "reply": "চেনা নিয়ম ভরসা দেয়। বদল হলে আগে থেকে জানলে সহজ হয়।",
+      "evidence": [
+       "leics-differences",
+       "nas-sensory"
+      ]
+     },
+     {
+      "text": "মানুষের ইশারা বা ঠাট্টা ধরতে পারি না",
+      "cue": {
+       "view": "crowd",
+       "stage": {
+        "away": [
+         "by"
+        ],
+        "stretch": 0.5
+       }
+      },
+      "reply": "কথা বোঝার ধরন আলাদা হতে পারে। সোজা কথা বললে সবার সুবিধা।",
+      "evidence": [
+       "nhs-autism",
+       "leics-differences"
+      ]
+     },
+     {
+      "text": "আমাদের এমন হয় না",
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "stretch": 0.1,
+        "poses": {
+         "hero": "gaze"
+        }
+       }
+      },
+      "reply": "তাহলে পাশের সিটে বসে দেখুন। বাসে, ক্লাসে, পাড়ায় এমন কেউ আছেন।",
+      "evidence": [
+       "who-autism"
+      ]
+     }
+    ]
+   },
+   "duration": 21.2
+  },
+  {
+   "id": "au-full",
+   "title": "চরকি আর দেখা যায় না",
+   "beat": "thoughts",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "window",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "startle"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-full-1",
+     "text": "চরকি এত জোরে ঘোরে যে রংগুলো আর আলাদা থাকে না।",
+     "start": 0,
+     "end": 5.2,
+     "evidence": [],
+     "cue": {
+      "view": "wheel"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-full-2",
+     "text": "থামাও। থামাও। থামাও।",
+     "start": 5.2,
+     "end": 8.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      },
+      "stage": {
+       "stretch": 1,
+       "poses": {
+        "hero": "cover"
+       },
+       "thoughts": [
+        "খুব জোরে",
+        "খুব আলো"
+       ]
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "au-full-3",
+     "text": "আয়ান কানে হাত চাপা দেয়। তারপর কেঁদে ওঠে।",
+     "start": 8.2,
+     "end": 13.1,
+     "evidence": [
+      "nas-meltdown"
+     ],
+     "cue": {
+      "view": "body",
+      "stage": {
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-full-4",
+     "text": "এটা জেদ নয়, চালাকিও নয়। ভেতরে আর জায়গা নেই।",
+     "start": 13.1,
+     "end": 18.4,
+     "evidence": [
+      "nas-meltdown",
+      "meltdown-2023"
+     ],
+     "cue": {
+      "view": "noise"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-full-5",
+     "text": "কেউ চিৎকার করেন, কেউ একদম চুপ হয়ে যান। দুটোই একই কষ্ট।",
+     "start": 18.4,
+     "end": 24.5,
+     "evidence": [
+      "leics-meltdown",
+      "nas-meltdown"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    }
+   ],
+   "note": "চরকি একটা উপমা। সব অটিস্টিক মানুষের অভিজ্ঞতা এক নয়।",
+   "duration": 24.5
+  },
+  {
+   "id": "au-brain",
+   "title": "মস্তিষ্ক অন্যভাবে গড়া",
+   "beat": "clear-thinking",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "face",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.9,
+     "poses": {
+      "hero": "cover"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-brain-1",
+     "text": "কান, চোখ আর ত্বকের খবর মস্তিষ্কে পৌঁছায়।",
+     "start": 0,
+     "end": 4.8,
+     "evidence": [
+      "openstax-senses"
+     ],
+     "cue": {
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0.8
+      },
+      "highlight": [
+       "temporal",
+       "occipital",
+       "motor-sensory"
+      ],
+      "labels": [
+       "temporal",
+       "occipital",
+       "motor-sensory"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "au-brain-2",
+     "text": "দরকারি খবরটা বেছে নেওয়ার কাজ সবার মস্তিষ্ক একভাবে করে না।",
+     "start": 4.8,
+     "end": 11.2,
+     "evidence": [
+      "nas-sensory",
+      "nhs-autism"
+     ],
+     "cue": {
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "ghost",
+       "thalamus": "solid",
+       "hippocampus": "ghost",
+       "amygdala": "ghost",
+       "hypothalamus": "ghost",
+       "pituitary": "ghost",
+       "cingulate": "ghost",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [
+       "thalamus"
+      ],
+      "labels": [
+       "thalamus"
+      ],
+      "cut": 0.4
+     },
+     "audio": null
+    },
+    {
+     "id": "au-brain-3",
+     "text": "অটিজম মানে মস্তিষ্কের বেড়ে ওঠার ধরন আলাদা। জন্ম থেকেই।",
+     "start": 11.2,
+     "end": 17.3,
+     "evidence": [
+      "nhs-autism",
+      "who-autism"
+     ],
+     "cue": {
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "cut": 0
+     },
+     "audio": null
+    },
+    {
+     "id": "au-brain-4",
+     "text": "টিকা থেকে হয় না। মায়ের ভুল থেকেও নয়।",
+     "start": 17.3,
+     "end": 21.9,
+     "evidence": [
+      "nhs-autism",
+      "who-autism"
+     ],
+     "cue": {
+      "view": "near",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "stretch": 0.6,
+       "poses": {
+        "hero": "cover",
+        "near": "notice"
+       }
+      },
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "au-brain-5",
+     "text": "পৃথিবীতে প্রতি ১২৭ জনে প্রায় একজন অটিস্টিক।",
+     "start": 21.9,
+     "end": 27,
+     "evidence": [
+      "who-autism"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    }
+   ],
+   "note": "সরল করা ছবি। ঠিক কেন এমন হয়, গবেষকেরা এখনো পুরো জানেন না।",
+   "duration": 27
+  },
+  {
+   "id": "au-stare",
+   "title": "বাসভরা চোখ",
+   "beat": "companion",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "crowd",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "by"
+     ],
+     "stretch": 0.9,
+     "stare": 0.6,
+     "poses": {
+      "hero": "cover",
+      "near": "notice"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-stare-1",
+     "text": "বাসসুদ্ধ লোক তাকিয়ে আছে।",
+     "start": 0,
+     "end": 3.4,
+     "evidence": [
+      "nas-meltdown"
+     ],
+     "audio": null
+    },
+    {
+     "id": "au-stare-2",
+     "text": "এত বড় ছেলে, এভাবে কাঁদে! মা কিছু শেখায়নি?",
+     "start": 3.4,
+     "end": 8.4,
+     "evidence": [],
+     "voice": "other",
+     "who": "far",
+     "audio": null
+    },
+    {
+     "id": "au-stare-3",
+     "text": "আমি রোজ চেষ্টা করি। কাউকে বোঝাতে পারি না।",
+     "start": 8.4,
+     "end": 13.2,
+     "evidence": [
+      "sylhet-autism",
+      "pa-autism"
+     ],
+     "cue": {
+      "view": "near",
+      "stage": {
+       "away": [
+        "far",
+        "farther",
+        "by"
+       ],
+       "stare": 0,
+       "poses": {
+        "hero": "cover",
+        "near": "tired"
+       }
+      }
+     },
+     "voice": "companion",
+     "who": "near",
+     "audio": null
+    },
+    {
+     "id": "au-stare-4",
+     "text": "এই দেশে অনেক মা এই কথা একাই বয়ে বেড়ান। দোষটা তাঁর নয়।",
+     "start": 13.2,
+     "end": 19.4,
+     "evidence": [
+      "sylhet-autism",
+      "pa-autism"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "say",
+    "prompt": "আপনি পাশের যাত্রী। কী করবেন?",
+    "cue": {
+     "view": "crowd",
+     "stage": {
+      "away": [
+       "by"
+      ],
+      "stretch": 0.8
+     }
+    },
+    "options": [
+     {
+      "text": "\"একটা চড় দিলেই চুপ করবে।\"",
+      "fits": false,
+      "cue": {
+       "view": "body",
+       "stage": {
+        "away": [
+         "far",
+         "farther",
+         "by"
+        ],
+        "stretch": 1
+       }
+      },
+      "reply": "ভয় যোগ হলে ভেতরটা আরও ভরে যায়। মারা কোনো সাহায্য নয়।",
+      "evidence": [
+       "nas-meltdown",
+       "endcp-bd"
+      ]
+     },
+     {
+      "text": "তাকানো বন্ধ করে একটু সরে দাঁড়াব",
+      "fits": true,
+      "cue": {
+       "view": "pair",
+       "stage": {
+        "away": [
+         "far",
+         "farther",
+         "by"
+        ],
+        "stretch": 0.45
+       }
+      },
+      "reply": "জায়গা আর একটু নীরবতা। এটাই সবচেয়ে বড় সাহায্য।",
+      "evidence": [
+       "nas-meltdown"
+      ]
+     },
+     {
+      "text": "মোবাইলে ভিডিও করব",
+      "fits": false,
+      "cue": {
+       "view": "crowd",
+       "stage": {
+        "away": [
+         "by"
+        ],
+        "stretch": 1,
+        "stare": 1
+       }
+      },
+      "reply": "কারও কষ্টের মুহূর্ত দেখানোর জিনিস নয়। শিশুর তো নয়ই।",
+      "evidence": [
+       "nas-meltdown"
+      ]
+     },
+     {
+      "text": "\"আপা, কিছু লাগবে?\" নিচু গলায়",
+      "fits": true,
+      "cue": {
+       "view": "near",
+       "stage": {
+        "away": [
+         "far",
+         "farther",
+         "by"
+        ],
+        "stretch": 0.5,
+        "poses": {
+         "near": "shrug"
+        }
+       }
+      },
+      "reply": "মা জানেন কী লাগবে। জিজ্ঞেস করাটাই ভরসা।",
+      "evidence": [
+       "nas-meltdown",
+       "sylhet-autism"
+      ]
+     }
+    ]
+   },
+   "duration": 19.4
+  },
+  {
+   "id": "au-belief",
+   "title": "দাদির তাবিজ",
+   "beat": "belief",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "dadi",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.45,
+     "poses": {
+      "hero": "storm",
+      "near": "toLeft"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-belief-1",
+     "text": "কারও নজর লেগেছে। আরেকটা তাবিজ আনব।",
+     "start": 0,
+     "end": 4.2,
+     "evidence": [],
+     "voice": "other",
+     "who": "dadi",
+     "audio": null
+    },
+    {
+     "id": "au-belief-2",
+     "text": "দাদি ভালোবেসেই বলেন। অনেক পরিবার প্রথমে এটাই ভাবে।",
+     "start": 4.2,
+     "end": 9.8,
+     "evidence": [
+      "sylhet-autism"
+     ],
+     "cue": {
+      "view": "three"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-belief-3",
+     "text": "দোয়া মনে শক্তি দেয়। তবে অটিজম কোনো নজর বা অভিশাপ নয়।",
+     "start": 9.8,
+     "end": 15.9,
+     "evidence": [
+      "nhs-autism",
+      "who-autism"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-belief-4",
+     "text": "তাবিজ আর অপেক্ষায় বছর চলে গেলে শেখার সময়টাও চলে যায়।",
+     "start": 15.9,
+     "end": 22,
+     "evidence": [
+      "sylhet-autism",
+      "who-autism"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-belief-5",
+     "text": "দোয়া চলুক। সঙ্গে ওকে বোঝে, এমন মানুষও খুঁজুন।",
+     "start": 22,
+     "end": 27.3,
+     "evidence": [
+      "who-autism"
+     ],
+     "cue": {
+      "view": "three",
+      "stage": {
+       "poses": {
+        "hero": "awake",
+        "near": "toLeft",
+        "dadi": "toRight"
+       }
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 27.3
+  },
+  {
+   "id": "au-calm",
+   "title": "জগৎটা একটু নামিয়ে দিন",
+   "beat": "steps",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "pair",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 114,
+     "breathRate": 24,
+     "breathDepth": 0.65,
+     "tension": 0.6
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.8,
+     "poses": {
+      "hero": "cover",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-calm-1",
+     "text": "এই সময় বোঝানো, বকা বা প্রশ্ন কাজে আসে না।",
+     "start": 0,
+     "end": 4.9,
+     "evidence": [
+      "nas-meltdown",
+      "nas-sensory"
+     ],
+     "audio": null
+    },
+    {
+     "id": "au-calm-2",
+     "text": "কথা কম। গলা নিচু। তাড়া নেই।",
+     "start": 4.9,
+     "end": 8.5,
+     "evidence": [
+      "nas-meltdown",
+      "nas-sensory"
+     ],
+     "cue": {
+      "view": "near"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-calm-3",
+     "text": "শিশুকে নয়, চারপাশটাকে বদলান।",
+     "start": 8.5,
+     "end": 12.2,
+     "evidence": [
+      "nas-meltdown"
+     ],
+     "cue": {
+      "view": "touch"
+     },
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "touch",
+    "prompt": "আয়ানের জন্য বাসটা শান্ত করুন। একে একে ছুঁয়ে দিন।",
+    "note": "কানে টুপি বা হেডফোনও অনেকের কাজে লাগে। কার কী লাগে, সে-ই সবচেয়ে ভালো জানে।",
+    "done": "শব্দ সরে গেছে। চারটা রং আবার আলাদা।",
+    "cue": {
+     "view": "touch",
+     "physiology": {
+      "heartRate": 72,
+      "breathRate": 13,
+      "breathDepth": 0.45,
+      "tension": 0
+     },
+     "parts": {
+      "prefrontal": "hidden",
+      "motor-sensory": "hidden",
+      "parietal": "hidden",
+      "temporal": "hidden",
+      "occipital": "hidden",
+      "corpus-callosum": "hidden",
+      "thalamus": "hidden",
+      "hippocampus": "hidden",
+      "amygdala": "hidden",
+      "hypothalamus": "hidden",
+      "pituitary": "hidden",
+      "cingulate": "hidden",
+      "heart-ventricles": "hidden",
+      "heart-atria": "hidden",
+      "coronary-arteries": "hidden",
+      "great-arteries": "hidden",
+      "pulmonary-arteries": "hidden",
+      "great-veins": "hidden",
+      "insula": "hidden",
+      "brainstem": "hidden",
+      "cerebellum": "hidden",
+      "airways": "hidden",
+      "diaphragm": "hidden",
+      "spine": "hidden",
+      "adrenals": "hidden",
+      "stomach": "hidden",
+      "skin": "hidden",
+      "ribcage": "hidden"
+     },
+     "ease": 12,
+     "stage": {
+      "stretch": 0,
+      "poses": {
+       "hero": "toLeft",
+       "near": "toRight"
+      }
+     }
+    },
+    "from": {
+     "stretch": 0.9,
+     "pale": 0.3
+    },
+    "spots": [
+     {
+      "mark": "speaker",
+      "name": "গানের বাক্স",
+      "reply": "চালককে বললে তিনি গানটা কমিয়ে দেন।",
+      "evidence": [
+       "nas-meltdown",
+       "nas-sensory"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "shade",
+      "name": "জানালার পর্দা",
+      "reply": "চোখে আর আলো বেঁধে না।",
+      "evidence": [
+       "nas-meltdown",
+       "nas-sensory"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "near",
+      "name": "মা",
+      "reply": "মা মাঝখানে বসলেন। না ছুঁয়ে, পাশে।",
+      "evidence": [
+       "nas-meltdown"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     },
+     {
+      "mark": "wheel",
+      "name": "চরকি",
+      "reply": "হাত নাড়া, দোলা, ঘুরতে দেখা: এভাবেই সে নিজেকে শান্ত করে। থামাবেন না।",
+      "evidence": [
+       "leics-sensory",
+       "nas-sensory"
+      ],
+      "cue": {
+       "view": "touch"
+      }
+     }
+    ]
+   },
+   "duration": 12.2
+  },
+  {
+   "id": "au-school",
+   "title": "আলাদা, কম নয়",
+   "beat": "hope",
+   "lens": "outside",
+   "setting": "rural",
+   "state": {
+    "view": "by",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther"
+     ],
+     "stretch": 0.15,
+     "poses": {
+      "hero": "toLeft",
+      "near": "notice"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-school-1",
+     "text": "আয়ান আমার ক্লাসে পড়ে। ওকে সামনের কোণে বসাই, দরজা থেকে দূরে।",
+     "start": 0,
+     "end": 6.6,
+     "evidence": [
+      "nas-sensory"
+     ],
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "au-school-2",
+     "text": "দিনের কাজগুলো ছবিতে এঁকে দিই। কী হবে, আগে জানলে ওর ভয় কমে।",
+     "start": 6.6,
+     "end": 13.1,
+     "evidence": [
+      "nas-sensory",
+      "leics-differences"
+     ],
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "au-school-3",
+     "text": "চাকা কীভাবে ঘোরে, ও আমাকে শেখায়।",
+     "start": 13.1,
+     "end": 17.2,
+     "evidence": [
+      "leics-differences"
+     ],
+     "cue": {
+      "view": "wheel",
+      "stage": {
+       "away": [
+        "far",
+        "farther",
+        "by"
+       ],
+       "glow": [
+        "wheel"
+       ]
+      }
+     },
+     "voice": "companion",
+     "who": "by",
+     "audio": null
+    },
+    {
+     "id": "au-school-4",
+     "text": "কেউ কথা বলেন না, কেউ বেশি বলেন। কারও সারা জীবন সাহায্য লাগে, কেউ একাই চলেন।",
+     "start": 17.2,
+     "end": 25.1,
+     "evidence": [
+      "who-autism",
+      "nhs-autism"
+     ],
+     "cue": {
+      "view": "window",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-school-5",
+     "text": "মেয়েদের আর বড়দের অটিজম অনেক সময় চোখে পড়ে না। তাঁরা লুকিয়ে ক্লান্ত হয়ে যান।",
+     "start": 25.1,
+     "end": 33.5,
+     "evidence": [
+      "leics-differences",
+      "meltdown-2023"
+     ],
+     "cue": {
+      "view": "face"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-school-6",
+     "text": "লক্ষ্য তাকে বদলে ফেলা নয়। লক্ষ্য তার পথটা সহজ করা।",
+     "start": 33.5,
+     "end": 39.2,
+     "evidence": [
+      "nhs-autism",
+      "who-autism"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 39.2
+  },
+  {
+   "id": "au-doctor",
+   "title": "কখন দেখাবেন",
+   "beat": "help",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
+   },
+   "segments": [
+    {
+     "id": "au-doctor-1",
+     "text": "নাম ধরে ডাকলে ফেরে না, আঙুল দিয়ে দেখায় না, কথা আসতে দেরি: দেখিয়ে নিন।",
+     "start": 0,
+     "end": 7.6,
+     "evidence": [
+      "nhs-autism-signs"
+     ],
+     "cue": {
+      "view": "talk"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-doctor-2",
+     "text": "আগে যে কথা বলত, তা হারিয়ে গেলে একদম দেরি নয়।",
+     "start": 7.6,
+     "end": 12.9,
+     "evidence": [
+      "nice-cg128"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-doctor-3",
+     "text": "কান পরীক্ষা করব, খেলা দেখব, আপনার কথা শুনব। রক্ত পরীক্ষায় অটিজম ধরা পড়ে না।",
+     "start": 12.9,
+     "end": 21,
+     "evidence": [
+      "cdc-autism-screening",
+      "nice-cg128"
+     ],
+     "cue": {
+      "view": "doctor"
+     },
+     "voice": "other",
+     "who": "doctor",
+     "audio": null
+    },
+    {
+     "id": "au-doctor-4",
+     "text": "ওষুধ অটিজম সরায় না। কথা, খেলা আর রোজকার কাজ শেখার সাহায্যই আসল।",
+     "start": 21,
+     "end": 27.9,
+     "evidence": [
+      "nhs-autism",
+      "who-autism"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-doctor-5",
+     "text": "মেডিকেল কলেজে শিশু বিকাশ কেন্দ্র আছে কি না জিজ্ঞেস করুন। ঢাকায় ইপনা। শিশু ডাক্তার দিয়েও শুরু করা যায়।",
+     "start": 27.9,
+     "end": 38.5,
+     "evidence": [
+      "ds-autism-2024",
+      "ds-bikash"
+     ],
+     "cue": {
+      "view": "door",
+      "stage": {
+       "glow": [
+        "door"
+       ]
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-doctor-6",
+     "text": "মায়েরও বিশ্রাম দরকার। তাঁর মন ভেঙে এলে তাঁর জন্যও সাহায্য আছে।",
+     "start": 38.5,
+     "end": 45.3,
+     "evidence": [
+      "who-autism",
+      "sylhet-autism"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    }
+   ],
+   "duration": 45.3
+  },
+  {
+   "id": "au-close",
+   "title": "আরেক দিনের বাস",
+   "beat": "prepare",
+   "lens": "inside",
+   "setting": "rural",
+   "state": {
+    "view": "three",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 98,
+     "breathRate": 19,
+     "breathDepth": 0.55,
+     "tension": 0.3
+    },
+    "cut": 0,
+    "stage": {
+     "place": "chorki",
+     "away": [
+      "far",
+      "farther",
+      "by"
+     ],
+     "stretch": 0.2,
+     "poses": {
+      "hero": "toLeft",
+      "near": "toRight"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "au-close-1",
+     "text": "আজ মা আগেই বলে রেখেছেন, কোন বাস, কতক্ষণ, কোথায় নামব।",
+     "start": 0,
+     "end": 5.9,
+     "evidence": [
+      "nas-sensory"
+     ],
+     "audio": null
+    },
+    {
+     "id": "au-close-2",
+     "text": "তাবিজের পাশে দাদির ব্যাগে এখন একটা কানটুপিও থাকে।",
+     "start": 5.9,
+     "end": 11.5,
+     "evidence": [
+      "nas-sensory"
+     ],
+     "cue": {
+      "view": "dadi"
+     },
+     "audio": null
+    },
+    {
+     "id": "au-close-3",
+     "text": "মা, দেখো। চার।",
+     "start": 11.5,
+     "end": 14.5,
+     "evidence": [],
+     "cue": {
+      "view": "pair"
+     },
+     "voice": "other",
+     "who": "hero",
+     "audio": null
+    }
+   ],
+   "interaction": {
+    "type": "settle",
+    "prompt": "আয়ানের চরকিতে আস্তে ফুঁ দিন। একটা লম্বা ফুঁ, একবার ছোঁয়া।",
+    "done": "রংগুলো ঘুরছে, একটা একটা করে।",
+    "note": "লম্বা করে শ্বাস ছাড়লে আপনার শরীরও একটু ধীর হতে পারে।",
+    "rates": [
+     98,
+     90,
+     82,
+     74
+    ],
+    "cue": {
+     "view": "wheel",
+     "stage": {
+      "stretch": 0,
+      "glow": [
+       "wheel"
+      ]
+     }
+    }
+   },
+   "duration": 14.5
+  }
+ ],
+ "casting": {
+  "chamber": {
+   "hero": "tutul",
+   "near": "salma"
+  }
+ },
+ "keyTerms": [
+  {
+   "term": "অটিজম",
+   "en": "Autism",
+   "meaning": "জন্ম থেকে মস্তিষ্কের বেড়ে ওঠার একটা আলাদা ধরন। যোগাযোগ, পছন্দ আর শব্দ, আলো বা ছোঁয়া টের পাওয়ার ধরন আলাদা হয়। অসুখ নয়, কারও দোষও নয়।",
+   "evidence": [
+    "nhs-autism",
+    "who-autism"
+   ]
+  },
+  {
+   "term": "মেল্টডাউন",
+   "en": "Meltdown",
+   "meaning": "চারপাশের চাপ আর সইতে না পেরে নিজের ওপর নিয়ন্ত্রণ কিছুক্ষণের জন্য হারিয়ে ফেলা। জেদ বা দুষ্টুমি নয়।",
+   "evidence": [
+    "nas-meltdown",
+    "meltdown-2023"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "question": "বাসে একটি শিশু কানে হাত দিয়ে চিৎকার করছে। কোনটা সাহায্য করে?",
+   "options": [
+    "জোরে ধমক দেওয়া",
+    "শব্দ আর ভিড় কমানো",
+    "কারণ জিজ্ঞেস করতে থাকা"
+   ],
+   "answer": 1,
+   "explain": "এ সময় ভেতরটা ভরে আছে। শব্দ, আলো, ভিড় আর কথা কমালে তবেই জায়গা হয়।",
+   "scene": "au-calm",
+   "evidence": [
+    "nas-meltdown"
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "অটিজম কেন হয়?",
+   "options": [
+    "মায়ের ভুলে",
+    "টিকার কারণে",
+    "মস্তিষ্ক জন্ম থেকেই একটু অন্যভাবে গড়ে ওঠে বলে"
+   ],
+   "answer": 2,
+   "explain": "টিকা বা মায়ের কাজ থেকে অটিজম হয় না। ঠিক কারণ এখনো পুরো জানা যায়নি।",
+   "scene": "au-brain",
+   "evidence": [
+    "nhs-autism",
+    "who-autism"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "জেদ নয়। ভেতরে আর জায়গা নেই।",
+   "still": "au-full-4"
+  },
+  {
+   "text": "শিশুকে নয়, চারপাশটাকে বদলান।",
+   "still": "au-calm-3"
+  },
+  {
+   "text": "মায়ের দোষ নয়, নজরও নয়।",
+   "still": "au-stare-4"
+  },
+  {
+   "text": "আলাদা, কম নয়।",
+   "still": "au-school-3"
+  }
+ ],
+ "safetyNotes": [
+  "চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।",
+  "অটিজমকে অসুখ বা সারানোর জিনিস বলা হয়নি। কাউকে বদলে ফেলার কথা নেই।",
+  "একজন আয়ান সব অটিস্টিক মানুষের কথা বলে না। যাঁরা কথা বলেন না বা বেশি সাহায্য লাগে, তাঁদের কথাও বলা হয়েছে।",
+  "আলো আর শব্দের বৃত্ত ধীরে ওঠানামা করে, ঝিকিমিকি নেই। শব্দে সংবেদনশীল মানুষের জন্য জোরে কোনো আওয়াজ বাজে না।",
+  "অটিস্টিক মানুষ ও তাঁদের পরিবার, আর শিশু বিকাশ বিশেষজ্ঞ এই গল্প দেখবেন।",
+  "সেবার জায়গা বদলাতে পারে। প্রকাশের আগে আবার মিলিয়ে নিতে হবে।"
+ ],
+ "review": {
+  "clinical": "REVIEW REQUIRED",
+  "script": "REVIEW REQUIRED",
+  "visual": "REVIEW REQUIRED",
+  "language": "REVIEW REQUIRED",
+  "reviewer": null,
+  "reviewedAt": null
+ },
+ "publishStatus": "PROTOTYPE",
+ "revisions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-23",
+   "note": "আয়ানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  }
+ ],
+ "duration": 254.9
+}

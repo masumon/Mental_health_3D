@@ -38,7 +38,7 @@
   "T35": {"state": "building", "branch": "story/body-pain", "name": "শরীরে কষ্ট, রিপোর্ট স্বাভাবিক"},
   "T36": {"state": "building", "branch": "story/phobia", "name": "একটা জিনিসের তীব্র ভয় (ফোবিয়া)"},
   "T37": {"state": "done", "in_app": ["jinn-or-fit"]},
-  "T38": {"state": "building", "branch": "a story/ branch", "name": "অটিজম: অন্যভাবে দেখা একটা মন"},
+  "T38": {"state": "done", "in_app": ["autism"]},
   "T39": {"state": "building", "branch": "a story/ branch", "name": "মন বসে না, স্থির থাকা যায় না (ADHD)"},
   "T40": {"state": "building", "branch": "a story/ branch", "name": "খাওয়া আর শরীর নিয়ে কষ্ট"},
   "T41": {"state": "building", "branch": "story/caught-between", "name": "মাঝখানে আটকে পড়া মানুষ: স্ত্রী, মা-বাবা ও ভাই-বোনের মাঝে একজন পুরুষ"},

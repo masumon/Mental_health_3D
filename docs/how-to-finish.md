@@ -20,7 +20,6 @@ Checking what is built but never tried is a separate list: [not-tested](not-test
 Two topics need more care than the rest:
 
 - **T40 (food and body)**: no weights, calories, targets, diets, before-and-after bodies or ways of losing weight, not even as a bad example. Show the worry, the family table, the help.
-- **T38 (autism)**: a way of being, not an illness to be cured. Never "স্বাভাবিক করা". Early support, a kind school, a rested parent.
 
 ## 2. Gaps in the stories that exist
 
