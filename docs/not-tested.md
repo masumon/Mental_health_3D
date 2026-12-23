@@ -4,14 +4,32 @@ The honest list. The code is written on a machine without a graphics card, a spe
 
 When something passes, write the date, device and commit beside it. When it fails, fix it or open an issue and link it.
 
-## Checked on the build machine (Linux, software drawing)
+## Do this first, on the PC
+
+```powershell
+git pull
+npm ci
+npm run check
+```
+
+That is the whole list, in the right order: lessons from their sources, types, build, the missing pictures, build again, tests, browser suites. It goes on after a fault, and writes everything to `test-results/check.txt`. `npm run check -- quick` leaves out the browser suites. Drawing the pictures needs Chrome or Edge and takes the longest.
+
+Then tell the coding agent:
+
+> Read AGENTS.md and docs/not-tested.md. Then open test-results/check.txt and fix what it shows, one cause at a time, with the smallest change. Do not skip or weaken a test. Run `npm run check -- quick` after each fix. When it is clean, go through "Not looked at" with me and update docs/not-tested.md.
+
+**Pictures that are missing now**: 1002 of them (`after-flood` all 50, `after-trauma` all 48, `bipolar` all 53, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `exam-bullying` all 56, `first-year` all 53, `gambling` all 55, `jinn-or-fit` all 45, `low-mood` 42, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `panic-inside` 3, `postpartum` all 56, `pregnancy` all 59, `sleep-paralysis` 1, `tension` 2, `unreality` 1). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
+
+## What was checked, and when
 
 | What | Last time | On |
 |---|---|---|
-| TypeScript, unit tests, `npm run build` | every push to `main` | the pushed commit |
-| Browser suites, all | 2026-12-22 | `7e51c83`, **older than the current code** |
-| Home, help and credits pages looked at, phone and wide | 2026-12-23 | current words |
+| Types, build | 2026-12-23, about 03:40 UTC, clean | the first ten lessons |
+| Unit tests | the same time: 109 of 112 passed; the other 3 only missed pictures | the same |
+| Browser suites, all | 2026-12-22 | `7e51c83`, **much older than the current code** |
+| Home, help and credits pages looked at, phone and wide | 2026-12-23 | before the later merges |
 | Debug APK built with Debian's tools | 2026-12-22 | `7e51c83` |
+| **Everything merged after that** | **never run, only read** | `after-trauma` and every row below it, `tools/check.mjs`, the later changes in `src/stage`, the new lines in older stories. Only the generators that write the lessons, the topic pages and the registers were used |
 
 ## Not run
 
@@ -24,11 +42,13 @@ When something passes, write the date, device and commit beside it. When it fail
 
 ## Not looked at
 
-- [ ] All six stories played from start to end by a person, at the calm pace, with sound
+- [ ] All twenty-six lessons played from start to end by a person, at the calm pace, with sound
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
+- [ ] The living body (`src/content/body-scenes.json`): lungs, bowel, striatum and arm bones are shapes drawn in code and have never been seen. The order to look in is at the end of [body-scene](body-scene.md)
 - [ ] Start page and end page of each story after the text changes
+- [ ] The lines added to older stories, with the picture under each: `in-thoughts-3b`, `in-thoughts-4b`, `in-belief-6`, `te-outside-5`, `te-help-5b`, `un-help-5b`, `sl-help-5a`, `dr-wake-5`, `dr-help-4b`, `lo-help-2b`, `lo-help-5b`, `oc-doctor-6b`, `at-help-3b`, `co-help-3b`
 - [ ] TalkBack with a person
 
 ## Not heard
@@ -55,7 +75,7 @@ When something passes, write the date, device and commit beside it. When it fail
 | 2026-12-23 | `ocd` | types, unit tests, build | its browser suite `ocd`, sound, a phone; the lines on prayer and faith by a religious scholar |
 | 2026-12-23 | `after-trauma` | read only, not run | its browser suite `after-trauma`, sound, a phone; its 47 still pictures; hearing by someone who has lived through a crash |
 | 2026-12-23 | `children-away` | read only, not run | its browser suite `children-away`, sound, a phone; its 49 still pictures; the medical lines by a gynaecologist |
-| 2026-12-23 | `childless` | read only, not run | its browser suite `childless`, sound, a phone |
+| 2026-12-23 | `childless` | read only, not run | its browser suite `childless`, sound, a phone; its still pictures. Look at: her hands on the quilt, the needle and the threads that pull; the medical lines by a gynaecologist |
 | 2026-12-23 | `memory` | read only, not run | its browser suite `memory`, sound, a phone; its still pictures; two new places, the kitchen and the library in the head |
 | 2026-12-23 | `after-flood` | read only, not run | its browser suite `after-flood`, sound, a phone; its still pictures; the new yard under the embankment |
 | 2026-12-23 | `pregnancy` | read only, not run | its browser suite `pregnancy`, sound, a phone; its still pictures. Look at: her hand on the belly, the quilts, the light in the belly, the bowl and its drops, the van at the door, all six things within reach of a finger on a phone; the danger signs by an obstetrician |
@@ -65,3 +85,26 @@ When something passes, write the date, device and commit beside it. When it fail
 | 2026-12-23 | `first-minutes` | read only, not run | its browser suite `first-minutes`, sound, a phone; its 56 still pictures; the fit, faint and drink scenes by a first-aid trainer; the scene about not wanting to live by a psychiatrist |
 | 2026-12-23 | `when-to-go` | read only, not run | its browser suite `when-to-go`, sound, a phone; its 43 still pictures; the new mother and the old person by a psychiatrist and a physician; the line on early death by the reviewer |
 | 2026-12-23 | `therapies` | read only, not run | its browser suite `therapies`, sound, a phone; its 49 still pictures; a psychologist for the talking treatments, a psychiatrist for the two scenes on medicine |
+| 2026-12-23 | `old-age` | read only, not run | its browser suite `old-age`, sound, a phone; its still pictures; the yard now and fifty years ago, the five windows that shut and open |
+| 2026-12-23 | `coming-back` | read only, not run | its browser suite `coming-back`, sound, a phone; its still pictures; the bus stand and its touch targets |
+| 2026-12-23 | `first-year` (Tania's first year) | read only, not run | types, unit tests, build, its browser suite `first-year`, sound, a phone; its still pictures. Look at: the five names on the jars from the `touch` view, the shadow on the night wall beside the partition, the hands on the pots, Arif's two places (at the door and at the stove) never both showing. The line between the strain of a new home and abuse by a specialist |
+| 2026-12-23 | `men` | read only, not run | its browser suite `men`, sound, a phone; its still pictures; the sack that grows on his shoulder, the river steps and the shared room abroad |
+| 2026-12-23 | `jinn-or-fit` (Rehana; new place `sondhya` built on `uthan`) | read only, not run | types, tests and build; its browser suite `jinn-or-fit`, sound, a phone; its still pictures; look at Rehana on her side on the mat (nothing passes through the floor, the shawl is under her head), at the three wires and the bulb, at whether her mother hides her from the camera, and measure that the bulb never flashes more than three times a second; the medical lines by a neurologist, the lines on belief by a religious scholar |
+| 2026-12-23 | `bipolar` | read only, not run | types, unit tests, build, its browser suite `bipolar`, sound, a phone; its 53 still pictures (`npm run stills -- --missing`). Look at: the regulator's six numbers and its pointer (0 to 5 must match the line), the papers around the fan and on the floor, whether they pass through the lamp or a face, the fan at nought really stopped, all five touch spots inside `steady` on a tall phone, and that the mess in `panic-inside` and `ocd` looks as before |
+| 2026-12-23 | `exam-bullying` (Arko, Himel; new places `porar` and `maath`) | read only, not run | types, tests and build; its browser suite `exam-bullying`, sound, a phone; its 56 still pictures; look at the page growing behind the table, the four doors in it, father's plate on the bed, the boys seated on the ring round the tree, the phone's red light, the paper scraps round him, the kite and the flag; the lines on thoughts of not living by a specialist |
+| 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
+
+## Look here first: `postpartum`
+
+New code that nobody has seen drawn. `npm run check`, then open `#/lesson/postpartum`, and look at these:
+
+| Look at | Where | If it is wrong |
+|---|---|---|
+| The baby lies in the arms, no hand goes through it, its face is up | `pp-body-2`, `pp-lamp-2` (Rafiq), `pp-onset-3` (standing) | `ARMS` in `src/stage/places/atur.ts` (feet, head, which way it faces) and `HOLDING` in `src/stage/poses.ts` |
+| At first the lamp holds only the baby; after four touches it holds the mother too | `pp-lamp`, the touch | `hole`, `BEAM` and `mask` in `atur.ts`. With low quality there are no shadows, and only the cone of light shows it |
+| Rozina asleep under the quilt, her head on the pillow | `pp-lamp-3`, `pp-close-1` | `LIE`, `PILLOW` and `spread` in `atur.ts` |
+| Rafiq in the corner is not inside the wall or the table | `pp-father-1` | the `far` entry in `cast` |
+| The four things can be touched on an upright phone and are not under the panel | `pp-lamp` | the `touch` shot in `atur.ts` |
+| Faces are not lost in the dark | every night scene | `light` in `atur.ts`: `fill` first |
+
+`low-mood`: 19 of its pictures are in `public/fallback`; `npm run stills -- --missing` draws the rest, and all of `postpartum`.

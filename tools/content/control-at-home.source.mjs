@@ -90,9 +90,9 @@ export default {
       id: 'co-outside', title: 'সিঁড়ির ওপাশ থেকে', beat: 'companion', lens: 'outside', setting: 'urban',
       state: start('bhara', 'landing', passing, {}),
       segments: [
-        { text: 'পাশের ঘরের জমিলা সিঁড়িতে থামলেন।', ev: [] },
+        { text: 'পাশের ঘরের হেনা সিঁড়িতে থামলেন।', ev: [] },
         { text: 'আগে কত হাসত। এখন ডাকলেও সাড়া দেয় না।', ev: ['govuk-abuse', 'nhs-abuse'], ...outsider, cue: { view: 'outside' } },
-        { text: 'লোকে ভাবে দেমাগ। জমিলার চোখ গেল ছিটকিনিতে।', ev: ['govuk-abuse'], cue: { view: 'latch' } },
+        { text: 'লোকে ভাবে দেমাগ। হেনার চোখ গেল ছিটকিনিতে।', ev: ['govuk-abuse'], cue: { view: 'latch' } },
         { text: 'কারও সঙ্গে মেশা বন্ধ, ফোন বন্ধ, সব কথায় ভয়। এগুলো চিহ্ন হতে পারে।', ev: ['govuk-abuse', 'nhs-abuse'], cue: { view: 'landing' } },
         { text: 'তিনি ঠিক করলেন, সালমা যখন একা, তখন আসবেন।', ev: ['who-lives-2014', 'ndah-supporter'], cue: { view: 'outside' } },
       ],
@@ -119,7 +119,7 @@ export default {
         { text: 'একজন বিশ্বাস করলেই ঘরটা আর অত ছোট থাকে না।', ev: ['who-lives-2014'], cue: { view: 'wide', stage: { stretch: 0.15 } } },
       ],
       interaction: {
-        type: 'say', prompt: 'আপনি জমিলার জায়গায় হলে কী বলতেন?',
+        type: 'say', prompt: 'আপনি হেনার জায়গায় হলে কী বলতেন?',
         options: [
           { text: 'আমি শুনছি। দোষ আপনার নয়।', fits: true, cue: { view: 'pair', stage: { stretch: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বিশ্বাস আর শোনা, দুটোই আগে। খুঁটিয়ে জেরা নয়।', evidence: ['who-lives-2014', 'refuge-supporter'] },
           { text: 'দুজনকে বসিয়ে মিটমাট করে দিই?', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'hold', near: 'toRight' } } }, reply: 'সামনে বসিয়ে কথা তুললে পরে তাঁর বিপদ বাড়তে পারে।', evidence: ['who-lives-2014', 'womensaid-talk'] },

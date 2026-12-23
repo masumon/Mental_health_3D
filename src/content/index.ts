@@ -2,6 +2,8 @@ import anatomy from './anatomy.json';
 import scenes from './scenes.json';
 import evidence from './evidence.json';
 import topics from './topics.json';
+import bodyScenes from './body-scenes.json';
+import { picture, type AgeId, type BodyScenes } from '../body/picture.mjs';
 import type { PartSpec, PathSpec, ViewSpec } from '../engine/types';
 
 export interface AnatomyPart extends PartSpec {
@@ -19,6 +21,9 @@ export interface EvidenceSource {
 export const PARTS = anatomy.parts as unknown as AnatomyPart[];
 export const PART = new Map(PARTS.map((p) => [p.id, p]));
 export const LAYERS = anatomy.layers;
+/** The living body: looks, moments, ages and messengers. docs/body-scene.md */
+export const BODY = bodyScenes as unknown as BodyScenes;
+export const moment = (id: string, age: AgeId = 'adult') => picture(BODY, PARTS.map((p) => p.id), id, age);
 export const VIEWS = scenes.views as unknown as Record<string, ViewSpec>;
 export const PATHS = scenes.paths as unknown as (PathSpec & { name: string })[];
 export const SOURCES = evidence.sources as EvidenceSource[];

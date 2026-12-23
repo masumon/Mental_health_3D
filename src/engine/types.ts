@@ -4,6 +4,8 @@ import type { StageState } from '../stage/state';
 export type PartMode = 'solid' | 'ghost' | 'hidden';
 export type AssetId = 'brain' | 'body';
 export type Tier = 'high' | 'lite';
+/** Organs drawn in code (forms.ts) until a model file holds them. */
+export type FormId = 'lungs' | 'bowel' | 'striatum' | 'arm-bones';
 
 export interface ViewSpec {
   /** Look-at point in metres. Y up, +Z is the person's front, +X the person's left. */
@@ -40,10 +42,12 @@ export interface PartSpec {
   color: string;
   roughness: number;
   /** Which built-in deformation the part follows. */
-  motion?: 'ventricle' | 'atrium' | 'vessel' | 'ribs' | 'diaphragm' | 'airway' | 'skin' | 'muscle';
+  motion?: 'ventricle' | 'atrium' | 'vessel' | 'ribs' | 'diaphragm' | 'airway' | 'skin' | 'muscle' | 'lung' | 'gut';
+  /** Drawn in code while the model files hold no node with this part's name. */
+  form?: FormId;
   /** Can be sliced by the cutaway plane. */
   cuttable?: boolean;
-  texture?: 'cortex' | 'muscle' | 'organ' | 'bone' | 'none';
+  texture?: 'cortex' | 'muscle' | 'organ' | 'bone' | 'lung' | 'none';
   /** One or more label anchor candidates; the one closest to the camera is used. */
   anchors: [number, number, number][];
 }

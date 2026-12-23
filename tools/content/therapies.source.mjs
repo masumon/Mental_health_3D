@@ -53,7 +53,7 @@ export default {
     },
     {
       id: 'th-ladder', title: 'ভয়ের সিঁড়ি', beat: 'steps', lens: 'inside', setting: 'rural',
-      state: start('ghat', 'steps', { stretch: 1 }, { physiology: rising }),
+      state: start('pukur', 'steps', { stretch: 1 }, { physiology: rising }),
       segments: [
         { text: 'যাকে ভয়, তাকে এড়ালে ভয় আরও বাড়ে।', ev: ['nhs-facing-fears'] },
         { text: 'তাই একবারে নয়। সবচেয়ে সহজ ধাপটা আগে।', ev: ['nhs-facing-fears'], cue: { view: 'feet' } },

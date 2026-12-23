@@ -144,12 +144,19 @@
   ]
  },
  {
-  "id": "t06",
+  "id": "first-year",
   "title": "বিয়ের পরের প্রথম বছর",
-  "line": "",
+  "line": "নতুন রান্নাঘর, নামহীন পাঁচটা বয়াম",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "fy-onset-2",
+  "beside": "fy-call",
+  "group": "home",
+  "feels": [
+   "নতুন ঘরে একা লাগে",
+   "ভুল হলেই সবাই দেখবে",
+   "দুই পক্ষ সামলাতে পারি না"
+  ]
  },
  {
   "id": "pregnancy",
@@ -249,28 +256,47 @@
   ]
  },
  {
-  "id": "t34",
+  "id": "bipolar",
   "title": "খুব উঁচু, খুব নিচু মন (বাইপোলার)",
-  "line": "",
+  "line": "তানভীরের পাখা",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "bi-onset-4",
+  "group": "mistaken",
+  "feels": [
+   "কয়েক রাত ঘুম নেই, তবু ক্লান্ত লাগে না",
+   "কখনো সব পারি, কখনো কিছুই পারি না",
+   "মাথা এত দ্রুত চলে যে থামে না"
+  ]
  },
  {
-  "id": "t37",
+  "id": "jinn-or-fit",
   "title": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
-  "line": "",
+  "line": "রেহানার উঠানের বাতি",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "jf-onset-5",
+  "beside": "jf-outside",
+  "group": "mistaken",
+  "feels": [
+   "ডাক শুনি, কিন্তু সাড়া দিতে পারি না",
+   "হঠাৎ শরীর শক্ত হয়ে যায় বা কাঁপে",
+   "সবাই বলে জিনে ধরেছে"
+  ]
  },
  {
-  "id": "t11",
-  "title": "পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা",
-  "line": "",
+  "id": "men",
+  "title": "পুরুষের চাপ",
+  "line": "\"কিছু হয়নি\"",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "work"
+  "status": "PROTOTYPE",
+  "still": "mn-sack-2",
+  "group": "work",
+  "feels": [
+   "সবাই জিজ্ঞেস করে, আমি বলি কিছু হয়নি",
+   "সংসারের ভার একা বইছি",
+   "মন খারাপ, কিন্তু বের হয় রাগ"
+  ]
  },
  {
   "id": "t27",
@@ -321,12 +347,18 @@
   "group": "young"
  },
  {
-  "id": "t16",
-  "title": "পরীক্ষা ও বুলিং",
-  "line": "",
+  "id": "exam-bullying",
+  "title": "পরীক্ষার ভয় ও বুলিং",
+  "line": "সাদা পাতার দেয়াল",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "eb-page-4",
+  "beside": "eb-father",
+  "group": "young",
+  "feels": [
+   "পরীক্ষার আগে মাথা ফাঁকা লাগে",
+   "স্কুলে আমাকে নিয়ে হাসে"
+  ]
  },
  {
   "id": "t26",
@@ -378,20 +410,32 @@
   "group": "adult"
  },
  {
-  "id": "t19",
+  "id": "coming-back",
   "title": "মাদক থেকে ফেরা",
-  "line": "",
+  "line": "শফিকের বাসস্ট্যান্ড",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "cb-inside-5",
+  "beside": "cb-steps",
+  "group": "habit",
+  "feels": [
+   "ছাড়তে চাই, পারি না",
+   "ঘরের কেউ নেশায় আটকে গেছে",
+   "ছেড়েও আবার শুরু হয়ে যায়"
+  ]
  },
  {
-  "id": "t20",
+  "id": "gambling",
   "title": "অনলাইন জুয়া",
-  "line": "",
+  "line": "বাবুলের দোকান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "gm-onset-4",
+  "beside": "gm-steps",
+  "group": "habit",
+  "feels": [
+   "আর একবার জিতলেই সব ফেরত"
+  ]
  },
  {
   "id": "after-flood",
@@ -447,12 +491,19 @@
   ]
  },
  {
-  "id": "t29",
+  "id": "old-age",
   "title": "বার্ধক্য ও একা লাগা",
-  "line": "",
+  "line": "দাদুর উঠান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "loss"
+  "status": "PROTOTYPE",
+  "still": "oa-onset-2",
+  "beside": "oa-outside",
+  "group": "loss",
+  "feels": [
+   "একই গল্প আবার বলি",
+   "কানে কম শুনি, চুপ থাকি",
+   "আমি কি এখানে আছি"
+  ]
  },
  {
   "id": "first-visit",

@@ -6,7 +6,7 @@ The app was built on a machine with no graphics card, speaker, phone or Google d
 
 1. Install [Git](https://git-scm.com/downloads), [Node.js 22 or later](https://nodejs.org), [VS Code](https://code.visualstudio.com) and Chrome. All are free.
 2. In VS Code's terminal, run the four commands in [AGENTS.md](../AGENTS.md#run-it).
-3. `npm run typecheck`, `npm test`, `npm run build`, then `npm run e2e`.
+3. `npm run check`. It runs types, build, missing pictures, tests and browser suites in the right order and writes `test-results/check.txt`. Give that file to the coding agent if anything fails.
 
 `npm run e2e` has never been run on Windows. If a suite fails there and not on Linux, suspect the browser first (see `launch()` in `tests/e2e/lib.mjs`).
 

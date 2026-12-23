@@ -90,7 +90,7 @@ export default {
     },
     {
       id: 'fm-crying', title: 'কাঁদতে দিন', beat: 'companion', lens: 'outside', setting: 'rural',
-      state: start('ghat', 'pair', { stretch: 0.6, away: ['by'], poses: { hero: 'around', near: 'toRight' } }, { physiology: low }),
+      state: start('pukur', 'pair', { stretch: 0.6, away: ['by'], poses: { hero: 'around', near: 'toRight' } }, { physiology: low }),
       segments: [
         { text: 'কান্না থামানো আপনার কাজ নয়।', ev: ['who-pfa-2014'] },
         { text: 'চুপ করে পাশে বসাও সাহায্য।', ev: ['who-pfa-2014'], cue: { view: 'wide' } },
@@ -156,7 +156,7 @@ export default {
     },
     {
       id: 'fm-after', title: 'তারপর আপনি', beat: 'aftermath', lens: 'inside', setting: 'rural',
-      state: start('ghat', 'wide', { stretch: 0.35, away: ['by'], poses: { hero: 'sit', near: 'toRight' } }),
+      state: start('pukur', 'wide', { stretch: 0.35, away: ['by'], poses: { hero: 'sit', near: 'toRight' } }),
       segments: [
         { text: 'পাশে থাকা মানুষটাও ক্লান্ত হয়।', ev: ['who-pfa-2014', 'mind-carers'], cue: { view: 'pair' } },
         { text: 'সবটা আপনার হাতে ছিল না। যতটা পেরেছেন, করেছেন।', ev: ['who-pfa-2014'], cue: { view: 'near' } },
@@ -164,7 +164,7 @@ export default {
       ],
     },
   ],
-  casting: { tong: { hero: 'rakib', near: 'rafi', beside: 'mitu' }, campus: { hero: 'nabila', near: 'tithi', beside: null }, mess: { hero: 'rakib', near: 'rafi' }, ghat: { hero: 'shiuli', near: 'khala' } },
+  casting: { tong: { hero: 'rakib', near: 'rafi', beside: 'mitu' }, campus: { hero: 'nabila', near: 'tithi', beside: null }, mess: { hero: 'rakib', near: 'rafi' }, pukur: { hero: 'shiuli', near: 'khala' } },
   keyTerms: [
     { term: 'মনের প্রাথমিক সাহায্য', en: 'Psychological first aid', meaning: 'দেখা, শোনা আর পৌঁছে দেওয়া। চিকিৎসা নয়, মানুষ হিসেবে পাশে থাকা।', evidence: ['who-pfa-2014'] },
     { term: 'খিঁচুনি', en: 'Seizure', meaning: 'মস্তিষ্কের একদল কোষে হঠাৎ অতিরিক্ত বৈদ্যুতিক সংকেত। শরীর কাঁপতে পারে।', evidence: ['who-epilepsy'] },
