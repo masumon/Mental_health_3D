@@ -1492,7 +1492,7 @@
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/children-depressed-signs/",
    "reviewed": "2023-05-16",
-   "supports": "শিশু ও কিশোরের বিষণ্নতায় মন খারাপের সঙ্গে সারাক্ষণ খিটখিটে ভাব, আগ্রহ কমা, ক্লান্তি থাকতে পারে",
+   "supports": "শিশু ও কিশোরের বিষণ্নতায় মন খারাপের সঙ্গে সারাক্ষণ খিটখিটে ভাব, আগ্রহ কমা, ক্লান্তি থাকতে পারে; ঘুম বদলানো, মানুষ থেকে সরে থাকা, মাথা বা পেট ব্যথাও দেখা যায়; কথাটা গুরুত্ব দিয়ে শুনতে, বিশ্বাসের বড় কাউকে বা স্কুলকে জানাতে আর ডাক্তার দেখাতে বলে",
    "limits": "পাতাটির পরের পর্যালোচনার তারিখ (মে ২০২৬) পেরিয়ে গেছে; খিটখিটে ভাব মানেই বিষণ্নতা নয়"
   },
   {
@@ -2783,7 +2783,7 @@
    "year": "2020",
    "kind": "reference",
    "url": "https://www.hrw.org/report/2020/10/06/living-chains/shackling-people-psychosocial-disabilities-worldwide",
-   "supports": "বেঁধে রাখায় শরীর ও মনের ক্ষতি হয়; পেছনে কলঙ্ক, বিশ্বাস ও সেবার অভাব",
+   "supports": "বেঁধে রাখায় শরীর ও মনের ক্ষতি হয় (সংক্রমণ, অপুষ্টি, স্নায়ুর ক্ষতি, পেশি শুকানো, মনের আঘাত); পেছনে কলঙ্ক, বিশ্বাস ও সেবার অভাব",
    "limits": "বাংলাদেশের সংখ্যা নেই"
   },
   {
@@ -3391,7 +3391,7 @@
    "year": "",
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/",
-   "supports": "অন্যায় বা অসহায় লাগা থেকে রাগ আসতে পারে; দশ পর্যন্ত গোনা, হাঁটা, বাইরের কারও সঙ্গে কথা বলা কাজে লাগতে পারে; রাগে কাউকে কষ্ট দিলে সাহায্য নেওয়া দরকার",
+   "supports": "রাগে বুক দ্রুত চলে, পেশি ও মুঠো শক্ত হয়, গা গরম লাগে; অন্যায় ব্যবহার, অসহায় লাগা বা কিছু করতে না পারা কারণ হতে পারে; দশ পর্যন্ত গোনা, শ্বাস, হাঁটা, বাইরের কারও সঙ্গে কথা বলা কাজে লাগতে পারে; কাউকে আঘাত করলে বা সামলাতে না পারলে ডাক্তার, কাউন্সেলিং বা রাগ সামলানোর কোর্স",
    "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
   },
   {
@@ -3413,6 +3413,567 @@
    "url": "https://extension.usu.edu/relationships/faq/the-art-of-in-law-relations-strategies-for-success",
    "supports": "দুজনে মিলে সীমা ঠিক করা ও ধরে রাখা; পরিবারের সামনে সঙ্গীর পাশে থাকা",
    "limits": "যুক্তরাষ্ট্রের বিশ্ববিদ্যালয়ের পরামর্শপাতা, গবেষণা নয়; পাতায় বছর পাওয়া যায়নি"
+  },
+  {
+   "id": "mind-anger",
+   "org": "Mind",
+   "title": "Anger management: self-care tips",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/anger-management/",
+   "reviewed": "2026-11-01",
+   "supports": "রাগ আর কাজের মাঝে সময় রাখা, সরে যাওয়া, ধীরে শ্বাস, হাতে ও মুখে ঠান্ডা পানি, অনুভূতির নাম বলা, দোষ না দিয়ে নিজের কথা বলা; রাগে আঘাত বা নির্যাতন হলে দ্রুত সাহায্য",
+   "limits": "যুক্তরাজ্যের তথ্য; পাতায় শুধু প্রকাশের মাস (নভেম্বর ২০২৬) দেওয়া"
+  },
+  {
+   "id": "mind-anger-causes",
+   "org": "Mind",
+   "title": "Why am I angry?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/anger/causes-of-anger",
+   "reviewed": "2026-11-01",
+   "supports": "এখনকার চাপ, আগের অভিজ্ঞতা আর ছোটবেলায় রাগ কীভাবে দেখা হয়েছে, তা রাগ সামলানোয় ছাপ ফেলতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্য; বংশগতি নিয়ে পাতাটা কিছু বলে না, তাই গল্পেও বংশগতির কথা প্রমাণ বা খারিজ করা হয়নি"
+  },
+  {
+   "id": "osu-anger",
+   "org": "Ohio State University",
+   "title": "Breathe, don't vent: Turning down the heat is key to managing anger",
+   "year": "2024",
+   "kind": "institution",
+   "url": "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/",
+   "supports": "১৫৪টি গবেষণার (১০,১৮৯ জন) বিশ্লেষণে শরীর শান্ত করার কাজে রাগ কমেছে; রাগ ঝেড়ে ফেলায় কমার প্রমাণ মেলেনি",
+   "limits": "বিশ্ববিদ্যালয়ের সংবাদ-পাতা, মূল প্রবন্ধ (Kjærvik ও Bushman, Clinical Psychology Review, ২০২৪) এখানে পড়া যায়নি; সীমাবদ্ধতা পাতায় লেখা নেই"
+  },
+  {
+   "id": "fincham-2023",
+   "org": "Fincham, Strauss, Montero-Marin ও Cavanagh",
+   "title": "Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials",
+   "year": "2023",
+   "kind": "peer-reviewed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/",
+   "supports": "১২টি পরীক্ষায় (৭৮৫ জন) শ্বাসের অনুশীলনে নিজে বলা চাপ কিছুটা কমেছে (g = -0.35)",
+   "limits": "পক্ষপাতের ঝুঁকি মাঝারি, লেখকেরা সাবধান হতে বলেছেন; রাগ মাপা হয়নি"
+  },
+  {
+   "id": "who-burnout",
+   "org": "WHO",
+   "title": "Burn-out an \"occupational phenomenon\": frequently asked questions",
+   "year": "2019",
+   "kind": "guideline",
+   "url": "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon",
+   "supports": "কাজের দীর্ঘ চাপ সামলানো না গেলে ক্লান্তি, কাজ থেকে মন ওঠা ও অক্ষম লাগা; এটা রোগ হিসেবে ধরা হয় না",
+   "limits": "শুধু কাজের ক্ষেত্রে ব্যবহার্য; পাতায় তারিখ নেই, সাল ICD-11-এর ঘোষণা থেকে, আবার মেলানো দরকার"
+  },
+  {
+   "id": "dreher-2022",
+   "org": "Dreher, Yusuf, Ashraf ও অন্যরা",
+   "title": "Social stressors and social resources at work and their association with self-reported health complaints among ready-made garment workers in Bangladesh: a cross-sectional study",
+   "year": "2022",
+   "kind": "peer-reviewed",
+   "url": "https://link.springer.com/article/10.1186/s12889-022-14173-x",
+   "supports": "মিরপুরের ১,১১৮ পোশাককর্মীর মধ্যে সুপারভাইজারের অপমান বা হয়রানির সঙ্গে নিজের স্বাস্থ্য খারাপ বলা বেশি, সুপারভাইজারের সহায়তার সঙ্গে কম",
+   "limits": "২০২১ সালের চার শ্রমিক কলোনি, এক সময়ের মাপ, তাই কারণ প্রমাণ হয় না; মন খারাপ বা রাগ মাপা হয়নি"
+  },
+  {
+   "id": "who-work",
+   "org": "WHO",
+   "title": "Mental health at work",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work",
+   "reviewed": "2026-09-15",
+   "supports": "বেশি কাজ বা গতি, কম সহায়তা, হয়রানি, চাকরি হারানোর ভয় ও কম বেতন মনের ঝুঁকি বাড়ায়; কাজের পরিবেশ বদলানো আর ব্যবস্থাপকদের শেখানো মালিকের কাজ",
+   "limits": "সারা দুনিয়ার জন্য লেখা; বাংলাদেশের শ্রম আইন বা বকেয়া বেতনের পথ এতে নেই"
+  },
+  {
+   "id": "nhs-mus",
+   "org": "NHS",
+   "title": "Medically unexplained symptoms",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/medically-unexplained-symptoms/",
+   "reviewed": "2024-06-05",
+   "supports": "ডাক্তারের কাছে আসা প্রায় চারজনে একজনের শরীরের কষ্টের কারণ ধরা পড়ে না; কষ্ট সত্যি; ডাক্তার আগে সম্ভাব্য রোগ বাদ দেন, দুশ্চিন্তা, বিষণ্নতা ও চলতি ওষুধও দেখেন; কিছু বাদ পড়েছে মনে হলে আরেক মত চাওয়া যায়; চলাফেরা, চাপ কমানো ও CBT সাহায্য করে; সময়ের সঙ্গে কমার ভালো সম্ভাবনা",
+   "limits": "যুক্তরাজ্যের হিসাব ও সেবা; বাংলাদেশের হার নয়"
+  },
+  {
+   "id": "rcpsych-mus",
+   "org": "Royal College of Psychiatrists",
+   "title": "Medically unexplained symptoms",
+   "year": "2015",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/medically-unexplained-symptoms",
+   "supports": "মস্তিষ্ক ও শরীরের মধ্যে দুই দিকেই সংকেত চলে; মন খারাপ ও চাপ ব্যথা বাড়াতে পারে; আশ্বাস বেশিক্ষণ থাকে না; অপ্রয়োজনীয় পরীক্ষা চিন্তা বাড়াতে পারে; ঘুম, খাওয়া ও ধীরে ধীরে চলাফেরা সাহায্য করে",
+   "limits": "২০১৫ সালের পাতা"
+  },
+  {
+   "id": "lowe-2024",
+   "org": "The Lancet",
+   "title": "Löwe et al.: Persistent physical symptoms: definition, genesis, and management",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/213570/1/PIIS0140673624006238.pdf",
+   "supports": "টিকে থাকা শরীরের কষ্টে মস্তিষ্ক শরীরের সংকেতের সঙ্গে নিজের আগাম ধারণা মেলায়; আগে রোগ খোঁজা ও চিকিৎসা, তারপর কষ্টকে বিশ্বাস করা, বোঝানো ও CBT-র মতো সাহায্য, যার উপকার ছোট থেকে মাঝারি",
+   "limits": "মস্তিষ্কের ব্যাখ্যাটা এখনকার সবচেয়ে গ্রহণযোগ্য মডেল, পুরো প্রমাণিত নয়"
+  },
+  {
+   "id": "nhs-health-anxiety",
+   "org": "NHS",
+   "title": "Health anxiety",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/health-anxiety/",
+   "reviewed": "2023-11-08",
+   "supports": "রোগের চিন্তা থামে না, বারবার শরীর দেখা, আশ্বাস চাওয়া, রোগ নিয়ে পড়া; কতবার হচ্ছে লিখে রেখে ধীরে কমানো, তাগিদ এলে হাঁটা বা কাউকে ফোন; জীবন আটকে গেলে বা নিজে না পারলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনা ২০২৬"
+  },
+  {
+   "id": "cntw-health-anxiety",
+   "org": "Cumbria, Northumberland, Tyne and Wear NHS",
+   "title": "Health anxiety: self-help guide",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://selfhelp.cntw.nhs.uk/self-help-guides/health-anxiety/print/659",
+   "supports": "শরীরের এক জায়গায় মন দিলে সেখানকার অনুভূতি বেশি টের পাওয়া যায়; বারবার টিপলে ব্যথা হয়; আশ্বাসে স্বস্তি অল্পক্ষণ",
+   "limits": "একটি NHS ট্রাস্টের স্বসহায়তা বই"
+  },
+  {
+   "id": "nhs-indigestion",
+   "org": "NHS",
+   "title": "Indigestion",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/indigestion/",
+   "supports": "বদহজমে বুক জ্বালা, পেট ভরা বা ফাঁপা; ওজন কমা, গিলতে কষ্ট, বারবার বমি, রক্তশূন্যতা, পেটে চাকা, বমি বা পায়খানায় রক্ত থাকলে দেরি না করে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা",
+   "reviewed": "2026-12-21"
+  },
+  {
+   "id": "nhs-iron",
+   "org": "NHS",
+   "title": "Iron deficiency anaemia",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+   "reviewed": "2024-01-26",
+   "supports": "রক্তশূন্যতায় ক্লান্তি, শ্বাস ছোট হওয়া, বুক ধড়ফড়, মাথাব্যথা; রক্ত পরীক্ষায় ধরা পড়ে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-b12",
+   "org": "NHS",
+   "title": "Vitamin B12 or folate deficiency anaemia: symptoms",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/vitamin-b12-or-folate-deficiency-anaemia/symptoms/",
+   "reviewed": "2023-02-20",
+   "supports": "বি-১২-এর অভাবে ক্লান্তি, ঝিনঝিন বা অবশ ভাব, বুক ধড়ফড়, মন খারাপ, দুশ্চিন্তা, ভুলে যাওয়া হতে পারে; রক্ত পরীক্ষায় ধরা যায়",
+   "limits": "পাতাটির পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "cleveland-hidden",
+   "org": "Cleveland Clinic",
+   "title": "Is a Hidden Medical Condition Causing Your Anxiety?",
+   "year": "2018",
+   "kind": "commentary",
+   "url": "https://health.clevelandclinic.org/is-a-hidden-medical-condition-causing-your-anxiety/",
+   "supports": "থাইরয়েড, ভিটামিনের অভাব, মাথায় আঘাত, বেশি ক্যাফেইন, ওষুধের বদল, নেশা ছাড়ার সময় আর দীর্ঘদিন অর্গানোফসফেট কীটনাশকের সংস্পর্শে দুশ্চিন্তার মতো কষ্ট হতে পারে; জীবনে বড় বদল ছাড়া হঠাৎ শুরু, এলোমেলো ভাব, ভুলে যাওয়া বা নতুন ওষুধের পরে শুরু হলে শরীরের কারণ খোঁজা দরকার",
+   "limits": "২০১৮ সালের লেখা; কোন কারণ কত ঘন ঘন তা বলা নেই"
+  },
+  {
+   "id": "ekhuft-globus",
+   "org": "East Kent Hospitals NHS",
+   "title": "Globus sensation",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://leaflets.ekhuft.nhs.uk/globus-sensation/html",
+   "reviewed": "2026-02-01",
+   "supports": "গলায় দলা আটকে থাকার অনুভূতি: গলার পেশি শক্ত হওয়া, চাপ, শোক, কান্না চেপে রাখা, অ্যাসিড ওপরে ওঠা; ছোট চুমুকে পানি, হাই তোলা, পেটভরা শ্বাস সাহায্য করে; না কমলে ডাক্তার",
+   "limits": "গিলতে কষ্ট হলে আলাদা করে ডাক্তার দেখানো দরকার, তা অন্য সূত্র থেকে নেওয়া"
+  },
+  {
+   "id": "ssd12-bd-2025",
+   "org": "Peer-reviewed (PMC)",
+   "title": "Bangla validation of the SSD-12",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11760037/",
+   "supports": "বাংলাদেশের নমুনায় শরীরের কষ্টের মধ্যে ব্যথার কথা সবচেয়ে বেশি এসেছে; শিশু-কিশোরদের মধ্যে পেটব্যথার কথা উল্লেখ আছে",
+   "limits": "২০০ জনের নমুনা"
+  },
+  {
+   "id": "nimh-somatic-2021",
+   "org": "Bangladesh Journal of Psychiatry",
+   "title": "Somatic symptoms among psychiatric outpatients",
+   "year": "2021",
+   "kind": "study",
+   "url": "https://banglajol.info/index.php/bjpsy/article/view/71928",
+   "supports": "ঢাকার জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটে শরীরের কষ্ট নিয়ে আসা রোগীদের ৪০.৭% আগে চিকিৎসক নন এমন কারও কাছে গিয়েছিলেন",
+   "limits": "এক হাসপাতালের রোগী, সারা দেশের ছবি নয়"
+  },
+  {
+   "id": "nhs-autism",
+   "org": "NHS",
+   "title": "What is autism?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/autism/what-is-autism/",
+   "supports": "মস্তিষ্ক অন্যভাবে গড়ে ওঠে; জন্ম থেকেই; অসুখ নয়; টিকা বা লালনপালন থেকে নয়; সারানোর কিছু নেই, সহায়তা আছে",
+   "limits": "ব্রিটিশ সাধারণ তথ্য; ঠিক কারণ অজানা বলে লেখা"
+  },
+  {
+   "id": "who-autism",
+   "org": "WHO",
+   "title": "Autism (fact sheet)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders",
+   "supports": "২০২১ সালে পৃথিবীতে প্রতি ১২৭ জনে প্রায় একজন; সামর্থ্য ও প্রয়োজন একেকজনের একেক রকম; টিকা কারণ নয়; তাড়াতাড়ি সহায়তা যোগাযোগে সাহায্য করে; পরিবারেরও সহায়তা লাগে",
+   "limits": "বৈশ্বিক গড়; অনেক দেশের হিসাব জানা নেই"
+  },
+  {
+   "id": "nas-meltdown",
+   "org": "National Autistic Society (UK)",
+   "title": "Meltdowns: a guide for all audiences",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences",
+   "supports": "চাপ সইতে না পেরে সাময়িক নিয়ন্ত্রণ হারানো, দুষ্টুমি নয়; বিচার না করা, সময় দেওয়া, তাকাতে মানা করা, আলো ও শব্দ কমানো",
+   "limits": "সংস্থার পরামর্শ; মারধর বা ভিডিও করা নিয়ে আলাদা কথা নেই"
+  },
+  {
+   "id": "nas-sensory",
+   "org": "National Autistic Society (UK)",
+   "title": "Sensory processing",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+   "supports": "শব্দ, আলো, ছোঁয়া, ভিড় বেশি বা কম টের পাওয়া; কানঢাকা, আগে থেকে জানানো, কম কথা; ক্ষতি না হলে নিজেকে শান্ত করার নড়াচড়া না থামানো",
+   "limits": "সংস্থার পরামর্শ"
+  },
+  {
+   "id": "meltdown-2023",
+   "org": "Autism 2023;27(6):1817-1825",
+   "title": "The lived experience of meltdowns for autistic adults",
+   "year": "2023",
+   "kind": "গুণগত গবেষণা",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36632658/",
+   "doi": "10.1177/13623613221145783",
+   "supports": "৩২ জন বড় মানুষ বলেছেন, ইন্দ্রিয়, তথ্য ও আবেগের চাপে ভেসে যাওয়ার মতো লাগে, একা থাকতে চান",
+   "limits": "ছোট গবেষণা; সারাংশ পড়া হয়েছে; শিশুদের নয়"
+  },
+  {
+   "id": "sylhet-autism",
+   "org": "International Journal of Anthropology and Ethnology 2023",
+   "title": "Parenting in context: parents of autistic children in Sylhet",
+   "year": "2023",
+   "kind": "গুণগত গবেষণা",
+   "url": "https://link.springer.com/article/10.1186/s41257-023-00089-w",
+   "doi": "10.1186/s41257-023-00089-w",
+   "supports": "সিলেটের ২২ জন মা-বাবা: প্রথমে নজর, জিন বা ভাগ্য ভাবা; তাবিজ, পরে ডাক্তার; মাকে দোষ দেওয়া; বেশির ভাগ দায়িত্ব মায়ের",
+   "limits": "২২ জন, এক এলাকা, ২০১৯; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "ds-autism-2024",
+   "org": "The Daily Star",
+   "title": "Autism care in Bangladesh (April 2024)",
+   "year": "2024",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/node/3579956",
+   "supports": "ঢাকায় ইপনা (বিএমইউ); জেলা হাসপাতালে প্রাথমিক সেবা; বিশেষ সেবা শহরের বাইরে কম",
+   "limits": "সংবাদ; ফোন করে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "ds-bikash",
+   "org": "The Daily Star",
+   "title": "Shishu Bikash centres: specialist care for children with special needs",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://tds-images.thedailystar.net/news/bangladesh/news/shishu-bikash-centres-govt-cuts-specialist-care-children-special-needs-3985071",
+   "supports": "সরকারি হাসপাতালে শিশু বিকাশ কেন্দ্র আছে, ২০০৮ থেকে; সেবা কমানোর খবর",
+   "limits": "কেন্দ্রগুলো কমছে, তাই \"আছে কি না জিজ্ঞেস করুন\" বলা হয়েছে"
+  },
+  {
+   "id": "pa-autism",
+   "org": "প্রথম আলো (মতামত)",
+   "title": "অটিজম ও মায়ের ওপর দোষ চাপানো নিয়ে লেখা",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://www.prothomalo.com/opinion/column/cl7cywqjjx",
+   "supports": "অটিজম লুকানো হয়, মাকে দোষ দেওয়া হয়",
+   "limits": "একজন লেখকের মত"
+  },
+  {
+   "id": "nhs-autism-signs",
+   "org": "NHS",
+   "title": "Signs of autism in children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/autism/signs-in-children/",
+   "supports": "নামে সাড়া না দেওয়া, কথা দেরিতে আসা, কম ইশারা, শব্দ-আলো-কাপড়ে অস্বস্তি; মেয়েদের লক্ষণ চোখে পড়া কঠিন",
+   "limits": "লক্ষণ থাকলেই অটিজম নয়"
+  },
+  {
+   "id": "nice-cg128",
+   "org": "NICE",
+   "title": "Autism spectrum disorder in under 19s: recognition, referral and diagnosis (CG128)",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/CG128/chapter/1-Guidance",
+   "supports": "ভাষা বা মেলামেশার দক্ষতা হারালে বিশেষজ্ঞের কাছে পাঠানো; কান ও চোখের পরীক্ষার ফল দেখা; মা-বাবার উদ্বেগ গুরুত্ব দেওয়া",
+   "limits": "ব্রিটিশ নির্দেশিকা"
+  },
+  {
+   "id": "cdc-autism-screening",
+   "org": "CDC (US)",
+   "title": "Screening for Autism Spectrum Disorder",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/autism/diagnosis/index.html",
+   "supports": "রক্ত পরীক্ষার মতো কোনো পরীক্ষায় ধরা পড়ে না; বেড়ে ওঠার ইতিহাস ও আচরণ দেখে বোঝা হয়",
+   "limits": "মার্কিন ব্যবস্থার কথা"
+  },
+  {
+   "id": "leics-sensory",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Autism Space: sensory processing",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/",
+   "supports": "হাত নাড়া, দোলা বা একই জিনিস দেখা নিজেকে শান্ত করতে সাহায্য করে",
+   "limits": "একটি হাসপাতালের পাতা"
+  },
+  {
+   "id": "leics-meltdown",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Autism Space: meltdowns and shutdowns",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/meltdowns-and-shutdowns",
+   "supports": "একই চাপে কেউ ফেটে পড়েন, কেউ চুপ হয়ে যান",
+   "limits": "একটি হাসপাতালের পাতা"
+  },
+  {
+   "id": "leics-differences",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Autism Space: autistic differences and difficulties",
+   "year": "",
+   "kind": "institution",
+   "url": "https://leicspart.nhs.uk/autism-space/all-about-autism/autistic-differences-and-difficulties",
+   "supports": "চেনা নিয়ম, গভীর আগ্রহ, যোগাযোগের আলাদা ধরন; মেয়েরা বেশি বাদ পড়েন",
+   "limits": "একটি হাসপাতালের পাতা"
+  },
+  {
+   "id": "endcp-bd",
+   "org": "End Corporal Punishment (WHO-hosted)",
+   "title": "Corporal punishment of children in Bangladesh",
+   "year": "",
+   "kind": "reference",
+   "url": "https://endcorporalpunishment.org/reports-on-every-state-and-territory/bangladesh/",
+   "supports": "স্কুলে শারীরিক শাস্তি ২০১১ সালে হাইকোর্ট বেআইনি ঘোষণা করেন; ২০১০ সালের পরিপত্র",
+   "limits": "আইনের সারসংক্ষেপ; প্রকাশের আগে আবার দেখুন"
+  },
+  {
+   "id": "openstax-senses",
+   "org": "OpenStax, Rice University",
+   "title": "Anatomy and Physiology 2e, 14.2 Central Processing",
+   "year": "2022",
+   "kind": "textbook",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing",
+   "supports": "শব্দ, দেখা ও ছোঁয়ার খবর থ্যালামাস হয়ে টেম্পোরাল, অক্সিপিটাল ও স্পর্শের কর্টেক্সে যায়",
+   "limits": "পাঠ্যবই; অটিজমের কথা নেই"
+  },
+  {
+   "id": "ccf-breakup",
+   "org": "Cleveland Clinic",
+   "title": "How To Get Over a Breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://health.clevelandclinic.org/how-to-get-over-a-breakup",
+   "supports": "আবেগ আসতে দেওয়া, ঘুম ও রুটিন, বার্তা পাঠানো বা পাতা দেখা থেকে বিরত থাকা, আনফলো, পাঠাতে ইচ্ছে হলে ভরসার মানুষকে ফোন; কোনো বাঁধা সময় নেই; নেশা বা ক্ষতির চিন্তা এলে পেশাদার সাহায্য",
+   "limits": "একটি হাসপাতালের সাধারণ পরামর্শ, গবেষণাপত্র নয়; যুক্তরাষ্ট্রের পাঠকের জন্য"
+  },
+  {
+   "id": "kidshelpline-breakup",
+   "org": "Kids Helpline, Australia",
+   "title": "Coping with a Breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://kidshelpline.com.au/node/1947",
+   "supports": "ভাঙাটা সাধারণত কারও একার দোষ নয়; নানা অনুভূতি একসঙ্গে আসা স্বাভাবিক; এক দিন করে এগোনো; ভরসার মানুষকে বলা; সময়ের সঙ্গে হালকা হয়",
+   "limits": "কিশোর ও তরুণদের জন্য লেখা, অস্ট্রেলিয়ার সেবা"
+  },
+  {
+   "id": "brook-breakup",
+   "org": "Brook",
+   "title": "How to get over a breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.brook.org.uk/your-life/how-to-get-over-a-breakup/",
+   "supports": "যোগাযোগ বা পাতা বন্ধ রাখা; সবার সামনে রাগ না ঝাড়া, বদনাম না করা; ভরসার বন্ধু; কোনো বাঁধা সময় নেই; ব্যায়াম, লেখা; রাগ সামলানো কঠিন হলে কাউন্সেলর",
+   "limits": "যুক্তরাজ্যের তরুণদের একটি সেবা সংস্থার পরামর্শ, গবেষণা নয়"
+  },
+  {
+   "id": "marshall-2012",
+   "org": "Marshall TC. Cyberpsychology, Behavior, and Social Networking 2012;15(10):521-526",
+   "title": "Facebook Surveillance of Former Romantic Partners: Associations with PostBreakup Recovery and Personal Growth",
+   "year": "2012",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3472530/",
+   "supports": "৪৬৪ জনের মধ্যে যাঁরা আগের সঙ্গীর পাতা বেশি দেখতেন, তাঁদের কষ্ট ও টান বেশি, নিজের এগোনোর বোধ কম",
+   "limits": "একবারের মাপ, কোনটা কারণ তা বলে না; বেশির ভাগ তরুণী, পশ্চিমা ছাত্রছাত্রী"
+  },
+  {
+   "id": "kross-2011",
+   "org": "Kross E, Berman MG, Mischel W, Smith EE, Wager TD. PNAS 2011;108(15):6270-6275",
+   "title": "Social rejection shares somatosensory representations with physical pain",
+   "year": "2011",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3076808/",
+   "supports": "ছয় মাসের মধ্যে অনিচ্ছায় সম্পর্ক ভাঙা ৪০ জন; আগের সঙ্গীর ছবি দেখে ভাঙার কথা ভাবলে শারীরিক ব্যথার সঙ্গে মেলা কিছু জায়গা জাগে: সিঙ্গুলেট, ইনসুলা, থ্যালামাস",
+   "limits": "ছোট, একটি গবেষণা; একই জায়গা জাগা মানে একই অনুভূতি বা একই কাজ নয়"
+  },
+  {
+   "id": "bd-life-events-2023",
+   "org": "PLoS ONE 2023, খুলনা",
+   "title": "A qualitative investigation of stressful life events and mental health disorders: The views of patients and caregivers in Bangladesh",
+   "year": "2023",
+   "kind": "গুণগত গবেষণা",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9910653/",
+   "supports": "খুলনায় চিকিৎসা নেওয়া ২১ থেকে ২৫ বছরের ৮ জন শিক্ষার্থীর ২ জন সম্পর্ক ভাঙাকে নিজের কষ্টের সঙ্গে জুড়েছেন",
+   "limits": "খুব ছোট, এক শহর; কত মানুষের হয় বা কারণ কী, তা বলা যায় না"
+  },
+  {
+   "id": "rahman-2025",
+   "org": "Journal of Global Health",
+   "title": "Depression among married female adolescents in Bangladesh: the toll of marriage, pregnancy, and violence",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12247659",
+   "supports": "২০১৯-২০ সালের জরিপে ১৫ থেকে ১৯ বছরের ২,৪০৮ জন বিবাহিত মেয়ের ১৪.৬% বিষণ্নতার প্রশ্নপত্রে সীমা পেরিয়েছে; স্বামী ও শাশুড়ির সঙ্গে আপন লাগলে কম, গর্ভাবস্থায় ও নির্যাতনে বেশি",
+   "limits": "প্রশ্নপত্রের হিসাব, ডাক্তারের দেখা রোগ নয়; এক সময়ের জরিপ, তাই কারণ প্রমাণ হয় না; ১৫ বছরের কম মেয়েরা নেই"
+  },
+  {
+   "id": "who-adolescent-pregnancy",
+   "org": "WHO",
+   "title": "Adolescent pregnancy",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.who.int/en/news-room/fact-sheets/detail/adolescent-pregnancy",
+   "supports": "১০ থেকে ১৯ বছরের মায়েদের খিঁচুনি (একলাম্পসিয়া), প্রসবের পরের সংক্রমণ ও শরীরজোড়া সংক্রমণের ঝুঁকি ২০ থেকে ২৪ বছরের মায়েদের চেয়ে বেশি",
+   "limits": "সারা বিশ্বের হিসাব; কোনো একজনের ঝুঁকি মাপে না"
+  },
+  {
+   "id": "nimh-psychosis",
+   "org": "National Institute of Mental Health (USA)",
+   "title": "Understanding Psychosis",
+   "year": "2023",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/publications/understanding-psychosis",
+   "supports": "প্রায়ই কৈশোরের শেষ থেকে পঁচিশের কাছাকাছি শুরু, আগে বা পরেও হতে পারে; একটা কারণ নেই: বংশ, মস্তিষ্কের বেড়ে ওঠা, চাপ, আঘাত; ঘুমের অভাব, কিছু ওষুধ, মদ বা নেশা, অন্য অসুখেও হয়; অনেকের চিকিৎসার আগে এক বছরের বেশি কাটে; তাড়াতাড়ি চিকিৎসায় সাধারণত ফল ভালো; পরিকল্পনায় রোগী নিজে থাকেন",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা; দেরির হিসাব বাংলাদেশের নয়"
+  },
+  {
+   "id": "nimh-schizophrenia",
+   "org": "National Institute of Mental Health (USA)",
+   "title": "Schizophrenia",
+   "year": "2024",
+   "kind": "official",
+   "url": "https://www.nimh.nih.gov/health/publications/schizophrenia",
+   "supports": "যা শোনা বা দেখা যায় তা তাঁর কাছে সত্যি মনে হয়; বেশির ভাগ মানুষ হিংস্র নন; ডাক্তারের সঙ্গে কথা না বলে ওষুধ বন্ধ নয়",
+   "limits": "স্কিজোফ্রেনিয়া নিয়ে লেখা; চিকিৎসা না হলে বা নেশা থাকলে ঝুঁকি বাড়ে বলেও পাতায় আছে; গল্পে কামালের কোনো রোগের নাম বলা হয় না"
+  },
+  {
+   "id": "who-schizophrenia",
+   "org": "World Health Organization",
+   "title": "Schizophrenia, fact sheet",
+   "year": "2026",
+   "kind": "official",
+   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/schizophrenia",
+   "supports": "অন্তত এক তৃতীয়াংশের লক্ষণ পুরোপুরি চলে যায়; অপমান ও বৈষম্য চিকিৎসা, শিক্ষা, কাজের পথ আটকায়; ওষুধ, পরিবারকে নিয়ে কাজ, কথা বলে চিকিৎসা, কাজে ফেরার সহায়তা",
+   "limits": "চীনা ভাষার পাতা পড়া হয়েছে, ইংরেজি পাতার সঙ্গে মেলানো বাকি"
+  },
+  {
+   "id": "mind-voices",
+   "org": "Mind",
+   "title": "Hearing voices: helping someone who hears voices",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/hearing-voices/helping-someone-who-hears-voices/",
+   "supports": "অভিজ্ঞতাটা তাঁর কাছে সত্যি, সেটা মেনে নেওয়া; তিনি আগের মানুষটিই; শব্দ তাঁকে কেমন লাগায় তা জিজ্ঞেস করা; মন অন্য দিকে নেওয়ার কাজ; সাহায্য পেতে পাশে থাকা; নিজের যত্নও নেওয়া",
+   "limits": "যুক্তরাজ্যের পরামর্শ; নাম ধরে ডাকার কথাটা এই পাতার ভাবনা থেকে নেওয়া, হুবহু লেখা নয়"
+  },
+  {
+   "id": "mhfa-psychosis",
+   "org": "Mental Health First Aid Canada",
+   "title": "Psychosis First Aid Guidelines",
+   "year": "2008",
+   "kind": "guideline",
+   "url": "https://www.mentalhealthcommission.ca/wp-content/uploads/drupal/KEC_MHFAPsychosisGuidelines_ENG_0_1.pdf",
+   "supports": "তর্ক, হাসি বা উড়িয়ে দেওয়া নয়; সৎ থাকা; ছোট সহজ বাক্য; অনুমতি ছাড়া ছোঁয়া নয়; কীভাবে সাহায্য হবে তা বেছে নিতে দেওয়া; ঝুঁকিতে জরুরি সেবা",
+   "limits": "২০০৮ সালের নির্দেশনা, নতুন সংস্করণের সঙ্গে মেলানো বাকি"
+  },
+  {
+   "id": "jardri-voices",
+   "org": "Jardri et al., American Journal of Psychiatry",
+   "title": "Cortical Activations During Auditory Verbal Hallucinations in Schizophrenia: A Coordinate-Based Meta-Analysis",
+   "year": "2011",
+   "kind": "study",
+   "url": "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2010.09101522",
+   "supports": "১০টি গবেষণা, ৬৮ জন: কণ্ঠ শোনার সময় কথা বলা, কথা শোনা ও স্মৃতির জায়গা সক্রিয়",
+   "limits": "ছোট সংখ্যা; সক্রিয় থাকা মানে কারণ নয়"
+  },
+  {
+   "id": "moseley-2013",
+   "org": "Moseley, Fernyhough, Ellison",
+   "title": "Auditory verbal hallucinations as atypical inner speech monitoring, and the potential of neurostimulation as a treatment option",
+   "year": "2013",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3870271",
+   "supports": "ধারণা: নিজের ভেতরের কথাকে নিজের বলে চেনা না গেলে তা বাইরের কণ্ঠ মনে হতে পারে",
+   "limits": "তত্ত্ব, প্রমাণিত কারণ নয়"
+  },
+  {
+   "id": "howes-2016",
+   "org": "Howes & Nour, World Psychiatry",
+   "title": "Dopamine and the aberrant salience hypothesis of schizophrenia",
+   "year": "2016",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4780291",
+   "supports": "ধারণা: ডোপামিনের কাজ বদলালে সাধারণ জিনিসেও বাড়তি গুরুত্ব লাগে",
+   "limits": "সরাসরি প্রমাণিত নয়; গল্পে ধারণা বলেই বলা হয়েছে"
+  },
+  {
+   "id": "arafat-imams-2025",
+   "org": "Arafat et al., Brain and Behavior",
+   "title": "Attitude, Literacy, and Social Stigma Toward Mental Illness Among Islamic Religious Leaders (Imams) in Bangladesh",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12528799",
+   "supports": "৩৫৮ জন ইমাম: প্রায় ৮৭ শতাংশ মনে করেন মানসিক অসুস্থতা একটা রোগ, প্রায় ৮৫ শতাংশ মনে করেন চিকিৎসায় ভালো হতে পারে",
+   "limits": "জরিপ, দেশের সব ইমামের কথা নয়; প্রায় ২৪ শতাংশ জিনকেও প্রায়ই কারণ ভাবেন"
+  },
+  {
+   "id": "dhaka-help-2026",
+   "org": "Social Psychiatry and Psychiatric Epidemiology",
+   "title": "Influences on help-seeking for serious mental illness in Dhaka, Bangladesh: a mixed-methods study",
+   "year": "2026",
+   "kind": "study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41174073/",
+   "supports": "কড়াইলের যে রোগীরা জাতীয় ইনস্টিটিউটে এসেছিলেন, তাঁদের প্রায় অর্ধেক আগে ধর্মীয় বা লোকজ চিকিৎসকের কাছে গিয়েছিলেন",
+   "limits": "সারসংক্ষেপ পড়া হয়েছে, পুরো লেখা নয়; ঢাকার একটা এলাকা"
+  },
+  {
+   "id": "dhaka-caregivers-2023",
+   "org": "medRxiv",
+   "title": "Caregiving burden and associated factors among family caregivers of individuals with schizophrenia in Bangladesh: A cross-sectional study",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://www.medrxiv.org/content/10.1101/2023.06.01.23290855v1",
+   "supports": "ঢাকার ১৭৫ জন যত্নকারী: গড় চাপ মাঝারি থেকে বেশি",
+   "limits": "অন্য গবেষকেরা এখনো যাচাই করেননি এমন খসড়া; ২০২০ সালের তথ্য"
   },
   {
    "id": "nhs-mood-swings-empty",

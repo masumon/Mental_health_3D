@@ -23,7 +23,6 @@ Some topics need more care than the rest:
 - **T43 (epilepsy)**: first aid word for word from a current guideline, opened that day; a neurologist reads it before a line is recorded.
 - **T47 (blackmail with pictures)**: never show the picture or how it is done; law and reporting only from an official page.
 - **T48 (storm of feelings)**: no name of a personality disorder, no self-harm shown, told or hinted at.
-- **T38 (autism)**: a way of being, not an illness to be cured. Never "স্বাভাবিক করা". Early support, a kind school, a rested parent.
 
 ## 2. Gaps in the stories that exist
 

@@ -19,11 +19,11 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T07](T07.md) | গর্ভাবস্থা | 3 | done |
 | [T08](T08.md) | সন্তান জন্মের পর | 3 | done |
 | [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | done |
-| [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | being built now, on a story/ branch, by story builder 4 |
+| [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | done |
 | [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | done |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | done |
-| [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on a story/ branch, by story builder 5 |
+| [T27](T27.md) | কাজের চাপ ও রাগ | 5 | done |
 | [T12](T12.md) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | 5 | being built now, on a story/ branch, by story builder 8 |
 | [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
@@ -40,24 +40,23 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | done |
 | [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | done |
-| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on story/body-pain |
+| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | done |
 | [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
 | [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
 | [T41](T41.md) | মাঝখানে আটকে পড়া মানুষ | 4 | done |
+| [T38](T38.md) | অটিজম: অন্যভাবে গড়া একটা মন | 8 | done |
+| [T45](T45.md) | সম্পর্ক ভাঙা | 4 | done |
 | [T48](T48.md) | হঠাৎ রেগে ফেটে পড়া, ভেতরে ফাঁকা | 4 | done |
-| T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T42 | ঘরে অপমানিত মানুষ: পুরুষের ওপর মানসিক নির্যাতন | added later | being built now, on story/men-abuse; its outline is not in the research file yet |
 | T43 | মৃগী: খিঁচুনি জিনের আছর নয় | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T44 | শিখতে দেরি, কথা দেরিতে ফোটে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T45 | সম্পর্ক ভাঙা | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T46 | যে মানুষটা সেবা করে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T47 | ছবি দিয়ে ভয় দেখানো: অনলাইন ব্ল্যাকমেইল | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T49 | বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচা | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T50 | তালাক বা আলাদা হওয়ার পর | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |
 | T51 | তোতলানো ও চুপ হয়ে যাওয়া শিশু | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
-| T52 | বয়সের আগে বউ | added later | being built now, on story/child-bride; its outline is not in the research file yet |
 | T53 | পরের ঘরে ছোট মানুষ | added later | being built now, on story/child-away; its outline is not in the research file yet |
 | T24 | মরে যেতে ইচ্ছা করলে | 0 | help page only (`#/help/alone`), never a story; its words are in [T00](T00.md) |
 
