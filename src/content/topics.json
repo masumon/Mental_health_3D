@@ -98,12 +98,18 @@
   ]
  },
  {
-  "id": "t35",
-  "title": "শরীরে কষ্ট, রিপোর্ট স্বাভাবিক",
-  "line": "",
+  "id": "body-pain",
+  "title": "শরীরে কষ্ট, রিপোর্ট স্বাভাবিক (রোগের ভয়ও)",
+  "line": "করিমের রেডিও",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mind"
+  "status": "PROTOTYPE",
+  "still": "bp-onset-4",
+  "group": "mind",
+  "feels": [
+   "রিপোর্ট ভালো, তবু শরীরে কষ্ট",
+   "বারবার মনে হয়, বড় কোনো রোগ হয়েছে",
+   "পেট, বুক বা গলার কষ্টের কারণ মেলে না"
+  ]
  },
  {
   "id": "t36",
@@ -209,8 +215,8 @@
   "line": "আনিসের উঠান",
   "area": "mental",
   "status": "PROTOTYPE",
-  "still": "cb-onset-4",
-  "beside": "cb-outside",
+  "still": "aj-onset-4",
+  "beside": "aj-outside",
   "group": "home",
   "feels": [
    "সবাই আমাকে টানে",
@@ -227,12 +233,19 @@
   "group": "home"
  },
  {
-  "id": "t30",
+  "id": "voices",
   "title": "কেউ নেই, অথচ কথা শোনা যায়",
-  "line": "",
+  "line": "বাদলের দোকান",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "vo-sounds-3",
+  "beside": "vo-outside",
+  "group": "mistaken",
+  "feels": [
+   "এমন কথা শুনি, যা আর কেউ শোনে না",
+   "মনে হয় সবাই আমাকে নিয়ে বলছে",
+   "শব্দগুলো থামে না, ঘুমও আসে না"
+  ]
  },
  {
   "id": "ocd",
@@ -306,12 +319,18 @@
   ]
  },
  {
-  "id": "t27",
+  "id": "anger",
   "title": "কাজের চাপ ও রাগ",
-  "line": "",
+  "line": "সারা দিনের আঁচ ঘরে এসে ফাটে",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "work"
+  "status": "PROTOTYPE",
+  "still": "an-pot-2",
+  "group": "work",
+  "feels": [
+   "ছোট কথায় রেগে যাই, পরে খারাপ লাগে",
+   "বস সবার সামনে অপমান করে",
+   "বেতন আটকে আছে, ঘরে বলতে পারি না"
+  ]
  },
  {
   "id": "t12",
@@ -376,12 +395,19 @@
   "group": "young"
  },
  {
-  "id": "t38",
+  "id": "autism",
   "title": "অটিজম: অন্যভাবে দেখা একটা মন",
-  "line": "",
+  "line": "আয়ানের চরকি",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "au-onset-3",
+  "beside": "au-stare",
+  "group": "young",
+  "feels": [
+   "অনেক শব্দে মাথা ভরে যায়",
+   "আমার সন্তান ডাকলে ফিরে তাকায় না",
+   "রোজকার নিয়ম বদলালে খুব কষ্ট হয়"
+  ]
  },
  {
   "id": "t39",
@@ -510,6 +536,36 @@
    "একই গল্প আবার বলি",
    "কানে কম শুনি, চুপ থাকি",
    "আমি কি এখানে আছি"
+  ]
+ },
+ {
+  "id": "child-bride",
+  "title": "বয়সের আগে বিয়ে",
+  "line": "শেফালির স্কুলব্যাগ",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "sf-onset-6",
+  "beside": "sf-outside",
+  "group": "young",
+  "feels": [
+   "কেউ ডাকলেই বুক ধক করে",
+   "স্কুলের কথা মনে পড়ে",
+   "এ বাড়িতে আমার কেউ নেই"
+  ]
+ },
+ {
+  "id": "breakup",
+  "title": "সম্পর্ক ভেঙে গেলে",
+  "line": "শাওনের ফোনের আলো",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "br-onset-4",
+  "beside": "br-friend",
+  "group": "loss",
+  "feels": [
+   "রাতে ফোনটা টানে",
+   "বুকটা চেপে থাকে",
+   "আমাকে কেউ চাইবে না"
   ]
  }
 ]

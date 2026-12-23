@@ -18,7 +18,7 @@
  "disclaimer": "সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না। কার সঙ্গে থাকবেন, তা এই app বলে না।",
  "scenes": [
   {
-   "id": "cb-onset",
+   "id": "aj-onset",
    "title": "একসঙ্গে তিন ডাক",
    "beat": "onset",
    "lens": "inside",
@@ -86,7 +86,7 @@
    },
    "segments": [
     {
-     "id": "cb-onset-1",
+     "id": "aj-onset-1",
      "text": "সন্ধ্যা। আনিস কাজ থেকে ফিরলেন। পুরো ঘরের খরচ তাঁর কাঁধে।",
      "start": 0,
      "end": 6.2,
@@ -97,7 +97,7 @@
      "audio": null
     },
     {
-     "id": "cb-onset-2",
+     "id": "aj-onset-2",
      "text": "বাবা, আগে আমার কথাটা শোন।",
      "start": 6.2,
      "end": 9.6,
@@ -113,7 +113,7 @@
      "audio": null
     },
     {
-     "id": "cb-onset-3",
+     "id": "aj-onset-3",
      "text": "আজও কি আমার কথা শোনার সময় হবে না?",
      "start": 9.6,
      "end": 13.8,
@@ -129,7 +129,7 @@
      "audio": null
     },
     {
-     "id": "cb-onset-4",
+     "id": "aj-onset-4",
      "text": "একজনের দিকে তাকালে আরেকজন কষ্ট পায়।",
      "start": 13.8,
      "end": 18.2,
@@ -146,7 +146,7 @@
      "audio": null
     },
     {
-     "id": "cb-onset-5",
+     "id": "aj-onset-5",
      "text": "আমিও যে ক্লান্ত, কাকে বলি?",
      "start": 18.2,
      "end": 21.7,
@@ -176,7 +176,7 @@
    "duration": 21.7
   },
   {
-   "id": "cb-twice",
+   "id": "aj-twice",
    "title": "একই সন্ধ্যা, দুই দরজা",
    "beat": "thoughts",
    "lens": "outside",
@@ -254,7 +254,7 @@
    },
    "segments": [
     {
-     "id": "cb-twice-1",
+     "id": "aj-twice-1",
      "text": "একই সন্ধ্যা। এবার স্ত্রী লিপির চোখে।",
      "start": 0,
      "end": 4.4,
@@ -262,7 +262,7 @@
      "audio": null
     },
     {
-     "id": "cb-twice-2",
+     "id": "aj-twice-2",
      "text": "সারা দিন অপেক্ষা করলাম। ও চুপ করে পাশ কাটিয়ে গেল।",
      "start": 4.4,
      "end": 10,
@@ -272,7 +272,7 @@
      "audio": null
     },
     {
-     "id": "cb-twice-3",
+     "id": "aj-twice-3",
      "text": "এ বাড়িতে আমার নিজের মানুষ তো একজনই।",
      "start": 10,
      "end": 14.4,
@@ -286,7 +286,7 @@
      "audio": null
     },
     {
-     "id": "cb-twice-4",
+     "id": "aj-twice-4",
      "text": "আর মায়ের চোখে।",
      "start": 14.4,
      "end": 17.4,
@@ -313,7 +313,7 @@
      "audio": null
     },
     {
-     "id": "cb-twice-5",
+     "id": "aj-twice-5",
      "text": "আগে ফিরেই আমার পাশে বসত। ছেলেটাকে কি হারিয়ে ফেলছি?",
      "start": 17.4,
      "end": 23.1,
@@ -323,7 +323,7 @@
      "audio": null
     },
     {
-     "id": "cb-twice-6",
+     "id": "aj-twice-6",
      "text": "দুজনের ভয় একটাই। একা হয়ে যাওয়া।",
      "start": 23.1,
      "end": 27.3,
@@ -351,7 +351,7 @@
    "duration": 27.3
   },
   {
-   "id": "cb-body",
+   "id": "aj-body",
    "title": "না বলা কথা শরীরে",
    "beat": "body",
    "lens": "inside",
@@ -430,7 +430,7 @@
    },
    "segments": [
     {
-     "id": "cb-body-1",
+     "id": "aj-body-1",
      "text": "ঘাড় শক্ত। মাথা ধরা। পেটে মোচড়।",
      "start": 0,
      "end": 4,
@@ -441,7 +441,7 @@
      "audio": null
     },
     {
-     "id": "cb-body-2",
+     "id": "aj-body-2",
      "text": "চাপে হৃৎপিণ্ড জোরে চলে, পেশি শক্ত হয়।",
      "start": 4,
      "end": 8.6,
@@ -508,7 +508,7 @@
      "audio": null
     },
     {
-     "id": "cb-body-3",
+     "id": "aj-body-3",
      "text": "কিডনির ওপরের ছোট গ্রন্থি থেকে কর্টিসল আসে।",
      "start": 8.6,
      "end": 13.5,
@@ -525,7 +525,7 @@
      "audio": null
     },
     {
-     "id": "cb-body-4",
+     "id": "aj-body-4",
      "text": "হাতে কিছু নেই, আবার সবাই বিচার করছে। পরীক্ষায় এমন চাপেই কর্টিসল বেশি বেড়েছে।",
      "start": 13.5,
      "end": 21.7,
@@ -535,7 +535,7 @@
      "audio": null
     },
     {
-     "id": "cb-body-5",
+     "id": "aj-body-5",
      "text": "বুকে চাপ বা ব্যথা না কমলে টেনশন ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।",
      "start": 21.7,
      "end": 29.3,
@@ -608,7 +608,7 @@
    "duration": 29.3
   },
   {
-   "id": "cb-rope",
+   "id": "aj-rope",
    "title": "দড়িটা কে টানছে?",
    "beat": "urge",
    "lens": "inside",
@@ -686,7 +686,7 @@
    },
    "segments": [
     {
-     "id": "cb-rope-1",
+     "id": "aj-rope-1",
      "text": "মাঝখানে তাঁর নিজের শার্ট। দুই হাতা দুই দিকে টানা।",
      "start": 0,
      "end": 5.6,
@@ -694,7 +694,7 @@
      "audio": null
     },
     {
-     "id": "cb-rope-2",
+     "id": "aj-rope-2",
      "text": "কেউ শত্রু নয়। সবারই একটা ভয় আছে।",
      "start": 5.6,
      "end": 9.8,
@@ -794,7 +794,7 @@
    "duration": 9.8
   },
   {
-   "id": "cb-snap",
+   "id": "aj-snap",
    "title": "একটা ছোট প্রশ্ন",
    "beat": "clear-thinking",
    "lens": "inside",
@@ -865,7 +865,7 @@
    },
    "segments": [
     {
-     "id": "cb-snap-1",
+     "id": "aj-snap-1",
      "text": "কাল জমির কাগজে সই দিবি। কথা হয়ে গেছে।",
      "start": 0,
      "end": 4.6,
@@ -875,7 +875,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-2",
+     "id": "aj-snap-2",
      "text": "তাঁর জীবনের সিদ্ধান্ত। তিনি জানলেন সবার শেষে।",
      "start": 4.6,
      "end": 9.8,
@@ -894,7 +894,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-3",
+     "id": "aj-snap-3",
      "text": "হ্যাঁ বললে লিপি কষ্ট পায়। না বললে বাবা।",
      "start": 9.8,
      "end": 14.5,
@@ -912,7 +912,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-4",
+     "id": "aj-snap-4",
      "text": "ভাত দেব?",
      "start": 14.5,
      "end": 17.5,
@@ -935,7 +935,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-5",
+     "id": "aj-snap-5",
      "text": "একটু শান্তিতে থাকতে দেবে না?",
      "start": 17.5,
      "end": 21.1,
@@ -961,7 +961,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-6",
+     "id": "aj-snap-6",
      "text": "চাপের মাথায় ঠান্ডা হয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
      "start": 21.1,
      "end": 27.8,
@@ -1020,7 +1020,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-7",
+     "id": "aj-snap-7",
      "text": "দিনের চাপের পর ঘরে ফিরে কেউ চুপ হয়ে যান, কেউ অল্পে রেগে যান।",
      "start": 27.8,
      "end": 34.4,
@@ -1089,7 +1089,7 @@
      "audio": null
     },
     {
-     "id": "cb-snap-8",
+     "id": "aj-snap-8",
      "text": "কষ্ট রাগের কারণ বোঝায়। কাউকে আঘাত করার অনুমতি দেয় না।",
      "start": 34.4,
      "end": 40.5,
@@ -1105,7 +1105,7 @@
    "duration": 40.5
   },
   {
-   "id": "cb-outside",
+   "id": "aj-outside",
    "title": "বিয়ের পর বদলে গেছে",
    "beat": "aftermath",
    "lens": "outside",
@@ -1176,7 +1176,7 @@
    },
    "segments": [
     {
-     "id": "cb-outside-1",
+     "id": "aj-outside-1",
      "text": "বিয়ের পর ভাইয়া বদলে গেছে।",
      "start": 0,
      "end": 3.6,
@@ -1189,7 +1189,7 @@
      "audio": null
     },
     {
-     "id": "cb-outside-2",
+     "id": "aj-outside-2",
      "text": "এখন বউয়ের কথায় ওঠে বসে।",
      "start": 3.6,
      "end": 7,
@@ -1202,7 +1202,7 @@
      "audio": null
     },
     {
-     "id": "cb-outside-3",
+     "id": "aj-outside-3",
      "text": "মায়ের ছেলেই রয়ে গেল।",
      "start": 7,
      "end": 10.1,
@@ -1215,7 +1215,7 @@
      "audio": null
     },
     {
-     "id": "cb-outside-4",
+     "id": "aj-outside-4",
      "text": "সবাই তাঁকে নিয়ে বলছে। তাঁর সঙ্গে কেউ বলছে না।",
      "start": 10.1,
      "end": 15.4,
@@ -1227,7 +1227,7 @@
      "audio": null
     },
     {
-     "id": "cb-outside-5",
+     "id": "aj-outside-5",
      "text": "চুপ থাকা, অল্পে রাগ, মানুষ এড়ানো। পুরুষের মন খারাপ এভাবেও দেখা দিতে পারে।",
      "start": 15.4,
      "end": 23.2,
@@ -1321,7 +1321,7 @@
    "duration": 23.2
   },
   {
-   "id": "cb-belief",
+   "id": "aj-belief",
    "title": "চায়ের দোকানে",
    "beat": "belief",
    "lens": "outside",
@@ -1387,7 +1387,7 @@
    },
    "segments": [
     {
-     "id": "cb-belief-1",
+     "id": "aj-belief-1",
      "text": "পুরুষ মানুষের আবার মন খারাপ কীসের!",
      "start": 0,
      "end": 4.2,
@@ -1400,7 +1400,7 @@
      "audio": null
     },
     {
-     "id": "cb-belief-2",
+     "id": "aj-belief-2",
      "text": "কথাটা তাঁর বাবাও শুনেছেন। হয়তো দাদাও।",
      "start": 4.2,
      "end": 8.8,
@@ -1411,7 +1411,7 @@
      "audio": null
     },
     {
-     "id": "cb-belief-3",
+     "id": "aj-belief-3",
      "text": "তাই অনেক পুরুষ কষ্টের কথা বলেন না, চিকিৎসাও কম নেন।",
      "start": 8.8,
      "end": 14.5,
@@ -1422,7 +1422,7 @@
      "audio": null
     },
     {
-     "id": "cb-belief-4",
+     "id": "aj-belief-4",
      "text": "ভাইয়া, টাকার কথা না। তুমি কেমন আছ?",
      "start": 14.5,
      "end": 18.8,
@@ -1435,7 +1435,7 @@
      "audio": null
     },
     {
-     "id": "cb-belief-5",
+     "id": "aj-belief-5",
      "text": "ভালো নেই রে।",
      "start": 18.8,
      "end": 21.8,
@@ -1455,7 +1455,7 @@
      "audio": null
     },
     {
-     "id": "cb-belief-6",
+     "id": "aj-belief-6",
      "text": "সাহায্য চাওয়া দুর্বলতা নয়। ওটাই শক্তি।",
      "start": 21.8,
      "end": 26.5,
@@ -1471,7 +1471,7 @@
    "duration": 26.5
   },
   {
-   "id": "cb-say",
+   "id": "aj-say",
    "title": "নিজের কথা নিজের মুখে",
    "beat": "steps",
    "lens": "inside",
@@ -1544,7 +1544,7 @@
    },
    "segments": [
     {
-     "id": "cb-say-1",
+     "id": "aj-say-1",
      "text": "পরদিন, শান্ত একটা সময়ে।",
      "start": 0,
      "end": 3.3,
@@ -1554,7 +1554,7 @@
      "audio": null
     },
     {
-     "id": "cb-say-2",
+     "id": "aj-say-2",
      "text": "কাল চেঁচানোটা আমার ভুল ছিল।",
      "start": 3.3,
      "end": 6.9,
@@ -1567,7 +1567,7 @@
      "audio": null
     },
     {
-     "id": "cb-say-3",
+     "id": "aj-say-3",
      "text": "তুমি আমার, মা-ও আমার। মাঝখানে দাঁড়িয়ে আমি আর পারছি না।",
      "start": 6.9,
      "end": 13.1,
@@ -1577,7 +1577,7 @@
      "audio": null
     },
     {
-     "id": "cb-say-4",
+     "id": "aj-say-4",
      "text": "আমি ভাবতাম, আমাকে আর ভালো লাগে না।",
      "start": 13.1,
      "end": 17.3,
@@ -1590,7 +1590,7 @@
      "audio": null
     },
     {
-     "id": "cb-say-5",
+     "id": "aj-say-5",
      "text": "দুজনে ঠিক করলেন, কোন কথাটা তাঁদের নিজেদের।",
      "start": 17.3,
      "end": 22.2,
@@ -1688,7 +1688,7 @@
    "duration": 22.2
   },
   {
-   "id": "cb-family",
+   "id": "aj-family",
    "title": "সবাই একটু করে ছাড়লে",
    "beat": "companion",
    "lens": "outside",
@@ -1755,7 +1755,7 @@
    },
    "segments": [
     {
-     "id": "cb-family-1",
+     "id": "aj-family-1",
      "text": "কাগজ থাক। আগে তোর কথাটা বল।",
      "start": 0,
      "end": 3.6,
@@ -1768,7 +1768,7 @@
      "audio": null
     },
     {
-     "id": "cb-family-2",
+     "id": "aj-family-2",
      "text": "তোরা দুজন ঠিক কর। আমি শুনব।",
      "start": 3.6,
      "end": 7.2,
@@ -1784,7 +1784,7 @@
      "audio": null
     },
     {
-     "id": "cb-family-3",
+     "id": "aj-family-3",
      "text": "আগে মায়ের কাছে একটু বসো। তারপর আমরা দুজন হাঁটব।",
      "start": 7.2,
      "end": 12.7,
@@ -1800,7 +1800,7 @@
      "audio": null
     },
     {
-     "id": "cb-family-4",
+     "id": "aj-family-4",
      "text": "এই মাসে আমার টিউশনির টাকায় চলবে, ভাইয়া।",
      "start": 12.7,
      "end": 17.5,
@@ -1813,7 +1813,7 @@
      "audio": null
     },
     {
-     "id": "cb-family-5",
+     "id": "aj-family-5",
      "text": "সব ঘরে এত সহজে হয় না। শুরুটা শোনা দিয়ে হতে পারে।",
      "start": 17.5,
      "end": 23.1,
@@ -1910,7 +1910,7 @@
    "duration": 23.1
   },
   {
-   "id": "cb-help",
+   "id": "aj-help",
    "title": "ডাক্তারের ঘরে",
    "beat": "help",
    "lens": "outside",
@@ -1972,7 +1972,7 @@
    },
    "segments": [
     {
-     "id": "cb-help-1",
+     "id": "aj-help-1",
      "text": "শরীর, ঘুম, মেজাজ, সবটা বলুন। শরীরের কারণও দেখব।",
      "start": 0,
      "end": 5.4,
@@ -1988,7 +1988,7 @@
      "audio": null
     },
     {
-     "id": "cb-help-2",
+     "id": "aj-help-2",
      "text": "দুই সপ্তাহ ধরে প্রায় রোজ মন খারাপ, বা কিছুই ভালো না লাগা। তখন আর দেরি নয়।",
      "start": 5.4,
      "end": 13.3,
@@ -2002,7 +2002,7 @@
      "audio": null
     },
     {
-     "id": "cb-help-3",
+     "id": "aj-help-3",
      "text": "কথা বলে চিকিৎসা আছে। ওষুধ লাগবে কি না, ডাক্তার ঠিক করেন।",
      "start": 13.3,
      "end": 19.5,
@@ -2016,7 +2016,7 @@
      "audio": null
     },
     {
-     "id": "cb-help-4",
+     "id": "aj-help-4",
      "text": "আগে এলে চিকিৎসা ভালো কাজ করে।",
      "start": 19.5,
      "end": 23.2,
@@ -2029,7 +2029,7 @@
      "audio": null
     },
     {
-     "id": "cb-help-5",
+     "id": "aj-help-5",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
      "start": 23.2,
      "end": 29.3,
@@ -2043,7 +2043,7 @@
      "audio": null
     },
     {
-     "id": "cb-help-6",
+     "id": "aj-help-6",
      "text": "কাছের স্বাস্থ্যকেন্দ্র বা হাসপাতাল দিয়ে শুরু করুন।",
      "start": 29.3,
      "end": 35,
@@ -2062,7 +2062,7 @@
      "audio": null
     },
     {
-     "id": "cb-help-7",
+     "id": "aj-help-7",
      "text": "ঘরে হুমকি বা মারধর থাকলে সেটা টানাপোড়েন নয়, নির্যাতন। এখনই বিপদ হলে ৯৯৯।",
      "start": 35,
      "end": 42.8,
@@ -2083,7 +2083,7 @@
    "duration": 42.8
   },
   {
-   "id": "cb-close",
+   "id": "aj-close",
    "title": "শার্টটা ঢিলা হলো",
    "beat": "hope",
    "lens": "inside",
@@ -2153,7 +2153,7 @@
    },
    "segments": [
     {
-     "id": "cb-close-1",
+     "id": "aj-close-1",
      "text": "কয়েক সপ্তাহ পর। মতের অমিল আছে, টানটা কমেছে।",
      "start": 0,
      "end": 5.1,
@@ -2164,7 +2164,7 @@
      "audio": null
     },
     {
-     "id": "cb-close-2",
+     "id": "aj-close-2",
      "text": "সবাইকে খুশি রাখা একা তাঁর কাজ নয়।",
      "start": 5.1,
      "end": 9.3,
@@ -2179,7 +2179,7 @@
      "audio": null
     },
     {
-     "id": "cb-close-3",
+     "id": "aj-close-3",
      "text": "আনিস, তুই কেমন আছিস?",
      "start": 9.3,
      "end": 12.3,
@@ -2192,7 +2192,7 @@
      "audio": null
     },
     {
-     "id": "cb-close-4",
+     "id": "aj-close-4",
      "text": "ঘরের চুপচাপ মানুষটাকে আজ এই কথাটাই জিজ্ঞেস করুন।",
      "start": 12.3,
      "end": 17.8,
@@ -2271,7 +2271,7 @@
    ],
    "answer": 1,
    "explain": "বদলটা কষ্টের চিহ্নও হতে পারে। শোনা দিয়ে শুরু হয়।",
-   "scene": "cb-outside",
+   "scene": "aj-outside",
    "evidence": [
     "nhs-helping-others",
     "mayo-male-depression"
@@ -2287,7 +2287,7 @@
    ],
    "answer": 1,
    "explain": "দোষটা একজনের ঘাড়ে যায় না।",
-   "scene": "cb-say",
+   "scene": "aj-say",
    "evidence": [
     "usu-inlaws"
    ]
@@ -2296,19 +2296,19 @@
  "summary": [
   {
    "text": "চুপ থাকা বা রাগের পেছনে কষ্ট থাকতে পারে।",
-   "still": "cb-outside-5"
+   "still": "aj-outside-5"
   },
   {
    "text": "কষ্ট কারণ বোঝায়, আঘাতের অনুমতি দেয় না।",
-   "still": "cb-snap-8"
+   "still": "aj-snap-8"
   },
   {
    "text": "নিজের কথা নিজের মুখে, শান্ত সময়ে।",
-   "still": "cb-say-5"
+   "still": "aj-say-5"
   },
   {
    "text": "জিজ্ঞেস করুন, তুমি কেমন আছ?",
-   "still": "cb-close-3"
+   "still": "aj-close-3"
   }
  ],
  "safetyNotes": [
