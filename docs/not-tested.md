@@ -64,3 +64,4 @@ When something passes, write the date, device and commit beside it. When it fail
 | 2026-12-23 | `first-visit` | read only, not run | its browser suite `first-visit`, sound, a phone; its 49 still pictures; the privacy lines by a lawyer; the hospital hours and ticket by phone |
 | 2026-12-23 | `first-minutes` | read only, not run | its browser suite `first-minutes`, sound, a phone; its 56 still pictures; the fit, faint and drink scenes by a first-aid trainer; the scene about not wanting to live by a psychiatrist |
 | 2026-12-23 | `when-to-go` | read only, not run | its browser suite `when-to-go`, sound, a phone; its 43 still pictures; the new mother and the old person by a psychiatrist and a physician; the line on early death by the reviewer |
+| 2026-12-23 | `therapies` | read only, not run | its browser suite `therapies`, sound, a phone; its 49 still pictures; a psychologist for the talking treatments, a psychiatrist for the two scenes on medicine |

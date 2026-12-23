@@ -28,6 +28,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | The first visit: behind the counsellor's and the psychiatrist's door (`first-visit`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The first few minutes beside someone in distress (`first-minutes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | When to see a doctor, and when it cannot wait (`when-to-go`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| What happens in each kind of treatment (`therapies`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 The reviewer's file, every line with its picture, sources and a box for the decision: [Word](review/clinical-review.docx), [PDF](review/clinical-review.pdf). It is built from the app's own content with `python3 tools/review/build.py`, so it cannot drift from what people hear. Questions for the reviewer: `tools/review/questions.json`.
 

@@ -26,6 +26,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `first-visit` | part | yes | yes | yes | now part, family yes, when yes, where yes |
 | `first-minutes` | part | part | now | yes | now yes, family yes, when yes, where part |
 | `when-to-go` | yes (`recognise`) | part | now | yes | now yes, family yes, when yes, where yes |
+| `therapies` | yes (threads, steps of the ghat) | part | no | yes | therapy yes, family yes, medicine in general yes |
 
 ## Gaps
 
