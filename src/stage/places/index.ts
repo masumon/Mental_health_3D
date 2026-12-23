@@ -28,6 +28,7 @@ import { chup } from './chup';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
 import { dori } from './dori';
+import { duighor } from './duighor';
 import { gada } from './kash';
 import { ghat } from './ghat';
 import { ghor } from './ghor';
@@ -171,4 +172,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   adha,
   bencho,
   golpoghor,
+  duighor,
 };

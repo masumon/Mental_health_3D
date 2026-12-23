@@ -8,7 +8,8 @@ const W = 4.3, BACK = -3.4, FRONT = 4.6, H = 3.15;
 /** The video man's lamp on its stand, and the largest circle it lights on the floor. */
 const LAMP: P3 = [2.15, 2.42, 2.7], WIDE = 2.3, NARROW = 0.42;
 
-/** A wedding tent in the evening: cloth, fairy lights, plates of sweets, and a circle of lamp light that gets smaller round the one who is asked the same thing by everybody. */
+/** A wedding tent in the evening: cloth, fairy lights, plates of sweets, and a circle of lamp light that gets smaller round the one who is asked the same thing by everybody.
+ * `glow: ['nuri']` tells it by the plate instead: each question lays one more pebble on the food, all with the same mark on them, and `stretch` counts them. */
 export const biye: PlaceMaker = ({ high, u }) => {
   const group = new THREE.Group(), r = seeded(62), shell = new Kit(high), k = new Kit(high), m = new Kit(high).of('metal');
   const RED = '#b8343c', GOLD = '#e6b450', CREAM = '#f3e4c4';
@@ -79,6 +80,13 @@ export const biye: PlaceMaker = ({ high, u }) => {
   // The plate in her hands: rice, a piece of meat, a sweet. She has not eaten.
   const plate = new THREE.Group(), pk = new Kit(high); pk.turned([[0, 0], [0.08, 0], [0.115, 0.016], [0.113, 0.021], [0, 0.008]], '#f8f5ec').ball(0.058, (p) => mix('#f1cf7c', '#e2b456', 0.5 + 0.5 * Math.sin(p.x * 210) * Math.sin(p.z * 190)), { at: [-0.018, 0.012, 0], scale: [1, 0.5, 0.95] }).ball(0.026, '#7c4326', { at: [0.05, 0.018, 0.02], scale: [1.3, 0.7, 1] }).ball(0.017, '#f7efe0', { at: [0.035, 0.018, -0.052] });
   plate.add(new THREE.Mesh(pk.merge(), placeMaterial(u, { grain: 0.03 }))); plate.position.set(0.065, 0.925, 0.235); group.add(plate);
+  // Seven pebbles, one for each time he was asked. The same question mark is chalked on every one.
+  const pebbles = ([[-0.05, 0.04, 0.03], [0.03, 0.036, 0.05], [0.055, 0.044, -0.015], [0.0, 0.04, -0.055], [-0.062, 0.038, -0.03], [-0.008, 0.066, -0.004], [0.022, 0.087, 0.012]] as P3[]).map((at, i) => {
+    const q = new Kit(high).ball(0.027 + 0.004 * Math.sin(i * 2.1), (p) => mix('#7d8487', '#5c6266', 0.5 + 0.5 * Math.sin(p.x * 130 + i) * Math.sin(p.z * 110)), { scale: [1.12, 0.66, 0.9], of: 'plain' })
+      .pipe([[-0.009, 0.0185, -0.009], [-0.004, 0.0205, -0.0145], [0.006, 0.0205, -0.013], [0.008, 0.021, -0.006], [0.001, 0.0225, 0.0], [0, 0.0215, 0.005]], 0.0019, '#f4f0e4', 14).ball(0.0024, '#f4f0e4', { at: [0, 0.0205, 0.0105], of: 'plain' });
+    const mesh = new THREE.Mesh(q.merge(), placeMaterial(u, { grain: 0.04 })); mesh.castShadow = mesh.receiveShadow = true; mesh.rotation.y = 0.5 * Math.sin(i * 1.9); mesh.visible = false; plate.add(mesh);
+    return { mesh, at, down: 0 };
+  });
   // Petals that somebody has thrown for the couple still come down now and then.
   const n = high ? 26 : 14, petals = new THREE.InstancedMesh(new THREE.CircleGeometry(0.02, 6).scale(1, 0.65, 1), new THREE.MeshStandardMaterial({ color: '#e8586a', roughness: 0.9, side: THREE.DoubleSide }), n), falls = Array.from({ length: n }, () => ({ x: (r() - 0.5) * 6, z: BACK + 0.6 + r() * 5.4, v: 0.05 + r() * 0.05, s: r() * 6.28, p: r() })); petals.frustumCulled = false; group.add(petals);
 
@@ -100,6 +108,7 @@ export const biye: PlaceMaker = ({ high, u }) => {
       circle: { target: [0, 0.42, 0.15], dir: [-0.3, 1, 1], radius: 1.15, fov: 50 },
       aunt: { target: [0.93, 1.38, 0.74], dir: [-0.32, 0.02, -1], radius: 0.3, fov: 40 },
       two: { target: [-1.0, 1.34, 0.94], dir: [0.55, 0.03, -1], radius: 0.3, fov: 40 },
+      nuri: { target: [0.065, 0.97, 0.235], dir: [0.12, 0.95, 1], radius: 0.24, fov: 36 },
       pair: { target: [-0.27, 1.2, 0], dir: [0.1, 0.04, 1], radius: 0.74, fov: 42 },
       near: { target: [-0.56, 1.4, 0.03], dir: [0.5, 0.01, 1], radius: 0.27, fov: 36 },
       lights: { target: [0, 2.0, BACK], dir: [0.24, -0.06, 1], radius: 1.7, fov: 56 },
@@ -109,13 +118,15 @@ export const biye: PlaceMaker = ({ high, u }) => {
       const to = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt)), dim = 1 - 0.85 * u.uDim.value, clock = moving ? t : 1;
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
       // The circle takes in the one who stands beside her, so there it can never be as small.
-      const room = s.away.includes('near') ? NARROW : 0.95; size = to(size, THREE.MathUtils.lerp(WIDE, room, smooth(0, 1, stretch)), 1.5);
-      const q = (ring.material as THREE.ShaderMaterial).uniforms; q.uR!.value = size + 0.012 * Math.sin(clock * 0.9); q.uOn!.value = smooth(0.05, 0.8, stretch); q.uDimmed!.value = dim;
-      cone.scale.set(size, reach, size); (cone.material as THREE.ShaderMaterial).uniforms.uOn!.value = (0.35 + 0.65 * smooth(0.1, 0.9, stretch)) * dim;
+      const told = s.glow.includes('nuri'), tight = told ? 0 : stretch, room = s.away.includes('near') ? NARROW : 0.95; size = to(size, THREE.MathUtils.lerp(WIDE, room, smooth(0, 1, tight)), 1.5);
+      const q = (ring.material as THREE.ShaderMaterial).uniforms; q.uR!.value = size + 0.012 * Math.sin(clock * 0.9); q.uOn!.value = smooth(0.05, 0.8, tight); q.uDimmed!.value = dim;
+      cone.scale.set(size, reach, size); (cone.material as THREE.ShaderMaterial).uniforms.uOn!.value = (0.35 + 0.65 * smooth(0.1, 0.9, tight)) * dim;
       flare.material.opacity = (0.55 + 0.03 * Math.sin(clock * 1.7)) * dim; (glass.material as THREE.MeshBasicMaterial).color.set('#fff6df').multiplyScalar(dim);
       sets.forEach((x, i) => (x.material as THREE.MeshBasicMaterial).color.set(i ? '#ffd68a' : '#fff0c4').multiplyScalar((0.72 + 0.28 * Math.sin(clock * 0.8 + i * Math.PI)) * (1 - 0.35 * stretch) * dim));
       warm.forEach((w, i) => { w.material.opacity = (0.2 + 0.035 * Math.sin(clock * 0.6 + i * 1.3)) * (1 - 0.4 * stretch) * dim; });
       plate.visible = (s.poses.hero ?? 'heed') === 'heed';
+      // A pebble drops when it is asked and is lifted off when someone asks something else.
+      pebbles.forEach((p, i) => { p.down = to(p.down, told && stretch * pebbles.length > i + 0.5 ? 1 : 0, 3.4); p.mesh.visible = p.down > 0.02; p.mesh.position.set(p.at[0], p.at[1] + 0.26 * (1 - p.down) ** 2, p.at[2]); });
       falls.forEach((p, i) => { const c = (p.p + clock * p.v) % 1; o.position.set(p.x + 0.16 * Math.sin(clock * 0.7 + p.s), (H - 0.3) * (1 - c) + 0.01, p.z + 0.1 * Math.cos(clock * 0.6 + p.s)); o.rotation.set(clock * 0.9 + p.s, p.s, clock * 0.7); o.scale.setScalar(smooth(0, 0.05, c) * smooth(1, 0.93, c) + 0.001); o.updateMatrix(); petals.setMatrixAt(i, o.matrix); });
       petals.instanceMatrix.needsUpdate = true;
     },

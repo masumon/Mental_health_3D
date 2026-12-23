@@ -6125,6 +6125,61 @@
    "url": "https://tds-images.thedailystar.net/rising-stars/news/growing-and-navigating-life-speech-disorders-3683766",
    "supports": "দেশে কথার সমস্যার ঠিক হিসাব নেই; থেরাপি সব জায়গায় মেলে না; ক্লাসে আটকে গেলে একজনের উত্তর শিক্ষক শোনেননি",
    "limits": "সংবাদপত্রের লেখা, কয়েকজনের কথা; পাতায় তারিখ দেখা যায়নি"
+  },
+  {
+   "id": "bahari-2021",
+   "org": "Bahari ও সহকর্মীরা, BMC Pregnancy and Childbirth",
+   "title": "Psychological impact of polygamous marriage on women and children: a systematic review and meta-analysis",
+   "year": "2021",
+   "kind": "systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8667458/",
+   "supports": "২৪টি গবেষণা: একাধিক স্ত্রীর সংসারে নারীদের মধ্যে বিষণ্নতা বেশি পাওয়া গেছে (অডস অনুপাত ২.২৫, ব্যাপ্তি ১.২০ থেকে ৪.২০); উদ্বেগে স্পষ্ট পার্থক্য পাওয়া যায়নি; শিশুদের কষ্টের সূচক দুটি গবেষণায় বেশি",
+   "limits": "বাংলাদেশের কোনো গবেষণা নেই; এক সময়ের জরিপ, তাই কারণ প্রমাণ করে না; ব্যাপ্তি চওড়া, তাই গল্পে কোনো সংখ্যা বলা হয়নি",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "naseer-2021",
+   "org": "Naseer, Farooq ও Malik, ASEAN Journal of Psychiatry",
+   "title": "Causes and consequences of polygamy: an understanding of coping strategies by co-wives in polygamous marriage",
+   "year": "2021",
+   "kind": "study",
+   "url": "https://www.aseanjournalofpsychiatry.org/articles/causes-and-consequences-of-polygamy-an-understanding-of-coping-strategies-by-cowives-in-polygamous-marriage-79225.html",
+   "supports": "পাকিস্তানের পাঞ্জাবে ১১ জন স্ত্রীর সাক্ষাৎকার: প্রথম স্ত্রীরা একা কান্না, একা লাগা, সন্তানের খরচ কমার কথা বলেছেন; দ্বিতীয় স্ত্রীরা হিংসা, অনিশ্চয়তা, একা লাগা, প্রথম স্ত্রী ও শ্বশুরবাড়ির সমালোচনার কথা বলেছেন",
+   "limits": "মাত্র ১১ জন, চেনাজানার সূত্রে বাছাই; স্বামীদের কথা প্রায় নেই; বাংলাদেশের নয়",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "mflo-1961",
+   "org": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয় (bdlaws)",
+   "title": "The Muslim Family Laws Ordinance, 1961",
+   "year": "1961",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-print-305.html",
+   "supports": "ধারা ৬: বিয়ে থাকা অবস্থায় আরেক বিয়ের আগে সালিশি পরিষদের লিখিত অনুমতি; আবেদনে কারণ ও বর্তমান স্ত্রীর সম্মতি নেওয়া হয়েছে কি না; অনুমতি ছাড়া করলে পুরো দেনমোহর তখনই পরিশোধ, আর অভিযোগে দোষী হলে এক বছর পর্যন্ত বিনাশ্রম কারাদণ্ড বা দশ হাজার টাকা পর্যন্ত জরিমানা বা দুটোই। ধারা ৯: ঠিকমতো বা সমানভাবে ভরণপোষণ না দিলে স্ত্রী চেয়ারম্যানের কাছে আবেদন করতে পারেন",
+   "limits": "শুধু মুসলিম বিয়ের জন্য; আইনি পরামর্শ নয়; হাইকোর্টের সাম্প্রতিক রায়ের পর আপিল আছে কি না, জানা নেই। একজন আইনজীবীকে মেলাতে হবে",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "youngminds-separation",
+   "org": "YoungMinds",
+   "title": "Divorce and separation: a guide for parents",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://www.youngminds.org.uk/parent/a-z-guide/divorce/",
+   "supports": "অনেক শিশু ভাবে, তার জন্যই এমন হলো; স্পষ্ট করে বলা যে দোষ তার নয়; সন্তানের সামনে অন্যজনের নিন্দা না করা; শিশু নিজেকে মাঝখানে মনে করে; রোজকার নিয়ম আর একা সময় দেওয়া; রাগের নিচে কষ্ট থাকতে পারে",
+   "limits": "যুক্তরাজ্যের; মা-বাবার আলাদা হওয়া নিয়ে, দ্বিতীয় বিয়ে নিয়ে নয়",
+   "reviewed": "2026-12-23"
+  },
+  {
+   "id": "aacap-divorce",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Children and Divorce",
+   "year": "",
+   "kind": "public health guidance",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-and-Divorce-1.aspx",
+   "supports": "শিশু প্রায়ই ভাবে, ঝগড়ার কারণ সে নিজে; কোনো এক পক্ষ বেছে নিতে চাপ দিলে বিশেষভাবে ক্ষতি হতে পারে; সান্ত্বনার জন্য সন্তানের ওপর ভর করলে তার চাপ বাড়ে; কষ্টের চিহ্ন থাকলে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের; বিবাহবিচ্ছেদ নিয়ে, দ্বিতীয় বিয়ে নিয়ে নয়",
+   "reviewed": "2026-12-23"
   }
  ]
 }

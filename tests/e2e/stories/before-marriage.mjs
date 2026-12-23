@@ -1,16 +1,20 @@
 import assert from 'node:assert/strict';
 
 export default async ({ open, lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
-  // Tania and Arif: a mother's answer is chosen, then five talks open a window in the wall between two rooms.
+  // Tania and Arif: a mother's answer is chosen, then a plate of pebbles is made lighter at a wedding, then five talks open a window in the wall between two rooms.
   const p = await lesson({ id: 'before-marriage', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
-  assert.equal(await p.locator('.steps button').count(), 11);
+  assert.equal(await p.locator('.steps button').count(), 12);
   await step(p, 4);
   await p.getByText('আপনি তানিয়ার মায়ের জায়গায় হলে').waitFor({ timeout: 240000 });
   await p.locator('.ask').getByRole('button', { name: 'আমাকে বল' }).click();
   await p.getByText('আগে শোনা, পরে বলা').waitFor();
   await step(p, 6);
+  await p.getByText('মাসুদ আর রুমার পাশে দাঁড়িয়ে').waitFor({ timeout: 240000 });
+  await p.locator('.ask').getByRole('button', { name: 'কাজ কেমন চলছে' }).click();
+  await p.getByText('পাথর নামতে থাকে').waitFor();
+  await step(p, 7);
   await p.getByText('তাকের পাঁচটা জিনিস').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();

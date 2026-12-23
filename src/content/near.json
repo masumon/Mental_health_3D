@@ -297,6 +297,12 @@
       "taken": "জেদ, লজ্জা বা নার্ভাস স্বভাব নয়",
       "still": "qc-door-3",
       "evidence": ["nhs-selective-mutism", "nhs-stammering"]
+    },
+    "two-homes": {
+      "sees": ["চুপ হয়ে গেছে, ঠিকমতো খায় না, ঘুমায় না", "সন্তানকে দিয়ে দুই ঘরে কথা পাঠায়"],
+      "taken": "শুধু হিংসা নয়",
+      "still": "tw-first-3",
+      "evidence": ["nhs-low-mood", "youngminds-separation"]
     }
   }
 }
