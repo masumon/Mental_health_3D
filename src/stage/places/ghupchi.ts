@@ -108,7 +108,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   b.box([0.44, 0.075, 0.012], PAINT, { at: at(0.215, 0.342, -0.052), turn: [0, 0, 12] });
   bm.rod(at(BB[0], BB[1], -0.075), at(BB[0], BB[1], 0.075), 0.014, '#aeb4b0'); for (const s of [-1, 1]) { bm.rod(at(BB[0], BB[1], s * 0.07), at(BB[0] + s * 0.1, BB[1] - s * 0.13, s * 0.082), 0.008, '#aeb4b0'); b.of('plain').soft([0.085, 0.022, 0.075], 0.006, '#2b2d2e', { at: at(BB[0] + s * 0.1, BB[1] - s * 0.13, s * 0.125) }).of('metal'); }
   { const rows: P3[][] = []; for (let i = 0; i <= 12; i++) { const t = i / 12, w = 0.018 + 0.092 * Math.pow(t, 1.7); rows.push([-1, -0.86, -0.45, 0, 0.45, 0.86, 1].map((s) => at(0.4 - t * 0.27, 0.925 + 0.022 * t * t - 0.03 * Math.abs(s) ** 3 - (Math.abs(s) > 0.95 ? 0.03 : 0), s * w))); } b.sheet(rows, '#5a3826', { of: 'plain' }); } bm.rod(at(SEAT[0], SEAT[1]), at(SEAT[0] - 0.012, 0.91), 0.011, '#c3c8c4'); for (const s of [-1, 1]) bm.pipe([at(0.16, 0.9, s * 0.05), at(0.14, 0.868, s * 0.05), at(0.24, 0.874, s * 0.035), at(0.37, 0.898, s * 0.012)], 0.005, '#b9beb9', 12);
-  for (const s of [-1, 1]) bm.pipe([at(0, HUB[1], s * 0.075), at(-0.03, 0.2, s * 0.085), at(-0.055, 0.008, s * 0.115)], 0.0065, '#a4aaa6', 8); bm.rod(at(-0.055, 0.008, -0.115), at(-0.055, 0.008, 0.115), 0.0065, '#a4aaa6');
+  for (const s of [-1, 1]) bm.pipe([at(0, HUB[1], s * 0.066), at(-0.03, 0.2, s * 0.066), at(-0.055, 0.008, s * 0.07)], 0.0065, '#a4aaa6', 8); bm.rod(at(-0.055, 0.008, -0.07), at(-0.055, 0.008, 0.07), 0.0065, '#a4aaa6');
   /** Dust on whatever looks up; it goes when it is wiped. */
   const dust = { value: 1 }, dusty = (opt: THREE.MeshStandardMaterialParameters & { grain?: number }, id: string) => {
     const mat = placeMaterial(u, { grain: 0.03, side: THREE.DoubleSide, ...opt }), base = mat.onBeforeCompile;
@@ -175,7 +175,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
       : [{ id: 'hero', who: 'imran', at: [0, MAT - 0.01, 0.02], turn: 0, pose: 'huddle' }, { id: 'near', who: 'rafi', at: [0.52, MAT - 0.01, 0.0], turn: -8, pose: 'floorBy', look: { tint: { cloth: '#ffdca6' } } }, { id: 'bed', who: 'imran', at: [BEDX, MAT - 0.07, BEDZ], turn: -90, pose: 'abed' }],
     light: day
       ? { sun: '#ffe2ae', sunAt: [3.9, 2.45, 1.0], sunPower: 5.2, sky: '#d5dfe0', ground: '#a5866a', fill: 1.15, air: 0.8 }
-      : { sun: '#ffa274', sunAt: [3.9, 1.95, 1.05], sunPower: 3.4, sky: '#8ea6dc', ground: '#85706a', fill: 1.95, air: 0.55 },
+      : { sun: '#ffa274', sunAt: [3.9, 1.95, 1.05], sunPower: 3.4, sky: '#8ea6dc', ground: '#a58e86', fill: 2.5, air: 0.55 },
     shots: {
       wide: { target: [0.62, 0.8, 0.1], tall: [0.12, 0.72, 0.1], dir: [0.1, 0.2, 1], radius: 1.22, fov: 52 },
       room: { target: [1.0, 0.85, 0.2], tall: [1.5, 0.8, 0.1], dir: [-0.42, 0.22, 1], radius: 1.3, fov: 54 },

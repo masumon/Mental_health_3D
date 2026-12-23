@@ -34,7 +34,7 @@ export default {
       state: at('wide', { ...yard, poses: { hero: 'stir' }, mood: 0 }, { physiology: calm }),
       segments: [
         { text: 'জমিলার উঠান। চুলা জ্বলছে, মুরগি ঘুরছে। সব আগের মতো।', ev: [], cue: { ease: 4 } },
-        { text: 'শুধু কদিন ধরে সবকিছুর রং যেন কমে গেছে।', ev: [], cue: { view: 'wide', physiology: slow, ease: 7, stage: { ...yard, mood: 0.8 } } },
+        { text: 'শুধু কদিন ধরে সবকিছুর রং যেন কমে গেছে।', ev: [], cue: { view: 'wide', physiology: slow, ease: 7, stage: { ...yard, mood: 1 } } },
         { text: 'কিচ্ছু ভালো লাগে না।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['ভালো লাগে না'] } } },
         { text: 'অনেক দূরে, শহরের একটা ভাড়া ঘরে ইমরান।', ev: [], cue: { view: 'wide', ease: 5, stage: { ...wall, mood: 0.45, thoughts: [] } } },
         { text: 'বন্ধু রাফি ফোন করছে।', ev: [], cue: { view: 'phone', ease: 3, stage: { ...wall, glow: ['ring'], poses: { hero: 'huddleLook' } } } },
