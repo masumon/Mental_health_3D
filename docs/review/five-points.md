@@ -10,6 +10,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `unreality` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `sleep-paralysis` | no | part | yes | yes | now yes, family yes, when yes, where no |
 | `nightmares` | no | part | yes | part | now yes, family yes, when yes, where no |
+| `men` | yes (`feels`) | yes, sack | yes | yes | now yes, family yes, when yes, where yes |
 | `before-marriage` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `memory` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `before-marriage` | part | part | yes | part | now yes, family yes, when yes, where part |
