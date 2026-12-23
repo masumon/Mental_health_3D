@@ -18,7 +18,7 @@ Then tell the coding agent:
 
 > Read AGENTS.md and docs/not-tested.md. Then open test-results/check.txt and fix what it shows, one cause at a time, with the smallest change. Do not skip or weaken a test. Run `npm run check -- quick` after each fix. When it is clean, go through "Not looked at" with me and update docs/not-tested.md.
 
-**Pictures that are missing now**: 1002 of them (`after-flood` all 50, `after-trauma` all 48, `bipolar` all 53, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `exam-bullying` all 56, `first-year` all 53, `gambling` all 55, `jinn-or-fit` all 45, `low-mood` 42, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `panic-inside` 3, `postpartum` all 56, `pregnancy` all 59, `sleep-paralysis` 1, `tension` 2, `unreality` 1). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
+**Pictures that are missing now**: 1060 of them (`after-flood` all 50, `after-trauma` all 48, `bipolar` all 53, `caught-between` all 58, `child-fear` all 50, `childless` all 55, `children-away` all 50, `coming-back` all 53, `control-at-home` 1, `exam-bullying` all 56, `first-year` all 53, `gambling` all 55, `jinn-or-fit` all 45, `low-mood` 42, `memory` all 52, `men` all 53, `nightmares` all 49, `ocd` all 53, `old-age` all 62, `panic-inside` 3, `postpartum` all 56, `pregnancy` all 59, `sleep-paralysis` 1, `tension` 2, `unreality` 1). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
 
 ## What was checked, and when
 
@@ -42,7 +42,7 @@ Then tell the coding agent:
 
 ## Not looked at
 
-- [ ] All twenty-six lessons played from start to end by a person, at the calm pace, with sound
+- [ ] All twenty-seven lessons played from start to end by a person, at the calm pace, with sound
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
@@ -89,7 +89,27 @@ Then tell the coding agent:
 | 2026-12-23 | `bipolar` | read only, not run | types, unit tests, build, its browser suite `bipolar`, sound, a phone; its 53 still pictures (`npm run stills -- --missing`). Look at: the regulator's six numbers and its pointer (0 to 5 must match the line), the papers around the fan and on the floor, whether they pass through the lamp or a face, the fan at nought really stopped, all five touch spots inside `steady` on a tall phone, and that the mess in `panic-inside` and `ocd` looks as before |
 | 2026-12-23 | `exam-bullying` (Arko, Himel; new places `porar` and `maath`) | read only, not run | types, tests and build; its browser suite `exam-bullying`, sound, a phone; its 56 still pictures; look at the page growing behind the table, the four doors in it, father's plate on the bed, the boys seated on the ring round the tree, the phone's red light, the paper scraps round him, the kite and the flag; the lines on thoughts of not living by a specialist |
 | 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
+| 2026-12-23 | `caught-between` | read only, not run | its browser suite `caught-between`, sound, a phone; its still pictures. Look at: the new yard `dori`, the shirt between the two cloths and how the rope tightens, the heads of the standing people against the cloths, all five things within reach of a finger on a phone; the anger lines and the two-week line by a psychiatrist |
+| 2026-12-23 | every screen around the stories, and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
 | 2026-12-23 | `online-threat` | read only, not run | its browser suite `online-threat`, sound, a phone; its still pictures; the new room `janala`. Look at: the three shutters and which way each opens, the curtain and the lifting pages, that the lamp dims and comes back, the window she opens herself; the law line by a lawyer, the words for a girl of sixteen by a child specialist |
+
+## Look here first: the screens
+
+Nobody has seen these drawn. The contrast in the tables has been chosen, not measured: `tests/unit/design.test.ts` works it out.
+
+| Look at | Where | If it is wrong |
+|---|---|---|
+| The first visit: three steps, silence chosen before any sound | a private window, `#/` | `src/ui/Welcome.tsx`, `src/ui/seen.ts` |
+| On 320 × 640, the calm button and both picture tiles without scrolling | `#/` | `.arrive`, `.acts`, `.tile` in `src/ui/styles.css` |
+| Words on the picture tiles readable on every picture | `#/`, `#/topics` | the shade in `.pic` and `.ways` |
+| The bottom bar hides nothing, also with letters at 150% and a phone lying down | `#/feel`, `#/topics` | `.tabs-bar` and the room under `.page` |
+| The five words under the dock fit on one line | any story, 320 px | `.dock` |
+| The phone's back button closes a sheet first, and never needs two presses for one step | settings, "আরও", the family card, on Android too | `src/ui/back.ts` |
+| Reading aloud lights up the right part | "শুনুন" on every page | `src/ui/Listen.tsx`, `data-now` |
+| Large and simple: nothing cut off, nothing sideways | every page | `[data-easy]` |
+| The poster fits one sheet | print `#/poster` | `@media print` |
+| Splash, icon, one-colour icon, bars | Android 8, 12 and newer | `android/app/src/main/res` |
+| The phone hums with the breath | `#/calm` on a phone, after switching it on | `buzz` in `src/ui/CalmPage.tsx`, `VIBRATE` in the manifest |
 
 ## Look here first: `postpartum`
 

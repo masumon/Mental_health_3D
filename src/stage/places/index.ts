@@ -17,6 +17,7 @@ import { chamber } from './chamber';
 import { chhauni } from './chhauni';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
+import { dori } from './dori';
 import { ghat } from './ghat';
 import { ghor } from './ghor';
 import { ghupchi } from './ghupchi';
@@ -98,5 +99,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   dokan,
   khola,
   khabar,
+  dori,
   janala,
 };

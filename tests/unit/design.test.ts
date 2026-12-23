@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { EVIDENCE_IDS, contrast, tokens } from './design.helpers';
+import family from '../../src/content/family.json';
+import near from '../../src/content/near.json';
+import words from '../../src/content/search-words.json';
+import { TOPICS } from '../../src/content';
+import { holdBack, onPop, type Stack } from '../../src/ui/back';
+import { ADULT, FEEL, FOR_ALL, NEAR, OPEN, find, fold, isOpen } from '../../src/ui/pick';
+
+const css = readFileSync('src/ui/styles.css', 'utf8');
+
+describe('colours', () => {
+  for (const world of ['dawn', 'dusk', 'night']) {
+    it(`${world}: words can be read by weak eyes, and signs can be told from the ground`, () => {
+      const t = tokens(css, world);
+      for (const ground of ['--bg', '--surface', '--surface-2']) for (const ink of ['--text', '--dim']) expect(contrast(t[ink]!, t[ground]!), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t['--link']!, t['--bg']!), 'links').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t['--on-accent']!, t['--accent']!), 'main button').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t['--help']!, t['--help-bg']!), 'help').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t['--text']!, t['--soft']!), 'chosen').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t['--accent']!, t['--surface']!), 'signs').toBeGreaterThanOrEqual(3);
+    });
+  }
+});
+
+describe('ways into a story', () => {
+  const ids = new Set(TOPICS.map((t) => t.id));
+  it('never puts a topic for adults beside anything a teenager sees', () => {
+    expect(ADULT.length).toBeGreaterThan(0);
+    for (const list of [FOR_ALL, OPEN, FEEL, NEAR, find(''), find('১৮'), find('যৌন')]) expect(list.some((t) => t.adultOnly)).toBe(false);
+    for (const t of ADULT) expect(Object.keys(words.words)).not.toContain(t.id);
+  });
+  it('offers by feeling only what can be opened, and each has a picture', () => {
+    expect(FEEL.length).toBeGreaterThan(0);
+    for (const t of FEEL) { expect(isOpen(t)).toBe(true); expect(t.still, t.id).toBeTruthy(); }
+  });
+  it('finds what people type, also with other letters for the same sound', () => {
+    for (const id of Object.keys(words.words)) expect(ids, id).toContain(id);
+    const found = (w: string) => find(w).map((t) => t.id);
+    expect(found('বোবা')).toContain('sleep-paralysis');
+    expect(found('জীন')).toEqual(found('জিন'));
+    expect(found('মাথা গরম')).toContain('tension');
+    expect(found('নেশা')).toContain('coming-back');
+    expect(found('ক্ষক্ষক্ষ')).toEqual([]);
+    expect(fold('  মাথা,  গরম। ')).toBe('মাথা গরম');
+  });
+  it('says what others can see, with a source for each', () => {
+    for (const [id, s] of Object.entries(near.stories)) {
+      expect(ids, id).toContain(id);
+      expect(s.sees.length, id).toBeGreaterThan(0);
+      expect(s.evidence.length, id).toBeGreaterThan(0);
+      for (const e of s.evidence) expect(EVIDENCE_IDS, `${id} ${e}`).toContain(e);
+    }
+  });
+});
+
+describe('the card for someone at home', () => {
+  it('is not offered where showing it could bring harm', () => {
+    for (const id of family.never) expect(ids(), id).toContain(id);
+    for (const id of ['control-at-home', 'before-marriage']) expect(family.never).toContain(id);
+  });
+  it('rests on sources', () => {
+    for (const e of [...family.asks.flatMap((a) => a.evidence), ...family.danger.evidence]) expect(EVIDENCE_IDS, e).toContain(e);
+  });
+});
+const ids = () => TOPICS.map((t) => t.id);
+
+/** Behaves like the browser's own list of pages, except that going back answers at once. */
+function fake(): Stack & { all: unknown[] } {
+  const all: unknown[] = [null];
+  const s = { all, get state() { return all[all.length - 1]; }, pushState(d: unknown) { all.push(d); }, back() { all.pop(); onPop(s); } };
+  return s;
+}
+const later = () => new Promise((r) => setTimeout(r, 5));
+
+describe('the back button of the phone', () => {
+  it('closes an open sheet first', async () => {
+    const s = fake();
+    let open = true;
+    const release = holdBack(() => { open = false; }, s);
+    expect(s.all.length).toBe(2);
+    s.back();
+    release();
+    await later();
+    expect(open).toBe(false);
+    expect(s.all.length).toBe(1);
+  });
+  it('leaves nothing behind when the sheet is closed by hand, or replaced by another', async () => {
+    const s = fake();
+    const a = holdBack(() => {}, s);
+    a();
+    const b = holdBack(() => {}, s);
+    await later();
+    expect(s.all.length, 'one entry for both').toBe(2);
+    b();
+    await later();
+    expect(s.all.length).toBe(1);
+  });
+});
