@@ -39,10 +39,10 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | being built now, on a story/ branch, by story builder 8 |
+| [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
 | T34 | খুব উঁচু, খুব নিচু মন (বাইপোলার) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T35 | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T36 | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T37 | "ভর করা" ও খিঁচুনির মতো কাঁপা | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
