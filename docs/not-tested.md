@@ -90,6 +90,26 @@ Then tell the coding agent:
 | 2026-12-23 | `exam-bullying` (Arko, Himel; new places `porar` and `maath`) | read only, not run | types, tests and build; its browser suite `exam-bullying`, sound, a phone; its 56 still pictures; look at the page growing behind the table, the four doors in it, father's plate on the bed, the boys seated on the ring round the tree, the phone's red light, the paper scraps round him, the kite and the flag; the lines on thoughts of not living by a specialist |
 | 2026-12-23 | `gambling` | read only, not run | its browser suite `gambling`, sound, a phone; types, tests, build; its suite; its pictures; the stream through the shop floor, the shelves going empty and filling, the five sandbags in reach of a finger; the lines on debt and on not wanting to live by a specialist; the line on the law by a lawyer |
 
+| 2026-12-23 | every screen around the stories (`design/ui-ux`), and the Android look | read only, not run | types, build, `npm test` (new: `design.test.ts`), suites `ways`, `quiet`, `sound`, `lesson`, `access`, `accessLesson`, `accessWorlds`, `failure`, `offline`; see "Look here first: the screens" |
+
+## Look here first: the screens
+
+Nobody has seen these drawn. The contrast in the tables has been chosen, not measured: `tests/unit/design.test.ts` works it out.
+
+| Look at | Where | If it is wrong |
+|---|---|---|
+| The first visit: three steps, silence chosen before any sound | a private window, `#/` | `src/ui/Welcome.tsx`, `src/ui/seen.ts` |
+| On 320 × 640, the calm button and both picture tiles without scrolling | `#/` | `.arrive`, `.acts`, `.tile` in `src/ui/styles.css` |
+| Words on the picture tiles readable on every picture | `#/`, `#/topics` | the shade in `.pic` and `.ways` |
+| The bottom bar hides nothing, also with letters at 150% and a phone lying down | `#/feel`, `#/topics` | `.tabs-bar` and the room under `.page` |
+| The five words under the dock fit on one line | any story, 320 px | `.dock` |
+| The phone's back button closes a sheet first, and never needs two presses for one step | settings, "আরও", the family card, on Android too | `src/ui/back.ts` |
+| Reading aloud lights up the right part | "শুনুন" on every page | `src/ui/Listen.tsx`, `data-now` |
+| Large and simple: nothing cut off, nothing sideways | every page | `[data-easy]` |
+| The poster fits one sheet | print `#/poster` | `@media print` |
+| Splash, icon, one-colour icon, bars | Android 8, 12 and newer | `android/app/src/main/res` |
+| The phone hums with the breath | `#/calm` on a phone, after switching it on | `buzz` in `src/ui/CalmPage.tsx`, `VIBRATE` in the manifest |
+
 ## Look here first: `postpartum`
 
 New code that nobody has seen drawn. `npm run check`, then open `#/lesson/postpartum`, and look at these:

@@ -17,7 +17,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
 
-Still being written, on their branches: the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`). `ux-psychology` describes screens whose code is still on `design/ui-ux`.
+Still being written, on their branches: the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`).
 
 ## What this is
 

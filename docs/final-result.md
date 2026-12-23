@@ -18,7 +18,7 @@
 
 ## পর্দা ধরে ধরে
 
-নকশার খুঁটিনাটি (বোতাম, card, রং, মাপ) এখানে নেই। সেগুলো [design-system.md](design-system.md) আর `docs/ux-psychology.md`-তে (branch `design/ui-ux`, মিশে গেলে main-এ)।
+নকশার খুঁটিনাটি (বোতাম, card, রং, মাপ) এখানে নেই। সেগুলো [design-system.md](design-system.md) আর `docs/ux-psychology.md`-তে।
 
 | পর্দা | ঠিকানা | কী দেখা যাবে | শেষ হয়েছে মানে |
 |---|---|---|---|

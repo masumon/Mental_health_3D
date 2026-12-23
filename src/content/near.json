@@ -141,6 +141,18 @@
       "taken": "শুধু বয়সের দোষ নয়",
       "still": "oa-outside-3",
       "evidence": ["nia-depression", "nia-connect", "nhs-dementia-talk"]
+    },
+    "exam-bullying": {
+      "sees": ["পড়তে বসে, কিন্তু পাতা ওল্টায় না", "স্কুলে যেতে চায় না, পেট বা মাথা ব্যথা বলে"],
+      "taken": "বাহানা নয়",
+      "still": "eb-page-4",
+      "evidence": ["nhs-exam-stress", "stopbullying-kids"]
+    },
+    "gambling": {
+      "sees": ["রাত জেগে ফোনে থাকে, টাকার কথা এড়িয়ে যায়", "মেজাজ চড়ে, কারণটা লুকায়"],
+      "taken": "শুধু লোভ নয়",
+      "still": "gm-onset-4",
+      "evidence": ["rcpsych-gambling", "who-gambling"]
     }
   }
 }
