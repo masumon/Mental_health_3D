@@ -4847,6 +4847,230 @@
    "url": "https://www.banglajol.info/index.php/JBCPS/article/view/61888",
    "supports": "ঢাকার এক বিশেষায়িত হাসপাতালে ভর্তি ২০২ জন সড়ক দুর্ঘটনার রোগীর ৪১.১% PCL-S প্রশ্নপত্রে সীমার ওপরে",
    "limits": "প্রশ্নপত্রের বাছাই, রোগনির্ণয় নয়; একটি হাসপাতাল, এক সময়ের ছবি; শুধু সারাংশ পড়া হয়েছে"
+  },
+  {
+   "id": "nhs-adhd-young",
+   "org": "NHS",
+   "title": "ADHD in children and young people",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+   "supports": "সহজে মন সরে যাওয়া, ভুলে যাওয়া, ছটফট; মেয়েরা কম ধরা পড়ে; পাঁচ বছরের নিচে অনেকেই ছটফটে; ক্লান্তি ও দুশ্চিন্তায় একই রকম দেখায়; ১৫ থেকে ২০ মিনিটের ভাগ, একবারে একটা কথা, তালিকা, প্রশংসা; ওষুধ শুধু বিশেষজ্ঞ শুরু করেন, সবার লাগে না; মন খারাপ ও আত্মহত্যার ঝুঁকি বেশি",
+   "limits": "ব্রিটিশ সেবার কথা"
+  },
+  {
+   "id": "nhsw-adhd",
+   "org": "NHS 111 Wales",
+   "title": "ADHD in children and young people",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/a/article/adhdinchildrenandyoungpeople",
+   "supports": "মস্তিষ্কের কাজের ধরন আলাদা",
+   "limits": "সাধারণ তথ্য; কীভাবে আলাদা, তা বিস্তারে নেই"
+  },
+  {
+   "id": "nimh-adhd",
+   "org": "NIMH (US)",
+   "title": "Attention-Deficit/Hyperactivity Disorder: What You Need to Know (24-MH-8300)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know",
+   "supports": "অন্তত ছয় মাস, একাধিক জায়গায়, ক্ষতি হলে তবেই; ঘুম, চাপ ও দুশ্চিন্তায় একই রকম; বংশের ভূমিকা বড়; বড় বয়সেও থাকে, সাহায্য নিতে দেরি হয়ে যায় না; ধৈর্য, সহজ নিয়ম, প্রশংসা",
+   "limits": "কারণ পুরো জানা নেই"
+  },
+  {
+   "id": "nimh-adhd-brain",
+   "org": "NIMH (US), American Journal of Psychiatry",
+   "title": "NIH researchers identify brain connections associated with ADHD in youth",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://www.nimh.nih.gov/news/science-updates/2024/nih-researchers-identify-brain-connections-associated-with-adhd-in-youth",
+   "doi": "10.1176/appi.ajp.20230026",
+   "supports": "আট হাজারের বেশি শিশু-কিশোরের ছবিতে গভীর অংশের সঙ্গে সামনের কর্টেক্সের যোগাযোগ একটু অন্য রকম; সামনের অংশ মনোযোগ ও হঠাৎ আচরণ থামানোর সঙ্গে জড়িত",
+   "limits": "গড়ের মিল, ছোট পার্থক্য; কারণ প্রমাণ করে না; ছবি দিয়ে রোগ ধরা যায় না"
+  },
+  {
+   "id": "rcpsych-adhd",
+   "org": "Royal College of Psychiatrists",
+   "title": "ADHD in adults",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/adhd-in-adults",
+   "supports": "বড় হলে ছটফট কমে, মনোযোগের কষ্ট থেকে যেতে পারে; ভালো লাগা কাজে গভীর মনোযোগ, নতুন চিন্তা, বিপদে ভালো কাজ; নাম জানলে অনেকের স্বস্তি",
+   "limits": "ভালো দিকগুলো মানুষের নিজের বলা কথা, সবার নয়"
+  },
+  {
+   "id": "adhd-dhaka",
+   "org": "Bangladesh Journal of Psychiatry 2025;39(1):6-9",
+   "title": "ADHD among children attending hospitals in Dhaka",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://www.banglajol.info/index.php/bjpsy/article/view/93181",
+   "doi": "10.3329/bjpsy.v39i1.93181",
+   "supports": "ঢাকার হাসপাতালে ADHD নিয়ে আসা ৫০ শিশু; গড় বয়স ৯.৩, ৭৬% ছেলে",
+   "limits": "মাত্র ৫০ জন, শুধু হাসপাতালের; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "cdc-adhd-about",
+   "org": "CDC (US)",
+   "title": "About ADHD",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/adhd/about/index.html",
+   "supports": "কারণ জানা নেই, বংশের ভূমিকা আছে; পর্দার সময় বেঁধে দেওয়া ভালো অভ্যাস",
+   "limits": "পর্দাকে কারণ বলা হয়নি, শুধু অভ্যাসের কথা"
+  },
+  {
+   "id": "understood-adhd",
+   "org": "Understood.org",
+   "title": "What ADHD feels like to me",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://www.understood.org/en/articles/what-adhd-feels-like-to-me",
+   "supports": "ভেতর থেকে কেমন লাগে: কথা হারিয়ে যাওয়া, শব্দ ও অস্থিরতা, সারাক্ষণ চেষ্টা, নিজেকে আলাদা ভাবা",
+   "limits": "কয়েকজন মানুষের অভিজ্ঞতা, শুধু অনুভূতির জন্য; কোনো কথা হুবহু নেওয়া হয়নি"
+  },
+  {
+   "id": "cdc-adhd-class",
+   "org": "CDC (US)",
+   "title": "ADHD in the Classroom: Helping Children Succeed in School",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/adhd/treatment/classroom.html",
+   "supports": "মন ধরে রাখতে বাড়তি পরিশ্রম লাগে; বিরতি, নড়াচড়া, মন টানে এমন জিনিস কমানো, ছোট কাজ, পরিষ্কার কথা, ভালো কাজে ঘন ঘন প্রশংসা",
+   "limits": "বোর্ড মোছার কাজ বা জানালা থেকে সরানো আমাদের উদাহরণ, পাতায় হুবহু নেই"
+  },
+  {
+   "id": "adhd-history",
+   "org": "World Journal of Psychiatry 2015;5(4):379-386",
+   "title": "Who says this is a modern disorder? The early history of attention deficit hyperactivity disorder",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26740929/",
+   "doi": "10.5498/wjp.v5.i4.379",
+   "supports": "আঠারো শতকের শেষ দিকের চিকিৎসকের বইয়েও এমন মনোযোগের কষ্টের বর্ণনা আছে",
+   "limits": "ইতিহাসের পর্যালোচনা; সারাংশ পড়া হয়েছে; তখনকার কেউ কেউ অন্য অসুখেও ভুগতে পারেন"
+  },
+  {
+   "id": "cdc-adhd-diagnosis",
+   "org": "CDC (US)",
+   "title": "Diagnosing ADHD",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/adhd/diagnosis/index.html",
+   "supports": "কান ও চোখের পরীক্ষাসহ শরীর দেখে অন্য কারণ বাদ দেওয়া; ঘুমের সমস্যা, দুশ্চিন্তা, মন খারাপেও একই রকম লক্ষণ",
+   "limits": "মার্কিন ব্যবস্থার কথা"
+  },
+  {
+   "id": "nhs-eating",
+   "org": "NHS",
+   "title": "Overview: Eating disorders",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/overview/",
+   "supports": "খাবার দিয়ে অনুভূতি সামলানোর চেষ্টা; যে কারও হতে পারে, কিশোর ও তরুণ বয়সে বেশি; শীত, ক্লান্তি, মাথা ঘোরা, মাসিক বন্ধ; শরীর বা খাওয়া নিয়ে সমালোচনা একটা ঝুঁকি; কাছের কাউকে নিয়ে ডাক্তারের কাছে যাওয়া; চিকিৎসায় বেশির ভাগ মানুষ ভালো হতে পারেন, সময় একেকজনের একেক রকম",
+   "limits": "ব্রিটিশ সেবার কথা; বুকের ভার বা আলাদা কথাগুলো আমাদের ভাষা"
+  },
+  {
+   "id": "nhs-eating-parents",
+   "org": "NHS",
+   "title": "Advice for parents: Eating disorders",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/advice-for-parents/",
+   "supports": "দোষ না দিয়ে নিজের চিন্তার কথা বলা; রাগের পেছনে ভয় থাকতে পারে; চেহারা নিয়ে ভালো কথাও এড়ানো; টেবিলে অন্য গল্প; খাওয়ার পরে পরিবারের সঙ্গে কিছু করা; গুণের প্রশংসা; খুলে না বললেও আবার চেষ্টা",
+   "limits": "অসুখ ধরা পড়েছে এমন সন্তানের অভিভাবকের জন্য লেখা; লুডু আমাদের উদাহরণ"
+  },
+  {
+   "id": "nimh-eating",
+   "org": "NIMH (US)",
+   "title": "Eating Disorders: What You Need to Know",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/publications/eating-disorders",
+   "supports": "ইচ্ছা করে নেওয়া কিছু নয়, গুরুতর অসুখ; যেকোনো গড়ন, লিঙ্গ ও বয়সের মানুষের হতে পারে; বংশ, শরীর, মন ও সমাজ মিলে কারণ; হাড়, হৃৎপিণ্ড ও নাড়ির ক্ষতি; মৃত্যুঝুঁকি ও আত্মহত্যার ঝুঁকি আছে; কিশোর বয়সে পরিবারভিত্তিক চিকিৎসা; আগে চিকিৎসা জরুরি",
+   "limits": "কারণ পুরো জানা নেই; সব ধরনের জন্য একই ঝুঁকি নয়"
+  },
+  {
+   "id": "oxford-eating",
+   "org": "Oxford Health NHS Foundation Trust",
+   "title": "Advice for parents and carers of young people with eating disorders",
+   "year": "",
+   "kind": "institution",
+   "url": "https://oxfordhealth.nhs.uk/camhs/carers/ed/",
+   "supports": "পেছনের অনুভূতি বোঝার চেষ্টা; বেশি জোরাজুরি না করা; খাবার ছাড়া অন্য কিছু একসঙ্গে করা; পারিবারিক খাওয়া আনন্দের রাখা",
+   "limits": "একটা এলাকার সেবার পাতা"
+  },
+  {
+   "id": "oxford-eating-help",
+   "org": "Oxford Health NHS Foundation Trust",
+   "title": "When to get help",
+   "year": "",
+   "kind": "institution",
+   "url": "https://oxfordhealth.nhs.uk/camhs/carers/ed/when-to-get-help",
+   "supports": "আগে সাহায্য পেলে ভালো হওয়া সহজ; কোন লক্ষণে শরীর পরীক্ষা জরুরি",
+   "limits": "একটা এলাকার সেবার পাতা"
+  },
+  {
+   "id": "lothian-eating",
+   "org": "NHS Lothian",
+   "title": "Worsening symptom advice for eating disorders (CAMHS)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://apps.nhslothian.scot/files/sites/2/Worsening-symptom-advice-for-eating-disorders-CAMHS-v1.1-PIL.pdf",
+   "supports": "অজ্ঞান হওয়া, বুকে ব্যথা বা বুক ধড়ফড়, এলোমেলো কথা, খিঁচুনি, আত্মহত্যার কথা: জরুরি বিভাগে যাওয়া",
+   "limits": "একটা এলাকার সেবার কাগজ; পুরো তালিকা আরও লম্বা, গল্পে তিনটা আছে"
+  },
+  {
+   "id": "cci-starvation",
+   "org": "Centre for Clinical Interventions, Western Australia",
+   "title": "What is Starvation Syndrome? (information sheet)",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Mental-Health-Professionals/Eating-Disorders/Eating-Disorders---Information-Sheets/Eating-Disorders-Information-Sheet---What-is-Starvation-Syndrome.pdf",
+   "supports": "শরীর শক্তি কম পেলে মনোযোগ ও সিদ্ধান্ত নেওয়া কঠিন হয়, একই চিন্তা ঘোরে, খাবারের ভাবনা সারাক্ষণ থাকে; শরীর আবার শক্তি পেলে ধীরে ধীরে কমে",
+   "limits": "কম খাওয়ার কষ্ট নিয়ে লেখা, সব খাওয়ার অসুখে এক রকম নয়; মস্তিষ্কের কোন অংশ, তা বলা নেই"
+  },
+  {
+   "id": "eating-bd-2023",
+   "org": "Al Banna MH et al. Scientific Reports 13:20527",
+   "title": "Internet addiction, depressive symptoms, and anxiety symptoms are associated with the risk of eating disorders among university students in Bangladesh",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10665554/",
+   "doi": "10.1038/s41598-023-47101-z",
+   "supports": "দুই বিশ্ববিদ্যালয়ের ৭০০ শিক্ষার্থীর ৩০.৬% প্রশ্নমালায় ঝুঁকির ঘরে",
+   "limits": "ঝুঁকি মানে অসুখ নয়; মাত্র দুই বিশ্ববিদ্যালয়"
+  },
+  {
+   "id": "ds-eating",
+   "org": "The Daily Star, Bangladesh",
+   "title": "Living with an eating disorder",
+   "year": "2022",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/shout/news/living-eating-disorder-3069501",
+   "supports": "আত্মীয়ের মন্তব্য, ভাইবোনের সঙ্গে তুলনা, লজ্জা, দাওয়াত এড়ানো, \"ইচ্ছা করলেই পারো\", এ দেশে এমন হয় বলে অনেকের বিশ্বাস না করা",
+   "limits": "কয়েকজনের অভিজ্ঞতা, শুধু অনুভূতি ও চারপাশের জন্য; কোনো কথা হুবহু নেওয়া হয়নি"
+  },
+  {
+   "id": "hhs-social-2023",
+   "org": "US Surgeon General, HHS",
+   "title": "Social Media and Youth Mental Health: advisory summary",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.hhs.gov/sites/default/files/sg-youth-mental-health-social-media-summary.pdf",
+   "supports": "অন্যের ছবির সঙ্গে নিজেকে মাপা, শরীর নিয়ে কষ্ট ও খাওয়ার কষ্ট বাড়তে পারে, কিশোরী মেয়েদের বেশি",
+   "limits": "সম্পর্ক দেখায়, সবার ক্ষতি হয় বলে না; মার্কিন তথ্য"
+  },
+  {
+   "id": "anchal-2022",
+   "org": "Prothom Alo English, Anchal Foundation",
+   "title": "70 per cent girls face body shaming and other harassment",
+   "year": "2022",
+   "kind": "commentary",
+   "url": "https://en.prothomalo.com/bangladesh/70-per-cent-girls-face-body-shaming-and-other-harassment",
+   "supports": "অনলাইন জরিপে ওজন ও গায়ের রং নিয়ে কটু কথা; আত্মীয়ের কাছে শুনেছেন ৩৭%, বন্ধুর কাছে ২২%",
+   "limits": "নিজে থেকে যোগ দেওয়া ১,০১৪ তরুণী; সারা দেশের ছবি নয়"
   }
  ]
 }

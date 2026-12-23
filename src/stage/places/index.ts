@@ -55,9 +55,11 @@ import { rodela } from './ghupchi';
 import { sanjh } from './akika';
 import { shekal } from './dawa';
 import { shopno } from './shopno';
+import { shreni } from './shreni';
 import { sokal } from './tinghor';
 import { sondhya } from './sondhya';
 import { stall } from './stall';
+import { thala } from './thala';
 import { tiffin } from './tiffin';
 import { tong } from './stall';
 import { tul } from './tul';
@@ -133,4 +135,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   gada,
   chup,
   ghur,
+  shreni,
+  thala,
 };

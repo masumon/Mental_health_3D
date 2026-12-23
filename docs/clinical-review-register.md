@@ -61,6 +61,8 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | Wheel of four rooms, 18+ (`shame-cycle`) **18+, behind the adults' door** | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Faruk's room (`hurt-at-home`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Zohra's yard (`grief`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Zara's plate (`food-and-body`), also a clinician who treats eating disorders and a dietitian | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Lamia's kite (`adhd`), also teachers and a child and adolescent psychiatrist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

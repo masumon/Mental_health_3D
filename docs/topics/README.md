@@ -48,8 +48,8 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T45](T45.md) | সম্পর্ক ভাঙা | 4 | done |
 | [T43](T43.md) | মৃগী: খিঁচুনি জিনের আছর নয় | 8 | done |
 | [T42](T42.md) | ঘরে অপমানিত মানুষ | 4 | done |
-| T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
-| T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| [T39](T39.md) | মন বসে না, স্থির থাকা যায় না (ADHD) | 8 | done |
+| [T40](T40.md) | খাওয়া আর শরীর নিয়ে কষ্ট | 8 | done |
 | T44 | শিখতে দেরি, কথা দেরিতে ফোটে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T46 | যে মানুষটা সেবা করে | added later | being built now, on a story/ branch, by the first builder of the gaps; its outline is not in the research file yet |
 | T47 | ছবি দিয়ে ভয় দেখানো: অনলাইন ব্ল্যাকমেইল | added later | being built now, on a story/ branch, by the second builder of the gaps; its outline is not in the research file yet |

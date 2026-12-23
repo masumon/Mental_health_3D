@@ -213,6 +213,18 @@
       "taken": "দুর্বলতা নয়",
       "still": "gr-onset-3",
       "evidence": ["nhs-grief", "sueryder-guilt"]
+    },
+    "adhd": {
+      "sees": ["পড়তে বসে জানালায় তাকিয়ে থাকে", "জিনিস হারায়, কাজ মাঝপথে রেখে ওঠে"],
+      "taken": "আলসেমি নয়",
+      "still": "ad-blame-2",
+      "evidence": ["nhs-adhd-young", "cdc-adhd-class"]
+    },
+    "food-and-body": {
+      "sees": ["সবার সঙ্গে খেতে বসতে চায় না", "শরীর নিয়ে কথা উঠলে চুপ হয়ে যায়"],
+      "taken": "জেদ বা শখ নয়",
+      "still": "fb-outside-2",
+      "evidence": ["nhs-eating", "nhs-eating-parents"]
     }
   }
 }
