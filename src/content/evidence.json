@@ -1324,6 +1324,122 @@
    "reviewed": "2026-11-17",
    "supports": "সাবান আর বারবার পানিতে চামড়া শুকিয়ে ফাটতে পারে",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; OCD নিয়ে নয়"
+  },
+  {
+   "id": "nhs-ptsd",
+   "org": "NHS",
+   "title": "Post-traumatic stress disorder (PTSD): overview",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/overview/",
+   "supports": "ফ্ল্যাশব্যাক, দুঃস্বপ্ন, মনে করিয়ে দেওয়া জিনিস এড়ানো, সারাক্ষণ বিপদ খোঁজা, খিটখিটে মেজাজ, ঘুমের কষ্ট; লক্ষণ থাকলে ডাক্তার দেখানো; বেশির ভাগের কষ্ট কমে, কারও বেশি সময় লাগে",
+   "limits": "যুক্তরাজ্যের মানুষের জন্য লেখা; পাতায় কত সপ্তাহ অপেক্ষা, তা বলা নেই",
+   "reviewed": "2026-04-08"
+  },
+  {
+   "id": "nhs111w-ptsd",
+   "org": "NHS 111 Wales",
+   "title": "Post-traumatic stress disorder (PTSD)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/Encyclopaedia/p/article/posttraumaticstressdisorder(ptsd)",
+   "supports": "প্রায় ৪ সপ্তাহ পরও কষ্ট থাকলে ডাক্তার; স্মৃতি ফেরার সময় ঘাম বা কাঁপুনি; মনোযোগে কষ্ট; হিপোক্যাম্পাস স্মৃতি গুছাতে না পারার ধারণা; অনেক বছর পরেও চিকিৎসায় কাজ হতে পারে",
+   "limits": "যুক্তরাজ্যের পরামর্শ; মস্তিষ্কের অংশটুকু ধারণা হিসেবে বলা",
+   "reviewed": "2025-01-08"
+  },
+  {
+   "id": "who-ptsd",
+   "org": "WHO",
+   "title": "Post-traumatic stress disorder: fact sheet",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/post-traumatic-stress-disorder",
+   "supports": "না চাইতেই ফিরে আসা স্মৃতি, এড়িয়ে চলা, বিপদ না থাকলেও বিপদের বোধ, চমকে ওঠা; জীবনে কখনো হয়েছে আনুমানিক ৩.৯% মানুষের; এক বছরে সর্বোচ্চ ৪০% ভালো হন; কথার চিকিৎসা প্রথম পছন্দ; রোজকার কাজ ধরে রাখা, মদ ও নেশা কমানো; তৈরি হলে তবেই বলা",
+   "limits": "সারা দুনিয়ার গড়; বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "mind-ptsd-friends",
+   "org": "Mind",
+   "title": "PTSD and complex PTSD: for friends and family",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd-and-complex-ptsd/for-friends-and-family/",
+   "supports": "ফ্ল্যাশব্যাকের সময় শান্ত থাকা, আস্তে জানানো, হঠাৎ না নড়া, ধীরে শ্বাস, কাছের জিনিসের বর্ণনা; খুঁটিয়ে বলতে জোর না করা",
+   "limits": "যুক্তরাজ্যের একটি সেবা সংস্থার পরামর্শ, গবেষণাপত্র নয়"
+  },
+  {
+   "id": "brewin-2018",
+   "org": "Brewin CR. Curr Psychiatry Rep 20(10):87",
+   "title": "Memory and Forgetting",
+   "year": "2018",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132786",
+   "supports": "না চাইতেই ফেরা স্মৃতি এখনই ঘটছে বলে মনে হয়; টুকরো টুকরো, সময়-জায়গার সঙ্গে দুর্বল জোড়া; অ্যামিগডালা বিপদের সাড়া সাজায়; হিপোক্যাম্পাসের কাজ দুর্বল হওয়ার ধারণা",
+   "limits": "পর্যালোচনা; ব্যাখ্যাগুলো নিয়ে গবেষণা চলছে"
+  },
+  {
+   "id": "who-emergencies",
+   "org": "WHO",
+   "title": "Mental health in emergencies",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+   "supports": "জরুরি অবস্থায় প্রায় সবার মানসিক কষ্ট হয়, সাধারণত সময়ের সঙ্গে কমে; পাড়ার মানুষের সহায়তা; সাধারণ হাসপাতালে চিকিৎসা",
+   "limits": "সারা দুনিয়ার হিসাব; বাংলাদেশের আলাদা নয়",
+   "reviewed": "2025-05-06"
+  },
+  {
+   "id": "koyra-2020",
+   "org": "Hasan MT et al. Int J Ment Health Syst 14:12",
+   "title": "Exploring mental health needs and services among affected population in a cyclone affected area in coastal Bangladesh",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7059662/",
+   "supports": "কয়রায় বহু বছর পরও শোক, দুঃস্বপ্ন, ঘুমের কষ্ট, বেঁচে থাকার অপরাধবোধ; সাইরেন, মাইক, মেঘের ডাকে ভয় জাগা; লজ্জা, খরচ ও না জানায় চিকিৎসা না নেওয়া",
+   "limits": "২০ জনের গুণগত গবেষণা, তথ্য ২০১৫ সালের; সবার কথা নয়"
+  },
+  {
+   "id": "cdc-coping",
+   "org": "CDC",
+   "title": "Coping with a disaster or traumatic event (easy read)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/disability-emergency-preparedness/communication-resources/coping-easy-read.html",
+   "supports": "ঘুম, খবর থেকে বিরতি, আপনজনের সঙ্গে কথা, মদ-তামাক-নেশা এড়ানো, সাহায্য চাওয়া",
+   "limits": "যুক্তরাষ্ট্রের মানুষের জন্য লেখা",
+   "reviewed": "2024-09-18"
+  },
+  {
+   "id": "cdc-children-disaster",
+   "org": "CDC",
+   "title": "Helping children cope with emergencies",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html",
+   "supports": "বয়স অনুযায়ী আলাদা সাড়া: ছোটদের আঁকড়ে থাকা ও বিছানা ভেজানো, কিশোরদের দূরে সরা; রোজকার নিয়ম ও শান্ত বড় মানুষ সাহায্য করে",
+   "limits": "যুক্তরাষ্ট্রের পরামর্শ",
+   "reviewed": "2026-01-12"
+  },
+  {
+   "id": "unb-cyclone-2021",
+   "org": "UNB",
+   "title": "Tropical storm or cyclone preparedness checklist",
+   "year": "2021",
+   "kind": "reference",
+   "url": "https://unb.com.bd/category/bangladesh/tropical-storm-or-cyclone-preparedness-checklist-2021/70703",
+   "supports": "আগে ঠিক করা কোন আশ্রয়কেন্দ্রে যাবেন, গরু কোথায় থাকবে, সঙ্গে কী নেবেন; কাগজ ও ওষুধ পলিথিনে; আবহাওয়ার খবর শোনা",
+   "limits": "সংবাদ সংস্থার তালিকা, সরকারি নির্দেশনা নয়",
+   "reviewed": "2021-05-24"
+  },
+  {
+   "id": "bdrcs-cpp",
+   "org": "বাংলাদেশ রেড ক্রিসেন্ট সোসাইটি",
+   "title": "Cyclone Preparedness Programme (CPP)",
+   "year": "2026",
+   "kind": "institution",
+   "url": "https://bdrcs.org/cyclone-preparedness-programm-cpp/",
+   "supports": "স্বেচ্ছাসেবকেরা আবহাওয়া অধিদপ্তরের সংকেত এলাকায় পৌঁছে দেন",
+   "limits": "পাতায় হালনাগাদের তারিখ নেই; বছরটা পাতা দেখার বছর"
   }
  ]
 }

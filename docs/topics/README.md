@@ -34,7 +34,7 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | being built now, on a story/ branch, by story builder 8 |
 | [T19](T19.md) | মাদক থেকে ফেরা | 7 | being built now, on a story/ branch, by story builder 7 |
 | [T20](T20.md) | অনলাইন জুয়া | 7 | being built now, on a story/ branch, by story builder 7 |
-| [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | being built now, on a story/ branch, by story builder 7 |
+| [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | being built now, on story/after-flood, written and not yet run |
 | [T22](T22.md) | ট্রমার পর | 8 | being built now, on a story/ branch, by story builder 7 |
 | [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | being built now, on a story/ branch, by story builder 8 |
