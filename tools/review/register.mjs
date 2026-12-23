@@ -11,7 +11,7 @@ const walk = (v, where, id) => {
   if (!v || typeof v !== 'object') return;
   const here = v.id ?? v.dial ?? v.term ?? id;
   for (const e of [v.evidence ?? []].flat()) if (typeof e === 'string') used.get(e)?.push(`${where}/${here ?? ''}`);
-  Object.values(v).forEach((x) => walk(x, where, here));
+  Object.entries(v).forEach(([k, x]) => walk(x, where, x?.look ? k : here));
 };
 for (const [name, path] of Object.entries(files)) walk(json(path), name);
 const cell = (t) => String(t || '').replaceAll('|', '/').replaceAll('\n', ' ');

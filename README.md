@@ -13,7 +13,11 @@ npm run dev
 
 আগে clone করা থাকলে শুধু `git pull`, তারপর `npm ci`।
 
-**VS Code-এর agent-কে প্রথমে বলুন:** "AGENTS.md পড়ে কাজ শুরু করো।" সেখানে সব নিয়ম, কাজের ধাপ ও ফাইলের ঠিকানা আছে। আসল PC আর ফোনে যা যা করতে হবে, তার তালিকা [এখানে](docs/pc-and-phone-work.md)।
+**VS Code-এর agent-কে প্রথমে বলুন:** "AGENTS.md পড়ে কাজ শুরু করো।" সেখানে সব নিয়ম, কাজের ধাপ ও ফাইলের ঠিকানা আছে। কোনটার পর কোনটা, আর প্রতি কাজে copy করে বসানোর তৈরি কথা: **[PC-র agent-এর কাজের তালিকা](docs/pc-agent-work-list.md)**। আসল PC আর ফোনে যা যা করতে হবে, তার তালিকা [এখানে](docs/pc-and-phone-work.md)।
+
+**এক command-এ সব পরীক্ষা:** `npm run check`। কোথাও ভুল দেখালে `test-results/check.txt` ফাইলটা agent-কে দিন।
+
+**আপনি কী চেয়েছেন, শেষে কী পাবেন:** [মূল ভিশন](docs/vision.md) · [শেষে কী হাতে আসবে](docs/final-result.md) · [ছবি ও 3D বাস্তব করা](docs/visual-direction.md) · [প্রতি বিষয়ের দৃশ্য](docs/scene-look/README.md) · নকশার নিয়ম: [কোথায় কী, কেন](docs/ux-psychology.md), [সবার জন্য নকশা](docs/design-for-everyone.md), [রং, লেখা, আকৃতি](docs/design-system.md)
 
 কোনো মনোরোগ বিশেষজ্ঞ এখনো এটি দেখেননি। তাঁর দেখা ও মালিকের চূড়ান্ত অনুমতির আগে এটি সবার জন্য ছাড়া হবে না।
 
@@ -35,17 +39,27 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
 | Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
 | Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
+| Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not run yet, REVIEW REQUIRED |
+| Pressure on men: four men, one sentence, and the sack nobody sees, 10 scenes | `#/lesson/men` | written, not yet run or seen, REVIEW REQUIRED |
 | Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not yet run or seen, REVIEW REQUIRED |
 | Before marriage: Tania and Arif, two rooms and one wall, 11 scenes | `#/lesson/before-marriage` | works, REVIEW REQUIRED |
+| First year of marriage: Tania's kitchen, five jars with no names, 10 scenes | `#/lesson/first-year` | written, not run yet, REVIEW REQUIRED |
 | Low mood and depression: Jamila's yard and Imran's room, 10 scenes | `#/lesson/low-mood` | works, REVIEW REQUIRED |
 | Thoughts that prick and doing it again (OCD): Naim at the tap, 10 scenes | `#/lesson/ocd` | built, REVIEW REQUIRED |
 | After trauma: Hasan's junction, 10 scenes | `#/lesson/after-trauma` | written, not run yet, REVIEW REQUIRED |
+| Caught between mother and wife: Anis's yard, 11 scenes | `#/lesson/caught-between` | written, not run yet, REVIEW REQUIRED |
 | Children far away, menopause: Hasina's veranda, 10 scenes | `#/lesson/children-away` | written, not run yet, REVIEW REQUIRED |
 | Childlessness and pregnancy loss: Shahida's quilt, 10 scenes | `#/lesson/childless` | written, not run yet, REVIEW REQUIRED |
 | After flood and cyclone: Sufia's yard, 10 scenes | `#/lesson/after-flood` | written, not run yet, REVIEW REQUIRED |
-| Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | code written, not yet run, REVIEW REQUIRED |
-| After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | built, not yet looked at, REVIEW REQUIRED |
+| Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | written, not run yet, REVIEW REQUIRED |
+| After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | written, not run yet, REVIEW REQUIRED |
 | Small children's fear and anger: Tuni's room, 10 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
+| Old age and loneliness: Grandfather's yard, 10 scenes | `#/lesson/old-age` | written, not run yet, REVIEW REQUIRED |
+| Coming back from drugs: Shafiq at the bus stand, 10 scenes | `#/lesson/coming-back` | written, not run yet, REVIEW REQUIRED |
+| States called "possession", and fits that look like epilepsy: Rehana's yard, 10 scenes | `#/lesson/jinn-or-fit` | written, not run yet, REVIEW REQUIRED |
+| Very high, very low (bipolar): Tanvir, and a fan that sticks at five and at nought, 10 scenes | `#/lesson/bipolar` | written, not run yet, REVIEW REQUIRED |
+| Exams and bullying: Arko's blank page and the school field, 10 scenes | `#/lesson/exam-bullying` | written, not run yet, REVIEW REQUIRED |
+| Online gambling: Babul in his shop after closing time, 10 scenes | `#/lesson/gambling` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |
@@ -62,6 +76,7 @@ Node 22 or later.
 npm ci
 npm run dev        # http://localhost:5173
 npm run build      # static site in dist/
+npm run check      # everything the PC has to check, in order; writes test-results/check.txt
 npm test           # content, player and contrast checks
 npm run e2e        # browser tests against dist/
 npm run apk        # debug APK, see docs/setup-and-release.md
@@ -71,6 +86,7 @@ npm run apk        # debug APK, see docs/setup-and-release.md
 
 - **[AGENTS.md](AGENTS.md): start here**, for people and for coding agents
 - [Requirements and their state](docs/requirements.md), [every topic](docs/topics/README.md), [research files](docs/research/README.md), [quality bar](docs/quality-bar.md)
+- [What nobody has run yet](docs/not-tested.md), [how to finish what is unfinished](docs/how-to-finish.md)
 - [Work for a real PC or phone](docs/pc-and-phone-work.md)
 - [Content review so far](docs/review/self-review.md) (not by a clinician)
 - [Product rules](docs/product.md)

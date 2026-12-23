@@ -1,0 +1,164 @@
+{
+  "version": "0.1.0",
+  "note": "What people beside someone may see, for the page '#/near'. Keys are lesson ids. 'sees' is what shows from outside, 'taken' is what it is often taken for. They are drawn from each story and its sources. REVIEW REQUIRED.",
+  "title": "তার মধ্যে কী দেখছেন?",
+  "lead": "বাইরে থেকে যা ছোট লাগে, ভেতরে তা অনেক বড় হতে পারে।",
+  "stories": {
+    "panic-inside": {
+      "sees": ["হঠাৎ হাঁপায়, ঘামে", "বলে, মরে যাচ্ছি"],
+      "taken": "ঢং নয়",
+      "still": "in-companion-3",
+      "evidence": ["mindwell-helper", "baker-2022"]
+    },
+    "tension": {
+      "sees": ["অল্পতেই রেগে যায়", "রাতে জেগে থাকে"],
+      "taken": "শুধু মেজাজ নয়",
+      "still": "te-outside-1",
+      "evidence": ["nhs-gad"]
+    },
+    "unreality": {
+      "sees": ["ডাকলে দেরিতে সাড়া দেয়", "চোখ এক জায়গায় আটকে থাকে"],
+      "taken": "রাগ বা দেমাগ নয়",
+      "still": "un-outside-2",
+      "evidence": ["mind-dissociation-friends"]
+    },
+    "sleep-paralysis": {
+      "sees": ["ঘুম ভেঙেও নড়তে পারে না", "বলে, বুকে কেউ চেপে বসেছিল"],
+      "taken": "জিনে ধরা নয়",
+      "still": "sl-outside-1",
+      "evidence": ["cleveland-sleep-paralysis"]
+    },
+    "nightmares": {
+      "sees": ["ঘুমের মধ্যে ভয়ে জেগে ওঠে", "ঘুমাতে যেতে চায় না"],
+      "taken": "",
+      "still": "dr-outside-1",
+      "evidence": ["cleveland-nightmare", "nhs-nightmares"]
+    },
+    "low-mood": {
+      "sees": ["চুপচাপ গুটিয়ে থাকে", "কাজে মন নেই, ফোনও ধরে না"],
+      "taken": "অলসতা বা অহংকার নয়",
+      "still": "lo-outside-1",
+      "evidence": ["rcpsych-depression"]
+    },
+    "control-at-home": {
+      "sees": ["কারও সঙ্গে মেশা বন্ধ", "সব কথায় ভয় পায়"],
+      "taken": "দেমাগ নয়",
+      "still": "co-outside-1",
+      "evidence": ["govuk-abuse", "nhs-abuse"]
+    },
+    "before-marriage": {
+      "sees": ["বিয়ের কথায় চুপ হয়ে যায়", "চোখ নামিয়ে রাখে"],
+      "taken": "সব সময় লজ্জা নয়",
+      "still": "bm-outside-1",
+      "evidence": ["gov-forced-marriage"]
+    },
+    "ocd": {
+      "sees": ["বারবার হাত ধোয়", "একই কথা বারবার জিজ্ঞেস করে"],
+      "taken": "শুধু বেশি পরিষ্কার থাকা নয়",
+      "still": "oc-outside-1",
+      "evidence": ["mind-ocd-friends", "nhs-ocd-symptoms"]
+    },
+    "after-trauma": {
+      "sees": ["হঠাৎ শব্দে চমকে ওঠে", "কথার মাঝে চুপ হয়ে যায়"],
+      "taken": "মন না দেওয়া নয়",
+      "still": "at-outside-1",
+      "evidence": ["mind-ptsd-friends", "nhs-ptsd"]
+    },
+    "children-away": {
+      "sees": ["হঠাৎ মেজাজ বদলায়", "রাতে ঘেমে জেগে ওঠে"],
+      "taken": "শুধু মেজাজ নয়",
+      "still": "ca-outside-1",
+      "evidence": ["nhsw-menopause"]
+    },
+    "pregnancy": {
+      "sees": ["গর্ভের সময় অল্পতেই কাঁদে", "ভয়ের কথা চেপে রাখে"],
+      "taken": "শুধু আদুরেপনা নয়",
+      "still": "pr-outside-1",
+      "evidence": ["nhs-preg-mind", "nhs-preg-tired"]
+    },
+    "postpartum": {
+      "sees": ["বাচ্চার মা হয়েও চুপচাপ, ক্লান্ত", "বাচ্চা কাঁদলে নিজেও কাঁদে"],
+      "taken": "খারাপ মা নয়",
+      "still": "pp-lamp-1",
+      "evidence": ["nhs-postnatal-depression"]
+    },
+    "childless": {
+      "sees": ["দাওয়াতে যেতে চায় না", "সন্তানের কথা উঠলে উঠে যায়"],
+      "taken": "মিশতে না চাওয়া নয়",
+      "still": "ch-outside-1",
+      "evidence": ["nahar-2014"]
+    },
+    "memory": {
+      "sees": ["কাজের কথা ভুলে যায়", "একই কথা বারবার জিজ্ঞেস করে"],
+      "taken": "অমনোযোগ বা ইচ্ছা করে নয়",
+      "still": "me-outside-1",
+      "evidence": ["nhs-memory-loss"]
+    },
+    "child-fear": {
+      "sees": ["বাচ্চা অন্ধকারে একা থাকে না", "রেগে জিনিস ছুঁড়ে, কাঁদে"],
+      "taken": "জেদ নয়",
+      "still": "cf-torch-1",
+      "evidence": ["nhs-child-anxiety"]
+    },
+    "after-flood": {
+      "sees": ["মেঘ দেখলেই অস্থির হয়", "কথার মাঝে থেমে যায়"],
+      "taken": "ভীতু নয়",
+      "still": "af-son-1",
+      "evidence": ["nhs-ptsd"]
+    },
+    "first-year": {
+      "sees": ["নতুন বউ চুপচাপ, দিন শেষে খুব ক্লান্ত", "খেতে বসে, কিন্তু খেতে পারে না"],
+      "taken": "দুর্বলতা বা দেমাগ নয়",
+      "still": "fy-onset-4",
+      "evidence": ["nhs-stress", "apa-stress", "egner-2023"]
+    },
+    "bipolar": {
+      "sees": ["কয়েক রাত ঘুমায় না, তবু থামে না", "কখনো অনেক কথা, কখনো একেবারে চুপ"],
+      "taken": "সব সময় নেশা নয়",
+      "still": "bi-onset-3",
+      "evidence": ["nhs-bipolar", "rcpsych-bipolar"]
+    },
+    "jinn-or-fit": {
+      "sees": ["ডাকলে শোনে, কিন্তু সাড়া দিতে পারে না", "হঠাৎ শরীর শক্ত হয়ে যায় বা কাঁপে"],
+      "taken": "নাটক নয়",
+      "still": "jf-onset-5",
+      "evidence": ["epsoc-fds", "ilae-pnes-voices", "nhs-dissociative"]
+    },
+    "men": {
+      "sees": ["জিজ্ঞেস করলে বলে, কিছু হয়নি", "ঘুম কম, অল্পতেই রেগে যায়"],
+      "taken": "শুধু রাগী মানুষ নয়",
+      "still": "mn-onset-4",
+      "evidence": ["nimh-men", "apa-stress"]
+    },
+    "coming-back": {
+      "sees": ["বন্ধু, কাজ, সব একে একে সরে যাচ্ছে", "ছাড়ার কথা দেয়, আবার শুরু হয়ে যায়"],
+      "taken": "শুধু ইচ্ছার অভাব নয়",
+      "still": "cb-onset-5",
+      "evidence": ["nida-misuse", "nida-treatment"]
+    },
+    "old-age": {
+      "sees": ["একই গল্প বারবার বলেন", "আড্ডায় যান না, চুপ থাকেন"],
+      "taken": "শুধু বয়সের দোষ নয়",
+      "still": "oa-outside-3",
+      "evidence": ["nia-depression", "nia-connect", "nhs-dementia-talk"]
+    },
+    "exam-bullying": {
+      "sees": ["পড়তে বসে, কিন্তু পাতা ওল্টায় না", "স্কুলে যেতে চায় না, পেট বা মাথা ব্যথা বলে"],
+      "taken": "বাহানা নয়",
+      "still": "eb-page-4",
+      "evidence": ["nhs-exam-stress", "stopbullying-kids"]
+    },
+    "gambling": {
+      "sees": ["রাত জেগে ফোনে থাকে, টাকার কথা এড়িয়ে যায়", "মেজাজ চড়ে, কারণটা লুকায়"],
+      "taken": "শুধু লোভ নয়",
+      "still": "gm-onset-4",
+      "evidence": ["rcpsych-gambling", "who-gambling"]
+    },
+    "caught-between": {
+      "sees": ["ঘরে ফিরে চুপ হয়ে যায়", "মা বা বউয়ের কথা উঠলেই রেগে যায়"],
+      "taken": "বদলে যাওয়া নয়, টানাপোড়েন",
+      "still": "cb-outside-1",
+      "evidence": ["repetti-2017", "mayo-male-depression"]
+    }
+  }
+}

@@ -19,7 +19,7 @@ segments: [
 
 - `moment(name, {age, stage, ...})`: `age` is `child`, `teen`, `adult` or `older`. `stage` is added to the story's stage. Anything else (`ease`, `labels`, `overlay`, `view`) replaces the moment's own.
 - `sourcesOf(name)`: the sources of the picture. A line that claims more than the picture needs its own source.
-- `leave(view, stage)`: back out to the place, with every organ put away. Use it after a moment in place of `back` from `shared.mjs`, which does not know the newer organs.
+- `leave(view, stage)`: back out to the place, with every organ put away. `back` from `shared.mjs` puts them away too; `leave` also sets the calm body of the right age.
 - `labels: []` keeps the picture clean when the line already names the organ.
 
 ## In the app

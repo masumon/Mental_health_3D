@@ -1,27 +1,102 @@
-import { akika, sanjh } from './akika';
+import { aal } from './aal';
+import { akika } from './akika';
+import { atur } from './atur';
 import { badh } from './badh';
+import { baranda } from './baranda';
+import { bela } from './ghor';
 import { bhara } from './bhara';
-import { baranda, nishi } from './baranda';
+import { bhor } from './atur';
+import { bidesh } from './bidesh';
+import { bikel } from './ranna';
+import { boighor } from './boighor';
+import { bojha } from './ghat';
+import { brishti } from './tinghor';
 import { bus } from './bus';
 import { campus } from './campus';
 import { chamber } from './chamber';
-import { aal } from './aal';
-import { bela, ghor } from './ghor';
-import { ghupchi, rodela } from './ghupchi';
-import { khat, khata } from './khat';
-import { kone } from './kone';
+import { chhauni } from './chhauni';
+import { dawa } from './dawa';
+import { dokan } from './dokan';
+import { dori } from './dori';
+import { ghat } from './ghat';
+import { ghor } from './ghor';
+import { ghupchi } from './ghupchi';
+import { heshel } from './heshel';
+import { khabar } from './khabar';
+import { khat } from './khat';
+import { khata } from './khat';
+import { khola } from './dokan';
 import { kol } from './kol';
+import { kone } from './kone';
+import { maath } from './maath';
 import { mess } from './mess';
-import { stall, tong } from './stall';
-import { shopno } from './shopno';
-import { bikel, ranna } from './ranna';
-import { boighor } from './boighor';
-import { raat, uthan } from './uthan';
 import { mor } from './mor';
-import { brishti, sokal } from './tinghor';
-import { atur, bhor } from './atur';
+import { nishi } from './baranda';
+import { nishut } from './heshel';
+import { porar } from './porar';
+import { raat } from './uthan';
+import { ranna } from './ranna';
+import { rodela } from './ghupchi';
+import { sanjh } from './akika';
+import { shekal } from './dawa';
+import { shopno } from './shopno';
+import { sokal } from './tinghor';
+import { sondhya } from './sondhya';
+import { stall } from './stall';
+import { tong } from './stall';
 import { tuni } from './tuni';
+import { uthan } from './uthan';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
-export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela, kol, mor, baranda, nishi, akika, sanjh, ranna, bikel, boighor, badh, brishti, sokal, atur, bhor, tuni };
+/** Every place and what builds it. A new place is one import line, one line here, one in ids.ts and one in sound.ts. */
+export const PLACES: Record<PlaceId, PlaceMaker> = {
+  mess,
+  tong,
+  stall,
+  chamber,
+  bus,
+  uthan,
+  raat,
+  aal,
+  campus,
+  ghor,
+  bela,
+  shopno,
+  khat,
+  khata,
+  kone,
+  bhara,
+  ghupchi,
+  rodela,
+  kol,
+  mor,
+  baranda,
+  nishi,
+  akika,
+  sanjh,
+  ranna,
+  bikel,
+  boighor,
+  badh,
+  brishti,
+  sokal,
+  atur,
+  bhor,
+  tuni,
+  dawa,
+  shekal,
+  chhauni,
+  heshel,
+  nishut,
+  bidesh,
+  bojha,
+  ghat,
+  sondhya,
+  porar,
+  maath,
+  dokan,
+  khola,
+  khabar,
+  dori,
+};

@@ -11,6 +11,9 @@ import { applyPack, type VoicePack } from '../../src/narration/pack';
 import topicList from '../../src/content/topics.json';
 import body from '../../src/content/body.json';
 import calm from '../../src/content/calm.json';
+import within from '../../src/content/inside.json';
+import type { InsideData } from '../../src/content/inside';
+import { framesOf } from '../../src/ui/frames';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
 
 
@@ -159,6 +162,50 @@ describe('the living body', () => {
       expect(x.evidence.every((e) => SOURCE.has(e)), x.id).toBe(true);
     }
     for (const w of ['পাগল', '—', ...HARD]) expect(JSON.stringify(BODY)).not.toContain(w);
+  });
+});
+
+describe('what is happening inside', () => {
+  const data = within as unknown as InsideData;
+  const every = [...data.signs, ...data.journeys];
+  it('has one name for each feeling and each way through the body', () => {
+    expect(new Set(every.map((x) => x.id)).size).toBe(every.length);
+    const places = new Set([...data.groups, ...data.paths].map((g) => g.id));
+    for (const x of every) expect(places.has(x.group), `${x.id} ${x.group}`).toBe(true);
+    for (const g of data.groups) expect(data.signs.some((s) => s.group === g.id), g.id).toBe(true);
+  });
+  it.each(every.map((x) => [x.id, x] as const))('%s: every step has a picture, a source and few words', (_, x) => {
+    for (const s of x.steps) {
+      expect(s.moment in BODY.moments, s.moment).toBe(true);
+      expect(s.kind in data.kinds, s.kind).toBe(true);
+      expect(s.evidence.length && s.evidence.every((e) => SOURCE.has(e)), s.text).toBeTruthy();
+      expect(s.text.length, s.text).toBeLessThanOrEqual(90);
+    }
+    expect(x.known.sure.length && x.known.unsure.length, 'says what is not known').toBeTruthy();
+    for (const f of framesOf(x, data)) expect(f.moment in BODY.moments && f.lines.length, f.key).toBeTruthy();
+  });
+  it.each(data.signs.map((s) => [s.id, s] as const))('%s: a doctor comes before the calming sentence, and the sentence promises nothing', (_, s) => {
+    expect(s.steps.map((x) => x.kind)).toEqual(['off', 'brain', 'messenger', 'organ', 'feel', 'shows', 'passes', 'now']);
+    expect(s.doctor!.evidence.length && s.doctor!.evidence.every((e) => SOURCE.has(e)), 'source for when to see a doctor').toBeTruthy();
+    for (const a of s.doctor!.alarms) expect(data.alarms[a]!.evidence.every((e) => SOURCE.has(e)), a).toBe(true);
+    if (s.check) expect(s.doctor!.alarms.filter((a) => a !== 'harm').length, 'something to check first').toBeGreaterThan(0);
+    const keys = framesOf(s, data).map((f) => f.key);
+    expect(keys.indexOf('doctor')).toBeLessThan(keys.indexOf('say'));
+    expect(s.say).not.toMatch(/কিছু হবে না|কোনো সমস্যা হবে না|ভয় নেই|নিরাপদ/);
+    expect(s.family!.sees && s.family!.says && s.family!.better).toBeTruthy();
+  });
+  it('names bodily causes with a source, and links them to feelings that exist', () => {
+    for (const c of data.causes) {
+      expect(c.evidence.length && c.evidence.every((e) => SOURCE.has(e)), c.id).toBeTruthy();
+      for (const s of c.signs) expect(data.signs.some((x) => x.id === s), `${c.id} ${s}`).toBe(true);
+      expect(c.moment in BODY.moments, c.id).toBe(true);
+    }
+  });
+  it('has a picture for every moment where 3D cannot run', () => {
+    for (const id of Object.keys(BODY.moments)) expect(existsSync(`public/fallback/${data.stills[id]}.webp`), id).toBe(true);
+  });
+  it('keeps the hard words out', () => {
+    for (const w of ['পাগল', '—', ...HARD]) expect(JSON.stringify(data)).not.toContain(w);
   });
 });
 
