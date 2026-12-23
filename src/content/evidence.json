@@ -3524,6 +3524,119 @@
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing",
    "supports": "শব্দ, দেখা ও ছোঁয়ার খবর থ্যালামাস হয়ে টেম্পোরাল, অক্সিপিটাল ও স্পর্শের কর্টেক্সে যায়",
    "limits": "পাঠ্যবই; অটিজমের কথা নেই"
+  },
+  {
+   "id": "nhs-adhd-young",
+   "org": "NHS",
+   "title": "ADHD in children and young people",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+   "supports": "সহজে মন সরে যাওয়া, ভুলে যাওয়া, ছটফট; মেয়েরা কম ধরা পড়ে; পাঁচ বছরের নিচে অনেকেই ছটফটে; ক্লান্তি ও দুশ্চিন্তায় একই রকম দেখায়; ১৫ থেকে ২০ মিনিটের ভাগ, একবারে একটা কথা, তালিকা, প্রশংসা; ওষুধ শুধু বিশেষজ্ঞ শুরু করেন, সবার লাগে না; মন খারাপ ও আত্মহত্যার ঝুঁকি বেশি",
+   "limits": "ব্রিটিশ সেবার কথা"
+  },
+  {
+   "id": "nhsw-adhd",
+   "org": "NHS 111 Wales",
+   "title": "ADHD in children and young people",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/a/article/adhdinchildrenandyoungpeople",
+   "supports": "মস্তিষ্কের কাজের ধরন আলাদা",
+   "limits": "সাধারণ তথ্য; কীভাবে আলাদা, তা বিস্তারে নেই"
+  },
+  {
+   "id": "nimh-adhd",
+   "org": "NIMH (US)",
+   "title": "Attention-Deficit/Hyperactivity Disorder: What You Need to Know (24-MH-8300)",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know",
+   "supports": "অন্তত ছয় মাস, একাধিক জায়গায়, ক্ষতি হলে তবেই; ঘুম, চাপ ও দুশ্চিন্তায় একই রকম; বংশের ভূমিকা বড়; বড় বয়সেও থাকে, সাহায্য নিতে দেরি হয়ে যায় না; ধৈর্য, সহজ নিয়ম, প্রশংসা",
+   "limits": "কারণ পুরো জানা নেই"
+  },
+  {
+   "id": "nimh-adhd-brain",
+   "org": "NIMH (US), American Journal of Psychiatry",
+   "title": "NIH researchers identify brain connections associated with ADHD in youth",
+   "year": "2024",
+   "kind": "study",
+   "url": "https://www.nimh.nih.gov/news/science-updates/2024/nih-researchers-identify-brain-connections-associated-with-adhd-in-youth",
+   "doi": "10.1176/appi.ajp.20230026",
+   "supports": "আট হাজারের বেশি শিশু-কিশোরের ছবিতে গভীর অংশের সঙ্গে সামনের কর্টেক্সের যোগাযোগ একটু অন্য রকম; সামনের অংশ মনোযোগ ও হঠাৎ আচরণ থামানোর সঙ্গে জড়িত",
+   "limits": "গড়ের মিল, ছোট পার্থক্য; কারণ প্রমাণ করে না; ছবি দিয়ে রোগ ধরা যায় না"
+  },
+  {
+   "id": "rcpsych-adhd",
+   "org": "Royal College of Psychiatrists",
+   "title": "ADHD in adults",
+   "year": "2023",
+   "kind": "institution",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/adhd-in-adults",
+   "supports": "বড় হলে ছটফট কমে, মনোযোগের কষ্ট থেকে যেতে পারে; ভালো লাগা কাজে গভীর মনোযোগ, নতুন চিন্তা, বিপদে ভালো কাজ; নাম জানলে অনেকের স্বস্তি",
+   "limits": "ভালো দিকগুলো মানুষের নিজের বলা কথা, সবার নয়"
+  },
+  {
+   "id": "adhd-dhaka",
+   "org": "Bangladesh Journal of Psychiatry 2025;39(1):6-9",
+   "title": "ADHD among children attending hospitals in Dhaka",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://www.banglajol.info/index.php/bjpsy/article/view/93181",
+   "doi": "10.3329/bjpsy.v39i1.93181",
+   "supports": "ঢাকার হাসপাতালে ADHD নিয়ে আসা ৫০ শিশু; গড় বয়স ৯.৩, ৭৬% ছেলে",
+   "limits": "মাত্র ৫০ জন, শুধু হাসপাতালের; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "cdc-adhd-about",
+   "org": "CDC (US)",
+   "title": "About ADHD",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/adhd/about/index.html",
+   "supports": "কারণ জানা নেই, বংশের ভূমিকা আছে; পর্দার সময় বেঁধে দেওয়া ভালো অভ্যাস",
+   "limits": "পর্দাকে কারণ বলা হয়নি, শুধু অভ্যাসের কথা"
+  },
+  {
+   "id": "understood-adhd",
+   "org": "Understood.org",
+   "title": "What ADHD feels like to me",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://www.understood.org/en/articles/what-adhd-feels-like-to-me",
+   "supports": "ভেতর থেকে কেমন লাগে: কথা হারিয়ে যাওয়া, শব্দ ও অস্থিরতা, সারাক্ষণ চেষ্টা, নিজেকে আলাদা ভাবা",
+   "limits": "কয়েকজন মানুষের অভিজ্ঞতা, শুধু অনুভূতির জন্য; কোনো কথা হুবহু নেওয়া হয়নি"
+  },
+  {
+   "id": "cdc-adhd-class",
+   "org": "CDC (US)",
+   "title": "ADHD in the Classroom: Helping Children Succeed in School",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/adhd/treatment/classroom.html",
+   "supports": "মন ধরে রাখতে বাড়তি পরিশ্রম লাগে; বিরতি, নড়াচড়া, মন টানে এমন জিনিস কমানো, ছোট কাজ, পরিষ্কার কথা, ভালো কাজে ঘন ঘন প্রশংসা",
+   "limits": "বোর্ড মোছার কাজ বা জানালা থেকে সরানো আমাদের উদাহরণ, পাতায় হুবহু নেই"
+  },
+  {
+   "id": "adhd-history",
+   "org": "World Journal of Psychiatry 2015;5(4):379-386",
+   "title": "Who says this is a modern disorder? The early history of attention deficit hyperactivity disorder",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26740929/",
+   "doi": "10.5498/wjp.v5.i4.379",
+   "supports": "আঠারো শতকের শেষ দিকের চিকিৎসকের বইয়েও এমন মনোযোগের কষ্টের বর্ণনা আছে",
+   "limits": "ইতিহাসের পর্যালোচনা; সারাংশ পড়া হয়েছে; তখনকার কেউ কেউ অন্য অসুখেও ভুগতে পারেন"
+  },
+  {
+   "id": "cdc-adhd-diagnosis",
+   "org": "CDC (US)",
+   "title": "Diagnosing ADHD",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/adhd/diagnosis/index.html",
+   "supports": "কান ও চোখের পরীক্ষাসহ শরীর দেখে অন্য কারণ বাদ দেওয়া; ঘুমের সমস্যা, দুশ্চিন্তা, মন খারাপেও একই রকম লক্ষণ",
+   "limits": "মার্কিন ব্যবস্থার কথা"
   }
  ]
 }

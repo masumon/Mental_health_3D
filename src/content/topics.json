@@ -384,12 +384,19 @@
   ]
  },
  {
-  "id": "t39",
+  "id": "adhd",
   "title": "মন বসে না, স্থির থাকা যায় না (ADHD)",
-  "line": "",
+  "line": "লামিয়ার ঘুড়ি",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "ad-onset-5",
+  "beside": "ad-blame",
+  "group": "young",
+  "feels": [
+   "কাজ শুরু করি, শেষ করতে পারি না",
+   "বসে থাকলে ভেতরটা ছটফট করে",
+   "আমার সন্তানের মন কোথাও বসে না"
+  ]
  },
  {
   "id": "t40",

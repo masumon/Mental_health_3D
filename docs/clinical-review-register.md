@@ -25,6 +25,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Hasan's junction (`after-trauma`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Lamia's kite (`adhd`), also teachers and a child and adolescent psychiatrist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Ayan's pinwheel (`autism`), also autistic adults, parents and a child development specialist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Rehana's yard (`jinn-or-fit`), also a neurologist and a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Sufia's yard (`after-flood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
