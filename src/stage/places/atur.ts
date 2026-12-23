@@ -102,7 +102,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   const air = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.07, 1, 48, 1, true).translate(0, 0.5, 0), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uOn: { value: 0 } },
     vertexShader: 'varying float vY; varying vec3 vN, vV; void main(){ vY = position.y; vec4 e = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * vec3(normal.x, 0., normal.z)); vV = normalize(-e.xyz); gl_Position = projectionMatrix * e; }',
-    fragmentShader: 'uniform float uOn; varying float vY; varying vec3 vN, vV; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); gl_FragColor = vec4(vec3(1., .78, .46), uOn * f * pow(1. - vY, 1.3) * smoothstep(0., .06, vY)); }',
+    fragmentShader: 'uniform float uOn; varying float vY; varying vec3 vN, vV; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); gl_FragColor = vec4(vec3(1., .78, .46), uOn * f * pow(max(1. - vY, 0.), 1.3) * smoothstep(0., .06, vY)); }',
   })); air.frustumCulled = false; group.add(air);
   /* What the shade keeps dark. It is never drawn; it only stands in the light, with a hole that grows as the lamp opens. */
   const mask = new THREE.Mesh(new THREE.RingGeometry(1, 40, high ? 64 : 24, 1), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide })); mask.castShadow = high && !day; mask.visible = high && !day; mask.frustumCulled = false; group.add(mask);

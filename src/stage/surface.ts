@@ -40,7 +40,7 @@ varying vec2 vPart;
 const TAIL = /* glsl */ `
   outgoingLight = mix(outgoingLight, vec3(dot(outgoingLight, vec3(.3, .59, .11))) * vec3(.94, .99, 1.06), uDrain);
   float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
-  float rim = pow(1. - ndv, 2.2);
+  float rim = pow(max(1. - ndv, 0.), 2.2);
   outgoingLight += diffuseColor.rgb * uGlow * (.35 + .8 * rim);
   outgoingLight = mix(outgoingLight, diffuseColor.rgb * .35 + vec3(.60,.78,.86) * (.06 + .5 * rim), uXray);
   diffuseColor.a *= mix(1., .03 + .42 * rim, uXray);

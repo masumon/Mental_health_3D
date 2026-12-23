@@ -147,7 +147,7 @@ ${NOISE}`)
   diffuseColor.rgb = mix(diffuseColor.rgb, uHiColor * (.45 + .55 * ao), uHi * .2);`)
       .replace('#include <opaque_fragment>', `
   float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
-  float rim = pow(1. - ndv, 2.4);
+  float rim = pow(max(1. - ndv, 0.), 2.4);
   outgoingLight += uHiColor * uHi * (.03 + 1.05 * rim);
 #ifdef CUTTABLE
   if (!gl_FrontFacing) outgoingLight *= vec3(.62,.50,.50);
