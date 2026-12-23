@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PACE, Paced, sentences } from '../../src/narration/pace';
+import { aloud, PACE, Paced, sentences } from '../../src/narration/pace';
 import type { SpeakOptions, VoiceProvider } from '../../src/narration/voices';
 
 /** A phone whose voice says so many words a second at rate 1. */
@@ -11,6 +11,13 @@ const phone = (natural: number) => {
 };
 const line = 'আপনি একা নন এখন। কোনো তাড়া নেই আজ। আস্তে শ্বাস ছাড়ুন এবার। আরাম করে বসুন এখানে।';
 const speak = async (p: Paced, o: Partial<SpeakOptions> = {}) => { const from = Date.now(); let end = 0; p.speak({ text: line, audio: null, rate: 1, pace: 'calm', pitch: 1, volume: 1, onStart() {}, onEnd() { end = Date.now(); }, onError() {}, ...o }); await vi.runAllTimersAsync(); return (end - from) / 1000; };
+
+describe('the emergency number', () => {
+  it('is said digit by digit, and only when it stands alone', () => {
+    expect(aloud('এখনই ৯৯৯।')).toBe('এখনই নয় নয় নয়।');
+    expect(aloud('৯৯৯৯')).toBe('৯৯৯৯');
+  });
+});
 
 describe('the pace people are spoken to in', () => {
   beforeEach(() => { vi.useFakeTimers(); });

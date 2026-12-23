@@ -22,6 +22,16 @@ function trim(m, points) {
   id.forEach((a, i) => { const p = at3.get(a); if (p) { points[i * 3] = p.x; points[i * 3 + 1] = p.y; points[i * 3 + 2] = p.z; } });
 }
 
+/** Irons small crumples out of a hung cloth and keeps the large folds; it still lies on what is under it. */
+function iron(m, points, under, thick, times) {
+  const nb = m.neighbours(), solid = new Solid(under), hit = new Float64Array(6), p = new Vector3(), rim = new Set(m.rims().flat());
+  for (let q = 0; q < times; q++) {
+    const was = Float32Array.from(points);
+    m.v.forEach((v, i) => { if ((v.h ?? 0) >= 1 || rim.has(i) || !nb[i].size) return; for (let k = 0; k < 3; k++) { let s = 0; for (const j of nb[i]) s += was[j * 3 + k]; points[i * 3 + k] += (s / nb[i].size - was[i * 3 + k]) * 0.6; } });
+    m.v.forEach((v, i) => { if ((v.h ?? 0) >= 1) return; const a = i * 3; p.fromArray(points, a); if (!solid.near(p, 0.04, hit, 0)) return; const d = (p.x - hit[0]) * hit[3] + (p.y - hit[1]) * hit[4] + (p.z - hit[2]) * hit[5]; if (d < thick) for (let k = 0; k < 3; k++) points[a + k] += hit[3 + k] * (thick - d); });
+  }
+}
+
 /**
  * Settles all layers. Afterwards every cloth vertex stands where the hanging cloth would be if the body went back to its
  * resting stance, and carries in `m.sit` the way from there to the folds of sitting.
@@ -45,6 +55,7 @@ export async function dress(parts, kit, BONES, ends) {
     m.v.forEach((v) => { v.o = v.p.clone(); });
     const frames = way.map((bones, i) => ({ at: carry(rest, w, bones), under: under[i], seat: i > N * 0.8 ? seat : null }));
     const all = hang({ start: frames[0].at, rest, cut: m.v.map((v) => v.a), faces: m.f, hold, frames, ...how, ...part.how, seed: name.length });
+    if (part.how?.iron) for (const i of [0, N]) iron(m, all[i], under[i], (part.how.thick ?? how.thick) * 0.9, part.how.iron);
     all.forEach((points, i) => under[i].push({ points, faces: m.f }));
     done.push({ m, w, first: all[0], last: all[N], tuck: part.tuck });
   }

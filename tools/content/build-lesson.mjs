@@ -1,5 +1,6 @@
 // Turns lesson authoring sources into versioned lesson JSON with subtitle timestamps.
 // Timing is an estimate for silent playback: 11 Bengali code points per second plus a pause, near the pace the voice is brought to (src/narration/pace.ts).
+// A line that was taken out leaves `null` behind, and one put in between gets its own `id`, so that every other line keeps its name.
 // When a voice speaks, the player follows the voice and these times only pace the silent mode.
 import { readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -12,11 +13,14 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
   const lesson = {
     ...src,
     scenes: src.scenes.map((scene) => {
-      let t = 0;
-      const segments = scene.segments.map(({ text, ev, cue, voice, who }, i) => {
+      let t = 0, extra = 0;
+      const segments = scene.segments.flatMap((line, i) => {
+        if (!line) return [];
+        const { text, ev, cue, voice, who, id = `${scene.id}-${i + 1 - extra}` } = line;
+        if (line.id) extra++;
         const start = t;
         t = round(t + Math.max(3, [...text].length / 11 + 1.1));
-        return { id: `${scene.id}-${i + 1}`, text, start, end: t, evidence: ev, ...(cue ? { cue } : {}), ...(voice ? { voice } : {}), ...(who ? { who } : {}), audio: null };
+        return { id, text, start, end: t, evidence: ev, ...(cue ? { cue } : {}), ...(voice ? { voice } : {}), ...(who ? { who } : {}), audio: null };
       });
       return { ...scene, segments, duration: t };
     }),

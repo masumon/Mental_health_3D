@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import type { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Figure } from './Figure';
 import { facePictures, type FacePictures } from './surface';
-import { placeUniforms } from './kit';
+import { partLeaves, placeUniforms } from './kit';
 import { PLACES } from './places';
 import type { PlaceId } from './places/ids';
-import type { StageState } from './state';
+import { EMPTY_STAGE, type StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
 import { OVERLAY } from '../engine/lens';
 import { isLying, isStanding, type PoseId } from './poses';
@@ -53,7 +53,6 @@ export class Stage {
 
   constructor(private readonly o: { loader: GLTFLoader; assetBase: string; high: boolean; renderer: THREE.WebGLRenderer }) {
     this.group.scale.setScalar(STAGE_SCALE);
-    this.group.visible = false;
     this.sun.castShadow = o.high;
     this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.bias = -0.0006;
@@ -61,6 +60,7 @@ export class Stage {
     this.sun.shadow.radius = 4;
     const c = this.sun.shadow.camera;
     c.left = -2.6; c.right = 2.6; c.top = 2.6; c.bottom = -2.6; c.near = 0.5; c.far = 12;
+    this.sun.layers.enable(OVERLAY); this.fill.layers.enable(OVERLAY);
     this.group.add(this.sun, this.sun.target, this.fill);
   }
 
@@ -70,6 +70,7 @@ export class Stage {
     for (const id of ids) {
       if (this.places.has(id)) continue;
       const place = PLACES[id]({ high: this.o.high, u: this.u });
+      partLeaves(place.group);
       const parts = casting[id] ?? {};
       const cast = place.cast.filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null).map((c) => ({ ...c, who: parts[c.id] ?? c.who }));
       const people = new Map<string, { figure: Figure; spec: CastMember }>();
@@ -78,6 +79,7 @@ export class Stage {
         const figure = new Figure(g, c.look ?? {}, i + 1, this.o.high, c.pose, pictures);
         figure.root.position.set(...c.at);
         figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
+        await figure.lighten();
         people.set(c.id, { figure, spec: c });
         onStep?.();
       }));
@@ -100,6 +102,8 @@ export class Stage {
       this.group.add(root);
       const b: Built = { id, place, root, people, marks };
       this.align(b);
+      // Glass is drawn once, not back and front: it needs one shader instead of three.
+      place.group.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m)) m.forceSinglePass = true; });
       if (b.laid) root.traverse((o) => { if ((o as THREE.Group).isGroup) o.renderOrder = -1; });
       if (this.gone) return;
       this.places.set(id, b);
@@ -148,15 +152,13 @@ export class Stage {
       if (next) {
         next.root.visible = true;
         this.group.position.copy(next.offset!);
-        const l = next.place.light;
-        this.sun.color.set(l.sun); this.sun.position.set(...l.sunAt); this.sun.target.position.set(0.4, 0.7, 0);
-        this.fill.color.set(l.sky); this.fill.groundColor.set(l.ground); this.air = l.air ?? 1;
+        this.light(next);
         if (!next.around) this.surround(next);
       }
       instant = true;
     }
-    this.group.visible = !!next;
-    if (!next || !state) return;
+    // The lamps stay in the scene, dark, when no place is shown: the number of lights is part of every shader.
+    if (!next || !state) { this.sun.intensity = this.fill.intensity = 0; for (const t of this.thoughts) t.sprite.visible = false; return; }
     for (const [id, p] of next.people) {
       p.figure.root.visible = !state.away.includes(id);
       p.figure.setPose(state.poses[id] ?? p.spec.pose, instant);
@@ -179,6 +181,44 @@ export class Stage {
     }
   }
 
+  private light(b: Built) {
+    const l = b.place.light;
+    this.sun.color.set(l.sun); this.sun.position.set(...l.sunAt); this.sun.target.position.set(0.4, 0.7, 0);
+    this.fill.color.set(l.sky); this.fill.groundColor.set(l.ground); this.air = l.air ?? 1;
+  }
+
+  /** Works out the light around a place before anyone sees it. */
+  prepare(id: PlaceId) {
+    const b = this.places.get(id), now = this.current;
+    if (!b || b.around) return;
+    const at = this.group.position.clone(), power = [this.sun.intensity, this.fill.intensity], air = this.air;
+    if (now) now.root.visible = false;
+    b.root.visible = true; this.group.position.copy(b.offset!); this.light(b);
+    this.surround(b);
+    b.root.visible = false; this.group.position.copy(at); this.air = air; [this.sun.intensity, this.fill.intensity] = power as [number, number];
+    if (now) { now.root.visible = true; this.light(now); }
+  }
+
+  /** Shows every single thing of a place at once, and nothing else, for the first secret drawing. Returns the way back. */
+  showAll(id: PlaceId, inside: boolean): () => void {
+    const b = this.places.get(id);
+    if (!b) return () => undefined;
+    const was: [THREE.Object3D, boolean, boolean][] = [], now = this.current, at = this.group.position.clone();
+    b.root.traverse((o) => { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+    const others = [...this.places.values()].filter((x) => x !== b).map((x) => [x.root, x.root.visible] as const);
+    for (const [r] of others) r.visible = false;
+    b.root.visible = true; this.group.position.copy(b.offset!);
+    for (const p of b.people.values()) p.figure.preview(inside);
+    if (now !== b) this.light(b);
+    return () => {
+      for (const [o, v, f] of was) { o.visible = v; o.frustumCulled = f; }
+      for (const [r, v] of others) r.visible = v;
+      for (const p of b.people.values()) p.figure.preview(null);
+      this.group.position.copy(at);
+      if (now && now !== b) this.light(now);
+    };
+  }
+
   /** Takes a picture all round from where the main person is, so that walls, ground and sky light the people as they would. */
   private surround(b: Built) {
     const { renderer } = this.o, l = b.place.light, hidden = [...b.people.values()].map((p) => p.figure.root), was = hidden.map((h) => h.visible), top = new THREE.Scene(), up = this.group.parent, was3 = [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value], shadows = renderer.shadowMap.autoUpdate;
@@ -186,17 +226,36 @@ export class Stage {
     for (const m of b.marks.values()) { m.sprite.visible = false; if (m.ring) m.ring.visible = false; }
     this.u.uDim.value = this.u.uMood.value = this.u.uPale.value = 0;
     this.sun.intensity = l.sunPower; this.fill.intensity = l.fill;
-    b.place.update(0, 0, false, 0, this.state!, true);
-    this.group.visible = true; top.add(this.group); top.updateMatrixWorld(true);
+    b.place.update(0, 0, false, 0, this.state?.place === b.id ? this.state : { ...EMPTY_STAGE, place: b.id }, true);
+    // For this blurred picture things need their colours, not their grain: one short shader instead of a second set of long ones.
+    const real: [THREE.Mesh, THREE.Material][] = [], plain: THREE.Material[] = [];
+    b.root.traverse((o) => {
+      const mesh = o as THREE.Mesh, m = mesh.material as THREE.MeshStandardMaterial | undefined;
+      if (!m?.isMeshStandardMaterial) return;
+      const p = new THREE.MeshLambertMaterial({ color: m.color.clone().multiplyScalar(0.92), vertexColors: m.vertexColors, map: m.map, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap, side: m.side, transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite });
+      real.push([mesh, m]); plain.push(p); mesh.material = p;
+    });
+    top.add(this.group); top.updateMatrixWorld(true);
     const eye = b.people.get(b.place.hero)!.figure.root.localToWorld(new THREE.Vector3(0, b.laid ? 0.9 : 1.15, 0.45)), maker = new THREE.PMREMGenerator(renderer);
+    renderer.shadowMap.needsUpdate = true;
     b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: 128, position: eye });
     maker.dispose(); up?.add(this.group);
+    for (const [mesh, m] of real) mesh.material = m;
+    for (const p of plain) p.dispose();
     renderer.shadowMap.autoUpdate = shadows;
     hidden.forEach((h, i) => { h.visible = was[i]!; });
     [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value] = was3 as [number, number, number];
     b.lit = [];
     b.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.isMeshStandardMaterial) { m.envMap = b.around!.texture; m.needsUpdate = true; b.lit!.push(m); } });
   }
+
+  /** Height of a grown person at this spot, in pixels of the drawing. */
+  private tall(o: THREE.Object3D, cam: THREE.PerspectiveCamera) {
+    const far = Math.max(0.3, o.getWorldPosition(this.spare).add(this.up).distanceTo(cam.position) - 0.4);
+    return (this.o.renderer.domElement.height * (this.o.high ? 1 : 0.8) * 1.65) / (2 * Math.tan((cam.fov * Math.PI) / 360) * far);
+  }
+  private readonly spare = new THREE.Vector3();
+  private readonly up = new THREE.Vector3(0, 0.9, 0);
 
   private towardsHero(c: CastMember, _pose: PoseId) {
     const [x, , z] = c.at;
@@ -238,6 +297,7 @@ export class Stage {
     for (const { figure, spec } of b.people.values()) {
       figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
       if (!figure.root.visible) continue;
+      figure.detail(this.tall(figure.root, d.camera));
       const hero = spec.id === b.place.hero;
       figure.update(instant ? 10 : dt, { breath: hero || s.glow.includes('together') ? d.breath : 0.5 - 0.5 * Math.cos(t * 1.4 + spec.at[0] * 5), tremor: hero ? d.tremor : 0, time: t, still: !moving });
       if (b.place.carry && figure.holds === 'torch') figure.shine(b.place.carry);
@@ -317,7 +377,7 @@ export class Stage {
       for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
     });
     void this.pictures?.then((p) => { p.face.dispose(); p.eye.dispose(); }, () => undefined);
-    this.halo.dispose();
+    this.halo.dispose(); this.u.uNoise.value.dispose();
     for (const b of this.places.values()) b.around?.dispose();
     this.sun.dispose();
   }

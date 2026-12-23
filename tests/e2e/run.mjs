@@ -264,13 +264,13 @@ const suites = {
     const spot = await engine(p, (e) => e.screenPoint('heart-ventricles'));
     await p.mouse.click(spot.x, spot.y);
     await p.locator('.part').waitFor();
-    assert.match(await p.locator('.part').innerText(), /নিলয়|হৃদপিণ্ডের নিজস্ব ধমনি/);
+    assert.match(await p.locator('.part').innerText(), /নিলয়|হৃৎপিণ্ডের নিজস্ব ধমনি/);
     await btn(p, /শুধু|আলাদা/).first().click();
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'hidden', 'isolate hides the rest');
     await p.locator('.part .icon').last().click();
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'solid', 'closing brings the rest back');
     await (await more(p)).getByRole('button', { name: 'স্তর' }).click();
-    await p.locator('dialog .seg', { hasText: 'হৃদপিণ্ড' }).getByRole('radio', { name: /লুক/ }).check();
+    await p.locator('dialog .seg', { hasText: 'হৃৎপিণ্ড' }).getByRole('radio', { name: /লুক/ }).check();
     assert.equal((await engine(p, (e) => e.partState('heart-ventricles'))).mode, 'hidden', 'a layer can be hidden');
     await shut(p);
     await p.locator('.stage canvas').focus();

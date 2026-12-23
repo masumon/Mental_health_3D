@@ -56,7 +56,7 @@ export function BodyPage() {
           <div className="then">
             {spot.urgent && <a className="btn call" href="tel:999"><Icon name="phone" /> ৯৯৯</a>}
             <a className="btn" href="#/calm"><Icon name="leaf" /> একটু শান্ত হই</a>
-            <a className="btn quiet" href={`#/lesson/${story}/${spot.scene}`}><Icon name="play" fill /> ভেতরে দেখি</a>
+            <a className="btn quiet" href={`#/lesson/${spot.story ?? story}/${spot.scene}`}><Icon name="play" fill /> ভেতরে দেখি</a>
           </div>
         )}
         <div className="spots" role="group" aria-label="শরীরের জায়গা">

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { NOISE, noiseTexture } from './noise';
 
 export type P3 = [number, number, number];
 type Paint = string | ((p: THREE.Vector3, n: THREE.Vector3) => THREE.Color);
@@ -94,8 +95,8 @@ export const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(
 export const smooth = (a: number, b: number, x: number) => (a < b ? THREE.MathUtils.smoothstep(x, a, b) : 1 - THREE.MathUtils.smoothstep(x, b, a));
 
 /** Uniforms every surface of a place shares. */
-export interface PlaceUniforms { uDim: { value: number }; uMood: { value: number }; uPale: { value: number }; uGrey: { value: THREE.Color }; uTime: { value: number } }
-export const placeUniforms = (): PlaceUniforms => ({ uDim: { value: 0 }, uMood: { value: 0 }, uPale: { value: 0 }, uGrey: { value: new THREE.Color('#27404f') }, uTime: { value: 0 } });
+export interface PlaceUniforms { uDim: { value: number }; uMood: { value: number }; uPale: { value: number }; uGrey: { value: THREE.Color }; uTime: { value: number }; uNoise: { value: THREE.Data3DTexture } }
+export const placeUniforms = (): PlaceUniforms => ({ uDim: { value: 0 }, uMood: { value: 0 }, uPale: { value: 0 }, uGrey: { value: new THREE.Color('#27404f') }, uTime: { value: 0 }, uNoise: { value: noiseTexture() } });
 /** `uMood` drains colour and light while fear is high; `uPale` washes colour out and leaves the light, as when nothing feels real; `uDim` puts the place away when the lesson goes inside. */
 export const PLACE_TONE = /* glsl */ `
   { float g = dot(gl_FragColor.rgb, vec3(.3,.59,.11));
@@ -104,10 +105,9 @@ export const PLACE_TONE = /* glsl */ `
     gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrey * (.55 + .7 * g), uDim); }`;
 
 const MATTER_HEAD = /* glsl */ `
-  uniform float uDim, uMood, uPale; uniform vec3 uGrey; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;
+  uniform float uDim, uMood, uPale, uGrain; uniform vec3 uGrey; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;
   float h31(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-  float n31(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-    return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+  ${NOISE}
   float n3(vec3 p){ return n31(p) * .55 + n31(p * 2.13 + 3.1) * .3 + n31(p * 4.37 + 7.7) * .15; }
   float relief, gloss;
   vec3 raise(vec3 p, vec3 n, float h) {
@@ -118,7 +118,14 @@ const MATTER_HEAD = /* glsl */ `
 /** Each matter paints its own small marks and gives a height, which then bends the light. `near` fades what is finer than a pixel. */
 const MATTER_COLOR = /* glsl */ `diffuseColor.rgb *= clamp(vTone, 0., 1.);
   { vec3 p = vAt, ax = normalize(vGrain.xyz + 1e-5); float k = floor(vGrain.w - .5), px = length(fwidth(p)) + 1e-6, near = smoothstep(.006, .0012, px), mid = smoothstep(.03, .006, px); vec3 c = diffuseColor.rgb; relief = 0.; gloss = 0.;
-    if (k < .5) { c *= 1. + GRAIN * (n31(p * 9.) + n31(p * 38.) * .7 - .85) * 2.; }
+#ifdef FOLIAGE
+    { // a spray: leaves set along a twig, cut out of the card
+      vec2 q = vGrain.xy; float id = floor(vGrain.z), hit = 0., soft = clamp(length(fwidth(q)) * .9, 0., .16), tone = 0., rib = 0.;
+      for (int i = 0; i < 9; i++) { float f = float(i), a = h31(vec3(id, f, 1.)), side = mod(f, 2.) * 2. - 1.; vec2 o = vec2(-.72 + f * .155, .12 * sin(f * 2.1 + id)), dir = f > 7.5 ? vec2(1., .1) : normalize(vec2(.55 + a * .5, side * (.9 + .3 * a))); vec2 w = q - o; float len = .5 + .22 * a, l = dot(w, dir) / len, t = dot(w, vec2(-dir.y, dir.x)); float wide = .155 * sin(3.1416 * pow(clamp(l, 0., 1.), .72)) + soft * .5;
+        if (l > 0. && l < 1. && abs(t) < wide) { hit = 1.; tone = h31(vec3(id, f, 7.)); rib = smoothstep(.02, .0, abs(t)) + .35 * smoothstep(.3, .0, abs(fract(l * 7. - abs(t) * 9.) - .5)); } }
+      if (hit < .5) discard; c *= .74 + .5 * tone; c = mix(c, c * vec3(1.35, 1.25, .8), rib * .28 * mid); c *= .86 + .28 * n31(p * 6.); gloss = .2; }
+#else
+    if (k < .5) { c *= 1. + uGrain * (n31(p * 9.) + n31(p * 38.) * .7 - .85) * 2.; }
     else if (k < 1.5) { // lime wash on plaster: brush marks, damp that rose and dried, hair cracks, chips
       float big = n3(p * 1.7 + 5.), brush = n31(p * vec3(26., 7., 26.)) * .6 + n31(p * vec3(70., 15., 70.)) * .4, damp2 = smoothstep(.5, .72, n3(p * vec3(1.6, 2.4, 1.6)) + .24 * smoothstep(.9, 0., p.y));
       float w = n3(p * 2.6), crack = smoothstep(.012, .0, abs(w - .5)) * smoothstep(.52, .7, n31(p * 1.3 + 9.)) * near, chip = smoothstep(.74, .8, n3(p * 4.3 + 2.)) * smoothstep(.5, .62, n31(p * 1.1 + 4.));
@@ -138,31 +145,48 @@ const MATTER_COLOR = /* glsl */ `diffuseColor.rgb *= clamp(vTone, 0., 1.);
       c *= .78 + .4 * h31(vec3(id, 3.)); c *= .88 + .24 * n31(p * 40.); c = mix(c, vec3(.47, .44, .39) * (.8 + .4 * n31(p * 30.)), m * .85); relief = -m * .005 + n31(p * 60.) * .0012 * mid; }
     else if (k < 8.5) { // cement floor, worn shiny where people walk
       float a = n3(p * 1.4), g = n31(p * 120.), cr = smoothstep(.008, 0., abs(n3(p * 1.9 + 6.) - .5)) * smoothstep(.5, .62, n31(p * .8 + 2.)) * near; c *= .82 + .34 * a + .1 * (g - .5) * near; c *= 1. - .4 * cr; relief = g * .0003 * near - cr * .0015 + a * .0012; gloss = .34 * smoothstep(.35, .7, a); }
-    else if (k < 9.5) { // a spray: leaves set along a twig, cut out of the card
-      vec2 q = vGrain.xy; float id = floor(vGrain.z), hit = 0., soft = clamp(length(fwidth(q)) * .9, 0., .16), tone = 0., rib = 0.;
-      for (int i = 0; i < 9; i++) { float f = float(i), a = h31(vec3(id, f, 1.)), side = mod(f, 2.) * 2. - 1.; vec2 o = vec2(-.72 + f * .155, .12 * sin(f * 2.1 + id)), dir = f > 7.5 ? vec2(1., .1) : normalize(vec2(.55 + a * .5, side * (.9 + .3 * a))); vec2 w = q - o; float len = .5 + .22 * a, l = dot(w, dir) / len, t = dot(w, vec2(-dir.y, dir.x)); float wide = .155 * sin(3.1416 * pow(clamp(l, 0., 1.), .72)) + soft * .5;
-        if (l > 0. && l < 1. && abs(t) < wide) { hit = 1.; tone = h31(vec3(id, f, 7.)); rib = smoothstep(.02, .0, abs(t)) + .35 * smoothstep(.3, .0, abs(fract(l * 7. - abs(t) * 9.) - .5)); } }
-      if (hit < .5) discard; c *= .74 + .5 * tone; c = mix(c, c * vec3(1.35, 1.25, .8), rib * .28 * mid); c *= .86 + .28 * n31(p * 6.); gloss = .2; }
     else if (k < 10.5) { float l = dot(p, ax), s = n31(p * vec3(150., 16., 150.)) * .6 + n31(p.zyx * vec3(48., 210., 30.)) * .4; c *= .62 + .66 * s * mid + .3 * (1. - mid) + .16 * (n31(p * 4.) - .5); relief = s * .006 * mid; }
     else { // mud wall: smoothed by hand, with straw in it
       float a = n3(p * 4.), hand = n31(vec3(p.x * 7. + p.z * 7., p.y * 15. + sin((p.x + p.z) * 5.) * 1.6, 1.)), st = smoothstep(.76, .8, n31(p * vec3(34., 190., 34.) + a * 6.)) * near; c *= .84 + .24 * a + .16 * (hand - .5); c = mix(c, vec3(.66, .53, .31), st * .5); float cr = smoothstep(.014, 0., abs(n3(p * 3.3 + 1.) - .5)) * smoothstep(.55, .7, n31(p * 1.1)) * near; c *= 1. - .35 * cr; relief = hand * .005 + a * .004 + st * .0008 - cr * .002; }
+#endif
     diffuseColor.rgb = max(c, vec3(0.)); }`;
 
 export function placeMaterial(u: PlaceUniforms, opt: THREE.MeshStandardMaterialParameters & { grain?: number } = {}) {
   const { grain = 0.05, ...rest } = opt;
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, ...rest });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 grain; uniform float uTime; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position; vGrain = grain;\n if (grain.w > 9.5 && grain.w < 10.5) { float gust = .6 + .4 * sin(uTime * .37 + position.x * .2); transformed += vec3(sin(uTime * 1.3 + position.x * 1.9 + position.y), .4 * sin(uTime * 1.9 + position.z * 2.3), cos(uTime * 1.1 + position.z * 1.7)) * .022 * gust + vec3(grain.x, grain.y, -grain.x) * .008 * sin(uTime * 3.1 + grain.z); }');
+    Object.assign(s.uniforms, u, { uGrain: { value: grain } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 grain; uniform float uTime; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position; vGrain = grain;\n#ifdef FOLIAGE\n { float gust = .6 + .4 * sin(uTime * .37 + position.x * .2); transformed += vec3(sin(uTime * 1.3 + position.x * 1.9 + position.y), .4 * sin(uTime * 1.9 + position.z * 2.3), cos(uTime * 1.1 + position.z * 1.7)) * .022 * gust + vec3(grain.x, grain.y, -grain.x) * .008 * sin(uTime * 3.1 + grain.z); }\n#endif');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\n#define GRAIN ${grain.toFixed(3)}\n${MATTER_HEAD}`)
+      .replace('#include <common>', `#include <common>\n${MATTER_HEAD}`)
       .replace('#include <color_fragment>', MATTER_COLOR)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor - gloss, .16, 1.);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = raise(-vViewPosition, normal, relief);')
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${PLACE_TONE}`);
   };
-  m.customProgramCacheKey = () => `place-${grain}`;
+  m.customProgramCacheKey = () => 'place';
   return m;
+}
+/**
+ * Leaf cards are cut out of squares, which costs a phone its early depth test. They get a mesh of their own beside the
+ * rest, so that walls and floors keep that test and a shorter shader.
+ */
+export function partLeaves(root: THREE.Object3D) {
+  const found: THREE.Mesh[] = [];
+  root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry.attributes.grain && m.geometry.index && !Array.isArray(m.material) && m.material.customProgramCacheKey().startsWith('place')) found.push(m); });
+  for (const m of found) {
+    const g = m.geometry, w = g.attributes.grain!, all = g.index!, leaf: number[] = [], rest: number[] = [], kind = MATTER.indexOf('foliage') + 1;
+    for (let i = 0; i < all.count; i += 3) { const to = w.getW(all.getX(i)) === kind ? leaf : rest; to.push(all.getX(i), all.getX(i + 1), all.getX(i + 2)); }
+    if (!leaf.length) continue;
+    const mine = new THREE.BufferGeometry(), from = m.material as THREE.MeshStandardMaterial, mat = from.clone();
+    for (const [k, a] of Object.entries(g.attributes)) mine.setAttribute(k, a);
+    mine.setIndex(leaf); g.setIndex(rest);
+    mat.onBeforeCompile = from.onBeforeCompile; mat.customProgramCacheKey = from.customProgramCacheKey; mat.defines = { ...mat.defines, FOLIAGE: 1 }; mat.color = from.color;
+    const crowd = m as unknown as THREE.InstancedMesh, o = crowd.isInstancedMesh ? new THREE.InstancedMesh(mine, mat, crowd.count) : new THREE.Mesh(mine, mat);
+    if (crowd.isInstancedMesh) (o as unknown as THREE.InstancedMesh).instanceMatrix = crowd.instanceMatrix;
+    o.frustumCulled = m.frustumCulled; o.castShadow = m.castShadow; o.receiveShadow = m.receiveShadow; o.renderOrder = m.renderOrder;
+    m.add(o);
+  }
 }
 
 /** A painted board with a few words, as seen in buses and shops. Part of the picture, not of the lesson. */

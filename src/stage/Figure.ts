@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { surface, type ClothNotes, type FaceNotes, type FacePictures } from './surface';
+import { lighter } from './lod';
 import { HOLDS, POSES, WRAPPED, type Held, type Pose, type PoseId, type V3 } from './poses';
 
 const RAD = THREE.MathUtils.DEG2RAD;
@@ -80,7 +81,7 @@ export class Figure {
       m.castShadow = part !== 'eye';
       m.receiveShadow = part !== 'eye';
       this.materials.push(mat);
-      this.meshes.push(m);
+      this.meshes.push(m); this.parts.set(m, part);
       if (part === 'wrap') { this.wrap.push(m); m.visible = WRAPPED.has(pose); }
       if (m.morphTargetDictionary?.sit !== undefined) this.folds.push(m); else if (m.morphTargetInfluences) this.faces.push(m);
     });
@@ -102,6 +103,18 @@ export class Figure {
     };
     this.held = { phone: lay([0.145, 0.009, 0.07], '#20282c', 0.75, 0.024, 0), pen: lay([0.15, 0.008, 0.008], '#3a5f9a', 0.72, 0.03, -0.9), torch: lay([0.19, 0.036, 0.036], '#a9b0ae', 0.85, 0.03, 0) };
     this.root.add(scene);
+  }
+
+  private readonly levels: [THREE.BufferGeometry, THREE.BufferAttribute[]][] = [];
+  private level = 0;
+  /** Works out the lighter versions of every part. */
+  async lighten() { for (const m of this.meshes) this.levels.push([m.geometry, await lighter(this.parts.get(m)!, m.geometry)]); }
+  private readonly parts = new Map<THREE.Mesh, string>();
+  /** Chooses how finely the person is drawn from how tall they stand on the screen, in pixels. A little slack keeps it from flickering. */
+  detail(tall: number) {
+    const at = (l: number) => (tall > 620 * l ? 0 : tall > 260 * l ? 1 : 2), next = at(1) > this.level ? at(1) : at(1.15) < this.level ? at(1.15) : this.level;
+    this.level = next;
+    for (const [g, l] of this.levels) if (g.index !== l[next]) g.setIndex(l[next]!);
   }
 
   private findEnds(gltf: GLTF): Record<string, V3> {
@@ -167,6 +180,14 @@ export class Figure {
     o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir));
   }
 
+  /** Puts on the look of the inner view for a moment, so that its shaders exist before they are needed; null puts back what was. */
+  preview(inside: boolean | null) {
+    if (inside !== null) { this.kept ??= this.xray; this.xray = inside ? 1 : 0; }
+    else if (this.kept !== null) { this.xray = this.kept; this.kept = null; }
+    this.shade();
+  }
+  private kept: number | null = null;
+
   private shade() {
     this.uniforms.uXray.value = this.xray;
     this.uniforms.uDrain.value = this.drain;
@@ -176,7 +197,7 @@ export class Figure {
     const through = this.xray > 0 || this.fadeNow > 0.01;
     for (const m of this.meshes) {
       const mat = m.material as THREE.MeshStandardMaterial;
-      if (mat.transparent !== through) { mat.transparent = through; if (mat.blendEquationAlpha !== null) { mat.alphaToCoverage = !through; mat.blending = through ? THREE.NormalBlending : THREE.CustomBlending; } mat.needsUpdate = true; }
+      if (mat.transparent !== through) { mat.transparent = through; const hair = mat.blendEquationAlpha !== null; mat.blending = through ? THREE.NormalBlending : hair ? THREE.CustomBlending : THREE.NoBlending; if (hair) { mat.alphaToCoverage = !through; mat.needsUpdate = true; } }
       mat.depthWrite = this.xray < 0.5 && this.fadeNow < 0.6;
       m.renderOrder = through ? 14 : 0;
       m.castShadow = this.xray < 0.5 && mat.roughness > 0.2;
