@@ -31,7 +31,8 @@ import { sondhya } from './sondhya';
 import { porar } from './porar';
 import { maath } from './maath';
 import { dokan, khola } from './dokan';
+import { khabar } from './khabar';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
-export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela, kol, mor, baranda, nishi, akika, sanjh, ranna, bikel, boighor, badh, brishti, sokal, atur, bhor, tuni, dawa, shekal, chhauni, heshel, nishut, bidesh, bojha, ghat, sondhya, , porar, maath, dokan, khola };
+export const PLACES: Record<PlaceId, PlaceMaker> = { mess, tong, stall, chamber, bus, uthan, raat, aal, campus, ghor, bela, shopno, khat, khata, kone, bhara, ghupchi, rodela, kol, mor, baranda, nishi, akika, sanjh, ranna, bikel, boighor, badh, brishti, sokal, atur, bhor, tuni, dawa, shekal, chhauni, heshel, nishut, bidesh, bojha, ghat, sondhya, porar, maath, dokan, khola, khabar };
