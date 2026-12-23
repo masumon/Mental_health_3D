@@ -1,5 +1,5 @@
 // Renders the still image of every lesson step (used when 3D cannot run), the cover and the PNG icons.
-// Run after `npm run build`:  npm run stills [-- segment-id ...]
+// Run after `npm run build`:  npm run stills [-- segment-id ... | --missing]   (--missing draws only the lines that have no picture yet)
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer } from 'vite';
@@ -15,10 +15,10 @@ await vite.close();
 const jobs = lessons.flatMap((l) => l.scenes.flatMap((s) => s.segments.map((g, i) => ({ id: g.id, lesson: l.id, state: resolveState(s, i), size: [820, 820] }))));
 const byId = (id) => jobs.find((j) => j.id === id).state;
 jobs.push({ id: 'cover', lesson: 'panic-attack', state: { ...byId('what-3'), labels: [], paths: ['sympathetic'], highlight: [] }, size: [1100, 1100] });
-const list = only.length ? jobs.filter((j) => only.includes(j.id)) : jobs;
-
 const out = join(root, 'public/fallback');
 await mkdir(out, { recursive: true });
+const drawn = await readdir(out);
+const list = only.includes('--missing') ? jobs.filter((j) => !drawn.includes(`${j.id}.webp`)) : only.length ? jobs.filter((j) => only.includes(j.id)) : jobs;
 const site = await serve();
 const browser = await launch();
 

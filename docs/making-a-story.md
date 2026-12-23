@@ -12,7 +12,7 @@ For whoever builds the next story. The format is in [content-format.md](content-
 - Speech is what people in Bangladesh say. No translated sentences, no counselling jargon, no lecture. English words only where people use them.
 - Never: a cure or a promise, a diagnosis of the viewer, a method of self harm, violence on screen, blame, "মানিয়ে নিন", a composed line shown as a real person's testimony, "chemical imbalance".
 - If low mood, trauma or abuse is in the story, one line opens the way for someone who does not want to live, with evidence `nhs-suicidal-thoughts`.
-- Every fact is read again at its original page, then entered in `evidence.json` with what it supports and its limits. A line without a fact goes in `NO_FACT` in `tests/unit/content.test.ts`.
+- Every fact is read again at its original page, then entered in `evidence.json` with what it supports and its limits. The id of a line without a fact goes in `noFact` in its `meta.json`.
 - If the story has the line "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।", give it `overlay: 'alone'`, which puts one button to the help page on the picture. A warning that ends in ৯৯৯ gets `overlay: 'emergency'`.
 - A line taken out of a finished story leaves `null` in its place, and one put between two others gets its own `id`, so that no picture or recording loses its line.
 - Phone numbers only from `src/config/emergency.json`, and never an hour or price that file does not give.

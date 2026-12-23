@@ -8,17 +8,12 @@
 | Dependencies | `npm audit` | known vulnerabilities |
 | APK | `npm run build && npm run apk` | builds, aligns, signs with a debug key and verifies the signature |
 
-Browser suites run one at a time, because 3D without a graphics card needs the whole machine. Two halves can run side by side: `npm run e2e -- lesson story model` in one terminal and the rest in another.
+Browser suites run one at a time, because 3D without a graphics card needs the whole machine. Two halves can run side by side: `npm run e2e -- lesson panic-inside model` in one terminal and the rest in another.
 
 | Suite | Proves |
 |---|---|
 | `lesson` | play, pause, seek, speed, resume, quiz and end |
-| `story` | Rakib's story from content note to end |
-| `tension` | Rahima's story: every scene drawn, all three choices |
-| `ocd` | Naim's story: every scene drawn, what sticks, what a friend says |
-| `unreality` | Nabila's story: things in the picture are touched and colour returns |
-| `sleep` | Sohel's story: what a wife says at the bedside, and a day room that is turned into night by touch |
-| `nightmares` | Tuli's story: the warning first, then each scene and what she does |
+| any story, by its lesson id | its own file in `tests/e2e/stories/`: from the content note through the scenes, with each choice made and each thing touched. `panic-inside` goes to the very end. `control-at-home` also proves that nothing of the visit is stored |
 | `model` | labels, cutaway and layers, touching a part, focus |
 | `body` | "Where does it hurt?" |
 | `voice` | recorded file first, then phone voice, then timed words |

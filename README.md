@@ -33,11 +33,14 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Tension and worry: Rahima's courtyard, 10 scenes | `#/lesson/tension` | works, REVIEW REQUIRED |
 | Everything feels unreal: Nabila's glass wall, 10 scenes | `#/lesson/unreality` | works, REVIEW REQUIRED |
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
+| Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
 | Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
 | Thoughts that prick and doing it again (OCD): Naim at the tap, 10 scenes | `#/lesson/ocd` | written, not yet run or seen, REVIEW REQUIRED |
+| Before marriage: Tania and Arif, two rooms and one wall, 11 scenes | `#/lesson/before-marriage` | works, REVIEW REQUIRED |
+| Low mood and depression: Jamila's yard and Imran's room, 10 scenes | `#/lesson/low-mood` | works, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
-| Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22 |
+| Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |
 | Free 3D explorer | `#/explore` | works |
 | Quick hide (turns the app into a calendar) | button on every page | works |
 | Recorded Bangladeshi voice | [voice](docs/assets-and-licences.md#voice) | BLOCKED: uses the phone's own Bengali voice |
