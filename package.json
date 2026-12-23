@@ -44,6 +44,8 @@
     "stills": "node tools/stills.mjs",
     "specs": "node tools/docs/topics.mjs",
     "e2e": "node tests/e2e/run.mjs",
-    "apk": "bash android/build-local.sh"
+    "check": "node tools/check.mjs",
+    "apk": "bash android/build-local.sh",
+    "register": "node tools/review/register.mjs"
   }
 }

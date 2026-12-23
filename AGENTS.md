@@ -8,7 +8,15 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** six stories work. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** ten lessons work, the others are being built. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+
+## What the owner wants, in their words
+
+> "মূল উদ্দেশ্য এই ধরনের মানুষকে বুঝানো। … লেখা কম, বাস্তব 3D … যাতে মানুষ বুঝতে পারে কেন হয়, কীভাবে হয়, কোনটির জন্য কী দায়ী, কী মনে হয়, পরিবেশ কী রকম ফিল হয়, … মানুষের উপহাস, সঠিক চিকিৎসা।"
+
+So every story shows, in 3D and with few words: why it happens and how, what it feels like inside, what others see and say, what the body, the brain and the hormones do, the part of the family, the doctor and society, what neglect can lead to (never a method of self-harm), the right treatment, how people recover, when to see a doctor and when it is an emergency. All eleven points and where each is answered: [requirements](docs/requirements.md#the-owners-own-words-43).
+
+It is also for people who have no problem themselves (46): whoever watches should come away able to understand, and to notice the person beside them. Every story therefore also shows what someone near can see and say.
 
 ## The core goal
 
@@ -35,6 +43,7 @@ Every story is held to these five: [how the finished ones do, and what is missin
 7. **Zero cost.** Only free assets, tools and hosting whose licence allows this use. No paid service, trial or store fee.
 8. **No public release** before a qualified mental health professional has reviewed the finished app **and** the owner has then said yes. The expert sees the whole finished app at the end.
 9. **Ask the owner first** for: money, new accounts, accepting terms, release keys, a public deployment. Decide the rest yourself and write down why.
+10. **For those who are well, too.** Every story also speaks to the parent, wife, husband, brother, friend or teacher who watches: what can be noticed from outside, what to say, what not to say. Nobody in a story is the villain unless they do harm.
 
 The full list, with the state of each: [docs/requirements.md](docs/requirements.md). The owner's original brief, in Bengali: [docs/brief](docs/brief/master-instruction-bn.md).
 
@@ -133,6 +142,7 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 | For | Read |
 |---|---|
 | what is wanted, and what is done | [requirements](docs/requirements.md), [roadmap and risks](docs/risks-and-roadmap.md) |
+| what is unfinished, and the steps to finish it | [how to finish](docs/how-to-finish.md) |
 | a topic | [docs/topics](docs/topics/README.md), [research files](docs/research/README.md) |
 | how good it must be | [quality bar](docs/quality-bar.md), [design system](docs/design-system.md) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
