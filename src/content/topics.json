@@ -233,6 +233,21 @@
   "group": "home"
  },
  {
+  "id": "after-divorce",
+  "title": "তালাক বা আলাদা হওয়ার পর",
+  "line": "মৌসুমীর অর্ধেক খালি ঘর",
+  "area": "mental",
+  "status": "PROTOTYPE",
+  "still": "tl-half-3",
+  "beside": "tl-aunt",
+  "group": "home",
+  "feels": [
+   "সংসারটা ভেঙে গেছে",
+   "লোকে কী বলবে?",
+   "ঘরটা ফাঁকা লাগে"
+  ]
+ },
+ {
   "id": "voices",
   "title": "কেউ নেই, অথচ কথা শোনা যায়",
   "line": "বাদলের দোকান",

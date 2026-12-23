@@ -57,6 +57,7 @@ import { tuni } from './tuni';
 import { uthan } from './uthan';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
+import { adha } from './adha';
 
 /** Every place and what builds it. A new place is one import line, one line here, one in ids.ts and one in sound.ts. */
 export const PLACES: Record<PlaceId, PlaceMaker> = {
@@ -117,4 +118,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   maaghor,
   bazar,
   meramat,
+  adha,
 };

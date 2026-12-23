@@ -43,6 +43,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 | `body-pain` | yes, by `feels` | yes, nothing sudden; the radio is rings and picture, not a loud sound | yes; inside: person, brain, heart, insula | yes: not an excuse, not made up; a normal report shows only what was looked for | now yes, family yes, when yes, where yes |
 | `breakup` | yes (`feels`) | yes | yes | yes | now yes, friend yes, when yes, where yes |
+| `after-divorce` | yes (`feels`) | yes | yes | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 

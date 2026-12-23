@@ -3864,6 +3864,146 @@
    "app_use_bn": "বাইরে থেকে দেখার দৃশ্য",
    "reviewer_status": "REVIEW REQUIRED",
    "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-430",
+   "source_key": "HEALTHDIRECT_DIVORCE",
+   "claim_bn": "সংসার ভাঙলে শরীর ও মনে জোরালো সাড়া স্বাভাবিক; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার।",
+   "source_title": "Coping with divorce or breakup",
+   "publisher": "Healthdirect Australia",
+   "url": "https://www.healthdirect.gov.au/coping-with-divorce-or-breakup",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ, অস্ট্রেলিয়ার",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "শরীরের দৃশ্য, সন্তানের কথা, কখন সাহায্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-431",
+   "source_key": "BETTERHEALTH_CHILDREN",
+   "claim_bn": "সন্তানকে বারবার বলা যে তার দোষ নয়; তাকে দিয়ে অন্য বাড়ির খোঁজ নেওয়া নয়; নিয়মিত রুটিন।",
+   "source_title": "Family breakups - supporting children",
+   "publisher": "Better Health Channel, Victoria",
+   "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/family-breakups-supporting-children",
+   "doi": "",
+   "published": "তথ্য প্রয়োজন",
+   "accessed": "2026-12-23",
+   "evidence_type": "সরকারি পাতা",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "সাধারণ পরামর্শ, অস্ট্রেলিয়ার",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "তিতলির দৃশ্য",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-432",
+   "source_key": "SBARRA2015",
+   "claim_bn": "বেশির ভাগ মানুষ সামলে ওঠেন, ১০ থেকে ১৫ শতাংশের বড় কষ্ট থাকে; দশ সপ্তাহের পরও ঘুমের সমস্যা গুরুত্বপূর্ণ।",
+   "source_title": "Divorce and Health: Current Trends and Future Directions",
+   "publisher": "Psychosomatic Medicine (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4397145/",
+   "doi": "",
+   "published": "2015",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "মাঝারি",
+   "limitations_bn": "পশ্চিমা গবেষণা; কারণ প্রমাণিত নয়",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "ডাক্তারের লাইন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-433",
+   "source_key": "OLIFFE2022",
+   "claim_bn": "সম্পর্ক শেষ হলে পুরুষেরা কষ্ট লুকাতে পারেন, বিচারের ভয়ে; ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন।",
+   "source_title": "Mapping Men’s Mental Health Help-Seeking After an Intimate Partner Relationship Break-Up",
+   "publisher": "Qualitative Health Research (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9411703/",
+   "doi": "",
+   "published": "2022",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "৪৭ জন, কানাডা ও অস্ট্রেলিয়া",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "জাহিদের \"ভালো আছি\"",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-434",
+   "source_key": "NAHAR2020",
+   "claim_bn": "ঢাকার ১৫৬ জন একা মায়ের ৪৮.৮ শতাংশের বিষণ্নতা বা দুশ্চিন্তার রোগ পাওয়া গেছে।",
+   "source_title": "Depressive and anxiety disorders among single mothers in Dhaka",
+   "publisher": "International Journal of Social Psychiatry",
+   "url": "https://journals.sagepub.com/doi/10.1177/0020764020920671",
+   "doi": "",
+   "published": "2020",
+   "accessed": "2026-12-23",
+   "evidence_type": "গবেষণা প্রবন্ধ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "শুধু সারাংশ পড়া; বেছে নেওয়া নমুনা; কত জন তালাকপ্রাপ্ত বলা নেই",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "কলপাড়ের দৃশ্যে এক লাইন",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-435",
+   "source_key": "DAILYSTAR_SINGLE_MOTHERS",
+   "claim_bn": "একা মায়েরা আত্মীয়দের প্রশ্ন ও প্রতিবেশীর দূরে সরে যাওয়ার কথা বলেছেন।",
+   "source_title": "The hidden struggles of single mothers in Dhaka",
+   "publisher": "The Daily Star",
+   "url": "https://www.thedailystar.net/opinion/views/news/the-hidden-struggles-single-mothers-dhaka-3972751",
+   "doi": "",
+   "published": "2025",
+   "accessed": "2026-12-23",
+   "evidence_type": "মতামত",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "৯ জন, মতামত লেখা",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "কলপাড়ের চুপ; সংখ্যা হিসেবে নয়",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
+  },
+  {
+   "id": "BD-436",
+   "source_key": "PROTHOMALO_SVRS2022",
+   "claim_bn": "২০২২ সালে দেশে স্থূল তালাকের হার ১.৪, আগের বছরগুলোতে ০.৬ থেকে ১.১।",
+   "source_title": "Extramarital relationships are main reason for divorce",
+   "publisher": "Prothom Alo English, BBS SVRS 2022 থেকে",
+   "url": "https://en.prothomalo.com/bangladesh/bi48k3yakr",
+   "doi": "",
+   "published": "2024",
+   "accessed": "2026-12-23",
+   "evidence_type": "সংবাদ",
+   "strength_bn": "সীমিত",
+   "limitations_bn": "দ্বিতীয় হাতের খবর, মূল BBS প্রতিবেদন পড়া হয়নি; খবরে হারের একক লেখা নেই; কারণের সংখ্যাগুলো পরস্পর মেলে না",
+   "related_topics": [
+    "T50"
+   ],
+   "app_use_bn": "গল্পে বলা হয়নি; মূল প্রতিবেদন মিলিয়ে তবেই ব্যবহার",
+   "reviewer_status": "REVIEW REQUIRED",
+   "last_verified": "2026-12-23"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "note": "The card a person can hold up to someone at home when saying it is hard. Nothing chosen here is stored or sent. A story whose lesson file is marked sensitive must stand in 'never', because the person at home may be the danger. 'child-fear' stands there because its sentences are about a child, not said by the person who holds the phone. REVIEW REQUIRED.",
-  "never": ["control-at-home", "before-marriage", "child-fear", "first-year", "coming-back", "gambling", "child-bride"],
+  "never": ["control-at-home", "before-marriage", "child-fear", "first-year", "coming-back", "gambling", "child-bride", "after-divorce"],
   "pick": "কোনটা আপনার সঙ্গে মেলে?",
   "warn": "যাকে বিশ্বাস করেন, শুধু তাকেই দেখান।",
   "say": "আমার মনে একটা কষ্ট হচ্ছে। মুখে বলা কঠিন, তাই এটা দেখাচ্ছি।",

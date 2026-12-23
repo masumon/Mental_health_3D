@@ -3974,6 +3974,66 @@
    "url": "https://www.medrxiv.org/content/10.1101/2023.06.01.23290855v1",
    "supports": "ঢাকার ১৭৫ জন যত্নকারী: গড় চাপ মাঝারি থেকে বেশি",
    "limits": "অন্য গবেষকেরা এখনো যাচাই করেননি এমন খসড়া; ২০২০ সালের তথ্য"
+  },
+  {
+   "id": "healthdirect-divorce",
+   "org": "Healthdirect Australia",
+   "title": "Coping with divorce or breakup",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.healthdirect.gov.au/coping-with-divorce-or-breakup",
+   "supports": "শরীর ও মনে জোরালো সাড়া স্বাভাবিক, ঘুমের কষ্টও; যা হাতে আছে তা দিয়ে শুরু, সাহায্য চাওয়া, যোগাযোগ রাখা, চেপে না রাখা, সময় লাগে; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার; সন্তানকে বলা যে তার দোষ নয়, সে সব সময় ভালোবাসার, দিক বাছতে না বলা",
+   "limits": "অস্ট্রেলিয়ার সরকারি স্বাস্থ্যসেবার সাধারণ পরামর্শ, গবেষণাপত্র নয়; আইন ও পরিবারের গড়ন বাংলাদেশের মতো নয়"
+  },
+  {
+   "id": "better-health-children",
+   "org": "Better Health Channel, Victoria State Government",
+   "title": "Family breakups - supporting children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/family-breakups-supporting-children",
+   "supports": "তাদের দোষ নয়, দুজনেই ভালোবাসেন, এ কথা বারবার বলা; সন্তানকে দিয়ে অন্যজনের খোঁজ নেওয়া নয়, বড়দের রাগে না টানা; নিয়মিত রুটিন; কষ্টের চিহ্ন দুঃস্বপ্ন, জেদ, স্কুলে সমস্যা, খাওয়া, মাথাব্যথা, বিছানা ভেজানো",
+   "limits": "অস্ট্রেলিয়ার একটি রাজ্যের সরকারি পাতা, গবেষণাপত্র নয়; ঘরে নির্যাতন থাকলে দুই বাড়ির নিয়ম আলাদা করে ভাবতে হয়"
+  },
+  {
+   "id": "sbarra-2015",
+   "org": "Sbarra DA. Psychosomatic Medicine 2015;77(3):227-236",
+   "title": "Divorce and Health: Current Trends and Future Directions",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4397145/",
+   "supports": "গড়ে স্বাস্থ্যের ঝুঁকির সঙ্গে সম্পর্ক আছে, তবু বেশির ভাগ মানুষ সামলে ওঠেন; ১০ থেকে ১৫ শতাংশের বড় কষ্ট থাকে; দশ সপ্তাহের পরও ঘুমের সমস্যা থাকলে সেটা গুরুত্বপূর্ণ",
+   "limits": "বেশির ভাগ গবেষণা পশ্চিমা দেশের; তালাকই কারণ কি না প্রমাণিত নয়"
+  },
+  {
+   "id": "oliffe-2022",
+   "org": "Oliffe JL, Kelly MT, Gonzalez Montaner G, et al. Qualitative Health Research 2022;32(10):1464-1476",
+   "title": "Mapping Men’s Mental Health Help-Seeking After an Intimate Partner Relationship Break-Up",
+   "year": "2022",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9411703/",
+   "supports": "পুরুষেরা বাইরে কষ্ট লুকাতে পারেন, কারও কারও বিচারের ভয় ছিল; ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন",
+   "limits": "মাত্র ৪৭ জন, কানাডা ও অস্ট্রেলিয়ার; সাক্ষাৎকার, কত জনের এমন হয় তা মাপে না"
+  },
+  {
+   "id": "nahar-2020",
+   "org": "Nahar JS, Algin S, Sajib MWH, Ahmed S, Arafat SMY. International Journal of Social Psychiatry 2020;66(5):485-488",
+   "title": "Depressive and anxiety disorders among single mothers in Dhaka",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://journals.sagepub.com/doi/10.1177/0020764020920671",
+   "supports": "২০১৬ থেকে ১৭ সালে ঢাকার ১৫৬ জন একা মায়ের ৪৮.৮ শতাংশের বিষণ্নতা বা দুশ্চিন্তার রোগ পাওয়া গেছে",
+   "limits": "শুধু সারাংশ পড়া হয়েছে; বেছে নেওয়া নমুনা, কত জন তালাকপ্রাপ্ত তা বলা নেই; কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "daily-star-single-mothers",
+   "org": "The Daily Star, Bangladesh",
+   "title": "The hidden struggles of single mothers in Dhaka",
+   "year": "2025",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/opinion/views/news/the-hidden-struggles-single-mothers-dhaka-3972751",
+   "supports": "ঢাকার ৯ জন একা মায়ের কথায় আত্মীয়দের প্রশ্ন, আর প্রতিবেশীদের নিজের সন্তানকে মিশতে না দেওয়া",
+   "limits": "মতামত লেখা, মাত্র ৯ জন মধ্যবিত্ত মা; সবার কথা নয়"
   }
  ]
 }

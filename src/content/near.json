@@ -195,6 +195,12 @@
       "taken": "জিন নয়, ভান নয়",
       "still": "vo-outside-1",
       "evidence": ["nhs-psychosis", "nimh-psychosis"]
+    },
+    "after-divorce": {
+      "sees": ["কলপাড়ে বা দাওয়াতে আর আসে না", "\"ভালো আছি\" বলে, একা বসে থাকে"],
+      "taken": "অহংকার নয়, লোকের প্রশ্নের ভয়",
+      "still": "tl-tap-3",
+      "evidence": ["oliffe-2022", "daily-star-single-mothers"]
     }
   }
 }
