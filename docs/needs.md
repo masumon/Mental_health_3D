@@ -115,7 +115,7 @@ Skill: [polish-scene](../.agents/skills/polish-scene/SKILL.md), নতুন জ
 
 ### কাজ ৯: সবার জন্য সহজ
 
-ফোনের নিজের TalkBack, বড় অক্ষর, আর তিনজন মানুষ। PC-তে পর্দা পড়ার জন্য চাইলে [NVDA](https://www.nvaccess.org/download/) (শূন্য খরচ, GPL)।
+ফোনের নিজের TalkBack, বড় অক্ষর, আর পাঁচজন চেনা বড় মানুষ (দুজন কম পড়তে পারেন, একজন ষাটের ওপরে, একজন গ্রামের)। PC-তে পর্দা পড়ার জন্য চাইলে [NVDA](https://www.nvaccess.org/download/) (শূন্য খরচ, GPL)।
 
 ### কাজ ৯খ: মানুষের মতো কণ্ঠ বানানো
 
@@ -129,7 +129,7 @@ Graphics card লাগে না। ৮ GB memory। ধাপ, নিয়ম
 
 ### কাজ ১০: যা এখনো বাদ আছে
 
-শুধু internet আর উৎস খুলে পড়া। Skill: [make-story](../.agents/skills/make-story/SKILL.md)
+শুধু internet আর উৎস খুলে পড়া। Skill: [make-story](../.agents/skills/make-story/SKILL.md), নতুন জায়গায় [make-place](../.agents/skills/make-place/SKILL.md), নতুন মানুষে [make-person](../.agents/skills/make-person/SKILL.md)
 
 ### কাজ ১১: বিশেষজ্ঞের হাতে দেওয়ার প্রস্তুতি
 
@@ -137,7 +137,6 @@ Graphics card লাগে না। ৮ GB memory। ধাপ, নিয়ম
 |---|---|---|---|---|
 | [Python](https://www.python.org/downloads/) ৩.১০ বা বেশি | পর্যালোচনার Word ফাইল | শূন্য | site থেকে, "Add to PATH" টিক দিয়ে | `python --version` |
 | `python-docx`, `pillow` | ঐ ফাইল লেখে | শূন্য | `python -m pip install python-docx pillow` | `python -c "import docx, PIL"` |
-
 
 ## VS Code extension
 

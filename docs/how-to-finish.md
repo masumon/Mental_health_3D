@@ -2,7 +2,7 @@
 
 One list of everything that is not done, with the steps to do it. Written for the owner and for the coding agent on the owner's PC. When something is finished, delete its row here and correct the page that describes it.
 
-Checking what is built but never tried is a separate list: [not-tested](not-tested.md). Jobs that need a real PC or phone: [pc-and-phone-work](pc-and-phone-work.md).
+Checking what is built but never tried is a separate list: [not-tested](not-tested.md). Jobs that need a real PC or phone: [pc-and-phone-work](pc-and-phone-work.md). Which job of the PC agent takes which part of this page: section 2, 2a and 4 are [job ১০](pc-agent-work-list.md#১০-যা-এখনো-বাদ-আছে), section 3 is job ৫, section 5 job ৯খ, section 6 jobs ৩, ৪, ৬ and ৭, section 7 job ১১.
 
 **Before starting anything:** `git pull`. All finished work is on `main`; no other branch holds anything that is needed. What a job needs on the PC: [needs](needs.md).
 
@@ -61,7 +61,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | C3 regional speech, other languages | nobody | open. The text is data, one file per lesson, so a language is another set of files; each waits for a speaker of it |
 | C4 different lives, faiths and places | PC agent, [work list](pc-agent-work-list.md) | part. By a word search over all 62 and the ticks in that list: no main story yet in a Hindu, Buddhist or Christian home, in the hills, a haor, a char or a tea garden, and none about a hijra person; each needs a reader from that life first |
 | C9 who made it, what is checked, reporting a mistake | `main` ("পরিচিতি") | written, not run |
-| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | the stories, on `main` | written, not run; check each against [the owner's points](review/five-points.md#the-owners-points) |
+| D1 themes to place inside unfinished stories; D2 the seven questions; D3 the same event through two people; D4 someone who is well notices | the stories, on `main` | written, not run. Every theme of D1 was found again in a story by reading; ragging is one line only. D2 to D4 are checked story by story in [job ৬](pc-agent-work-list.md#৬-প্রতি-গল্প-একবার-করে-পালিশ) |
 
 ## 3. The body and the hormones
 
@@ -118,7 +118,7 @@ Voices made free on the PC, the four the owner chose, are job ৯খ of [the PC 
 
 ## 6. People and places that look less real than they should
 
-Nobody holds this now. The guides for it are [visual direction](visual-direction.md), [3D technology](3d-technology.md) and [the look of each scene](scene-look/README.md); the order to do it in, true child bodies first, is jobs 3, 4, 6 and 7 of [the PC agent's work list](pc-agent-work-list.md). The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.
+The guides for it are [visual direction](visual-direction.md), [3D technology](3d-technology.md) and [the look of each scene](scene-look/README.md); the order to do it in, true child bodies first, is jobs 3, 4, 6 and 7 of [the PC agent's work list](pc-agent-work-list.md). The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.
 
 ## 7. What only the owner can do
 

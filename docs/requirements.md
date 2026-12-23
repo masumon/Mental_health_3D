@@ -4,6 +4,8 @@ Everything the owner has asked for, in one list. Update the state in the same ch
 
 **done** = written and on `main`. **part** = begun. **open** = not begun. **owner** = waits for the owner. "Done" never means clinically reviewed, and since item 44 it does not mean run: what was never run is in [not-tested](not-tested.md).
 
+**Which job finishes what is left of each row:** one table in the [work list](pc-agent-work-list.md#মালিকের-কোন-চাওয়া-কোন-কাজে-শেষ-হবে). A row that is part, open, owner or not run and is not in that table is a mistake: add it there.
+
 ## The owner's own words (43)
 
 *Said on 23 December 2026. This comes before every summary below it. Read 42 together with it.*
@@ -102,12 +104,12 @@ Every story is held to these five: [how the finished ones do, and what is missin
 | 25 | A professional's review first, then the owner's final yes; no release before | owner | [who looks at what](review/experts.md), [clinical register](clinical-review-register.md) |
 | 29 | Bangladesh first, international later | done | |
 | 30 | What is irrelevant or unproven is left out, with the reason | done | [roadmap](risks-and-roadmap.md#roadmap) |
-| 31 | People, places and movement more real, alive and professional, in old stories too | part | 29 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). The pass over all finished stories is steps 6 and 7 of that work list, on the PC, where the pictures can be seen |
-| 32 | A strict check of bugs, clinical and narrative faults | part | [self-review](review/self-review.md) of the first six; later stories only read against their sources; not by a clinician |
+| 31 | People, places and movement more real, alive and professional, in old stories too | part | 29 people made; [quality bar](quality-bar.md) says what is still short; the guides for it are [visual direction](visual-direction.md) and the [work list](pc-agent-work-list.md). The pass over all finished stories is jobs 6 and 7 of that work list, after true child bodies (3) and faces (4), on the PC, where the pictures can be seen |
+| 32 | A strict check of bugs, clinical and narrative faults | part | [self-review](review/self-review.md) of the first six; the other 56 lessons were read while they were written, never checked line by line against their sources in this way: jobs 1খ and 6 of the [work list](pc-agent-work-list.md#৬-প্রতি-গল্প-একবার-করে-পালিশ); not by a clinician |
 | 33 | The expert sees the finished app at the very end | owner | |
 | 34 | All topics visible in the app, unfinished ones marked | done | `#/topics`, one touch from the home page |
 | 35 | Free voices first | part | the phone's own voice; no recording is cleared. [Who reads which line](voice/README.md), woman or man, is written out for every story |
-| 36 | A voice that sounds like a real person: tender, clear, soft, unhurried; no mechanical tone; never a copy of someone's voice | open | needs a cleared voice; the voice work holds it |
+| 36 | A voice that sounds like a real person: tender, clear, soft, unhurried; no mechanical tone; never a copy of someone's voice | open | four voices chosen (row 53), made on the PC in job 9খ; none is cleared for the app |
 | 37 | Zero cost in total | done so far | no paid tool, asset or service is used |
 | 38 | Calm parts at about 70 words a minute, pauses counted, whichever voice speaks | done | `src/narration/pace.ts`, tested |
 | 39 | Professional polish throughout | part | [quality bar](quality-bar.md) |
