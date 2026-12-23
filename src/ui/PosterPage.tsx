@@ -4,6 +4,7 @@ import family from '../content/family.json';
 import { SourceList } from './common';
 import { Icon } from './icons';
 import { Listen } from './Listen';
+import './poster.css';
 
 const talk = emergency.helplines.filter((h) => h.door === 'talk');
 
