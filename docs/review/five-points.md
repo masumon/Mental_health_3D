@@ -88,6 +88,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
 | `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
 | `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
+| `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

@@ -84,7 +84,7 @@ The phone's own Bengali voice speaks now. To put in recordings:
 
 ## 6. People and places that look less real than they should
 
-Nobody holds this now. The guide for it (visual direction, 3D technology, the look of each scene) comes on `docs/vision-and-look`. The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.
+Nobody holds this now. The guides for it are [visual direction](visual-direction.md), [3D technology](3d-technology.md) and [the look of each scene](scene-look/README.md); the order to do it in, true child bodies first, is jobs 3, 4, 6 and 7 of [the PC agent's work list](pc-agent-work-list.md). The last section of the [quality bar](quality-bar.md) names the faults. People are made in `tools/people/people.mjs` and dressed in `tools/people`; places are in `src/stage/places`. Work on one person or one place at a time, take a picture before and after from the same `shot`, and keep to the limits under "Speed". Free sources that may be used with their licence written down in [assets-and-licences](assets-and-licences.md): Poly Haven (CC0), ambientCG (CC0), MakeHuman's own CC0 assets.
 
 ## 7. What only the owner can do
 
