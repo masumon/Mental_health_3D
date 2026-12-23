@@ -52,4 +52,6 @@ export const BORROWED: Partial<Record<Who, { from: Who; look: FigureLook }>> = {
   // Thirty-two and thirty, grown and unmarried: cousins at the same wedding.
   masud: { from: 'arif', look: { tint: { cloth: '#e9dcc0' } } },
   keya: { from: 'salma', look: { tint: { cloth: '#bfe0d2', scarf: '#ffe6b8' } } },
+  // Nineteen, Sakib's old friend.
+  emon: { from: 'tanvir', look: { young: { size: 1, head: 1, slim: 0.95 }, tint: { cloth: '#cfe3b4', pants: '#8c8a86' } } },
 };

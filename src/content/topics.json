@@ -503,12 +503,19 @@
   ]
  },
  {
-  "id": "t17",
+  "id": "one-more",
   "title": "মোবাইল ও গেম",
-  "line": "",
+  "line": "আর একটা, তারপর ঘুমাব",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "habit"
+  "status": "PROTOTYPE",
+  "still": "om-night-1",
+  "beside": "om-mother",
+  "group": "habit",
+  "feels": [
+   "হাত থেকে ফোন নামে না",
+   "রাত জেগে গেম খেলি",
+   "আর একটা বলে থামতে পারি না"
+  ]
  },
  {
   "id": "shame-cycle",

@@ -29,6 +29,7 @@ import { dawa } from './dawa';
 import { dokan } from './dokan';
 import { dori } from './dori';
 import { duighor } from './duighor';
+import { dupur } from './moshari';
 import { gada } from './kash';
 import { ghat } from './ghat';
 import { ghor } from './ghor';
@@ -60,6 +61,7 @@ import { meje } from './meje';
 import { meramat } from './bazar';
 import { mess } from './mess';
 import { mor } from './mor';
+import { moshari } from './moshari';
 import { mukho } from './mukho';
 import { nishi } from './baranda';
 import { nishut } from './heshel';
@@ -173,4 +175,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   bencho,
   golpoghor,
   duighor,
+  moshari,
+  dupur,
 };

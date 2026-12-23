@@ -88,6 +88,8 @@ export const PLACE_IDS = [
   'bencho',
   'golpoghor',
   'duighor',
+  'moshari',
+  'dupur',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 
@@ -152,5 +154,6 @@ export const WHO = [
   'shanto',
   'masud',
   'keya',
+  'emon',
 ] as const;
 export type Who = (typeof WHO)[number];

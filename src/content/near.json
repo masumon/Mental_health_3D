@@ -303,6 +303,12 @@
       "taken": "শুধু হিংসা নয়",
       "still": "tw-first-3",
       "evidence": ["nhs-low-mood", "youngminds-separation"]
+    },
+    "one-more": {
+      "sees": ["সারা রাত ফোন, সারা দিন ঘুম", "বন্ধু, পড়া, খেলা সব কমে গেছে"],
+      "taken": "অলস নয়",
+      "still": "om-morning-5",
+      "evidence": ["raisingchildren-gaming", "who-gaming"]
     }
   }
 }
