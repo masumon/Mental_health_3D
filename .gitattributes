@@ -7,3 +7,7 @@
 *.pdf binary
 *.woff2 binary
 *.jar binary
+# One entry on each line, and every branch only adds: keep the lines of both sides.
+src/stage/places/ids.ts merge=union
+src/stage/places/index.ts merge=union
+src/stage/places/sound.ts merge=union

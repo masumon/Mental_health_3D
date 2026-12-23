@@ -96,7 +96,7 @@ export default {
       note: 'ধার নেওয়া দোষ নয়। খেলার জন্য ধার, আর সেই ধার লুকানো, চাপটা বাড়ায়।',
     },
     {
-      id: 'gm-wife', title: 'জমিলা যা দেখেন', beat: 'companion', lens: 'outside', setting: 'rural',
+      id: 'gm-wife', title: 'রওশন যা দেখেন', beat: 'companion', lens: 'outside', setting: 'rural',
       state: start('dokan', 'shelves', { mood: 0.55, away: ['by'], glow: ['bare'], poses: { hero: 'tired', near: 'gaze' } }, { physiology: rising }),
       segments: [
         { text: 'স্ত্রী এলেন ভাত নিয়ে। দেখলেন, তাক খালি।', ev: [], cue: { ease: 5 } },
@@ -106,7 +106,7 @@ export default {
         { text: 'না। দোষ আপনার নয়। একা সামলাতেও হবে না।', ev: ['emghs-family'], cue: { view: 'pair', stage: { glow: ['bare', 'near'], poses: { hero: 'tired', near: 'toRight' } } } },
       ],
       interaction: {
-        type: 'say', prompt: 'জমিলা কী বললে বাবুল সত্যিটা বলতে পারেন?',
+        type: 'say', prompt: 'রওশন কী বললে বাবুল সত্যিটা বলতে পারেন?',
         options: [
           { text: 'সংসারটা শেষ করলে তুমি। মুখ দেখিও না।', fits: false, cue: { view: 'pair', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream'], poses: { hero: 'huddle', near: 'toRight' } } }, reply: 'রাগ হওয়াটা স্বাভাবিক। তবে দোষ শুনলে মানুষ আরও লুকায়, স্রোত আবার বাড়ে।', evidence: ['emghs-family'] },
           { text: 'কত টাকা, আজ সত্যি বলো। একসঙ্গে শোধ করব। আর একটাকাও ওখানে না।', fits: true, cue: { view: 'pair', stage: { ...clear, mood: 0.2, away: ['by'], glow: ['thin', 'near'], poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'মানুষটার পাশে, খেলাটার পাশে নয়। কথাটায় দুটোই আছে।', evidence: ['emghs-family', 'nhs-gambling'] },
