@@ -131,8 +131,8 @@ export const WHO = [
   'parul',
   'yusuf',
   'hujur',
-  'shaon',
-  'chotoshaon',
+  'roton',
+  'chotoroton',
   'jhumur',
 ] as const;
 export type Who = (typeof WHO)[number];

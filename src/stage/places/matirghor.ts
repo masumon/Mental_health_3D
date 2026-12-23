@@ -18,7 +18,7 @@ const CLAY: P3 = [-0.3, TOP + 0.026, 0.0];
 const MARK_X = -0.62, HIS = 1.36, OTHERS = 1.62, LAST = 1.18;
 
 /**
- * The clay house of Shaon's family in the afternoon: a raised veranda, a tin roof on bamboo posts, an open yard with hens.
+ * The clay house of Roton's family in the afternoon: a raised veranda, a tin roof on bamboo posts, an open yard with hens.
  * Of three seedlings planted on one day, his is the small one. It straightens as `stretch` falls, and never grows as tall as the others:
  * it is another plant, with a flower of its own. Nothing here says that he catches up.
  */
@@ -134,14 +134,14 @@ export const matirghor: PlaceMaker = ({ high, u }) => {
   return {
     group, hero: 'hero',
     cast: [
-      { id: 'hero', who: 'shaon', at: [0, 0, 0], turn: 0, pose: 'sit' },
+      { id: 'hero', who: 'roton', at: [0, 0, 0], turn: 0, pose: 'sit' },
       { id: 'near', who: 'jamila', at: [0.6, 0, 0], turn: -8, pose: 'toRight', look: { tint: { cloth: '#bfe0c4' } } },
       { id: 'elder', who: 'dadi', at: [1.36, 0, 0.02], turn: -26, pose: 'sit' },
       { id: 'father', who: 'selim', at: [1.26, 0, 0.02], turn: -16, pose: 'toRight' },
       { id: 'sister', who: 'jhumur', at: [-0.42, 0, 0.92], turn: 150, pose: 'standing' },
       { id: 'aunt', who: 'rahima', at: [0.98, 0, 1.36], turn: 208, pose: 'wonder', look: { tint: { cloth: '#e6c7a0' } } },
       // Four years earlier: he is three, on his feet in the yard, and points at the hen.
-      { id: 'small', who: 'chotoshaon', at: [-0.16, 0, 0.86], turn: -58, pose: 'standing' },
+      { id: 'small', who: 'chotoroton', at: [-0.16, 0, 0.86], turn: -58, pose: 'standing' },
     ],
     light: { sun: '#ffe0b0', sunAt: [-3.0, 2.8, 2.8], sunPower: 3.7, sky: '#cfdfe2', ground: '#a88a62', fill: 1.05 },
     shots: {

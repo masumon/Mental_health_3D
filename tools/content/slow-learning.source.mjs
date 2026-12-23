@@ -1,4 +1,4 @@
-// Authoring source: Shaon counts seeds and gets stuck at three. The pictures carry the story and the voice explains.
+// Authoring source: Roton counts seeds and gets stuck at three. The pictures carry the story and the voice explains.
 // Script outline: research topic T44. People and lines are composed examples, and the app says so.
 // Nobody is cured and nobody catches up here: his plant grows, stays small, and has a flower of its own.
 import { all, brain, calm, DEEP, into, rising, start } from './shared.mjs';
@@ -13,7 +13,7 @@ const aunt = { voice: 'other', who: 'aunt' };
 const doctor = { voice: 'other', who: 'doctor' };
 const teacher = { voice: 'companion', who: 'by' };
 const friend = { voice: 'companion', who: 'near' };
-/** Everyone who is not in the picture just now. `small` is Shaon at three and never stands beside himself. */
+/** Everyone who is not in the picture just now. `small` is Roton at three and never stands beside himself. */
 const without = (...here) => ['hero', 'near', 'elder', 'father', 'sister', 'aunt', 'small'].filter((id) => !here.includes(id));
 const pupils = ['down', 'mate', 'teacher', 'boy', 'girl'];
 
@@ -22,10 +22,10 @@ export default {
   id: 'slow-learning',
   version: '0.1.0',
   title: 'শিখতে দেরি, কথা দেরিতে ফোটে',
-  subtitle: 'শাওনের ছোট চারা',
+  subtitle: 'রতনের ছোট চারা',
   audience: 'যে শিশুর শিখতে বা কথা বলতে দেরি হয়, তার মা-বাবা, দাদি আর শিক্ষক',
   ages: ['child', 'adult', 'older'],
-  contentNote: 'এক শিশুকে অন্যের সঙ্গে তুলনা করা হয়, মা দোষ শোনেন। কেউ মারে না। শাওন বানানো চরিত্র।',
+  contentNote: 'এক শিশুকে অন্যের সঙ্গে তুলনা করা হয়, মা দোষ শোনেন। কেউ মারে না। রতন বানানো চরিত্র।',
   objectives: ['দেরি মানে অলস নয়, কেন', 'কোন বয়সে কী না হলে দেখাবেন', 'ঘরে ও স্কুলে কীভাবে শেখাবেন'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি শিশুর কোনো অবস্থা ধরে না। পরীক্ষা ও সিদ্ধান্ত ডাক্তারের সঙ্গে।',
   scenes: [
@@ -33,18 +33,18 @@ export default {
       id: 'lt-onset', title: 'তিনের পরে পাঁচ', beat: 'onset', lens: 'inside', setting: 'rural',
       state: start('matirghor', 'wide', { away: without('hero', 'near'), stretch: 0.8, poses: { hero: 'count', near: 'toRight' } }),
       segments: [
-        { text: 'বিকেল। শাওন তেঁতুলবিচি গুনছে।', ev: [], cue: { ease: 4 } },
+        { text: 'বিকেল। রতন তেঁতুলবিচি গুনছে।', ev: [], cue: { ease: 4 } },
         { text: 'এক, দুই... পাঁচ।', ev: [], ...child, cue: { view: 'seeds' } },
         { text: 'সবাই পারে। আমি আটকে যাই।', ev: ['rcpsych-slow-learning'], ...inner, cue: { view: 'face', stage: { thoughts: ['আমি আটকে যাই'], poses: { hero: 'hold' } } } },
-        { text: 'শাওনের বয়স সাত। কথাও ফুটেছে দেরিতে।', ev: [], cue: { view: 'pair', stage: { thoughts: [] } } },
-        { text: 'তিনটা চারা একই দিনে লাগানো। শাওনেরটা এখনো ছোট।', ev: [], cue: { view: 'pots', ease: 4 } },
+        { text: 'রতনের বয়স সাত। কথাও ফুটেছে দেরিতে।', ev: [], cue: { view: 'pair', stage: { thoughts: [] } } },
+        { text: 'তিনটা চারা একই দিনে লাগানো। রতনেরটা এখনো ছোট।', ev: [], cue: { view: 'pots', ease: 4 } },
       ],
     },
     {
       id: 'lt-marks', title: 'দেয়ালের দুটো দাগ', beat: 'thoughts', lens: 'outside', setting: 'rural',
       state: start('matirghor', 'wall', { away: without('hero', 'near', 'aunt', 'sister'), stretch: 0.9, poses: { hero: 'hold', near: 'tired' } }, { physiology: rising }),
       segments: [
-        { text: 'নিচের দাগ শাওনের। ওপরেরটা পাশের বাড়ির ছেলের।', ev: [] },
+        { text: 'নিচের দাগ রতনের। ওপরেরটা পাশের বাড়ির ছেলের।', ev: [] },
         { text: 'আমারটা কবে নামতা শিখেছে! তোরটা অলস।', ev: [], ...aunt, cue: { view: 'aunt' } },
         { text: 'আমি অলস না। মাথায় থাকে না।', ev: ['rcpsych-slow-learning'], ...inner, cue: { view: 'face', stage: { thoughts: ['থাকে না কেন?'] } } },
         { text: 'তুলনা করলে শিশু টের পায়। নিজেকে ছোট ভাবে।', ev: ['rcpsych-slow-learning'], cue: { view: 'body', stage: { thoughts: [] } } },
@@ -61,7 +61,7 @@ export default {
         { text: 'ধমক থামল। এবার ভেতরটা শান্ত।', ev: [], cue: { ...leave('pair', { stretch: 0.5, poses: { hero: 'toLeft' } }, { age: 'child' }) } },
         { text: 'শোনা কথা চেনার কাজে লাগে মস্তিষ্কের এই পাশটা।', ev: ['ninds-brain'], cue: { ...into('brain', { ...brain, ...all(DEEP, 'ghost') }), highlight: ['temporal'], labels: ['temporal'], paths: [] } },
         { text: 'নতুন কিছু মনে রাখতে লাগে হিপোক্যাম্পাস।', ev: ['openstax-memory'], cue: { ...into('brain', { ...brain, hippocampus: 'solid', temporal: 'ghost' }), highlight: ['hippocampus'], labels: ['hippocampus'] } },
-        { text: 'বারবার করলে শেখা বসে। শাওনের লাগে আরও বেশিবার।', ev: ['rcpsych-slow-learning', 'rcn-small-steps'], cue: { labels: [] } },
+        { text: 'বারবার করলে শেখা বসে। রতনের লাগে আরও বেশিবার।', ev: ['rcpsych-slow-learning', 'rcn-small-steps'], cue: { labels: [] } },
       ],
       interaction: { type: 'find', target: 'hippocampus', prompt: 'নতুন কিছু মনে রাখতে কোনটা লাগে? খুঁজে ছুঁয়ে দিন।', success: 'ঠিক। এটা হিপোক্যাম্পাস। বারবার, একটু একটু করে শিখলে শেখা বসে।' },
       note: 'সরল করা ছবি। কোন শিশুর কেন দেরি হয়, তা এই ছবি বলে না। অনেক সময় কারণ জানাই যায় না।',
@@ -70,7 +70,7 @@ export default {
       id: 'lt-small', title: 'চার বছর আগে', beat: 'onset', lens: 'outside', setting: 'rural',
       state: start('matirghor', 'small', { away: without('small', 'near'), stretch: 0.3, poses: { near: 'toRight' } }),
       segments: [
-        { text: 'চার বছর আগে। শাওনের বয়স তখন তিন।', ev: [], cue: { ease: 4 } },
+        { text: 'চার বছর আগে। রতনের বয়স তখন তিন।', ev: [], cue: { ease: 4 } },
         { text: 'মুরগি দেখলে শুধু বলত, "কক"। আর কিছু নয়।', ev: [], cue: { view: 'small' } },
         { text: 'এক বছরেও শব্দে সাড়া না দিলে আগে কানের পরীক্ষা।', ev: ['evelina-speech'], cue: { view: 'yard' } },
         { text: 'দুই বছরেও কথা বলার চেষ্টা না করলে দেখান।', ev: ['evelina-speech'], cue: { view: 'small' } },
@@ -102,7 +102,7 @@ export default {
         type: 'say', prompt: 'দাদিকে কী বললে ভালো হয়?',
         cue: { view: 'elder' },
         options: [
-          { text: 'আপনার কথা শুনেই তো দেরি হলো!', fits: false, cue: { view: 'three', stage: { stretch: 0.95 } }, reply: 'দাদি চুপ হয়ে গেলেন। শাওন সব শুনল।', evidence: ['nhs-helping-others'] },
+          { text: 'আপনার কথা শুনেই তো দেরি হলো!', fits: false, cue: { view: 'three', stage: { stretch: 0.95 } }, reply: 'দাদি চুপ হয়ে গেলেন। রতন সব শুনল।', evidence: ['nhs-helping-others'] },
           { text: 'দোয়া করুন আম্মা। কাল কানটাও দেখাই।', fits: true, cue: { view: 'three', stage: { stretch: 0.4, poses: { near: 'tellLeft' } } }, reply: 'দোয়া আর ডাক্তার পাশাপাশি চলে।', evidence: ['aap-language-delay', 'sylhet-autism'] },
           { text: 'আম্মা, রোজ ওকে একটা ছড়া শোনাবেন?', fits: true, cue: { view: 'elder', stage: { stretch: 0.4 } }, reply: 'দাদির মুখে হাসি। ছড়া আর গান কথা শিখতে সাহায্য করে।', evidence: ['nhs-learn-to-talk'] },
           { text: 'আচ্ছা, আর দুই বছর দেখি।', fits: false, cue: { view: 'pots', stage: { stretch: 0.95 } }, reply: 'আগে সাহায্য পেলে সত্যিকার তফাত হতে পারে। বসে থাকবেন না।', evidence: ['cdc-act-early', 'aap-language-delay'] },
@@ -130,16 +130,16 @@ export default {
         { text: 'একবারে এক ধাপ। আগে করে দেখান, তারপর সে করুক।', ev: ['rcn-small-steps'], cue: { view: 'seeds' } },
       ],
       interaction: {
-        type: 'touch', prompt: 'শাওনের সঙ্গে শিখুন। একে একে ছুঁয়ে দিন।',
+        type: 'touch', prompt: 'রতনের সঙ্গে শিখুন। একে একে ছুঁয়ে দিন।',
         note: 'ঘরে যা আছে, তা দিয়েই হয়।',
-        done: 'চারাটা একটু সোজা হলো। শাওনও।',
+        done: 'চারাটা একটু সোজা হলো। রতনও।',
         cue: { view: 'touch', stage: { stretch: 0, poses: { hero: 'toLeft', near: 'offerRight' } } },
         from: { stretch: 0.8 },
         spots: [
           { mark: 'seeds', name: 'তেঁতুলবিচি', reply: 'ছুঁয়ে ছুঁয়ে সারি। এক, দুই, তিন।', evidence: ['rcn-small-steps'], cue: { view: 'seeds' } },
           { mark: 'clay', name: 'মাটির দলা', reply: 'আগে গোল। তারপর ঠোঁট। এক ধাপ করে একটা পাখি।', evidence: ['rcn-small-steps'], cue: { view: 'clay' } },
           { mark: 'hen', name: 'উঠানের মুরগি', reply: '"কক" বললে মা বলেন, হ্যাঁ, মুরগি দানা খায়।', evidence: ['nhs-build-sentences'], cue: { view: 'touch' } },
-          { mark: 'plant', name: 'শাওনের চারা', reply: 'আজ তিন পর্যন্ত পেরেছ! ছোট ধাপেও বাহবা।', evidence: ['rcn-small-steps'], cue: { view: 'his' } },
+          { mark: 'plant', name: 'রতনের চারা', reply: 'আজ তিন পর্যন্ত পেরেছ! ছোট ধাপেও বাহবা।', evidence: ['rcn-small-steps'], cue: { view: 'his' } },
         ],
       },
     },
@@ -161,7 +161,7 @@ export default {
       segments: [
         { text: 'ক্লাসে কেউ হেসেছে, "এত বড় ছেলে, তিনের পরে আটকায়!"', ev: [] },
         { text: 'আমি আর স্কুলে যাব না।', ev: ['rcpsych-slow-learning'], ...inner, cue: { view: 'face', stage: { thoughts: ['যাব না'] } } },
-        { text: 'শাওন, আগে বইটা খোলো। শুধু এটুকু।', ev: ['rcn-small-steps'], ...teacher, cue: { view: 'by', physiology: calm, stage: { stretch: 0.1, thoughts: [] } } },
+        { text: 'রতন, আগে বইটা খোলো। শুধু এটুকু।', ev: ['rcn-small-steps'], ...teacher, cue: { view: 'by', physiology: calm, stage: { stretch: 0.1, thoughts: [] } } },
         { text: 'আমার কাছে বিচি আছে। চল, একসঙ্গে গুনি।', ev: [], ...friend, cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight' } } } },
         { text: 'মারলে শেখা হয় না। দেশে স্কুলে মারা আইনে নিষেধ।', ev: ['endcp-bd', 'arnsten-2009'], cue: { view: 'field' } },
         { text: 'অনেকে বড় হয়ে কাজ করেন, সংসার করেন। কারও সাহায্য বেশি লাগে।', ev: ['nhs-learning-disability'], cue: { view: 'wide' } },
@@ -174,7 +174,7 @@ export default {
       state: start('matirghor', 'wall', { away: without('hero', 'near', 'sister'), stretch: 0.2, glow: ['rubbed'], poses: { hero: 'toLeft', near: 'toRight' } }),
       segments: [
         { text: 'মা পাশের বাড়ির দাগটা মুছে দিলেন।', ev: ['rcpsych-slow-learning'] },
-        { text: 'এখন শুধু শাওনের দাগ। গত বছর এখানে, আজ এখানে।', ev: [], cue: { view: 'wall', stage: { glow: ['own'] } } },
+        { text: 'এখন শুধু রতনের দাগ। গত বছর এখানে, আজ এখানে।', ev: [], cue: { view: 'wall', stage: { glow: ['own'] } } },
         { text: 'একই উচ্চতা হবে, এ কথা কেউ দেয় না। কিন্তু ও বাড়ছে।', ev: ['rcpsych-slow-learning'], cue: { view: 'pots', stage: { stretch: 0.05, glow: ['own', 'flower'] } } },
         { text: 'চারাটা অন্য জাতের। ফুলটা ওর নিজের।', ev: [], cue: { view: 'his' } },
         { text: 'এক, দুই, তিন!', ev: [], ...child, cue: { view: 'face', stage: { poses: { hero: 'tellLeft' } } } },
@@ -182,14 +182,14 @@ export default {
       ],
     },
   ],
-  casting: { chamber: { hero: 'shaon', near: 'jamila' }, tiffin: { hero: 'shaon', near: 'tuni', by: 'tithi' } },
+  casting: { chamber: { hero: 'roton', near: 'jamila' }, tiffin: { hero: 'roton', near: 'tuni', by: 'tithi' } },
   keyTerms: [
     { term: 'শেখার গতি ধীর', en: 'Learning disability', meaning: 'নতুন জিনিস বুঝতে ও শিখতে সমবয়সীদের চেয়ে বেশি সময় লাগে। মানসিক রোগ নয়। আছে কি না, পরীক্ষা করে বলতে হয়।', evidence: ['nhs-learning-disability', 'rcpsych-slow-learning'] },
     { term: 'স্পিচ থেরাপি', en: 'Speech and language therapy', meaning: 'কথা বোঝা ও বলা শেখার চিকিৎসা। প্রশিক্ষণ পাওয়া একজন মানুষ শিশু ও মা-বাবার সঙ্গে কাজ করেন।', evidence: ['aap-language-delay', 'nhs-learn-to-talk'] },
   ],
   checks: [
     { id: 'q1', question: 'তিন বছরের শিশু শুধু এক-দুই শব্দ বলে। আগে কী?', options: ['আরও দুই বছর দেখা', 'কানের পরীক্ষা ও ডাক্তার', 'বেশি করে বকা'], answer: 1, explain: 'কানে কম শুনলেও কথা দেরিতে আসে। আগে সাহায্য পেলে তফাত হতে পারে।', scene: 'lt-small', evidence: ['aap-language-delay', 'evelina-speech', 'cdc-act-early'] },
-    { id: 'q2', question: 'শাওনকে শেখাতে কোনটা কাজে লাগে?', options: ['পাশের বাড়ির ছেলের সঙ্গে তুলনা', 'একসঙ্গে পাঁচটা কাজ দেওয়া', 'এক ধাপ করে, হাতে ধরে'], answer: 2, explain: 'ছোট ধাপ, করে দেখানো, বারবার করা, আর ছোট ধাপেও বাহবা।', scene: 'lt-hands', evidence: ['rcn-small-steps'] },
+    { id: 'q2', question: 'রতনকে শেখাতে কোনটা কাজে লাগে?', options: ['পাশের বাড়ির ছেলের সঙ্গে তুলনা', 'একসঙ্গে পাঁচটা কাজ দেওয়া', 'এক ধাপ করে, হাতে ধরে'], answer: 2, explain: 'ছোট ধাপ, করে দেখানো, বারবার করা, আর ছোট ধাপেও বাহবা।', scene: 'lt-hands', evidence: ['rcn-small-steps'] },
   ],
   summary: [
     { text: 'দেরি মানে অলস নয়, মায়ের দোষও নয়।', still: 'lt-marks-3' },
@@ -199,7 +199,7 @@ export default {
   ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
-    'শাওনের কী আছে, গল্প তা বলে না। দর্শকের শিশু নিয়েও কিছু ধরে নেয় না।',
+    'রতনের কী আছে, গল্প তা বলে না। দর্শকের শিশু নিয়েও কিছু ধরে নেয় না।',
     'সে সবার সমান হয়ে গেল, এমন কথা নেই। চারাটা ছোটই থাকে।',
     'বয়সের সীমাগুলো যুক্তরাজ্য ও যুক্তরাষ্ট্রের পাতা থেকে নেওয়া। শিশু বিশেষজ্ঞ ও স্পিচ থেরাপিস্টের দেখা বাকি।',
     'শিশু বিকাশ কেন্দ্র কমছে বলে খবর আছে। তাই "আছে কি না জিজ্ঞেস করুন" বলা হয়েছে।',
@@ -207,5 +207,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শাওনের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রতনের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
 };
