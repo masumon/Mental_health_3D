@@ -186,7 +186,7 @@
    "lens": "inside",
    "setting": "urban",
    "state": {
-    "view": "ropes",
+    "view": "pull",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -246,7 +246,7 @@
       "boss"
      ],
      "glow": [
-      "rope"
+      "pull"
      ],
      "poses": {
       "hero": "storm",
@@ -257,9 +257,9 @@
    "segments": [
     {
      "id": "cb-inside-1",
-     "text": "একটা দড়ি টানে। দিনরাত।",
+     "text": "অন্ধকারে একটা ঠান্ডা আলো ডাকে। দিনরাত।",
      "start": 0,
-     "end": 3.2,
+     "end": 4.6,
      "evidence": [
       "nida-brain"
      ],
@@ -271,8 +271,8 @@
     {
      "id": "cb-inside-2",
      "text": "আমি ছাড়তে চাই। পারি না।",
-     "start": 3.2,
-     "end": 6.5,
+     "start": 4.6,
+     "end": 7.9,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -293,8 +293,8 @@
     {
      "id": "cb-inside-3",
      "text": "কেউ শুরু করে কৌতূহলে, কেউ বন্ধুর চাপে, কেউ কষ্ট ভুলতে।",
-     "start": 6.5,
-     "end": 12.5,
+     "start": 7.9,
+     "end": 13.9,
      "evidence": [
       "nida-misuse"
      ],
@@ -309,28 +309,28 @@
     {
      "id": "cb-inside-4",
      "text": "শুরুটা নিজের ইচ্ছায় হতে পারে। আটকে পড়াটা ইচ্ছায় নয়।",
-     "start": 12.5,
-     "end": 18.6,
+     "start": 13.9,
+     "end": 20,
      "evidence": [
       "nida-misuse"
      ],
      "cue": {
-      "view": "ropes"
+      "view": "pull"
      },
      "audio": null
     },
     {
      "id": "cb-inside-5",
-     "text": "আরেক হাতে আরেকটা সুতো। মা ধরে আছেন।",
-     "start": 18.6,
-     "end": 22.9,
+     "text": "আরেক পাশে আরেকটা আলো, উষ্ণ। মা হাত ধরে আছেন।",
+     "start": 20,
+     "end": 25.1,
      "evidence": [],
      "cue": {
       "view": "hands",
       "ease": 5,
       "stage": {
        "glow": [
-        "rope",
+        "pull",
         "hold"
        ],
        "poses": {
@@ -344,8 +344,8 @@
     {
      "id": "cb-inside-6",
      "text": "একটা সরকারি জরিপের খবর, দেশে প্রায় ৮৩ লাখ মানুষ এতে জড়িয়ে। আপনি একা নন।",
-     "start": 22.9,
-     "end": 30.7,
+     "start": 25.1,
+     "end": 32.9,
      "evidence": [
       "prothomalo-dnc-2025"
      ],
@@ -361,8 +361,8 @@
      "audio": null
     }
    ],
-   "note": "দড়ি আর সুতো দুটোই উপমা।",
-   "duration": 30.7
+   "note": "ঠান্ডা আলো আর উষ্ণ আলো, দুটোই উপমা।",
+   "duration": 32.9
   },
   {
    "id": "cb-body",
@@ -431,7 +431,7 @@
       "boss"
      ],
      "glow": [
-      "rope"
+      "pull"
      ],
      "poses": {
       "hero": "cramp",
@@ -649,12 +649,12 @@
      {
       "text": "ছাড়তে চাই, বারবার আটকে যাই",
       "cue": {
-       "view": "ropes",
+       "view": "pull",
        "stage": {
         "mood": 0.85,
         "stretch": 0.55,
         "glow": [
-         "rope",
+         "pull",
          "hold"
         ],
         "poses": {
@@ -738,7 +738,7 @@
    "lens": "inside",
    "setting": "urban",
    "state": {
-    "view": "ropes",
+    "view": "pull",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -798,7 +798,7 @@
       "boss"
      ],
      "glow": [
-      "rope"
+      "pull"
      ],
      "poses": {
       "hero": "storm",
@@ -973,7 +973,7 @@
        "mood": 0.55,
        "stretch": 0.2,
        "glow": [
-        "slack",
+        "eased",
         "hold"
        ],
        "poses": {
@@ -987,14 +987,14 @@
     },
     {
      "id": "cb-brain-6",
-     "text": "চিকিৎসা আর সময়ে নতুন অভ্যাস তৈরি হয়। দড়ি ঢিলে হতে থাকে।",
+     "text": "চিকিৎসা আর সময়ে নতুন অভ্যাস তৈরি হয়। ডাকটা ফিকে হতে থাকে।",
      "start": 26.2,
-     "end": 32.6,
+     "end": 32.7,
      "evidence": [
       "nida-treatment"
      ],
      "cue": {
-      "view": "ropes",
+      "view": "pull",
       "ease": 6,
       "physiology": {
        "heartRate": 72,
@@ -1009,8 +1009,8 @@
      "audio": null
     }
    ],
-   "note": "পথ আর দড়ি উপমা। কার কতটা বদলায়, তা এক রকম নয়।",
-   "duration": 32.6
+   "note": "পথ আর আলো উপমা। কার কতটা বদলায়, তা এক রকম নয়।",
+   "duration": 32.7
   },
   {
    "id": "cb-mother",
@@ -1166,7 +1166,7 @@
         "mood": 0.85,
         "stretch": 0.55,
         "glow": [
-         "rope"
+         "pull"
         ],
         "poses": {
          "hero": "storm",
@@ -1215,12 +1215,12 @@
       "text": "এই নে টাকা। শুধু আর চেঁচাস না।",
       "fits": false,
       "cue": {
-       "view": "ropes",
+       "view": "pull",
        "stage": {
         "mood": 0.85,
         "stretch": 0.55,
         "glow": [
-         "rope"
+         "pull"
         ],
         "poses": {
          "hero": "flee",
@@ -1497,7 +1497,7 @@
       "boss"
      ],
      "glow": [
-      "slack",
+      "eased",
       "hold"
      ],
      "poses": {
@@ -1715,7 +1715,7 @@
       "boss"
      ],
      "glow": [
-      "rope",
+      "pull",
       "hold"
      ],
      "poses": {
@@ -2042,7 +2042,7 @@
       "boss"
      ],
      "glow": [
-      "slack",
+      "eased",
       "hold"
      ],
      "poses": {
@@ -2308,5 +2308,5 @@
    "note": "শফিকের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 269.9
+ "duration": 272.2
 }

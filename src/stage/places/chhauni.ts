@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Kit, board, mix, placeMaterial, seeded, tree, type P3 } from '../kit';
 import { city as town } from './city';
+import { softDot } from './ghor';
 import { sky } from './outside';
 import type { PlaceMaker } from './types';
 
@@ -24,28 +25,19 @@ function outline(high: boolean, h: number, saree: boolean) {
   return k.merge();
 }
 
-/** A rope lying along +x from the origin, two strands laid round each other; `hang` lets it sink in the middle. */
-function rope(high: boolean, from: P3, to: P3, r: number, a: string, b: string) {
-  const A = new THREE.Vector3(...from), B = new THREE.Vector3(...to), L = A.distanceTo(B), k = new Kit(high), turns = L * 9;
-  for (const [q, c] of [[0, a], [Math.PI, b]] as const) k.pipe(Array.from({ length: Math.ceil(turns * 5) + 1 }, (_, i, l = Math.ceil(turns * 5)) => { const s = i / l, w = q + s * turns * Math.PI * 2; return [s * L, Math.cos(w) * r * 0.62, Math.sin(w) * r * 0.62] as P3; }), r * 0.72, c, Math.ceil(turns * 7));
-  const g = k.merge(), at = g.attributes.position as THREE.BufferAttribute, base = Float32Array.from(at.array), mid = B.clone().sub(A).normalize();
-  // World "down" as the rope itself sees it, so that it hangs straight down however it is turned.
-  const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), mid), down = new THREE.Vector3(0, -1, 0).applyQuaternion(turn.clone().invert());
-  let last = -1;
-  return {
-    g, at: A, turn,
-    hang(sag: number) {
-      if (Math.abs(sag - last) < 0.0004) return;
-      last = sag;
-      for (let i = 0; i < at.count; i++) { const x = base[i * 3]!, q = x / L, s = 4 * sag * q * (1 - q); at.setXYZ(i, x + down.x * s, base[i * 3 + 1]! + down.y * s, base[i * 3 + 2]! + down.z * s); }
-      at.needsUpdate = true;
-    },
-  };
+/** A soft ring of light, thin at its edge, for what closes in on the thing that calls him. */
+function ringDot() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d')!, q = g.createRadialGradient(64, 64, 34, 64, 64, 62);
+  q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(0.62, 'rgba(255,255,255,.75)'); q.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = q; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
 }
 
 /**
  * A passenger shed by a bus stand, and across the road the gate of a government hospital. The people around
- * him turn into outlines one after another; a dark rope pulls at one hand and his mother holds the other;
+ * him turn into outlines one after another; a cold light at the dark end of the bench draws him to it, and a warm
+ * one lies where his mother holds his hand;
  * and the white bars of the crossing become five steps to the gate. Nothing that he took is ever here.
  */
 export const chhauni: PlaceMaker = ({ high, u }) => {
@@ -114,10 +106,18 @@ export const chhauni: PlaceMaker = ({ high, u }) => {
     return { id, mesh, mat, now: 0 };
   });
 
-  // The rope that pulls, going off into a dark patch; and a strand the colour of his mother's saree.
-  const pull = rope(high, [-0.13, 0.63, 0.25], [-2.7, 0.42, 1.0], 0.016, '#3a3f48', '#565b66'), held = rope(high, [0.13, 0.64, 0.25], [0.52, 0.66, 0.25], 0.011, '#c0687a', '#e2b178');
-  const [dark, warm] = [pull, held].map((x) => { const mesh = new THREE.Mesh(x.g, placeMaterial(u, { transparent: true, opacity: 0, grain: 0.02 })); mesh.position.copy(x.at); mesh.quaternion.copy(x.turn); mesh.frustumCulled = false; mesh.visible = false; group.add(mesh); return mesh; }) as [THREE.Mesh, THREE.Mesh];
-  const murk = [0, 1, 2].map((i) => { const x = new THREE.Mesh(new THREE.SphereGeometry(0.42 + i * 0.16, 24, 16), new THREE.MeshBasicMaterial({ color: '#1c232c', transparent: true, opacity: 0, depthWrite: false })); x.position.set(-2.95 - i * 0.05, 0.5, 1.05); x.visible = false; group.add(x); return x; });
+  // What pulls: a cold, pretty light at the dark end of the bench. Rings close in on it, and specks of his own warmth drift
+  // away to it. Nothing is tied to him and nothing goes round him. Where his mother holds his hand there is a warm light.
+  const LURE: P3 = [-0.98, 0.98, 0.7], HOLD: P3 = [0.3, 0.68, 0.3], FLECKS = high ? 34 : 18, RINGS = 4;
+  const soft = softDot(), ring = ringDot();
+  const light = (map: THREE.Texture, color: string, at: P3, size: number) => { const x = new THREE.Sprite(new THREE.SpriteMaterial({ map, color, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); x.position.set(...at); x.scale.setScalar(size); x.visible = false; group.add(x); return x; };
+  const lure = light(soft, '#86aefc', LURE, 1.1), core = light(soft, '#e4edff', LURE, 0.3), warm = light(soft, '#ffb27c', HOLD, 0.72);
+  const rings = Array.from({ length: RINGS }, () => light(ring, '#a9c4ff', LURE, 0.6));
+  const start = Array.from({ length: FLECKS }, () => [-0.06 + (r() - 0.5) * 0.24, 0.72 + r() * 0.34, 0.24 + r() * 0.08, r()] as const);
+  const specks = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(FLECKS * 3), 3)), new THREE.PointsMaterial({ map: soft, color: '#cfe0ff', size: 0.045, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  specks.frustumCulled = false; specks.visible = false; group.add(specks);
+  const drift = specks.geometry.attributes.position as THREE.BufferAttribute;
+  const murk = [0, 1, 2].map((i) => { const x = new THREE.Mesh(new THREE.SphereGeometry(0.4 + i * 0.16, 24, 16), new THREE.MeshBasicMaterial({ color: '#1c232c', transparent: true, opacity: 0, depthWrite: false })); x.position.set(LURE[0] - 0.5 - i * 0.05, 0.8, LURE[2] - 0.35); x.visible = false; group.add(x); return x; });
 
   // What each step stands for, waiting under the bar and coming up when it is touched.
   const lay = (g: Kit) => { const x = new THREE.Mesh(g.merge(), placeMaterial(u, { grain: 0.03, side: THREE.DoubleSide })); x.castShadow = true; x.visible = false; group.add(x); return x; };
@@ -151,7 +151,7 @@ export const chhauni: PlaceMaker = ({ high, u }) => {
       pair: { target: [0.33, 0.95, 0.05], dir: [0.1, 0.07, 1], radius: 0.64, fov: 44 },
       near: { target: [0.64, 1.1, 0.05], dir: [-0.46, 0.02, 1], radius: 0.28, fov: 36 },
       hands: { target: [0.1, 0.68, 0.24], dir: [0.12, 0.42, 1], radius: 0.4, fov: 38 },
-      ropes: { target: [-0.36, 0.82, 0.25], dir: [0.3, 0.14, 1], radius: 0.95, fov: 48, tall: [-0.14, 0.85, 0.2] },
+      pull: { target: [-0.36, 0.82, 0.25], dir: [0.3, 0.14, 1], radius: 0.95, fov: 48, tall: [-0.14, 0.85, 0.2] },
       road: { target: [0.1, 1.5, -6], dir: [0.18, 0.14, 1], radius: 2.6, fov: 54 },
       path: { target: [0.04, 0.1, -4.2], dir: [0.02, 0.72, 1], radius: 1.75, fov: 48 },
       gate: { target: [0, 1.75, GATE], dir: [0.2, 0.02, 1], radius: 2.1, fov: 48 },
@@ -166,15 +166,21 @@ export const chhauni: PlaceMaker = ({ high, u }) => {
       const air = (dome.material as THREE.ShaderMaterial).uniforms;
       air.uT!.value = t; air.uCloud!.value = 0.75 + 0.25 * Math.max(stretch, s.mood * 0.6);
       for (const x of shades) { x.now = go(x.now, s.away.includes(x.id) && s.mood > 0.3 ? 1 : 0, 1.3); x.mesh.visible = x.now > 0.01 && out > 0.02; x.mat.opacity = 0.62 * x.now * out; }
-      // The dark rope goes tight and slack like a tide; the other one never lets go.
-      tug = go(tug, on('rope') ? 1 : on('slack') ? 0.45 : 0, 1.5); hold = go(hold, on('hold') ? 1 : 0, 1.5);
-      const tide = moving ? 0.5 + 0.5 * Math.sin(t * 0.9) : 0.8;
-      pull.hang((on('slack') ? 0.34 : 0.03 + 0.13 * (1 - tide)) + 0.004 * tide * Math.sin(t * 23)); held.hang(0.035 + 0.012 * Math.sin(t * 0.8));
-      dark.visible = tug > 0.01 && out > 0.02; (dark.material as THREE.Material).opacity = tug * out;
-      warm.visible = hold > 0.01 && out > 0.02; (warm.material as THREE.Material).opacity = hold * out;
-      murk.forEach((x, i) => { x.visible = dark.visible; glowOf(x).opacity = 0.2 * tug * out; x.scale.setScalar(1 + 0.05 * Math.sin(t * 0.8 + i)); });
+      // The cold light swells and sinks like a tide; the warm one stays.
+      tug = go(tug, on('pull') ? 1 : on('eased') ? 0.38 : 0, 1.5); hold = go(hold, on('hold') ? 1 : 0, 1.5);
+      const tide = moving && !still ? 0.5 + 0.5 * Math.sin(t * 0.9) : 0.7, clock = still ? 2.1 : t, shown = tug > 0.01 && out > 0.02;
+      for (const x of [lure, core, specks, ...rings, ...murk]) x.visible = shown;
+      warm.visible = hold > 0.01 && out > 0.02; warm.material.opacity = 0.5 * hold * out * (0.94 + 0.06 * Math.sin(clock * 0.8));
+      if (shown) {
+        lure.material.opacity = tug * out * (0.42 + 0.22 * tide); lure.scale.setScalar(1 + 0.22 * tide); core.material.opacity = tug * out * (0.6 + 0.3 * tide);
+        // Each ring is wide and faint at first, then small and bright: the world closing in on one thing.
+        rings.forEach((x, i) => { const p = (clock * 0.16 + i / RINGS) % 1; x.scale.setScalar(0.16 + 0.62 * (1 - p) ** 1.4); x.material.opacity = tug * out * 0.5 * Math.sin(Math.PI * p) * (0.5 + 0.5 * p); });
+        start.forEach(([x, y, z, q], i) => { const p = (clock * (0.09 + 0.05 * q) + q) % 1, e = p * p; drift.setXYZ(i, x + (LURE[0] - x) * e, y + (LURE[1] - y) * e + 0.05 * Math.sin(p * 9 + i) * (1 - p), z + (LURE[2] - z) * e); });
+        drift.needsUpdate = true; specks.material.opacity = tug * out * 0.7;
+        murk.forEach((x, i) => { glowOf(x).opacity = 0.16 * tug * out; x.scale.setScalar(1 + 0.05 * Math.sin(clock * 0.8 + i)); });
+      }
       // What has been touched stays lit while the task is open, and 'path' shows the whole way at once.
-      if (s.touch.length) busy = true; else if (on('rope') || s.mood > 0.5) busy = false;
+      if (s.touch.length) busy = true; else if (on('pull') || s.mood > 0.5) busy = false;
       const way = on('path') || s.touch.length > 0 || busy;
       lid.visible = !(on('path') || s.touch.length > 0);
       STEP_IDS.forEach((id, i) => {

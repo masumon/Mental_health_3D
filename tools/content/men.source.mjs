@@ -105,9 +105,9 @@ export default {
     },
     {
       id: 'mn-friend', title: 'কেমন আছিস? সত্যি বল', beat: 'companion', lens: 'outside', setting: 'any',
-      state: start('ghat', 'pair', { stretch: 1, mood: 0.25, poses: { hero: 'tired', near: 'toRight' } }, { physiology: heavy }),
+      state: start('bottola', 'pair', { stretch: 1, mood: 0.25, poses: { hero: 'tired', near: 'toRight' } }, { physiology: heavy }),
       segments: [
-        { text: 'সেলিম পাশে এসে বসলেন। কিছুক্ষণ কিছু বললেন না।', ev: ['rcpsych-depression'], cue: { ease: 4 } },
+        { text: 'বটতলা। সেলিম পাশে এসে বসলেন। কিছুক্ষণ কিছু বললেন না।', ev: ['rcpsych-depression'], cue: { ease: 4 } },
         { text: 'কেমন আছিস, এটা ভদ্রতার জন্য জিজ্ঞেস করছি না। বল।', ev: ['nhs-helping-others'], ...friend, cue: { view: 'near' } },
         { text: 'ভালো নেই রে।', ev: [], ...me, cue: { view: 'face', stage: { poses: { hero: 'toLeft' } } } },
         { text: 'তিনটা শব্দ। বস্তাটা মাটিতে নামল।', ev: [], cue: { view: 'wide', physiology: calm, ease: 8, stage: { stretch: 0.2, mood: 0.05, glow: ['sack'] } } },
@@ -125,7 +125,7 @@ export default {
     },
     {
       id: 'mn-steps', title: 'বস্তাটা খুলি', beat: 'steps', lens: 'inside', setting: 'any',
-      state: start('ghat', 'touch', { stretch: 0.1, poses: { hero: 'sit', near: 'toRight' } }, { physiology: calm }),
+      state: start('bottola', 'touch', { stretch: 0.1, poses: { hero: 'sit', near: 'toRight' } }, { physiology: calm }),
       segments: [
         { text: 'বস্তা খুললে দেখা যায়, ভেতরে আলাদা আলাদা জিনিস।', ev: [], cue: { ease: 4 } },
         { text: 'দেনাগুলো কাগজে লিখুন। কার কাছে কত, কবে।', ev: ['nhs-money'], cue: { view: 'cloth', stage: { glow: ['khata'] } } },
@@ -143,7 +143,7 @@ export default {
           { mark: 'near', name: 'বন্ধু', reply: 'একজনকে সত্যিটা বলা হলো।', evidence: ['nhs-helping-others', 'nhs-money'], cue: { view: 'touch' } },
           { mark: 'khata', name: 'খাতা', reply: 'দেনা এখন কাগজে, শুধু মাথায় নয়।', evidence: ['nhs-money'], cue: { view: 'touch' } },
           { mark: 'sandals', name: 'স্যান্ডেল', reply: 'সকালে একটু হাঁটা, রাতে সময়ে ঘুম।', evidence: ['nhs-money', 'nhs-low-mood'], cue: { view: 'touch' } },
-          { mark: 'cups', name: 'দুই কাপ চা', reply: 'প্রতি শুক্রবার একই ঘাট, একই বন্ধু।', evidence: ['nhs-low-mood'], cue: { view: 'touch' } },
+          { mark: 'cups', name: 'দুই কাপ চা', reply: 'প্রতি শুক্রবার একই বটতলা, একই বন্ধু।', evidence: ['nhs-low-mood'], cue: { view: 'touch' } },
         ],
       },
     },

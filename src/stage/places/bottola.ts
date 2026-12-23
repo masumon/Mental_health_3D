@@ -1,69 +1,53 @@
 import * as THREE from 'three';
-import { Kit, PLACE_TONE, blob, crown, mix, palm, placeMaterial, seeded, smooth, type P3, type PlaceUniforms } from '../kit';
+import { Kit, blob, crown, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3 } from '../kit';
 import { softDot } from './ghor';
-import { sky } from './outside';
+import { fields, sky } from './outside';
 import type { PlaceMaker } from './types';
 
-/** The landing: a slab of old cement, with steps down to the river behind the person who stands there. */
-const BACK = -1.35, FRONT = 2.1, WIDE = 3.1, WATER = -1.05, STEP = 0.17, SEAT = 0.4;
+/** The seat under the old banyan: a slab of cement, with two steps down to the village road behind the person who stands there. */
+const BACK = -1.35, FRONT = 2.1, WIDE = 3.1, STEP = 0.17, YARD = -0.36, SEAT = 0.4;
+/** The tea stall across the road, open and lit. */
+const STALL: P3 = [-2.7, YARD, -6.4];
 /** Where the sack rides on a standing man, on a sitting man, and where it lies when it has been put down. */
 const RIDE: P3 = [0, 1.2, -0.25], SIT: P3 = [0, 0.86, -0.27], DOWN: P3 = [-0.72, 0.2, 0.62];
 /** What was in it, once it is laid out on the cloth. */
 const BOOK: P3 = [-0.2, 0.035, 0.86], SHOES: P3 = [0.14, 0.03, 0.98], CUPS: P3 = [0.5, 0.03, 0.84];
 const JUTE = '#a98a58';
 
-/** The river at dusk: slow ripples, and a road of light under the sun. */
-function river(u: PlaceUniforms, near: string, far: string, glow: string) {
-  const g = new THREE.PlaneGeometry(150, 70, 1, 1).rotateX(-Math.PI / 2);
-  const m = new THREE.ShaderMaterial({
-    uniforms: { ...u, uT: { value: 0 }, uNear: { value: new THREE.Color(near) }, uFar: { value: new THREE.Color(far) }, uGlow: { value: new THREE.Color(glow) } },
-    vertexShader: 'varying vec3 vP; varying float vD; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vec4 e = viewMatrix * w; vD = -e.z; gl_Position = projectionMatrix * e; }',
-    fragmentShader: `uniform vec3 uNear, uFar, uGlow, uGrey; uniform float uT, uDim, uMood, uPale; varying vec3 vP; varying float vD;
-      float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
-      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-      void main(){
-        vec2 p = vP.xz * vec2(.55, 2.1);
-        float calm = smoothstep(46., 6., vD), w = n(p + vec2(uT * .12, uT * .2)) * .6 + n(p * 2.7 - vec2(uT * .16, 0.)) * .4;
-        vec3 c = mix(uNear, uFar, smoothstep(4., 34., vD));
-        c *= 1. + calm * .34 * (w - .5);
-        float road = smoothstep(5.5, 0., abs(vP.x + 5. + vP.z * .16)) * smoothstep(.5, .72, w + .12 * smoothstep(10., 40., vD));
-        c += uGlow * road * .55;
-        gl_FragColor = vec4(c, 1.);
-        ${PLACE_TONE}
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  });
-  const mesh = new THREE.Mesh(g, m);
-  mesh.position.set(0, WATER, BACK - 34); mesh.frustumCulled = false;
-  return mesh;
+/** A tea stall by the road: four bamboo posts, a tin roof, a counter with a kettle and jars, a bench in front. */
+function stall(k: Kit, m: Kit, at: P3, turn: number) {
+  const b = new Kit(k.high), t = new Kit(k.high).of('metal');
+  for (const x of [-1.15, 1.15]) for (const z of [-0.7, 0.75]) b.of('straw').rod([x, 0, z], [x, z > 0 ? 2.02 : 2.3, z], 0.04, '#96804c');
+  b.of('straw').box([2.3, 1.5, 0.04], (p) => mix('#a58b56', '#7d673c', 0.5 + 0.5 * Math.sin(p.x * 46) * Math.sin(p.y * 46)), { at: [0, 0.8, -0.7] });
+  b.of('wood').box([2.2, 0.74, 0.08], (p) => mix('#4f7a78', '#3b5f60', 0.5 + 0.5 * Math.sin(p.x * 17)), { at: [0, 0.37, 0.55] }).box([2.34, 0.05, 0.5], '#8a6a48', { at: [0, 0.76, 0.4] });
+  b.of('wood').box([1.5, 0.05, 0.26], '#7a5c3e', { at: [0.2, 0.42, 1.35] }); for (const x of [-0.45, 0.85]) b.of('wood').box([0.06, 0.4, 0.22], '#664a32', { at: [x, 0.2, 1.35] });
+  b.of('wood').box([2.1, 0.03, 0.2], '#7a5c3e', { at: [0, 1.36, -0.58] });
+  for (let i = 0; i < 6; i++) b.of('plain').turned([[0, 0], [0.07, 0], [0.075, 0.15], [0.05, 0.18], [0, 0.18]], ['#c98a4a', '#d9c27a', '#b4604a'][i % 3]!, { at: [-0.85 + i * 0.34, 1.38, -0.58] });
+  for (let i = 0; i < 3; i++) b.of('plain').turned([[0, 0], [0.028, 0], [0.036, 0.08], [0.034, 0.08], [0.026, 0.006]], '#dfe6de', { at: [0.42 + i * 0.12, 0.785, 0.42] });
+  t.turned([[0, 0], [0.13, 0], [0.15, 0.09], [0.08, 0.19], [0.03, 0.2], [0.03, 0.23], [0, 0.23]], '#aab0ac', { at: [-0.5, 0.79, 0.36] }).pipe([[-0.38, 0.86, 0.36], [-0.29, 0.92, 0.36], [-0.26, 0.98, 0.36]], 0.018, '#aab0ac', 8);
+  { const rows: P3[][] = []; for (let i = 0; i <= 1; i++) rows.push(Array.from({ length: 41 }, (_, j) => [(j / 40 - 0.5) * 2.9, 2.34 - i * 0.34 + (j % 2) * 0.03, -0.95 + i * 2.15] as P3)); t.sheet(rows, '#8d9896', { of: 'metal' }); }
+  k.add(b.merge(), null, { at, turn: [0, turn, 0] }); m.add(t.merge(), null, { at, turn: [0, turn, 0] });
 }
 
-/** A long, low country boat with a rounded mat cover. */
-function boat(k: Kit, at: P3, turn: number, size: number) {
-  const b = new Kit(true), rows: P3[][] = [];
-  for (let i = 0; i <= 18; i++) {
-    const t = i / 18 - 0.5, half = 0.52 * Math.cos(t * Math.PI * 0.94), lift = 0.95 * Math.pow(Math.abs(t) * 2, 2.6);
-    rows.push(Array.from({ length: 9 }, (_, j) => { const a = (j / 8 - 0.5) * Math.PI; return [t * 4.4, lift + 0.3 - 0.42 * Math.cos(a), half * Math.sin(a)] as P3; }));
-  }
-  b.of('wood').sheet(rows, '#3a2c26');
-  const mat: P3[][] = [];
-  for (let i = 0; i <= 8; i++) mat.push(Array.from({ length: 11 }, (_, j) => { const a = (j / 10) * Math.PI; return [-0.75 + (i / 8) * 1.5, 0.3 + 0.62 * Math.sin(a), 0.5 * Math.cos(a)] as P3; }));
-  b.of('straw').sheet(mat, '#77603f');
-  k.add(b.merge(), null, { at, turn: [0, turn, 0], scale: size });
+/** The banyan: a thick, ribbed trunk behind one shoulder, and a wide roof of leaves high above the seat. */
+function banyan(k: Kit, at: P3, r: () => number) {
+  const bark = (p: THREE.Vector3) => mix('#7a6a55', '#54483a', 0.5 + 0.5 * Math.sin(Math.atan2(p.z - at[2], p.x - at[0]) * 9 + p.y * 1.4));
+  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); k.of('wood').pipe([[at[0] + c * 0.62, at[1] - 0.1, at[2] + s * 0.62], [at[0] + c * 0.34, at[1] + 0.5, at[2] + s * 0.34], [at[0] + c * 0.27, at[1] + 1.8, at[2] + s * 0.27], [at[0] + c * 0.5, at[1] + 3.3, at[2] + s * 0.5]], 0.17, bark, 12); }
+  for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3, d = 1.5 + r() * 0.6; k.of('wood').pipe([[at[0], at[1] + 2.9, at[2]], [at[0] + Math.cos(a) * d * 0.5, at[1] + 3.7, at[2] + Math.sin(a) * d * 0.5], [at[0] + Math.cos(a) * d, at[1] + 4.2, at[2] + Math.sin(a) * d]], 0.12, bark, 9); }
+  for (let i = 0; i < 8; i++) { const a = i * 0.79, d = i ? 1.7 : 0; k.of('leaf').add(blob(0.95, 1), '#33452a', { at: [at[0] + Math.cos(a) * d, at[1] + 4.5 + (i % 3) * 0.3, at[2] + Math.sin(a) * d], scale: [1, 0.6, 1] }); crown(k, [at[0] + Math.cos(a) * d, at[1] + 4.55 + (i % 3) * 0.3, at[2] + Math.sin(a) * d], [1.35, 0.85, 1.35], k.high ? 70 : 28, 0.36, r, '#4f6a38'); }
 }
 
 /**
- * A river landing at dusk. What each man says no to goes into a sack that only he feels: it grows with
+ * A seat under a banyan at dusk, with a lit tea stall across the village road. What each man says no to goes into a sack that only he feels: it grows with
  * `stretch` while he stands alone. In the second look he sits beside someone, and as `stretch` falls
  * the sack comes off his back, lies on the ground, and what was in it is laid out on a cloth.
  */
 const make = (together: boolean): PlaceMaker => ({ high, u }) => {
   const group = new THREE.Group(), k = new Kit(high), m = new Kit(high).of('metal'), r = seeded(together ? 9 : 5);
-  // The slab and the steps, worn pale in the middle and green near the water.
-  const cement = (p: THREE.Vector3) => mix('#8d8578', '#aaa191', 0.5 + 0.5 * Math.sin(p.x * 3.1 + p.z * 1.7) * Math.sin(p.z * 4.3)).lerp(new THREE.Color('#5c6a4e'), 0.6 * smooth(-0.35, -1.05, p.y) + 0.2 * smooth(1.6, 3, Math.abs(p.x)));
+  // The slab and the steps, worn pale in the middle and dusty near the road.
+  const cement = (p: THREE.Vector3) => mix('#8d8578', '#aaa191', 0.5 + 0.5 * Math.sin(p.x * 3.1 + p.z * 1.7) * Math.sin(p.z * 4.3)).lerp(new THREE.Color('#8a7455'), 0.6 * smooth(-0.05, -0.34, p.y) + 0.2 * smooth(1.6, 3, Math.abs(p.x)));
   k.of('plaster').add(new THREE.PlaneGeometry(WIDE * 2, FRONT - BACK, 60, 34).rotateX(-Math.PI / 2), cement, { at: [0, 0, (FRONT + BACK) / 2] });
-  for (let i = 0; i < 7; i++) k.box([WIDE * 2, STEP, 0.34], cement, { at: [0, -STEP * (i + 0.5), BACK - 0.17 - i * 0.34] });
+  for (let i = 0; i < 2; i++) k.box([WIDE * 2, STEP, 0.34], cement, { at: [0, -STEP * (i + 0.5), BACK - 0.17 - i * 0.34] });
   for (let i = 0; i < 9; i++) { const x = -WIDE + 0.5 + r() * (WIDE * 2 - 1), z = BACK + 0.3 + r() * 2.8; k.rod([x, 0.002, z], [x + 0.3 * (r() - 0.5), 0.002, z + 0.34 * (r() - 0.5)], 0.004, '#6d6559'); }
   // Low walls on both sides of the steps, and earth with grass past them.
   for (const s of [-1, 1]) {
@@ -71,7 +55,7 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
     k.of('plaster').box([0.32, 0.05, FRONT - BACK + 0.06], '#b2a997', { at: [s * WIDE, 0.365, (FRONT + BACK) / 2] });
     k.of('mud').add(new THREE.PlaneGeometry(9, 9, 18, 18).rotateX(-Math.PI / 2), (p) => mix('#5d5a3c', '#7c7350', 0.5 + 0.5 * Math.sin(p.x * 2.2) * Math.cos(p.z * 2.6)), { at: [s * (WIDE + 4.5), -0.02, 1.6], turn: [6, 0, 0] });
   }
-  // A cement seat for two, a bamboo post with a bulb, a rope around it.
+  // A cement seat for two, a bamboo post with a bulb.
   if (together) {
     k.of('plaster').soft([1.86, 0.08, 0.46], 0.02, (p) => mix('#b7ad9b', '#cbc2b0', 0.5 + 0.5 * Math.sin(p.x * 6)), { at: [0.34, SEAT - 0.04, -0.06] });
     for (const x of [-0.42, 1.1]) k.box([0.2, SEAT - 0.08, 0.38], '#9d9484', { at: [x, (SEAT - 0.08) / 2, -0.06] });
@@ -79,15 +63,16 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
   const post: P3 = [1.92, 0, -0.95];
   k.of('straw').rod(post, [post[0] + 0.05, 2.75, post[2]], 0.042, '#8f7a45', 0.034);
   for (let i = 1; i < 8; i++) k.ring(0.043 - i * 0.001, 0.005, '#6f5d33', { at: [post[0] + 0.006 * i, i * 0.34, post[2]], turn: [90, 0, 0] });
-  for (let i = 0; i < 4; i++) k.ring(0.055, 0.011, '#c4ad78', { at: [post[0] + 0.006, 0.34 + i * 0.022, post[2]], turn: [90 + 5 * i, 0, 8] });
-  k.pipe([[post[0] + 0.05, 0.36, post[2]], [post[0] + 0.1, 0.02, post[2] - 0.3], [1.3, -0.6, BACK - 1.3], [0.7, WATER + 0.36, BACK - 2.7]], 0.011, '#b39c69', 22);
   m.turned([[0.02, 0.12], [0.03, 0.1], [0.13, 0], [0.125, -0.004], [0.02, 0.085]], '#4e5c58', { at: [post[0] - 0.12, 2.5, post[2] + 0.06] }).rod([post[0] + 0.04, 2.66, post[2]], [post[0] - 0.12, 2.62, post[2] + 0.06], 0.008, '#4e5c58');
-  // Boats: one tied at the steps, two far out. Trees of the other bank, a palm on this one.
-  boat(k, [0.2, WATER - 0.12, BACK - 3.3], 9, 0.95); boat(k, [-7.4, WATER - 0.1, -17], -14, 1.1); boat(k, [5.8, WATER - 0.1, -23], 6, 1.1);
-  for (let i = 0; i < (high ? 26 : 14); i++) { const n = high ? 26 : 14, x = -40 + (80 * i) / n; k.of('leaf').add(blob(1, 2), i % 3 ? '#3e4b46' : '#4a554b', { at: [x + r() * 2, WATER + 1.1 + r() * 0.6, -47 - r() * 4], scale: [2.4 + r() * 1.6, 1.2 + r() * 1.3, 1.2] }); }
-  k.of('mud').box([90, 0.9, 2], '#5b5243', { at: [0, WATER + 0.1, -46] });
-  palm(k, [-4.4, -0.1, -0.7], 5.4, r); crown(k, [4.8, 2.5, -1.2], [1.6, 1.3, 1.5], high ? 60 : 26, 0.5, r, '#4b5f3a');
-  k.of('wood').rod([4.8, -0.2, -1.2], [4.7, 2.3, -1.2], 0.17, '#57483a', 0.1);
+  // The village road, the stall on its far side, homes and trees past the fields.
+  k.of('earth').add(new THREE.PlaneGeometry(90, 2.5, 120, 6).rotateX(-Math.PI / 2), (p) => mix('#a88f69', '#8b7352', 0.5 + 0.5 * Math.sin(p.x * 0.9) * Math.sin(p.z * 5.2)).lerp(new THREE.Color('#c0a87f'), 0.4 * smooth(0.5, 0.1, Math.abs(Math.abs(p.z + 3.6) - 0.6))), { at: [0, YARD + 0.012, -3.6] });
+  k.of('earth').add(new THREE.PlaneGeometry(7, 3.6, 24, 12).rotateX(-Math.PI / 2), (p) => mix('#9c8260', '#83694a', 0.5 + 0.5 * Math.sin(p.x * 2.1 + p.z)), { at: [STALL[0], YARD + 0.008, STALL[2] + 0.2] });
+  for (let i = 0; i < (high ? 70 : 28); i++) grass(k, [-9 + r() * 18, YARD, r() < 0.5 ? BACK - 0.95 - r() * 0.25 : -5.0 - r() * 0.4], 0.08 + r() * 0.12, r);
+  k.of(null); stall(k, m, STALL, 12);
+  hut(k, [6.6, YARD, -13], -28, '#9da5a3', r); hut(k, [-11, YARD, -15], 30, '#a8685a', r);
+  banyan(k, [-2.35, -0.05, -0.95], r); k.of(null); palm(k, [4.9, YARD, -5.6], 5.6, r); tree(k, [4.8, -0.1, -1.6], 4.2, r);
+  for (const [x, z, h] of [[-6.6, -9.5, 4.4], [2.6, -12.5, 4.8], [9.5, -10, 4.6], [-15, -13, 5.2]] as const) tree(k, [x, YARD, z], h, r, 1);
+  for (let i = 0; i < (high ? 26 : 14); i++) { const n = high ? 26 : 14, x = -40 + (80 * i) / n; k.of('leaf').add(blob(1, 2), i % 3 ? '#4b5a48' : '#5a6650', { at: [x + r() * 2, YARD + 1.2 + r() * 0.6, -44 - r() * 4], scale: [2.4 + r() * 1.6, 1.2 + r() * 1.3, 1.2] }); }
   const land = new THREE.Mesh(k.merge(), placeMaterial(u, { grain: 0.07, side: THREE.DoubleSide })), metal = new THREE.Mesh(m.merge(), placeMaterial(u, { roughness: 0.4, metalness: 0.4, grain: 0 }));
   for (const x of [land, metal]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; group.add(x); }
 
@@ -121,9 +106,11 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
   group.add(out);
 
   const dot = softDot(), glow = (at: P3, size: number, color: string, opacity: number) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })); s.position.set(...at); s.scale.setScalar(size); group.add(s); return s; };
-  const lamp = glow([post[0] - 0.12, 2.46, post[2] + 0.08], 1.3, '#ffd28c', 0.5), sun = glow([-10.5, 2.6, -44], 13, '#ffb277', 0.55), far = [glow([-7.2, WATER + 0.7, -16.6], 0.8, '#ffc27a', 0.5), glow([5.9, WATER + 0.7, -22.6], 0.8, '#ffc27a', 0.45)];
-  const dome = sky(u, { top: '#4a5f8c', low: '#efb48a', glow: '#ffb277', sun: new THREE.Vector3(-0.24, 0.07, -1), cloud: 0.62 }), water = river(u, '#4c5f6d', '#c99c86', '#ffb27a');
-  group.add(dome, water);
+  const lamp = glow([post[0] - 0.12, 2.46, post[2] + 0.08], 1.3, '#ffd28c', 0.5), sun = glow([-10.5, 2.6, -44], 13, '#ffb277', 0.55);
+  // The bulb in the stall and its light on the counter, and one window far off.
+  const far = [glow([STALL[0] + 0.05, YARD + 1.8, STALL[2] + 0.35], 1.7, '#ffcf87', 0.7), glow([STALL[0] + 0.1, YARD + 1.0, STALL[2] + 0.75], 1.9, '#ffb765', 0.4), glow([6.2, YARD + 1.2, -11.6], 0.8, '#ffc27a', 0.45)];
+  const dome = sky(u, { top: '#4a5f8c', low: '#efb48a', glow: '#ffb277', sun: new THREE.Vector3(-0.24, 0.07, -1), cloud: 0.62 });
+  group.add(dome, fields(u, { from: -75, to: 75, y: YARD - 0.02, near: '#5f7038', far: '#8a8246', wet: '#b99a7c', haze: '#b79a92' }));
 
   let load = together ? 1 : 0, laid = 0;
   return {
@@ -136,7 +123,7 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
     shots: {
       wide: { target: together ? [0.3, 0.78, 0.2] : [0.1, 1.06, -0.1], tall: together ? [0.2, 0.74, 0.2] : [0, 1.06, -0.1], dir: together ? [-0.12, 0.17, 1] : [0.2, 0.08, 1], radius: together ? 1.12 : 1.2, fov: 50 },
       face: { target: together ? [0.02, 1.13, 0.06] : [0, 1.42, 0.05], dir: [0.4, 0.02, 1], radius: 0.27, fov: 34 },
-      river: { target: [0.3, together ? 1.0 : 1.1, -1.5], dir: [0.06, 0.05, 1], radius: together ? 1.9 : 2.3, fov: 56 },
+      road: { target: [-0.3, together ? 0.95 : 1.05, -1.5], dir: [0.06, 0.05, 1], radius: together ? 1.9 : 2.3, fov: 56 },
       pair: { target: [0.35, 0.94, 0.05], dir: [-0.14, 0.06, 1], radius: 0.6, fov: 42 },
       near: { target: [0.68, 1.13, 0.06], dir: [-0.44, 0.02, 1], radius: 0.28, fov: 36 },
       ground: { target: [-0.1, 0.16, 0.84], dir: [0.06, 0.75, 1], radius: 0.6, fov: 44 },
@@ -149,11 +136,11 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
       behind: { target: [0, 1.05, -0.2], dir: [0.7, 0.2, -0.75], radius: 0.95, fov: 46 },
     },
     marks: together
-      ? { sack: [DOWN[0], DOWN[1] + 0.12, DOWN[2]], khata: [BOOK[0], BOOK[1] + 0.03, BOOK[2]], sandals: [SHOES[0], SHOES[1] + 0.04, SHOES[2]], cups: [CUPS[0], CUPS[1] + 0.07, CUPS[2]], near: [0.7, 1.0, 0.12], lap: [0, 0.62, 0.28], river: [-0.8, 0.6, BACK - 1.5] }
-      : { sack: [0.12, 1.3, -0.2], 'hot-jaw': [0.04, 1.385, 0.1], 'hot-chest': [0, 1.2, 0.12], 'hot-shoulder': [0.15, 1.4, 0.0], river: [-0.8, 0.8, BACK - 1.5] },
+      ? { sack: [DOWN[0], DOWN[1] + 0.12, DOWN[2]], khata: [BOOK[0], BOOK[1] + 0.03, BOOK[2]], sandals: [SHOES[0], SHOES[1] + 0.04, SHOES[2]], cups: [CUPS[0], CUPS[1] + 0.07, CUPS[2]], near: [0.7, 1.0, 0.12], lap: [0, 0.62, 0.28], stall: [STALL[0], YARD + 1.2, STALL[2] + 0.6] }
+      : { sack: [0.12, 1.3, -0.2], 'hot-jaw': [0.04, 1.385, 0.1], 'hot-chest': [0, 1.2, 0.12], 'hot-shoulder': [0.15, 1.4, 0.0], stall: [STALL[0], YARD + 1.2, STALL[2] + 0.6] },
     update(t, dt, moving, stretch, _s, still) {
       const to = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt)), live = moving && !still;
-      (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t; (water.material as THREE.ShaderMaterial).uniforms.uT!.value = still ? 3 : t;
+      (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
       load = to(load, stretch, 1.6);
       // Each knot is one more thing he said no to.
       bundles.forEach((b, i) => { const on = smooth(0.2 + i * 0.19, 0.36 + i * 0.19, load); b.visible = on > 0.02; b.scale.setScalar(Math.max(0.001, on)); });
@@ -170,9 +157,9 @@ const make = (together: boolean): PlaceMaker => ({ high, u }) => {
         sack.position.set(RIDE[0] + 0.012 * load, RIDE[1] + 0.05 * load + breath, RIDE[2] - 0.13 * load); sack.scale.setScalar(size); sack.rotation.set(0.12 + 0.1 * load, 0, -0.06 * load);
       }
       const dim = 1 - 0.85 * u.uDim.value;
-      lamp.material.opacity = 0.5 * dim * (live ? 0.95 + 0.05 * Math.sin(t * 1.1) : 1); sun.material.opacity = 0.55 * dim; far.forEach((f, i) => { f.material.opacity = 0.46 * dim * (live ? 0.9 + 0.1 * Math.sin(t * 0.9 + i * 2) : 1); });
+      lamp.material.opacity = 0.5 * dim * (live ? 0.95 + 0.05 * Math.sin(t * 1.1) : 1); sun.material.opacity = 0.55 * dim; far.forEach((f, i) => { f.material.opacity = [0.7, 0.4, 0.45][i]! * dim * (live ? 0.9 + 0.1 * Math.sin(t * 0.9 + i * 2) : 1); });
     },
   };
 };
 export const bojha = make(false);
-export const ghat = make(true);
+export const bottola = make(true);
