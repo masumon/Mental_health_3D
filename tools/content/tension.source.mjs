@@ -12,7 +12,7 @@ const tight = { ...person, ...all(CORTEX, 'solid'), stomach: 'solid', adrenals: 
 export default {
   schemaVersion: '1.1.0',
   id: 'tension',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'টেনশন ও দুশ্চিন্তা',
   subtitle: 'রহিমার উঠান',
   audience: 'যাঁর মাথায় চিন্তা থামে না, আর যিনি তাঁর ঘরের মানুষ',
@@ -153,6 +153,7 @@ export default {
         { text: 'আগে প্রেশার মাপি। শরীরের অন্য কারণ আছে কি না, সেটাও দেখি।', ev: ['nhs-high-bp', 'nice-cg113-public'], ...doctor, cue: { view: 'talk', stage: { glow: ['pressure'] } } },
         { text: 'এতটা দুশ্চিন্তারও চিকিৎসা আছে। আপনার দোষ নয়।', ev: ['who-anxiety', 'nhs-gad'], ...doctor, cue: { view: 'doctor', stage: { glow: [] } } },
         { text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ওষুধও, ডাক্তারের পরামর্শে।', ev: ['who-anxiety', 'nhs-gad'], cue: { view: 'pair' } },
+        { id: 'te-help-4b', text: 'এই দুশ্চিন্তা মাস, এমনকি বছর ধরেও চলতে পারে। ঠিক সাহায্য পেলে সামলানো যায়।', ev: ['nimh-gad'], cue: { view: 'face' } },
         { text: 'প্রায় রোজ দুশ্চিন্তা, ঘুম বা কাজ নষ্ট, শরীরের কষ্ট ফিরে ফিরে আসা। এমন হলে দেরি নয়।', ev: ['nhs-gad', 'nice-gad-assess'], cue: { view: 'face' } },
         { id: 'te-help-5b', text: 'ছোটরা এটা বলে বোঝাতে পারে না। খিটখিটে হয়, কাঁদে, কাছ ছাড়তে চায় না, ঘুম ভাঙে।', ev: ['nhs-child-anxiety'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
@@ -193,5 +194,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'জর্দা, গুল ও সিগারেটের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রহিমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'জর্দা, গুল ও সিগারেটের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুশ্চিন্তা কত দিন চলতে পারে, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

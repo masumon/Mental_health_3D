@@ -4,25 +4,25 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 
 | Item | Version | Clinical | Language | Visual | Reviewer | Date |
 |---|---|---|---|---|---|---|
-| Rakib's night (`panic-inside`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Rakib's night (`panic-inside`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Panic in depth (`panic-attack`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Rahima's courtyard (`tension`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Nabila's glass wall (`unreality`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Sohel's dawn (`sleep-paralysis`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Tania and Arif (`before-marriage`), also a lawyer | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Rahima's courtyard (`tension`) | 0.4.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Nabila's glass wall (`unreality`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Sohel's dawn (`sleep-paralysis`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Tania and Arif (`before-marriage`), also a lawyer | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tania's first year (`first-year`), also someone who works with abused women | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Salma's room (`control-at-home`), also a women's support organisation and a lawyer | 0.1.1 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Tuli's stairs (`nightmares`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| The pot on the fire (`anger`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Tuli's stairs (`nightmares`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| The pot on the fire (`anger`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The sack nobody sees (`men`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Farhana's kitchen (`memory`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Farhana's kitchen (`memory`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Jamila's yard, Imran's room (`low-mood`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Naim's tap (`ocd`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Hasina's veranda (`children-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Anis's yard (`caught-between`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shahida's quilt (`childless`), also a gynaecologist or fertility specialist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Nazma's room (`pregnancy`), also an obstetrician for the danger signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Rozina's room (`postpartum`), the urgent scene first, by a psychiatrist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Nazma's room (`pregnancy`), also an obstetrician for the danger signs | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Rozina's room (`postpartum`), the urgent scene first, by a psychiatrist | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Where does it hurt | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
@@ -30,16 +30,16 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | What others can see (`near.json`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The family card and the page to print (`family.json`), also someone who works with abused women | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The door for adults and what is offered to someone younger | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Hasan's junction (`after-trauma`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Hasan's junction (`after-trauma`) | 0.4.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Ayan's pinwheel (`autism`), also autistic adults, parents and a child development specialist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Rehana's yard (`jinn-or-fit`), also a neurologist and a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Sufia's yard (`after-flood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Tuni's room (`child-fear`) | 0.2.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Tuni's room (`child-fear`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The first visit: behind the counsellor's and the psychiatrist's door (`first-visit`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The first few minutes beside someone in distress (`first-minutes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | When to see a doctor, and when it cannot wait (`when-to-go`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | What happens in each kind of treatment (`therapies`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
-| Grandfather's yard (`old-age`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Grandfather's yard (`old-age`) | 0.3.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shafiq's bus stand (`coming-back`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tanvir's fan (`bipolar`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Arko's exam night and the school field (`exam-bullying`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

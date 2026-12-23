@@ -15,7 +15,7 @@ const clear = { stretch: 0, pale: 0, mood: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'unreality',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'সব অবাস্তব লাগা',
   subtitle: 'নাবিলার কাচের দেয়াল',
   audience: 'যাঁর হঠাৎ চারপাশ বা নিজেকে অচেনা লাগে, আর যিনি তাঁর পাশে থাকেন',
@@ -152,6 +152,7 @@ export default {
         null,
         { text: 'কত দিন ধরে হচ্ছে? ঘুম কেমন? শরীরের কারণ আছে কি না, আগে দেখি।', ev: ['msd-dpdr', 'cleveland-dpdr'], ...doctor, cue: { view: 'talk' } },
         { text: 'কথা বলে এর চিকিৎসা হয়। অনেকেই ভালো হয়েছেন।', ev: ['nhs-dissociative', 'msd-dpdr'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'un-help-3b', text: 'কিশোরদেরও হয়। ওরা বলে, আমি যেন কাচের ওপারে। বাইরে থেকে শুধু অন্যমনস্ক দেখায়।', ev: ['childline-unreal', 'childmind-dissociation'], cue: { view: 'face' } },
         { text: 'বারবার হলে, অনেকক্ষণ থাকলে, বা পড়া, কাজ, মেলামেশা কঠিন হলে দেরি নয়।', ev: ['nhs-dissociative', 'cleveland-dpdr'], cue: { view: 'face' } },
         { text: 'পেছনে প্যানিক, পুরোনো আঘাত বা শরীরের অসুখ থাকতে পারে। তাই ফেলে রাখবেন না।', ev: ['hunter-2004', 'cleveland-dpdr', 'msd-dpdr'], cue: { view: 'pair' } },
         { id: 'un-help-5b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-dissociative'], cue: { view: 'wide' } },
@@ -192,5 +193,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'চাপে মস্তিষ্কের সংকেত আর অ্যাড্রিনালিন এখন শরীরের ভেতরে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'চাপে মস্তিষ্কের সংকেত আর অ্যাড্রিনালিন এখন শরীরের ভেতরে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'নাবিলার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'কিশোর বয়সে কেমন হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -14,7 +14,7 @@ const beside = { away: ['door', 'ma'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'memory',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'ভুলে যাওয়া ও স্মৃতি',
   subtitle: 'ফারহানার রান্নাঘর',
   audience: 'যিনি আজকাল অনেক কিছু ভুলে যান, আর যাঁর ঘরে কেউ ভুলে যাচ্ছেন',
@@ -152,6 +152,7 @@ export default {
         { text: 'থাইরয়েড, ভিটামিনের অভাব, কম ঘুম, কোনো কোনো ওষুধ থেকেও মানুষ ভোলে।', ev: ['nia-memory'], ...doctor, cue: { view: 'talk' } },
         { text: 'এমন কিছু কারণের চিকিৎসা আছে। তাই দেখিয়ে নেওয়া ভালো।', ev: ['nia-memory', 'nia-forgetfulness'], cue: { view: 'pair' } },
         { text: 'একই প্রশ্ন বারবার, চেনা পথ হারানো, রান্না বা টাকা সামলাতে না পারা, দেরি নয়।', ev: ['nia-memory', 'nia-memory-guide'], cue: { view: 'pair' } },
+        { id: 'me-doctor-4b', text: 'আগে জানলে গুছিয়ে নেওয়ার সময় মেলে। অনেকেই পরে বলেছেন, আরও আগে জানলে ভালো হতো।', ev: ['alz-benefits'], cue: { view: 'face' } },
         { text: 'আপনার ভুলে যাওয়াও যদি বারবার হয়, দিনের কাজ আটকায়, আপনিও দেখান।', ev: ['nhs-memory-loss'], ...doctor, cue: { view: 'doctor' } },
         { id: 'me-doctor-5b', text: 'মানুষটা হঠাৎ এলোমেলো হয়ে গেলে সেটা বয়স নয়। সংক্রমণ বা কোনো ওষুধ থেকেও হতে পারে।', ev: ['nhs-confusion', 'nhs-wales-confusion'], ...doctor, cue: { view: 'talk' } },
         { text: 'হঠাৎ বিভ্রান্তি, মুখ বেঁকে যাওয়া বা কথা জড়িয়ে গেলে দেরি নয়। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-wales-confusion', 'nhs-stroke', 'bd-999'], cue: { overlay: 'emergency' } },
@@ -196,5 +197,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'হঠাৎ এলোমেলো হওয়ার কারণ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'হঠাৎ এলোমেলো হওয়ার কারণ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'আগে দেখানোর লাভ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

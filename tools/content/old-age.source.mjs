@@ -15,7 +15,7 @@ const two = { away: ['by'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'old-age',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'একই গল্প তিনবার',
   subtitle: 'দাদুর উঠান',
   audience: 'বয়স্ক মানুষ, আর তাঁর ঘরের সবাই',
@@ -166,6 +166,7 @@ export default {
         { text: 'কয়েক ঘণ্টায় হঠাৎ এলোমেলো হয়ে গেলে, এটা বয়স ভাববেন না। এখনই হাসপাতাল।', ev: ['nhsw-confusion'], cue: { view: 'door', stage: { glow: ['door'] }, overlay: 'emergency' } },
         { text: 'মুখ বেঁকে গেলে, হাত না উঠলে, কথা জড়ালে ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-stroke', 'bd-999'], cue: { view: 'door', overlay: 'emergency' } },
         { text: 'দুই সপ্তাহের বেশি মন খারাপ, বা কিছুই ভালো না লাগা। এটাও বলার মতো কষ্ট।', ev: ['nia-depression', 'who-depression'], cue: { view: 'face', stage: { glow: [] } } },
+        { id: 'oa-help-6b', text: 'বয়সের দোষ বলে ফেলে রাখবেন না। চিকিৎসা না হলে গভীর মন খারাপে প্রাণের ঝুঁকিও থাকে।', ev: ['nia-depression'], cue: { view: 'pair' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
         { text: 'যিনি দেখাশোনা করেন, তাঁরও ছুটি লাগে। পালা করে নিন।', ev: ['nia-care'], cue: { view: 'talk' } },
         { text: 'কাছের স্বাস্থ্যকেন্দ্র বা মেডিসিনের ডাক্তার দিয়ে শুরু করুন।', ev: ['nia-forget'], cue: { view: 'door', stage: { glow: ['door'] } } },
@@ -210,5 +211,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'মন খারাপের রোগে শরীরের ভেতরে কী বদলায়, দুটি ছবি যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'দাদুর গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'মন খারাপের রোগে শরীরের ভেতরে কী বদলায়, দুটি ছবি যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'দাদুর গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হতে পারে, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
 };

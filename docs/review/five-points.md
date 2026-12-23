@@ -89,25 +89,25 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 
 | Story | Why, how | Feels inside | What others say | Behaviour | Body, brain, hormones | Right care | Family | Doctor | Society | Neglect | Adults and children | Recovery | When, emergency | For one who is well |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `panic-inside` | p | y | y | y | y | y | y | y | p | y | n | p | y | y |
+| `panic-inside` | p | y | y | y | y | y | y | y | p | y | y | p | y | y |
 | `panic-attack` | y | p | n | n | y | p | n | p | n | p | n | y | y | n |
 | `tension` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
-| `unreality` | p | y | p | y | y | y | y | y | p | p | n | y | y | y |
+| `unreality` | p | y | p | y | y | y | y | y | p | p | y | y | y | y |
 | `sleep-paralysis` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
 | `nightmares` | p | y | y | y | y | y | y | y | p | p | p | y | y | y |
 | `before-marriage` | y | y | y | y | y | p | y | y | y | p | y | p | y | y |
 | `control-at-home` | p | y | y | y | y | y | y | y | y | p | y | p | y | y |
 | `low-mood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `ocd` | p | y | y | y | y | y | y | y | p | y | y | y | y | y |
-| `after-trauma` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
+| `after-trauma` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
 | `children-away` | y | y | y | y | y | p | y | y | y | p | y | y | y | y |
 | `childless` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
-| `memory` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
+| `memory` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
 | `after-flood` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
-| `pregnancy` | y | y | p | y | y | y | y | y | y | p | n | y | y | y |
-| `postpartum` | y | y | y | y | y | y | y | y | p | p | n | y | y | y |
-| `child-fear` | y | y | y | y | y | y | y | y | p | p | y | y | y | y |
-| `old-age` | y | y | y | y | y | y | y | y | p | p | p | y | y | y |
+| `pregnancy` | y | y | p | y | y | y | y | y | y | y | n | y | y | y |
+| `postpartum` | y | y | y | y | y | y | y | y | p | y | n | y | y | y |
+| `child-fear` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
+| `old-age` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
 | `coming-back` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `first-year` | y | y | y | y | p | y | y | y | y | p | n | y | y | y |
 | `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
@@ -116,7 +116,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
 | `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 | `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
-| `anger` | y | y | y | y | y | y | y | p | y | p | y | y | y | y |
+| `anger` | y | y | y | y | y | y | y | p | y | y | y | y | y | y |
 | `body-pain` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
 | `autism` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
 | `breakup` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
@@ -140,10 +140,10 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `quiet-child` | y | y | y | y | y | y | y | y | y | p | y | p | y | y |
 | `two-homes` | y | y | y | y | y | y | y | y | y | y | y | y | y | y |
 | `one-more` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
-
-The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 | `carer` | y | y | y | y | y | y | y | y | y | y | n | y | y | y |
 | `two-mirrors` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
+
+The seven lessons of help and recovery (`first-visit`, `first-minutes`, `when-to-go`, `therapies`, `practice`, `who-helps`, `recovery`) are not told about one illness, so this table does not fit them. They carry the columns *right care*, *family*, *doctor*, *society*, *recovery* and *when, emergency* for every other story.
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
@@ -160,4 +160,6 @@ In `control-at-home` the one near is the neighbour, because the family is where 
 
 The way on from a last page is `more` in `src/content/topics.json`; any topic can have one.
 
-**Weak nearly everywhere:** what neglect can lead to, society's part, and how it differs in children and adults. For children, no source was found yet for `panic-inside` and `unreality`: find one, or leave it out. New stories should answer these from the start.
+**What neglect leads to, and how it looks in the young:** ten stories gained one line each on 2026-12-23, read and not run. Neglect: `pp-help-2b`, `pr-help-3b`, `at-help-2c`, `oa-help-6b`, `me-doctor-4b`, `an-help-3d`, `cf-doctor-3b`, `te-help-4b`. The young: `un-help-3b`, `in-help-3b`. Each says only what its source says; where a source is silent on neglect (long worry, panic), nothing is claimed.
+
+**Still weak:** what neglect leads to, society's part, and how it differs in children and adults, wherever the table shows **p** or **n**. New stories should answer these from the start. No source, no line.
