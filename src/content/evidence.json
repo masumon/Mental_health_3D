@@ -814,6 +814,119 @@
    "reviewed": "2024-04-26",
    "supports": "কাছের কাউকে জানানো, মানুষের সঙ্গে থাকা, শুধু আজকের দিনটা পার করায় মন দেওয়া, এখনই বিপদ হলে জরুরি নম্বর",
    "limits": "পাতার ফোন নম্বরগুলো যুক্তরাজ্যের; এই app-এ শুধু বাংলাদেশের নম্বর আছে"
+  },
+  {
+   "id": "nhs-stress",
+   "org": "NHS",
+   "title": "Stress",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/",
+   "reviewed": "2026-03-06",
+   "supports": "বিয়ের আয়োজনের মতো ঘটনাতেও চাপ লাগতে পারে; মাথাব্যথা, পেটের কষ্ট, পেশি শক্ত হওয়া, দ্রুত হৃদস্পন্দন; সামলাতে না পারলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের জন্য লেখা; পাত্র-পাত্রী দেখা নিয়ে কিছু নেই"
+  },
+  {
+   "id": "nhs-dry-mouth",
+   "org": "NHS",
+   "title": "Dry mouth",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/dry-mouth",
+   "reviewed": "2023-11-29",
+   "supports": "মুখ শুকানোর একটা কারণ দুশ্চিন্তা",
+   "limits": "পানি কম খাওয়া, ওষুধ বা অন্য অসুখেও মুখ শুকায়"
+  },
+  {
+   "id": "gov-forced-marriage",
+   "org": "GOV.UK (Home Office, FCDO)",
+   "title": "Forced marriage",
+   "year": "2023",
+   "kind": "official",
+   "url": "https://www.gov.uk/guidance/forced-marriage",
+   "reviewed": "2023-03-07",
+   "supports": "এক বা দুজনের সম্মতি না থাকলে আর চাপ দেওয়া হলে সেটা জোর করে বিয়ে; চাপ মানে শুধু মারধর নয়, হুমকি বা পরিবারের মান যাওয়ার কথা বলাও",
+   "limits": "যুক্তরাজ্যের আইন ও পরামর্শ; বাংলাদেশের আইন নয়"
+  },
+  {
+   "id": "bd-dowry-2018",
+   "org": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+   "title": "যৌতুক নিরোধ আইন, ২০১৮",
+   "year": "2018",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-details-1256.html",
+   "supports": "ধারা ৩ ও ৪: যৌতুক দাবি করা, দেওয়া, নেওয়া বা তাতে সাহায্য করা দণ্ডনীয় অপরাধ; দেনমোহর যৌতুক নয়",
+   "limits": "আইনের পাতা পড়ে লেখা; আইনজীবী কথাটা মেলাননি"
+  },
+  {
+   "id": "bd-child-marriage-2017",
+   "org": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+   "title": "বাল্যবিবাহ নিরোধ আইন, ২০১৭",
+   "year": "2017",
+   "kind": "official",
+   "url": "https://bdlaws.minlaw.gov.bd/act-details-1207.html?lang=en",
+   "supports": "অপ্রাপ্তবয়স্ক মানে ১৮ বছরের কম মেয়ে, ২১ বছরের কম ছেলে; ধারা ৪: খবর পেলে ইউএনও, ম্যাজিস্ট্রেট, শিক্ষা, সমাজসেবা ও মহিলা বিষয়ক কর্মকর্তা, থানা ও স্থানীয় প্রতিনিধি ব্যবস্থা নেবেন; ধারা ১৯: বিশেষ বিধানে আদালতের নির্দেশ ও অভিভাবকের সম্মতি লাগে",
+   "limits": "শিক্ষককে জানানো আইনে লেখা নেই, app-এর পরামর্শ; আইনজীবী কথাটা মেলাননি"
+  },
+  {
+   "id": "sharma-2013",
+   "org": "Sharma I, Pandit B, Pathak A, Sharma R. Indian J Psychiatry 55(Suppl 2):S243-S249",
+   "title": "Hinduism, marriage and mental illness",
+   "year": "2013",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3705690",
+   "supports": "বিয়েতে মনের অসুখ সারে, এই বিশ্বাস চালু আছে; অসুখ লুকানো হয়; যাঁর ঝুঁকি আছে তাঁর কষ্ট বিয়েতে শুরু বা বাড়তেও পারে",
+   "limits": "ভারতের বর্ণনামূলক লেখা; বাংলাদেশের পরিবার নিয়ে গবেষণা নয়"
+  },
+  {
+   "id": "sharma-2015",
+   "org": "Sharma I, Tripathi CB, Pathak A. Indian J Psychiatry 57(Suppl 2):S324-S332",
+   "title": "Social and legal aspects of marriage in women with mental illness in India",
+   "year": "2015",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4539877",
+   "supports": "বিয়ের আগে অসুখ লুকানো ও পরে জানাজানি হলে প্রতারণার অভিযোগ; মনের অসুখ থাকা বেশির ভাগ মানুষের বিয়ে হয়; চিকিৎসায় অনেকে ভালো থাকেন",
+   "limits": "ভারতের কথা; আইনের অংশ বাংলাদেশে খাটে না"
+  },
+  {
+   "id": "unicef-bd-child-marriage",
+   "org": "UNICEF Bangladesh",
+   "title": "Child protection",
+   "year": "",
+   "kind": "official",
+   "url": "https://www.unicef.org/bangladesh/en/child-protection",
+   "supports": "বাল্যবিবাহ আর কম বয়সে গর্ভধারণে মেয়েদের স্বাস্থ্য ও ভালো থাকার দীর্ঘদিনের ক্ষতি; পড়া ছেড়ে দেওয়া, সন্তান জন্মের সময় মৃত্যু ও ঘরে সহিংসতার ঝুঁকি বেশি",
+   "limits": "সংস্থার নিজের পাতা; সংখ্যাগুলো app-এ ব্যবহার করা হয়নি"
+  },
+  {
+   "id": "hossain-2020",
+   "org": "Hossain MS, Hasan MM, Raheem E, et al. Orphanet J Rare Dis 15:54",
+   "title": "Lack of knowledge and misperceptions about thalassaemia among college students in Bangladesh: a cross-sectional baseline study",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035777",
+   "supports": "বাংলাদেশে প্রায় ৬ থেকে ১২ শতাংশ মানুষ থ্যালাসেমিয়ার বাহক; বাহক নিজে সুস্থ থাকেন; দুজনেই বাহক হলে সন্তানের রোগ হতে পারে",
+   "limits": "কলেজের ছাত্রছাত্রীদের জানাশোনা নিয়ে গবেষণা; অন্য কোন কোন পরীক্ষা দরকার, তা এতে বলা নেই"
+  },
+  {
+   "id": "relate-telling",
+   "org": "Relate",
+   "title": "How to tell your partner about your mental health problems",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.relate.org.uk/get-help/how-tell-your-partner-about-your-mental-health-problems",
+   "supports": "শান্তভাবে, সহজ কথায় বলা কী কষ্ট আর তাতে সম্পর্কে কী হতে পারে; কী করলে সাহায্য হয় তা বলা; নিজে তৈরি হলে বলা",
+   "limits": "যুক্তরাজ্যের দাতব্য সংস্থা; পরিবারের আয়োজন করা বিয়ে নিয়ে লেখা নয়"
+  },
+  {
+   "id": "aifs-2016",
+   "org": "Commerford J, Hunter C. Australian Institute of Family Studies, Family Matters 97",
+   "title": "Marriage and relationship education",
+   "year": "2016",
+   "kind": "review",
+   "url": "https://aifs.gov.au/publications/family-matters/issue-97/marriage-and-relationship-education",
+   "supports": "বিয়ের আগের কথাবার্তার কোর্সে অল্প দিনের জন্য যোগাযোগ একটু ভালো হয়; দুজনের আশা কতটা মেলে, তা সম্পর্কের ঝুঁকির সঙ্গে জড়িত",
+   "limits": "দীর্ঘদিনের ফল অনিশ্চিত; কোর্সের গবেষণা, পাঁচটা কথার নয়; অস্ট্রেলিয়ার লেখা"
   }
  ]
 }
