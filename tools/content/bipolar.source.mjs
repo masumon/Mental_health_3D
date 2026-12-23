@@ -2,6 +2,7 @@
 // Script outline: research topic T34. People and lines are composed examples, and the app says so.
 import { back, brain, calm, high, inner, into, person, rising, start, through } from './shared.mjs';
 
+// A ceiling fan is never framed together with a very low mood: from nought on, only the regulator, the desk or the face.
 const rakib = { voice: 'companion', who: 'near' };
 const doctor = { voice: 'other', who: 'doctor' };
 /** His room alone, with his mate on the other bed, and with his mate beside him. `dial-n` sets the regulator, the fan and the papers. */
@@ -76,7 +77,7 @@ export default {
       state: at('dial', { ...alone, ...up, poses: { hero: 'absent' } }, { physiology: slow }),
       segments: [
         { text: 'তারপর একদিন পাখা থেমে যায়।', ev: [], cue: { view: 'dial', ease: 5, stage: { ...down } } },
-        { text: 'এখন উঠে বসতেই কষ্ট। ক্লাস, গোসল, ফোন: সব অনেক দূরে।', ev: ['nhs-bipolar'], cue: { view: 'fan', ease: 6 } },
+        { text: 'এখন উঠে বসতেই কষ্ট। ক্লাস, গোসল, ফোন: সব অনেক দূরে।', ev: ['nhs-bipolar'], cue: { view: 'desk', ease: 6 } },
         { text: 'আমি কিছুই পারি না।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['কিছুই পারি না'] } } },
         { text: 'কী কী করেছি! মুখ দেখাব কীভাবে?', ev: [], ...inner, cue: { view: 'back', stage: { poses: { hero: 'blank' }, thoughts: ['কিছুই পারি না', 'কী লজ্জা'] } } },
         { text: 'এক একটা সময় কয়েক দিন বা কয়েক সপ্তাহ চলে। মাঝে স্বাভাবিক দিনও আসে।', ev: ['nhs-bipolar'], cue: { view: 'dial', ease: 5, physiology: calm, stage: { ...level, thoughts: [] } } },
@@ -91,7 +92,7 @@ export default {
         { text: 'এত বড় বড় কথা বলত। এখন দেখি মুখে রা নেই!', ev: [], voice: 'other', who: 'seller', cue: { view: 'tea' } },
         { text: 'হাসবেন না। ও তিন রাত ঘুমায়নি। আমি দেখেছি।', ev: [], voice: 'companion', who: 'hero', cue: { view: 'face', stage: { poses: { hero: 'tellLeft', near: 'toRight', beside: 'listen' } } } },
         { text: 'মানুষটা নিজে টের পায় না। টের পায় ঘরের লোক, বন্ধু।', ev: ['rcpsych-bipolar'], cue: { view: 'trio', ease: 4 } },
-        { text: 'লোকে কী বলবে, সেই ভয়ে অনেকে সাহায্য চায় না। হাসিটা তাই কাঁটা।', ev: ['shohel-2022'], cue: { view: 'fan', ease: 5, stage: { ...alone, ...down, poses: { hero: 'absent' } } } },
+        { text: 'লোকে কী বলবে, সেই ভয়ে অনেকে সাহায্য চায় না। হাসিটা তাই কাঁটা।', ev: ['shohel-2022'], cue: { view: 'back', ease: 5, stage: { ...alone, ...down, poses: { hero: 'absent' } } } },
       ],
     },
     {

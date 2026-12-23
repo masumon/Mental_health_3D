@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export default async ({ lesson, at, btn, engine, until, step, clean, ready }) => {
+export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready }) => {
   // Three things make the night ready, after a grown-up has chosen the words.
   const p = await lesson({ id: 'child-fear', settings: { ...LITE, muted: true, speed: 1.5 } });
   await ready(p);

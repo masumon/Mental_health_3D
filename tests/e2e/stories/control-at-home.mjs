@@ -30,7 +30,7 @@ export default async ({ site, START, lesson, at, btn, engine, until, step, clean
   await p.locator('.ask .btn').last().click();
   assert.equal((await at(p)).scene, 'co-room');
   await step(p, 7);
-  await p.getByText('আপনি জমিলার জায়গায় হলে').waitFor({ timeout: 240000 });
+  await p.getByText('আপনি হেনার জায়গায় হলে').waitFor({ timeout: 240000 });
   await p.locator('.ask').getByRole('button', { name: 'মিটমাট' }).click();
   await p.getByText('পরে তাঁর বিপদ বাড়তে পারে').waitFor();
   await step(p, 9);

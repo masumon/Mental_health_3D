@@ -8,8 +8,8 @@ import type { Cue, Lesson } from '../lesson/schema';
 import { hush, say } from '../narration/say';
 import { createVoices, onVoicesChanged } from '../narration/voices';
 import type { PlaceId } from '../stage/places/ids';
+import { SOUND } from '../stage/places/sound';
 import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
-import type { Nature } from '../world/sound';
 import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, VoiceHelp } from './common';
 import { Icon } from './icons';
 import { Ask } from './Interactions';
@@ -19,8 +19,6 @@ import { bn, getSettings, updateSettings, useSettings } from './settings';
 
 const LOOP = ['শরীরের অনুভূতি', 'ভয়ংকর অর্থ করা', 'ভয় বাড়ে', 'শরীরের সাড়া বাড়ে'];
 const SPEEDS = [0.75, 1, 1.25, 1.5];
-/** What the place itself sounds like. The room of a mess at night has crickets outside, a tea stall has morning birds. */
-const SOUND: Record<PlaceId, Nature | null> = { mess: 'night', tong: 'morning', stall: 'morning', chamber: 'off', bus: 'off', uthan: 'morning', raat: 'night', aal: 'morning', campus: 'morning', ghor: 'morning', bela: 'morning', shopno: 'night', khat: 'night', khata: 'morning', kone: 'morning', bhara: 'off', ghupchi: 'off', rodela: 'morning', kol: 'night', mor: 'off', baranda: 'morning', nishi: 'night', akika: 'morning', sanjh: 'night', ranna: 'morning', bikel: 'night', boighor: 'off', badh: 'off', brishti: 'rain', sokal: 'morning', atur: 'night', bhor: 'morning', tuni: 'night' };
 
 export function LessonPage({ id, from }: { id: string; from?: string }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
