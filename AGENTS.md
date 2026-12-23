@@ -12,6 +12,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 | [design for everyone](docs/design-for-everyone.md) | someone who cannot read, a child, an older person, a helper |
 | [design system](docs/design-system.md) | colour, type, shape, movement, web and Android |
 | [how people, places and light become real](docs/visual-direction.md) (Bengali) | what looks false, why, and which file puts it right |
+| [the inner world](docs/inner-world.md) (Bengali) | how a thought, a feeling, a memory, a dream and an imagined figure each look, so nobody mistakes one for what is really there |
 | [3D technology](docs/3d-technology.md) (Bengali) | real children, lips, cloth, light and speed: what to use, with its licence |
 | [the living body](docs/body-scene.md) | how a story goes inside a person by one name: nerve, hormone, heart, breath, gut |
 | [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
