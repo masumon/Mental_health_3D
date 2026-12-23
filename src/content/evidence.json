@@ -1481,7 +1481,7 @@
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-in-children/",
    "reviewed": "2026-08-05",
-   "supports": "ছোট শিশু অনেক সময় বুঝতে বা বলতে পারে না কী লাগছে; খিটখিটে, কান্না, গা ঘেঁষে থাকা, রাতে জাগা, বিছানা ভেজানো; বেশি বা অনেক দিন চললে ডাক্তার",
+   "supports": "ছোট শিশু অনেক সময় বুঝতে বা বলতে পারে না কী লাগছে; অন্ধকারের ভয় এ বয়সে অনেকের হয়; খিটখিটে, রাগ, কান্না, গা ঘেঁষে থাকা, রাতে জাগা, বিছানা ভেজানো, পেট ব্যথা; কথা বলা, ভয় আঁকা, চিন্তার বাক্স, রোজকার নিয়ম; বেশি বা অনেক দিন চললে ডাক্তার",
    "limits": "বাবা-মায়ের জন্য সাধারণ পরামর্শ; রোগ নির্ণয়ের তালিকা নয়"
   },
   {
@@ -2216,6 +2216,71 @@
    "url": "https://cdc.gov/hearher/maternal-warning-signs/index.html",
    "supports": "নিজের বা বাচ্চার ক্ষতির চিন্তা এলে সঙ্গে সঙ্গে চিকিৎসা",
    "limits": "যুক্তরাষ্ট্রের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-child-anxiety-disorders",
+   "org": "NHS",
+   "title": "Anxiety disorders in children",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-disorders-in-children/",
+   "reviewed": "2023-12-15",
+   "supports": "উদ্বেগে পেট ব্যথা ও শরীর খারাপ লাগা; স্কুল, পরিবার বা বন্ধুত্বে টানা প্রভাব পড়লে সাহায্য; কথা বলার চিকিৎসা ও CBT; শিশু অন্যের উদ্বেগ দেখে শিখতে পারে",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "rch-anxiety",
+   "org": "The Royal Children's Hospital Melbourne",
+   "title": "Anxiety: Kids Health Information",
+   "year": "2025",
+   "kind": "institution",
+   "url": "https://rch.org.au/kidsinfo/anxiety/",
+   "reviewed": "2025-01",
+   "supports": "পেট ও মাথা ব্যথা; সব শিশুরই মাঝেমধ্যে হয়, রোজকার কাজ আটকালে চিন্তার; ভয়ের কাজ ধীরে ধীরে করতে পাশে থাকা; এড়িয়ে যাওয়া যেন পেয়ে না বসে; ভয়কে তুচ্ছ না করা; শিশুর ডাক্তারের কাছে যাওয়া",
+   "limits": "অস্ট্রেলিয়ার মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "nhs-child-anger",
+   "org": "NHS",
+   "title": "Help your child with anger issues",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-with-anger-issues/",
+   "reviewed": "2023-04-24",
+   "supports": "রাগের কারণের মধ্যে চাপ, উদ্বেগ, ভয়, ঘরের ঝগড়া, বুলিং; রাগের নাম দেওয়া ও আঁকা; ১০ পর্যন্ত গোনা, সরে যাওয়া, ধীর গভীর শ্বাস; নিজের বা অন্যের ক্ষতি হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের মা-বাবার জন্য লেখা"
+  },
+  {
+   "id": "who-corporal",
+   "org": "WHO",
+   "title": "Corporal punishment of children and health",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/corporal-punishment-and-health",
+   "reviewed": "2026-05-11",
+   "supports": "শিশুকে মারার কোনো ভালো ফল নেই; ভয় দেখানো, অপমান বা উপহাসও ক্ষতিকর শাস্তির মধ্যে পড়ে; আদর ও মারধর ছাড়া লালনপালনের পরামর্শ",
+   "limits": "ভূতের ভয় দেখিয়ে ঘুম পাড়ানো নিয়ে আলাদা করে লেখা নেই"
+  },
+  {
+   "id": "cdc-lost-skills",
+   "org": "CDC",
+   "title": "Learn the Signs. Act Early.: Milestones by 18 months",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/ncbddd/actearly/milestones/milestones-18mo.html",
+   "supports": "শিশু আগে পারত এমন কিছু হারিয়ে ফেললে ডাক্তারকে বলা ও দেরি না করা",
+   "limits": "ছোট শিশুর বেড়ে ওঠার তালিকা; সাত বছরের শিশুর জন্য আলাদা লেখা নয়"
+  },
+  {
+   "id": "cdc-act-early",
+   "org": "CDC",
+   "title": "Concerned About Your Child's Development?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/act-early/families/concerned.html",
+   "reviewed": "2026-12-15",
+   "supports": "দেরি না করে আগে সাহায্য নিলে সত্যিকার তফাত হতে পারে; ডাক্তার, শিশু মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞের কাছে পাঠানোর কথা বলা",
+   "limits": "শিশুর বেড়ে ওঠা নিয়ে লেখা, শুধু ভয় নিয়ে নয়; যুক্তরাষ্ট্রের তথ্য"
   }
  ]
 }
