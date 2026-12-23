@@ -12,6 +12,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Tania and Arif (`before-marriage`), also a lawyer | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Salma's room (`control-at-home`), also a women's support organisation and a lawyer | 0.1.1 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tuli's stairs (`nightmares`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Farhana's kitchen (`memory`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Jamila's yard, Imran's room (`low-mood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Naim's tap (`ocd`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Hasina's veranda (`children-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

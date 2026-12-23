@@ -221,12 +221,18 @@
   ]
  },
  {
-  "id": "t31",
+  "id": "memory",
   "title": "ভুলে যাওয়া ও স্মৃতি",
-  "line": "",
+  "line": "ফারহানার রান্নাঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "me-library-3",
+  "group": "mind",
+  "feels": [
+   "সব ভুলে যাই",
+   "ঘরে ঢুকে মনে থাকে না কেন এলাম",
+   "মা একই কথা বারবার জিজ্ঞেস করেন"
+  ]
  },
  {
   "id": "t34",
