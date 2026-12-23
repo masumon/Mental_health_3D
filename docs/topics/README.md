@@ -28,12 +28,12 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T13](T13.md) | আকর্ষণ, ডোপামিন, কর্টিসল | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T14](T14.md) | ছোটদের ভয় ও রাগ | 6 | done |
 | [T15](T15.md) | কৈশোর: শরীর, মন, পরিচয় | 6 | being built now, on a story/ branch, by story builder 6 |
-| [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | being built now, on a story/ branch, by story builder 6 |
+| [T16](T16.md) | পরীক্ষা ও বুলিং | 6 | done |
 | [T26](T26.md) | লোকের সামনে ভয় | 6 | being built now, on a story/ branch, by story builder 6 |
 | [T17](T17.md) | মোবাইল ও গেম | 7 | being built now, on a story/ branch, by story builder 6 |
 | [T18](T18.md) | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | 7 | being built now, on a story/ branch, by story builder 8 |
 | [T19](T19.md) | মাদক থেকে ফেরা | 7 | done |
-| [T20](T20.md) | অনলাইন জুয়া | 7 | being built now, on a story/ branch, by story builder 7 |
+| [T20](T20.md) | অনলাইন জুয়া | 7 | done |
 | [T21](T21.md) | বন্যা ও ঘূর্ণিঝড়ের পর | 8 | done |
 | [T22](T22.md) | ট্রমার পর | 8 | done |
 | [T23](T23.md) | প্রিয়জন হারানো | 8 | being built now, on a story/ branch, by story builder 7 |

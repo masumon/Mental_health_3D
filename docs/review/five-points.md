@@ -30,10 +30,12 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes (son and neighbour), when yes, where yes |
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
 | `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
+| `gambling` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `child-fear` | yes, by `feels` | yes, a blow at a flame inside the story | yes; the body is shown by a bird, a cloud, an ember and a guard, not opened | yes | now yes, family yes, when yes, where yes |
 | `old-age` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `coming-back` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `bipolar` | yes, by `feels` | yes, nothing sudden; the high side is wind, not noise | yes; inside: person, amygdala, prefrontal | yes: not character, not possession; it does not vanish, and it can be steadied | now yes, family yes, when yes, where yes |
+| `exam-bullying` | yes, by `feels` | yes, a long breath that brings the writing home | yes, body, heart, stomach and hippocampus | yes | now yes, family yes, when yes, where yes |
 
 ## Gaps
 
@@ -81,6 +83,8 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `men` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `jinn-or-fit` | y | y | y | y | y | y | y | y | y | p | p | y | y | y |
 | `bipolar` | y | y | y | y | y | y | y | y | p | y | p | y | y | y |
+| `exam-bullying` | y | y | y | y | y | p | y | p | y | p | y | y | y | y |
+| `gambling` | y | y | y | y | y | y | y | y | y | y | p | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 
