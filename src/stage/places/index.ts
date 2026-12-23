@@ -15,6 +15,7 @@ import { bus } from './bus';
 import { campus } from './campus';
 import { chamber } from './chamber';
 import { chhauni } from './chhauni';
+import { chorki } from './chorki';
 import { chulo } from './chulo';
 import { dawa } from './dawa';
 import { dokan } from './dokan';
@@ -105,4 +106,5 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   karkhana,
   phatok,
   chulo,
+  chorki,
 };

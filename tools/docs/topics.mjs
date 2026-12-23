@@ -33,6 +33,8 @@ const FLAG = {
   no_drugs_or_use_shown: 'No drug and no way of using one is shown or named in detail.',
   no_gambling_sites_or_rules_shown: 'No gambling site, app or rule is shown.',
   no_disaster_shown: 'The disaster itself is not shown.',
+  no_blame_on_parents: 'No parent is blamed for how a child is.',
+  no_numbers_or_methods_about_food: 'No weight, amount, target, diet or way of eating less is shown or named.',
   no_traumatic_event_shown: 'The traumatic event is not shown.',
 };
 const FORM = {

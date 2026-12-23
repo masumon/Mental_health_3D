@@ -26,6 +26,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `ocd` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-trauma` | yes (`feels`)|part|yes|yes|now yes, family yes, when yes, where yes |
 | `children-away` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
+| `autism` | yes, by `feels` | part | yes | yes | now yes (quiet, room, few words, by touch), family yes, when yes, where yes |
 | `jinn-or-fit` | yes, by `feels` | part | yes | yes | now yes, family yes (first aid by touch), when yes, where yes |
 | `caught-between` | yes | part | yes | yes | now yes, family yes, when yes, where yes |
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
@@ -93,6 +94,7 @@ What item [43](../requirements.md#the-owners-own-words-43) asks of every problem
 | `caught-between` | y | y | y | y | y | y | y | y | y | p | n | y | y | y |
 | `anger` | y | y | y | y | y | y | y | p | y | p | y | y | y | y |
 | `body-pain` | y | y | y | y | y | y | y | y | p | y | y | y | y | y |
+| `autism` | y | y | y | y | y | y | y | y | y | p | y | y | y | y |
 
 In `control-at-home` the one near is the neighbour, because the family is where the harm is. `childless` is for adults only.
 

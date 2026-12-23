@@ -171,6 +171,12 @@
       "taken": "বানানো কথা নয়",
       "still": "bp-onset-4",
       "evidence": ["nhs-mus", "lowe-2024"]
+    },
+    "autism": {
+      "sees": ["শব্দে কানে হাত চাপা দেয়", "নাম ধরে ডাকলে ফেরে না"],
+      "taken": "জেদ নয়, মায়ের দোষও নয়",
+      "still": "au-full-4",
+      "evidence": ["nas-meltdown", "nhs-autism"]
     }
   }
 }

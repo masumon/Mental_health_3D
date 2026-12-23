@@ -388,12 +388,19 @@
   "group": "young"
  },
  {
-  "id": "t38",
+  "id": "autism",
   "title": "অটিজম: অন্যভাবে দেখা একটা মন",
-  "line": "",
+  "line": "আয়ানের চরকি",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "au-onset-3",
+  "beside": "au-stare",
+  "group": "young",
+  "feels": [
+   "অনেক শব্দে মাথা ভরে যায়",
+   "আমার সন্তান ডাকলে ফিরে তাকায় না",
+   "রোজকার নিয়ম বদলালে খুব কষ্ট হয়"
+  ]
  },
  {
   "id": "t39",

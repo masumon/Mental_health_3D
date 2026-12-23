@@ -3612,6 +3612,178 @@
    "url": "https://banglajol.info/index.php/bjpsy/article/view/71928",
    "supports": "ঢাকার জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটে শরীরের কষ্ট নিয়ে আসা রোগীদের ৪০.৭% আগে চিকিৎসক নন এমন কারও কাছে গিয়েছিলেন",
    "limits": "এক হাসপাতালের রোগী, সারা দেশের ছবি নয়"
+  },
+  {
+   "id": "nhs-autism",
+   "org": "NHS",
+   "title": "What is autism?",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/autism/what-is-autism/",
+   "supports": "মস্তিষ্ক অন্যভাবে গড়ে ওঠে; জন্ম থেকেই; অসুখ নয়; টিকা বা লালনপালন থেকে নয়; সারানোর কিছু নেই, সহায়তা আছে",
+   "limits": "ব্রিটিশ সাধারণ তথ্য; ঠিক কারণ অজানা বলে লেখা"
+  },
+  {
+   "id": "who-autism",
+   "org": "WHO",
+   "title": "Autism (fact sheet)",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders",
+   "supports": "২০২১ সালে পৃথিবীতে প্রতি ১২৭ জনে প্রায় একজন; সামর্থ্য ও প্রয়োজন একেকজনের একেক রকম; টিকা কারণ নয়; তাড়াতাড়ি সহায়তা যোগাযোগে সাহায্য করে; পরিবারেরও সহায়তা লাগে",
+   "limits": "বৈশ্বিক গড়; অনেক দেশের হিসাব জানা নেই"
+  },
+  {
+   "id": "nas-meltdown",
+   "org": "National Autistic Society (UK)",
+   "title": "Meltdowns: a guide for all audiences",
+   "year": "2020",
+   "kind": "guideline",
+   "url": "https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences",
+   "supports": "চাপ সইতে না পেরে সাময়িক নিয়ন্ত্রণ হারানো, দুষ্টুমি নয়; বিচার না করা, সময় দেওয়া, তাকাতে মানা করা, আলো ও শব্দ কমানো",
+   "limits": "সংস্থার পরামর্শ; মারধর বা ভিডিও করা নিয়ে আলাদা কথা নেই"
+  },
+  {
+   "id": "nas-sensory",
+   "org": "National Autistic Society (UK)",
+   "title": "Sensory processing",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+   "supports": "শব্দ, আলো, ছোঁয়া, ভিড় বেশি বা কম টের পাওয়া; কানঢাকা, আগে থেকে জানানো, কম কথা; ক্ষতি না হলে নিজেকে শান্ত করার নড়াচড়া না থামানো",
+   "limits": "সংস্থার পরামর্শ"
+  },
+  {
+   "id": "meltdown-2023",
+   "org": "Autism 2023;27(6):1817-1825",
+   "title": "The lived experience of meltdowns for autistic adults",
+   "year": "2023",
+   "kind": "গুণগত গবেষণা",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36632658/",
+   "doi": "10.1177/13623613221145783",
+   "supports": "৩২ জন বড় মানুষ বলেছেন, ইন্দ্রিয়, তথ্য ও আবেগের চাপে ভেসে যাওয়ার মতো লাগে, একা থাকতে চান",
+   "limits": "ছোট গবেষণা; সারাংশ পড়া হয়েছে; শিশুদের নয়"
+  },
+  {
+   "id": "sylhet-autism",
+   "org": "International Journal of Anthropology and Ethnology 2023",
+   "title": "Parenting in context: parents of autistic children in Sylhet",
+   "year": "2023",
+   "kind": "গুণগত গবেষণা",
+   "url": "https://link.springer.com/article/10.1186/s41257-023-00089-w",
+   "doi": "10.1186/s41257-023-00089-w",
+   "supports": "সিলেটের ২২ জন মা-বাবা: প্রথমে নজর, জিন বা ভাগ্য ভাবা; তাবিজ, পরে ডাক্তার; মাকে দোষ দেওয়া; বেশির ভাগ দায়িত্ব মায়ের",
+   "limits": "২২ জন, এক এলাকা, ২০১৯; শিরোনাম প্রকাশের আগে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "ds-autism-2024",
+   "org": "The Daily Star",
+   "title": "Autism care in Bangladesh (April 2024)",
+   "year": "2024",
+   "kind": "commentary",
+   "url": "https://www.thedailystar.net/node/3579956",
+   "supports": "ঢাকায় ইপনা (বিএমইউ); জেলা হাসপাতালে প্রাথমিক সেবা; বিশেষ সেবা শহরের বাইরে কম",
+   "limits": "সংবাদ; ফোন করে মিলিয়ে নিতে হবে"
+  },
+  {
+   "id": "ds-bikash",
+   "org": "The Daily Star",
+   "title": "Shishu Bikash centres: specialist care for children with special needs",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://tds-images.thedailystar.net/news/bangladesh/news/shishu-bikash-centres-govt-cuts-specialist-care-children-special-needs-3985071",
+   "supports": "সরকারি হাসপাতালে শিশু বিকাশ কেন্দ্র আছে, ২০০৮ থেকে; সেবা কমানোর খবর",
+   "limits": "কেন্দ্রগুলো কমছে, তাই \"আছে কি না জিজ্ঞেস করুন\" বলা হয়েছে"
+  },
+  {
+   "id": "pa-autism",
+   "org": "প্রথম আলো (মতামত)",
+   "title": "অটিজম ও মায়ের ওপর দোষ চাপানো নিয়ে লেখা",
+   "year": "",
+   "kind": "commentary",
+   "url": "https://www.prothomalo.com/opinion/column/cl7cywqjjx",
+   "supports": "অটিজম লুকানো হয়, মাকে দোষ দেওয়া হয়",
+   "limits": "একজন লেখকের মত"
+  },
+  {
+   "id": "nhs-autism-signs",
+   "org": "NHS",
+   "title": "Signs of autism in children",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/autism/signs-in-children/",
+   "supports": "নামে সাড়া না দেওয়া, কথা দেরিতে আসা, কম ইশারা, শব্দ-আলো-কাপড়ে অস্বস্তি; মেয়েদের লক্ষণ চোখে পড়া কঠিন",
+   "limits": "লক্ষণ থাকলেই অটিজম নয়"
+  },
+  {
+   "id": "nice-cg128",
+   "org": "NICE",
+   "title": "Autism spectrum disorder in under 19s: recognition, referral and diagnosis (CG128)",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/CG128/chapter/1-Guidance",
+   "supports": "ভাষা বা মেলামেশার দক্ষতা হারালে বিশেষজ্ঞের কাছে পাঠানো; কান ও চোখের পরীক্ষার ফল দেখা; মা-বাবার উদ্বেগ গুরুত্ব দেওয়া",
+   "limits": "ব্রিটিশ নির্দেশিকা"
+  },
+  {
+   "id": "cdc-autism-screening",
+   "org": "CDC (US)",
+   "title": "Screening for Autism Spectrum Disorder",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.cdc.gov/autism/diagnosis/index.html",
+   "supports": "রক্ত পরীক্ষার মতো কোনো পরীক্ষায় ধরা পড়ে না; বেড়ে ওঠার ইতিহাস ও আচরণ দেখে বোঝা হয়",
+   "limits": "মার্কিন ব্যবস্থার কথা"
+  },
+  {
+   "id": "leics-sensory",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Autism Space: sensory processing",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/",
+   "supports": "হাত নাড়া, দোলা বা একই জিনিস দেখা নিজেকে শান্ত করতে সাহায্য করে",
+   "limits": "একটি হাসপাতালের পাতা"
+  },
+  {
+   "id": "leics-meltdown",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Autism Space: meltdowns and shutdowns",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/meltdowns-and-shutdowns",
+   "supports": "একই চাপে কেউ ফেটে পড়েন, কেউ চুপ হয়ে যান",
+   "limits": "একটি হাসপাতালের পাতা"
+  },
+  {
+   "id": "leics-differences",
+   "org": "Leicestershire Partnership NHS Trust",
+   "title": "Autism Space: autistic differences and difficulties",
+   "year": "",
+   "kind": "institution",
+   "url": "https://leicspart.nhs.uk/autism-space/all-about-autism/autistic-differences-and-difficulties",
+   "supports": "চেনা নিয়ম, গভীর আগ্রহ, যোগাযোগের আলাদা ধরন; মেয়েরা বেশি বাদ পড়েন",
+   "limits": "একটি হাসপাতালের পাতা"
+  },
+  {
+   "id": "endcp-bd",
+   "org": "End Corporal Punishment (WHO-hosted)",
+   "title": "Corporal punishment of children in Bangladesh",
+   "year": "",
+   "kind": "reference",
+   "url": "https://endcorporalpunishment.org/reports-on-every-state-and-territory/bangladesh/",
+   "supports": "স্কুলে শারীরিক শাস্তি ২০১১ সালে হাইকোর্ট বেআইনি ঘোষণা করেন; ২০১০ সালের পরিপত্র",
+   "limits": "আইনের সারসংক্ষেপ; প্রকাশের আগে আবার দেখুন"
+  },
+  {
+   "id": "openstax-senses",
+   "org": "OpenStax, Rice University",
+   "title": "Anatomy and Physiology 2e, 14.2 Central Processing",
+   "year": "2022",
+   "kind": "textbook",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing",
+   "supports": "শব্দ, দেখা ও ছোঁয়ার খবর থ্যালামাস হয়ে টেম্পোরাল, অক্সিপিটাল ও স্পর্শের কর্টেক্সে যায়",
+   "limits": "পাঠ্যবই; অটিজমের কথা নেই"
   }
  ]
 }
