@@ -165,6 +165,8 @@ const HAIR_COLOR = /* glsl */ `#include <color_fragment>
     fine = mix(1., .62 + .76 * strands(x * 1.7 + 4.), clamp(1.6 - w, 0., 1.));
   }
   diffuseColor.rgb *= fine;
+  // The parting: a fine line of skin where the hair falls to both sides.
+  if (vPart.y > .55) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.24, .125, .08), (1. - smoothstep(.0125, .0175, vPart.x)) * .8);
   #ifdef ALPHA_TO_COVERAGE
   if (cover < .08) discard; diffuseColor.a *= cover;
   #else

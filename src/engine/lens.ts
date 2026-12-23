@@ -121,7 +121,7 @@ export class Lens {
     if (this.light) draw(this.passes.plain, null);
     else { draw(this.passes.shade, this.shade); draw(this.passes.calm, this.calm); draw(this.passes.soft, this.soft); draw(this.passes.last, null); }
     if (!this.tried) { this.tried = true; draw(this.passes.plain, this.shade); }
-    r.autoClear = false; r.shadowMap.autoUpdate = false;
+    r.autoClear = false; r.shadowMap.autoUpdate = r.shadowMap.needsUpdate = false;
     camera.layers.set(OVERLAY); r.render(scene, camera);
     camera.layers.mask = mask; r.autoClear = auto; r.shadowMap.autoUpdate = shadows;
   }

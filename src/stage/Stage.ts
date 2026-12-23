@@ -79,6 +79,7 @@ export class Stage {
         const figure = new Figure(g, c.look ?? {}, i + 1, this.o.high, c.pose, pictures);
         figure.root.position.set(...c.at);
         figure.root.rotation.y = c.turn * THREE.MathUtils.DEG2RAD;
+        await figure.lighten();
         people.set(c.id, { figure, spec: c });
         onStep?.();
       }));
@@ -236,6 +237,7 @@ export class Stage {
     });
     top.add(this.group); top.updateMatrixWorld(true);
     const eye = b.people.get(b.place.hero)!.figure.root.localToWorld(new THREE.Vector3(0, b.laid ? 0.9 : 1.15, 0.45)), maker = new THREE.PMREMGenerator(renderer);
+    renderer.shadowMap.needsUpdate = true;
     b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: 128, position: eye });
     maker.dispose(); up?.add(this.group);
     for (const [mesh, m] of real) mesh.material = m;
@@ -246,6 +248,14 @@ export class Stage {
     b.lit = [];
     b.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.isMeshStandardMaterial) { m.envMap = b.around!.texture; m.needsUpdate = true; b.lit!.push(m); } });
   }
+
+  /** Height of a grown person at this spot, in pixels of the drawing. */
+  private tall(o: THREE.Object3D, cam: THREE.PerspectiveCamera) {
+    const far = Math.max(0.3, o.getWorldPosition(this.spare).add(this.up).distanceTo(cam.position) - 0.4);
+    return (this.o.renderer.domElement.height * (this.o.high ? 1 : 0.8) * 1.65) / (2 * Math.tan((cam.fov * Math.PI) / 360) * far);
+  }
+  private readonly spare = new THREE.Vector3();
+  private readonly up = new THREE.Vector3(0, 0.9, 0);
 
   private towardsHero(c: CastMember, _pose: PoseId) {
     const [x, , z] = c.at;
@@ -287,6 +297,7 @@ export class Stage {
     for (const { figure, spec } of b.people.values()) {
       figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
       if (!figure.root.visible) continue;
+      figure.detail(this.tall(figure.root, d.camera));
       const hero = spec.id === b.place.hero;
       figure.update(instant ? 10 : dt, { breath: hero || s.glow.includes('together') ? d.breath : 0.5 - 0.5 * Math.cos(t * 1.4 + spec.at[0] * 5), tremor: hero ? d.tremor : 0, time: t, still: !moving });
       if (b.place.carry && figure.holds === 'torch') figure.shine(b.place.carry);

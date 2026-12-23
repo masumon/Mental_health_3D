@@ -90,6 +90,9 @@ export class AnatomyEngine {
   private cut = 0;
   private dirty = true;
   private disposed = false;
+  /** Being made ready behind the loading picture: nothing to draw yet. */
+  private busy = false;
+  private odd = false;
   private still = false;
   private frames = 0;
   private fps = 0;
@@ -187,7 +190,8 @@ export class AnatomyEngine {
       report();
     })]);
     if (this.disposed) return;
-    await this.warm(places[0]);
+    this.busy = true;
+    try { await this.warm(places[0]); } finally { this.busy = false; }
     if (this.disposed) return;
     if (this.state) this.applyState(this.state, true);
     this.dirty = true;
@@ -223,7 +227,7 @@ export class AnatomyEngine {
       const all = r.getViewport(new THREE.Vector4()), mask = camera.layers.mask;
       if (this.lens) this.lens.canvas.viewport.set(0, 0, 8, 8); else r.setViewport(0, 0, 8, 8);
       if (this.lens) r.setRenderTarget(this.lens.canvas);
-      r.render(scene, camera);
+      r.shadowMap.needsUpdate = true; r.render(scene, camera);
       if (this.lens) this.lens.canvas.viewport.set(0, 0, this.lens.canvas.width, this.lens.canvas.height); else r.setViewport(all);
       camera.layers.mask = mask;
       for (const m of hidden) m.visible = false;
@@ -235,6 +239,8 @@ export class AnatomyEngine {
     gl.flush();
     while (sign && !this.disposed && performance.now() - since < 30000 && gl.clientWaitSync(sign, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((ok) => setTimeout(ok, 16));
     if (sign) gl.deleteSync(sign);
+    // Time spent on getting ready says nothing about how fast the phone draws.
+    this.frames = 0; this.slowSince = 0; this.fpsAt = performance.now();
     this.dirty = true;
   }
 
@@ -482,6 +488,7 @@ export class AnatomyEngine {
   private readonly frame = (now: number) => {
     if (this.disposed) return;
     this.timer.update(now);
+    if (this.busy) return;
     if (this.step(Math.min(this.timer.getDelta(), 0.1))) this.draw();
   };
 
@@ -555,6 +562,10 @@ export class AnatomyEngine {
   }
 
   private draw() {
+    // People move slowly; their shadows may follow at every second picture, which halves that work.
+    const shadow = this.renderer.shadowMap;
+    this.odd = !this.odd;
+    shadow.autoUpdate = false; shadow.needsUpdate = this.still || this.odd;
     if (this.lens) {
       const there = this.stage?.presence ?? 0, inside = this.state?.stage?.inside ?? 0;
       this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
