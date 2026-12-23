@@ -119,7 +119,8 @@ const SKIN_HEAD = /* glsl */ `
 uniform sampler2D uFace;
 uniform vec3 uBrow;
 uniform vec3 uTraits; // thickness of the brows, age, colour of the lips
-float faceIn; vec4 faceAt; vec2 faceUv;`;
+uniform vec3 uCrease; // folds this moment's feeling presses into the skin: across the forehead, between the brows, beside the mouth
+float faceIn, foldIn; vec4 faceAt; vec2 faceUv;`;
 const SKIN_COLOR = /* glsl */ `#include <color_fragment>
   faceUv = vPart * 2. - .5;
   vec2 rim2 = smoothstep(vec2(0.), vec2(.02), faceUv) * smoothstep(vec2(1.), vec2(.98), faceUv);
@@ -129,8 +130,10 @@ const SKIN_COLOR = /* glsl */ `#include <color_fragment>
   vec2 q = vec2(abs(faceUv.x - .5) * 21., faceUv.y * 19. - 11.5);
   float inBrow = smoothstep(.75, 1., q.x) * step(q.x, 5.7) * step(1.15, q.y) * step(q.y, 3.05);
   float hairs = faceIn * inBrow * smoothstep(.42 - .34 * uTraits.x, 1.02 - .2 * uTraits.x, faceAt.r);
-  float lines = faceIn * (1. - inBrow) * faceAt.r * uTraits.y;
+  float folds = uTraits.y + uCrease.x * smoothstep(2.7, 3.1, q.y) + uCrease.y * step(q.x, 1.) * smoothstep(1.1, 1.4, q.y) * step(q.y, 2.7) + uCrease.z * (1. - smoothstep(-4.2, -3.7, q.y));
+  float lines = faceIn * (1. - inBrow) * faceAt.r * folds;
   float lips = faceIn * faceAt.g, deep = faceIn * faceAt.a;
+  foldIn = deep;
   // The rim of an open eye is dark; on a closed lid that rim is out in the light, so its paint goes.
   deep *= 1. - uShut * smoothstep(.6, 1.1, q.x) * step(q.x, 6.2) * step(-2.6, q.y) * step(q.y, 1.6);
   vec3 skin = diffuseColor.rgb;
@@ -145,8 +148,8 @@ const SKIN_ROUGH = /* glsl */ `#include <roughnessmap_fragment>
   roughnessFactor = clamp(roughnessFactor - faceIn * (.13 * oily + .2 * lips) + .25 * hairs, .3, 1.);`;
 const SKIN_BUMP = /* glsl */ `#include <normal_fragment_maps>
   normal = bump(-vViewPosition, normal, faceIn * ((faceAt.b - .5) * .0005 - lines * .0009));`;
-/** Light goes a little way into skin: it wraps round the edge of the shadow, and the edge turns red. */
-const SKIN_LIGHT = 'vec3 irradiance = mix(vec3(dotNL), clamp((dot(geometryNormal, directLight.direction) + vec3(.34, .13, .07)) / (1. + vec3(.34, .13, .07)), 0., 1.), .85) * directLight.color;';
+/** Light goes a little way into skin: it wraps round the edge of the shadow, and the edge turns red. Not in a fold: the rim of a half-closed lid would glow. */
+const SKIN_LIGHT = 'vec3 wrap = vec3(.34, .13, .07) * (1. - smoothstep(.0, .3, foldIn)); vec3 irradiance = mix(vec3(dotNL), clamp((dot(geometryNormal, directLight.direction) + wrap) / (1. + wrap), 0., 1.), .85) * directLight.color;';
 
 const HAIR_HEAD = /* glsl */ `
 float hash1(float x) { return fract(sin(x * 91.7) * 4375.85); }
@@ -183,7 +186,7 @@ const EYE_TAIL = /* glsl */ `
   outgoingLight += vec3(1., .96, .9) * (smoothstep(.988, .996, dot(reflect(-ev, en), normalize(vec3(-.32, .48, .82)))) * .85 + .05 * pow(1. - abs(dot(en, ev)), 3.));
   outgoingLight *= 1. - .95 * uShut;`;
 
-export interface PersonUniforms { uXray: { value: number }; uFade: { value: number }; uDrain: { value: number }; uShut: { value: number }; uGlow: { value: THREE.Color }; }
+export interface PersonUniforms { uXray: { value: number }; uFade: { value: number }; uDrain: { value: number }; uShut: { value: number }; uGlow: { value: THREE.Color }; uCrease: { value: THREE.Vector3 }; }
 
 export function surface(part: string, high: boolean, notes: Partial<FaceNotes & ClothNotes>, pictures: FacePictures, shared: PersonUniforms): THREE.MeshStandardMaterial {
   const s = ROUGH[part] ?? { roughness: 0.9 };

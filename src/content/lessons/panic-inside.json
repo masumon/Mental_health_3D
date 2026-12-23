@@ -1263,7 +1263,12 @@
       "baker-2022"
      ],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "ashamed"
+       }
+      }
      },
      "audio": null
     },
@@ -1731,7 +1736,7 @@
        "mood": 0,
        "stretch": 0,
        "poses": {
-        "hero": "sit"
+        "hero": "tired"
        }
       }
      },

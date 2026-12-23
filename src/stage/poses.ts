@@ -76,6 +76,8 @@ export const POSES = {
   /** Sits up: something is wrong with the friend. */
   notice: of(sit, { lean: 14, nod: 2, ease: 0, worry: 0.7, mouth: 0.3, handL: [0.12, 0.62, 0.32], handR: [-0.12, 0.62, 0.32], aimL: [-0.12, -0.12, 1], aimR: [0.12, -0.12, 1] }),
   tired: of(sit, { lean: 7, nod: 13, headTilt: 4, eyes: [0, -10], ease: 0.2, worry: 0.15 }),
+  /** Laughed at, or sure that it is their own fault: made small, turned a little away, the eyes on the floor, the hands holding each other. */
+  ashamed: of(sit, { lean: 9, turn: -5, look: -9, nod: 17, headTilt: -5, eyes: [-7, -13], shoulders: 0.022, worry: 0.8, ease: 0, handL: [0.035, 0.625, 0.255], handR: [-0.035, 0.62, 0.26], palmL: [-1, -0.35, 0], palmR: [1, -0.35, 0], aimL: [-0.65, -0.05, 0.75], aimR: [0.65, -0.05, 0.75], elbowL: [0.6, -1, -0.3], elbowR: [-0.6, -1, -0.3], curlL: 0.7, curlR: 0.75, footL: [0.07, 0, 0.33], footR: [-0.07, 0, 0.31] }),
   /** Turned to someone on the left, talking or listening. */
   toLeft: of(sit, { turn: 16, look: 40, eyes: [6, 0], nod: 3, ease: 0.4 }),
   toRight: of(sit, { turn: -16, look: -40, eyes: [-6, 0], nod: 3, ease: 0.4 }),

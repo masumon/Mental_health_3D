@@ -47,15 +47,34 @@ const FACE = {
   ease: { 'mouth-corner-puller': 0.45, 'eye-left-slit': 0.18, 'eye-right-slit': 0.18 },
   breath: { 'mouth-parling': 0.5, 'mouth-open': 0.12 },
 };
+/**
+ * A face that can feel: single muscles instead of whole looks, the two sides apart wherever a real face is uneven. The story's
+ * `worry` and `ease` are put together from these at run time (src/stage/face.ts), so no story has to change.
+ */
+const UNITS = {
+  blink: { 'eye-left-closure': 1, 'eye-right-closure': 1 },
+  wide: { 'eye-left-opened-up': 1, 'eye-right-opened-up': 1 },
+  browUp: { 'eyebrows-left-up': 1, 'eyebrows-right-up': 1 },
+  down: { 'mouth-depression': 1 }, press: { 'mouth-compression': 1 }, spread: { 'mouth-retraction': 1 }, part: { 'mouth-parling': 1 }, jaw: { 'mouth-open': 1 },
+  ...Object.fromEntries([['L', 'left', 'l'], ['R', 'right', 'r']].flatMap(([s, side, x]) => [
+    [`squint${s}`, { [`eye-${side}-slit`]: 1 }], [`browIn${s}`, { [`eyebrows-${side}-inner-up`]: 1 }], [`browDown${s}`, { [`eyebrows-${side}-down`]: 1 }],
+    [`cheek${s}`, { [`${x}-cheek-trans-up`]: 1, [`${x}-cheek-volume-incr`]: 0.35 }], [`smile${s}`, { 'mouth-corner-puller': 1 }],
+  ])),
+};
+/** Who has it. The others keep the four old looks until this face has been seen and called right. */
+const FEELS = new Set(['rakib']);
+/** Only one half of a unit that MakeHuman has for the whole mouth; the halves add up to the whole. */
+const half = (d, s) => new Map([...d].map(([i, o]) => { const k = clamp01(0.5 + (mh.base[i][0] * (s === 'L' ? 1 : -1)) / 0.24), w = k * k * (3 - 2 * k); return [i, o.map((c) => c * w)]; }).filter(([, o]) => o.some((c) => Math.abs(c) > 1e-6)));
 const weights = mh.base.map(() => new Map());
 for (const [b, list] of Object.entries(mh.weights)) { const n = follow(b); for (const [i, w] of list) if (w > 0) weights[i].set(n, (weights[i].get(n) ?? 0) + w); }
 for (const m of weights) { let s = 0; for (const w of m.values()) s += w; if (s) for (const [k, w] of m) m.set(k, w / s); }
-const deltas = Object.fromEntries(Object.entries(FACE).map(([k, mix]) => [k, mh.delta(mix)]));
+const moves = (set) => Object.fromEntries(Object.entries(set).map(([k, mix]) => [k, k.startsWith('smile') ? half(mh.delta(mix), k.at(-1)) : mh.delta(mix)]));
+const looks = moves(FACE), units = moves(UNITS);
 
 /** How much of a body is a child's: lighter lips and finer brows, as in docs/3d-technology.md §1 step 7. */
 const kid = (spec) => (spec.age.baby ?? 0) + (spec.age.child ?? 0);
 
-function figure(spec) {
+function figure(spec, deltas) {
   const race = { caucasian: 0.5, asian: 0.27, african: 0.23 };
   const mix = {};
   for (const [age, a] of Object.entries(spec.age)) {
@@ -267,7 +286,7 @@ function simplify(m, keep, lock) {
 }
 
 async function write(name, spec) {
-  const kit = figure(spec), { J } = kit;
+  const deltas = FEELS.has(name) ? units : looks, kit = figure(spec, deltas), { J } = kit;
   const f = face(kit, spec), k = { ...kit, Mesh, Near, rgb, mix3, smooth, lerp, clamp01, sheet, spline, vert, Vector3, lighten: simplify };
   const bare = new Mesh([...kit.body.v], [...kit.body.f]), parts = spec.dress(k, f);
   // The scalp darkens towards the hair, and what lies well under the hair is left out.
@@ -307,10 +326,10 @@ async function write(name, spec) {
       .setMaterial(doc.createMaterial(part).setDoubleSided(!!given.both).setExtras(part === 'skin' ? { brow: rgb(spec.hairColor), thick: (spec.brow ?? 1) * (1 - 0.35 * kid(spec)), age: spec.age.old ?? 0, lip: (spec.sex === 'female' ? 0.9 : 0.3) * (1 - 0.6 * kid(spec)) } 
       : given.look ? { ...given.look, band: given.look.band ? rgb(given.look.band) : null, extra: given.look.extra ? rgb(given.look.extra) : null } : {}));
     if (given.look) prim.setAttribute('TEXCOORD_1', acc('VEC2', Float32Array, m.v.flatMap((v) => [clamp01((v.e ?? 1) * 2), v.q ?? 0])));
-    const shapes = Object.keys(FACE).filter((k) => m.v.some((v) => v.m[k]));
+    const shapes = Object.keys(deltas).filter((k) => m.v.some((v) => v.m[k]));
     const mesh = doc.createMesh(part).addPrimitive(prim);
     if (shapes.length && spec.face !== false) {
-      const all = Object.keys(FACE);
+      const all = Object.keys(deltas);
       for (const k of all) {
         const moved = new Mesh(m.v.map((v) => (v.m[k] ? { ...v, p: v.p.clone().add(v.m[k]) } : v)), m.f), mn = moved.normals();
         prim.addTarget(doc.createPrimitiveTarget(k).setAttribute('POSITION', acc('VEC3', Float32Array, m.v.flatMap((v) => (v.m[k] ?? new Vector3()).toArray()))).setAttribute('NORMAL', acc('VEC3', Float32Array, mn.flatMap((x, i) => x.clone().sub(n[i]).toArray()))));

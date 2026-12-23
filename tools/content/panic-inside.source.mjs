@@ -82,7 +82,7 @@ export default {
       state: start('mess', 'mate', { away: ['near'], poses: { hero: 'storm', mate: 'shrug' }, mood: 0.2 }, { physiology: high }),
       segments: [
         { text: 'এই, ঢং করিস না তো।', ev: ['hewitt-2021', 'baker-2022'], voice: 'other', who: 'mate' },
-        { text: 'কথাটা বুকে লাগে। ভেতরের কষ্ট তো বাইরে থেকে দেখা যায় না।', ev: ['hewitt-2021', 'baker-2022'], cue: { view: 'face' } },
+        { text: 'কথাটা বুকে লাগে। ভেতরের কষ্ট তো বাইরে থেকে দেখা যায় না।', ev: ['hewitt-2021', 'baker-2022'], cue: { view: 'face', stage: { poses: { hero: 'ashamed' } } } },
         { text: 'তানভীর এবার তাকিয়ে দেখল। রাকিবের মুখ ফ্যাকাশে।', ev: [], cue: { view: 'mate', stage: { poses: { mate: 'notice' } } } },
         { text: 'আমি আছি। কোথাও যাচ্ছি না।', ev: ['mindwell-helper'], ...tanvir, cue: { view: 'pair', stage: { away: ['mate'] } } },
         { text: 'আমি আস্তে ছাড়ছি। চাইলে আমার সঙ্গে ছাড়।', ev: ['mindwell-helper'], ...tanvir, cue: { physiology: rising, ease: 8, stage: { glow: ['together'], poses: { hero: 'ground' } } } },
@@ -109,7 +109,7 @@ export default {
         { text: 'এবার হালকা করে শ্বাস নিন, বুক ভরে নয়। আস্তে ছাড়ুন।', ev: ['nhs-breathing'], cue: { view: 'chest', physiology: { ...calm, heartRate: 96, breathRate: 7 }, ease: 5, stage: { poses: { hero: 'belly' }, glow: [], mood: 0.1 } } },
         { text: 'মাথা ঘুরলে বা অস্থির লাগলে শ্বাসের দিকে মন দেওয়া থামান।', ev: ['meuret-ritz-2010', 'baker-2022'], cue: { view: 'pair' } },
         { text: 'দেখুন, হৃৎপিণ্ড আস্তে আস্তে শান্ত হচ্ছে। বেশির ভাগ সময় পাঁচ থেকে বিশ মিনিট লাগে। কারও আরও বেশি।', ev: ['nhs-panic-disorder', 'nhs-wales-panic'], cue: { ...into('heart', chest), physiology: calm, ease: 14 } },
-        { text: 'ঘরটা আবার আগের মতো।', ev: [], cue: { ...back('wide', { mood: 0, stretch: 0, poses: { hero: 'sit' } }) } },
+        { text: 'ঘরটা আবার আগের মতো।', ev: [], cue: { ...back('wide', { mood: 0, stretch: 0, poses: { hero: 'tired' } }) } },
       ],
       interaction: {
         type: 'settle', cue: into('person', { ...person, ...all(CORTEX, 'ghost'), airways: 'solid' }), prompt: 'আস্তে শ্বাস ছাড়ুন, আর প্রতিবার একবার ছুঁয়ে দিন।',
