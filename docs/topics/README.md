@@ -20,7 +20,7 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T08](T08.md) | সন্তান জন্মের পর | 3 | being built now, on a story/ branch, by story builder 1 |
 | [T10](T10.md) | সন্তান না হওয়া, বা হারানো | 3 | being built now, on a story/ branch, by story builder 2 |
 | [T30](T30.md) | যাঁদের "পাগল" বলা হয় | 4 | being built now, on a story/ branch, by story builder 4 |
-| [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | being built now, on a story/ branch, by story builder 5 |
+| [T25](T25.md) | খচখচে চিন্তা ও বারবার করা (OCD) | 4 | done |
 | [T31](T31.md) | ভুলে যাওয়া ও স্মৃতি | 4 | being built now, on a story/ branch, by story builder 5 |
 | [T11](T11.md) | পুরুষের চাপ: বেকারত্ব, দেনা, প্রবাস, নতুন বাবা | 5 | being built now, on a story/ branch, by story builder 5 |
 | [T27](T27.md) | কাজের চাপ ও রাগ | 5 | being built now, on a story/ branch, by story builder 5 |
