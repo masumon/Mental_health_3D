@@ -76,6 +76,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 - [ ] Start page and end page of each story after the text changes
 - [ ] The lines added to older stories, with the picture under each: `in-thoughts-3b`, `in-thoughts-4b`, `in-belief-6`, `te-outside-5`, `te-help-5b`, `un-help-5b`, `sl-help-5a`, `dr-wake-5`, `dr-help-4b`, `lo-help-2b`, `lo-help-5b`, `oc-doctor-6b`, `at-help-3b`, `co-help-3b`
 - [ ] TalkBack with a person
+- [ ] The ABO ENTERPRISE link in the first page's foot and on the About page: whether it opens the right page. The site could not be reached from the cloud; only the address on the link was checked
 
 ## Not heard
 

@@ -10,6 +10,7 @@ import { ReviewNote, SettingsSheet } from './common';
 import { ExplorePage } from './ExplorePage';
 import { FamilyPage } from './FamilyPage';
 import { FeelPage } from './FeelPage';
+import { Credit } from './Foot';
 import { HelpPage } from './HelpPage';
 import { InsideList } from './InsideList';
 import { InsidePage } from './InsidePage';
@@ -145,13 +146,13 @@ function About() {
       <p>সূত্রগুলো পড়া হয়েছে ২২ ও ২৩ ডিসেম্বর ২০২৬। জরুরি নম্বর মিলিয়ে দেখার তারিখ <a href="#/help">সাহায্যের পাতায়</a> আছে।</p>
       <h2>ভুল চোখে পড়লে</h2>
       <p>কোনো কথা ভুল, কষ্টদায়ক বা বোঝা কঠিন মনে হলে জানাতে পারেন। পাতাটি সবাই পড়তে পারে, তাই নিজের নাম বা কষ্টের কথা সেখানে লিখবেন না। <a href={ISSUES} target="_blank" rel="noreferrer noopener">ভুল জানান</a></p>
-      {o.name && <><h2>যোগাযোগ</h2><p>{[o.name, o.address, o.phone, o.email, o.website].filter(Boolean).join(', ')}</p></>}
+      {(o.address || o.phone || o.email) && <><h2>যোগাযোগ</h2><p>{[o.address, o.phone, o.email].filter(Boolean).join(', ')}</p></>}
       <h2>গোপনীয়তা</h2>
       <p>অ্যাকাউন্ট লাগে না। আপনার নাম, উত্তর বা ব্যবহারের তথ্য সংগ্রহ করা হয় না। শুধু লেখার আকার বা কণ্ঠের মতো পছন্দ, আর কোন পাঠে থেমেছিলেন, আপনার যন্ত্রে থাকে। সংবেদনশীল পাঠের বেলায় সেটুকুও রাখা হয় না। আরামের সেটিংসে "গোপনীয়তা" থেকে সব মুছে ফেলা যায়।</p>
       <h2>স্কুল, ক্লিনিক বা বাড়ির জন্য</h2>
       <p>দেয়ালে লাগানোর মতো এক পাতা: <a href="#/poster">কারও মন ভেঙে গেলে</a>। কাছের মানুষকে দেখানোর কার্ড: <a href="#/family">আমার কথাটা দেখাই</a>।</p>
       <h2>নির্মাতা</h2>
-      <p><a href={DEVELOPER.url} target="_blank" rel="noreferrer noopener">{DEVELOPER.name} (@{DEVELOPER.handle})</a></p>
+      <div className="foot"><Credit /></div>
       <h2>লাইসেন্স ও কৃতজ্ঞতা</h2>
       <ul>
         <li>3D anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International। অংশগুলো একত্র করা, সরল করা ও রং করা হয়েছে। <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">লাইসেন্স</a></li>

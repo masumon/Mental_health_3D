@@ -287,9 +287,10 @@ describe('catalogue', () => {
 
 describe('configuration', () => {
   it('keeps the developer credit in code', () => {
-    expect(DEVELOPER).toEqual({ name: 'Sumon', handle: 'masumon', url: 'https://github.com/masumon' });
+    expect(DEVELOPER).toEqual({ name: 'MUMAIN AHMED', handle: 'masumon', url: 'https://github.com/masumon' });
     expect(Object.isFrozen(DEVELOPER)).toBe(true);
-    expect(readFileSync('src/ui/App.tsx', 'utf8')).toContain('DEVELOPER.name');
+    expect(readFileSync('src/ui/Foot.tsx', 'utf8')).toContain('DEVELOPER.name');
+    expect(readFileSync('src/ui/App.tsx', 'utf8')).toContain('<Credit />');
     expect(readFileSync('src/config/site.config.json', 'utf8')).not.toContain('developer');
   });
   it('dials the official emergency number', () => {

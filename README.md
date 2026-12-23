@@ -82,4 +82,4 @@ npm run apk        # debug APK, Linux only. Windows: cd android, then .\gradlew.
 - [Privacy and security](docs/privacy-and-security.md)
 - [Risks, known issues and roadmap](docs/risks-and-roadmap.md)
 
-Developer: [Sumon (@masumon)](https://github.com/masumon). Business details live in `src/config/site.config.json`; the developer credit is code, in `src/config/developer.ts`.
+Developer: [MUMAIN AHMED](https://github.com/masumon). Powered by [ABO ENTERPRISE](https://www.aboenterprise.com). Business details live in `src/config/site.config.json`; the developer credit is code, in `src/config/developer.ts`.
