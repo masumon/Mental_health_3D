@@ -111,7 +111,7 @@ export default {
     },
     {
       id: 'co-door', title: 'দরজাটা একটু খুলল', beat: 'companion', lens: 'inside', setting: 'urban',
-      state: start('bhara', 'pair', { ...beside, poses: { hero: 'hold', near: 'listen' }, stretch: 0.8, mood: 0.2 }, { physiology: wary }),
+      state: start('bhara', 'pair', { ...beside, poses: { hero: 'hold', near: 'toRight' }, stretch: 0.8, mood: 0.2 }, { physiology: wary }),
       segments: [
         { text: 'বললে আপনি বিশ্বাস করবেন?', ev: ['who-lives-2014'], ...salma, cue: { view: 'face' } },
         { text: 'আমি আপনাকে বিশ্বাস করি।', ev: ['womensaid-talk', 'refuge-supporter'], ...jamila, cue: { view: 'near', stage: { poses: { near: 'offerRight', hero: 'toLeft' } } } },
@@ -122,9 +122,9 @@ export default {
         type: 'say', prompt: 'আপনি জমিলার জায়গায় হলে কী বলতেন?',
         options: [
           { text: 'আমি শুনছি। দোষ আপনার নয়।', fits: true, cue: { view: 'pair', stage: { stretch: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বিশ্বাস আর শোনা, দুটোই আগে। খুঁটিয়ে জেরা নয়।', evidence: ['who-lives-2014', 'refuge-supporter'] },
-          { text: 'দুজনকে বসিয়ে মিটমাট করে দিই?', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'hold', near: 'listen' } } }, reply: 'সামনে বসিয়ে কথা তুললে পরে তাঁর বিপদ বাড়তে পারে।', evidence: ['who-lives-2014', 'womensaid-talk'] },
+          { text: 'দুজনকে বসিয়ে মিটমাট করে দিই?', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'hold', near: 'toRight' } } }, reply: 'সামনে বসিয়ে কথা তুললে পরে তাঁর বিপদ বাড়তে পারে।', evidence: ['who-lives-2014', 'womensaid-talk'] },
           { text: 'আপনি কী চান? আমি আছি।', fits: true, cue: { view: 'pair', stage: { stretch: 0, poses: { hero: 'tellLeft', near: 'toRight' } } }, reply: 'সিদ্ধান্ত তাঁর হাতে থাকলে তিনি নিজের জোরটা ফিরে পান।', evidence: ['who-lives-2014', 'refuge-supporter'] },
-          { text: 'আমি গিয়ে ওকে ধরছি!', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'brace', near: 'listen' } } }, reply: 'রাগটা বোঝা যায়। কিন্তু এতে সালমার আর আপনার, দুজনেরই বিপদ হতে পারে।', evidence: ['ndah-supporter', 'womensaid-talk'] },
+          { text: 'আমি গিয়ে ওকে ধরছি!', fits: false, cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'brace', near: 'toRight' } } }, reply: 'রাগটা বোঝা যায়। কিন্তু এতে সালমার আর আপনার, দুজনেরই বিপদ হতে পারে।', evidence: ['ndah-supporter', 'womensaid-talk'] },
         ],
       },
     },

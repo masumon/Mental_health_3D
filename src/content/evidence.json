@@ -97,7 +97,7 @@
    "kind": "reference",
    "url": "https://www.apa.org/topics/stress/body",
    "reviewed": "2024-10-21",
-   "supports": "চাপে পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃৎস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
+   "supports": "চাপে হাইপোথ্যালামাস, পিটুইটারি ও অ্যাড্রিনালের সংকেতে কর্টিসল বাড়া, লম্বা চাপে শরীর ক্লান্ত হওয়া; পেশি শক্ত হওয়া, কাঁধ, ঘাড় ও মাথার পেশি অনেক দিন শক্ত থাকার সঙ্গে মাথাব্যথার সম্পর্ক, খিদে কমা বা বাড়া, পেটের অস্বস্তি, হৃৎস্পন্দন বাড়া; দ্রুত শ্বাস কারও কারও প্যানিক অ্যাটাক ডেকে আনতে পারে",
    "limits": "সাধারণ চাপ নিয়ে লেখা, শুধু প্যানিক নিয়ে নয়"
   },
   {
@@ -1516,6 +1516,160 @@
    "reviewed": "2023",
    "supports": "সাধারণত শৈশবের শেষ থেকে তরুণ বয়সের মধ্যে শুরু; শিশু নিজের আচরণ অস্বাভাবিক বলে না-ও বুঝতে পারে, সাধারণত বাবা-মা বা শিক্ষক খেয়াল করেন",
    "limits": "যুক্তরাষ্ট্রের সাধারণ পুস্তিকা; ছাপার বছর পাতায় আবার মিলিয়ে নেওয়া দরকার"
+  },
+  {
+   "id": "who-infertility",
+   "org": "World Health Organization",
+   "title": "Infertility, fact sheet",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/infertility",
+   "supports": "নারী বা পুরুষের প্রজননতন্ত্রের একটা রোগ, ১২ মাস বা তার বেশি চেষ্টার পরও গর্ভ না হলে; জীবনে প্রায় ছয়জনে একজন; কারণ নারীর, পুরুষের বা অজানা; অপবাদ, সহিংসতা, বিষণ্নতা, উদ্বেগ ও নিজের দাম কম মনে হওয়া; অনেক জায়গায় দোষ শুধু নারীকে দেওয়া হয়",
+   "limits": "সারা পৃথিবীর হিসাব, বাংলাদেশের আলাদা হিসাব নয়"
+  },
+  {
+   "id": "nhs-infertility",
+   "org": "NHS",
+   "title": "Infertility",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/infertility/",
+   "reviewed": "2023-08-09",
+   "supports": "এক বছর চেষ্টার পর ডাক্তার; নারীর বয়স ৩৬ বা বেশি হলে বা আগে সমস্যা জানা থাকলে আরও আগে; প্রায় চারভাগের একভাগ ক্ষেত্রে কারণ পাওয়া যায় না; চিকিৎসায় সাফল্যের নিশ্চয়তা নেই",
+   "limits": "যুক্তরাজ্যের সেবাব্যবস্থার জন্য লেখা"
+  },
+  {
+   "id": "nhs-infertility-tests",
+   "org": "NHS",
+   "title": "Infertility: Diagnosis",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/infertility/diagnosis/",
+   "supports": "দুজনে একসঙ্গে যাওয়া ভালো; নারীর হরমোনের রক্ত পরীক্ষা, পুরুষের বীর্য পরীক্ষা; সময়টায় একে অন্যের পাশে থাকা",
+   "limits": "কোথায় কোন পরীক্ষা আগে হবে, তা দেশে আলাদা হতে পারে"
+  },
+  {
+   "id": "nhs-grief",
+   "org": "NHS",
+   "title": "Grief after bereavement or loss",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss",
+   "reviewed": "2026-07-14",
+   "supports": "শোক নানা রকম হারানোতে আসে; ধাক্কা, অসাড় লাগা, দুঃখ, ক্লান্তি, রাগ, অপরাধবোধ; কোনো ঠিক বা ভুল নিয়ম নেই; কথা বলা; দুই সপ্তাহের বেশি মন খারাপ থাকলে ডাক্তার",
+   "limits": "সন্তান না হওয়া নিয়ে আলাদা করে লেখা নয়"
+  },
+  {
+   "id": "mariecurie-grief",
+   "org": "Marie Curie",
+   "title": "Physical symptoms of grief",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://mariecurie.org.uk/information/grief/physical-symptoms",
+   "reviewed": "2025-03-05",
+   "supports": "শোকে বুক বা গলায় চাপ, পেট খালি লাগা, ঘুমের কষ্ট, ক্লান্তি হতে পারে; লক্ষণ ডাক্তারকে দেখিয়ে নেওয়া",
+   "limits": "মৃত্যুশোক নিয়ে লেখা, যুক্তরাজ্যের একটি দাতব্য সংস্থার পাতা"
+  },
+  {
+   "id": "hse-miscarriage",
+   "org": "HSE, Ireland",
+   "title": "After a miscarriage",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.hse.ie/conditions/miscarriage/recovery/",
+   "reviewed": "2024-06-04",
+   "supports": "বেশি রক্ত, তীব্র ব্যথা, দুর্গন্ধ স্রাব বা ৩৮ ডিগ্রির বেশি জ্বর হলে দেরি না করে চিকিৎসা; সঙ্গীর কষ্ট অনেক সময় চোখ এড়িয়ে যায়",
+   "limits": "আয়ারল্যান্ডের পাতা; পাতায় দেওয়া জরুরি যোগাযোগ এ দেশের নয়"
+  },
+  {
+   "id": "govscot-miscarriage",
+   "org": "Scottish Government",
+   "title": "Miscarriage",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.gov.scot/publications/miscarriage/pages/1/",
+   "supports": "অনেক বা অনেক দিন রক্ত, বাড়তে থাকা ব্যথা বা জ্বর হলে হাসপাতালে যোগাযোগ",
+   "limits": "স্কটল্যান্ডের সেবার জন্য লেখা"
+  },
+  {
+   "id": "govscot-partners",
+   "org": "Scottish Government",
+   "title": "Miscarriage: dads and partners",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.gov.scot/publications/miscarriage-dads-partners/pages/1/",
+   "supports": "খুব কম সময়ই কারও কোনো কাজের জন্য হয়; সবাই স্ত্রীর খবর নেয়, সঙ্গীর নয়; কাকে, কখন, কীভাবে বলবেন দুজনে ঠিক করা",
+   "limits": "স্কটল্যান্ডের পাতা, শুধু গর্ভের সন্তান হারানো নিয়ে"
+  },
+  {
+   "id": "hexi-men",
+   "org": "Health Experience Insights (HEXI), University of Oxford",
+   "title": "Infertility: Men's experiences coping with infertility",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://hexi.ox.ac.uk/infertility/men-and-coping-with-infertility",
+   "supports": "পুরুষেরা স্ত্রীর জন্য শক্ত থাকতে গিয়ে নিজের কষ্ট লুকানোর কথা বলেছেন",
+   "limits": "যুক্তরাজ্যের মানুষের সাক্ষাৎকার, কতজন এমন তা বলে না"
+  },
+  {
+   "id": "hexi-counselling",
+   "org": "Health Experience Insights (HEXI), University of Oxford",
+   "title": "Infertility: Counselling for fertility-related concerns",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://hexi.ox.ac.uk/infertility/counselling-for-fertility-issues",
+   "supports": "কাউন্সেলিং কারও কারও কাজে লেগেছে, কথা বলা সহজ করেছে; সবার লাগেনি",
+   "limits": "যুক্তরাজ্যের মানুষের সাক্ষাৎকার, চিকিৎসার ফল মাপা হয়নি"
+  },
+  {
+   "id": "bacp-infertility",
+   "org": "British Association for Counselling and Psychotherapy, Private Practice",
+   "title": "Relationships and infertility",
+   "year": "2016",
+   "kind": "commentary",
+   "url": "https://www.bacp.co.uk/bacp-journals/private-practice/2016/winter/relationships-and-infertility",
+   "supports": "না-পাওয়ার শোক গভীর, কিন্তু চোখে দেখা যায় না; পুরুষ কষ্ট লুকাতে পারেন; দুজন দূরে সরে যেতে পারেন",
+   "limits": "একজন থেরাপিস্টের অভিজ্ঞতার লেখা, গবেষণা নয়"
+  },
+  {
+   "id": "hasan-2023",
+   "org": "Hasan ABMN, Sharif AB, Jahan I, Begum MR. PLOS Global Public Health 2023",
+   "title": "Mental health status and the quality of life of infertile women receiving fertility treatment in Bangladesh: A cross-sectional study",
+   "year": "2023",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10712886/",
+   "supports": "ঢাকার এক কেন্দ্রের ৩০০ নারীর ৫৯.৭ শতাংশ বিষণ্নতার, ৫৫ শতাংশ উদ্বেগের লক্ষণ জানিয়েছেন",
+   "limits": "একটি কেন্দ্র, শুধু নারী, এক সময়ের ছবি; প্রশ্নপত্রের লক্ষণ, রোগনির্ণয় নয়"
+  },
+  {
+   "id": "nahar-2014",
+   "org": "Nahar P, van der Geest S. Medical Anthropology Quarterly 2014;28(3):381-398",
+   "title": "How Women in Bangladesh Confront the Stigma of Childlessness: Agency, Resilience, and Resistance",
+   "year": "2014",
+   "kind": "study",
+   "url": "https://ufdcimages.uflib.ufl.edu/IR/00/00/43/65/00001/Nahar%20and%20van%20der%20Geest%202014.pdf",
+   "supports": "নিঃসন্তান নারীরা অনুষ্ঠান থেকে দূরে রাখা, খোঁটা আর আরেক বিয়ের চাপের কথা বলেছেন",
+   "limits": "২০ জন নারীর জীবনকথা, ২০০৩-০৪ সালের; অনুষ্ঠান থেকে দূরে রাখার কথাটা মূলত গ্রামের, আরেক বিয়ে শহরে কম, চাপ সেখানেও আছে"
+  },
+  {
+   "id": "cdc-lead-2012",
+   "org": "US Centers for Disease Control and Prevention, MMWR 2012;61(33):641-646",
+   "title": "Lead Poisoning in Pregnant Women Who Used Ayurvedic Medications from India, New York City, 2011-2012",
+   "year": "2012",
+   "kind": "study",
+   "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6133a1.htm",
+   "supports": "গর্ভধারণ বা গর্ভের জন্য খাওয়া কিছু ভেষজ বড়িতে সিসা পাওয়া, রক্তে সিসা বেড়ে যাওয়া",
+   "limits": "নিউইয়র্কের ছয়জন গর্ভবতী নারীর ঘটনা, তিনজন সন্তান হওয়ার জন্য খেয়েছিলেন, দেশের বাজারের পরীক্ষা নয়"
+  },
+  {
+   "id": "fda-ayurvedic-2025",
+   "org": "US Food and Drug Administration",
+   "title": "FDA warns about heavy metal poisoning associated with certain unapproved ayurvedic drug products",
+   "year": "2025",
+   "kind": "official",
+   "url": "https://www.fda.gov/drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products",
+   "supports": "অনুমোদনহীন কিছু ভেষজ পণ্যে সিসা, পারদ ও আর্সেনিকের সতর্কতা",
+   "limits": "যুক্তরাষ্ট্রের সতর্কতা; সব ভেষজ ওষুধ নিয়ে নয়"
   }
  ]
 }
