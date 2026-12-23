@@ -25,6 +25,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Hasan's junction (`after-trauma`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Rehana's yard (`jinn-or-fit`), also a neurologist and a religious scholar | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Sufia's yard (`after-flood`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tuni's room (`child-fear`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Grandfather's yard (`old-age`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

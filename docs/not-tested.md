@@ -84,6 +84,7 @@ Then tell the coding agent:
 | 2026-12-23 | `coming-back` | read only, not run | its browser suite `coming-back`, sound, a phone; its still pictures; the bus stand and its touch targets |
 | 2026-12-23 | `first-year` (Tania's first year) | read only, not run | types, unit tests, build, its browser suite `first-year`, sound, a phone; its still pictures. Look at: the five names on the jars from the `touch` view, the shadow on the night wall beside the partition, the hands on the pots, Arif's two places (at the door and at the stove) never both showing. The line between the strain of a new home and abuse by a specialist |
 | 2026-12-23 | `men` | read only, not run | its browser suite `men`, sound, a phone; its still pictures; the sack that grows on his shoulder, the river steps and the shared room abroad |
+| 2026-12-23 | `jinn-or-fit` (Rehana; new place `sondhya` built on `uthan`) | read only, not run | types, tests and build; its browser suite `jinn-or-fit`, sound, a phone; its still pictures; look at Rehana on her side on the mat (nothing passes through the floor, the shawl is under her head), at the three wires and the bulb, at whether her mother hides her from the camera, and measure that the bulb never flashes more than three times a second; the medical lines by a neurologist, the lines on belief by a religious scholar |
 
 ## Look here first: `postpartum`
 

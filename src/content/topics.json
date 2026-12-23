@@ -264,12 +264,19 @@
   "group": "mistaken"
  },
  {
-  "id": "t37",
+  "id": "jinn-or-fit",
   "title": "\"ভর করা\" ও খিঁচুনির মতো কাঁপা",
-  "line": "",
+  "line": "রেহানার উঠানের বাতি",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "mistaken"
+  "status": "PROTOTYPE",
+  "still": "jf-onset-5",
+  "beside": "jf-outside",
+  "group": "mistaken",
+  "feels": [
+   "ডাক শুনি, কিন্তু সাড়া দিতে পারি না",
+   "হঠাৎ শরীর শক্ত হয়ে যায় বা কাঁপে",
+   "সবাই বলে জিনে ধরেছে"
+  ]
  },
  {
   "id": "men",

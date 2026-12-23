@@ -42,7 +42,7 @@ done = written and on main, still REVIEW REQUIRED; whether it was ever run is in
 | [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | being built now, on story/bipolar |
 | [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on story/body-pain |
 | [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
-| T37 | "ভর করা" ও খিঁচুনির মতো কাঁপা | added later | being built now, on a story/ branch; its outline is not in the research file yet |
+| [T37](T37.md) | "ভর করা" ও খিঁচুনির মতো কাঁপা | 8 | done |
 | T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T39 | মন বসে না, স্থির থাকা যায় না (ADHD) | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T40 | খাওয়া আর শরীর নিয়ে কষ্ট | added later | being built now, on a story/ branch; its outline is not in the research file yet |
