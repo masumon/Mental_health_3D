@@ -413,12 +413,19 @@
   ]
  },
  {
-  "id": "t26",
+  "id": "all-eyes",
   "title": "লোকের সামনে ভয়",
-  "line": "",
+  "line": "সব চোখ আমার দিকে",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "young"
+  "status": "PROTOTYPE",
+  "still": "ae-class-4",
+  "beside": "ae-teacher",
+  "group": "young",
+  "feels": [
+   "লোকের সামনে গলা কাঁপে",
+   "মনে হয় সবাই আমাকেই দেখছে",
+   "ভয়ে কোথাও যেতে চাই না"
+  ]
  },
  {
   "id": "autism",

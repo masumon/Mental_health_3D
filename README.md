@@ -76,6 +76,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | A child far from home: Parul on a kitchen floor, Yusuf in a hostel, two quilts under one moon, 10 scenes | `#/lesson/child-away` | written, not run yet, REVIEW REQUIRED |
 | Attraction, dopamine, cortisol: one message at the end of a path of light, and four small lamps of her own life, 10 scenes | `#/lesson/attraction` | written, not yet run or seen, REVIEW REQUIRED |
 | The strong fear of one thing: Tithi, an interview on the ninth floor, and a lift that seems to shrink, 10 scenes | `#/lesson/phobia` | written, not run yet, REVIEW REQUIRED |
+| Fear in front of people: Nusrat, the class and the eyes, 10 scenes | `#/lesson/all-eyes` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
 | Calm steps and paced breathing | `#/calm` | works, REVIEW REQUIRED |
 | Help: 999, talk to someone, see a doctor | `#/help` | works, numbers checked 2026-12-22, 16699 on 2026-12-23 |

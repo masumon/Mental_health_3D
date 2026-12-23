@@ -163,6 +163,9 @@ export const POSES = {
   kneelCalm: of(stand, { hip: [0, 0.42, -0.02], lean: 14, nod: 16, eyes: [0, -10], worry: 0.05, ease: 0.45, handL: [0.12, 0.33, 0.42], palmL: [-0.2, -1, 0.1], aimL: [0.1, -0.35, 1], elbowL: [1, -0.1, -0.6], curlL: 0.15, handR: [-0.1, 0.42, 0.2], palmR: [0.1, -1, 0], aimR: [0.4, -0.2, 1], elbowR: [-1, -0.2, -0.6], curlR: 0.3, footL: [0.11, 0, -0.34], footR: [-0.11, 0, -0.34] }),
   /** Fallen: half on one side, eyes shut, face at rest. How a fit looks is told, not shown. */
   fallen: of(lie, { roll: 24, eyes: [0, -28], ease: 0.1, nod: 6, handL: [0.24, 0.98, 0.14], palmL: [-0.6, -0.3, -0.6], aimL: [-0.6, 0.6, 0.3], elbowL: [1, -0.6, 0.2], curlL: 0.7, handR: [-0.2, 0.92, 0.17], palmR: [0.6, -0.3, -0.6], aimR: [0.6, 0.6, 0.3], elbowR: [-1, -0.6, 0.2], curlR: 0.7, footL: [0.1, 0.05, 0.02], footR: [-0.1, 0.02, 0] }),
+  /** A sheet of paper in both hands, before a class: the eyes hide in it, the knees are close; and later the head is up and the voice comes. */
+  paper: of(stand, { lean: 4, nod: 20, eyes: [0, -12], shoulders: 0.034, worry: 0.75, ease: 0, mouth: 0.12, handL: [0.115, 1.03, 0.28], palmL: [-0.8, 0.2, -0.5], aimL: [-0.35, 0.55, 0.8], elbowL: [1, -1, 0], curlL: 0.6, handR: [-0.115, 1.03, 0.28], palmR: [0.8, 0.2, -0.5], aimR: [0.35, 0.55, 0.8], elbowR: [-1, -1, 0], curlR: 0.6, footL: [0.07, 0, 0.01], footR: [-0.07, 0, 0] }),
+  recite: of(stand, { nod: 1, look: 3, eyes: [2, 1], shoulders: 0.008, worry: 0.2, ease: 0.25, mouth: 0.4, handL: [0.115, 0.99, 0.28], palmL: [-0.8, 0.2, -0.5], aimL: [-0.35, 0.55, 0.8], elbowL: [1, -1, 0], curlL: 0.6, handR: [-0.115, 0.99, 0.28], palmR: [0.8, 0.2, -0.5], aimR: [0.35, 0.55, 0.8], elbowR: [-1, -1, 0], curlR: 0.6 }),
 } satisfies Record<string, Pose>;
 export type PoseId = keyof typeof POSES;
 export const POSE_IDS = Object.keys(POSES) as PoseId[];

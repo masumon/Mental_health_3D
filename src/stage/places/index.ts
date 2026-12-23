@@ -9,6 +9,7 @@ import { bhara } from './bhara';
 import { bhor } from './atur';
 import { bidesh } from './bidesh';
 import { bikel } from './ranna';
+import { biye } from './biye';
 import { boighor } from './boighor';
 import { bojha } from './ghat';
 import { brishti } from './tinghor';
@@ -39,6 +40,7 @@ import { khabar } from './khabar';
 import { khat } from './khat';
 import { khata } from './khat';
 import { khola } from './dokan';
+import { klas } from './klas';
 import { kol } from './kol';
 import { kone } from './kone';
 import { korridor } from './poth';
@@ -149,4 +151,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   poth,
   lift,
   cabin,
+  klas,
+  biye,
 };

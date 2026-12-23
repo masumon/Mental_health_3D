@@ -243,6 +243,12 @@
       "taken": "ঢং বা জেদ নয়",
       "still": "ph-mock-2",
       "evidence": ["nhs-phobias", "mind-phobia-friends"]
+    },
+    "all-eyes": {
+      "sees": ["সবার সামনে চুপ হয়ে যায়", "দাওয়াত বা ক্লাস এড়িয়ে চলে"],
+      "taken": "অহংকার নয়",
+      "still": "ae-outside-2",
+      "evidence": ["nhs-social-anxiety"]
     }
   }
 }

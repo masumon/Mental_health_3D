@@ -66,6 +66,7 @@ The reviewer's file, every line with its picture, sources and a box for the deci
 | Parul and Yusuf, two children far from home (`child-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | The path to one message (`attraction`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Tithi before the lift (`phobia`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Nusrat before the class, and a wedding evening (`all-eyes`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 
 ## Steps
 

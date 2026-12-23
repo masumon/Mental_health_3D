@@ -5262,6 +5262,47 @@
    "reviewed": "2026-09-17",
    "supports": "কুকুরের কামড়ের পরেই অন্তত ১৫ মিনিট সাবান ও পানিতে ক্ষত ধোয়া, দ্রুত চিকিৎসা ও টিকা",
    "limits": "কামড়ের পরের চিকিৎসা ডাক্তার ঠিক করেন"
+  },
+  {
+   "id": "nhs-social-anxiety",
+   "org": "NHS",
+   "title": "Social anxiety (social phobia)",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/social-anxiety/",
+   "reviewed": "2023-05-17",
+   "supports": "লোকের সামনে দীর্ঘদিনের তীব্র ভয়; অনেকের হয়, সাধারণত কিশোর বয়সে শুরু; লজ্জার কিছু করে ফেলার ভয়, মুখ লাল, ঘাম, কাঁপুনি, বুক ধড়ফড়; শুধু লাজুকতা নয়; শ্বাসের ব্যায়াম, কঠিন পরিস্থিতিকে ছোট ভাগে ভাঙা; CBT",
+   "limits": "যুক্তরাজ্যের পাতা; পরের পর্যালোচনার তারিখ মে ২০২৬ পেরিয়ে গেছে, আবার খুলে মেলাতে হবে"
+  },
+  {
+   "id": "nice-cg159-young",
+   "org": "National Institute for Health and Care Excellence (NICE)",
+   "title": "Social anxiety disorder: treatment for children and young people (CG159, information for the public)",
+   "year": "2013",
+   "kind": "guideline",
+   "url": "https://www.nice.org.uk/guidance/cg159/ifp/chapter/Treatment-for-children-and-young-people",
+   "supports": "শিশু-কিশোরদের জন্য একা বা দলে CBT; যে কাজে মানুষের সামনে ভয় লাগে তা অভ্যাস করা; মা-বাবা থাকতে পারেন; ওষুধ সাধারণত দেওয়া হয় না",
+   "limits": "যুক্তরাজ্যের সেবা ধরে লেখা; বাংলাদেশে এই চিকিৎসা কোথায় মেলে তা বলে না"
+  },
+  {
+   "id": "gilovich-2000",
+   "org": "Gilovich, Medvec, Savitsky",
+   "title": "The spotlight effect in social judgment, Journal of Personality and Social Psychology 78(2):211-222",
+   "year": "2000",
+   "kind": "peer-reviewed",
+   "url": "https://www.kellogg.northwestern.edu/academics-research/research/detail/2000/the-spotlight-effect-in-social-judgment-an-egocentric-bias/?p=1",
+   "supports": "লজ্জার একটা জামা পরা মানুষ ভেবেছিলেন অনেকে খেয়াল করেছে, আসলে করেছিল অনেক কম জন",
+   "limits": "মূল লেখাটা খুলে পড়া হয়নি, প্রকাশনার পাতা আর একটা বর্ণনা পড়া হয়েছে; বিদেশি শিক্ষার্থী, বাংলাদেশের ক্লাসঘর নয়"
+  },
+  {
+   "id": "savitsky-2003",
+   "org": "Savitsky, Gilovich",
+   "title": "The illusion of transparency and the alleviation of speech anxiety, Journal of Experimental Social Psychology 39(6):618-625",
+   "year": "2003",
+   "kind": "peer-reviewed",
+   "url": "https://doi.org/10.1016/s0022-1031(03)00056-8",
+   "supports": "বক্তারা নিজেকে যতটা ঘাবড়ানো দেখাচ্ছে ভাবেন, শ্রোতারা ততটা দেখেন না; এটা জানলে বক্তৃতা একটু ভালো হয়",
+   "limits": "মূল লেখাটা খুলে পড়া হয়নি, একটি কলেজের সারসংক্ষেপ পড়া হয়েছে; বিদেশি শিক্ষার্থী"
   }
  ]
 }
