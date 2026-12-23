@@ -4,7 +4,7 @@
 |---|---|---|
 | Types | `npm run typecheck` | all TypeScript, strict |
 | Unit and content | `npm test` | 41 tests: every reference exists, every line has a source, no diagnosis, blame or cure words, readable subtitles, adult topics kept apart, the player's clock, voice failures |
-| Browser | `npm run e2e` | 16 suites below. Needs a build first |
+| Browser | `npm run e2e` | 17 suites below. Needs a build first |
 | Dependencies | `npm audit` | known vulnerabilities |
 | APK | `npm run build && npm run apk` | builds, aligns, signs with a debug key and verifies the signature |
 
@@ -17,6 +17,7 @@ Browser suites run one at a time, because 3D without a graphics card needs the w
 | `tension` | Rahima's story: every scene drawn, all three choices |
 | `unreality` | Nabila's story: things in the picture are touched and colour returns |
 | `sleep` | Sohel's story: what a wife says at the bedside, and a day room that is turned into night by touch |
+| `control` | Salma's story: the signs answer, the hide button is in sight, nothing of the visit is stored, and another story's place stays as it was |
 | `model` | labels, cutaway and layers, touching a part, focus |
 | `body` | "Where does it hurt?" |
 | `voice` | recorded file first, then phone voice, then timed words |

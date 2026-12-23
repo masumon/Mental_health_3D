@@ -1867,9 +1867,12 @@
       "refuge-supporter"
      ],
      "cue": {
-      "view": "wide",
+      "view": "landing",
       "stage": {
        "stretch": 0,
+       "away": [
+        "near"
+       ],
        "poses": {
         "hero": "sit"
        }
@@ -1883,6 +1886,9 @@
      "start": 15.6,
      "end": 18.6,
      "evidence": [],
+     "cue": {
+      "view": "wide"
+     },
      "audio": null
     }
    ],

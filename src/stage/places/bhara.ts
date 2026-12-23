@@ -141,7 +141,7 @@ export const bhara: PlaceMaker = ({ high, u }) => {
   pk.soft([0.2, 0.03, 0.15], 0.012, '#7d8f86', { of: 'cloth' }).box([0.165, 0.005, 0.12], '#efe9d8', { at: [0.02, 0.019, -0.012], turn: [0, 5, 0], of: 'plain' }).box([0.15, 0.004, 0.11], '#dfe6dc', { at: [0.03, 0.0235, -0.02], turn: [0, -4, 0], of: 'plain' });
   for (let i = 0; i < 3; i++) pk.box([0.1, 0.0025, 0.045], ['#c98d72', '#8fae8d', '#c98d72'][i]!, { at: [-0.02, 0.027 + i * 0.003, 0.035], turn: [0, 12 + i * 5, 0], of: 'plain' });
   for (let i = 0; i < 4; i++) pk.box([0.1 - (i % 2) * 0.03, 0.0008, 0.003], '#7f857f', { at: [0.03, 0.026, -0.055 + i * 0.014], turn: [0, -4, 0], of: 'plain' });
-  const pouch = mesh(pk, things); pouch.position.set(0.34, BED + 0.018, -0.03); pouch.rotation.set(0.02, -0.25, 0); pouch.visible = false; group.add(pouch);
+  const pouch = mesh(pk, things); pouch.position.set(0.335, BED + 0.018, 0.075); pouch.rotation.set(0.02, -0.25, 0); pouch.visible = false; group.add(pouch);
 
   /* Evening over the roofs. */
   const dome = sky(u, { top: '#2b3a5e', low: '#8a6f7c', glow: '#d98a5c', sun: new THREE.Vector3(-1, 0.05, 0.25), cloud: 0.5 });
@@ -160,7 +160,7 @@ export const bhara: PlaceMaker = ({ high, u }) => {
     light: { sun: '#ffe2b6', sunAt: [-1.9, 3.0, 2.7], sunPower: 1.9, sky: '#93a4c4', ground: '#5a4c48', fill: 1.0, air: 0.75 },
     shots: {
       wide: { target: [0.34, 0.95, -0.15], dir: [-0.1, 0.16, 1], radius: 1.1, fov: 58, tall: [0.42, 0.95, -0.2] },
-      hear: { target: [0.42, 1.0, -0.3], dir: [-0.62, 0.1, 1], radius: 0.72, fov: 46, tall: [0.4, 0.98, -0.3] },
+      hear: { target: [0.36, 1.0, -0.06], dir: [-0.62, 0.1, 1], radius: 0.72, fov: 46, tall: [0.34, 0.98, -0.06] },
       steps: { target: [1.3, 0.3, -0.95], dir: [-0.12, 0.42, 1], radius: 0.56, fov: 42 },
       face: { target: [0, 1.15, 0.06], dir: [0.4, 0.02, 1], radius: 0.26, fov: 34 },
       chest: { target: [0, 0.94, 0.06], dir: [0.3, 0.06, 1], radius: 0.34, fov: 36 },
@@ -173,8 +173,8 @@ export const bhara: PlaceMaker = ({ high, u }) => {
       outside: { target: [1.34, 1.32, Z0 - 0.56], dir: [-0.95, 0.03, 0.12], radius: 0.36, fov: 36 },
       pair: { target: [0.32, 0.93, 0.05], dir: [-0.12, 0.1, 1], radius: 0.6, fov: 42 },
       near: { target: [0.62, 1.1, 0.08], dir: [-0.45, 0.04, 1], radius: 0.3, fov: 36 },
-      door: { target: [0.72, 1.0, -0.6], dir: [-0.42, 0.14, 1], radius: 0.95, fov: 52, tall: [0.9, 1.0, -0.7] },
-      lap: { target: [0.3, 0.6, 0.05], dir: [-0.1, 0.75, 1], radius: 0.36, fov: 40 },
+      door: { target: [0.6, 1.0, -0.16], dir: [-0.42, 0.12, 1], radius: 0.86, fov: 52, tall: [0.62, 1.0, -0.16] },
+      lap: { target: [0.33, 0.52, 0.1], dir: [0, 1.25, 1], radius: 0.3, fov: 40 },
     },
     marks: { door: [D0 + 0.06, 1.12, Z0 + 0.02], tin: [TIN[0], TIN[1] + 0.09, TIN[2]], empty: [EMPTY[0], EMPTY[1] + 0.01, EMPTY[2]], steps: [DM, -4, Z0], packet: [0.34, -4, -0.03], near: [0.64, 1.0, 0.12], 'hot-neck': [0, 1.2, -0.02], lap: [0, 0.66, 0.28] },
     // Every wall and the roof come closer together, as if the room itself held its breath.
