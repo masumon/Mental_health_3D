@@ -18,6 +18,7 @@ Nothing here has been reviewed by a clinician. An AI agent has checked the words
 | Hasina's veranda (`children-away`) | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Shahida's quilt (`childless`), also a gynaecologist or fertility specialist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Nazma's room (`pregnancy`), also an obstetrician for the danger signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
+| Rozina's room (`postpartum`), the urgent scene first, by a psychiatrist | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Where does it hurt | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Calm steps and breathing | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |
 | Help page and warning signs | 0.1.0 | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | | |

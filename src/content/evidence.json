@@ -2046,6 +2046,176 @@
    "reviewed": "2024-05-15",
    "supports": "গর্ভাবস্থায় ও পরের এক বছর জরুরি লক্ষণ: না থামা মাথাব্যথা, দেখায় বদল, জ্বর, মুখ বা হাত খুব ফোলা, শ্বাসকষ্ট, বুকে ব্যথা, তীব্র পেটব্যথা, রক্ত বা পানি যাওয়া, নড়াচড়া কমা, নিজেকে আঘাতের চিন্তা",
    "limits": "যুক্তরাষ্ট্রের তালিকা; সরকারি তালিকার সঙ্গে চিকিৎসক মেলাবেন"
+  },
+  {
+   "id": "nhs-postnatal-depression",
+   "org": "NHS",
+   "title": "Postnatal depression",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+   "supports": "প্রথম কদিনের মন খারাপ খুব চেনা ও সাধারণত দুই সপ্তাহে কমে; এক বছরের মধ্যে যেকোনো সময় শুরু হতে পারে; অপরাধবোধ, ঘুম না আসা, বাচ্চার সঙ্গে টান না পাওয়া; কাজে সাহায্য চাওয়া, ঘুম, কথা বলা; কথার চিকিৎসা ও দরকারে ওষুধ; বুকের দুধের কথা ডাক্তারকে জানানো; বাবা ও সঙ্গীরও হতে পারে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সেখানকার সেবা বাংলাদেশে একই রকম নয়; ভালো হতে ৩ থেকে ৬ মাস বা আরও বেশি লাগতে পারে"
+  },
+  {
+   "id": "nhs-postpartum-psychosis",
+   "org": "NHS",
+   "title": "Postpartum psychosis",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/",
+   "supports": "হাজারে প্রায় একজন মায়ের; হঠাৎ, বেশির ভাগ প্রথম দুই সপ্তাহে; অন্যরা পায় না এমন কিছু দেখা বা শোনা, খুব গুলিয়ে যাওয়া; জরুরি চিকিৎসা",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; সংখ্যাটা বাংলাদেশের নয়"
+  },
+  {
+   "id": "rcpsych-pp",
+   "org": "Royal College of Psychiatrists",
+   "title": "Postpartum psychosis",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/postpartum-psychosis",
+   "supports": "মনোরোগের জরুরি অবস্থা; মা বা সঙ্গীর কোনো কাজের জন্য হয় না, দোষ কারও নয়",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "rcpsych-pp-carers",
+   "org": "Royal College of Psychiatrists",
+   "title": "Postpartum psychosis: information for carers",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/postpartum-psychosis-for-carers",
+   "supports": "খুব দ্রুত খারাপ হয়; ঘুমের দরকার না লাগা, সন্দেহ, কণ্ঠ শোনা, নিজের বা বাচ্চার ক্ষতির চিন্তা; এগুলো অসুখের লক্ষণ, মায়ের আসল মনের কথা নয়; জরুরি মূল্যায়ন",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; \"একা রাখবেন না\" কথাটা এভাবে লেখা নেই"
+  },
+  {
+   "id": "app-pp-partners",
+   "org": "Action on Postpartum Psychosis",
+   "title": "Postpartum psychosis: a guide for partners",
+   "year": "2014",
+   "kind": "guideline",
+   "url": "https://justonenorfolk.nhs.uk/media/lnkpb4dc/postpartum-psychosis-a-guide-for-partners.pdf",
+   "supports": "সব সময় জরুরি অবস্থা; বাচ্চাকে নিরাপদে দেখতে মায়ের সম্ভবত সাহায্য লাগবে",
+   "limits": "পুরোনো পুস্তিকা, যুক্তরাজ্যের; পাশে কেউ থাকার কথাটা আমাদের সাবধানী পরামর্শ, বিশেষজ্ঞ দেখবেন"
+  },
+  {
+   "id": "rcpsych-pnd-carers",
+   "org": "Royal College of Psychiatrists",
+   "title": "Postnatal depression: information for carers",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/problems-disorders/postnatal-depression-for-carers",
+   "supports": "এটা একটা অসুখ, মায়ের দোষ নয়; দশজনে অন্তত একজনের; চিকিৎসা আছে; সঙ্গীরও ঝুঁকি বেশি",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; ঘুম, ঘরের কাজ বা খাবার নিয়ে কিছু বলে না"
+  },
+  {
+   "id": "mind-perinatal-partners",
+   "org": "Mind",
+   "title": "Perinatal mental health: partners",
+   "year": "",
+   "kind": "institution",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/postnatal-depression-and-perinatal-mental-health/partners/",
+   "supports": "সঙ্গীরও মনের কষ্ট হতে পারে; ঘুমের অভাব, টাকার চাপ, বাড়তি দায়িত্ব, সহায়তা না পাওয়া",
+   "limits": "যুক্তরাজ্যের দাতব্য সংস্থার তথ্য; বাংলাদেশের বাবাদের গবেষণা নয়"
+  },
+  {
+   "id": "womenshealth-ppd",
+   "org": "U.S. Office on Women's Health",
+   "title": "Postpartum depression",
+   "year": "",
+   "kind": "official",
+   "url": "https://www.womenshealth.gov/mental-health/mental-health-conditions/postpartum-depression",
+   "supports": "জন্মের পর প্রথম ২৪ ঘণ্টায় হরমোন দ্রুত আগের মাত্রায় নামে, তা বিষণ্নতায় ভূমিকা রাখতে পারে; বিশ্রাম, পুষ্টিকর খাবার, সব একা না করা, বাচ্চা দেখায় অন্য কারও সাহায্য; বাচ্চার সঙ্গে টান না পাওয়া; দুধ খাওয়ানোর সময় ওষুধ নিয়ে ডাক্তারের সঙ্গে কথা",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা; হরমোনকে একমাত্র কারণ বলে না"
+  },
+  {
+   "id": "bd-pnd-review-2025",
+   "org": "Hoq MI, Hossain MM, Sayeed MA, Jakaria M. Heliyon 2025;11(2):e41955",
+   "title": "Trends in the prevalence of antenatal and postnatal depression in Bangladesh: A systematic review and meta-analysis",
+   "year": "2025",
+   "kind": "meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787471/",
+   "supports": "বাংলাদেশে জন্মের পরের বিষণ্নতা; সঙ্গীর নির্যাতন, স্বামী ও শাশুড়ির সঙ্গে তিক্ত সম্পর্ক, ছেলে সন্তানের চাওয়ার সঙ্গে সম্পর্ক",
+   "limits": "১৬টি গবেষণার গড় ২৭.৭৫%, তবে গবেষণাগুলোর ফলে অনেক তফাত; ভালো মানেরগুলোয় কম; সম্পর্ক দেখায়, কারণ প্রমাণ করে না"
+  },
+  {
+   "id": "witkowska-2024",
+   "org": "Witkowska-Zimny M, et al. International Journal of Women's Health 2024;16:345-371",
+   "title": "Maternal Sleeping Problems Before and After Childbirth: A Systematic Review",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10918694/",
+   "supports": "জন্মের পর যাঁরা নিজের ঘুম খারাপ বলেন, তাঁদের মন খারাপের লক্ষণ বেশি দেখা যায়",
+   "limits": "২৯টি গবেষণা, বেশির ভাগ একসঙ্গে দেখা সম্পর্ক; কোনটা কার কারণ তা বলা যায় না"
+  },
+  {
+   "id": "eappen-2018",
+   "org": "Eappen BS, et al. Global Mental Health 2018;5:e41",
+   "title": "Preparing to launch the 'Thinking Healthy Programme' perinatal depression intervention in Urban Lima, Peru",
+   "year": "2018",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6315282/",
+   "supports": "প্রশিক্ষণ পাওয়া স্বাস্থ্যকর্মী মায়ের ঘরে গিয়ে কথা বলে করার চিকিৎসা দিতে পারেন",
+   "limits": "পেরুর অভিজ্ঞতা; বাংলাদেশের কোথায় এই সেবা আছে, তা বলে না"
+  },
+  {
+   "id": "edhborg-2015",
+   "org": "Edhborg M, Nasreen HE, Kabir ZN. Int J Qual Stud Health Well-being 2015",
+   "title": "\"I can't stop worrying about everything\": Experiences of rural Bangladeshi women during the first postpartum months",
+   "year": "2015",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4297274/",
+   "supports": "ময়মনসিংহের গ্রামের মায়েদের থামতে না চাওয়া দুশ্চিন্তা, বাচ্চার শরীর নিয়ে ভয়, ঘরের অশান্তি ও অভাব",
+   "limits": "২১ জন মায়ের কথা; সবার হয়ে বলে না"
+  },
+  {
+   "id": "nhs-sore-nipples",
+   "org": "NHS",
+   "title": "Sore nipples: breastfeeding problems",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/sore-nipples/",
+   "supports": "প্রথম কদিন ব্যথা অনেকের হয়, বেশির ভাগ সময় ধরার ভঙ্গির জন্য; প্রতিবার ব্যথা বা ফেটে গেলে তাড়াতাড়ি সাহায্য",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "syb-bonding",
+   "org": "Healthier Together South Yorkshire (NHS)",
+   "title": "I don't feel the way I thought I would about my baby",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://sybhealthiertogether.nhs.uk/pregnant-women/maternal-mental-health/i-dont-feel-way-i-thought-i-would-about-my-baby",
+   "supports": "অনেকে সঙ্গে সঙ্গে টান পান না; প্রথম এক বছর ধরে একটু একটু করে গড়ে ওঠে; লজ্জার কিছু নেই",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "icon-crying",
+   "org": "Cambridgeshire Children's Health (NHS)",
+   "title": "Caring for your crying baby (ICON)",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.cambspborochildrenshealth.nhs.uk/behaviour-emotions-and-mental-health/caring-for-your-crying-baby-icon/",
+   "supports": "বাচ্চার কান্না স্বাভাবিক; নিরাপদে শুইয়ে কয়েক মিনিট সরে যাওয়া যায়, কয়েক মিনিট পর পর দেখা; কখনো ঝাঁকানো নয়",
+   "limits": "অসুস্থ বাচ্চার কান্না নিয়ে নয়; জ্বর বা অস্বাভাবিক কান্নায় ডাক্তার"
+  },
+  {
+   "id": "nhs-best-start-crying",
+   "org": "NHS Best Start in Life",
+   "title": "Understanding your baby",
+   "year": "",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/bonding-with-your-baby/understanding-your-baby/",
+   "supports": "কান্না থামানো ক্লান্তিকর; চাপ বা রাগ লাগলে বাচ্চাকে নিরাপদে শুইয়ে সরে যাওয়া, কারও সঙ্গে কথা বলা",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "cdc-hear-her",
+   "org": "U.S. CDC",
+   "title": "HEAR HER: Urgent maternal warning signs",
+   "year": "",
+   "kind": "official",
+   "url": "https://cdc.gov/hearher/maternal-warning-signs/index.html",
+   "supports": "নিজের বা বাচ্চার ক্ষতির চিন্তা এলে সঙ্গে সঙ্গে চিকিৎসা",
+   "limits": "যুক্তরাষ্ট্রের তথ্যপাতা"
   }
  ]
 }

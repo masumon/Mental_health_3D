@@ -167,12 +167,19 @@
   ]
  },
  {
-  "id": "t08",
+  "id": "postpartum",
   "title": "সন্তান জন্মের পর",
-  "line": "",
+  "line": "রোজিনা ও রফিকের ভাড়া ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "pp-lamp-2",
+  "beside": "pp-lamp",
+  "group": "home",
+  "feels": [
+   "মা হয়েও আনন্দ পাই না",
+   "বাচ্চা কাঁদলে আমিও কাঁদি",
+   "রাতে একটুও ঘুম আসে না"
+  ]
  },
  {
   "id": "childless",

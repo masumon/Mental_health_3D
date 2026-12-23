@@ -21,6 +21,7 @@ Checked line by line on 23 December 2026 by an AI agent, against the [core goal]
 | `childless` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `after-flood` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where yes |
 | `pregnancy` | part | part | yes | yes | now yes, family yes, when yes, where part |
+| `postpartum` | yes (`feels`) | part | yes | yes | now yes, family yes, when yes, where part |
 
 ## Gaps
 
