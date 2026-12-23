@@ -8,7 +8,12 @@
   "main": true,
   "still": "in-onset-2",
   "beside": "in-companion",
-  "group": "mind"
+  "group": "mind",
+  "feels": [
+   "বুক ধড়ফড় করে",
+   "দম আটকে আসে",
+   "মনে হয় মরে যাচ্ছি"
+  ]
  },
  {
   "id": "panic-attack",
@@ -26,7 +31,12 @@
   "area": "mental",
   "status": "PROTOTYPE",
   "still": "te-knot-4",
-  "group": "mind"
+  "group": "mind",
+  "feels": [
+   "চিন্তা থামে না",
+   "মাথা গরম, ঘাড় শক্ত",
+   "রাতে ঘুম আসে না"
+  ]
  },
  {
   "id": "unreality",
@@ -36,7 +46,12 @@
   "status": "PROTOTYPE",
   "still": "un-onset-4",
   "beside": "un-outside",
-  "group": "mind"
+  "group": "mind",
+  "feels": [
+   "সব অচেনা লাগে",
+   "নিজেকে নিজের মনে হয় না",
+   "সব যেন স্বপ্ন"
+  ]
  },
  {
   "id": "sleep-paralysis",
@@ -46,7 +61,12 @@
   "status": "PROTOTYPE",
   "still": "sl-onset-2",
   "beside": "sl-outside",
-  "group": "mind"
+  "group": "mind",
+  "feels": [
+   "ঘুম ভাঙে, শরীর নড়ে না",
+   "বুকে কেউ চেপে বসে",
+   "ঘরে ছায়া দেখি"
+  ]
  },
  {
   "id": "nightmares",
@@ -56,7 +76,11 @@
   "status": "PROTOTYPE",
   "still": "dr-onset-2",
   "beside": "dr-outside",
-  "group": "mind"
+  "group": "mind",
+  "feels": [
+   "ভয়ের স্বপ্নে ঘুম ভাঙে",
+   "একই স্বপ্ন বারবার আসে"
+  ]
  },
  {
   "id": "t04",
@@ -82,7 +106,7 @@
   "status": "PROTOTYPE",
   "still": "bm-onset-4",
   "beside": "bm-outside",
-  "group": "home"
+  "group": "home", "feels": ["বিয়ের কথা উঠলে গলা শুকায়", "আমার মত কেউ জিজ্ঞেস করে না", "পারব তো, এই ভয়"]
  },
  {
   "id": "t06",

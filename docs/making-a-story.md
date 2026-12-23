@@ -23,9 +23,10 @@ Start from the topic's page in [topics](topics/README.md). Hold the result to th
 
 1. `src/stage/places/<place>.ts` only if no place fits; add its id in `ids.ts`, the maker in `index.ts`, its sound in `SOUND` in `LessonPage.tsx`. People already in the cast can play a part through `casting`. A new person goes in `WHO` and in `tools/people/people.mjs`.
 2. `tools/content/<id>.source.mjs`, then `npm run content`. Read `tension.source.mjs` and `sleep-paralysis.source.mjs` first.
-3. `evidence.json`, `topics.json` (ready topics carry the lesson id), `tests/unit/content.test.ts` (import, `NO_FACT`, open list), the name in `tools/stills.mjs` and in `tools/review/build.py`, questions for the expert in `tools/review/questions.json`, one browser check in `tests/e2e/run.mjs`.
-4. `npx tsc --noEmit -p . && npm test && npm run build`.
-5. Look at every scene, close and wide, on a phone-shaped picture too. A face cut by the frame, a hand through a table or two lines that contradict the picture is a fault.
+3. `tools/content/<id>.meta.json`: `names` (who is who, for the review file) and `noFact` (ids of lines that state no fact and so have no source).
+4. `src/content/evidence.json` (add your sources at the end), `src/content/topics.json` (a ready topic carries the lesson id, `PROTOTYPE`, a `still`, and `feels`: two or three things people say when it hurts, without the name of the condition), questions for the expert at the end of `tools/review/questions.json`, one browser check in `tests/e2e/run.mjs`. Tests, stills and the review file find the story by themselves.
+5. `npx tsc --noEmit -p . && npm test && npm run build`.
+6. Look at every scene, close and wide, on a phone-shaped picture too. A face cut by the frame, a hand through a table or two lines that contradict the picture is a fault.
 
 ## The places
 

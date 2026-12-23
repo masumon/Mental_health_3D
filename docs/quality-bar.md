@@ -2,6 +2,10 @@
 
 What "professional" means here. Hold every scene, old and new, to it. If a box cannot be ticked, write the fault in the last section rather than leaving it out.
 
+## Each story
+
+- [ ] It keeps the five promises of the [core goal](../AGENTS.md#the-core-goal). Add its row to [five-points](review/five-points.md).
+
 ## Each scene
 
 - [ ] With the sound off, you can tell who is there, what they feel and what just changed.

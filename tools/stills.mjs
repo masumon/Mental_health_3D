@@ -1,6 +1,6 @@
 // Renders the still image of every lesson step (used when 3D cannot run), the cover and the PNG icons.
 // Run after `npm run build`:  npm run stills [-- segment-id ...]
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer } from 'vite';
 import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
@@ -8,7 +8,7 @@ import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
 const only = process.argv.slice(2);
 const vite = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 const { resolveState } = await vite.ssrLoadModule('/src/lesson/resolve.ts');
-const names = ['panic-attack', 'panic-inside', 'tension', 'unreality', 'sleep-paralysis', 'nightmares', 'before-marriage'];
+const names = (await readdir(join(root, 'src/content/lessons'))).map((f) => f.replace('.json', ''));
 const lessons = await Promise.all(names.map(async (n) => JSON.parse(await readFile(join(root, `src/content/lessons/${n}.json`), 'utf8'))));
 await vite.close();
 

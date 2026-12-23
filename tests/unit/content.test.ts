@@ -1,15 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import emergency from '../../src/config/emergency.json';
 import { DEVELOPER } from '../../src/config/developer';
 import { LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS } from '../../src/content';
-import attack from '../../src/content/lessons/panic-attack.json';
 import inside from '../../src/content/lessons/panic-inside.json';
-import tension from '../../src/content/lessons/tension.json';
-import unreality from '../../src/content/lessons/unreality.json';
-import sleep from '../../src/content/lessons/sleep-paralysis.json';
-import nightmares from '../../src/content/lessons/nightmares.json';
-import marriage from '../../src/content/lessons/before-marriage.json';
 import { lessonSchema } from '../../src/lesson/schema';
 import { askState, resolveState } from '../../src/lesson/resolve';
 import { PLACE_IDS } from '../../src/stage/places/ids';
@@ -32,19 +26,12 @@ const shots = Object.fromEntries(PLACE_IDS.map((id) => {
 }));
 /** The spots of each room that can light up or be touched. A room built in a loop has names this cannot see. */
 const spots = (place: string) => { const text = readFileSync(`src/stage/places/${ALIAS[place] ?? place}.ts`, 'utf8'); return (name: string) => name === 'together' || text.includes(name.replace(/^(hot|thread)-.*/, '$1')); };
-/** Sentences that tell the story or guide the learner, and state no fact. */
-const NO_FACT: Record<string, string[]> = {
-  'panic-attack': ['what-5'],
-  'panic-inside': ['in-onset-1', 'in-body-1', 'in-companion-3', 'in-steps-7', 'in-belief-1', 'in-belief-2', 'in-belief-3', 'in-belief-4', 'in-belief-5', 'in-avoid-1'],
-  'sleep-paralysis': ['sl-onset-1', 'sl-switch-1', 'sl-outside-3', 'sl-belief-1', 'sl-why-1', 'sl-room-2', 'sl-worse-3', 'sl-close-5'],
-  'nightmares': ['dr-onset-1', 'dr-onset-2', 'dr-onset-3', 'dr-onset-4', 'dr-onset-5', 'dr-wake-3', 'dr-outside-3', 'dr-belief-1', 'dr-belief-2', 'dr-rewrite-3', 'dr-worse-1', 'dr-worse-4', 'dr-close-1', 'dr-close-3', 'dr-close-5'],
-  'before-marriage': ['bm-onset-1', 'bm-onset-2', 'bm-onset-3', 'bm-onset-4', 'bm-brain-1', 'bm-brain-2', 'bm-brain-6', 'bm-outside-1', 'bm-outside-2', 'bm-outside-3', 'bm-outside-4', 'bm-belief-1', 'bm-talk-1', 'bm-talk-2', 'bm-talk-3', 'bm-talk-4', 'bm-mind-1', 'bm-mind-3', 'bm-mind-4', 'bm-young-1', 'bm-close-1'],
-  'unreality': ['un-onset-1', 'un-radio-1', 'un-radio-2', 'un-outside-1', 'un-outside-3', 'un-belief-1', 'un-belief-2', 'un-close-4'],
-  'tension': ['te-onset-1', 'te-onset-2', 'te-body-4', 'te-night-3', 'te-belief-1', 'te-walk-5', 'te-close-2'],
-};
+/** What only the tests and the review file need to know about a story: its people's names, and the lines that state no fact. */
+const meta = (id: string) => JSON.parse(readFileSync(`tools/content/${id}.meta.json`, 'utf8')) as { names: Record<string, string>; noFact: string[] };
+const LESSONS = readdirSync('src/content/lessons').map((f) => JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as typeof inside);
 const HARD = ['রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে', 'মানিয়ে নিন'];
 
-describe.each([attack, inside, tension, unreality, sleep, nightmares, marriage])('lesson $id', (raw) => {
+describe.each(LESSONS)('lesson $id', (raw) => {
   const lesson = lessonSchema.parse(raw);
   const segments = lesson.scenes.flatMap((s) => s.segments);
   const paths = new Set(PATHS.map((p) => p.id));
@@ -80,7 +67,7 @@ describe.each([attack, inside, tension, unreality, sleep, nightmares, marriage])
   });
   it('backs every sentence, term and answer with a listed source', () => {
     const silent = segments.filter((g) => g.evidence.length === 0).map((g) => g.id);
-    expect(silent.sort(), 'only sentences that state no fact may go without a source').toEqual([...NO_FACT[raw.id]!].sort());
+    expect(silent.sort(), 'only sentences that state no fact may go without a source').toEqual([...meta(raw.id).noFact].sort());
     for (const id of [...segments, ...lesson.keyTerms, ...lesson.checks, ...PARTS].flatMap((x) => x.evidence)) expect(SOURCE.has(id), id).toBe(true);
   });
   it('has a still picture for every step and every closing card', () => {
@@ -138,7 +125,7 @@ describe('help and calm', () => {
       expect(s.urgent, s.id).toBe(text.includes('৯৯৯'));
       expect(VIEWS[s.view], s.id).toBeTruthy();
       expect(existsSync(`public/fallback/${s.still}.webp`), s.id).toBe(true);
-      expect([inside, tension].find((l) => l.id === ((s as { story?: string }).story ?? 'panic-inside'))!.scenes.some((x) => x.id === s.scene), s.id).toBe(true);
+      expect(LESSONS.find((l) => l.id === ((s as { story?: string }).story ?? 'panic-inside'))!.scenes.some((x) => x.id === s.scene), s.id).toBe(true);
       expect(s.lines.every((l) => l.length <= 90), s.id).toBe(true);
     }
   });
@@ -155,8 +142,7 @@ describe('catalogue', () => {
   });
   it('opens only lessons that exist, and keeps adult ones apart', () => {
     const open = TOPICS.filter((t) => /PROTOTYPE|PUBLISHED/.test(t.status)).map((t) => t.id);
-    for (const id of open) expect(existsSync(`src/content/lessons/${id}.json`), id).toBe(true);
-    expect(open.sort()).toEqual(['before-marriage', 'nightmares', 'panic-attack', 'panic-inside', 'sleep-paralysis', 'tension', 'unreality']);
+    expect(open.sort(), 'every story is on the home page, and every open topic has a story').toEqual(LESSONS.map((l) => l.id).sort());
     expect(TOPICS.filter((t) => t.adultOnly)).toHaveLength(2);
   });
   it('contains every anatomy part in all model files', () => {
