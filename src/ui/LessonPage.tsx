@@ -52,6 +52,9 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [inset, setInset] = useState(0);
   const [begun, setBegun] = useState(false);
   const [ready, setReady] = useState(false);
+  // The story plays once the picture is there and the button was pressed, whichever comes first. Read from here, because
+  // a quick finger can press between the two before the page is drawn again, and each would then wait for the other.
+  const pair = useRef({ begun: false, ready: false });
   const [selected, setSelected] = useState<string | null>(null);
   const [isolated, setIsolated] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Record<string, PartMode>>({});
@@ -134,7 +137,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     return () => window.removeEventListener('keydown', key);
   });
 
-  const start = () => { setTone(null); setBegun(true); if (ready) player.play(); };
+  const start = () => { setTone(null); pair.current.begun = true; setBegun(true); if (pair.current.ready) player.play(); };
   const toggleMute = () => { player.setMuted(!snap.muted); updateSettings({ muted: !snap.muted }); };
   const onSelect = (id: string | null) => {
     if (!begun) return;
@@ -146,16 +149,17 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   };
   const setSpeed = (v: number) => { player.setSpeed(v); updateSettings({ speed: v }); };
 
-  if (snap.status === 'ended') return <End lesson={lesson} onScene={(id) => { player.goTo(lesson.scenes.findIndex((s) => s.id === id)); setReady(false); }} />;
+  if (snap.status === 'ended') return <End lesson={lesson} onScene={(id) => { player.goTo(lesson.scenes.findIndex((s) => s.id === id)); pair.current.ready = false; setReady(false); }} />;
 
   return (
     <main className="lesson" tabIndex={-1} data-status={begun ? snap.status : 'intro'} data-scene={scene.id} data-segment={segment.id}>
       <h1 className="sr">{lesson.title}</h1>
       <SceneView state={state} motion={!begun || playing || !!task} speed={snap.speed} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={segment.id}
         places={places} casting={lesson.casting} inset={inset} beats={begun} tools={false} onSelect={onSelect} onTouch={(mark) => setTouched({ mark })} engine={engine}
-        onReady={() => { setReady(true); if (begun) player.play(); }} />
+        onReady={() => { pair.current.ready = true; setReady(true); if (pair.current.begun) player.play(); }} />
       <div className="edges" style={{ opacity: state.narrow }} aria-hidden="true" />
-      <div className="chapter" key={scene.id} aria-hidden="true">{begun && <span>{scene.title}</span>}</div>
+      {/* The name of the scene fades from sight and stays for a screen reader. */}
+      <div className="chapter" key={scene.id}>{begun && <h2>{scene.title}</h2>}</div>
       <p className="stage-tag">সরল করা দৃশ্য</p>
       <div className="over" ref={over} data-intro={!begun}>
         {!begun ? (

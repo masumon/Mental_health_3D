@@ -280,7 +280,7 @@ i { font-style: normal; }
 [data-place='stage'] .offline { position: fixed; top: 60px; left: 14px; z-index: 21; border-radius: 12px; }
 .edges { position: absolute; inset: 0; pointer-events: none; transition: opacity 1.4s ease; background: radial-gradient(62% 48% at 50% 42%, transparent 40%, rgb(8 13 18 / 0.93) 100%); }
 .chapter { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; background: #101c22; opacity: 0; animation: chapter 2.6s ease both; }
-.chapter span { font: 600 clamp(1.7rem, 7.5vw, 2.6rem)/1.4 var(--head); padding: 0 24px; text-align: center; text-wrap: balance; }
+.chapter h2 { margin: 0; font: 600 clamp(1.7rem, 7.5vw, 2.6rem)/1.4 var(--head); padding: 0 24px; text-align: center; text-wrap: balance; }
 @keyframes chapter { from { opacity: 1; } 45% { opacity: 0.86; } to { opacity: 0; } }
 .lesson .stage-tag { position: absolute; left: max(14px, env(safe-area-inset-left)); top: calc(max(6px, env(safe-area-inset-top)) + 54px); background: none; font-size: 0.78rem; opacity: 0.82; padding: 0; text-shadow: 0 1px 3px #0d171b; }
 .over { --link: #cfe6da; --text: #f2f4ec; --dim: #d3dbd3; --surface-2: rgb(255 255 255 / 0.17); color: var(--text); position: absolute; inset: auto 0 0; display: grid; gap: 8px; justify-items: center; padding: 34px 16px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(14 24 29 / 0.72) 34px, rgb(14 24 29 / 0.88)); max-height: 78dvh; overflow-y: auto; }

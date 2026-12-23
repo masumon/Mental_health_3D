@@ -136,13 +136,34 @@ const suites = {
     assert.ok(first.pitch > 0.5 && first.rate <= 1.05, 'the voice is not hurried');
     await p.waitForTimeout(12000);
     assert.equal((await at(p)).segment, 'what-1', 'the scene waits for the voice');
-    await p.evaluate((id) => window.__mindVoiceEvent(id, 'done'), first.id);
-    await p.waitForFunction(() => document.querySelector('main.lesson').dataset.segment === 'what-2');
+    // A line is spoken sentence by sentence, so each one has to be told that it is done.
+    const count = () => p.evaluate(() => window.said.filter((x) => x.text).length);
+    for (let i = 0; i < 6 && (await at(p)).segment === 'what-1'; i++) {
+      const n = await count();
+      await p.evaluate(() => window.__mindVoiceEvent(window.said.filter((x) => x.text).at(-1).id, 'done'));
+      await p.waitForFunction((k) => window.said.filter((x) => x.text).length > k, n);
+    }
+    assert.equal((await at(p)).segment, 'what-2', 'the next line follows when the last sentence is done');
     await p.evaluate(() => { const s = window.said.filter((x) => x.text).at(-1); window.__mindVoiceEvent(s.id, 'error'); });
     await p.locator('.caption').waitFor();
     await p.waitForFunction(() => document.querySelector('main.lesson').dataset.segment === 'what-3', null, { timeout: 15000 });
     await btn(p, 'থামান').click();
     clean(p);
+    // A quick finger: the button is pressed at the very moment it appears, before the picture has reported itself.
+    for (const wait of [-1, 0, 1, 3, 6]) {
+      const q = await open('#/lesson/panic-attack', { settings: { ...LITE, quality: 'off', captions: 'auto' }, init: `(${init})(); (${(ms) => {
+        const watch = new MutationObserver(() => {
+          const b = [...document.querySelectorAll('.intro button')][0];
+          if (!b) return;
+          watch.disconnect();
+          if (ms < 0) requestAnimationFrame(() => b.click()); else setTimeout(() => b.click(), ms);
+        });
+        watch.observe(document, { childList: true, subtree: true });
+      }})(${wait})` });
+      await q.waitForFunction(() => window.said.length > 0);
+      assert.equal((await at(q)).status, 'playing', `the story starts when pressed after ${wait}`);
+      await q.context().close();
+    }
   },
   async tasks() {
     const p = await lesson({ settings: { ...LITE, speed: 1.5, muted: true } });
