@@ -2372,6 +2372,132 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6052552/",
    "supports": "জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটের ৪০ জন: মাঝামাঝি দেরি এক বছর; ৩০% প্রথমে চিকিৎসক নন এমন কারও কাছে গেছেন",
    "limits": "মাত্র ৪০ জন, এক হাসপাতাল; সব ধরনের মানসিক অসুখ মিলিয়ে"
+  },
+  {
+   "id": "nhs-mus",
+   "org": "NHS",
+   "title": "Medically unexplained symptoms",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/medically-unexplained-symptoms/",
+   "reviewed": "2024-06-05",
+   "supports": "ডাক্তারের কাছে আসা প্রায় চারজনে একজনের শরীরের কষ্টের কারণ ধরা পড়ে না; কষ্ট সত্যি; ডাক্তার আগে সম্ভাব্য রোগ বাদ দেন, দুশ্চিন্তা, বিষণ্নতা ও চলতি ওষুধও দেখেন; কিছু বাদ পড়েছে মনে হলে আরেক মত চাওয়া যায়; চলাফেরা, চাপ কমানো ও CBT সাহায্য করে; সময়ের সঙ্গে কমার ভালো সম্ভাবনা",
+   "limits": "যুক্তরাজ্যের হিসাব ও সেবা; বাংলাদেশের হার নয়"
+  },
+  {
+   "id": "rcpsych-mus",
+   "org": "Royal College of Psychiatrists",
+   "title": "Medically unexplained symptoms",
+   "year": "2015",
+   "kind": "guideline",
+   "url": "https://www.rcpsych.ac.uk/mental-health/mental-illnesses-and-mental-health-problems/medically-unexplained-symptoms",
+   "supports": "মস্তিষ্ক ও শরীরের মধ্যে দুই দিকেই সংকেত চলে; মন খারাপ ও চাপ ব্যথা বাড়াতে পারে; আশ্বাস বেশিক্ষণ থাকে না; অপ্রয়োজনীয় পরীক্ষা চিন্তা বাড়াতে পারে; ঘুম, খাওয়া ও ধীরে ধীরে চলাফেরা সাহায্য করে",
+   "limits": "২০১৫ সালের পাতা"
+  },
+  {
+   "id": "lowe-2024",
+   "org": "The Lancet",
+   "title": "Löwe et al.: Persistent physical symptoms: definition, genesis, and management",
+   "year": "2024",
+   "kind": "review",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/213570/1/PIIS0140673624006238.pdf",
+   "supports": "টিকে থাকা শরীরের কষ্টে মস্তিষ্ক শরীরের সংকেতের সঙ্গে নিজের আগাম ধারণা মেলায়; আগে রোগ খোঁজা ও চিকিৎসা, তারপর কষ্টকে বিশ্বাস করা, বোঝানো ও CBT-র মতো সাহায্য, যার উপকার ছোট থেকে মাঝারি",
+   "limits": "মস্তিষ্কের ব্যাখ্যাটা এখনকার সবচেয়ে গ্রহণযোগ্য মডেল, পুরো প্রমাণিত নয়"
+  },
+  {
+   "id": "nhs-health-anxiety",
+   "org": "NHS",
+   "title": "Health anxiety",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/health-anxiety/",
+   "reviewed": "2023-11-08",
+   "supports": "রোগের চিন্তা থামে না, বারবার শরীর দেখা, আশ্বাস চাওয়া, রোগ নিয়ে পড়া; কতবার হচ্ছে লিখে রেখে ধীরে কমানো, তাগিদ এলে হাঁটা বা কাউকে ফোন; জীবন আটকে গেলে বা নিজে না পারলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; পরবর্তী পর্যালোচনা ২০২৬"
+  },
+  {
+   "id": "cntw-health-anxiety",
+   "org": "Cumbria, Northumberland, Tyne and Wear NHS",
+   "title": "Health anxiety: self-help guide",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://selfhelp.cntw.nhs.uk/self-help-guides/health-anxiety/print/659",
+   "supports": "শরীরের এক জায়গায় মন দিলে সেখানকার অনুভূতি বেশি টের পাওয়া যায়; বারবার টিপলে ব্যথা হয়; আশ্বাসে স্বস্তি অল্পক্ষণ",
+   "limits": "একটি NHS ট্রাস্টের স্বসহায়তা বই"
+  },
+  {
+   "id": "nhs-indigestion",
+   "org": "NHS",
+   "title": "Indigestion",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/indigestion/",
+   "supports": "বদহজমে বুক জ্বালা, পেট ভরা বা ফাঁপা; ওজন কমা, গিলতে কষ্ট, বারবার বমি, রক্তশূন্যতা, পেটে চাকা, বমি বা পায়খানায় রক্ত থাকলে দেরি না করে ডাক্তার",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা",
+   "reviewed": "2026-12-21"
+  },
+  {
+   "id": "nhs-iron",
+   "org": "NHS",
+   "title": "Iron deficiency anaemia",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+   "reviewed": "2024-01-26",
+   "supports": "রক্তশূন্যতায় ক্লান্তি, শ্বাস ছোট হওয়া, বুক ধড়ফড়, মাথাব্যথা; রক্ত পরীক্ষায় ধরা পড়ে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-b12",
+   "org": "NHS",
+   "title": "Vitamin B12 or folate deficiency anaemia: symptoms",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/vitamin-b12-or-folate-deficiency-anaemia/symptoms/",
+   "reviewed": "2023-02-20",
+   "supports": "বি-১২-এর অভাবে ক্লান্তি, ঝিনঝিন বা অবশ ভাব, বুক ধড়ফড়, মন খারাপ, দুশ্চিন্তা, ভুলে যাওয়া হতে পারে; রক্ত পরীক্ষায় ধরা যায়",
+   "limits": "পাতাটির পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
+  },
+  {
+   "id": "cleveland-hidden",
+   "org": "Cleveland Clinic",
+   "title": "Is a Hidden Medical Condition Causing Your Anxiety?",
+   "year": "2018",
+   "kind": "commentary",
+   "url": "https://health.clevelandclinic.org/is-a-hidden-medical-condition-causing-your-anxiety/",
+   "supports": "থাইরয়েড, ভিটামিনের অভাব, মাথায় আঘাত, বেশি ক্যাফেইন, ওষুধের বদল, নেশা ছাড়ার সময় আর দীর্ঘদিন অর্গানোফসফেট কীটনাশকের সংস্পর্শে দুশ্চিন্তার মতো কষ্ট হতে পারে; জীবনে বড় বদল ছাড়া হঠাৎ শুরু, এলোমেলো ভাব, ভুলে যাওয়া বা নতুন ওষুধের পরে শুরু হলে শরীরের কারণ খোঁজা দরকার",
+   "limits": "২০১৮ সালের লেখা; কোন কারণ কত ঘন ঘন তা বলা নেই"
+  },
+  {
+   "id": "ekhuft-globus",
+   "org": "East Kent Hospitals NHS",
+   "title": "Globus sensation",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://leaflets.ekhuft.nhs.uk/globus-sensation/html",
+   "reviewed": "2026-02-01",
+   "supports": "গলায় দলা আটকে থাকার অনুভূতি: গলার পেশি শক্ত হওয়া, চাপ, শোক, কান্না চেপে রাখা, অ্যাসিড ওপরে ওঠা; ছোট চুমুকে পানি, হাই তোলা, পেটভরা শ্বাস সাহায্য করে; না কমলে ডাক্তার",
+   "limits": "গিলতে কষ্ট হলে আলাদা করে ডাক্তার দেখানো দরকার, তা অন্য সূত্র থেকে নেওয়া"
+  },
+  {
+   "id": "ssd12-bd-2025",
+   "org": "Peer-reviewed (PMC)",
+   "title": "Bangla validation of the SSD-12",
+   "year": "2025",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11760037/",
+   "supports": "বাংলাদেশের নমুনায় শরীরের কষ্টের মধ্যে ব্যথার কথা সবচেয়ে বেশি এসেছে; শিশু-কিশোরদের মধ্যে পেটব্যথার কথা উল্লেখ আছে",
+   "limits": "২০০ জনের নমুনা"
+  },
+  {
+   "id": "nimh-somatic-2021",
+   "org": "Bangladesh Journal of Psychiatry",
+   "title": "Somatic symptoms among psychiatric outpatients",
+   "year": "2021",
+   "kind": "study",
+   "url": "https://banglajol.info/index.php/bjpsy/article/view/71928",
+   "supports": "ঢাকার জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটে শরীরের কষ্ট নিয়ে আসা রোগীদের ৪০.৭% আগে চিকিৎসক নন এমন কারও কাছে গিয়েছিলেন",
+   "limits": "এক হাসপাতালের রোগী, সারা দেশের ছবি নয়"
   }
  ]
 }

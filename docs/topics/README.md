@@ -40,7 +40,7 @@ done = built and tested here, still REVIEW REQUIRED. building = has a builder no
 | [T28](T28.md) | সন্তান দূরে, মাসিক বন্ধ | 8 | done |
 | [T29](T29.md) | বার্ধক্য ও একা লাগা | 8 | being built now, on a story/ branch, by story builder 8 |
 | [T34](T34.md) | খুব উঁচু, খুব নিচু মন (বাইপোলার) | 4 | being built now, on `story/bipolar`: code written, not run yet |
-| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on story/body-pain |
+| [T35](T35.md) | শরীরে কষ্ট, রিপোর্ট স্বাভাবিক | 4 | being built now, on `story/body-pain`: code written, not run yet |
 | [T36](T36.md) | একটা জিনিসের তীব্র ভয় (ফোবিয়া) | 4 | being built now, on story/phobia |
 | T37 | "ভর করা" ও খিঁচুনির মতো কাঁপা | added later | being built now, on a story/ branch; its outline is not in the research file yet |
 | T38 | অটিজম: অন্যভাবে দেখা একটা মন | added later | being built now, on a story/ branch; its outline is not in the research file yet |
