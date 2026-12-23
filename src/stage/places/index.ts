@@ -48,6 +48,8 @@ import { uthan } from './uthan';
 import { karkhana } from './karkhana';
 import { phatok } from './karkhana';
 import { chulo } from './chulo';
+import { korridor } from './poth';
+import { poth } from './poth';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -103,4 +105,6 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   karkhana,
   phatok,
   chulo,
+  korridor,
+  poth,
 };
