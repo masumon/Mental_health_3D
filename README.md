@@ -15,6 +15,10 @@ npm run dev
 
 **VS Code-এর agent-কে প্রথমে বলুন:** "AGENTS.md পড়ে কাজ শুরু করো।" সেখানে সব নিয়ম, কাজের ধাপ ও ফাইলের ঠিকানা আছে। আসল PC আর ফোনে যা যা করতে হবে, তার তালিকা [এখানে](docs/pc-and-phone-work.md)।
 
+**এক command-এ সব পরীক্ষা:** `npm run check`। কোথাও ভুল দেখালে `test-results/check.txt` ফাইলটা agent-কে দিন।
+
+**আপনি কী চেয়েছেন, শেষে কী পাবেন:** [মূল ভিশন](docs/vision.md) · [শেষে কী হাতে আসবে](docs/final-result.md) · নকশার নিয়ম: [কোথায় কী, কেন](docs/ux-psychology.md), [সবার জন্য নকশা](docs/design-for-everyone.md), [রং, লেখা, আকৃতি](docs/design-system.md)
+
 কোনো মনোরোগ বিশেষজ্ঞ এখনো এটি দেখেননি। তাঁর দেখা ও মালিকের চূড়ান্ত অনুমতির আগে এটি সবার জন্য ছাড়া হবে না।
 
 ---
@@ -35,7 +39,7 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Sleep and sleep paralysis: Sohel's dawn, 10 scenes | `#/lesson/sleep-paralysis` | works, REVIEW REQUIRED |
 | Abuse and control at home: Salma's room, 10 scenes, never kept on the phone | `#/lesson/control-at-home` | works, REVIEW REQUIRED |
 | Nightmares: Tuli's endless stairs, 10 scenes | `#/lesson/nightmares` | works, REVIEW REQUIRED |
-| Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not yet run or seen, REVIEW REQUIRED |
+| Forgetting and memory: Farhana in the kitchen, and the library in her head, 10 scenes | `#/lesson/memory` | written, not run yet, REVIEW REQUIRED |
 | Before marriage: Tania and Arif, two rooms and one wall, 11 scenes | `#/lesson/before-marriage` | works, REVIEW REQUIRED |
 | Low mood and depression: Jamila's yard and Imran's room, 10 scenes | `#/lesson/low-mood` | works, REVIEW REQUIRED |
 | Thoughts that prick and doing it again (OCD): Naim at the tap, 10 scenes | `#/lesson/ocd` | built, REVIEW REQUIRED |
@@ -43,8 +47,8 @@ Bengali-first 3D lessons on the mind, the brain and the body, for people in Bang
 | Children far away, menopause: Hasina's veranda, 10 scenes | `#/lesson/children-away` | written, not run yet, REVIEW REQUIRED |
 | Childlessness and pregnancy loss: Shahida's quilt, 10 scenes | `#/lesson/childless` | written, not run yet, REVIEW REQUIRED |
 | After flood and cyclone: Sufia's yard, 10 scenes | `#/lesson/after-flood` | written, not run yet, REVIEW REQUIRED |
-| Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | code written, not yet run, REVIEW REQUIRED |
-| After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | built, not yet looked at, REVIEW REQUIRED |
+| Pregnancy: Nazma, rain on a tin roof and the bowl under the leak, 11 scenes | `#/lesson/pregnancy` | written, not run yet, REVIEW REQUIRED |
+| After a birth: Rozina, Rafiq and a lamp that shines only on the baby, 10 scenes | `#/lesson/postpartum` | written, not run yet, REVIEW REQUIRED |
 | Small children's fear and anger: Tuni's room, 10 scenes | `#/lesson/child-fear` | written, not run yet, REVIEW REQUIRED |
 | Old age and loneliness: Grandfather's yard, 10 scenes | `#/lesson/old-age` | written, not run yet, REVIEW REQUIRED |
 | Where does it hurt? Touch a 3D body | `#/body` | works, REVIEW REQUIRED |
@@ -63,6 +67,7 @@ Node 22 or later.
 npm ci
 npm run dev        # http://localhost:5173
 npm run build      # static site in dist/
+npm run check      # everything the PC has to check, in order; writes test-results/check.txt
 npm test           # content, player and contrast checks
 npm run e2e        # browser tests against dist/
 npm run apk        # debug APK, see docs/setup-and-release.md
@@ -72,6 +77,7 @@ npm run apk        # debug APK, see docs/setup-and-release.md
 
 - **[AGENTS.md](AGENTS.md): start here**, for people and for coding agents
 - [Requirements and their state](docs/requirements.md), [every topic](docs/topics/README.md), [research files](docs/research/README.md), [quality bar](docs/quality-bar.md)
+- [What nobody has run yet](docs/not-tested.md), [how to finish what is unfinished](docs/how-to-finish.md)
 - [Work for a real PC or phone](docs/pc-and-phone-work.md)
 - [Content review so far](docs/review/self-review.md) (not by a clinician)
 - [Product rules](docs/product.md)

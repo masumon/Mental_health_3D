@@ -2,13 +2,26 @@
 
 For any coding agent, and any person, who opens this repository. Read this page, then the two or three pages it names for your task. If something here disagrees with the code, the code is right: fix this page in the same change.
 
+**The guides the owner asked for. Read the first one before any work.**
+
+| Page | Answers |
+|---|---|
+| [vision](docs/vision.md) (Bengali) | what the owner wants, in his own words, and what we understood by it |
+| [final result](docs/final-result.md) (Bengali) | what the finished app is, screen by screen, how to get it on a PC and a phone, how to know it is finished |
+| [where each thing goes on a screen, and why](docs/ux-psychology.md) | the psychology behind every button, card and page |
+| [design for everyone](docs/design-for-everyone.md) | someone who cannot read, a child, an older person, a helper |
+| [design system](docs/design-system.md) | colour, type, shape, movement, web and Android |
+| [requirements](docs/requirements.md) | everything asked for, with its state and where it is answered |
+
+Still being written, on their branches: how pictures and 3D become real, the inner world, 3D technology, the look of each scene and the PC agent's work list (`docs/vision-and-look`), and the body guide (`feature/body`). `ux-psychology` describes screens whose code is still on `design/ui-ux`.
+
 ## What this is
 
 **মন ও মস্তিষ্ক 3D**: short 3D stories in Bengali about the mind, the brain and the body, for people in Bangladesh. A person watches someone like them in a place they know, is taken inside that person's body and thoughts, sees what helps, and learns when to see a doctor. One codebase gives a website and an Android APK. No account, no server, no tracking.
 
 **For whom:** people who live with fear, worry, low mood, trauma, addiction or family trouble, the people beside them, and students. Many read little or share a phone.
 
-**State:** ten lessons work, the others are being built. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
+**State:** nineteen lessons are written. The first six were run and looked at; the later ones were only read, never run, because the owner runs and tests everything on their own PC ([not-tested](docs/not-tested.md)). The others are being written. Nothing has been reviewed by a clinician and nothing is released. The state of every topic is in [docs/topics](docs/topics/README.md).
 
 ## What the owner wants, in their words
 
@@ -17,6 +30,19 @@ For any coding agent, and any person, who opens this repository. Read this page,
 So every story shows, in 3D and with few words: why it happens and how, what it feels like inside, what others see and say, what the body, the brain and the hormones do, the part of the family, the doctor and society, what neglect can lead to (never a method of self-harm), the right treatment, how people recover, when to see a doctor and when it is an emergency. All eleven points and where each is answered: [requirements](docs/requirements.md#the-owners-own-words-43).
 
 It is also for people who have no problem themselves (46): whoever watches should come away able to understand, and to notice the person beside them. Every story therefore also shows what someone near can see and say.
+
+## The main focus (49)
+
+The owner's own point, 23 December 2026: a person who can see what is happening inside them, and why, is less afraid of it, and can tell themselves so. Families wave these signs away because nobody has shown them either. So every story answers four things, by picture first:
+
+1. **What happens inside**: brain, nerves, hormones, heart, breath, muscles, gut.
+2. **Why**: what set it off, and what each part is trying to do.
+3. **How it shows outside**: what the person feels, names, hides or does.
+4. **How the family misreads it**, and what they could see instead.
+
+> **Our limit, not the owner's words.** A sign that can also be a physical illness says "see a doctor first" and names the danger signs. Nothing in the app promises that no harm can come. "This is what fear does in the body" is allowed; "you are safe, it is only fear" is not.
+
+Which stories still answer this weakly: [the owner's points](docs/review/five-points.md#the-owners-points).
 
 ## The core goal
 
@@ -46,6 +72,18 @@ Every story is held to these five: [how the finished ones do, and what is missin
 10. **For those who are well, too.** Every story also speaks to the parent, wife, husband, brother, friend or teacher who watches: what can be noticed from outside, what to say, what not to say. Nobody in a story is the villain unless they do harm.
 
 The full list, with the state of each: [docs/requirements.md](docs/requirements.md). The owner's original brief, in Bengali: [docs/brief](docs/brief/master-instruction-bn.md).
+
+## When the owner asks for something new (51, 52)
+
+The owner says things as they come to mind and often only in part, and has asked us to fill in the rest. Every new wish goes through five steps before it becomes work:
+
+1. What was said, in their words.
+2. What belongs to it that was not said.
+3. What the app lacks about it.
+4. Check it at an original source. What does not hold is dropped.
+5. Give it to whoever holds that part, marked **asked** or **our addition**.
+
+An agent that finds a gap by itself does the same: it adds what belongs to its own part and reports what belongs to another's. What was found this way so far: [additions](docs/research/additions.md). Most lines there are leads, not facts, until a source has been opened.
 
 ## Never
 
@@ -79,6 +117,7 @@ Open the address it prints. To see it on a phone on the same Wi-Fi: `npm run dev
 
 | Command | Does |
 |---|---|
+| **`npm run check`** | everything below in the right order, in one go; writes `test-results/check.txt`. `npm run check -- quick` leaves out the browser suites. **Start with this** |
 | `npm run typecheck` | strict TypeScript |
 | `npm test` | words, sources, limits, player, voice pace |
 | `npm run build` | the website in `dist/` |
@@ -115,14 +154,14 @@ More: [architecture](docs/architecture.md), [decisions](docs/decisions.md).
 
 ## Add a story
 
-1. Pick an `open` topic in [docs/topics](docs/topics/README.md), in order. A topic marked `building` already has someone on a `story/` branch: do not build it again. On 23 December 2026 every topic has a builder, so the useful work is testing, review and polish.
+1. Pick an `open` topic in [docs/topics](docs/topics/README.md), in order. A topic marked `building` already has someone on a `story/` branch: do not build it again. On 23 December 2026 every topic up to T51 has a builder, so the useful work is testing, review and polish.
 2. `git switch -c story/<name>`, set the topic to `building` in `docs/topics/state.json`, `npm run specs`, push. That is how others know.
 3. Read the topic's page, [making-a-story](docs/making-a-story.md), [content-format](docs/content-format.md) and one finished source, `tools/content/tension.source.mjs`.
 4. Read every source you will use at its original page. Enter it in `src/content/evidence.json` with what it supports and its limits.
 5. Make the place if none fits, then the script, then `npm run content`.
 6. Register the story in the places that `making-a-story.md` lists.
 7. Look at every scene on a phone-shaped and a wide window. Hold it to the [quality bar](docs/quality-bar.md).
-8. `npm run typecheck`, `npm test`, `npm run build`, `npm run stills -- --missing`, `npm run e2e -- <its suite>`.
+8. `npm run check -- quick`, then `npm run e2e -- <its suite>`.
 9. Set the topic to `done`, `npm run specs`, commit, push the branch, and say what was not tested.
 
 ## Before you say it is finished
@@ -143,10 +182,10 @@ Work through [docs/not-tested.md](docs/not-tested.md) from the top. Tick what pa
 |---|---|
 | what is wanted, and what is done | [requirements](docs/requirements.md), [roadmap and risks](docs/risks-and-roadmap.md) |
 | what is unfinished, and the steps to finish it | [how to finish](docs/how-to-finish.md) |
+| what was missing, and is not all placed yet | [gaps](docs/research/gaps.md), [additions](docs/research/additions.md) |
 | a topic | [docs/topics](docs/topics/README.md), [research files](docs/research/README.md) |
-| how good it must be | [quality bar](docs/quality-bar.md), [design system](docs/design-system.md) |
-| where a button, card or page goes, and why | [ux-psychology](docs/ux-psychology.md), before touching `src/ui` |
-| how to fit someone who cannot read, a child, an older person, a helper | [design for everyone](docs/design-for-everyone.md) |
+| how good it must be | [quality bar](docs/quality-bar.md) |
+| where new code goes | [architecture](docs/architecture.md#where-new-things-go) |
 | the content review so far | [self-review](docs/review/self-review.md), [clinical register](docs/clinical-review-register.md) |
 | work only a PC or phone can do | [pc-and-phone-work](docs/pc-and-phone-work.md) |
 | tests | [testing](docs/testing.md) |
