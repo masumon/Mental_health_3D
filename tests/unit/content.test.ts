@@ -21,7 +21,7 @@ const ALIAS = Object.fromEntries([...readFileSync('src/stage/places/index.ts', '
 const shots = Object.fromEntries(PLACE_IDS.map((id) => {
   const text = readFileSync(`src/stage/places/${ALIAS[id as string] ?? id}.ts`, 'utf8');
   // The room by night and by day keeps two lists above its code.
-  const list = { ghor: 'const NIGHT', bela: 'const DAY', khat: 'const NIGHT', khata: 'const DAY' }[id as string], from = text.indexOf(list ?? 'shots: {');
+  const list = { ghor: 'const NIGHT', bela: 'const DAY', khat: 'const NIGHT', khata: 'const DAY', brishti: 'const NIGHT', sokal: 'const DAY' }[id as string], from = text.indexOf(list ?? 'shots: {');
   const block = text.slice(from, list ? text.indexOf('\n};', from) : text.indexOf('marks: {'));
   return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
 }));

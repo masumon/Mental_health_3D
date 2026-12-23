@@ -152,12 +152,19 @@
   "group": "home"
  },
  {
-  "id": "t07",
+  "id": "pregnancy",
   "title": "গর্ভাবস্থা",
-  "line": "",
+  "line": "নাজমার ঘর",
   "area": "mental",
-  "status": "NOT STARTED",
-  "group": "home"
+  "status": "PROTOTYPE",
+  "still": "pr-onset-4",
+  "beside": "pr-outside",
+  "group": "home",
+  "feels": [
+   "মা হব, তবু ভয় লাগে",
+   "অল্পতেই কান্না পায়",
+   "রাতে ঘুম আসে না"
+  ]
  },
  {
   "id": "t08",
