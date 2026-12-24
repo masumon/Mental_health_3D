@@ -174,7 +174,7 @@ const make = (sit: boolean): PlaceMaker => ({ high, u }) => {
   const curtain = new THREE.Mesh(new Kit(high).of('cloth').sheet(fall, (p) => mix('#e2b45f', '#f3d999', 0.5 + 0.5 * Math.sin(p.z * 60))).merge(), placeMaterial(u, { grain: 0.05, side: THREE.DoubleSide })); curtain.position.set(X0 + 0.08, wy1 + 0.07, wz1 + 0.14); curtain.castShadow = true; group.add(curtain);
 
   // Her school bag, when she holds it before her.
-  const bag = satchel(high, u); bag.position.set(sit ? 0 : HER[0], sit ? 0.86 : 1.02, sit ? 0.2 : 0.215); group.add(bag);
+  const bag = satchel(high, u); bag.position.set(sit ? 0 : HER[0], sit ? 0.84 : 1.09, sit ? 0.21 : 0.25); group.add(bag);
   // The pictures of the phone, round every frame.
   const card = perfect(), cards = panes.flatMap((p) => [0, 1, 2, 3, 4, 5].map((i) => { const a = -0.5 + (i * Math.PI) / 3, q = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.1875), new THREE.MeshBasicMaterial({ map: card, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); q.rotation.y = p.mesh.rotation.y; q.renderOrder = 6; group.add(q); return { q, p, a, i }; }));
 
