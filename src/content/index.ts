@@ -3,7 +3,8 @@ import scenes from './scenes.json';
 import evidence from './evidence.json';
 import topics from './topics.json';
 import bodyScenes from './body-scenes.json';
-import { picture, type AgeId, type BodyScenes } from '../body/picture.mjs';
+import { picture, type AgeId, type BodyScenes, type ShapeId } from '../body/picture.mjs';
+import { bendOf, warp } from '../engine/shape';
 import type { PartSpec, PathSpec, ViewSpec } from '../engine/types';
 
 export interface AnatomyPart extends PartSpec {
@@ -18,13 +19,32 @@ export interface EvidenceSource {
   doi?: string; reviewed?: string; supports: string; limits: string;
 }
 
-export const PARTS = anatomy.parts as unknown as AnatomyPart[];
-export const PART = new Map(PARTS.map((p) => [p.id, p]));
-export const LAYERS = anatomy.layers;
+const EVERY = anatomy.parts as unknown as AnatomyPart[];
+/** The list the 3D view reads when it starts. The app takes the enlarged parts off it (see `enlarged`). */
+export const PARTS = [...EVERY];
+export const PART = new Map(EVERY.map((p) => [p.id, p]));
+export const LAYERS = [...anatomy.layers];
+/** What is drawn many times enlarged (a blood vessel, skin, a nerve gap) is on these lists only while an inside page is open, so the others stay light. A prop of SceneView would be plainer; asked for in docs/now.md. */
+export const enlarged = {
+  on: () => { PARTS.splice(0, PARTS.length, ...EVERY); LAYERS.splice(0, LAYERS.length, ...anatomy.layers); },
+  off: () => { PARTS.splice(0, PARTS.length, ...EVERY.filter((p) => p.group !== 'small')); LAYERS.splice(0, LAYERS.length, ...anatomy.layers.filter((l) => l.id !== 'small')); },
+};
 /** The living body: looks, moments, ages and messengers. docs/body-scene.md */
 export const BODY = bodyScenes as unknown as BodyScenes;
 export const moment = (id: string, age: AgeId = 'adult') => picture(BODY, PARTS.map((p) => p.id), id, age);
 export const VIEWS = scenes.views as unknown as Record<string, ViewSpec>;
+/** The same view of another body: the camera goes where that body holds the thing, as near as it is small. Its name is new, so that the camera moves. */
+export function viewOf(id: string, shape?: ShapeId): string {
+  const v = VIEWS[id], name = `${id}@${shape}`;
+  if (!shape || !v || PART_VIEWS.has(id)) return id;
+  if (!VIEWS[name]) {
+    const bend = bendOf(BODY.shapes[shape]), [x, y, z] = v.target, mid = warp([x, y, z], bend), top = warp([x, Math.min(y + v.radius, 1.75), z], bend)[1], low = warp([x, y - v.radius, z], bend)[1];
+    VIEWS[name] = { target: [mid[0], (top + low) / 2, mid[2]], dir: v.dir, radius: Math.max((top - low) / 2, v.radius * mid[3]) };
+  }
+  return name;
+}
+/** Views of things drawn many times enlarged. They are the same in every body. */
+const PART_VIEWS = new Set(['inside-blood', 'skin-slice', 'synapse', 'night-pool']);
 export const PATHS = scenes.paths as unknown as (PathSpec & { name: string })[];
 export const SOURCES = evidence.sources as EvidenceSource[];
 export const SOURCE = new Map(SOURCES.map((s) => [s.id, s]));

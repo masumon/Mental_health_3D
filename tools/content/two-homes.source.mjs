@@ -48,7 +48,7 @@ export default {
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
           { text: 'বুক চেপে আসে', cue: { view: 'body', stage: { glow: ['hot-chest'] } }, reply: 'আগে শরীরের কারণ দেখা দরকার। হঠাৎ বুকে চাপ, হাতে বা চোয়ালে ছড়ানো ব্যথা, ঘাম বা শ্বাসকষ্ট হলে এখনই ৯৯৯।', evidence: ['nhs-chest-pain', 'bd-999'] },
-          { text: 'গলা দিয়ে খাবার নামে না', cue: { view: 'body', stage: { glow: ['hot-throat'] } }, reply: 'কষ্টে গলায় দলা আটকে আছে মনে হতে পারে। না গেলে বা গিলতে ব্যথা হলে ডাক্তার দেখান।', evidence: ['hey-globus'] },
+          { text: 'গলা দিয়ে খাবার নামে না', cue: { view: 'body', stage: { glow: ['hot-throat'] } }, reply: 'কষ্টে গলায় দলা আটকে আছে মনে হতে পারে। না গেলে বা গিলতে ব্যথা হলে ডাক্তার দেখান।', evidence: ['hey-globus', 'nhs-indigestion'] },
           { text: 'রাতভর জেগে থাকি', cue: { view: 'face', stage: { glow: ['hot-eyes'] } }, reply: 'এমন সময়ে ঘুম ভাঙা স্বাভাবিক। অনেক দিন চললে ডাক্তারকে বলুন। নিজে নিজে ঘুমের ওষুধ নয়।', evidence: ['nhs-insomnia'] },
           { text: 'পেটে মোচড় দেয়', cue: { view: 'body', stage: { glow: ['hot-belly'] } }, reply: 'চাপ পেটেও লাগে। হঠাৎ খুব বেশি ব্যথা হলে বা পেটে সন্তান থাকলে দেরি না করে হাসপাতাল।', evidence: ['apa-stress', 'nhs-stomach-ache'] },
         ],

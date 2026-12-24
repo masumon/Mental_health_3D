@@ -606,14 +606,16 @@
     },
     {
      "id": "gm-body-5",
-     "text": "নতুন বুকের ব্যথা, শ্বাসকষ্ট হলে আগে ডাক্তার। মনের চাপ বলে ধরে নেবেন না।",
+     "text": "বুকে ব্যথা না কমলে বা সঙ্গে শ্বাসকষ্ট হলে এখনই ৯৯৯। মনের চাপ বলে ধরে নেবেন না।",
      "start": 17.6,
-     "end": 25.2,
+     "end": 25.8,
      "evidence": [
-      "nhs-chest-pain"
+      "nhs-chest-pain",
+      "bd-999"
      ],
      "cue": {
       "view": "hero",
+      "overlay": "emergency",
       "physiology": {
        "heartRate": 98,
        "breathRate": 19,
@@ -728,7 +730,7 @@
      }
     ]
    },
-   "duration": 25.2
+   "duration": 25.8
   },
   {
    "id": "gm-brain",
@@ -1157,7 +1159,7 @@
       },
       "stage": {
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -1176,7 +1178,7 @@
         "আলো নেভাই"
        ],
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -1428,7 +1430,7 @@
          "stream"
         ],
         "poses": {
-         "hero": "huddle",
+         "hero": "wipe",
          "near": "toRight"
         }
        }
@@ -1490,7 +1492,7 @@
         }
        }
       },
-      "reply": "হাতে নগদ এলে টানটা ফিরে আসতে পারে। আগে তালিকা, তারপর সরাসরি পাওনাদারকে।",
+      "reply": "হাতে নগদ এলে টানটা ফিরে আসতে পারে। আগে তালিকা, তারপর একসঙ্গে শোধের পরিকল্পনা।",
       "evidence": [
        "emghs-family"
       ]
@@ -1643,9 +1645,9 @@
     },
     {
      "id": "gm-belief-5",
-     "text": "তওবা, নামাজ, প্রার্থনা মনকে জোর দেয়। সঙ্গে চিকিৎসাও নিন, দুটোয় বিরোধ নেই।",
+     "text": "তওবা, নামাজ, প্রার্থনায় অনেকে জোর পান। সঙ্গে চিকিৎসাও নিন, দুটোয় বিরোধ নেই।",
      "start": 19.7,
-     "end": 27.6,
+     "end": 27.8,
      "evidence": [
       "nhs-gambling"
      ],
@@ -1669,8 +1671,8 @@
     {
      "id": "gm-belief-6",
      "text": "বাংলাদেশে অনলাইন জুয়া আইনে শাস্তিযোগ্য। তবু চিকিৎসা চাইতে ভয় পাবেন না।",
-     "start": 27.6,
-     "end": 35.2,
+     "start": 27.8,
+     "end": 35.4,
      "evidence": [
       "asianews-gambling-2026"
      ],
@@ -1690,7 +1692,7 @@
      "audio": null
     }
    ],
-   "duration": 35.2
+   "duration": 35.4
   },
   {
    "id": "gm-steps",
@@ -1792,7 +1794,8 @@
      "start": 5.1,
      "end": 11,
      "evidence": [
-      "nhs-gambling"
+      "nhs-gambling",
+      "gho-urges"
      ],
      "cue": {
       "view": "pair"
@@ -1879,10 +1882,11 @@
      {
       "mark": "debts",
       "name": "দেনার তালিকা",
-      "reply": "খাতায় লিখলে ভয়টা মাপা যায়। আগে জরুরি দেনা। নতুন ধার দিয়ে পুরনো ধার নয়।",
+      "reply": "খাতায় লিখলে ভয়টা মাপা যায়। আগে জরুরি দেনা। নতুন ধার নেওয়ার আগে কারও পরামর্শ নিন।",
       "evidence": [
        "nhs-gambling",
-       "emghs-family"
+       "emghs-family",
+       "moneyhelper-gambling"
       ]
      },
      {
@@ -2079,7 +2083,8 @@
      "start": 44.7,
      "end": 51.3,
      "evidence": [
-      "nhs-helping-others"
+      "nhs-helping-others",
+      "who-suicide"
      ],
      "cue": {
       "view": "pair",
@@ -2358,5 +2363,5 @@
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: gm-help-5b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 290.9
+ "duration": 291.7
 }

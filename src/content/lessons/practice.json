@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "practice",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "নিজে করার চর্চা",
  "subtitle": "শ্বাস, শরীর, ঘুম, হাঁটা",
  "audience": "যিনি নিজে একটু হালকা হতে চান",
@@ -104,7 +104,7 @@
       "who-dwm-2020"
      ],
      "cue": {
-      "view": "steps"
+      "view": "pair"
      },
      "audio": null
     },
@@ -117,7 +117,7 @@
       "who-dwm-2020"
      ],
      "cue": {
-      "view": "pair",
+      "view": "wide",
       "physiology": {
        "heartRate": 80,
        "breathRate": 15,
@@ -233,7 +233,8 @@
      "start": 3.2,
      "end": 10.6,
      "evidence": [
-      "nccih-meditation"
+      "nccih-meditation",
+      "va-seated"
      ],
      "cue": {
       "view": "face"
@@ -242,9 +243,9 @@
     },
     {
      "id": "pc-careful-3",
-     "text": "ব্যথা, পিঠের সমস্যা বা বড় চোট আছে? পেশির চর্চার আগে ডাক্তারকে জিজ্ঞেস করুন।",
+     "text": "পিঠের সমস্যা, পেশিতে খিঁচুনি বা বড় চোট আছে? পেশির চর্চা বাদ দিন।",
      "start": 10.6,
-     "end": 18.6,
+     "end": 17.6,
      "evidence": [
       "va-pmr"
      ],
@@ -256,19 +257,26 @@
     {
      "id": "pc-careful-4",
      "text": "বুকে ব্যথা বা হঠাৎ শ্বাসকষ্টে চর্চা নয়, এখনই চিকিৎসা।",
-     "start": 18.6,
-     "end": 24.6,
+     "start": 17.6,
+     "end": 23.6,
      "evidence": [
-      "bd-999"
+      "bd-999",
+      "nhs-chest-pain"
      ],
      "cue": {
       "view": "pair",
-      "overlay": "emergency"
+      "overlay": "emergency",
+      "stage": {
+       "poses": {
+        "hero": "startle",
+        "near": "toRight"
+       }
+      }
      },
      "audio": null
     }
    ],
-   "duration": 24.6
+   "duration": 23.6
   },
   {
    "id": "pc-breath",
@@ -420,7 +428,8 @@
      "start": 6.9,
      "end": 10,
      "evidence": [
-      "nhs-breathing"
+      "nhs-breathing",
+      "cntw-panic-2020"
      ],
      "cue": {
       "physiology": {
@@ -642,15 +651,15 @@
     },
     {
      "id": "pc-muscle-3",
-     "text": "কাঁধ কানের দিকে। আবার শক্ত।",
+     "text": "কাঁধ কানের দিকে।",
      "start": 8.5,
-     "end": 12.1,
+     "end": 11.5,
      "evidence": [
       "va-pmr",
       "nhsinform-pmr"
      ],
      "cue": {
-      "view": "face",
+      "view": "pair",
       "physiology": {
        "heartRate": 80,
        "breathRate": 15,
@@ -667,22 +676,202 @@
      "audio": null
     },
     {
+     "id": "pc-muscle-3b",
+     "text": "আবার শক্ত।",
+     "start": 11.5,
+     "end": 14.5,
+     "evidence": [
+      "va-pmr",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "shoulders",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "ghost",
+       "spine": "solid",
+       "ribcage": "ghost",
+       "shoulder-girdle": "solid",
+       "neck-shoulder-muscles": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "neck-shoulder-muscles"
+      ],
+      "labels": [],
+      "paths": [
+       "motor"
+      ],
+      "physiology": {
+       "heartRate": 80,
+       "breathRate": 15,
+       "breathDepth": 0.4,
+       "tension": 0.7
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "pc-muscle-4",
      "text": "ছেড়ে দিন। শ্বাস আটকে রাখবেন না।",
-     "start": 12.1,
-     "end": 16.1,
+     "start": 14.5,
+     "end": 18.5,
      "evidence": [
       "va-pmr"
      ],
      "cue": {
+      "view": "pair",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
       "physiology": {
-       "heartRate": 72,
+       "heartRate": 70,
        "breathRate": 13,
        "breathDepth": 0.45,
        "tension": 0
       },
-      "ease": 5,
       "stage": {
+       "inside": 0,
        "poses": {
         "hero": "loosen"
        }
@@ -693,8 +882,8 @@
     {
      "id": "pc-muscle-5",
      "text": "তারপর পা। একটা একটা করে, নিচ পর্যন্ত।",
-     "start": 16.1,
-     "end": 20.6,
+     "start": 18.5,
+     "end": 23,
      "evidence": [
       "nhsinform-pmr"
      ],
@@ -706,35 +895,43 @@
     {
      "id": "pc-muscle-6",
      "text": "টান ধরলে বা ব্যথা হলে সে জায়গা বাদ।",
-     "start": 20.6,
-     "end": 25,
+     "start": 23,
+     "end": 27.4,
      "evidence": [
       "va-pmr",
       "nhsinform-pmr"
      ],
      "cue": {
-      "view": "pair"
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "neck"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "pc-muscle-7",
      "text": "তিন হাজারের বেশি মানুষের ওপর গবেষণায় এতে চাপ কমতে দেখা গেছে।",
-     "start": 25,
-     "end": 31.6,
+     "start": 27.4,
+     "end": 34,
      "evidence": [
       "pmr-review-2024"
      ],
      "cue": {
       "view": "wide",
       "stage": {
-       "stretch": 0.3
+       "stretch": 0.3,
+       "poses": {
+        "hero": "sit"
+       }
       }
      },
      "audio": null
     }
    ],
-   "duration": 31.6
+   "duration": 34
   },
   {
    "id": "pc-ground",
@@ -743,7 +940,7 @@
    "lens": "inside",
    "setting": "rural",
    "state": {
-    "view": "wide",
+    "view": "face",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -801,26 +998,44 @@
       "by"
      ],
      "poses": {
-      "hero": "around"
+      "hero": "absent"
      }
     }
    },
    "segments": [
     {
      "id": "pc-ground-1",
-     "text": "মন ছুটছে? শরীরকে এখানে ফেরান।",
+     "text": "মন ছুটছে?",
      "start": 0,
-     "end": 3.7,
+     "end": 3,
      "evidence": [
       "nhsinform-grounding"
      ],
      "audio": null
     },
     {
+     "id": "pc-ground-1b",
+     "text": "শরীরকে এখানে ফেরান।",
+     "start": 3,
+     "end": 6,
+     "evidence": [
+      "nhsinform-grounding"
+     ],
+     "cue": {
+      "view": "feet",
+      "stage": {
+       "poses": {
+        "hero": "around"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "pc-ground-2",
      "text": "চোখ, হাত, কান। একটা একটা করে।",
-     "start": 3.7,
-     "end": 7.4,
+     "start": 6,
+     "end": 9.7,
      "evidence": [
       "nhsinform-grounding"
      ],
@@ -877,7 +1092,7 @@
      }
     ]
    },
-   "duration": 7.4
+   "duration": 9.7
   },
   {
    "id": "pc-worry",
@@ -975,9 +1190,9 @@
     },
     {
      "id": "pc-worry-3",
-     "text": "কাল বিকেলে দশ-পনেরো মিনিট, শুধু চিন্তার জন্য।",
+     "text": "কাল একটা সময়ে দশ-পনেরো মিনিট, শুধু চিন্তার জন্য।",
      "start": 7.9,
-     "end": 13.1,
+     "end": 13.5,
      "evidence": [
       "nhs-worries"
      ],
@@ -999,8 +1214,8 @@
     {
      "id": "pc-worry-4",
      "text": "এটা কি আমি বদলাতে পারি?",
-     "start": 13.1,
-     "end": 16.3,
+     "start": 13.5,
+     "end": 16.7,
      "evidence": [
       "nhs-worries"
      ],
@@ -1012,8 +1227,8 @@
     {
      "id": "pc-worry-5",
      "text": "পারলে একটা ছোট কাজ ঠিক করুন। না পারলে ছেড়ে দেওয়ার চর্চা।",
-     "start": 16.3,
-     "end": 22.7,
+     "start": 16.7,
+     "end": 23.1,
      "evidence": [
       "nhs-worries"
      ],
@@ -1030,7 +1245,7 @@
     }
    ],
    "note": "সুতাগুলো চিন্তার ছবি।",
-   "duration": 22.7
+   "duration": 23.1
   },
   {
    "id": "pc-sleep",
@@ -1113,9 +1328,9 @@
     },
     {
      "id": "pc-sleep-2",
-     "text": "সন্ধ্যার পরে চা, কফি, সিগারেট নয়।",
+     "text": "বিকেলের পরে চা, কফি, সিগারেট নয়।",
      "start": 3,
-     "end": 7.2,
+     "end": 7.1,
      "evidence": [
       "nhs-insomnia"
      ],
@@ -1127,8 +1342,8 @@
     {
      "id": "pc-sleep-3",
      "text": "ঘর অন্ধকার, চুপচাপ।",
-     "start": 7.2,
-     "end": 10.2,
+     "start": 7.1,
+     "end": 10.1,
      "evidence": [
       "nhs-insomnia"
      ],
@@ -1145,8 +1360,8 @@
     {
      "id": "pc-sleep-4",
      "text": "মাসের পর মাস ঘুম না হলে ডাক্তার দেখান। এরও চিকিৎসা আছে।",
-     "start": 10.2,
-     "end": 16.3,
+     "start": 10.1,
+     "end": 16.2,
      "evidence": [
       "nhs-insomnia"
      ],
@@ -1169,7 +1384,7 @@
      "audio": null
     }
    ],
-   "duration": 16.3
+   "duration": 16.2
   },
   {
    "id": "pc-walk",
@@ -1239,7 +1454,8 @@
      "start": 0,
      "end": 4.7,
      "evidence": [
-      "southwark-ba"
+      "southwark-ba",
+      "elft-ba"
      ],
      "audio": null
     },
@@ -1249,7 +1465,8 @@
      "start": 4.7,
      "end": 9.5,
      "evidence": [
-      "southwark-ba"
+      "southwark-ba",
+      "elft-ba"
      ],
      "cue": {
       "view": "feet"
@@ -1351,7 +1568,11 @@
     "cut": 0,
     "stage": {
      "place": "pukur",
-     "stretch": 0.4
+     "stretch": 0.4,
+     "poses": {
+      "hero": "blank",
+      "near": "toRight"
+     }
     }
    },
    "segments": [
@@ -1389,7 +1610,13 @@
       "nccih-meditation"
      ],
      "cue": {
-      "view": "trio"
+      "view": "trio",
+      "stage": {
+       "poses": {
+        "hero": "toRight",
+        "by": "explain"
+       }
+      }
      },
      "audio": null
     },
@@ -1417,7 +1644,7 @@
    "lens": "inside",
    "setting": "rural",
    "state": {
-    "view": "steps",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -1565,7 +1792,7 @@
    "lens": "inside",
    "setting": "rural",
    "state": {
-    "view": "steps",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -1774,7 +2001,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-24",
+   "note": "ছবি পালিশ: পেশির চর্চা ভেতর থেকেও দেখা যায়, থামার লক্ষণ মানুষের ভঙ্গিতে, শুরুর দৃশ্যে মানুষ। দুটো লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 187.2
+ "duration": 191.2
 }

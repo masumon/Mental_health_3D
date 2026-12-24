@@ -1,6 +1,6 @@
 // Authoring source: four men, one sentence, one sack. The pictures carry the story and the voice explains.
 // Script outline: research topic T11. People and lines are composed examples, and the app says so.
-import { back, brain, calm, inner, into, person, rising, start } from './shared.mjs';
+import { back, brain, calm, chest, inner, into, lungs, person, rising, start } from './shared.mjs';
 
 const heavy = { heartRate: 84, breathRate: 16, breathDepth: 0.4, tension: 0.4 };
 const caller = { voice: 'other' };
@@ -9,12 +9,14 @@ const friend = { voice: 'companion', who: 'near' };
 const wife = { voice: 'companion', who: 'near' };
 const seller = { voice: 'other', who: 'seller' };
 const doctor = { voice: 'other', who: 'doctor' };
+/** Chest and shoulders together, for a body that stays ready. */
+const braced = { ...person, 'neck-shoulder-muscles': 'solid' };
 const alone = { away: ['near', 'mate'] };
 
 export default {
   schemaVersion: '1.1.0',
   id: 'men',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'পুরুষের চাপ',
   subtitle: '"কিছু হয়নি"',
   audience: 'যে পুরুষ সব একা বয়ে চলেছেন, আর যাঁরা তাঁকে শুধু চুপ বা রাগী দেখেন',
@@ -29,9 +31,9 @@ export default {
       segments: [
         { text: 'রাত। চাকরির পরীক্ষার ফল বেরিয়েছে।', ev: [], cue: { ease: 4 } },
         { text: 'রিফাতের নাম নেই। এবারও না।', ev: [], cue: { view: 'desk', stage: { poses: { hero: 'phone' }, mood: 0.2 } } },
-        { text: 'কী রে বাবা, গলাটা এমন কেন?', ev: [], ...caller, cue: { view: 'face', stage: { poses: { hero: 'call' } } } },
+        { text: 'কী রে বাবা, গলাটা এমন কেন?', ev: [], ...caller, cue: { view: 'desk', stage: { poses: { hero: 'call' } } } },
         { text: 'না মা। কিছু হয়নি।', ev: [], ...me, cue: { view: 'face', stage: { mood: 0.3 } } },
-        { text: 'মাকে কী বলব? আর কত বার?', ev: [], ...inner, cue: { view: 'chest', physiology: heavy, stage: { poses: { hero: 'blank' }, thoughts: ['এবারও না', 'বয়স যাচ্ছে'] } } },
+        { text: 'মাকে কী বলব? আর কত বার?', ev: [], ...inner, cue: { view: 'face', physiology: heavy, stage: { poses: { hero: 'press' }, thoughts: ['এবারও না', 'বয়স যাচ্ছে'] } } },
       ],
     },
     {
@@ -49,13 +51,14 @@ export default {
     },
     {
       id: 'mn-sack', title: 'কাঁধে একটা বস্তা', beat: 'body', lens: 'inside', setting: 'any',
-      state: start('bojha', 'wide', { stretch: 0.15, poses: { hero: 'standing' } }, { physiology: heavy }),
+      state: start('bojha', 'wide', { stretch: 0.15, poses: { hero: 'rooted' } }, { physiology: heavy }),
       segments: [
         { text: 'জাহাঙ্গীরের দোকান আছে। কিস্তির বইও আছে।', ev: [], cue: { ease: 4 } },
         { text: 'প্রতিটা "কিছু হয়নি" একটা বস্তায় জমে। আর কেউ দেখে না।', ev: [], cue: { view: 'sack', stage: { stretch: 0.5, glow: ['sack'], thoughts: ['কিছু হয়নি'] } } },
-        { text: 'চোয়াল শক্ত হয়ে থাকে।', ev: ['apa-stress'], cue: { view: 'jaw', stage: { glow: ['hot-jaw'], thoughts: [], stretch: 0.65 } } },
-        { text: 'বুকে চাপ। রাতে ঘুম ভেঙে যায়।', ev: ['nhs-stress', 'nimh-men'], cue: { view: 'chest', stage: { glow: ['hot-chest'], stretch: 0.8 } } },
-        { text: 'আমি থামলে সংসার থামবে।', ev: [], ...inner, cue: { view: 'behind', physiology: rising, stage: { glow: [], poses: { hero: 'lost' }, stretch: 1, mood: 0.35, thoughts: ['কিস্তি', 'ভাড়া', 'স্কুলের বেতন'] } } },
+        { text: 'চোয়াল শক্ত হয়ে থাকে।', ev: ['apa-stress', 'nhs-tmd'], cue: { view: 'face', stage: { glow: ['hot-jaw'], thoughts: [], stretch: 0.65 } } },
+        { text: 'বুকে চাপ।', ev: ['nhs-stress'], cue: { ...into('breathing', lungs, { glow: [], stretch: 0 }), physiology: rising } },
+        { id: 'mn-sack-4b', text: 'রাতে ঘুম ভেঙে যায়।', ev: ['nimh-men'], cue: { ...back('hero', { poses: { hero: 'footing' }, stretch: 0.8 }), physiology: heavy } },
+        { text: 'আমি থামলে সংসার থামবে।', ev: [], ...inner, cue: { view: 'behind', stage: { glow: [], stretch: 1, mood: 0.35, thoughts: ['কিস্তি'] } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার "কিছু হয়নি"-র ভেতরে কী আছে?',
@@ -70,25 +73,31 @@ export default {
     },
     {
       id: 'mn-father', title: 'রাত তিনটা, নতুন বাবা', beat: 'companion', lens: 'outside', setting: 'any',
-      state: start('nishi', 'wide', { stretch: 0.2, poses: { hero: 'awake', near: 'toRight' } }, { physiology: heavy }),
+      state: start('nishi', 'visit', { away: ['near'], stretch: 0.2, poses: { hero: 'awake', near: 'toRight' } }, { physiology: heavy }),
       segments: [
-        { text: 'কামালের ছেলের বয়স এক মাস। রাত তিনটায় ঘরের ভেতর কান্না।', ev: [], cue: { ease: 4 } },
-        { text: 'একটু ধরবে ওকে?', ev: [], ...wife, cue: { view: 'near' } },
-        { text: 'সকালে আমার কাজ আছে!', ev: [], ...me, cue: { view: 'body', stage: { poses: { hero: 'startle' }, stretch: 0.4 } } },
-        { text: 'নাসরিন শুধু রাগটা দেখলেন। তারপর কামাল চুপ।', ev: ['wahid-2021'], cue: { view: 'pair', stage: { poses: { hero: 'ground', near: 'tired' }, mood: 0.25 } } },
-        { text: 'আমি কি ভালো বাবা হতে পারব না?', ev: ['mind-partners'], ...inner, cue: { view: 'face', stage: { thoughts: ['পারছি না'] } } },
-        { text: 'সন্তান হওয়ার পর বাবারও মন ভেঙে আসতে পারে। ঘুম কম, খরচ বেশি, দায়িত্ব নতুন।', ev: ['mind-partners'], cue: { view: 'pair', stage: { thoughts: [] } } },
+        { text: 'কামালের ছেলের বয়স এক মাস।', ev: [], cue: { ease: 4 } },
+        { id: 'mn-father-1b', text: 'রাত তিনটায় ঘরের ভেতর কান্না।', ev: [], cue: { view: 'room', stage: { glow: ['door'] } } },
+        { text: 'একটু ধরবে ওকে?', ev: [], ...wife, cue: { view: 'near', stage: { away: [], glow: [] } } },
+        { text: 'সকালে আমার কাজ আছে!', ev: [], ...me, cue: { view: 'pair', stage: { poses: { hero: 'brace' }, stretch: 0.4 } } },
+        { text: 'নাসরিন শুধু রাগটা দেখলেন।', ev: ['wahid-2021'], cue: { view: 'near', stage: { poses: { hero: 'brace', near: 'tired' }, mood: 0.2 } } },
+        { id: 'mn-father-4b', text: 'তারপর কামাল চুপ।', ev: ['wahid-2021'], cue: { ...into('heart', chest, { poses: { hero: 'ground' }, stretch: 0 }), physiology: rising } },
+        { text: 'আমি কি ভালো বাবা হতে পারব না?', ev: ['mind-partners'], ...inner, cue: { ...back('face', { poses: { hero: 'tired', near: 'tired' }, stretch: 0.4, thoughts: ['পারছি না'] }), physiology: heavy } },
+        { text: 'সন্তান হওয়ার পর বাবারও মন ভেঙে আসতে পারে।', ev: ['mind-partners'], cue: { view: 'body', stage: { thoughts: [], poses: { hero: 'press', near: 'toRight' } } } },
+        { id: 'mn-father-6b', text: 'ঘুম কম, খরচ বেশি, দায়িত্ব নতুন।', ev: ['mind-partners'], cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'toRight' }, mood: 0.1 } } },
       ],
     },
     {
       id: 'mn-brain', title: 'সতর্কতা কমতে চায় না', beat: 'clear-thinking', lens: 'inside', setting: 'any',
-      state: start('bojha', 'hero', { stretch: 0.9, poses: { hero: 'lost' }, glow: ['hot-chest'] }, { physiology: rising }),
+      state: start('bojha', 'hero', { stretch: 0.9, poses: { hero: 'rooted' } }, { physiology: heavy }),
       segments: [
-        { text: 'বিপদ দেখলে শরীর তৈরি হয়। বুক দ্রুত চলে, পেশি শক্ত হয়।', ev: ['openstax-ans'], cue: { ...into('person', { ...person, adrenals: 'solid' }, { glow: [], stretch: 0 }), physiology: rising, paths: ['sympathetic'] } },
+        { text: 'বিপদ দেখলে শরীর তৈরি হয়।', ev: ['openstax-ans'], cue: { ease: 4 } },
+        { id: 'mn-brain-1b', text: 'বুক দ্রুত চলে, পেশি শক্ত হয়।', ev: ['openstax-ans', 'apa-stress'], cue: { ...into('person', { ...braced, adrenals: 'solid' }, { glow: [], stretch: 0 }), physiology: rising, paths: ['sympathetic'] } },
         { text: 'এই সংকেত মস্তিষ্ক থেকে আসে।', ev: ['openstax-ans', 'ninds-brain'], cue: { ...into('network', brain, { stretch: 0 }), cut: 1, highlight: ['amygdala', 'hypothalamus'], paths: ['threat-network'] } },
-        { text: 'দেনা বা বেকারত্ব এক দিনে যায় না। তাই সতর্ক থাকাটাও থেকে যায়।', ev: ['apa-stress'], cue: { view: 'brain', highlight: ['amygdala', 'prefrontal'] } },
-        { text: 'দীর্ঘদিনের চাপে মাথা ধরে, ঘুম আর খিদে বদলায়, মেজাজ চড়ে।', ev: ['apa-stress', 'nimh-men'], cue: { view: 'network', highlight: ['cingulate', 'prefrontal'] } },
-        { text: 'এটা খারাপ মানুষ হওয়া নয়। এটা অনেক দিনের বোঝা।', ev: ['rcpsych-depression'], cue: { ...back('sack', { stretch: 0.9, poses: { hero: 'standing' }, glow: ['sack'] }), physiology: heavy } },
+        { text: 'দেনা বা বেকারত্ব এক দিনে যায় না।', ev: ['apa-stress'], cue: { ...back('face', { stretch: 0.9 }), physiology: heavy } },
+        { id: 'mn-brain-3b', text: 'তাই সতর্ক থাকাটাও থেকে যায়।', ev: ['apa-stress'], cue: { ...into('adrenal', { ...person, adrenals: 'solid', kidneys: 'ghost' }, { stretch: 0 }), highlight: ['adrenals'], physiology: heavy } },
+        { text: 'দীর্ঘদিনের চাপে মাথা ধরে, ঘুম আর খিদে বদলায়, মেজাজ চড়ে।', ev: ['apa-stress', 'nimh-men'], cue: { ...into('neck', { ...braced, skull: 'ghost', 'shoulder-girdle': 'ghost' }, { stretch: 0 }), highlight: ['neck-shoulder-muscles'], cut: 0 } },
+        { text: 'এটা খারাপ মানুষ হওয়া নয়।', ev: ['rcpsych-depression'], cue: { ...back('hero', { stretch: 0.9, poses: { hero: 'footing' } }), physiology: heavy } },
+        { id: 'mn-brain-5b', text: 'এটা অনেক দিনের বোঝা।', ev: ['rcpsych-depression'], cue: { view: 'sack', stage: { glow: ['sack'] } } },
       ],
       note: 'ছবিটা সরল করা। রাগ বা মন খারাপ মস্তিষ্কের একটা অংশের কাজ নয়।',
     },
@@ -101,7 +110,7 @@ export default {
         { text: 'হাসিটা মুখেই থাকল।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'tired' }, mood: 0.25 } } },
         { text: 'পুরুষকেই কর্তা থাকতে হবে, এই ধারণা আর মন খারাপ একসঙ্গে দেখা গেছে। বাংলাদেশের গবেষণাতেই।', ev: ['james-hawkins-2018'], cue: { view: 'land' } },
         { id: 'mn-belief-4b', text: 'ছোটবেলাতেই শেখানো হয়, ছেলেরা কাঁদে না। বড় হয়ে তাই সাহায্য চাইতেও আটকায়।', ev: ['apa-boys-2019'], cue: { view: 'pair' } },
-        { id: 'mn-belief-4c', text: 'আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন।', ev: ['apa-boys-2019'], cue: { view: 'wide' } },
+        { id: 'mn-belief-4c', text: 'আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন।', ev: ['apa-boys-2019', 'childmind-boys'], cue: { view: 'wide' } },
         { text: 'কাঁদলে দায়িত্ব কমে না। একা বইলেও ভার কমে না।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'sit' } } } },
       ],
       note: 'গবেষণাটা দুই এলাকার বিবাহিত পুরুষদের নিয়ে, ২০১১ সালের। কোনটা কারণ, কোনটা ফল, তা এতে বোঝা যায় না।',
@@ -158,7 +167,7 @@ export default {
         { text: 'দুই মাস।', ev: [], ...me, cue: { view: 'face' } },
         { text: 'দুই সপ্তাহের বেশি মন খারাপ, ঘুম বা কাজ আটকালে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'nhs-depression'], cue: { view: 'talk' } },
         { text: 'এটা দুর্বলতা নয়। কথা বলে চিকিৎসা আছে, দরকার হলে ওষুধও।', ev: ['nhs-depression', 'rcpsych-depression'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'চুপ থাকলে কষ্ট লুকায়, কমে না। তাই দেরি নয়।', ev: ['nhs-depression'], cue: { view: 'pair' } },
+        { text: 'চুপ থাকলে কষ্ট আড়ালে থাকে, সাহায্য আসতেও দেরি হয়। তাই দেরি নয়।', ev: ['nhs-depression'], cue: { view: 'pair' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { overlay: 'alone' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-depression'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],
@@ -168,9 +177,9 @@ export default {
       state: start('mess', 'face', { ...alone, mood: 0.15, poses: { hero: 'call' } }, { physiology: heavy }),
       segments: [
         { text: 'মা, চাকরিটা এবারও হয়নি। মনটা ভালো নেই।', ev: [], ...me, cue: { ease: 4 } },
-        { text: 'রিফাত এই প্রথম সত্যিটা বলল।', ev: [], cue: { view: 'chest' } },
+        { text: 'রিফাত এই প্রথম সত্যিটা বলল।', ev: [], cue: { view: 'desk' } },
         { text: 'বাড়ি আয় বাবা। ভাত রেঁধে রাখি।', ev: [], ...caller, cue: { view: 'face', physiology: calm, ease: 8, stage: { mood: 0 } } },
-        { text: 'চাকরি আজও নেই। তবু বুকটা একটু হালকা।', ev: [], cue: { view: 'desk', stage: { poses: { hero: 'sit' } } } },
+        { text: 'চাকরি আজও নেই। তবু বুকটা একটু হালকা।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'sit' } } } },
         { text: 'আপনার পাশের চুপ মানুষটাকে আজ একবার জিজ্ঞেস করুন। সত্যি কেমন আছ?', ev: ['nhs-helping-others'], cue: { view: 'wide', stage: { glow: ['lamp'] } } },
       ],
     },
@@ -178,7 +187,7 @@ export default {
   casting: { tong: { hero: 'karim', near: 'pahara' }, chamber: { hero: 'karim', near: 'pahara' }, nishi: { hero: 'arif', near: 'tania' } },
   keyTerms: [
     { term: 'বিষণ্নতা', en: 'Depression', meaning: 'সপ্তাহের পর সপ্তাহ মন খারাপ বা কিছুতে আগ্রহ না থাকা। এটা দুর্বলতা নয়।', evidence: ['nhs-depression'] },
-    { term: 'খিটখিটে মেজাজ', en: 'Irritability', meaning: 'অল্প কথায় রাগ উঠে আসা। অনেক সময় এর নিচে মন খারাপ থাকে।', evidence: ['nimh-men'] },
+    { term: 'খিটখিটে মেজাজ', en: 'Irritability', meaning: 'অল্প কথায় রাগ উঠে আসা। কখনো কখনো এটা বিষণ্নতার লক্ষণ।', evidence: ['nimh-men', 'mayo-male-depression'] },
     { term: 'চাপ', en: 'Stress', meaning: 'কঠিন কিছুর সামনে শরীর আর মনের তৈরি হয়ে ওঠা। অনেক দিন চললে ক্লান্ত করে।', evidence: ['apa-stress'] },
   ],
   checks: [
@@ -200,5 +209,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দেশে যিনি একা থাকেন, তাঁর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: mn-belief-4b, mn-belief-4c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'চারজন মানুষের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দেশে যিনি একা থাকেন, তাঁর কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: mn-belief-4b, mn-belief-4c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-24', note: 'ছবি পালিশ, নতুন কথা নয়: mn-sack, mn-father, mn-brain এখন বাইরে, ভেতরে, আবার মুখে ফেরে। ছবি তুলে দেখা হয়েছে, বিশেষজ্ঞ দেখেননি।' }],
 };

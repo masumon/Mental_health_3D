@@ -103,4 +103,7 @@ export const SOUND: Record<PlaceId, Nature | null> = {
   nouka: 'morning',
   dughori: 'morning',
   nirjhum: 'night',
+  outdoor: 'morning',
+  bosti: 'morning',
+  flat: 'morning',
 };

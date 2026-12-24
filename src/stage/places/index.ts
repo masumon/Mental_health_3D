@@ -94,6 +94,9 @@ import { chador } from './chador';
 import { iskul } from './iskul';
 import { nouka } from './nouka';
 import { dughori, nirjhum } from './dughori';
+import { outdoor } from './outdoor';
+import { bosti } from './bosti';
+import { flat } from './flat';
 import type { PlaceId } from './ids';
 import type { PlaceMaker } from './types';
 
@@ -199,4 +202,7 @@ export const PLACES: Record<PlaceId, PlaceMaker> = {
   nouka,
   dughori,
   nirjhum,
+  outdoor,
+  bosti,
+  flat,
 };

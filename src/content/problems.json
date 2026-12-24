@@ -74,12 +74,22 @@
       "nhs-anxiety-fear-panic",
       "baker-2022"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "startle",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "mind-anxiety-symptoms"
+     ]
     }
    ]
   },
   {
    "id": "panic-attack",
-   "place": null,
+   "place": "mess",
+   "pose": "storm",
    "brain": {
     "moment": "alarm-brain",
     "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
@@ -100,6 +110,7 @@
     {
      "id": "chest-tight",
      "spot": "chest",
+     "pose": "storm",
      "evidence": [
       "nhs-anxiety-fear-panic"
      ]
@@ -107,6 +118,7 @@
     {
      "id": "pounding",
      "spot": "chest",
+     "pose": "startle",
      "evidence": [
       "nhs-anxiety-fear-panic",
       "mccorry-2007"
@@ -115,6 +127,7 @@
     {
      "id": "breath",
      "spot": "chest",
+     "pose": "storm",
      "evidence": [
       "msd-hyperventilation"
      ]
@@ -122,6 +135,7 @@
     {
      "id": "dizzy",
      "spot": "head",
+     "pose": "blank",
      "evidence": [
       "msd-hyperventilation",
       "meuret-ritz-2010"
@@ -130,6 +144,7 @@
     {
      "id": "numb",
      "spot": "hands",
+     "pose": "ground",
      "evidence": [
       "msd-hyperventilation"
      ]
@@ -137,6 +152,7 @@
     {
      "id": "belly",
      "spot": "belly",
+     "pose": "belly",
      "evidence": [
       "nhs-anxiety-fear-panic",
       "apa-stress"
@@ -145,16 +161,27 @@
     {
      "id": "tired",
      "spot": "whole",
+     "pose": "tired",
      "evidence": [
       "nhs-wales-panic"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "mind-anxiety-symptoms"
      ]
     }
    ]
   },
   {
    "id": "tension",
+   "body": "woman",
    "place": "uthan",
-   "pose": "tired",
+   "pose": "press",
    "brain": {
     "moment": "alarm-brain",
     "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
@@ -247,11 +274,36 @@
      "evidence": [
       "mind-anxiety-symptoms"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-twitching"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "cleveland-stress-period"
+     ]
     }
    ]
   },
   {
    "id": "unreality",
+   "body": "woman",
    "place": "campus",
    "pose": "absent",
    "brain": {
@@ -341,6 +393,7 @@
   },
   {
    "id": "nightmares",
+   "body": "woman",
    "place": "khat",
    "pose": "frozen",
    "brain": {
@@ -393,11 +446,28 @@
       "nhs-nightmares",
       "nhs-insomnia"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "frozen",
+     "evidence": [
+      "cleveland-nightmare"
+     ]
+    },
+    {
+     "id": "goosebumps",
+     "spot": "hands",
+     "pose": "frozen",
+     "evidence": [
+      "cleveland-goosebumps"
+     ]
     }
    ]
   },
   {
    "id": "low-mood",
+   "body": "woman",
    "place": "uthan",
    "pose": "low",
    "brain": {
@@ -474,6 +544,31 @@
       "wahid-2021",
       "kaiser-2015"
      ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "constipation",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhsw-constipation"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears",
+      "crying-review-2018"
+     ]
     }
    ]
   },
@@ -501,7 +596,7 @@
     {
      "id": "aches",
      "spot": "back",
-     "pose": "neck",
+     "pose": "tired",
      "evidence": [
       "nhs-mus",
       "selim-2010"
@@ -565,6 +660,7 @@
   },
   {
    "id": "phobia",
+   "body": "woman",
    "place": "lift",
    "pose": "rooted",
    "brain": {
@@ -633,11 +729,28 @@
       "nhs-fainting",
       "leicspart-needles"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "goosebumps",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "cleveland-goosebumps"
+     ]
     }
    ]
   },
   {
    "id": "control-at-home",
+   "body": "woman",
    "place": "bhara",
    "pose": "hold",
    "brain": {
@@ -696,11 +809,20 @@
      "evidence": [
       "who-vaw"
      ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "cleveland-stress-period"
+     ]
     }
    ]
   },
   {
    "id": "before-marriage",
+   "body": "woman",
    "place": "kone",
    "pose": "wipe",
    "brain": {
@@ -758,8 +880,9 @@
   },
   {
    "id": "first-year",
+   "body": "woman",
    "place": "heshel",
-   "pose": "tired",
+   "pose": "low",
    "brain": {
     "moment": "alarm-brain",
     "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
@@ -779,7 +902,7 @@
     {
      "id": "appetite",
      "spot": "belly",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "apa-stress"
      ]
@@ -809,11 +932,20 @@
       "apa-stress",
       "nhs-stress"
      ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-libido"
+     ]
     }
    ]
   },
   {
    "id": "pregnancy",
+   "body": "expecting",
    "place": "brishti",
    "pose": "belly",
    "brain": {
@@ -824,7 +956,7 @@
     ]
    },
    "hormone": {
-    "moment": "slow-hormones",
+    "moment": "carrying",
     "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।",
     "evidence": [
      "nhs-preg-tired"
@@ -842,7 +974,7 @@
     {
      "id": "belly",
      "spot": "belly",
-     "pose": "belly",
+     "pose": "cramp",
      "evidence": [
       "nhs-preg-vomit",
       "nhs-preg-tired"
@@ -851,7 +983,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "tired",
+     "pose": "awake",
      "evidence": [
       "nhs-preg-tired"
      ]
@@ -877,13 +1009,15 @@
   },
   {
    "id": "postpartum",
+   "body": "woman",
    "place": "atur",
    "pose": "cradleAway",
    "brain": {
     "moment": "wide-awake",
-    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
     "evidence": [
-     "goldstein-2013"
+     "goldstein-2013",
+     "motomura-2013"
     ]
    },
    "hormone": {
@@ -905,7 +1039,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "cradleAway",
+     "pose": "awake",
      "evidence": [
       "nhs-postnatal-depression",
       "witkowska-2024"
@@ -935,13 +1069,30 @@
      "evidence": [
       "nhs-best-start-crying"
      ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "cradleAway",
+     "evidence": [
+      "cleveland-tears"
+     ]
     }
    ]
   },
   {
    "id": "childless",
+   "body": "woman",
    "place": "akika",
-   "pose": "toLeft",
+   "pose": "hold",
    "brain": {
     "moment": "memory-rings",
     "text": "কষ্টের স্মৃতি আগে মনে আসে।",
@@ -1002,9 +1153,33 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "rcpsych-depression"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "cleveland-stress-period"
      ]
     }
    ]
@@ -1159,6 +1334,7 @@
   },
   {
    "id": "after-divorce",
+   "body": "woman",
    "place": "adha",
    "pose": "gaze",
    "brain": {
@@ -1180,7 +1356,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "awake",
+     "pose": "tired",
      "evidence": [
       "healthdirect-divorce",
       "richards-2020"
@@ -1215,9 +1391,25 @@
     {
      "id": "anger",
      "spot": "face",
-     "pose": "storm",
+     "pose": "press",
      "evidence": [
       "nhs-grief"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "cleveland-stress-period"
      ]
     }
    ]
@@ -1321,11 +1513,21 @@
       "nhs-ocd-symptoms",
       "openstax-ans"
      ]
+    },
+    {
+     "id": "raw-hands",
+     "spot": "hands",
+     "pose": "wash",
+     "evidence": [
+      "nhs-wales-dermatitis",
+      "nhs-ocd-symptoms"
+     ]
     }
    ]
   },
   {
    "id": "memory",
+   "body": "woman",
    "place": "ranna",
    "pose": "standing",
    "brain": {
@@ -1420,6 +1622,7 @@
   },
   {
    "id": "jinn-or-fit",
+   "body": "woman",
    "place": "sondhya",
    "pose": "absent",
    "brain": {
@@ -1470,13 +1673,21 @@
      "evidence": [
       "nhs-anxiety-fear-panic"
      ]
+    },
+    {
+     "id": "goosebumps",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "cleveland-goosebumps"
+     ]
     }
    ]
   },
   {
    "id": "men",
-   "place": "mess",
-   "pose": "call",
+   "place": "nishi",
+   "pose": "brace",
    "brain": {
     "moment": "thinking-dims",
     "text": "চাপে গুছিয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
@@ -1499,7 +1710,8 @@
      "spot": "face",
      "pose": "press",
      "evidence": [
-      "apa-stress"
+      "apa-stress",
+      "nhs-tmd"
      ]
     },
     {
@@ -1514,7 +1726,7 @@
     {
      "id": "tight-head",
      "spot": "head",
-     "pose": "blank",
+     "pose": "press",
      "evidence": [
       "nimh-men",
       "apa-stress"
@@ -1531,7 +1743,7 @@
     {
      "id": "appetite",
      "spot": "belly",
-     "pose": "absent",
+     "pose": "tired",
      "evidence": [
       "apa-stress"
      ]
@@ -1539,7 +1751,7 @@
     {
      "id": "anger",
      "spot": "face",
-     "pose": "storm",
+     "pose": "press",
      "evidence": [
       "nimh-men",
       "wahid-2021"
@@ -1551,6 +1763,22 @@
      "pose": "cramp",
      "evidence": [
       "nimh-men"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -1664,11 +1892,27 @@
       "bd-men-worry-2022",
       "phw-psychosexual"
      ]
+    },
+    {
+     "id": "body-guard",
+     "spot": "belly",
+     "evidence": [
+      "nhs-erection",
+      "nhs-vaginismus"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "evidence": [
+      "nhs-libido"
+     ]
     }
    ]
   },
   {
    "id": "attraction",
+   "body": "woman",
    "place": "poth",
    "pose": "phone",
    "brain": {
@@ -1717,6 +1961,7 @@
   {
    "id": "child-fear",
    "age": "child",
+   "body": "child",
    "place": "tuni",
    "pose": "storm",
    "brain": {
@@ -1787,12 +2032,21 @@
      "evidence": [
       "rch-anxiety"
      ]
+    },
+    {
+     "id": "wet-bed",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "nhs-bedwetting"
+     ]
     }
    ]
   },
   {
    "id": "two-mirrors",
    "age": "teen",
+   "body": "girl",
    "place": "bichana",
    "pose": "bagSit",
    "brain": {
@@ -1835,12 +2089,30 @@
      "evidence": [
       "nhs-pms"
      ]
+    },
+    {
+     "id": "growing",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "raisingchildren-puberty"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-wales-periods",
+      "cleveland-stress-period"
+     ]
     }
    ]
   },
   {
    "id": "exam-bullying",
    "age": "teen",
+   "body": "teen",
    "place": "porar",
    "pose": "blank",
    "brain": {
@@ -1907,12 +2179,29 @@
      "evidence": [
       "openstax-ans"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "blank",
+     "evidence": [
+      "nhs-twitching"
+     ]
     }
    ]
   },
   {
    "id": "online-threat",
    "age": "teen",
+   "body": "girl",
    "place": "janala",
    "pose": "phone",
    "brain": {
@@ -1968,7 +2257,7 @@
     {
      "id": "tears",
      "spot": "face",
-     "pose": "huddle",
+     "pose": "wipe",
      "evidence": [
       "nhs-child-anxiety"
      ]
@@ -1976,7 +2265,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "huddle",
+     "pose": "absent",
      "evidence": [
       "rahman-2023"
      ]
@@ -1985,6 +2274,7 @@
   },
   {
    "id": "all-eyes",
+   "body": "woman",
    "place": "klas",
    "pose": "paper",
    "brain": {
@@ -2052,12 +2342,21 @@
      "evidence": [
       "nhs-social-anxiety"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "paper",
+     "evidence": [
+      "nhs-social-anxiety"
+     ]
     }
    ]
   },
   {
    "id": "autism",
    "age": "child",
+   "body": "child",
    "place": "chorki",
    "pose": "cover",
    "brain": {
@@ -2115,6 +2414,7 @@
   {
    "id": "adhd",
    "age": "child",
+   "body": "child",
    "place": "shreni",
    "pose": "gaze",
    "brain": {
@@ -2146,6 +2446,7 @@
   {
    "id": "food-and-body",
    "age": "teen",
+   "body": "girl",
    "place": "thala",
    "pose": "ground",
    "brain": {
@@ -2204,12 +2505,30 @@
       "cci-starvation",
       "nhs-eating"
      ]
+    },
+    {
+     "id": "cold-slow",
+     "spot": "chest",
+     "pose": "tired",
+     "evidence": [
+      "nhs-eating",
+      "nimh-eating"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-eating"
+     ]
     }
    ]
   },
   {
    "id": "one-more",
    "age": "teen",
+   "body": "teen",
    "place": "dupur",
    "pose": "phone",
    "brain": {
@@ -2259,6 +2578,22 @@
      "evidence": [
       "yang-2018",
       "nhs-tiredness"
+     ]
+    },
+    {
+     "id": "dry-eyes",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "cleveland-eye-strain"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -2343,7 +2678,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "awake",
+     "pose": "tired",
      "evidence": [
       "nhs-alcohol-2026",
       "nida-treatment"
@@ -2352,7 +2687,7 @@
     {
      "id": "worry-loop",
      "spot": "head",
-     "pose": "press",
+     "pose": "count",
      "evidence": [
       "nida-treatment"
      ]
@@ -2363,6 +2698,14 @@
      "pose": "tired",
      "evidence": [
       "nida-treatment"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "nhs-alcohol-2026"
      ]
     }
    ]
@@ -2430,7 +2773,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "huddle",
+     "pose": "tired",
      "evidence": [
       "rcpsych-gambling"
      ]
@@ -2439,6 +2782,7 @@
   },
   {
    "id": "after-flood",
+   "body": "woman",
    "place": "badh",
    "pose": "startle",
    "brain": {
@@ -2506,6 +2850,14 @@
      "pose": "storm",
      "evidence": [
       "openstax-ans"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "startle",
+     "evidence": [
+      "nimh-ptsd"
      ]
     }
    ]
@@ -2587,11 +2939,30 @@
      "evidence": [
       "nhs-ptsd"
      ]
+    },
+    {
+     "id": "smell-memory",
+     "spot": "face",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-ptsd",
+      "vermetten-bremner-2003"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "nimh-ptsd",
+      "nhs111w-ptsd"
+     ]
     }
    ]
   },
   {
    "id": "grief",
+   "body": "woman",
    "place": "kash",
    "pose": "toLeft",
    "brain": {
@@ -2660,13 +3031,23 @@
       "nhs-grief",
       "crying-review-2018"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "cleveland-tears",
+      "crying-review-2018"
+     ]
     }
    ]
   },
   {
    "id": "children-away",
+   "body": "woman",
    "place": "baranda",
-   "pose": "tired",
+   "pose": "wipe",
    "brain": {
     "moment": "wide-awake",
     "text": "গরম লাগা, ঘুম ভাঙা, একা ঘর। তিনটা একসঙ্গে মনকে ভারী করে।",
@@ -2710,7 +3091,7 @@
     {
      "id": "tears",
      "spot": "face",
-     "pose": "tired",
+     "pose": "wipe",
      "evidence": [
       "nhsw-menopause"
      ]
@@ -2729,6 +3110,23 @@
      "pose": "tired",
      "evidence": [
       "nhs-tiredness"
+     ]
+    },
+    {
+     "id": "hot-flush",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "nhsw-menopause",
+      "nhs-menopause-symptoms"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
      ]
     }
    ]
@@ -2772,7 +3170,7 @@
     {
      "id": "appetite",
      "spot": "belly",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "nia-depression"
      ]
@@ -2780,7 +3178,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "tired",
+     "pose": "awake",
      "evidence": [
       "nhs-depression-symptoms"
      ]
@@ -2796,9 +3194,17 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "nhs-loneliness"
+     ]
+    },
+    {
+     "id": "constipation",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhsw-constipation"
      ]
     }
    ]
@@ -2853,6 +3259,7 @@
   },
   {
    "id": "when-to-go",
+   "body": "woman",
    "place": "uthan",
    "pose": "press",
    "brain": {
@@ -2891,8 +3298,9 @@
   },
   {
    "id": "practice",
+   "body": "woman",
    "place": "pukur",
-   "pose": "belly",
+   "pose": "sit",
    "brain": {
     "moment": "second-look",
     "text": "ঘটনাকে আবার ভেবে দেখলে ভয়ের জায়গার সাড়া কমে।",
@@ -2911,7 +3319,7 @@
     {
      "id": "breath",
      "spot": "chest",
-     "pose": "storm",
+     "pose": "startle",
      "evidence": [
       "nhs-breathing"
      ]
@@ -2919,7 +3327,7 @@
     {
      "id": "aches",
      "spot": "back",
-     "pose": "tired",
+     "pose": "neck",
      "evidence": [
       "nhsinform-pmr",
       "apa-stress"
@@ -2977,7 +3385,7 @@
   {
    "id": "storm-inside",
    "place": "jhor",
-   "pose": "huddle",
+   "pose": "wipe",
    "brain": {
     "moment": "alarm-brain",
     "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
@@ -3031,7 +3439,7 @@
     {
      "id": "tears",
      "spot": "face",
-     "pose": "huddle",
+     "pose": "wipe",
      "evidence": [
       "crying-review-2018"
      ]
@@ -3041,6 +3449,7 @@
   {
    "id": "slow-learning",
    "age": "child",
+   "body": "child",
    "place": "matirghor",
    "pose": "hold",
    "brain": {
@@ -3091,6 +3500,7 @@
   {
    "id": "child-bride",
    "age": "teen",
+   "body": "girl",
    "place": "chula",
    "pose": "stir",
    "brain": {
@@ -3222,12 +3632,21 @@
      "evidence": [
       "nhs-loneliness"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears"
+     ]
     }
    ]
   },
   {
    "id": "child-away",
    "age": "child",
+   "body": "child",
    "place": "hostel",
    "pose": "huddle",
    "brain": {
@@ -3300,6 +3719,7 @@
   },
   {
    "id": "two-homes",
+   "body": "woman",
    "place": "duighor",
    "pose": "huddle",
    "brain": {
@@ -3367,12 +3787,21 @@
      "evidence": [
       "apa-stress"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "cleveland-tears"
+     ]
     }
    ]
   },
   {
    "id": "quiet-child",
    "age": "child",
+   "body": "child",
    "place": "bencho",
    "pose": "sit",
    "brain": {
@@ -3420,13 +3849,15 @@
   },
   {
    "id": "carer",
+   "body": "woman",
    "place": "sebaghor",
-   "pose": "toLeft",
+   "pose": "toRight",
    "brain": {
     "moment": "wide-awake",
-    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
     "evidence": [
-     "goldstein-2013"
+     "goldstein-2013",
+     "motomura-2013"
     ]
    },
    "hormone": {
@@ -3473,10 +3904,18 @@
     {
      "id": "anger",
      "spot": "face",
-     "pose": "press",
+     "pose": "storm",
      "evidence": [
       "owh-caregiver",
       "fca-frustration"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -3484,7 +3923,7 @@
   {
    "id": "long-illness",
    "place": "dorji",
-   "pose": "toLeft",
+   "pose": "sit",
    "brain": {
     "moment": "body-watched",
     "text": "পা নেই, তবু তার খবর আসে। মস্তিষ্ক সেটা সত্যিই টের পায়।",
@@ -3546,13 +3985,15 @@
   },
   {
    "id": "wife-left-home",
+   "body": "woman",
    "place": "dughori",
    "pose": "notice",
    "brain": {
     "moment": "wide-awake",
-    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
     "evidence": [
-     "goldstein-2013"
+     "goldstein-2013",
+     "motomura-2013"
     ]
    },
    "hormone": {

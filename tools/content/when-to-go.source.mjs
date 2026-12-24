@@ -32,7 +32,7 @@ export default {
       id: 'wg-signs', title: 'প্রথম দরজা: ডাক্তার', beat: 'body', lens: 'inside', setting: 'rural',
       state: start('uthan', 'face', { mood: 0.2, away: ['by'], poses: { hero: 'press', near: 'toRight' } }, { physiology: low }),
       segments: [
-        { text: 'মন খারাপ সবারই হয়, কয়েক দিনে হালকাও হয়।', ev: ['nhs-low-mood'] },
+        { text: 'মন খারাপ সবারই হয়। অনেক সময় কয়েক দিন বা সপ্তাহে হালকা হয়।', ev: ['nhs-low-mood'] },
         { text: 'প্রায় রোজ, দুই সপ্তাহ বা তার বেশি হলে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'who-depression'], cue: { view: 'pair' } },
         { text: 'কাজ, পড়া, ঘর, সম্পর্ক আটকে গেলেও।', ev: ['nimh-children', 'who-depression'], cue: { view: 'stove', stage: { poses: { hero: 'stir' } } } },
         { text: 'লজ্জা নেই। জ্বর হলে যেমন যাই, তেমনই।', ev: [], ...near, cue: { view: 'near' } },
@@ -67,7 +67,7 @@ export default {
         { text: 'কেউ বলেন, আছর লেগেছে।', ev: ['who-simh-bd-2020'], cue: { view: 'by' } },
         { text: 'এটা একটা অসুখ। খুব দ্রুত বাড়ে।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'], cue: { view: 'pair' } },
         { text: 'আজই হাসপাতাল। মা নিজে না-ও বুঝতে পারেন।', ev: ['nhs-postpartum-psychosis'], cue: { view: 'three', overlay: 'emergency' } },
-        { text: 'মা আর বাচ্চার সঙ্গে একজন থাকুন, সারাক্ষণ।', ev: ['app-pp-partners'], cue: { view: 'near', stage: { stretch: 0, poses: { near: 'offerRight' } } } },
+        { text: 'মা আর বাচ্চার সঙ্গে একজন থাকুন, সারাক্ষণ।', ev: ['app-pp-partners', 'gmmh-perinatal-emergency'], cue: { view: 'near', stage: { stretch: 0, poses: { near: 'offerRight' } } } },
         { text: 'চিকিৎসায় বেশির ভাগ মা ভালো হয়ে ওঠেন।', ev: ['nhs-postpartum-psychosis'], cue: { view: 'lamp', physiology: calm, ease: 8 } },
       ],
       interaction: {
@@ -86,7 +86,7 @@ export default {
         { text: 'বয়সের দোষ নয়, আছরও নয়। হঠাৎ হলে জরুরি।', ev: ['nhs-confusion', 'nhs-wales-confusion'], cue: { view: 'three' } },
         { text: 'সংক্রমণ, স্ট্রোক, রক্তে চিনি কমা, মাথায় আঘাত বা ওষুধ থেকে হয়।', ev: ['nhs-confusion', 'nhs-wales-confusion'], cue: { view: 'face' } },
         { text: 'এখনই হাসপাতাল। তাঁর সব ওষুধ সঙ্গে নিন।', ev: ['nhs-confusion'], cue: { view: 'table', overlay: 'emergency' } },
-        { text: 'দাদি, আমি সোহেল। আপনি বাড়িতেই আছেন।', ev: ['nhs-confusion'], voice: 'other', who: 'hero', cue: { view: 'by', physiology: calm, ease: 8, stage: { poses: { hero: 'tellLeft', by: 'hearLeft' } } } },
+        { text: 'দাদি, আমি সোহেল। আপনি বাড়িতেই আছেন।', ev: ['nhs-confusion'], voice: 'other', who: 'hero', cue: { view: 'by', physiology: calm, ease: 8, stage: { poses: { hero: 'tellLeft', by: 'toLeft' } } } },
         { text: 'ছোট বাক্যে বলুন। বারবার পরীক্ষা নেবেন না।', ev: ['nhs-confusion'], cue: { view: 'three' } },
       ],
     },
@@ -98,7 +98,7 @@ export default {
         { text: 'ডেকে জাগানো যায় না। শ্বাস ঠিক নেই।', ev: ['nhs-alcohol-poisoning', 'nhs-fainting'], cue: { view: 'pair' } },
         { text: 'খিঁচুনি পাঁচ মিনিটের বেশি, বা জীবনে প্রথমবার।', ev: ['nhs-seizure', 'cdc-seizure-aid'], cue: { view: 'clock' } },
         { text: 'হঠাৎ এলোমেলো, হঠাৎ অবশ, বুকে চাপ।', ev: ['nhs-confusion', 'nhs-stroke', 'nhs-heart-attack'], cue: { view: 'near' } },
-        { text: '৯৯৯, দিনে রাতে, বিনা খরচে। গাড়ি আগে পেলে তাতেই যান।', ev: ['bd-999'], cue: { view: 'street', overlay: 'emergency' } },
+        { text: '৯৯৯, দিনে রাতে, বিনা খরচে। গাড়ি আগে পেলে কাউকে সঙ্গে নিয়ে তাতেই যান। নিজে চালাবেন না।', ev: ['bd-999', 'nhs-heart-attack'], cue: { view: 'street', overlay: 'emergency' } },
       ],
     },
     {
@@ -136,7 +136,7 @@ export default {
   casting: { uthan: { near: 'jamila' }, chamber: { hero: 'rahima', near: 'jamila' }, aal: { hero: 'rahima', near: 'jamila' } },
   keyTerms: [
     { term: 'প্রসবের পরের সাইকোসিস', en: 'Postpartum psychosis', meaning: 'সন্তান হওয়ার পর হঠাৎ শুরু হওয়া গুরুতর অসুখ। একই দিনে হাসপাতাল।', evidence: ['nhs-postpartum-psychosis'] },
-    { term: 'হঠাৎ বিভ্রান্তি', en: 'Sudden confusion', meaning: 'কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে।', evidence: ['nhs-confusion', 'nhs-wales-confusion'] },
+    { term: 'হঠাৎ বিভ্রান্তি', en: 'Sudden confusion', meaning: 'কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।', evidence: ['nhs-confusion', 'nhs-wales-confusion', 'healthdirect-delirium'] },
   ],
   checks: [
     { id: 'q1', question: 'নতুন মা হঠাৎ এলোমেলো, ঘুমান না। কী করবেন?', options: ['এক সপ্তাহ দেখব', 'আজই হাসপাতাল', 'একা বিশ্রামে রাখব'], answer: 1, explain: 'এই অসুখ দ্রুত বাড়ে, আর চিকিৎসা আছে।', scene: 'wg-mother', evidence: ['nhs-postpartum-psychosis'] },

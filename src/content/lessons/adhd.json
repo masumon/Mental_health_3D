@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "adhd",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "মন যখন ঘুড়ির মতো উড়ে যায় (ADHD)",
  "subtitle": "লামিয়ার ঘুড়ি",
  "audience": "যাঁর মন এক জায়গায় থাকে না, তাঁর মা, বাবা, শিক্ষক আর বন্ধু",
@@ -234,10 +234,14 @@
       "nhs-adhd-young"
      ],
      "cue": {
+      "view": "touch",
       "stage": {
        "glow": [
         "hot-feet"
-       ]
+       ],
+       "poses": {
+        "hero": "around"
+       }
       }
      },
      "audio": null
@@ -251,19 +255,23 @@
       "nhs-adhd-young"
      ],
      "cue": {
+      "view": "page",
       "stage": {
        "glow": [
         "hot-hand"
-       ]
+       ],
+       "poses": {
+        "hero": "write"
+       }
       }
      },
      "audio": null
     },
     {
      "id": "ad-body-3",
-     "text": "চুপ করে বসে থাকতেই তার সব শক্তি খরচ হয়ে যায়।",
+     "text": "মন ধরে রাখতে তার বাড়তি শক্তি লাগে। তাই সে ক্লান্ত হয়ে পড়ে।",
      "start": 7.3,
-     "end": 12.6,
+     "end": 13.9,
      "evidence": [
       "understood-adhd",
       "cdc-adhd-class"
@@ -282,8 +290,8 @@
     {
      "id": "ad-body-4",
      "text": "কারও শরীর ছোটে। কারও শুধু মন। মেয়েদেরটা তাই চোখে কম পড়ে।",
-     "start": 12.6,
-     "end": 19,
+     "start": 13.9,
+     "end": 20.3,
      "evidence": [
       "nhs-adhd-young"
      ],
@@ -333,7 +341,8 @@
       "reply": "ভুলে যাওয়া মানে গুরুত্ব না দেওয়া নয়। তালিকা চোখের সামনে রাখলে সুবিধা হয়।",
       "evidence": [
        "nhs-adhd-young",
-       "understood-adhd"
+       "understood-adhd",
+       "nimh-adhd"
       ]
      },
      {
@@ -374,7 +383,7 @@
      }
     ]
    },
-   "duration": 19
+   "duration": 20.3
   },
   {
    "id": "ad-calls",
@@ -502,7 +511,7 @@
      "end": 12.8,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "window",
       "stage": {
        "glow": [],
        "stretch": 1,
@@ -511,9 +520,7 @@
        },
        "thoughts": [
         "চিল কোথায় ঘুমায়?",
-        "টিফিনে কী আছে?",
-        "পাখাটা দোলে",
-        "কাল কী বার?"
+        "টিফিনে কী আছে?"
        ]
       }
      },
@@ -539,25 +546,132 @@
     },
     {
      "id": "ad-calls-6",
-     "text": "সে চেষ্টা করে না, তা নয়। সে সারাক্ষণ চেষ্টাই করছে।",
+     "text": "সে চেষ্টা করে না, তা নয়।",
      "start": 17.8,
-     "end": 23.5,
+     "end": 21.2,
      "evidence": [
       "understood-adhd",
       "cdc-adhd-class"
      ],
      "cue": {
-      "view": "face",
+      "view": "room",
       "stage": {
        "poses": {
-        "hero": "tired"
+        "hero": "write"
        }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ad-calls-6b",
+     "text": "সে সারাক্ষণ চেষ্টাই করছে।",
+     "start": 21.2,
+     "end": 24.6,
+     "evidence": [
+      "understood-adhd",
+      "cdc-adhd-class",
+      "ninds-brain"
+     ],
+     "cue": {
+      "view": "head",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "solid",
+       "irises": "solid",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "prefrontal",
+       "temporal"
+      ],
+      "labels": [
+       "prefrontal"
+      ],
+      "paths": [],
+      "physiology": {
+       "heartRate": 74,
+       "breathRate": 14,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "cut": 0,
+      "ease": 4,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0
       }
      },
      "audio": null
     }
    ],
-   "duration": 23.5
+   "duration": 24.6
   },
   {
    "id": "ad-brain",
@@ -975,7 +1089,8 @@
      "start": 9.2,
      "end": 14.5,
      "evidence": [
-      "understood-adhd"
+      "understood-adhd",
+      "rcpsych-adhd"
      ],
      "cue": {
       "view": "face",
@@ -990,12 +1105,107 @@
     },
     {
      "id": "ad-blame-4",
-     "text": "আমারই দোষ। আমি পারি না।",
+     "text": "আমারই দোষ।",
      "start": 14.5,
-     "end": 17.7,
-     "evidence": [],
+     "end": 17.5,
+     "evidence": [
+      "openstax-ans",
+      "mccorry-2007"
+     ],
      "cue": {
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
       "stage": {
+       "inside": 1,
+       "thoughts": [],
        "stare": 0,
        "mood": 0.4
       }
@@ -1004,10 +1214,109 @@
      "audio": null
     },
     {
+     "id": "ad-blame-4b",
+     "text": "আমি পারি না।",
+     "start": 17.5,
+     "end": 20.5,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 74,
+       "breathRate": 14,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "ashamed"
+       }
+      }
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
      "id": "ad-blame-5",
      "text": "আপা খারাপ মানুষ নন। তাঁকেও কেউ বলেনি, এর একটা নাম আছে।",
-     "start": 17.7,
-     "end": 23.7,
+     "start": 20.5,
+     "end": 26.5,
      "evidence": [],
      "cue": {
       "view": "by",
@@ -1124,7 +1433,7 @@
      }
     ]
    },
-   "duration": 23.7
+   "duration": 26.5
   },
   {
    "id": "ad-belief",
@@ -1553,7 +1862,7 @@
      "place": "shreni",
      "stretch": 0.15,
      "poses": {
-      "hero": "awake"
+      "hero": "explain"
      }
     }
    },
@@ -1583,9 +1892,9 @@
     },
     {
      "id": "ad-strength-3",
-     "text": "যা ভালো লাগে, তাতে তার মন ঘণ্টার পর ঘণ্টা থাকতে পারে।",
+     "text": "যা ভালো লাগে, তাতে তার মন গভীরে ডুবে যেতে পারে।",
      "start": 7.6,
-     "end": 13.5,
+     "end": 13,
      "evidence": [
       "rcpsych-adhd"
      ],
@@ -1603,8 +1912,8 @@
     {
      "id": "ad-strength-4",
      "text": "নতুন চিন্তা, কৌতূহল, বিপদে ঠান্ডা মাথা: অনেকে নিজের এই দিকগুলোর কথা বলেন।",
-     "start": 13.5,
-     "end": 21.2,
+     "start": 13,
+     "end": 20.7,
      "evidence": [
       "rcpsych-adhd"
      ],
@@ -1616,8 +1925,8 @@
     {
      "id": "ad-strength-5",
      "text": "ভালোটুকু তখনই বলুন। \"প্রথম লাইনটা সুন্দর হয়েছে।\"",
-     "start": 21.2,
-     "end": 26.8,
+     "start": 20.7,
+     "end": 26.3,
      "evidence": [
       "nhs-adhd-young",
       "nimh-adhd",
@@ -1637,8 +1946,8 @@
     {
      "id": "ad-strength-6",
      "text": "বাড়ির কাজ কী, আমি লিখে দেব। তুই ব্যাগে লাগিয়ে রাখিস।",
-     "start": 26.8,
-     "end": 32.8,
+     "start": 26.3,
+     "end": 32.3,
      "evidence": [
       "nhs-adhd-young"
      ],
@@ -1658,8 +1967,8 @@
     {
      "id": "ad-strength-6b",
      "text": "ঘরেও তা-ই। একবারে একটা কথা বলুন। বড় কাজটা ছোট ছোট ভাগে দিন।",
-     "start": 32.8,
-     "end": 39.4,
+     "start": 32.3,
+     "end": 38.9,
      "evidence": [
       "nhs-adhd-young"
      ],
@@ -1669,7 +1978,7 @@
      "audio": null
     }
    ],
-   "duration": 39.4
+   "duration": 38.9
   },
   {
    "id": "ad-doctor",
@@ -1842,9 +2151,9 @@
     },
     {
      "id": "ad-doctor-8",
-     "text": "দেরি হলে বকা আর হারের ভার জমে। তখন মন খারাপ বা দুশ্চিন্তাও চেপে বসতে পারে।",
+     "text": "এর সঙ্গে মন খারাপ বা দুশ্চিন্তাও থাকতে পারে। তাই সেটাও দেখানো দরকার।",
      "start": 49.5,
-     "end": 57.3,
+     "end": 56.8,
      "evidence": [
       "nhs-adhd-young"
      ],
@@ -1859,8 +2168,8 @@
     {
      "id": "ad-doctor-9",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 57.3,
-     "end": 63.4,
+     "start": 56.8,
+     "end": 62.9,
      "evidence": [
       "nhs-suicidal-thoughts",
       "nhs-adhd-young"
@@ -1872,7 +2181,7 @@
      "audio": null
     }
    ],
-   "duration": 63.4
+   "duration": 62.9
   },
   {
    "id": "ad-close",
@@ -2029,7 +2338,7 @@
   {
    "term": "গভীর মনোযোগ",
    "en": "Hyperfocus",
-   "meaning": "ভালো লাগা কাজে এত ডুবে যাওয়া যে সময় বা ডাক টের পাওয়া যায় না।",
+   "meaning": "ভালো লাগা কাজে মন খুব গভীরে ডুবে যাওয়া। তখন কাজ অনেক এগোতে পারে।",
    "evidence": [
     "rcpsych-adhd"
    ]
@@ -2114,7 +2423,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "ঘরের মানুষ কী করবেন, তা যোগ: ad-strength-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: নড়া পা আর খাতায় হাত দেখা যায়, \"চেষ্টাই করছে\" লাইনে জাগা মস্তিষ্ক, বকা শুনে ভেতর থেকে জোরে চলা হৃৎপিণ্ড, তারপর আবার মুখ। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 265.7
+ "duration": 269.9
 }

@@ -50,7 +50,7 @@ export default {
         { text: 'কেমন আছ?', ev: [], ...abroad, cue: { view: 'wide', stage: { thoughts: [], glow: ['thread'], poses: { hero: 'phone' } } } },
         { text: 'ভালো আছি।', ev: [], ...asma, cue: { view: 'face' } },
         { text: 'ফোন রাখলেই ঘরটা আবার চুপ।', ev: [], cue: { view: 'wide', ease: 3, stage: { glow: [], mood: 0.25, poses: { hero: 'ground' } } } },
-        { text: 'বাংলাদেশ আর ভারতের গবেষণায় অনেক স্ত্রী একা লাগা আর বাড়তি দায়ের কথা বলেছেন।', ev: ['rmmru-2019', 'arokkiaraj-2021'], cue: { view: 'body' } },
+        { text: 'বাংলাদেশ আর ভারতের গবেষণায় অনেক স্ত্রী একা লাগা আর বাড়তি দায়ের কথা বলেছেন।', ev: ['rmmru-2020', 'arokkiaraj-2021'], cue: { view: 'body' } },
         { text: 'আবার অনেকে দিনে দিনে শক্তও হন। দুটোই একসঙ্গে সত্যি।', ev: ['uddin-2022', 'islam-2025', 'west-2020'], cue: { view: 'face', stage: { mood: 0.1, poses: { hero: 'notice' } } } },
       ],
       interaction: {
@@ -71,8 +71,8 @@ export default {
         { text: 'রাত দুইটা। পাখির জ্বর।', ev: [], cue: { view: 'sleeper' } },
         { text: 'সন্ধ্যায় ডাক্তার দেখেছেন। তবু মায়ের চোখ লাগে না।', ev: [], cue: { view: 'face' } },
         { text: 'ওখানে রাত এগারোটা। ফোন বাজে, কেউ ধরে না।', ev: [], cue: { view: 'clocks', stage: { glow: ['thread', 'clock'], poses: { hero: 'call' } } } },
-        { text: 'এত রাতে কাকে ডাকব?', ev: [], ...inner, who: 'hero', cue: { view: 'face', stage: { glow: [], mood: 0.3, poses: { hero: 'late' } } } },
-        { text: 'ঘুম না হলে মগজ সামনের বিপদকে বড় করে দেখে।', ev: ['goldstein-2013'], cue: moment('wide-awake') },
+        { text: 'এত রাতে কাকে ডাকব?', ev: [], ...inner, who: 'hero', cue: { view: 'wide', stage: { glow: [], mood: 0.3, poses: { hero: 'phone' } } } },
+        { text: 'ঘুম না হলে মগজের ভয়ের জায়গা বেশি সাড়া দেয়।', ev: ['goldstein-2013'], cue: moment('wide-awake') },
         { text: 'কাঁধ আর ঘাড় শক্ত হয়ে থাকে। মাথা ধরে।', ev: ['apa-stress'], cue: moment('muscles-tight') },
         { text: 'এটা ঢং নয়। মনের চাপ শরীরেও লাগে।', ev: ['apa-stress', 'selim-2010'], cue: leave('wide', { mood: 0.2, poses: { hero: 'neck' } }) },
       ],
@@ -85,7 +85,7 @@ export default {
         { text: 'বাজার থেকে ফিরতে একটু দেরি হলো।', ev: [], cue: { view: 'house', stage: { glow: ['door'] } } },
         { text: 'স্বামী বিদেশে, এত সাজগোজ কার জন্য?', ev: [], ...talk, cue: { view: 'windows', stage: { glow: [], stretch: 0.55, poses: { hero: 'startle' } } } },
         { text: 'মাসে মাসে টাকা আসে। কষ্ট কিসের?', ev: [], ...talk, cue: { view: 'watched', stage: { stretch: 1, mood: 0.25, poses: { hero: 'flee' }, thoughts: ['সবাই দেখছে', 'আমি কী করলাম?'] } } },
-        { text: 'বাংলাদেশের এক জরিপে, স্বামী দূরে কাজ করেন এমন স্ত্রীদের বেশির ভাগই অপমানের কথা শুনেছেন।', ev: ['rmmru-2019'], cue: { view: 'watched', stage: { thoughts: [] } } },
+        { text: 'এক জরিপে, স্বামী বিদেশে এমন দশজনে প্রায় চারজন বলেছেন, লোকে তাঁদের বিচার করে।', ev: ['rmmru-2020'], cue: { view: 'watched', stage: { thoughts: [] } } },
         { text: 'অন্যেরা বিচার করছে, এমন চাপে শরীরের সাড়া সবচেয়ে বড় হয়।', ev: ['dickerson-kemeny-2004'], cue: moment('cortisol') },
         { text: 'বাজারে যাওয়া দোষ নয়। সেজে থাকাও দোষ নয়।', ev: [], cue: leave('face', { stretch: 0.5, mood: 0.1, poses: { hero: 'notice' } }) },
       ],
@@ -144,7 +144,7 @@ export default {
       segments: [
         { text: 'আমার বরও ওমানে ছিল। আমিও লুকিয়ে কাঁদতাম।', ev: [], ...neighbour },
         { text: 'বিকেলে এসো। চা খেতে খেতে বলো।', ev: [], ...neighbour, cue: { view: 'visit', stage: { poses: { hero: 'notice' } } } },
-        { text: 'আগে একটা লম্বা শ্বাস। জোর করে নয়, আরাম করে।', ev: ['nhs-breathing'], cue: moment('slow-breath') },
+        { text: 'আগে একটা লম্বা শ্বাস। জোর করে নয়, আরাম করে।', ev: ['nhs-breathing', 'cntw-panic-2020'], cue: moment('slow-breath') },
         { text: 'সব জানালা একবারে বন্ধ হয় না। একটা একটা করে।', ev: [], cue: leave('touch', { ...alone, stretch: 0.9, mood: 0.2, poses: { hero: 'sit' } }) },
       ],
       interaction: {
@@ -187,13 +187,13 @@ export default {
         { text: 'একসঙ্গে দেখি?', ev: [], ...asma, cue: { view: 'pair', stage: { glow: [], poses: { hero: 'tellLeft' } } } },
         { text: 'ঠিক আছে। তুমি শেখাও, আমি শিখি।', ev: [], ...husband, cue: { view: 'pair', stage: { glow: ['kept'] } } },
         { text: 'ফেরার পরও সময় লাগে। দুজনকে দুজনের নতুন করে চিনতে হয়।', ev: [], cue: { view: 'clocks' } },
-        { text: 'আপনার ঘরেও দুইটা ঘড়ি থাকলে জানবেন, আপনি একা নন।', ev: ['nhs-loneliness', 'rmmru-2019'], cue: { view: 'wide' } },
+        { text: 'আপনার ঘরেও দুইটা ঘড়ি থাকলে জানবেন, আপনি একা নন।', ev: ['nhs-loneliness', 'rmmru-2020'], cue: { view: 'wide' } },
       ],
     },
   ],
   casting: { bidesh: { hero: 'jasim' }, chamber: { hero: 'asma', near: 'shashuri' } },
   keyTerms: [
-    { term: 'একা লাগা', en: 'Loneliness', meaning: 'কাছের মানুষের অভাব মনে হওয়া। ভরা ঘরেও হতে পারে, আর এটা রোগের নাম নয়।', evidence: ['nhs-loneliness'] },
+    { term: 'একা লাগা', en: 'Loneliness', meaning: 'কাছের মানুষের অভাব মনে হওয়া। ভরা ঘরেও হতে পারে, আর প্রায় সবারই কখনো না কখনো হয়।', evidence: ['nhs-loneliness'] },
     { term: 'কর্টিসল', en: 'Cortisol', meaning: 'চাপের সময় বাড়া একটা হরমোন। অন্যেরা বিচার করছে, এমন চাপে সাড়া সবচেয়ে বড়।', evidence: ['dickerson-kemeny-2004', 'statpearls-cortisol'] },
   ],
   checks: [

@@ -1,6 +1,7 @@
 // Authoring source: the first visit. What really happens behind the door of a counsellor and of a psychiatrist.
 // People and lines are composed examples, and the app says so. Nothing here names a medicine.
 import { calm, inner, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const aunt = { voice: 'companion', who: 'near' };
 const apa = { voice: 'other', who: 'apa' };
@@ -10,7 +11,7 @@ const low = { heartRate: 80, breathRate: 15, breathDepth: 0.4, tension: 0.25 };
 export default {
   schemaVersion: '1.1.0',
   id: 'first-visit',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'প্রথম দেখা',
   subtitle: 'দরজার ওপাশে কী হয়',
   audience: 'যিনি সাহায্য নিতে ভাবছেন, আর যিনি তাঁকে সঙ্গে নিয়ে যাবেন',
@@ -25,9 +26,9 @@ export default {
       segments: [
         { text: 'তিন মাস ধরে রাফির ঘুম কম। পড়ায় মন বসে না।', ev: [], cue: { view: 'face', ease: 4 } },
         { text: 'একবার কারও সঙ্গে কথা বলে আসবি?', ev: [], ...aunt, cue: { view: 'from' } },
-        { text: 'লোকে কী বলবে?', ev: [], ...inner, cue: { view: 'face', physiology: rising, ease: 6, stage: { thoughts: ['লোকে কী বলবে?'] } } },
-        { text: 'এই লজ্জাই অনেককে সাহায্য থেকে দূরে রাখে।', ev: ['bd-services-2021'], cue: { view: 'pair', physiology: low } },
-        { text: 'আমি সঙ্গে যাব। বাইরে বসে থাকব।', ev: [], ...aunt, cue: { stage: { thoughts: [], mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } } },
+        { text: 'লোকে কী বলবে?', ev: [], ...inner, cue: { view: 'pair', physiology: rising, ease: 6, stage: { poses: { hero: 'ashamed' } } } },
+        { text: 'এই লজ্জাই অনেককে সাহায্য থেকে দূরে রাখে।', ev: ['bd-services-2021'], cue: { view: 'face', physiology: low } },
+        { text: 'আমি সঙ্গে যাব। বাইরে বসে থাকব।', ev: [], ...aunt, cue: { view: 'pair', stage: { mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } } },
         { text: 'চলুন, দরজার ওপাশটা আগে দেখে নিই।', ev: [], cue: { view: 'wide', physiology: calm, ease: 8 } },
       ],
     },
@@ -45,7 +46,7 @@ export default {
         type: 'recognise', prompt: 'এখন কোনটা আপনার কাছাকাছি?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
-          { text: 'শরীরেও কষ্ট', cue: { view: 'pair', stage: { glow: ['pressure'] } }, reply: 'আগে সাধারণ ডাক্তার। শরীরের কারণ আছে কি না, দেখে নেওয়া দরকার।', evidence: ['nimh-psychotherapies', 'ranzcp-whos-who'] },
+          { text: 'শরীরেও কষ্ট', cue: { view: 'talk', stage: { glow: ['pressure'] } }, reply: 'আগে সাধারণ ডাক্তার। শরীরের কারণ আছে কি না, দেখে নেওয়া দরকার।', evidence: ['nimh-psychotherapies', 'ranzcp-whos-who'] },
           { text: 'কথা বলতে চাই', cue: { view: 'talk', stage: { place: 'kotha', stretch: 0.6, glow: [], away: ['near'] } }, reply: 'কাউন্সেলর বা সাইকোলজিস্ট দিয়ে শুরু করতে পারেন।', evidence: ['nhs-talking-types'] },
           { text: 'রোজকার কাজই আটকে গেছে', cue: { view: 'doctor', stage: { place: 'chamber', glow: [] } }, reply: 'সাইকিয়াট্রিস্ট দেখান। কথা বলে চিকিৎসাও সঙ্গে চলতে পারে।', evidence: ['rcpsych-psychiatrist', 'rcpsych-antidepressants'] },
           { text: 'কিছুই বুঝছি না', cue: { view: 'talk', stage: { place: 'chamber', glow: [] } }, reply: 'সেটাই গিয়ে বলুন। বুঝে নেওয়াটা তাঁদের কাজ।', evidence: ['ranzcp-whos-who'] },
@@ -54,14 +55,15 @@ export default {
     },
     {
       id: 'fv-room', title: 'দরজাটা বন্ধ', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('kotha', 'door', { stretch: 1, away: ['near'], glow: ['door'], poses: { hero: 'tired' } }, { physiology: rising }),
+      state: start('kotha', 'wide', { stretch: 1, away: ['near'], glow: ['door'], poses: { hero: 'wipe' } }, { physiology: rising }),
       segments: [
-        { text: 'দরজা বন্ধ হলো। রাফির হাত ঘামছে।', ev: [] },
-        { text: 'কোথা থেকে শুরু করবেন, আপনিই বলুন।', ev: [], ...apa, cue: { view: 'apa', stage: { glow: [], poses: { apa: 'explain' } } } },
-        { text: 'সব বলতে হবে?', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['সব বলতে হবে?'], poses: { apa: 'hear' } } } },
-        { text: 'না। তৈরি না থাকলে কোনো কথা বলতে হয় না।', ev: ['mind-in-therapy'], cue: { view: 'talk', physiology: low, ease: 8, stage: { thoughts: [] } } },
-        { text: 'প্রথম দিনটা চেনা হওয়ার। আপনিও প্রশ্ন করতে পারেন।', ev: ['mind-in-therapy'], cue: { view: 'wide', stage: { stretch: 0.85, poses: { hero: 'sit' } } } },
-        { text: 'চুপ করে থাকলেও কেউ রাগ করেন না।', ev: [], cue: { view: 'hands' } },
+        { text: 'দরজা বন্ধ হলো।', ev: [], cue: { view: 'talk' } },
+        { id: 'fv-room-1b', text: 'রাফির হাত ঘামছে।', ev: sourcesOf('nerve-rush'), cue: moment('nerve-rush', { stage: { glow: [] } }) },
+        { text: 'কোথা থেকে শুরু করবেন, আপনিই বলুন।', ev: [], ...apa, cue: leave('apa', { poses: { apa: 'explain' } }, { body: 'alert' }) },
+        { text: 'সব বলতে হবে?', ev: [], ...inner, cue: { view: 'face', stage: { poses: { apa: 'hear' } } } },
+        { text: 'না। তৈরি না থাকলে কোনো কথা বলতে হয় না।', ev: ['mind-in-therapy'], cue: { view: 'talk', physiology: low, ease: 8, stage: { poses: { apa: 'explain' } } } },
+        { text: 'প্রথম দিনটা চেনা হওয়ার। আপনিও প্রশ্ন করতে পারেন।', ev: ['mind-in-therapy'], cue: { view: 'wide', stage: { stretch: 0.85, poses: { hero: 'explain', apa: 'hear' } } } },
+        { text: 'চুপ করে থাকলেও কেউ রাগ করেন না।', ev: [], cue: { view: 'hands', stage: { poses: { hero: 'ground' } } } },
       ],
       note: 'টেবিলের জট পাকানো সুতা একটা উপমা। আসল ঘরে এমন সুতা থাকে না।',
     },
@@ -70,10 +72,11 @@ export default {
       state: start('kotha', 'talk', { stretch: 0.85, away: ['near'], poses: { apa: 'explain' } }, { physiology: low }),
       segments: [
         { text: 'কষ্টটা কী, আর কবে থেকে?', ev: ['ranzcp-first-visit'], ...apa, cue: { view: 'apa' } },
-        { text: 'তখন মাথায় কী আসে? মনটা কেমন হয়?', ev: ['rcpsych-psychiatrist'], ...apa, cue: { view: 'table', stage: { glow: ['shuta-chinta', 'shuta-mon'] } } },
-        { text: 'শরীর কেমন? ঘুম, খাওয়া?', ev: ['rcpsych-psychiatrist', 'ranzcp-first-visit'], ...apa, cue: { stage: { glow: ['shuta-shorir'] } } },
-        { text: 'বাড়ি, পড়া, কাজ, মানুষের সঙ্গে সম্পর্ক?', ev: ['ranzcp-first-visit'], ...apa, cue: { stage: { glow: ['shuta-kaj'] } } },
-        { text: 'এগুলো দোষ খোঁজা নয়। জটের মাথাটা খোঁজা।', ev: [], cue: { view: 'face', physiology: calm, ease: 8, stage: { glow: [], stretch: 0.6, poses: { hero: 'toRight', apa: 'hear' } } } },
+        { text: 'তখন মাথায় কী আসে?', ev: ['rcpsych-psychiatrist'], ...apa, cue: moment('a-thought', { labels: [] }) },
+        { id: 'fv-asked-2b', text: 'মনটা কেমন হয়?', ev: ['rcpsych-psychiatrist'], ...apa, cue: leave('talk', { stretch: 0.8, poses: { hero: 'explain', apa: 'hear' } }, { body: 'low' }) },
+        { text: 'শরীর কেমন? ঘুম, খাওয়া?', ev: ['rcpsych-psychiatrist', 'ranzcp-first-visit'], ...apa, cue: moment('low-energy', { stage: { poses: { hero: 'sit' } } }) },
+        { text: 'বাড়ি, পড়া, কাজ, মানুষের সঙ্গে সম্পর্ক?', ev: ['ranzcp-first-visit'], ...apa, cue: leave('table', { stretch: 0.6, glow: ['shuta-kaj'] }, { body: 'low' }) },
+        { text: 'এগুলো দোষ খোঁজা নয়। জটের মাথাটা খোঁজা।', ev: [], cue: { view: 'face', physiology: calm, ease: 8, stage: { glow: [], stretch: 0.5, poses: { hero: 'sit', apa: 'hear' } } } },
         { text: 'কথা শেষে মন একটু ভারীও লাগতে পারে। বাড়ি ফেরার সময়টা হাতে রাখুন।', ev: ['mind-in-therapy'], cue: { view: 'wide' } },
       ],
     },
@@ -82,7 +85,7 @@ export default {
       state: start('kotha', 'pair', { stretch: 0.6, poses: { hero: 'toRight', near: 'toLeft' } }),
       segments: [
         { text: 'খালা, উনি কি তোমাকে সব বলে দেবেন?', ev: [], voice: 'other', who: 'hero' },
-        { text: 'আপনার কথা আপনার অনুমতি ছাড়া বলা যায় না। দেশের আইনেও এ কথা আছে।', ev: ['bd-mha-2018'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'আপনার কথা গোপন থাকার কথা। রোগীর কাগজ অনুমতি ছাড়া প্রকাশ করা আইনে মানা।', ev: ['mind-in-therapy', 'bd-mha-2018'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'ব্যতিক্রমও আছে। যেমন, কারও প্রাণের বড় বিপদ হলে।', ev: ['mind-in-therapy'], cue: { view: 'apa', stage: { glow: [] } } },
         { text: 'ছোটদের বেলায় মা-বাবা বা অভিভাবকের সম্মতি লাগে।', ev: ['bd-mha-2018'], cue: { view: 'pair' } },
         { text: 'তাই শুরুতেই জিজ্ঞেস করুন: আমার কথা কে কে জানবে?', ev: ['nimh-psychotherapies', 'mind-in-therapy'], cue: { view: 'talk', stage: { poses: { hero: 'tellLeft', apa: 'hear' } } } },
@@ -115,7 +118,7 @@ export default {
         { text: 'মিম কিছু বলল না। একটা ঘর আঁকল।', ev: [], cue: { view: 'table', stage: { glow: ['chobi'] } } },
         { text: 'এই ঘরে কে কে থাকে?', ev: [], ...apa, cue: { view: 'apa', stage: { glow: [], poses: { apa: 'explain' } } } },
         { text: 'শিশুর চিকিৎসায় মা-বাবাও সঙ্গে থাকেন, শেখেন।', ev: ['nimh-children', 'who-mhgap-child'], cue: { view: 'pair' } },
-        { text: 'কয়েক সপ্তাহ ধরে স্কুল, ঘর বা বন্ধুত্বে বাধা পড়লে শিশুকে দেখান।', ev: ['nimh-children'], cue: { view: 'face' } },
+        { text: 'কয়েক সপ্তাহ ধরে স্কুল, ঘর বা বন্ধুত্বে বাধা পড়লে শিশুকে দেখান।', ev: ['nimh-children'], cue: { view: 'wide' } },
         { text: 'নিজের বা কারও ক্ষতির কথা বললে সেদিনই।', ev: ['nimh-children'], cue: { view: 'talk', stage: { poses: { apa: 'hear' } } } },
       ],
     },
@@ -166,5 +169,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'ছবি পালিশ: হাত ঘামা বাইরে আর ভেতরে, প্রশ্নের দৃশ্যে মানুষ ও শরীর, শিশুর ঘরের ফ্রেম। দুটো লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।' }],
 };

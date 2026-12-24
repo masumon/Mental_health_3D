@@ -42,13 +42,13 @@ export default {
         { text: 'কারও অনুভূতি ধীরে বাড়ে। কারও কয়েক সেকেন্ডে শূন্য থেকে একশো।', ev: ['camhs-regulation'] },
         { text: 'মস্তিষ্ক ধরে নেয়, সামনে বিপদ।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', { ...adult }) },
         { text: 'বুক জোরে চলে, পেশি শক্ত হয়। শরীর লড়াইয়ের জন্য তৈরি।', ev: sourcesOf('anger-rises'), cue: moment('anger-rises', { ...adult }) },
-        { text: 'তখনই গুছিয়ে ভাবা সবচেয়ে কঠিন।', ev: sourcesOf('thinking-dims'), cue: moment('thinking-dims', { ...adult }) },
+        { text: 'তখন গুছিয়ে ভাবা কঠিন হয়।', ev: sourcesOf('thinking-dims'), cue: moment('thinking-dims', { ...adult }) },
         { text: 'ঝড়টা কেউ ইচ্ছে করে আনে না। তবে ঝড়ে কী করছি, সেটা শেখা যায়।', ev: ['camhs-regulation', 'mind-managing-anger'], cue: moment('second-look', { ...adult }) },
       ],
     },
     {
       id: 'ji-thoughts', title: 'কালো কাচ', beat: 'thoughts', lens: 'inside', setting: 'rural',
-      state: start('jhor', 'wide', { ...alone, poses: { hero: 'huddle' }, stretch: 0.8, mood: 0.35 }, { physiology: surge }),
+      state: start('jhor', 'wide', { ...alone, poses: { hero: 'wipe' }, stretch: 0.8, mood: 0.35 }, { physiology: surge }),
       segments: [
         { text: 'সবাই চলে যায়।', ev: [], ...inner, cue: { stage: { thoughts: ['সবাই চলে যায়'] } } },
         { text: 'আমার কোনো দাম নেই ওর কাছে।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['সবাই চলে যায়', 'দাম নেই আমার'] } } },
@@ -63,9 +63,9 @@ export default {
         { text: 'কবির এসে দাঁড়ায়। রাস্তায় সাইকেলের চেইন ছিঁড়েছিল।', ev: [] },
         { text: 'এতক্ষণে মনে পড়ল? চলে যা! আর আসবি না!', ev: [], ...sabbir, cue: { view: 'face', ease: 3, stage: { poses: { hero: 'startle', by: 'jolt' }, stretch: 1, glow: ['hot-face'] } } },
         { text: 'কবিরের চোখে: সকালে যে হেসে ডেকেছিল, বিকেলে সে-ই তাড়িয়ে দিল।', ev: [], cue: { view: 'by', ease: 5, stage: { poses: { by: 'wonder' }, glow: [], stretch: 0.9 } } },
-        { text: 'তোর সঙ্গে আর পারি না।', ev: [], ...kabir, cue: { view: 'both', stage: { poses: { hero: 'huddle', by: 'lost' } } } },
+        { text: 'তোর সঙ্গে আর পারি না।', ev: [], ...kabir, cue: { view: 'both', stage: { poses: { hero: 'wipe', by: 'lost' } } } },
         { text: 'কবির চলে যায়। যে ভয়টা ছিল, নিজের হাতেই সেটা সত্যি হলো।', ev: [], cue: { view: 'yard', ease: 6, stage: { ...alone, poses: { hero: 'startle' }, stretch: 0.8, mood: 0.3 } } },
-        { text: 'পাড়ায় বলে, "মাথা গরম। নাটক করে।" নাটক নয়। কষ্টটা তার কাছে পুরো সত্যি।', ev: ['camhs-regulation'], cue: { view: 'face', ease: 6, stage: { poses: { hero: 'huddle' }, stretch: 0.6 } } },
+        { text: 'পাড়ায় বলে, "মাথা গরম। নাটক করে।" নাটক নয়। কষ্টটা তার কাছে পুরো সত্যি।', ev: ['camhs-regulation'], cue: { view: 'face', ease: 6, stage: { poses: { hero: 'wipe' }, stretch: 0.6 } } },
       ],
     },
     {
@@ -83,7 +83,7 @@ export default {
         note: 'এটা পরীক্ষা নয়। মিললেই রোগ, তা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
           { text: 'ছোট কথায় ফেটে পড়ি', cue: { view: 'wide', stage: { glow: [], stretch: 0.85, pale: 0, poses: { hero: 'startle' } } }, reply: 'অনুভূতিটা দোষ নয়। ওটা চিনে ফেলা যায়, আর কাজের আগে একটু সময় রাখা শেখা যায়।', evidence: ['camhs-regulation', 'mind-managing-anger'] },
-          { text: 'পরে লজ্জা লাগে', cue: { view: 'face', stage: { glow: ['wet'], poses: { hero: 'huddle' } } }, reply: 'শান্ত হলে ফিরে গিয়ে কথাটা আবার বলা যায়। দেরিতে হলেও।', evidence: ['mind-managing-anger'] },
+          { text: 'পরে লজ্জা লাগে', cue: { view: 'face', stage: { glow: ['wet'], poses: { hero: 'wipe' } } }, reply: 'শান্ত হলে ফিরে গিয়ে কথাটা আবার বলা যায়। দেরিতে হলেও।', evidence: ['mind-managing-anger'] },
           { text: 'ভেতরটা ফাঁকা লাগে', cue: { view: 'lamp', stage: { glow: ['hollow'] } }, reply: 'একা বয়ে বেড়াতে হবে না। অনেক দিন ধরে থাকলে একজন ডাক্তার বা মনোবিদকে ঠিক এই কথাটাই বলুন।', evidence: ['miller-2020-empty', 'nhs-low-mood'] },
           { text: 'আমার কাছের কেউ এমন', cue: { view: 'wide', stage: { glow: ['wet', 'lamp'], pale: 0, mood: 0, poses: { hero: 'gaze' } } }, reply: 'আপনার কষ্টটাও সত্যি। কীভাবে থাকা যায়, সামনে দেখুন।', evidence: ['mind-friends-limits'] },
         ],
@@ -112,7 +112,7 @@ export default {
     },
     {
       id: 'ji-stay', title: 'যে উঠে যায় না', beat: 'companion', lens: 'inside', setting: 'rural',
-      state: start('jhor', 'pair', { ...withRuma, poses: { hero: 'huddle', near: 'sit' }, glow: ['hollow'], pale: 0.15 }, { physiology: spent }),
+      state: start('jhor', 'pair', { ...withRuma, poses: { hero: 'wipe', near: 'sit' }, glow: ['hollow'], pale: 0.15 }, { physiology: spent }),
       segments: [
         { text: 'বড় বোন রুমা একটু দূরে এসে বসে। কিছু বলে না, উঠেও যায় না।', ev: [], cue: { ease: 6 } },
         { text: 'আমি চাইনি ও চলে যাক।', ev: [], ...sabbir, cue: { view: 'face', stage: { poses: { hero: 'tellLeft', near: 'toRight' } } } },
@@ -126,7 +126,7 @@ export default {
           { text: 'আধা ঘণ্টা পরে ফিরছি। তখন কথা বলি।', fits: true, cue: { view: 'pair', stage: { glow: ['lamp', 'wet'], poses: { hero: 'toLeft', near: 'sit' } } }, reply: 'কখন ফিরবেন বলে গেলে সরে যাওয়াটা ফেলে যাওয়া মনে হয় না। কথা দিলে ফিরবেন।', evidence: ['mind-friends-limits'] },
           { text: 'নাটক বন্ধ কর।', fits: false, cue: { view: 'yard', stage: { glow: [], stretch: 0.9, poses: { hero: 'startle', near: 'sit' } } }, reply: 'তার কাছে কষ্টটা সত্যি। এই কথায় ঝড় আরও বাড়তে পারে।', evidence: ['mind-friends-limits', 'camhs-regulation'] },
           { text: 'কষ্ট হচ্ছে, দেখছি। গালি দিলে আমি একটু সরে যাব।', fits: true, cue: { view: 'near', stage: { glow: ['lamp', 'wet'], poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'কষ্টটা মানা হলো, আবার সীমাটাও পরিষ্কার থাকল।', evidence: ['mind-friends-limits'] },
-          { text: 'এমন করলে আর কোনোদিন আসব না।', fits: false, cue: { view: 'face', stage: { glow: [], stretch: 0.8, mood: 0.3, poses: { hero: 'huddle', near: 'sit' } } }, reply: 'সবচেয়ে বড় ভয়টাতেই গিয়ে লাগে। সীমা বলুন, চিরদিনের হুমকি নয়।', evidence: ['nhs-mood-swings-empty', 'mind-friends-limits'] },
+          { text: 'এমন করলে আর কোনোদিন আসব না।', fits: false, cue: { view: 'face', stage: { glow: [], stretch: 0.8, mood: 0.3, poses: { hero: 'wipe', near: 'sit' } } }, reply: 'সবচেয়ে বড় ভয়টাতেই গিয়ে লাগে। সীমা বলুন, চিরদিনের হুমকি নয়।', evidence: ['nhs-mood-swings-empty', 'mind-friends-limits'] },
         ],
       },
     },

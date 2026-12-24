@@ -41,17 +41,17 @@ export default {
       id: 'fb-body', title: 'গলা দিয়ে নামে না', beat: 'body', lens: 'inside', setting: 'rural',
       state: start('thala', 'face', { ...visit, stretch: 0.8, poses: { hero: 'ground' } }, { physiology: rising }),
       segments: [
-        { text: 'গলা দিয়ে ভাত নামে না।', ev: ['apa-stress'], cue: { stage: { poses: { hero: 'huddle' }, glow: ['hot-chest'] } } },
+        { text: 'গলা দিয়ে ভাত নামে না।', ev: ['apa-stress'], cue: { stage: { poses: { hero: 'throat' }, glow: ['hot-chest'] } } },
         { text: 'মন বিপদ ভাবলে পেটের কাজ ধীর হয়ে আসে। এটা ভান নয়।', ev: ['openstax-ans', 'apa-stress'], cue: { ...into('torso', { ...person, stomach: 'solid' }, { glow: [] }), highlight: ['stomach'], labels: ['stomach'], ease: 4 } },
         { text: 'খাওয়ার কষ্ট চলতে থাকলে শীত লাগে, মাথা ঘোরে, শরীর ভেঙে আসে।', ev: ['nhs-eating'], cue: { ...back('body', { poses: { hero: 'tired' }, glow: ['hands', 'head'] }), labels: [], physiology: calm } },
         { text: 'মাসিক বন্ধ হতে পারে। হৃৎপিণ্ড ধীর হতে পারে, হাড় দুর্বল হতে পারে।', ev: ['nhs-eating', 'nimh-eating'], cue: { ...into('torso', { ...person, spine: 'solid', ribcage: 'ghost' }, { glow: [] }), physiology: slow, highlight: ['heart-ventricles', 'spine'], labels: ['heart-ventricles', 'spine'] } },
-        { text: 'অন্য অসুখেও এমন হয়। তাই আগে ডাক্তার।', ev: ['nhs-eating'], cue: { ...back('pair', { poses: { hero: 'tired', near: 'toRight' } }), labels: [], physiology: calm } },
+        { text: 'শরীরটাও দেখে নেওয়া দরকার। তাই আগে ডাক্তার।', ev: ['nhs-eating'], cue: { ...back('pair', { poses: { hero: 'tired', near: 'toRight' } }), labels: [], physiology: calm } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার বা আপনার কাছের কারও কি এমন হয়?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
-          { text: 'খেতে বসলেই বুক ভার লাগে', cue: { view: 'face', stage: { stretch: 0.6, glow: ['hot-chest'], poses: { hero: 'huddle' } } }, reply: 'কষ্টটা সত্যি। যাঁর সঙ্গে সহজে কথা বলা যায়, তাঁকে একজনকে বলুন।', evidence: ['nhs-eating', 'nhs-eating-parents'] },
+          { text: 'খেতে বসলেই বুক ভার লাগে', cue: { view: 'face', stage: { stretch: 0.6, glow: ['hot-chest'], poses: { hero: 'throat' } } }, reply: 'কষ্টটা সত্যি। যাঁর সঙ্গে সহজে কথা বলা যায়, তাঁকে একজনকে বলুন।', evidence: ['nhs-eating', 'nhs-eating-parents'] },
           { text: 'মন খারাপ হলে খাওয়া বদলে যায়', cue: { view: 'body', stage: { stretch: 0.4, poses: { hero: 'tired' } } }, reply: 'মাঝে মাঝে সবারই হয়। বারবার হলে আর লজ্জায় ডুবলে দেখিয়ে নিন।', evidence: ['nhs-eating', 'apa-stress'] },
           { text: 'সবার সামনে খেতে চাই না', cue: { view: 'wide', stage: { stretch: 0.8, poses: { hero: 'around' } } }, reply: 'অনেকে এভাবে দূরে সরে যান। একা নন। পাশে একজন চেনা মানুষ থাকলে সহজ লাগতে পারে।', evidence: ['nhs-eating', 'ds-eating'] },
           { text: 'আমার এমন হয় না', cue: { view: 'pair', stage: { stretch: 0.2, poses: { hero: 'notice', near: 'toRight' } } }, reply: 'এ দেশের দুই বিশ্ববিদ্যালয়ের এক জরিপে প্রতি ১০ জনে প্রায় ৩ জন ঝুঁকিতে ছিলেন। আপনার চেনা কেউ হতে পারে।', evidence: ['eating-bd-2023'] },
@@ -63,8 +63,8 @@ export default {
       state: start('thala', 'wide', { ...empty, stretch: 0.8, mood: 0.3, poses: { hero: 'ground' } }),
       segments: [
         { text: 'সবাই উঠে গেছে। কথাগুলো ওঠেনি।', ev: [], cue: { ease: 5 } },
-        { text: 'আমাকে কেউ এভাবে চায় না।', ev: [], ...inner, cue: { view: 'face', stage: { stretch: 0.9, poses: { hero: 'huddle' }, thoughts: ['সবাই দেখছে', 'সবাই হাসবে', 'আমারই দোষ', 'কোথায় লুকাই?'] } } },
-        { text: 'দাওয়াত এলে সে বলে, মাথা ধরেছে।', ev: ['ds-eating', 'nhs-eating'], cue: { view: 'body', stage: { thoughts: [], poses: { hero: 'floorBy' } } } },
+        { text: 'আমাকে কেউ এভাবে চায় না।', ev: [], ...inner, cue: { view: 'face', stage: { stretch: 0.9, poses: { hero: 'wipe' }, thoughts: ['সবাই দেখছে', 'সবাই হাসবে', 'আমারই দোষ', 'কোথায় লুকাই?'] } } },
+        { text: 'দাওয়াত এলে সে বলে, মাথা ধরেছে।', ev: ['ds-eating', 'nhs-eating'], cue: { view: 'body', stage: { thoughts: [], poses: { hero: 'tired' } } } },
         { text: 'সব যখন হাতের বাইরে, তখন মনে হয় শুধু খাবারটাই হাতে আছে।', ev: ['nhs-eating'], cue: { view: 'hers', ease: 5 } },
         { text: 'কারও কষ্ট দেখা যায় কম খাওয়ায়, কারও বেশি খাওয়ায়। দুটোর পেছনেই কষ্ট।', ev: ['nhs-eating', 'nimh-eating'], cue: { view: 'plate' } },
         { text: 'ছেলে, মেয়ে, যেকোনো গড়নের মানুষের হতে পারে। দেখে বোঝা যায় না।', ev: ['nimh-eating'], cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
@@ -72,7 +72,7 @@ export default {
     },
     {
       id: 'fb-brain', title: 'চিন্তা কেন আটকে যায়', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
-      state: start('thala', 'face', { ...empty, stretch: 0.8, poses: { hero: 'huddle' } }, { physiology: rising }),
+      state: start('thala', 'face', { ...empty, stretch: 0.8, poses: { hero: 'wipe' } }, { physiology: rising }),
       segments: [
         { text: 'অন্যের বিচারের মুখে পড়লে শরীরে চাপের হরমোন বাড়ে।', ev: ['dickerson-kemeny-2004'], cue: { ...into('person', { ...person, ...all(CORTEX, 'ghost'), hypothalamus: 'solid', pituitary: 'solid', adrenals: 'solid' }, { stretch: 0.8 }), highlight: ['hypothalamus', 'pituitary', 'adrenals'], labels: ['hypothalamus', 'adrenals'] } },
         { text: 'মস্তিষ্ক চলে খাবারের শক্তিতে। শক্তি কমলে মন বসে না, চিন্তা এক জায়গায় ঘোরে।', ev: ['cci-starvation'], cue: { view: 'brain', parts: { ...brain, ...all(DEEP, 'ghost') }, highlight: ['prefrontal'], labels: ['prefrontal'], ease: 4 } },
@@ -87,8 +87,8 @@ export default {
       state: start('thala', 'pair', { ...visit, stretch: 0, poses: { hero: 'ground', near: 'toRight' } }),
       segments: [
         { text: 'জেদ করিস না তো। সবাই দেখছে।', ev: [], ...mother },
-        { text: 'বাইরে থেকে দেখায় জেদ। ভেতরে ভয় আর লজ্জা।', ev: ['nhs-eating-parents'], cue: { view: 'face', stage: { stretch: 0.8, poses: { hero: 'huddle' } } } },
-        { text: 'এ দেশে অনেকে ভাবেন, এমন কষ্ট শুধু বিদেশে হয়।', ev: ['ds-eating'], cue: { view: 'wide', stage: { stretch: 0.8, poses: { hero: 'ground', near: 'sit' } } } },
+        { text: 'বাইরে থেকে দেখায় জেদ। ভেতরে ভয় আর লজ্জা।', ev: ['nhs-eating-parents'], cue: { view: 'face', stage: { stretch: 0.8, poses: { hero: 'wipe' } } } },
+        { text: 'এ দেশে অনেকে মানতেই চান না, এমন কষ্টও হয়।', ev: ['ds-eating'], cue: { view: 'wide', stage: { stretch: 0.8, poses: { hero: 'ground', near: 'sit' } } } },
         { text: 'ফুফু খারাপ মানুষ নন। তিনিও ছোটবেলায় এসব শুনেই বড় হয়েছেন।', ev: [], cue: { view: 'by' } },
         { text: 'এক জরিপে মেয়েরা বলেছেন, এমন কথা বন্ধুর চেয়ে আত্মীয়ের মুখেই বেশি শোনেন।', ev: ['anchal-2022'], cue: { view: 'over' } },
       ],
@@ -96,7 +96,7 @@ export default {
         type: 'say', prompt: 'আপনি মায়ের জায়গায়। কী বলবেন?',
         cue: { view: 'pair', stage: { stretch: 0.8, poses: { hero: 'ground', near: 'toRight' } } },
         options: [
-          { text: '"না খেয়ে উঠতে পারবি না।"', fits: false, cue: { view: 'face', physiology: rising, stage: { stretch: 1, poses: { hero: 'huddle' } } }, reply: 'জোর করলে টেবিলটাই ভয়ের জায়গা হয়ে যায়। কথাটা খাবার নিয়ে নয়, মন নিয়ে শুরু করুন।', evidence: ['oxford-eating', 'nhs-eating-parents'] },
+          { text: '"না খেয়ে উঠতে পারবি না।"', fits: false, cue: { view: 'face', physiology: rising, stage: { stretch: 1, poses: { hero: 'wipe' } } }, reply: 'জোর করলে টেবিলটাই ভয়ের জায়গা হয়ে যায়। কথাটা খাবার নিয়ে নয়, মন নিয়ে শুরু করুন।', evidence: ['oxford-eating', 'nhs-eating-parents'] },
           { text: '"তোকে তো এখন সুন্দর লাগছে।"', fits: false, cue: { view: 'plate', stage: { stretch: 0.9, poses: { hero: 'ground' } } }, reply: 'ভালো মনেই বলা। তবু চোখ আবার শরীরেই ফেরে। চেহারা নিয়ে ভালো-মন্দ কিছুই না বলা ভালো।', evidence: ['nhs-eating-parents'] },
           { text: '"তোকে মনমরা লাগছে। আমার চিন্তা হচ্ছে।"', fits: true, cue: { view: 'pair', physiology: calm, stage: { stretch: 0.5, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'দোষ দেওয়া নেই, শুধু নিজের চিন্তাটা আছে। এভাবে শুরু করলে কথা বলা সহজ হয়।', evidence: ['nhs-eating-parents'] },
           { text: '"এখন বলতে না চাইলে থাক। আমি আছি।"', fits: true, cue: { view: 'near', physiology: calm, stage: { stretch: 0.5, poses: { hero: 'notice', near: 'toRight' } } }, reply: 'প্রথমবারেই সে মুখ না খুলতে পারে। রাগ না করে আবার জিজ্ঞেস করুন।', evidence: ['nhs-eating-parents', 'nhs-eating'] },

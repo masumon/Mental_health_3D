@@ -17,7 +17,7 @@ const empty = { away: ['hero'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'marriage-health',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'দাম্পত্য ও যৌন স্বাস্থ্য (১৮+)',
   subtitle: 'মাঝখানের চুপ',
   audience: 'প্রাপ্তবয়স্ক মানুষ, যাঁদের ঘরে একটা কথা না বলা রয়ে গেছে',
@@ -46,10 +46,11 @@ export default {
       id: 'mh-body', title: 'নিচু গলা', beat: 'body', lens: 'inside', setting: 'any',
       state: start('mukho', 'gap', { ...empty, stretch: 1, mood: 0.3 }, { physiology: low }),
       segments: [
-        { text: 'রাত হলেই গলা নেমে যায়। চোখ থাকে মেঝেতে।', ev: [] },
-        { text: 'আবার যদি না পারি?', ev: [], ...his, cue: { view: 'his', physiology: rising, ease: 6 } },
-        { text: 'আবার যদি ব্যথা হয়?', ev: [], ...hers, cue: { view: 'hers' } },
-        { text: 'এমন চিন্তা অনেকের। দেশের এক পুরোনো জরিপে প্রায় অর্ধেক বিবাহিত পুরুষ যৌন স্বাস্থ্য নিয়ে চিন্তার কথা বলেছিলেন।', ev: ['bd-men-worry-2022'], cue: { view: 'wide', physiology: low, stage: { mood: 0.15 } } },
+        { text: 'রাত হলেই গলা নেমে যায়।', ev: [], cue: moment('throat-tight', { labels: [], ease: 5 }) },
+        { id: 'mh-body-1b', text: 'চোখ থাকে মেঝেতে।', ev: [], cue: leave('table', { mood: 0.3, stretch: 1 }) },
+        { text: 'আবার যদি না পারি?', ev: [], ...his, cue: { view: 'his', physiology: rising, ease: 6, stage: { thoughts: ['যদি না পারি?'] } } },
+        { text: 'আবার যদি ব্যথা হয়?', ev: [], ...hers, cue: { view: 'hers', stage: { thoughts: ['যদি ব্যথা হয়?'] } } },
+        { text: 'এমন চিন্তা অনেকের। দেশের এক পুরোনো জরিপে প্রায় অর্ধেক বিবাহিত পুরুষ যৌন স্বাস্থ্য নিয়ে চিন্তার কথা বলেছিলেন।', ev: ['bd-men-worry-2022'], cue: { view: 'wide', physiology: low, stage: { mood: 0.15, thoughts: [] } } },
         { text: 'নারীদের ব্যথাও চেনা সমস্যা। আপনি একা নন।', ev: ['phw-psychosexual', 'nhs-vaginismus'], cue: { view: 'close' } },
       ],
       interaction: {
@@ -68,7 +69,7 @@ export default {
       state: start('mukho', 'gap', { ...empty, stretch: 1, mood: 0.2 }, { physiology: low }),
       segments: [
         { text: 'কেন এমন হয়? চলুন, ভেতরে দেখি।', ev: [], cue: moment('alarm-brain', { labels: [], paths: [], highlight: [] }) },
-        { text: '"আজ পারতেই হবে।" এই চাপটাকে মাথা বিপদের মতো ধরে।', ev: ['ouh-anxiety-sex', 'openstax-ans'], cue: moment('alarm-brain') },
+        { text: '"আজ পারতেই হবে।" এই চাপে দুশ্চিন্তা বাড়ে, শরীর সাড়া দিতে চায় না।', ev: ['ouh-anxiety-sex', 'openstax-ans'], cue: moment('alarm-brain') },
         { text: 'কিডনির ওপরের গ্রন্থি থেকে অ্যাড্রিনালিন ছোটে।', ev: ['openstax-adrenal', 'openstax-ans'], cue: moment('adrenaline') },
         { text: 'বুক জোরে চলে। শরীর তখন পাহারায়।', ev: ['openstax-ans'], cue: moment('heart-race', { labels: [] }) },
         { text: 'মন চলে যায় ভয়ের দিকে। কাছে আসার টান কমে যায়।', ev: ['ouh-anxiety-sex'], cue: moment('body-watched', { labels: [] }) },
@@ -84,12 +85,12 @@ export default {
       segments: [
         { text: 'লায়লা ভাবে, আমাকে ওর ভালো লাগে না।', ev: [], cue: { view: 'hers' } },
         { text: 'নাসির ভাবে, ও আমাকে ছোট করে দেখে।', ev: [], cue: { view: 'his' } },
-        { text: 'কী রে, সুখবর কবে?', ev: [], voice: 'other', who: 'aunt', cue: { view: 'wide', stage: { mood: 0.35 } } },
-        { text: 'আত্মীয়ের কাছে ওটা ঠাট্টা। এই ঘরে সেটা আরেকটা চাপ।', ev: [], cue: { view: 'gap' } },
-        { id: 'mh-outside-4b', text: 'সন্তানের কথা জিজ্ঞেস না করলেও চলে। জিজ্ঞেস করুন, "তোমরা কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'wide' } },
+        { text: 'কী রে, সুখবর কবে?', ev: [], voice: 'other', who: 'aunt', cue: { view: 'gap', stage: { mood: 0.35 } } },
+        { text: 'আত্মীয়ের কাছে ওটা ঠাট্টা। এই ঘরে সেটা আরেকটা চাপ।', ev: [], cue: { view: 'wide', ease: 6, stage: { mood: 0.45 } } },
+        { id: 'mh-outside-4b', text: 'সন্তানের কথা জিজ্ঞেস না করলেও চলে। জিজ্ঞেস করুন, "তোমরা কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'table', stage: { mood: 0.2 } } },
         { text: 'একজন শুধু খেয়াল করল। বন্ধু রাশেদ।', ev: [], cue: { view: 'his', stage: { mood: 0.2 } } },
         { text: 'তোকে কদিন চুপচাপ দেখি। শুনব? কাউকে বলব না।', ev: ['nhs-helping-others'], ...friend },
-        { text: 'ঠাট্টা নয়, উপদেশও নয়। একটা প্রশ্ন।', ev: ['nhs-helping-others'], cue: { view: 'wide', stage: { mood: 0.1, stretch: 0.9 } } },
+        { text: 'ঠাট্টা নয়, উপদেশও নয়। একটা প্রশ্ন।', ev: ['nhs-helping-others'], cue: { view: 'close', stage: { mood: 0.05, stretch: 0.7 } } },
       ],
     },
     {
@@ -98,7 +99,7 @@ export default {
       segments: [
         { text: 'জানালার বাইরে সারা রাত একটা আলো চেঁচায়।', ev: [], cue: { stage: { glow: ['sign'], mood: 0.3 } } },
         { text: 'ধাতু ক্ষয়ে শরীর শেষ। ছোটবেলা থেকে শুনছি।', ev: ['strong-dhat-2022'], ...his, cue: { view: 'his', physiology: rising } },
-        { text: 'আগে ভয় দেখানো হয়। তারপর বোতল।', ev: ['bd-men-worry-2022', 'tbs-street-cure-2022'], cue: { view: 'bottles', stage: { glow: ['sign', 'bottle'] } } },
+        { text: 'ভয়টা আগে থেকেই থাকে। সেটাকেই পুঁজি করে বোতল।', ev: ['bd-men-worry-2022', 'tbs-street-cure-2022'], cue: { view: 'bottles', stage: { glow: ['sign', 'bottle'] } } },
         { text: 'বীর্য বের হলে শরীর ক্ষয় হয় না।', ev: ['nhs-norfolk-body', 'strong-dhat-2022'], cue: { view: 'gap', physiology: low, stage: { glow: ['bottle'], mood: 0.1 } } },
         { text: 'দুর্বল লাগাটা মিথ্যা নয়। কারণটা অন্য কোথাও। সেটা খোঁজা যায়।', ev: ['strong-dhat-2022'], cue: { view: 'his' } },
         { text: 'নামহীন বোতলে কী আছে, কেউ বলে না। ভেষজ লেখা জিনিসেও সিসা পাওয়া গেছে।', ev: ['tbs-street-cure-2022', 'fda-ayurvedic-2025', 'nhs-erection'], cue: { view: 'bottles' } },
@@ -166,15 +167,15 @@ export default {
       state: start('mukho', 'three', { ...empty, stretch: 0.3, glow: ['third'] }),
       segments: [
         { text: 'লজ্জা পাবেন না। এ কথা আমি অনেকের কাছেই শুনি।', ev: ['phw-psychosexual'], ...doctor },
-        { text: 'বারবার হলে রক্তচাপ আর ডায়াবেটিস মাপি। মনের খবরও নিই।', ev: ['nhs-erection'], ...doctor },
-        { text: 'মানে, এটা কখনো অন্য অসুখের আগাম খবর। তাই দেরি নয়।', ev: ['nhs-erection'], cue: { view: 'his' } },
+        { text: 'বারবার হলে রক্তচাপ আর ডায়াবেটিস মাপি। মনের খবরও নিই।', ev: ['nhs-erection'], ...doctor, cue: moment('at-rest', { labels: [], stage: { glow: ['third'] } }) },
+        { text: 'মানে, এটা কখনো অন্য অসুখের আগাম খবর। তাই দেরি নয়।', ev: ['nhs-erection'], cue: leave('his', { glow: ['third'] }) },
         { text: 'ব্যথার কারণ সংক্রমণ, মাসিক বন্ধ হওয়া বা অন্য কিছুও হতে পারে। দেখালে জানা যায়।', ev: ['nhs-vaginismus'], cue: { view: 'hers' } },
         { text: 'মিলনের পরে রক্ত গেলে ডাক্তার দেখান।', ev: ['nhs-bleeding-after'], cue: { view: 'three' } },
         { text: 'মাসিক বাদ গেছে, পেটে ব্যথা, সঙ্গে রক্ত। এই তিনটা একসঙ্গে হলে আজই হাসপাতাল।', ev: ['nhs-bleeding-after'], cue: { overlay: 'emergency' } },
-        { text: 'কথা বলেও চিকিৎসা হয়। একা, বা দুজনে একসঙ্গে।', ev: ['phw-psychosexual'], ...doctor },
+        { text: 'কথা বলেও চিকিৎসা হয়। একা, বা দুজনে একসঙ্গে।', ev: ['phw-psychosexual'], ...doctor, cue: { view: 'gap' } },
         { text: 'মেডিসিন বা গাইনির ডাক্তার দিয়ে শুরু করুন। দোকান থেকে নিজে ওষুধ কিনবেন না।', ev: ['nhs-erection', 'nhs-vaginismus'], cue: { view: 'three' } },
-        { text: 'দুই সপ্তাহের বেশি মন খারাপ থাকলে সেটাও বলুন।', ev: ['who-depression'], cue: { view: 'wide' } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { overlay: 'alone' } },
+        { text: 'দুই সপ্তাহের বেশি মন খারাপ থাকলে সেটাও বলুন।', ev: ['who-depression'], cue: { view: 'table' } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'three', overlay: 'alone' } },
       ],
     },
     {
@@ -214,5 +215,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই চেয়ারের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: mh-outside-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'দুই চেয়ারের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: mh-outside-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'দুর্বল দৃশ্য পালিশ: নিচু গলা ভেতর থেকে, রক্ত চলাচল, একই ছবি বারবার আসা কমানো। কথা একই, কোনো মানুষ বা শরীরের ছবি যোগ হয়নি। বিশেষজ্ঞ দেখেননি।' }],
 };

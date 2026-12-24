@@ -1,6 +1,6 @@
 // Topic T14, docs/topics/T14.md: a small child's fear and anger, watched together with a grown-up.
-// The body is never opened here; the grown-up finds the real one from the last page (`more` in topics.json). A bird, a cloud, an ember and a little guard show what a seven year old can point at.
-import { back, calm, high, rising, start } from './shared.mjs';
+// A bird, a cloud, an ember and a little guard show what a seven year old can point at. Twice, for one short line each, the picture goes inside: a quick heart, then the stomach. Nothing else of her is opened; the grown-up finds the rest from the last page (`more` in topics.json).
+import { back, calm, chest, high, into, rising, start } from './shared.mjs';
 
 const tuni = { voice: 'inner', who: 'hero' };
 const baba = { voice: 'companion', who: 'near' };
@@ -8,6 +8,8 @@ const dadi = { voice: 'other', who: 'by' };
 const ma = { voice: 'companion', who: 'kache' };
 const doctor = { voice: 'other', who: 'doctor' };
 
+/** Her stomach, and nothing else of the belly. */
+const tummy = { ...chest, 'heart-ventricles': 'ghost', 'heart-atria': 'ghost', stomach: 'solid' };
 const alone = { away: ['near', 'up', 'by'] };
 /** At the school gate mother is in three places: beside her, on her knees, and on the lane. */
 const gate = (who) => ({ away: ['ma', 'kache', 'dure'].filter((x) => x !== who) });
@@ -16,7 +18,7 @@ const together = { away: ['up', 'by'], poses: { hero: 'toLeft', near: 'toRight' 
 export default {
   schemaVersion: '1.1.0',
   id: 'child-fear',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'টুনির ঘরে ছায়া',
   subtitle: 'ছোটদের ভয় ও রাগ, মা-বাবার সঙ্গে বসে দেখার গল্প',
   audience: '৫ থেকে ৯ বছরের শিশু, সঙ্গে একজন বড় মানুষ',
@@ -42,17 +44,19 @@ export default {
       segments: [
         { text: 'বুকের ভেতর যেন ছোট্ট একটা পাখি ডানা ঝাপটায়।', ev: ['openstax-ans', 'nhs-palpitations'] },
         { text: 'ভয় পেলে শরীর দৌড়ানোর জন্য তৈরি হয়।', ev: ['openstax-ans'], cue: { view: 'face' } },
-        { text: 'রক্তে মেশে অ্যাড্রিনালিন নামের এক বার্তা। বুক তাই জোরে চলে।', ev: ['openstax-adrenal'], cue: { view: 'chest' } },
-        { text: 'পেটটাও মোচড় দেয়। এটা বাহানা নয়।', ev: ['nhs-child-anxiety-disorders', 'rch-anxiety'], cue: { view: 'chest', stage: { poses: { hero: 'belly' } } } },
+        { text: 'রক্তে মেশে অ্যাড্রিনালিন নামের এক বার্তা।', ev: ['openstax-adrenal'], cue: { view: 'chest', stage: { glow: [], stretch: 0.3, poses: { hero: 'sit' } } } },
+        { id: 'cf-body-3b', text: 'বুক তাই জোরে চলে।', ev: ['openstax-adrenal'], cue: { ...into('chest', chest, { glow: [] }), physiology: high } },
+        { text: 'পেটটাও মোচড় দেয়।', ev: ['nhs-child-anxiety-disorders', 'rch-anxiety'], cue: back('chest', { poses: { hero: 'belly' } }) },
+        { id: 'cf-body-4b', text: 'এটা বাহানা নয়।', ev: ['nhs-child-anxiety-disorders', 'rch-anxiety'], cue: into('chest', tummy) },
       ],
       interaction: {
         type: 'recognise', prompt: 'ভয় পেলে তোমার কী হয়?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবে, কোথাও রাখা হয় না।',
         options: [
-          { text: 'বুক ধুকপুক করে', cue: { view: 'chest', stage: { glow: ['bird'], poses: { hero: 'storm' } } }, reply: 'টুনিরও করে। পাখিটা একটু পরে শান্ত হয়।', evidence: ['openstax-ans'] },
-          { text: 'পেট ব্যথা করে', cue: { view: 'chest', stage: { glow: [], poses: { hero: 'belly' } } }, reply: 'ভয়ে এমন হতে পারে। বারবার হলে মা-বাবাকে বলো।', evidence: ['nhs-child-anxiety-disorders', 'rch-anxiety'] },
-          { text: 'কান্না পায়, কাউকে জড়িয়ে ধরি', cue: { view: 'pair', stage: { ...together, glow: [], stretch: 0.5 } }, reply: 'খুব ভালো কাজ। ভয় পেলে কারও কাছে যেতে হয়।', evidence: ['nhs-child-anxiety'] },
-          { text: 'রাগ হয়', cue: { view: 'chest', stage: { glow: ['ember'], poses: { hero: 'sit' }, stretch: 0.6 } }, reply: 'ভয় অনেক সময় রাগ হয়েও বের হয়। সেটা সামনেই দেখবে।', evidence: ['nhs-child-anxiety', 'nhs-child-anger'] },
+          { text: 'বুক ধুকপুক করে', cue: back('chest', { glow: ['bird'], stretch: 0.9, poses: { hero: 'storm' } }), reply: 'টুনিরও করে। পাখিটা একটু পরে শান্ত হয়।', evidence: ['openstax-ans'] },
+          { text: 'পেট ব্যথা করে', cue: back('chest', { glow: [], poses: { hero: 'belly' } }), reply: 'ভয়ে এমন হতে পারে। বারবার হলে মা-বাবাকে বলো।', evidence: ['nhs-child-anxiety-disorders', 'rch-anxiety'] },
+          { text: 'কান্না পায়, কাউকে জড়িয়ে ধরি', cue: back('pair', { ...together, glow: [], stretch: 0.5 }), reply: 'খুব ভালো কাজ। ভয় পেলে কারও কাছে যেতে হয়।', evidence: ['nhs-child-anxiety'] },
+          { text: 'রাগ হয়', cue: back('chest', { glow: ['ember'], poses: { hero: 'sit' }, stretch: 0.6 }), reply: 'ভয় অনেক সময় রাগ হয়েও বের হয়। সেটা সামনেই দেখবে।', evidence: ['nhs-child-anxiety', 'nhs-child-anger'] },
         ],
       },
     },
@@ -74,7 +78,7 @@ export default {
         { text: 'মাথার ভেতরে যেন এক ছোট পাহারাদার আছে।', ev: ['fanselow-2018'] },
         { text: 'বিপদ মনে হলেই সে ঘণ্টা বাজায়।', ev: ['fanselow-2018', 'openstax-ans'] },
         { text: 'সে তোমাকে বাঁচাতে চায়।', ev: ['openstax-ans'], cue: { view: 'face' } },
-        { text: 'তাড়াহুড়ায় কখনো একটা জামা দেখেও বাজিয়ে দেয়।', ev: ['fanselow-2018', 'nhs-child-anxiety'], cue: { view: 'shadow', ease: 5 } },
+        { text: 'অন্ধকারে কখনো একটা জামা দেখেও বাজিয়ে দেয়।', ev: ['fanselow-2018', 'nhs-child-anxiety'], cue: { view: 'shadow', ease: 5 } },
         { text: 'তখন আলো নিয়ে দেখতে হয়, বড় কাউকে সঙ্গে নিয়ে।', ev: ['nhs-child-anxiety', 'rch-anxiety'], cue: { view: 'wide', stage: { glow: ['bell', 'candle'] } } },
       ],
     },
@@ -86,8 +90,8 @@ export default {
         { text: 'বাবা হাসেন না। বকেনও না।', ev: ['nhs-child-anxiety', 'who-corporal'], cue: { stage: { poses: { hero: 'toLeft', near: 'toRight' }, stretch: 0.6 } } },
         { text: 'চলো, একসঙ্গে দেখি।', ev: ['rch-anxiety'], ...baba, cue: { view: 'near' } },
         { text: 'বাবা টর্চ ধরেন।', ev: [], cue: { view: 'torch', ease: 5, stage: { away: ['near', 'by'], poses: { hero: 'gaze', up: 'guard' }, stretch: 0.35 } } },
-        { text: 'ওমা! এটা তো বাবার জামা!', ev: [], ...tuni, cue: { view: 'shirt', ease: 4, physiology: calm, stage: { stretch: 0.1, poses: { hero: 'notice', up: 'guard' } } } },
-        { text: 'ঘণ্টা থামে। পাখিটা ডানা গুটিয়ে বসে।', ev: ['openstax-ans'], cue: { view: 'wide', ease: 5, stage: { stretch: 0, glow: ['bell', 'bird'], poses: { hero: 'sit', up: 'guard' } } } },
+        { text: 'ওমা! এটা তো বাবার জামা!', ev: [], ...tuni, cue: { view: 'shirt', ease: 4, physiology: calm, stage: { ...together, stretch: 0.1, glow: [] } } },
+        { text: 'ঘণ্টা থামে। পাখিটা ডানা গুটিয়ে বসে।', ev: ['openstax-ans'], cue: { view: 'pair', ease: 5, stage: { ...together, stretch: 0, glow: ['bird'] } } },
       ],
     },
     {
@@ -124,7 +128,7 @@ export default {
         type: 'say', prompt: 'বড়রা বলুন: শিশু ভয় পেলে কোনটা বলবেন?',
         options: [
           { text: 'ভয় পেয়েছ? আমি আছি।', fits: true, cue: { view: 'pair', stage: { stretch: 0.1, glow: [], poses: { hero: 'toLeft', near: 'toRight', by: 'sit' } } }, reply: 'ভয়টাকে সত্যি বলে মানা হলো। শিশু একা রইল না।', evidence: ['nhs-child-anxiety'] },
-          { text: 'এত ভিতু কেন তুমি?', fits: false, cue: { view: 'face', stage: { stretch: 0.6, glow: ['cloud'], poses: { hero: 'tired', near: 'sit', by: 'sit' } } }, reply: 'লজ্জা দিলে শিশু পরে আর বলে না। কথাটা অন্যভাবে বলা যায়।', evidence: ['who-corporal', 'rch-anxiety'] },
+          { text: 'এত ভিতু কেন তুমি?', fits: false, cue: { view: 'face', stage: { stretch: 0.6, glow: ['cloud'], poses: { hero: 'tired', near: 'sit', by: 'sit' } } }, reply: 'লজ্জা দিলে শিশু পরে আর না-ও বলতে পারে। কথাটা অন্যভাবে বলা যায়।', evidence: ['who-corporal', 'rch-anxiety'] },
           { text: 'চলো, একসঙ্গে দেখি ওটা কী।', fits: true, cue: { view: 'three', stage: { stretch: 0.1, glow: ['candle'], poses: { hero: 'gaze', near: 'toRight', by: 'notice' } } }, reply: 'হাত ধরে, একটু একটু করে। শিশু দেখে, সে পারে।', evidence: ['rch-anxiety'] },
           { text: 'চুপ করো, নইলে ভূত ধরবে।', fits: false, cue: { view: 'by', stage: { stretch: 0.8, glow: ['cloud'], poses: { hero: 'storm', near: 'sit', by: 'sit' } } }, reply: 'চুপ করে, কিন্তু শান্ত হয় না। একটা ভয়ের সঙ্গে আরেকটা যোগ হয়।', evidence: ['who-corporal'] },
         ],
@@ -146,7 +150,7 @@ export default {
         from: { stretch: 0.5 },
         spots: [
           { mark: 'box', name: 'চিন্তার বাক্স', reply: 'ভয়ের ছবিটা বাক্সে ঢুকল। কাল বাবার সঙ্গে খোলা যাবে।', evidence: ['nhs-child-anxiety'], cue: { view: 'table' } },
-          { mark: 'doll', name: 'কাপড়ের পুতুল', reply: 'পুতুলটা পাশে এল। চেনা জিনিসে আরাম লাগে।', evidence: ['nhs-child-anxiety'], cue: { view: 'touch' } },
+          { mark: 'doll', name: 'কাপড়ের পুতুল', reply: 'পুতুলটা পাশে এল। টুনির এতে আরাম লাগে।', evidence: ['nhs-child-anxiety'], cue: { view: 'touch' } },
           { mark: 'lantern', name: 'হারিকেন', reply: 'হারিকেনটা অল্প আলোয় জ্বলে। ঘর আর পুরো অন্ধকার নয়।', evidence: ['nhs-nightmares'], cue: { view: 'touch' } },
         ],
       },
@@ -156,7 +160,7 @@ export default {
       state: start('iskul', 'wide', { ...gate('ma'), stretch: 0.3, glow: [], poses: { hero: 'cling', ma: 'stayRight' } }, { physiology: rising }),
       segments: [
         { text: 'সকাল। স্কুলের গেটে টুনি মায়ের ওড়না ছাড়ে না।', ev: [] },
-        { text: 'গেটটা কত বড়!', ev: [], ...tuni, cue: { view: 'gate', ease: 5, physiology: high, stage: { stretch: 1 } } },
+        { text: 'গেটটা কত বড়!', ev: [], ...tuni, cue: { ease: 5, physiology: high, stage: { stretch: 1 } } },
         { text: 'মা যদি আর না আসে?', ev: [], ...tuni, cue: { view: 'face', ease: 4, stage: { thoughts: ['মা আসবে তো?'] } } },
         { text: 'এটা জেদ নয়। মাকে ছেড়ে থাকতে ওর ভয় লাগে।', ev: ['raisingchildren-separation'], cue: { view: 'hands', stage: { thoughts: [] } } },
         { text: 'মা লুকিয়ে চলে যান না। নিচু হয়ে বসেন।', ev: ['raisingchildren-separation'], cue: { view: 'eye', ease: 4, stage: { ...gate('kache'), stretch: 0.6, poses: { hero: 'hearLeft', kache: 'atEye' } } } },
@@ -179,8 +183,8 @@ export default {
         { text: 'এটা ওর দোষ নয়। শাস্তি দিলে আরও বাড়তে পারে।', ev: ['nhs-bedwetting'], cue: { view: 'pair', ease: 5, stage: { glow: ['wet'], stretch: 0 } } },
         { text: 'কিছু হয়নি, মা। চলো, একসঙ্গে ধুই।', ev: ['nhs-bedwetting'], ...baba, cue: { view: 'near', stage: { poses: { hero: 'heed', near: 'kneelCalm', by: 'notice' } } } },
         { text: 'দিনে ঠিকমতো পানি। ঘুমের আগে একবার টয়লেট।', ev: ['nhs-bedwetting'], cue: { view: 'path', ease: 5 } },
-        { text: 'রাতে একটা ছোট আলো থাকুক, যাতে ডাকতে বা যেতে সহজ হয়।', ev: ['nhs-bedwetting'] },
-        { text: 'বেশির ভাগ শিশুর এটা সময়ের সঙ্গে কমে আসে।', ev: ['nhs-bedwetting'], cue: { view: 'fence', ease: 5, stage: { glow: ['open'] } } },
+        { text: 'রাতে একটা ছোট আলো থাকুক, যাতে ডাকতে বা যেতে সহজ হয়।', ev: ['nhs-bedwetting'], cue: { view: 'pair', ease: 5, stage: { poses: { hero: 'heed', near: 'kneelCalm', by: 'sit' } } } },
+        { text: 'বেশির ভাগ শিশুর এটা সময়ের সঙ্গে কমে আসে।', ev: ['nhs-bedwetting'], cue: { view: 'wide', ease: 5, stage: { glow: ['open'], poses: { hero: 'heed', near: 'kneelCalm', by: 'notice' } } } },
       ],
       interaction: {
         type: 'say', prompt: 'বড়রা বলুন: বিছানা ভেজা দেখলে কোনটা বলবেন?',
@@ -199,8 +203,8 @@ export default {
         { text: 'তাহলে শিশু ডাক্তার বা শিশু মনোবিজ্ঞানীর কাছে আসুন।', ev: ['nhs-child-anxiety-disorders'], cue: { view: 'talk' } },
         { text: 'কাছে না পেলে সদর হাসপাতালের শিশু বিভাগ দিয়ে শুরু করুন।', ev: ['rch-anxiety'] },
         { id: 'cf-doctor-3b', text: 'এড়িয়ে যেতে যেতে অভ্যাসটা শক্ত হয়ে যায়। সাহায্য না পেলে কারও কারও কষ্টটা থেকেই যায়।', ev: ['rch-anxiety'], cue: { view: 'pair' } },
-        { text: 'কথা, খেলা আর ছোট ছোট ধাপে চিকিৎসা হয়। বাবা-মাও শেখেন।', ev: ['nhs-child-anxiety-disorders'], ...doctor, cue: { view: 'pair' } },
-        { text: 'আগে পারত, এখন আর কথা বলে না, এমন হলে দেরি নয়।', ev: ['cdc-lost-skills'], cue: { view: 'face' } },
+        { text: 'কথা বলে আর ছোট ছোট ধাপে চিকিৎসা হয়। বাবা-মাও সঙ্গে থাকেন।', ev: ['nhs-child-anxiety-disorders', 'cdc-child-anxiety'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'আগে পারত, এখন আর কথা বলে না, এমন হলে দেরি নয়।', ev: ['cdc-lost-skills'], cue: { view: 'pair' } },
         { id: 'cf-doctor-5b', text: 'চেষ্টার পরও বিছানা ভেজে? বা ছয় মাস শুকনো থেকে আবার শুরু? ডাক্তার দেখান।', ev: ['nhs-bedwetting'], ...doctor, cue: { view: 'doctor' } },
         { id: 'cf-doctor-5c', text: 'ডায়াবেটিস বা কোষ্ঠকাঠিন্য থেকেও এমন হয়।', ev: ['nhs-bedwetting'] },
         { id: 'cf-doctor-5d', text: 'বারবার চুরি, আগুন দেওয়া, প্রাণীকে কষ্ট দেওয়া হলেও বলুন।', ev: ['raisingchildren-lies'], cue: { view: 'talk' } },
@@ -242,7 +246,7 @@ export default {
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল শিশুর উদ্ধৃতি নয়।',
     'ছায়াটা শুরু থেকেই জামার আকারের। হঠাৎ কিছু আসে না, জোরে শব্দ হয় না। ছবিটা নতুন ভয় তৈরি করে কি না, শিশু মনোবিজ্ঞানী আগে দেখবেন।',
-    'পাখি, মেঘ, আগুনের বল আর পাহারাদার শেখানোর ছবি, মস্তিষ্কের সত্যিকার অংশের ছবি নয়। শিশুর শরীর খুলে দেখানো হয়নি।',
+    'পাখি, মেঘ, আগুনের বল আর পাহারাদার শেখানোর ছবি, মস্তিষ্কের সত্যিকার অংশের ছবি নয়। শরীরের ভেতর দুইবার দেখা যায়, এক লাইন করে: হৃৎপিণ্ড আর পেট। এই বয়সের শিশুর কাছে সেটা ভয়ের লাগে কি না, শিশু মনোবিজ্ঞানী দেখবেন।',
     'শিশুকে কোনো কথা গোপন রাখতে বলা হয়নি, নাম বা ঠিকানাও চাওয়া হয়নি।',
     'বিছানা ভেজানোর দৃশ্যে শুধু চাদর আর বালতি দেখানো হয়। টুনি পুরো গল্পে কাপড় পরা, শরীর নিয়ে কোনো ছবি নেই।',
     'মায়ের শরীর এখন লাবণীর মডেল, অন্য রঙে।',
@@ -250,5 +254,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'টুনির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'স্কুলের গেটে মাকে ছাড়তে ভয়, বিছানা ভেজানো, আর জিনিস ভাঙা ও মিথ্যা বলা যোগ হয়েছে। নতুন অংশও কেউ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'টুনির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'স্কুলের গেটে মাকে ছাড়তে ভয়, বিছানা ভেজানো, আর জিনিস ভাঙা ও মিথ্যা বলা যোগ হয়েছে। নতুন অংশও কেউ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'ফেলে রাখলে কী হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-24', note: 'ছবি পালিশ, কথা বদলায়নি: ভয়ে হৃৎপিণ্ড আর পেট ভেতর থেকে দেখা যায়, আর যেসব ছবিতে শুধু দেয়াল বা পিঠ ছিল সেগুলো ঠিক হয়েছে। বিশেষজ্ঞ দেখেননি।' }],
 };

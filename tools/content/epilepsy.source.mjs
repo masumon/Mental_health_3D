@@ -2,6 +2,7 @@
 // Script outline: research topic T43. People and lines are composed examples, and the app says so.
 // A fit is told, never acted out: he lies still with a resting face, and light runs over the ground around him.
 import { all, back, brain, calm, DEEP, high, inner, into, person, rising, start } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const friend = { voice: 'companion', who: 'near' };
 const mate = { voice: 'companion', who: 'mate' };
@@ -14,7 +15,7 @@ const seated = ['down', 'mate', 'teacher', 'by', 'boy', 'girl'], ground = ['hero
 export default {
   schemaVersion: '1.1.0',
   id: 'epilepsy',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'মৃগী: খিঁচুনি জিনের আছর নয়',
   subtitle: 'টিফিনের মাঠে সজীব',
   audience: 'যার খিঁচুনি হয়, আর যে সামনে দাঁড়িয়ে ভয় পায়',
@@ -32,7 +33,7 @@ export default {
         { text: 'হঠাৎ সজীবের চোখ শূন্যে আটকে গেল।', ev: ['nidirect-epilepsy'], cue: { view: 'face', stage: { stretch: 0.5, poses: { hero: 'absent' } } } },
         { text: 'এই সজীব! শুনছিস?', ev: [], ...friend, cue: { view: 'near' } },
         { text: 'কী হলো? মাঝখানটা তো মনে নেই।', ev: ['epilepsy-action'], ...inner, cue: { view: 'face', stage: { stretch: 0, thoughts: ['কী হলো?'], poses: { hero: 'awake' } } } },
-        { text: 'স্যার ভাবেন, ও পড়ায় মন দেয় না।', ev: [], cue: { view: 'pair', stage: { poses: { hero: 'hold' } } } },
+        { text: 'স্যার ভাবেন, ও পড়ায় মন দেয় না।', ev: [], cue: { view: 'pair', stage: { thoughts: [], poses: { hero: 'hold' } } } },
       ],
     },
     {
@@ -51,8 +52,8 @@ export default {
       id: 'ep-brain', title: 'মাথার ভেতরের ঝড়', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
       state: start('tiffin', 'face', { away: seated, poses: { hero: 'awake' } }),
       segments: [
-        { text: 'মস্তিষ্কের কোষ সারাক্ষণ ছোট ছোট সংকেত পাঠায়, নিয়ম মেনে।', ev: ['nidirect-epilepsy'], cue: into('brain', brain) },
-        { text: 'হঠাৎ একদল কোষ একসঙ্গে বেশি সংকেত ছাড়ে। যেন ঝড়।', ev: ['who-epilepsy', 'epilepsy-action'], cue: { physiology: high, highlight: ['temporal', 'motor-sensory'], paths: ['threat-network'] } },
+        { text: 'মস্তিষ্কের কোষ সারাক্ষণ ছোট ছোট সংকেত পাঠায়, নিয়ম মেনে।', ev: ['nidirect-epilepsy'], cue: moment('a-thought') },
+        { text: 'হঠাৎ একদল কোষ একসঙ্গে বেশি সংকেত ছাড়ে। যেন ঝড়।', ev: ['who-epilepsy', 'epilepsy-action'], cue: { ...into('brain', brain), physiology: high, highlight: ['temporal', 'motor-sensory'], paths: ['threat-network'], labels: [] } },
         { text: 'এই অংশ শরীর নাড়ায়। ঝড় এখানে এলে শরীর ঝাঁকি খায়।', ev: ['ninds-brain', 'who-epilepsy'], cue: { ...into('person', { ...person, ...all(DEEP, 'hidden') }), highlight: ['motor-sensory'], labels: ['motor-sensory'], paths: ['motor'] } },
         { text: 'ঝড় ছোট হলে শুধু একটা অংশও কাঁপতে পারে।', ev: ['who-epilepsy'], cue: { ...into('brain', { ...brain, ...all(DEEP, 'ghost') }), highlight: ['motor-sensory'], paths: [], labels: [] } },
         { text: 'তারপর ঝড় থামে। ঘুম পায়, সব এলোমেলো লাগে।', ev: ['epilepsy-action'], cue: { ...back('face', { poses: { hero: 'tired' } }), physiology: calm, labels: [] } },
@@ -88,8 +89,8 @@ export default {
         { text: 'থামলে আস্তে এক পাশে কাত করুন। গলার বোতাম ঢিলে।', ev: ['nhs-seizure', 'cdc-seizure-aid'] },
         { text: 'পুরো জ্ঞান না ফেরা পর্যন্ত পানিও নয়। পাশে থাকুন।', ev: ['nhs-seizure', 'cdc-seizure-aid'], cue: { view: 'side' } },
         { text: 'জীবনে প্রথমবার, পাঁচ মিনিটের বেশি, বা পরপর হলে এখনই ৯৯৯।', ev: ['nhs-seizure', 'cdc-seizure-aid', 'bd-999'], cue: { view: 'touch', overlay: 'emergency', stage: { glow: ['clock'] } } },
-        { text: 'জ্ঞান না ফিরলে, শ্বাসকষ্ট বা বড় চোট হলেও ৯৯৯।', ev: ['nhs-seizure', 'cdc-seizure-aid', 'bd-999'], cue: { view: 'down', overlay: 'emergency' } },
-        { text: 'পানিতে হলে, গর্ভবতী বা ডায়াবেটিসের রোগীর হলেও দেরি নয়।', ev: ['cdc-seizure-aid', 'bd-999'], cue: { view: 'touch', overlay: 'emergency' } },
+        { text: 'জ্ঞান না ফিরলে, শ্বাসকষ্ট বা বড় চোট হলেও ৯৯৯।', ev: ['nhs-seizure', 'cdc-seizure-aid', 'bd-999'], cue: { view: 'teacher', overlay: 'emergency' } },
+        { text: 'পানিতে হলে, গর্ভবতী বা ডায়াবেটিসের রোগীর হলেও দেরি নয়।', ev: ['cdc-seizure-aid', 'bd-999'], cue: { view: 'crowd', overlay: 'emergency' } },
       ],
     },
     {
@@ -99,7 +100,7 @@ export default {
         { text: 'জিনে ধরেছে! জুতাটা নাকে ধরো!', ev: [], ...by },
         { text: 'চাচা ওকে ভালোবাসেন বলেই ছুটে এসেছেন।', ev: [], cue: { view: 'crowd' } },
         { text: 'চট্টগ্রামের এক হাসপাতালে দশ স্বজনের প্রায় ছয়জনও চামড়া শুঁকানোর কথাই বলেছিলেন।', ev: ['ctg-seizure-attendants'], cue: { view: 'sandal', stage: { glow: ['sandal'] } } },
-        { text: 'জুতার গন্ধে ঝড় থামে না। চামচে দাঁত বা চোয়ালে চোট লাগে।', ev: ['cdc-seizure-aid', 'ctg-seizure-attendants'], cue: { view: 'sandal' } },
+        { text: 'জুতার গন্ধে ঝড় থামে না। চামচে দাঁত বা চোয়ালে চোট লাগে।', ev: ['cdc-seizure-aid', 'ctg-seizure-attendants'], cue: { view: 'by', stage: { glow: [] } } },
         { text: 'মৃগী ছোঁয়াচে নয়। ছুঁয়ে সাহায্য করা যায়।', ev: ['who-epilepsy'], cue: { view: 'down', stage: { glow: [] } } },
       ],
       interaction: {
@@ -120,7 +121,7 @@ export default {
         { text: 'আমি মাটিতে কেন?', ev: ['epilepsy-action'], ...inner },
         { text: 'খিঁচুনি হয়েছিল। এখন থেমেছে। আমি আছি।', ev: ['cdc-seizure-aid'], ...teacher, cue: { view: 'teacher' } },
         { text: 'কারও কাপড় ভিজে যায়। এতে লজ্জার কিছু নেই। ঢেকে দিন।', ev: ['nhs-seizure'], cue: { view: 'down' } },
-        { text: 'সবাই কি দেখেছে?', ev: [], ...inner, cue: { view: 'side' } },
+        { text: 'সবাই কি দেখেছে?', ev: [], ...inner, cue: { view: 'mate' } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার বা চেনা কারও কি এমন হয়?',
@@ -141,8 +142,8 @@ export default {
         { text: 'লোকে জানলে কী বলবে?', ev: [], ...friend, cue: { view: 'pair' } },
         { text: 'একবার খিঁচুনি মানেই মৃগী নয়। আরও কারণ থাকে, তাই পরীক্ষা লাগে।', ev: ['who-epilepsy', 'epilepsy-action'], ...doctor, cue: { view: 'talk' } },
         { id: 'ep-doctor-3b', text: 'জ্বরেও ছোট শিশুর খিঁচুনি হতে পারে। তাতেই মৃগী হয় না। যত্ন একই, সেদিনই ডাক্তার।', ev: ['cuh-febrile'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'ঠিক ওষুধে দশজনের সাতজন পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন।', ev: ['who-epilepsy'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'ভালো লাগলেও ডাক্তারকে না বলে ওষুধ বন্ধ নয়।', ev: ['cdc-epilepsy-treatment'], cue: { view: 'pair' } },
+        { text: 'ঠিক ওষুধে দশজনের সাতজন পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন।', ev: ['who-epilepsy'], ...doctor, cue: moment('at-rest') },
+        { text: 'ভালো লাগলেও ডাক্তারকে না বলে ওষুধ বন্ধ নয়।', ev: ['cdc-epilepsy-treatment'], cue: leave('pair', { poses: { hero: 'hear', near: 'offerRight' } }) },
         { id: 'ep-doctor-5b', text: 'মৃগী নিয়েও মা হওয়া যায়। সন্তান চাইলে আগে ডাক্তারকে বলুন, ওষুধ নিজে বন্ধ নয়।', ev: ['royalfree-epilepsy-pregnancy'], cue: { view: 'wide' } },
         { text: 'দেশে এক জরিপে মৃগীর দশজনের প্রায় ছয়জনই চিকিৎসার বাইরে ছিলেন।', ev: ['epilepsy-bd-2020'], cue: { view: 'talk' } },
         { text: 'মৃগী ছাড়াও শরীর এভাবে কাঁপতে পারে। সেই গল্প রেহানার।', ev: ['epsoc-fds'], cue: { view: 'face' } },
@@ -158,9 +159,9 @@ export default {
         { text: 'মৃগী নিয়ে ভয় আর ভুল ধারণা বহু শতাব্দীর।', ev: ['who-epilepsy'], cue: { view: 'wide', stage: { thoughts: [] } } },
         { text: 'আমি বসব। কী করতে হয়, এখন জানি।', ev: [], ...friend, cue: { view: 'pair', physiology: calm, stage: { away: seated, stretch: 0.1, poses: { hero: 'tellLeft', near: 'toRight' } } } },
         { text: 'খেলা চলবে। শুধু একা সাঁতার নয়, আর ঘুম যেন কম না হয়।', ev: ['cdc-epilepsy-safety'], cue: { view: 'field' } },
-        { id: 'ep-class-5b', text: 'পুকুরঘাটে বা চুলার পাশে একা নয়। কেউ কাছে থাকলে ডোবা আর পোড়া অনেকটাই এড়ানো যায়।', ev: ['who-epilepsy'], cue: { view: 'pair' } },
-        { text: 'মন ভার বা একা লাগলে সেটাও ডাক্তারকে বলুন।', ev: ['cdc-epilepsy-safety'], cue: { view: 'pair' } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'face', overlay: 'alone' } },
+        { id: 'ep-class-5b', text: 'পুকুরঘাটে বা চুলার পাশে একা নয়। কেউ কাছে থাকলে ডোবা আর পোড়া অনেকটাই এড়ানো যায়।', ev: ['who-epilepsy'], cue: { view: 'near' } },
+        { text: 'মন ভার বা একা লাগলে সেটাও ডাক্তারকে বলুন।', ev: ['cdc-epilepsy-safety'], cue: moment('low-energy') },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: leave('face', { poses: { hero: 'tellLeft' } }, { overlay: 'alone' }) },
       ],
     },
     {
@@ -198,5 +199,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সজীবের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'জ্বরের খিঁচুনি, মা হওয়া আর আগুন ও পানির পাশে থাকা নিয়ে তিন লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সজীবের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'জ্বরের খিঁচুনি, মা হওয়া আর আগুন ও পানির পাশে থাকা নিয়ে তিন লাইন যোগ। চালিয়ে দেখা হয়নি।' }, { version: '0.3.0', date: '2026-12-24', note: 'মস্তিষ্কের হঠাৎ সংকেত, সুস্থ হয়ে ফেরা আর ক্লাসে মন খারাপ আলাদা ছবিতে। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "control-at-home",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "ঘরে নির্যাতন ও নিয়ন্ত্রণ",
  "subtitle": "সালমার ঘর",
  "sensitive": true,
@@ -414,15 +414,14 @@
     },
     {
      "id": "co-body-4",
-     "text": "তাই ছোট শব্দেও চমকানো। রাতে ঘুম আসে না।",
+     "text": "তাই ছোট শব্দেও চমকানো।",
      "start": 14.6,
-     "end": 19.2,
+     "end": 17.7,
      "evidence": [
-      "cleveland-hypervigilance",
-      "who-vaw"
+      "cleveland-hypervigilance"
      ],
      "cue": {
-      "view": "face",
+      "view": "chest",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -467,15 +466,44 @@
       "cut": 0,
       "stage": {
        "inside": 0,
+       "glow": [
+        "steps"
+       ],
        "poses": {
-        "hero": "awake"
+        "hero": "startle"
        }
       },
+      "physiology": {
+       "heartRate": 92,
+       "breathRate": 9,
+       "breathDepth": 0.22,
+       "tension": 0.5
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "co-body-4b",
+     "text": "রাতে ঘুম আসে না।",
+     "start": 17.7,
+     "end": 20.7,
+     "evidence": [
+      "who-vaw"
+     ],
+     "cue": {
+      "view": "face",
       "physiology": {
        "heartRate": 84,
        "breathRate": 17,
        "breathDepth": 0.34,
        "tension": 0.35
+      },
+      "stage": {
+       "glow": [],
+       "mood": 0.3,
+       "poses": {
+        "hero": "awake"
+       }
       }
      },
      "audio": null
@@ -483,15 +511,19 @@
     {
      "id": "co-body-5",
      "text": "মাথাব্যথা, মন ভার, কিছুতে মন না বসা। এগুলোও আসতে পারে।",
-     "start": 19.2,
-     "end": 25.2,
+     "start": 20.7,
+     "end": 26.7,
      "evidence": [
       "who-lives-2014",
       "who-vaw"
      ],
      "cue": {
-      "view": "hear",
+      "view": "chest",
       "stage": {
+       "glow": [
+        "hot-head"
+       ],
+       "mood": 0.2,
        "poses": {
         "hero": "press"
        }
@@ -502,14 +534,16 @@
     {
      "id": "co-body-6",
      "text": "এটা দুর্বলতা নয়। শরীর আপনাকে বাঁচিয়ে রাখার চেষ্টা করছে।",
-     "start": 25.2,
-     "end": 31.5,
+     "start": 26.7,
+     "end": 33,
      "evidence": [
       "cleveland-hypervigilance"
      ],
      "cue": {
-      "view": "face",
+      "view": "hear",
       "stage": {
+       "glow": [],
+       "mood": 0.1,
        "poses": {
         "hero": "hold"
        }
@@ -519,7 +553,7 @@
     }
    ],
    "note": "ঘণ্টা একটা উপমা। ভয় মস্তিষ্কের একটা মাত্র জায়গা থেকে আসে না।",
-   "duration": 31.5
+   "duration": 33
   },
   {
    "id": "co-signs",
@@ -802,6 +836,7 @@
       "bbs-vaw-2024"
      ],
      "cue": {
+      "view": "face",
       "stage": {
        "stretch": 0.75,
        "mood": 0.35,
@@ -810,7 +845,7 @@
         "কাকে বলব?"
        ],
        "poses": {
-        "hero": "tired"
+        "hero": "low"
        }
       }
      },
@@ -828,10 +863,11 @@
      "cue": {
       "view": "wide",
       "stage": {
+       "poses": {
+        "hero": "ground"
+       },
        "stretch": 1,
        "thoughts": [
-        "আমারই দোষ?",
-        "কাকে বলব?",
         "বাচ্চাদের কী হবে?"
        ]
       }
@@ -849,10 +885,13 @@
       "govuk-abuse"
      ],
      "cue": {
-      "view": "face",
+      "view": "chest",
       "stage": {
        "thoughts": [],
-       "glow": []
+       "glow": [],
+       "poses": {
+        "hero": "tired"
+       }
       }
      },
      "audio": null
@@ -1010,7 +1049,8 @@
       "nhs-abuse"
      ],
      "cue": {
-      "view": "landing"
+      "view": "table",
+      "ease": 5
      },
      "audio": null
     },
@@ -1189,7 +1229,13 @@
       "refuge-supporter"
      ],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "low",
+        "near": "toRight"
+       }
+      }
      },
      "audio": null
     },
@@ -1204,7 +1250,7 @@
       "govuk-abuse"
      ],
      "cue": {
-      "view": "pair"
+      "view": "landing"
      },
      "audio": null
     }
@@ -2175,7 +2221,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: co-belief-4b, co-help-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: চমকে ওঠা, নির্ঘুম রাত, মাথার চাপ বাইরে থেকে চেনা যায়, একই ছবি বারবার আসা কমানো। কথা একই, মারধর দেখানো নেই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 282.6
+ "duration": 284.1
 }

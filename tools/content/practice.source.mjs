@@ -1,6 +1,7 @@
 // Authoring source: things a person can practise by themselves, one at a time, in a real place. The water that falls is a picture, and the app says so.
 // People and lines are composed examples. Every practice says who should go carefully and when to stop.
 import { back, calm, into, lungs, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const low = { heartRate: 80, breathRate: 15, breathDepth: 0.4, tension: 0.25 };
 const aunt = { voice: 'companion', who: 'near' };
@@ -8,7 +9,7 @@ const aunt = { voice: 'companion', who: 'near' };
 export default {
   schemaVersion: '1.1.0',
   id: 'practice',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'নিজে করার চর্চা',
   subtitle: 'শ্বাস, শরীর, ঘুম, হাঁটা',
   audience: 'যিনি নিজে একটু হালকা হতে চান',
@@ -22,8 +23,8 @@ export default {
       state: start('pukur', 'wide', { stretch: 0.8, away: ['by'], poses: { hero: 'tired' } }, { physiology: rising }),
       segments: [
         { text: 'পানি উঠেছে। ধাপগুলো ঢাকা।', ev: [] },
-        { text: 'চাপ জমলে নিজের শক্তিগুলোও এভাবে চোখে পড়ে না।', ev: ['who-dwm-2020'], cue: { view: 'steps' } },
-        { text: 'রোজ কয়েক মিনিট চর্চা করলে চাপ সামলানো সহজ হয়।', ev: ['who-dwm-2020'], cue: { view: 'pair', physiology: low, ease: 8, stage: { stretch: 0.6, poses: { hero: 'sit' } } } },
+        { text: 'চাপ জমলে নিজের শক্তিগুলোও এভাবে চোখে পড়ে না।', ev: ['who-dwm-2020'], cue: { view: 'pair' } },
+        { text: 'রোজ কয়েক মিনিট চর্চা করলে চাপ সামলানো সহজ হয়।', ev: ['who-dwm-2020'], cue: { view: 'wide', physiology: low, ease: 8, stage: { stretch: 0.6, poses: { hero: 'sit' } } } },
         { text: 'ভালো দিনে শেখা থাক। কঠিন দিনে কাজে লাগবে।', ev: [], ...aunt, cue: { view: 'near' } },
       ],
       note: 'পুকুরের পানি একটা উপমা। আসলে ওঠানামা আরও ধীর, আরও এলোমেলো।',
@@ -33,9 +34,9 @@ export default {
       state: start('pukur', 'pair', { stretch: 0.6, away: ['by'] }, { physiology: low }),
       segments: [
         { text: 'সব চর্চা সবার জন্য নয়।', ev: ['nccih-meditation'] },
-        { text: 'চোখ বুজে চুপ করে বসলে কারও কারও অস্থিরতা বাড়ে। তাঁরা চোখ খোলা রাখুন।', ev: ['nccih-meditation'], cue: { view: 'face' } },
-        { text: 'ব্যথা, পিঠের সমস্যা বা বড় চোট আছে? পেশির চর্চার আগে ডাক্তারকে জিজ্ঞেস করুন।', ev: ['va-pmr'], cue: { view: 'hands' } },
-        { text: 'বুকে ব্যথা বা হঠাৎ শ্বাসকষ্টে চর্চা নয়, এখনই চিকিৎসা।', ev: ['bd-999'], cue: { view: 'pair', overlay: 'emergency' } },
+        { text: 'চোখ বুজে চুপ করে বসলে কারও কারও অস্থিরতা বাড়ে। তাঁরা চোখ খোলা রাখুন।', ev: ['nccih-meditation', 'va-seated'], cue: { view: 'face' } },
+        { text: 'পিঠের সমস্যা, পেশিতে খিঁচুনি বা বড় চোট আছে? পেশির চর্চা বাদ দিন।', ev: ['va-pmr'], cue: { view: 'hands' } },
+        { text: 'বুকে ব্যথা বা হঠাৎ শ্বাসকষ্টে চর্চা নয়, এখনই চিকিৎসা।', ev: ['bd-999', 'nhs-chest-pain'], cue: { view: 'pair', overlay: 'emergency', stage: { poses: { hero: 'startle', near: 'toRight' } } } },
       ],
     },
     {
@@ -44,7 +45,7 @@ export default {
       segments: [
         { text: 'এক হাত পেটে। কাঁধ ঢিলা।', ev: ['nhs-breathing'], cue: { view: 'hands' } },
         { text: 'নাক দিয়ে আস্তে নিন। জোর নয়।', ev: ['nhs-breathing'], cue: { ...into('breathing', lungs), highlight: ['airways'], labels: ['airways'] } },
-        { text: 'তার চেয়ে ধীরে ছাড়ুন।', ev: ['nhs-breathing'], cue: { physiology: calm, ease: 8 } },
+        { text: 'তার চেয়ে ধীরে ছাড়ুন।', ev: ['nhs-breathing', 'cntw-panic-2020'], cue: { physiology: calm, ease: 8 } },
         { text: 'বেশি টানলে মাথা ঘোরে। তাই ছোট আর নরম।', ev: ['meuret-ritz-2010'], cue: { ...back('face', { stretch: 0.5, away: ['by'], poses: { hero: 'belly' } }), labels: [] } },
       ],
       interaction: {
@@ -61,18 +62,20 @@ export default {
       segments: [
         { text: 'দুই হাত মুঠো করুন। পাঁচ সেকেন্ড, আস্তে।', ev: ['va-pmr', 'nhsinform-pmr'], cue: { physiology: { ...low, tension: 0.7 }, ease: 3, stage: { poses: { hero: 'tense' } } } },
         { text: 'এবার ছেড়ে দিন। তফাতটা টের পান।', ev: ['va-pmr', 'nhsinform-pmr'], cue: { physiology: calm, ease: 5, stage: { poses: { hero: 'loosen' } } } },
-        { text: 'কাঁধ কানের দিকে। আবার শক্ত।', ev: ['va-pmr', 'nhsinform-pmr'], cue: { view: 'face', physiology: { ...low, tension: 0.7 }, ease: 3, stage: { poses: { hero: 'tense' } } } },
-        { text: 'ছেড়ে দিন। শ্বাস আটকে রাখবেন না।', ev: ['va-pmr'], cue: { physiology: calm, ease: 5, stage: { poses: { hero: 'loosen' } } } },
+        { text: 'কাঁধ কানের দিকে।', ev: ['va-pmr', 'nhsinform-pmr'], cue: { view: 'pair', physiology: { ...low, tension: 0.7 }, ease: 3, stage: { poses: { hero: 'tense' } } } },
+        { id: 'pc-muscle-3b', text: 'আবার শক্ত।', ev: ['va-pmr', ...sourcesOf('muscles-tight')], cue: moment('muscles-tight', { physiology: { ...low, tension: 0.7 }, labels: [] }) },
+        { text: 'ছেড়ে দিন। শ্বাস আটকে রাখবেন না।', ev: ['va-pmr'], cue: leave('pair', { poses: { hero: 'loosen' } }) },
         { text: 'তারপর পা। একটা একটা করে, নিচ পর্যন্ত।', ev: ['nhsinform-pmr'], cue: { view: 'feet' } },
-        { text: 'টান ধরলে বা ব্যথা হলে সে জায়গা বাদ।', ev: ['va-pmr', 'nhsinform-pmr'], cue: { view: 'pair' } },
-        { text: 'তিন হাজারের বেশি মানুষের ওপর গবেষণায় এতে চাপ কমতে দেখা গেছে।', ev: ['pmr-review-2024'], cue: { view: 'wide', stage: { stretch: 0.3 } } },
+        { text: 'টান ধরলে বা ব্যথা হলে সে জায়গা বাদ।', ev: ['va-pmr', 'nhsinform-pmr'], cue: { view: 'pair', stage: { poses: { hero: 'neck' } } } },
+        { text: 'তিন হাজারের বেশি মানুষের ওপর গবেষণায় এতে চাপ কমতে দেখা গেছে।', ev: ['pmr-review-2024'], cue: { view: 'wide', stage: { stretch: 0.3, poses: { hero: 'sit' } } } },
       ],
     },
     {
       id: 'pc-ground', title: 'এখানে ফেরা', beat: 'steps', lens: 'inside', setting: 'rural',
-      state: start('pukur', 'wide', { stretch: 0.5, mood: 0.2, away: ['by'], poses: { hero: 'around' } }, { physiology: rising }),
+      state: start('pukur', 'face', { stretch: 0.5, mood: 0.2, away: ['by'], poses: { hero: 'absent' } }, { physiology: rising }),
       segments: [
-        { text: 'মন ছুটছে? শরীরকে এখানে ফেরান।', ev: ['nhsinform-grounding'] },
+        { text: 'মন ছুটছে?', ev: ['nhsinform-grounding'] },
+        { id: 'pc-ground-1b', text: 'শরীরকে এখানে ফেরান।', ev: ['nhsinform-grounding'], cue: { view: 'feet', stage: { poses: { hero: 'around' } } } },
         { text: 'চোখ, হাত, কান। একটা একটা করে।', ev: ['nhsinform-grounding'], cue: { view: 'face' } },
       ],
       interaction: {
@@ -92,7 +95,7 @@ export default {
       segments: [
         { text: 'রাতে সব চিন্তা একসঙ্গে আসে।', ev: ['nhs-worries'] },
         { text: 'খাতায় লিখে রাখুন। মাথা থেকে কাগজে।', ev: ['nhs-worries'], cue: { view: 'book', stage: { poses: { hero: 'count' } } } },
-        { text: 'কাল বিকেলে দশ-পনেরো মিনিট, শুধু চিন্তার জন্য।', ev: ['nhs-worries'], cue: { view: 'face', physiology: low, ease: 8, stage: { stretch: 0.5 } } },
+        { text: 'কাল একটা সময়ে দশ-পনেরো মিনিট, শুধু চিন্তার জন্য।', ev: ['nhs-worries'], cue: { view: 'face', physiology: low, ease: 8, stage: { stretch: 0.5 } } },
         { text: 'এটা কি আমি বদলাতে পারি?', ev: ['nhs-worries'], cue: { view: 'knot' } },
         { text: 'পারলে একটা ছোট কাজ ঠিক করুন। না পারলে ছেড়ে দেওয়ার চর্চা।', ev: ['nhs-worries'], cue: { view: 'watch', stage: { stretch: 0.2, poses: { hero: 'awake' } } } },
       ],
@@ -103,7 +106,7 @@ export default {
       state: start('ghor', 'wide', { away: ['near', 'by'], poses: { hero: 'side' } }, { physiology: low }),
       segments: [
         { text: 'শোয়ার আগে ফোন দূরে।', ev: ['nhs-insomnia'] },
-        { text: 'সন্ধ্যার পরে চা, কফি, সিগারেট নয়।', ev: ['nhs-insomnia'], cue: { view: 'sleep' } },
+        { text: 'বিকেলের পরে চা, কফি, সিগারেট নয়।', ev: ['nhs-insomnia'], cue: { view: 'sleep' } },
         { text: 'ঘর অন্ধকার, চুপচাপ।', ev: ['nhs-insomnia'], cue: { view: 'window', stage: { glow: ['curtain'] } } },
         { text: 'মাসের পর মাস ঘুম না হলে ডাক্তার দেখান। এরও চিকিৎসা আছে।', ev: ['nhs-insomnia'], cue: { view: 'face', physiology: calm, ease: 8, stage: { glow: [], poses: { hero: 'rested' } } } },
       ],
@@ -112,25 +115,25 @@ export default {
       id: 'pc-walk', title: 'একটু হাঁটা', beat: 'urge', lens: 'inside', setting: 'rural',
       state: start('aal', 'wide', {}, { physiology: low }),
       segments: [
-        { text: 'মন ভালো হলে হাঁটব, এই অপেক্ষা লম্বা হয়।', ev: ['southwark-ba'] },
-        { text: 'উল্টোটা করুন। আগে একটু হাঁটা, মন পরে আসে।', ev: ['southwark-ba'], cue: { view: 'feet' } },
+        { text: 'মন ভালো হলে হাঁটব, এই অপেক্ষা লম্বা হয়।', ev: ['southwark-ba', 'elft-ba'] },
+        { text: 'উল্টোটা করুন। আগে একটু হাঁটা, মন পরে আসে।', ev: ['southwark-ba', 'elft-ba'], cue: { view: 'feet' } },
         { text: 'বাঁশঝাড় পর্যন্ত। আজ এটুকুই।', ev: [], ...aunt, cue: { view: 'side' } },
         { text: 'রুটিন, নড়াচড়া আর মানুষ। তিনটাই সেরে ওঠায় কাজে লাগে।', ev: ['rethink-recovery'], cue: { view: 'away', physiology: calm, ease: 8 } },
       ],
     },
     {
       id: 'pc-stop', title: 'কখন থামবেন', beat: 'help', lens: 'outside', setting: 'rural',
-      state: start('pukur', 'trio', { stretch: 0.4 }, { physiology: low }),
+      state: start('pukur', 'trio', { stretch: 0.4, poses: { hero: 'blank', near: 'toRight' } }, { physiology: low }),
       segments: [
         { text: 'মাথা ঘুরলে, ব্যথা হলে, ভয় বাড়লে থামুন।', ev: ['meuret-ritz-2010', 'va-pmr', 'nccih-meditation'] },
         { text: 'থামা মানে ব্যর্থ হওয়া নয়।', ev: [], ...aunt, cue: { view: 'near' } },
-        { text: 'চর্চা চিকিৎসার জায়গা নেয় না। চিকিৎসা চললে সেটাও চলুক।', ev: ['nccih-meditation'], cue: { view: 'trio' } },
+        { text: 'চর্চা চিকিৎসার জায়গা নেয় না। চিকিৎসা চললে সেটাও চলুক।', ev: ['nccih-meditation'], cue: { view: 'trio', stage: { poses: { hero: 'toRight', by: 'explain' } } } },
         { text: 'দুই সপ্তাহেও মন না ফিরলে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'who-depression'], cue: { view: 'pair' } },
       ],
     },
     {
       id: 'pc-pick', title: 'কোনটা দিয়ে শুরু', beat: 'clear-thinking', lens: 'inside', setting: 'rural',
-      state: start('pukur', 'steps', { stretch: 0.4, away: ['by'] }, { physiology: low }),
+      state: start('pukur', 'wide', { stretch: 0.4, away: ['by'] }, { physiology: low }),
       segments: [
         { text: 'সব একসঙ্গে নয়। একটা বাছুন।', ev: ['who-dwm-2020'] },
       ],
@@ -147,7 +150,7 @@ export default {
     },
     {
       id: 'pc-close', title: 'একটা ধাপ জেগেছে', beat: 'hope', lens: 'inside', setting: 'rural',
-      state: start('pukur', 'steps', { stretch: 0.3, away: ['by'] }),
+      state: start('pukur', 'wide', { stretch: 0.3, away: ['by'] }),
       segments: [
         { text: 'পানি একদিনে নামে না।', ev: ['rethink-recovery'] },
         { text: 'তবু একটা একটা ধাপ দেখা যায়।', ev: [], cue: { view: 'lamp', stage: { stretch: 0.1 } } },
@@ -179,5 +182,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'ছবি পালিশ: পেশির চর্চা ভেতর থেকেও দেখা যায়, থামার লক্ষণ মানুষের ভঙ্গিতে, শুরুর দৃশ্যে মানুষ। দুটো লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।' }],
 };

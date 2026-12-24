@@ -9,6 +9,7 @@ import { buildForm } from './forms';
 import { createSharedUniforms, createTissueMaterial, type PartUniforms } from './material';
 import { frameMarks } from './frameMarks';
 import { FlowPath } from './paths';
+import { worn } from './shape';
 import { Lens, OVERLAY } from './lens';
 import { LAID, Stage } from '../stage/Stage';
 import type { PlaceId } from '../stage/places/ids';
@@ -31,6 +32,8 @@ export interface EngineOptions {
   onProgress?: (fraction: number) => void;
   onContextLost?: () => void;
   /** The drawn heart contracts: seconds a full beat takes, and how far inside the body the picture is, 0..1. */
+  /** Called before every picture with the place it is in, so that the page can put on the body of the person who is there. */
+  onPlace?: (place?: PlaceId) => void;
   onBeat?: (seconds: number, inside: number) => void;
 }
 
@@ -287,6 +290,7 @@ export class AnatomyEngine {
   }
 
   applyState(state: SceneState, instant = false) {
+    this.o.onPlace?.(state.stage?.place);
     this.state = state;
     for (const part of this.parts.values()) part.mode = this.modeOf(part.spec.id);
     for (const [id, path] of this.paths) path.target = state.paths.includes(id) && !this.isolated ? 1 : 0;
@@ -295,8 +299,8 @@ export class AnatomyEngine {
     this.labels.show(labels, this.selected);
     const before = this.stage?.presence ?? 0;
     this.stage?.apply(this.isolated ? null : state.stage ?? null, instant || (before < 0.01 && !!state.stage));
-    // The same name in another place is another view.
-    const place = state.stage?.place ?? '';
+    // The same name in another place is another view. A place still on its way counts as none, so its camera is set when it comes.
+    const place = state.stage && this.stage?.has(state.stage.place) ? state.stage.place : '';
     const moved = place !== this.placeId;
     this.placeId = place;
     if (this.stage?.laid()) this.body.quaternion.copy(LAID); else this.body.quaternion.identity();
@@ -446,7 +450,7 @@ export class AnatomyEngine {
 
   private frameBounds(id: string) {
     const sphere = this.parts.get(id)?.mesh.geometry.boundingSphere;
-    if (sphere) this.moveTo(sphere.center.clone().applyQuaternion(this.body.quaternion), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
+    if (sphere) this.moveTo(new THREE.Vector3().fromArray(worn([sphere.center.x, sphere.center.y, sphere.center.z])).applyQuaternion(this.body.quaternion), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
   }
 
   private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean, fov = 30, distance = this.fitDistance(radius, fov)) {
@@ -667,9 +671,15 @@ export class AnatomyEngine {
       if (part.mode !== 'solid') continue;
       const g = part.mesh.geometry as THREE.BufferGeometry & { boundsTree?: MeshBVH };
       g.boundsTree ??= new MeshBVH(g, { indirect: true });
+      // The graphics card draws the part where this body holds it, so the finger looks for it there too.
+      const c = (g.boundingSphere ?? (g.computeBoundingSphere(), g.boundingSphere!)).center, [x, y, z, sx, sz, sy] = worn([c.x, c.y, c.z]);
+      part.mesh.updateWorldMatrix(true, false);
+      part.mesh.matrixWorld.multiply(new THREE.Matrix4().makeScale(sx, sy, sz).setPosition(x - c.x * sx, y - c.y * sy, z - c.z * sz));
       targets.push(part.mesh);
     }
-    for (const h of this.raycaster.intersectObjects(targets, false)) {
+    const hits = this.raycaster.intersectObjects(targets, false);
+    for (const t of targets) t.updateWorldMatrix(false, false);
+    for (const h of hits) {
       const part = this.parts.get(h.object.name)!;
       if (part.spec.cuttable && h.point.x > THREE.MathUtils.lerp(0.085, 0.0015, this.cut)) continue;
       return part.spec.id;

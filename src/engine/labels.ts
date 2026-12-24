@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { worn } from './shape';
 
 interface LabelItem {
   id: string;
@@ -59,7 +60,8 @@ export class LabelLayer {
       let x = 0;
       let y = 0;
       for (const a of item.anchors) {
-        this.v.copy(a).applyQuaternion(turn).project(camera);
+        const [ax, ay, az] = worn([a.x, a.y, a.z]);
+        this.v.set(ax, ay, az).applyQuaternion(turn).project(camera);
         if (this.v.z < best) {
           best = this.v.z;
           x = (this.v.x * 0.5 + 0.5) * width;

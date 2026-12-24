@@ -15,13 +15,14 @@ import { around, LAID, stopsOf, type Spot } from './frames';
 import { Icon } from './icons';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
-import { useInside } from './useInside';
+import { useBody, useEnlarged, useInside } from './useInside';
 import './problem.css';
 
 type Cast = Partial<Record<PlaceId, Casting>>;
 
 /** One problem on one person: how it looks from outside, then in through the same spot, then what it does to the mind. `#/body/of-<lesson>` */
 export function ProblemPage({ id }: { id: string }) {
+  useEnlarged();
   const { data, failed } = useInside();
   const [got, setGot] = useState<{ id: string; problem?: Problem; cast?: Cast } | null>(null);
   const topic = TOPICS.find((t) => t.id === id);
@@ -86,15 +87,16 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
   const stop = stops[at[0]]!, shot = stop.shots[at[1]]!;
   const last = at[0] === stops.length - 1 && at[1] === stop.shots.length - 1;
   const place = problem.place;
+  const seen = useBody(problem.age ?? 'adult', 'man', problem.body);
   const state = useMemo<SceneState>(() => {
     const m = moment(asked ? shot.moment : 'at-rest', problem.age);
-    if (!place) return { ...m };
+    if (!place) return { ...m, view: seen(m.view) };
     const inside = asked ? shot.inside : 0, pose = asked ? shot.pose ?? problem.pose : problem.pose;
     // From outside there is only the person. Bent forward, the body in front would leave the drawn organs behind.
     const parts = inside ? m.parts : Object.fromEntries(Object.keys(m.parts).map((k) => [k, 'hidden' as const]));
-    return { ...m, parts, view: inside ? m.view : spots.names[asked ? shot.spot ?? 'whole' : 'whole'] ?? 'face', highlight: inside ? m.highlight : [], labels: inside ? m.labels : [], paths: inside ? m.paths : [],
+    return { ...m, parts, view: inside ? seen(m.view) : spots.names[asked ? shot.spot ?? 'whole' : 'whole'] ?? 'face', highlight: inside ? m.highlight : [], labels: inside ? m.labels : [], paths: inside ? m.paths : [],
       stage: { ...EMPTY_STAGE, place, inside, poses: pose ? { hero: pose } as Record<string, PoseId> : {} } };
-  }, [asked, shot, place, problem, spots, found]);
+  }, [asked, shot, place, problem, spots, found, seen]);
   const places = useMemo(() => (place ? [place] : undefined), [place]);
 
   useEffect(() => { const o = new ResizeObserver(() => setInset(Math.round((over.current?.offsetHeight ?? 0) / 12) * 12)); if (over.current) o.observe(over.current); return () => o.disconnect(); }, []);

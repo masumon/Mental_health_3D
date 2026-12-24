@@ -131,7 +131,7 @@ export const badh: PlaceMaker = ({ high, u }) => {
     group, hero: 'hero',
     cast: [
       { id: 'hero', who: 'rahima', at: [0, 0, 0], turn: 0, pose: 'sit' },
-      { id: 'near', who: 'arif', at: [1.04, 0, 0], turn: -12, pose: 'toRight' },
+      { id: 'near', who: 'arif', at: [1.26, 0, 0], turn: -12, pose: 'toRight' },
       { id: 'by', who: 'karim', at: [1.62, 0, 1.0], turn: -112, pose: 'wonder' },
     ],
     light: { sun: '#ffe3bd', sunAt: [3.2, 2.7, 2.5], sunPower: 3.3, sky: '#c4d1d4', ground: '#93805f', fill: 0.95 },
@@ -140,8 +140,8 @@ export const badh: PlaceMaker = ({ high, u }) => {
       yard: { target: [0.7, 1.05, -0.4], dir: [-0.3, 0.2, 1], radius: 2.1, fov: 54, tall: [0.5, 1.05, -0.3] },
       hero: { target: [0.02, 0.92, 0.1], dir: [0.3, 0.06, 1], radius: 0.6, fov: 42 },
       face: { target: [0.02, 1.13, 0.06], dir: [0.4, 0.02, 1], radius: 0.25, fov: 34 },
-      pair: { target: [0.5, 0.94, 0.05], dir: [-0.12, 0.07, 1], radius: 0.74, fov: 44, tall: [0.52, 0.96, 0.05] },
-      near: { target: [1.0, 1.12, 0.05], dir: [-0.5, 0.02, 1], radius: 0.28, fov: 36 },
+      pair: { target: [0.62, 0.94, 0.05], dir: [-0.12, 0.07, 1], radius: 0.84, fov: 44, tall: [0.63, 0.96, 0.05] },
+      near: { target: [1.24, 1.12, 0.05], dir: [-0.12, 0.02, 1], radius: 0.28, fov: 36 },
       by: { target: [1.56, 1.36, 0.98], dir: [-1, 0.02, 0.5], radius: 0.36, fov: 38 },
       three: { target: [0.75, 1.02, 0.4], dir: [-0.36, 0.1, 1], radius: 1.08, fov: 48, tall: [0.9, 1.05, 0.45] },
       bell: { target: [BELL[0], BELL[1] + 0.06, BELL[2]], dir: [-0.2, -0.16, 1], radius: 0.3, fov: 36 },
@@ -154,7 +154,7 @@ export const badh: PlaceMaker = ({ high, u }) => {
     },
     marks: {
       papers: [-0.36, 0.45, -0.02], food: [-0.72, 0.53, -0.3], torch: [-0.64, 0.46, 0.04], medicine: [-1.02, 0.47, -0.04], numbers: [-1.08, 0.44, -0.42],
-      bag: [0.5, 0.6, 0.06], bell: [BELL[0], BELL[1], BELL[2]], shelter: [8.6, 3.2, -4], bank: [2.6, 2.1, -10.6], near: [0.98, 0.98, 0.14], lap: [0, 0.62, 0.28],
+      bag: [0.5, 0.6, 0.06], bell: [BELL[0], BELL[1], BELL[2]], shelter: [8.6, 3.2, -4], bank: [2.6, 2.1, -10.6], near: [1.2, 0.98, 0.14], lap: [0, 0.62, 0.28],
     },
     pull: 0.35,
     update(t, dt, moving, stretch, s, still) {

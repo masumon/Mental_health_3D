@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, blob, board, mix, placeMaterial, seeded, smooth, tree, grass, type P3 } from '../kit';
+import { Kit, board, crown as leafy, mix, placeMaterial, seeded, smooth, tree, grass, type P3 } from '../kit';
 import { fields, sky } from './outside';
 import { radio } from './radio';
 import type { PlaceMaker } from './types';
@@ -23,10 +23,9 @@ export const campus: PlaceMaker = ({ high, u }) => {
   k.pipe([[0.02, 0.2, -R], [-0.05, 1.1, -R - 0.03], [0.1, 2.1, -R + 0.05], [0.02, 3.1, -R]], 0.17, (p) => mix('#7b6a57', '#5f5142', 0.5 + 0.5 * Math.sin(p.y * 26 + Math.atan2(p.x, p.z + R) * 5)), 24);
   for (let i = 0; i < 7; i++) { const a = i * 0.9 + 0.3, L = 1.7 + r() * 1.1, y = 2.5 + (i % 3) * 0.3; k.pipe([[0.04, y, -R], [Math.cos(a) * L * 0.5, y + 0.65, -R + Math.sin(a) * L * 0.5], [Math.cos(a) * L, y + 0.95 + r() * 0.3, -R + Math.sin(a) * L]], 0.05, '#6d5d4c', 8); }
   // The crown is wide and flat: feathery leaves with the red lying among them, down to the rim.
-  const lit = (a: string, b: string) => (_: THREE.Vector3, n: THREE.Vector3) => mix(a, b, 0.5 + 0.5 * n.y);
   const leaves: number[] = [], shades: number[] = [], up = new THREE.Vector3(), side = new THREE.Vector3(), out = new THREE.Vector3(), tint = new THREE.Color();
   const puff = (at: P3, s: number, hue: [string, string], red: number, n: number) => {
-    k.add(blob(s * 0.8, 1), lit(hue[0], hue[1]), { at, scale: [1, 0.42, 1] });
+    leafy(k, at, [s * 1.05, s * 0.5, s * 1.05], high ? 70 : 34, s * (high ? 0.3 : 0.44), r, hue[0], hue[1]);
     for (let i = 0; i < n; i++) {
       const y = 1 - (2 * (i + 0.5)) / n, a = i * 2.39996, q = Math.sqrt(1 - y * y);
       out.set(Math.cos(a) * q, y * 0.5, Math.sin(a) * q); side.set(-Math.sin(a), (r() - 0.5) * 0.8, Math.cos(a)).normalize(); up.copy(out).setY(out.y + (r() - 0.65) * 0.7).normalize();
@@ -41,7 +40,7 @@ export const campus: PlaceMaker = ({ high, u }) => {
   const crown = high ? 64 : 36;
   for (let i = 0; i < crown; i++) {
     const a = i * 2.39996, d = 0.35 + 3.3 * Math.sqrt((i + 0.5) / crown), y = 3.72 - 0.085 * d * d + r() * 0.34;
-    puff([Math.cos(a) * d, y, -R + Math.sin(a) * d], (high ? 0.46 : 0.58) + r() * 0.2, ['#3f6636', '#6d9145'], i % 3 === 0 ? 0.7 : 0.34, high ? 90 : 56);
+    puff([Math.cos(a) * d, y, -R + Math.sin(a) * d], (high ? 0.46 : 0.58) + r() * 0.2, ['#3f6636', '#6d9145'], i % 3 === 0 ? 0.85 : 0.6, high ? 80 : 52);
   }
   const foliage = new THREE.BufferGeometry();
   foliage.setAttribute('position', new THREE.Float32BufferAttribute(leaves, 3)); foliage.setAttribute('color', new THREE.Float32BufferAttribute(shades, 3)); foliage.computeVertexNormals();
@@ -119,7 +118,13 @@ export const campus: PlaceMaker = ({ high, u }) => {
 
   const far = new Kit(high);
   for (const [x, z, h] of [[-7.5, -5.5, 6], [6.8, -6.2, 5.2], [8.5, 2.6, 6.4], [-9, 3.5, 5.6], [-6.4, 9.5, 5.8], [7, 9.8, 5]] as const) tree(far, [x, 0, z], h, r, 3);
-  for (let i = 0; i < 26; i++) { const x = (i < 13 ? -1 : 1) * (2.2 + (i % 13) * 0.62) - 0.6; far.add(blob(0.36 + r() * 0.1, 2), (_, n) => mix('#4f6f3c', '#8ba152', 0.5 + 0.5 * n.y), { at: [x, 0.3, -9.4 + r() * 0.2], scale: [1, 0.9, 0.8] }); }
+  // A clipped hedge of rangan, dense and a little uneven, with a few red heads in it.
+  for (let i = 0; i < 26; i++) {
+    const x = (i < 13 ? -1 : 1) * (2.2 + (i % 13) * 0.62) - 0.6, z = -9.4 + r() * 0.08, h = 0.31 + r() * 0.03;
+    far.soft([0.66, 0.5, 0.42], 0.12, '#2c4224', { at: [x, 0.25, z] });
+    leafy(far, [x, h, z], [0.42, 0.33, 0.29], high ? 80 : 30, high ? 0.085 : 0.13, r, '#4f7a3a', '#a3b75a');
+    if (i % 3 === 0) for (let q = 0; q < 3; q++) far.ball(0.035, '#d6452f', { at: [x + (r() - 0.5) * 0.4, h + 0.2 + r() * 0.1, z + 0.18 + r() * 0.08] });
+  }
   const trees = new THREE.Mesh(far.merge(), placeMaterial(u, { roughness: 1, grain: 0.1, side: THREE.DoubleSide }));
   trees.frustumCulled = false;
   const dome = sky(u, { top: '#5f9cc2', low: '#d6e2dc', glow: '#ffe9c0', sun: new THREE.Vector3(-0.5, 0.8, 0.35), cloud: 1 });

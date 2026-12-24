@@ -1,6 +1,7 @@
 // Authoring source: Tanvir's room in a mess, and a fan whose regulator sticks at five and then at nought.
 // Script outline: research topic T34. People and lines are composed examples, and the app says so.
 import { back, brain, calm, high, inner, into, person, rising, start, through } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 // A ceiling fan is never framed together with a very low mood: from nought on, only the regulator, the desk or the face.
 const rakib = { voice: 'companion', who: 'near' };
@@ -17,7 +18,7 @@ const at = (view, stage, rest = {}) => { const { place, ...s } = stage; return s
 export default {
   schemaVersion: '1.1.0',
   id: 'bipolar',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'খুব উঁচু, খুব নিচু মন',
   subtitle: 'মনের রেগুলেটর যখন আটকে যায়',
   audience: 'যাঁর মন কখনো থামতে চায় না, কখনো উঠতে চায় না, আর যিনি তাঁর পাশে থাকেন',
@@ -33,7 +34,7 @@ export default {
         { text: 'রাত তিনটা। মেসের সবার চোখে ঘুম। তানভীর জেগে।', ev: [], cue: { ease: 4 } },
         { text: 'তিন রাত প্রায় ঘুম নেই। তবু ক্লান্ত লাগে না।', ev: ['nhs-bipolar'], cue: { view: 'desk', ease: 4 } },
         { text: 'আমি সব পারি!', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'notice', mate: 'tired' }, thoughts: ['আমি সব পারি'] } } },
-        { text: 'একসঙ্গে দশটা কাজ ধরা। একটাও শেষ হয় না।', ev: ['nhs-bipolar'], cue: { view: 'fan', ease: 4, stage: { poses: { hero: 'write', mate: 'tired' }, thoughts: ['গান লিখব', 'দোকান খুলব', 'এখনই!'] } } },
+        { text: 'একসঙ্গে দশটা কাজ ধরা। একটাও শেষ হয় না।', ev: ['nhs-bipolar'], cue: { view: 'back', ease: 4, stage: { poses: { hero: 'write', mate: 'tired' }, thoughts: ['গান লিখব', 'দোকান খুলব', 'এখনই!'] } } },
         { text: 'ভাবুন, মনেরও একটা রেগুলেটর আছে। সবার মন মাঝামাঝি ওঠে-নামে।', ev: ['mind-bipolar-friends'], cue: { view: 'dial', ease: 4, stage: { ...level, thoughts: [] } } },
         { text: 'তানভীরেরটা উঠে গেছে পাঁচে। আর নামছে না।', ev: ['nhs-bipolar'], cue: { view: 'dial', ease: 5, stage: { ...up } } },
       ],
@@ -44,7 +45,7 @@ export default {
       state: at('chest', { ...watched, ...up, poses: { hero: 'write', mate: 'tired' } }, { physiology: high }),
       segments: [
         { text: 'কথা দৌড়ায়, পা নাচে, বসে থাকা যায় না।', ev: ['nhs-bipolar'], cue: { ...into('person', person, { ...watched, ...up }), physiology: high, ease: 4 } },
-        { text: 'খাওয়ার কথা মনে থাকে না।', ev: ['rcpsych-bipolar'], cue: { ...back('from', { ...watched, ...up, poses: { hero: 'write', mate: 'tired' } }) } },
+        { text: 'ঘুমের কথা মনে থাকে না।', ev: ['rcpsych-bipolar'], cue: { ...back('from', { ...watched, ...up, poses: { hero: 'write', mate: 'tired' } }) } },
         { text: 'কেউ থামাতে গেলে অল্পেই রাগ।', ev: ['nhs-bipolar'], cue: { view: 'mate', stage: { poses: { hero: 'startle', mate: 'shrug' } } } },
         { text: 'গবেষণায় দেখা গেছে, অনুভূতির অংশটা তখন বেশি সাড়া দেয়।', ev: ['phillips-2014'], cue: { ...into('brain', { ...through, amygdala: 'solid' }, { ...watched, ...up }), highlight: ['amygdala'], labels: ['amygdala'], ease: 4 } },
         { text: 'সামলানোর অংশটা তাল রাখতে পারে না।', ev: ['phillips-2014'], cue: { ...into('brain', brain, { ...watched, ...up }), highlight: ['prefrontal'], labels: ['prefrontal'] } },
@@ -55,7 +56,7 @@ export default {
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
           { text: 'কয়েক রাত প্রায় না ঘুমিয়েও শক্তি কমে না', cue: { view: 'desk', stage: { ...watched, ...up } }, reply: 'এটা ফেলে রাখার নয়। ভালো লাগলেও ডাক্তারকে বলুন।', evidence: ['nhs-bipolar', 'rcpsych-bipolar'] },
-          { text: 'হঠাৎ অনেক খরচ, বড় বড় পরিকল্পনা', cue: { view: 'fan', stage: { ...watched, ...up } }, reply: 'কয়েক দিন ধরে নিজের স্বভাবের বাইরে গেলে কাছের কাউকে জিজ্ঞেস করুন: আমি কি বদলে গেছি?', evidence: ['nhs-bipolar', 'mind-bipolar-friends'] },
+          { text: 'হঠাৎ অনেক খরচ, বড় বড় পরিকল্পনা', cue: { view: 'chest', stage: { ...watched, ...up } }, reply: 'কয়েক দিন ধরে নিজের স্বভাবের বাইরে গেলে কাছের কাউকে জিজ্ঞেস করুন: আমি কি বদলে গেছি?', evidence: ['nhs-bipolar', 'mind-bipolar-friends'] },
           { text: 'অনেক দিন কিছুই ভালো লাগে না', cue: { view: 'face', stage: { ...watched, ...down, poses: { hero: 'absent', mate: 'tired' } } }, reply: 'কষ্টটা সত্যি। আগে কখনো খুব উঁচু সময় গেছে কি না, সেটাও ডাক্তারকে বলবেন।', evidence: ['nimh-bipolar'] },
           { text: 'আমার হয় না', cue: { view: 'wide', stage: { ...watched, ...level } }, reply: 'তাহলে রাকিবের চোখ দিয়ে দেখুন। সবার আগে টের পায় পাশের মানুষ।', evidence: ['rcpsych-bipolar'] },
         ],
@@ -66,10 +67,10 @@ export default {
       state: at('face', { ...alone, ...up, poses: { hero: 'phone' } }, { physiology: high }),
       segments: [
         { text: 'আমার কিছু হয়নি। জীবনে এত ভালো লাগেনি।', ev: [], ...inner, cue: { ease: 4, stage: { thoughts: ['আমি অন্য রকম'] } } },
-        { text: 'এখানেই ভুলটা হয়। নিজের কাছে ভালো লাগে, তাই কেউ সাহায্য চায় না।', ev: ['rcpsych-bipolar', 'nimh-bipolar'], cue: { view: 'fan', stage: { thoughts: [] } } },
+        { text: 'এখানেই ভুলটা হয়। নিজের কাছে ভালো লাগে, তাই কেউ সাহায্য চায় না।', ev: ['rcpsych-bipolar', 'nimh-bipolar'], cue: { view: 'wide', stage: { thoughts: [] } } },
         { text: 'রাত চারটায় ফোনে একটার পর একটা অর্ডার। টিউশনির জমানো টাকা শেষ।', ev: ['nhs-bipolar'], cue: { view: 'chest', stage: { glow: ['dial-5', 'lap'] } } },
         { text: 'কেউ কেউ তখন এমন কিছু শোনে বা বিশ্বাস করে, যা অন্যরা পায় না।', ev: ['nhs-bipolar'], cue: { view: 'back', stage: { ...up, stretch: 0.8, poses: { hero: 'startle' }, thoughts: ['সবাই আমাকে দেখছে'] } } },
-        { text: 'আনন্দটা কখন চলে গেছে। আছে শুধু ঝড়।', ev: [], cue: { view: 'fan', ease: 5, stage: { poses: { hero: 'storm' }, thoughts: ['থামছে না'] } } },
+        { text: 'আনন্দটা কখন চলে গেছে। আছে শুধু ঝড়।', ev: [], cue: { view: 'face', ease: 5, stage: { poses: { hero: 'storm' }, thoughts: ['থামছে না'] } } },
       ],
     },
     {
@@ -77,8 +78,8 @@ export default {
       state: at('dial', { ...alone, ...up, poses: { hero: 'absent' } }, { physiology: slow }),
       segments: [
         { text: 'তারপর একদিন পাখা থেমে যায়।', ev: [], cue: { view: 'dial', ease: 5, stage: { ...down } } },
-        { text: 'এখন উঠে বসতেই কষ্ট। ক্লাস, গোসল, ফোন: সব অনেক দূরে।', ev: ['nhs-bipolar'], cue: { view: 'desk', ease: 6 } },
-        { text: 'আমি কিছুই পারি না।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['কিছুই পারি না'] } } },
+        { text: 'এখন উঠে বসতেই কষ্ট। ক্লাস, গোসল, ফোন: সব অনেক দূরে।', ev: ['nhs-bipolar'], cue: moment('low-energy', { stage: { ...down } }) },
+        { text: 'আমি কিছুই পারি না।', ev: [], ...inner, cue: leave('face', { ...alone, ...down, poses: { hero: 'absent' }, thoughts: ['কিছুই পারি না'] }, { physiology: slow }) },
         { text: 'কী কী করেছি! মুখ দেখাব কীভাবে?', ev: [], ...inner, cue: { view: 'back', stage: { poses: { hero: 'blank' }, thoughts: ['কিছুই পারি না', 'কী লজ্জা'] } } },
         { text: 'এক একটা সময় কয়েক দিন বা কয়েক সপ্তাহ চলে। মাঝে স্বাভাবিক দিনও আসে।', ev: ['nhs-bipolar'], cue: { view: 'dial', ease: 5, physiology: calm, stage: { ...level, thoughts: [] } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', ease: 5, stage: { ...beside, ...down, mood: 0.35, poses: { hero: 'tired', near: 'offerRight' } } } },
@@ -102,8 +103,8 @@ export default {
         { text: 'ছেলেটার ওপর কিছু একটা ভর করেছে।', ev: [], voice: 'other', who: 'by', cue: { view: 'by' } },
         { text: 'মুড তো সবারই বদলায়। দুদিনে ঠিক হবে।', ev: [], voice: 'other', who: 'near', cue: { view: 'near' } },
         { text: 'সবার মন বদলায়, আবার নিজেই মাঝখানে ফেরে।', ev: ['mind-bipolar-friends'], cue: { view: 'dial', ease: 4, stage: { ...alone, ...level, poses: { hero: 'tired' } } } },
-        { text: 'এখানে দিনের পর দিন আটকে থাকে। ঘুম আর বিচারবুদ্ধিও বদলে যায়।', ev: ['nhs-bipolar', 'rcpsych-bipolar'], cue: { view: 'dial', ease: 4, stage: { ...up } } },
-        { text: 'দোয়া মনে জোর দিতে পারে। সঙ্গে ডাক্তারও লাগে।', ev: ['star-bipolar-2023'], cue: { view: 'three', stage: { ...home, away: [], mood: 0.15, poses: { hero: 'tired', near: 'offerRight', by: 'sit' } } } },
+        { text: 'এখানে দিনের পর দিন আটকে থাকে। ঘুম আর বিচারবুদ্ধিও বদলে যায়।', ev: ['nhs-bipolar', 'rcpsych-bipolar'], cue: moment('wide-awake', { stage: { ...alone, ...up } }) },
+        { text: 'দোয়া চলতে পারে। সঙ্গে ডাক্তারও লাগে।', ev: ['star-bipolar-2023'], cue: leave('three', { ...home, away: [], mood: 0.15, poses: { hero: 'tired', near: 'offerRight', by: 'sit' } }) },
         { text: 'ঠিক জায়গায় পৌঁছাতে অনেকের বছর ঘুরে যায়। আপনার যেন না যায়।', ev: ['nimh-pathways-2018'], cue: { view: 'pair', ease: 5 } },
       ],
     },
@@ -121,8 +122,8 @@ export default {
         options: [
           { text: 'নাটক বন্ধ কর!', fits: false, cue: { view: 'face', stage: { ...beside, ...up, poses: { hero: 'storm', near: 'shrug' } } }, reply: 'ঝড়ের মধ্যে কড়া কথা ঝড়টাই বাড়ায়।', evidence: ['star-bipolar-2023'] },
           { text: 'কাল সকালে আমি তোর সঙ্গে ডাক্তারের কাছে যাব।', fits: true, cue: { view: 'pair', stage: { ...beside, glow: ['dial-4'], poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'একা যেতে হবে না জানলে রাজি হওয়া সহজ।', evidence: ['rcpsych-bipolar', 'nhs-helping-others'] },
-          { text: 'এত শক্তি! চালিয়ে যা, এবার ফার্স্ট হবি।', fits: false, cue: { view: 'fan', stage: { ...beside, ...up, poses: { hero: 'write', near: 'offerRight' } } }, reply: 'বাইরে থেকে ভালো দেখায়। কিন্তু ঘুম ছাড়া এই গতি ক্ষতি করে।', evidence: ['rcpsych-bipolar', 'nhs-bipolar-living'] },
-          { text: 'আলোটা কমাই? তুই শুয়ে থাক, আমি পাশে আছি।', fits: true, cue: { view: 'pair', stage: { ...beside, glow: ['dial-3'], poses: { hero: 'tired', near: 'offerRight' } } }, reply: 'কম আলো, কম কথা, পাশে একজন। এটাই তখন বড় সাহায্য।', evidence: ['mind-bipolar-friends', 'star-bipolar-2023'] },
+          { text: 'এত শক্তি! চালিয়ে যা, এবার ফার্স্ট হবি।', fits: false, cue: { view: 'desk', stage: { ...beside, ...up, poses: { hero: 'write', near: 'offerRight' } } }, reply: 'বাইরে থেকে ভালো দেখায়। কিন্তু ঘুম ছাড়া এই গতি ক্ষতি করে।', evidence: ['rcpsych-bipolar', 'nhs-bipolar-living'] },
+          { text: 'আলোটা কমাই? তুই শুয়ে থাক, আমি পাশে আছি।', fits: true, cue: { view: 'pair', stage: { ...beside, glow: ['dial-3'], poses: { hero: 'tired', near: 'offerRight' } } }, reply: 'তর্ক নয়, পাশে একজন, ঘুম আর খাওয়ায় একটু সাহায্য।', evidence: ['mind-bipolar-friends', 'star-bipolar-2023'] },
         ],
       },
     },
@@ -133,8 +134,8 @@ export default {
         { text: 'শুধু মন খারাপের কথা নয়, উঁচু দিনগুলোর কথাও বলুন।', ev: ['nimh-bipolar'], ...doctor, cue: { view: 'doctor' } },
         { text: 'এক দিকের কথা জানলে চিকিৎসা ভুল পথে যেতে পারে।', ev: ['nimh-bipolar'], cue: { view: 'talk' } },
         { text: 'আমি ভাবতাম, ছেলেটা বদলে গেছে। বুঝিনি, ও কষ্টে আছে।', ev: [], voice: 'other', who: 'near', cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight', doctor: 'listen' } } } },
-        { text: 'ওষুধ আর কথা বলার চিকিৎসায় অনেকের মন মাঝামাঝি থাকে।', ev: ['nhs-bipolar-living', 'nhs-bipolar'], cue: { view: 'talk' } },
-        { text: 'ভালো লাগলেও নিজে থেকে ওষুধ বন্ধ করবেন না।', ev: ['nhs-bipolar'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'ওষুধ আর কথা বলার চিকিৎসা মন মাঝামাঝি রাখতে সাহায্য করতে পারে।', ev: ['nhs-bipolar-living', 'nhs-bipolar'], cue: moment('own-brake') },
+        { text: 'ভালো লাগলেও নিজে থেকে ওষুধ বন্ধ করবেন না।', ev: ['nhs-bipolar'], ...doctor, cue: leave('doctor') },
         { text: 'কয়েক দিন প্রায় ঘুম নেই, খাওয়া নেই, বেপরোয়া কাজ? আজই ডাক্তার।', ev: ['rcpsych-bipolar', 'nhs-bipolar'], cue: { view: 'face', ease: 4 } },
         { text: 'নিজের বা অন্যের বিপদ মনে হলে এখনই ৯৯৯।', ev: ['bd-999', 'nhs-bipolar'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
@@ -142,7 +143,7 @@ export default {
     },
     {
       id: 'bi-steady', title: 'যা মাঝখানে ধরে রাখে', beat: 'steps', lens: 'inside', setting: 'urban',
-      state: at('fan', { ...beside, glow: ['dial-3'], stretch: 0.5, mood: 0, poses: { hero: 'listen', near: 'toRight' } }),
+      state: at('dial', { ...beside, glow: ['dial-3'], stretch: 0.5, mood: 0, poses: { hero: 'listen', near: 'toRight' } }),
       segments: [
         { text: 'মাস দুই পরে। পাখা কখনো একটু জোরে, কখনো ধীরে।', ev: [] },
         { text: 'ভালো সময়েই ওরা ঠিক করে রাখে: কোন লক্ষণে কে কী করবে।', ev: ['mind-bipolar-friends'], cue: { view: 'pair', ease: 4, stage: { stretch: 0, poses: { hero: 'toLeft', near: 'toRight' } } } },
@@ -170,7 +171,7 @@ export default {
         { text: 'আবার পরীক্ষার রাত। বই খোলা, পাখা তিনে।', ev: [] },
         { text: 'চল, বাতি নেভাই। কাল একসঙ্গে বেরোব।', ev: [], voice: 'companion', who: 'mate', cue: { view: 'mate', ease: 4, stage: { poses: { hero: 'read', mate: 'notice' } } } },
         { text: 'মন উঠবে, নামবে। শব্দটা এখন আমি চিনি।', ev: [], ...inner, cue: { view: 'face', ease: 5, stage: { poses: { hero: 'ground', mate: 'notice' } } } },
-        { text: 'অসুখটা পুরো মুছে যায় না। তবু সামলে পড়া যায়, কাজ করা যায়।', ev: ['nhs-bipolar-living'], cue: { view: 'fan', ease: 6 } },
+        { text: 'অসুখটা পুরো মুছে যায় না। তবু সামলে পড়া যায়, কাজ করা যায়।', ev: ['nhs-bipolar-living'], cue: { view: 'desk', ease: 6 } },
         { text: 'আপনি একা নন। সাহায্য আছে।', ev: ['nhs-bipolar'], cue: { view: 'wide', ease: 6 } },
       ],
     },
@@ -198,5 +199,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তানভীরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তানভীরের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'সিলিং ফ্যানের ছবি সব সরানো হয়েছে। শক্তি কমা, না ঘুমানো আর মনের ব্রেক ভেতর থেকে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

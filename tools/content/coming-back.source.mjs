@@ -1,6 +1,7 @@
 // Authoring source: Shafiq at a bus stand, and the gate across the road. The pictures carry the story and the voice explains.
 // What he took is never named, shown or hinted at. Script outline: research topic T19. People and lines are composed examples, and the app says so.
-import { back, brain, calm, chest, high, inner, into, outside, rising, start } from './shared.mjs';
+import { calm, high, inner, outside, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const mother = { voice: 'companion', who: 'near' };
 const doctor = { voice: 'other', who: 'doctor' };
@@ -12,7 +13,7 @@ const clear = { mood: 0, stretch: 0, pale: 0, stare: 0, thoughts: [] };
 export default {
   schemaVersion: '1.1.0',
   id: 'coming-back',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'মাদক থেকে ফেরা',
   subtitle: 'শফিক আর তাঁর মা',
   audience: 'যিনি ছাড়তে চান কিন্তু পারছেন না, আর তাঁর মা, বাবা, ভাইবোন, বন্ধু',
@@ -27,8 +28,8 @@ export default {
       state: start('chhauni', 'crowd', { poses: { hero: 'sit', near: 'toRight' } }),
       segments: [
         { text: 'বাসস্ট্যান্ডের ছাউনি। শফিকের বয়স আটাশ।', ev: [], cue: { ease: 5 } },
-        { text: 'একসময় চারপাশে সবাই ছিল। বন্ধু, বোন, দোকানের মালিক।', ev: [], cue: { stage: { poses: { hero: 'toRight', near: 'toRight' } } } },
-        { text: 'তারপর নেশা এল। প্রথমে গেল বন্ধু।', ev: [], cue: { stage: { mood: 0.4, away: ['friend'], poses: { hero: 'tired', near: 'toRight' } } } },
+        { text: 'একসময় চারপাশে সবাই ছিল। বন্ধু, বোন, দোকানের মালিক।', ev: [], cue: { view: 'wide', ease: 5, stage: { poses: { hero: 'toRight', near: 'toRight' } } } },
+        { text: 'তারপর নেশা এল। প্রথমে গেল বন্ধু।', ev: [], cue: { view: 'crowd', stage: { mood: 0.4, away: ['friend'], poses: { hero: 'tired', near: 'toRight' } } } },
         { text: 'তারপর কাজ। তারপর বোনের বিশ্বাস।', ev: ['nida-misuse'], cue: { stage: { mood: 0.7, away: everyone } } },
         { text: 'সবাই ছায়া। শুধু মায়ের শাড়ির রংটা আছে।', ev: [], cue: { view: 'pair', ease: 5, stage: { ...grey, glow: ['near'], poses: { hero: 'tired', near: 'toRight' } } } },
       ],
@@ -39,7 +40,7 @@ export default {
       state: start('chhauni', 'pull', { ...grey, away: everyone, glow: ['pull'], poses: { hero: 'storm', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'অন্ধকারে একটা ঠান্ডা আলো ডাকে। দিনরাত।', ev: ['nida-brain'], cue: { ease: 5 } },
-        { text: 'আমি ছাড়তে চাই। পারি না।', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'blank', near: 'toRight' }, thoughts: ['ছাড়তে চাই', 'পারি না'] } } },
+        { text: 'আমি ছাড়তে চাই। পারি না।', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'low', near: 'toRight' }, thoughts: ['ছাড়তে চাই', 'পারি না'] } } },
         { text: 'কেউ শুরু করে কৌতূহলে, কেউ বন্ধুর চাপে, কেউ কষ্ট ভুলতে।', ev: ['nida-misuse'], cue: { view: 'hero', stage: { thoughts: [] } } },
         { text: 'শুরুটা নিজের ইচ্ছায় হতে পারে। আটকে পড়াটা ইচ্ছায় নয়।', ev: ['nida-misuse'], cue: { view: 'pull' } },
         { text: 'আরেক পাশে আরেকটা আলো, উষ্ণ। মা হাত ধরে আছেন।', ev: [], cue: { view: 'hands', ease: 5, stage: { glow: ['pull', 'hold'], poses: { hero: 'tired', near: 'sit' } } } },
@@ -51,10 +52,12 @@ export default {
       id: 'cb-body', title: 'শরীর যখন চায়', beat: 'body', lens: 'inside', setting: 'urban',
       state: start('chhauni', 'hero', { ...grey, away: everyone, glow: ['pull'], poses: { hero: 'cramp', near: 'toRight' } }, { physiology: high }),
       segments: [
-        { text: 'না পেলে হাত কাঁপে। ঘাম হয়।', ev: ['nhs-alcohol-2026'], cue: { view: 'hands', stage: { poses: { hero: 'strange', near: 'toRight' } } } },
-        { text: 'হৃৎপিণ্ড দ্রুত চলে।', ev: ['nhs-alcohol-2026', 'openstax-ans'], cue: { ...into('heart', chest, grey), highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
-        { text: 'রাতে ঘুম নেই। অস্থির লাগে, মন ভেঙে আসে।', ev: ['nida-treatment'], cue: { ...back('face', { ...grey, poses: { hero: 'awake', near: 'toRight' } }), labels: [] } },
-        { text: 'কিছু নেশা হঠাৎ একা ছাড়লে খিঁচুনি হতে পারে। প্রাণের ঝুঁকিও আছে।', ev: ['nhs-alcohol-2026', 'nhs-diazepam'], cue: { view: 'hero', stage: { poses: { hero: 'storm', near: 'offerRight' } } } },
+        { text: 'না পেলে হাত কাঁপে।', ev: ['nhs-alcohol-2026'], cue: { view: 'hands', stage: { poses: { hero: 'strange', near: 'toRight' } } } },
+        { id: 'cb-body-1b', text: 'ঘাম হয়।', ev: ['nhs-alcohol-2026'], cue: { view: 'face', ease: 4, stage: { poses: { hero: 'tense', near: 'toRight' } } } },
+        { text: 'হৃৎপিণ্ড দ্রুত চলে।', ev: ['nhs-alcohol-2026', ...sourcesOf('heart-race')], cue: moment('heart-race') },
+        { text: 'রাতে ঘুম নেই।', ev: ['nida-treatment', ...sourcesOf('wide-awake')], cue: moment('wide-awake') },
+        { id: 'cb-body-3b', text: 'অস্থির লাগে, মন ভেঙে আসে।', ev: ['nida-treatment'], cue: leave('face', { ...grey, poses: { hero: 'low', near: 'toRight' } }, { body: 'alert' }) },
+        { text: 'কিছু নেশা হঠাৎ একা ছাড়লে খিঁচুনি হতে পারে। এটা খুব বিপজ্জনক।', ev: ['nhs-alcohol-2026', 'nhs-diazepam'], cue: { view: 'hero', stage: { poses: { hero: 'storm', near: 'offerRight' } } } },
         { text: 'তাই একা নয়। ছাড়ার শুরুটা হোক ডাক্তারের সঙ্গে।', ev: ['nhs-alcohol-2026', 'nhs-drug-help'], cue: { view: 'pair', physiology: rising, stage: { mood: 0.5, stretch: 0.2, glow: ['hold'], poses: { hero: 'tired', near: 'offerRight' } } } },
       ],
       interaction: {
@@ -63,7 +66,7 @@ export default {
         options: [
           { text: 'ছাড়তে চাই, বারবার আটকে যাই', cue: { view: 'pull', stage: { ...grey, glow: ['pull', 'hold'], poses: { hero: 'blank' } } }, reply: 'এটাই আসক্তির চেনা চেহারা। এর চিকিৎসা আছে।', evidence: ['nida-misuse', 'nida-treatment'] },
           { text: 'ঘুম, খাওয়া, মেজাজ সব এলোমেলো', cue: { view: 'face', stage: { ...grey, poses: { hero: 'awake' } } }, reply: 'শরীর আর মন দুটোই ধকলে আছে। ডাক্তারকে খুলে বলুন।', evidence: ['nida-treatment', 'nhs-drug-help'] },
-          { text: 'টাকা বা জিনিস মেলে না, কথাও লুকায়', cue: { view: 'near', stage: { mood: 0.5, glow: [], poses: { hero: 'tired', near: 'toRight' } } }, reply: 'শুধু এটুকু দেখে নিশ্চিত হওয়া যায় না। শান্ত সময়ে জিজ্ঞেস করুন।', evidence: ['nhs-drug-families'] },
+          { text: 'টাকা বা জিনিস মেলে না, কথাও লুকায়', cue: { view: 'near', stage: { mood: 0.5, glow: [], poses: { hero: 'tired', near: 'toRight' } } }, reply: 'শুধু এটুকু দেখে নিশ্চিত হওয়া যায় না। শান্ত সময়ে জিজ্ঞেস করুন।', evidence: ['nhs-drug-families', 'frank-child'] },
           { text: 'আমার এমন হয় না', cue: { view: 'road', stage: { ...clear, away: [], glow: [], poses: { hero: 'sit', near: 'toRight' } } }, reply: 'তাহলে পাশের কারও জন্য দেখুন। আপনার কথাটা কাজে লাগতে পারে।', evidence: ['nhs-drug-families'] },
         ],
       },
@@ -72,21 +75,21 @@ export default {
       id: 'cb-brain', title: 'পাকা হয়ে যাওয়া পথ', beat: 'clear-thinking', lens: 'inside', setting: 'urban',
       state: start('chhauni', 'pull', { ...grey, away: everyone, glow: ['pull'], poses: { hero: 'storm', near: 'toRight' } }, { physiology: rising }),
       segments: [
-        { text: 'মাথার গভীরে আনন্দ আর অভ্যাসের একটা পথ আছে।', ev: ['nida-brain'], cue: { ...into('brain', { ...brain, thalamus: 'solid' }, grey), cut: 1, highlight: [], labels: [] } },
-        { text: 'নেশা পথটা এত চওড়া করে, অন্য কিছুতে আর আনন্দ লাগে না।', ev: ['nida-brain'], cue: {} },
-        { text: 'না পেলে অস্থিরতার জায়গাটা জেগে ওঠে।', ev: ['nida-brain'], cue: { highlight: ['amygdala'], labels: ['amygdala'] } },
-        { text: 'আর সামনের অংশ, যে বলে "থামো", তার জোর কমে যায়।', ev: ['nida-brain', 'nida-misuse'], cue: { highlight: ['prefrontal'], labels: ['prefrontal'] } },
-        { text: 'তাই শুধু ইচ্ছার জোরে হয় না। এটা চরিত্রের দোষ নয়।', ev: ['nida-misuse'], cue: { ...back('hero', { mood: 0.55, stretch: 0.2, glow: ['eased', 'hold'], poses: { hero: 'ground', near: 'toRight' } }), labels: [] } },
-        { text: 'চিকিৎসা আর সময়ে নতুন অভ্যাস তৈরি হয়। ডাকটা ফিকে হতে থাকে।', ev: ['nida-treatment'], cue: { view: 'pull', ease: 6, physiology: calm, stage: { mood: 0.3 } } },
+        { text: 'মাথার গভীরে আনন্দ আর অভ্যাসের একটা পথ আছে।', ev: ['nida-brain'], cue: moment('pull', { ease: 6 }) },
+        { text: 'নেশা পথটা এত চওড়া করে, অন্য কিছুতে আর আনন্দ লাগে না।', ev: ['nida-brain', ...sourcesOf('little-pull')], cue: moment('little-pull') },
+        { text: 'না পেলে অস্থিরতার জায়গাটা জেগে ওঠে।', ev: ['nida-brain'], cue: moment('alarm-brain') },
+        { text: 'আর সামনের অংশ, যে বলে "থামো", তার জোর কমে যায়।', ev: ['nida-brain', 'nida-misuse'], cue: moment('thinking-dims', { highlight: ['prefrontal'], labels: ['prefrontal'] }) },
+        { text: 'তাই শুধু ইচ্ছার জোরে হয় না। এটা চরিত্রের দোষ নয়।', ev: ['nida-misuse'], cue: leave('hero', { mood: 0.55, stretch: 0.2, glow: ['eased', 'hold'], poses: { hero: 'ground', near: 'toRight' } }, { body: 'easing' }) },
+        { text: 'চিকিৎসা আর সময়ে নতুন অভ্যাস তৈরি হতে পারে। মস্তিষ্কও কিছুটা সামলে উঠতে পারে।', ev: ['nida-treatment'], cue: { view: 'pull', ease: 6, physiology: calm, stage: { mood: 0.3 } } },
       ],
       note: 'পথ আর আলো উপমা। কার কতটা বদলায়, তা এক রকম নয়।',
     },
     {
       id: 'cb-mother', title: 'মা যা বলতে পারেন', beat: 'companion', lens: 'outside', setting: 'urban',
-      state: start('chhauni', 'crowd', { mood: 0.5, stare: 0.7, poses: { hero: 'tired', near: 'toRight' } }, { physiology: rising }),
+      state: start('chhauni', 'crowd', { mood: 0.5, stare: 0.7, poses: { hero: 'ashamed', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'লোকে বলে, নেশাখোর। শফিক মাথা তোলে না।', ev: [], cue: { ease: 5 } },
-        { text: 'লজ্জায় সে আরও লুকায়। সাহায্য চাইতে দেরি হয়।', ev: ['nida-misuse'], cue: { view: 'face', stage: { poses: { hero: 'press', near: 'toRight' }, thoughts: ['আমি শেষ'] } } },
+        { text: 'লজ্জায় সে আরও লুকায়। সাহায্য চাইতে দেরি হয়।', ev: ['nida-misuse', 'nida-stigma'], cue: { view: 'face', stage: { poses: { hero: 'ashamed', near: 'toRight' }, thoughts: ['আমি শেষ'] } } },
         { text: 'মা দেখেন, ছেলে শুকিয়ে গেছে। চোখে চোখ রাখে না।', ev: [], cue: { view: 'near', stage: { stare: 0, thoughts: [], away: everyone } } },
         { text: 'মায়েরও ঘুম নেই। তাঁরও কারও সঙ্গে কথা বলা দরকার।', ev: ['nhs-drug-families'], cue: { view: 'pair', stage: { poses: { hero: 'tired', near: 'sit' } } } },
       ],
@@ -105,10 +108,10 @@ export default {
       segments: [
         { text: 'কেউ বলে, ইচ্ছা থাকলেই ছাড়া যায়।', ev: [], cue: { view: 'crowd' } },
         { text: 'কেউ বলে, বেঁধে পেটালে ঠিক হবে।', ev: [], cue: { view: 'wide', stage: { stare: 0.7 } } },
-        { text: 'না। মারধর চিকিৎসা নয়, অপরাধ হতে পারে।', ev: ['who-compulsory-2020'], cue: { view: 'pair', stage: { stare: 0, away: everyone, poses: { hero: 'tired', near: 'offerRight' } } } },
+        { text: 'না। মারধর চিকিৎসা নয়, অপরাধ হতে পারে।', ev: ['who-compulsory-2020', 'bd-penal-hurt', 'dailystar-rehab-2020'], cue: { view: 'pair', stage: { stare: 0, away: everyone, poses: { hero: 'tired', near: 'offerRight' } } } },
         { text: 'জোর করে আটকে রাখলে উপকার হয়, এমন প্রমাণ মেলেনি।', ev: ['who-compulsory-2020'], cue: { view: 'hero' } },
         { text: 'কেন্দ্র বাছার আগে দেখুন, লাইসেন্স আছে? মনোরোগ চিকিৎসক আছেন?', ev: ['dailystar-rehab-2020'], cue: { view: 'gate', stage: { mood: 0.1, glow: ['gate'] } } },
-        { text: 'পরিবারকে দেখা করতে না দিলে, গায়ে হাত তুললে, সেখানে রাখবেন না।', ev: ['dailystar-rehab-2020', 'who-compulsory-2020'], cue: { view: 'near', stage: { glow: [] } } },
+        { text: 'পরিবারকে দেখা করতে না দিলে, গায়ে হাত তুললে, বেঁধে রাখলে, সেখানে রাখবেন না।', ev: ['dailystar-rehab-2020', 'who-compulsory-2020'], cue: { view: 'near', stage: { glow: [] } } },
         { text: 'দোয়া, তওবা মনকে জোর দেয়। সঙ্গে চিকিৎসাও চলুক।', ev: [], cue: { view: 'pair', physiology: calm, stage: { mood: 0, poses: { hero: 'belly', near: 'toRight' } } } },
       ],
     },
@@ -130,21 +133,21 @@ export default {
           { mark: 'doctor', name: 'ডাক্তারের সঙ্গে শুরু', reply: 'কীভাবে নিরাপদে ছাড়বেন, তিনি ঠিক করবেন। দরকারে ভর্তি।', evidence: ['nhs-drug-help', 'nhs-alcohol-2026'] },
           { mark: 'talk', name: 'কাউন্সেলিং', reply: 'টান উঠলে কী করব, কথা বলে শেখা যায়।', evidence: ['nhs-drug-help', 'nida-treatment'] },
           { mark: 'family', name: 'ঘরের মানুষ', reply: 'এক বাটি ভাত, একটু পাশে বসা। পরিবার সত্যিই ভূমিকা রাখে।', evidence: ['nhs-drug-families', 'maehira-2013'] },
-          { mark: 'work', name: 'কাজ আর রুটিন', reply: 'দিনের কাজ, খেলা, ঘুমের সময়। ফাঁকা সময়টা ভরে ওঠে।', evidence: ['nida-treatment'] },
-          { mark: 'again', name: 'লম্বা সময়ের দেখা', reply: 'শুধু কয়েক দিন আটকে থাকা যথেষ্ট নয়। মাসের পর মাস যোগাযোগ রাখুন।', evidence: ['nida-treatment'] },
+          { mark: 'work', name: 'কাজ আর রুটিন', reply: 'দিনের কাজ, খেলা, ঘুমের সময়। ফাঁকা সময়টা ভরে ওঠে।', evidence: ['nida-treatment', 'nida-principles-2018'] },
+          { mark: 'again', name: 'লম্বা সময়ের দেখা', reply: 'শুধু কয়েক দিন আটকে থাকা যথেষ্ট নয়। মাসের পর মাস যোগাযোগ রাখুন।', evidence: ['nida-treatment', 'nida-principles-2018'] },
         ],
       },
     },
     {
       id: 'cb-again', title: 'আবার শুরু হলে', beat: 'aftermath', lens: 'outside', setting: 'urban',
-      state: start('chhauni', 'pair', { mood: 0.5, away: everyone, glow: ['pull', 'hold'], poses: { hero: 'blank', near: 'toRight' } }, { physiology: rising }),
+      state: start('chhauni', 'pair', { mood: 0.5, away: everyone, glow: ['pull', 'hold'], poses: { hero: 'low', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'অনেকেরই আবার শুরু হয়ে যায়। সব শেষ নয়।', ev: ['nida-treatment', 'maehira-2013'], cue: { ease: 5 } },
         { text: 'এটা ইশারা, চিকিৎসাটা একটু বদলাতে হবে।', ev: ['nida-treatment'], cue: { view: 'near', stage: { glow: ['hold'], poses: { hero: 'tired', near: 'offerRight' } } } },
         { text: 'একটা কথা পরিবারও জানুন। কিছুদিন ছাড়ার পর শরীর আর আগের মতো সয় না।', ev: ['nida-treatment'], cue: { view: 'hero' } },
         { text: 'তখন আবার নিলে মৃত্যুও হতে পারে।', ev: ['nida-treatment'], cue: { view: 'pair', ease: 5 } },
         { text: 'ডাকলে সাড়া নেই, শ্বাস ধীর বা বন্ধ, খিঁচুনি, ঠোঁট নীল। এখনই ৯৯৯।', ev: ['bd-999', 'frank-emergency'], cue: { overlay: 'emergency' } },
-        { text: 'শ্বাস চললে এক পাশে কাত করে শোয়ান। একা রেখে যাবেন না।', ev: ['frank-emergency'], cue: { view: 'near', overlay: 'emergency' } },
+        { text: 'শ্বাস চললে কাত করে শোয়ান। শ্বাস বন্ধ হলে বুকে চাপ দেওয়া শুরু করুন। একা রাখবেন না।', ev: ['frank-emergency'], cue: { view: 'near', overlay: 'emergency' } },
         { text: 'কী হয়েছে, ডাক্তারকে সত্যিটা বলুন। বকাঝকা পরে।', ev: ['frank-emergency'], cue: { view: 'pair' } },
       ],
     },
@@ -155,7 +158,7 @@ export default {
         { text: 'এখানে বিচার হয় না। কী নেন, কতদিন, খুলে বলুন।', ev: ['nhs-drug-help'], ...doctor, cue: { view: 'talk' } },
         { text: 'চিকিৎসা আছে। কারও কাউন্সেলিং, কারও ওষুধও লাগে, আমার দেখাশোনায়।', ev: ['nida-treatment', 'nhs-drug-help'], ...doctor, cue: { view: 'doctor' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-drug-help'], cue: { view: 'door', stage: { glow: ['door'] } } },
-        { text: 'যত আগে, তত ভালো। শরীর, কাজ, সম্পর্ক বাঁচানোর সুযোগ থাকে।', ev: ['nida-misuse'], cue: { view: 'pair', stage: { glow: [] } } },
+        { text: 'যত আগে, তত ভালো। শরীর, কাজ, সম্পর্ক বাঁচানোর সুযোগ থাকে।', ev: ['nida-misuse', 'nida-principles-2018'], cue: { view: 'pair', stage: { glow: [] } } },
         { id: 'cb-help-4b', text: 'কিশোর বয়সে মস্তিষ্ক তখনও গড়ছে। তখন শুরু হলে আসক্তির ঝুঁকি বেশি।', ev: ['nida-teen-brain'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
       ],
@@ -196,5 +199,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শফিকের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: cb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'শফিকের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: cb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'ছবি পালিশ: টান, ঘুমহীন রাত আর ভয়ের জায়গা শরীরের ভেতরে, লজ্জা মুখে। তথ্যে নতুন কিছু নেই।' }],
 };

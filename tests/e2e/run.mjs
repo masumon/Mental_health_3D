@@ -13,10 +13,13 @@ const browser = await launch();
 const out = join(root, 'test-results');
 await mkdir(out, { recursive: true });
 const LITE = { quality: 'lite' };
+// E2E_SCALE=0.3 draws every page at 0.3 of its size, for a machine with no graphics card. Places on the screen, the checks and the waits stay the same;
+// only the number of dots drawn changes. The result line says so. Leave it off where a suite looks at the picture itself (`reduced`), and where there is a card.
+const SCALE = Number(process.env.E2E_SCALE || 1);
 const STORIES = readdirSync(join(root, 'src/content/lessons')).map((f) => f.replace('.json', ''));
 
 async function open(hash, { settings = LITE, device = PHONE, context = {}, init, routes } = {}) {
-  const ctx = await browser.newContext({ ...device, deviceScaleFactor: 1, ...context });
+  const ctx = await browser.newContext({ ...device, deviceScaleFactor: SCALE, ...context });
   ctx.setDefaultTimeout(20000);
   const page = await ctx.newPage();
   page.errors = [];
@@ -37,7 +40,8 @@ const btn = (p, name) => p.getByRole('button', { name, exact: typeof name === 's
 const engine = (p, fn, arg) => p.evaluate(`(${fn})(window.__engine, ${JSON.stringify(arg)})`);
 const until = async (p, fn, arg) => {
   // Polled from here, because the page's own policy forbids evaluating code inside it.
-  for (const end = Date.now() + 20000; !(await engine(p, fn, arg));) { assert.ok(Date.now() < end, `waited for ${fn}`); await p.waitForTimeout(100); }
+  // A camera move is at least 24 drawn pictures, because one picture never counts for more than 0.1 s. Drawn without a graphics card that is over 20 s.
+  for (const end = Date.now() + 90000; !(await engine(p, fn, arg));) { assert.ok(Date.now() < end, `waited for ${fn}`); await p.waitForTimeout(100); }
 };
 const step = (p, n) => p.locator('.steps button').nth(n - 1).click();
 const clean = (p, allow = []) => assert.deepEqual(p.errors.filter((e) => !allow.some((a) => e.includes(a))), []);
@@ -211,7 +215,11 @@ const suites = {
     assert.equal((await at(p)).scene, 'in-companion');
     // Slow breathing: starts and stops at a tap.
     await p.goto(`${site.url}#/calm`);
-    for (let i = 0; i < 8 && !(await btn(p, 'ছন্দ চালান').count()); i++) await btn(p, 'পরেরটা').click();
+    for (let i = 0; i < 8 && !(await btn(p, 'ছন্দ চালান').count()); i++) {
+      await btn(p, 'পরেরটা').click();
+      // Two presses within 0.4 s count as one, for hands that shake.
+      await p.waitForTimeout(450);
+    }
     await btn(p, 'ছন্দ চালান').click();
     await p.locator('.guide', { hasText: 'হালকা করে নিন' }).waitFor();
     await p.locator('.guide', { hasText: 'ধীরে ছাড়ুন' }).waitFor({ timeout: 9000 });
@@ -335,6 +343,23 @@ const suites = {
     clean(p, ['3D scene failed', 'Failed to load resource']);
     await p.context().close();
 
+    // A slow line, and a jump to a chapter whose place has not come yet: when it comes, the camera must look where that place wants it.
+    let hold = true; const held = [];
+    const s = await lesson({ id: 'low-mood', context: { serviceWorkers: 'block' }, routes: (page) => page.route(/people\/(?!jamila|moyna|dadi)[^/]*\.glb/, (r) => (hold ? void held.push(r) : r.continue())) });
+    await ready(s);
+    await btn(s, 'থামান').click();
+    await step(s, 7);
+    const spot = () => engine(s, (e) => { const { x, y, z } = e.camera.position; return [x, y, z].map((v) => Math.round(v * 100) / 100); });
+    assert.equal(await engine(s, (e) => e.stage.has(e.state.stage.place)), false, 'the place is still on its way');
+    hold = false;
+    await Promise.all(held.map((r) => r.continue()));
+    await until(s, (e) => e.stage.has(e.state.stage.place) && e.placeId === e.state.stage.place && !e.cameraState().moving);
+    const came = await spot();
+    await engine(s, (e) => { e.placeId = ''; e.applyState(e.state, true); });
+    assert.deepEqual(came, await spot(), 'the camera was set for the place when it came');
+    clean(s);
+    await s.context().close();
+
     const noGl = () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; };
     const q = await lesson({ init: noGl });
     await q.getByText('এই যন্ত্রে 3D চলছে না').waitFor();
@@ -436,7 +461,7 @@ for (const [name, fn] of queue) {
   const t = Date.now();
   try {
     await fn();
-    console.log(`PASS ${name} ${((Date.now() - t) / 1000).toFixed(1)}s`);
+    console.log(`PASS ${name} ${((Date.now() - t) / 1000).toFixed(1)}s${SCALE === 1 ? '' : ` (drawn at ${SCALE})`}`);
   } catch (e) {
     failed++;
     console.log(`FAIL ${name}: ${e.message.slice(0, 1800)}\n${(e.stack.match(/[\w-]+\.mjs:\d+/g) ?? []).slice(0, 3).join(' ')}`);

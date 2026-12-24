@@ -37,7 +37,8 @@ const picture = moment('belly-knot', 'child'); // the same picture, as state for
 | What each organ does | `heart-race` `breath-fast` `belly-knot` `muscles-tight` `shaking` `throat-tight` `head-tight` |
 | What it feels like | `light-head` `hands-tingle` `thinking-dims` `body-watched` `fear-loop` `far-away` `on-guard` |
 | Anger, low days, wanting | `anger-rises` `low-energy` `little-pull` `pull` `fond` |
-| Memory, night, dreams | `memory-rings` `asleep` `dreaming` `wide-awake` |
+| Memory, night, dreams | `memory-rings` `asleep` `dreaming` `night-pool` `wide-awake` |
+| Pain | `pain-comes` `pain-loud` `pain-eases` |
 | How it settles again | `slow-breath` `vagus-heart` `second-look` `own-brake` `gut-wakes` `leaning-close` `settled` |
 | The still body | `at-rest` |
 
@@ -45,7 +46,7 @@ For attraction and craving use `fond`, `pull`, `cortisol` and `second-look`. Dop
 
 ## A feeling, a road, a doctor
 
-`src/content/inside.json` holds 31 feelings (`sign`), 23 roads through the body (`journey`: worry, being judged, low mood, craving, attraction, a memory, a dream, settling, the stages of life, the way back) and 20 physical causes. Every step names a moment above and its sources. The app shows them at `#/inside` (all feelings by place) and `#/body/<id>` (one, step by step). A story uses the same steps:
+`src/content/inside.json` holds 46 feelings (`sign`), 23 roads through the body (`journey`: worry, being judged, low mood, craving, attraction, a memory, a dream, settling, the stages of life, the way back) and 20 physical causes. Every step names a moment above and its sources. The app shows them at `#/inside` (all feelings by place) and `#/body/<id>` (one, step by step). A story uses the same steps:
 
 ```js
 import { sign, journey, doctorOf } from './body.mjs';
@@ -83,30 +84,33 @@ What is known, what is disputed and what to build next: [the body guide](body-gu
 | `src/ui/InsidePage.tsx`, `InsideList.tsx`, `frames.ts` | the two pages that show them |
 | `src/content/scenes.json` | camera views and the paths of nerves and hormones |
 | `src/content/anatomy.json` | every part: name, colour, surface, movement, source |
-| `src/engine/forms.ts` | lungs, bowel, striatum and arm bones, drawn in code inside the real skeleton |
-| `src/engine/material.ts` | tissue and movement: 9 is the filling lung, 10 the squeezing bowel, surface 5 is spongy lung |
+| `src/engine/shape.ts` | other bodies out of one: `wear()`, `warp()` |
+| `src/engine/forms.ts` | the thyroid, and the many-times-enlarged views: inside a blood vessel, a cut slice of skin, two nerve cells and the gap |
+| `tools/assets/reference.mjs` | the organs BodyParts3D lacks (lungs, womb and ovaries), set into its chest and pelvis; the pupils; the neck arteries joined |
+| `src/engine/material.ts` | tissue and movement: 9 is the filling lung, 10 the squeezing bowel, 11 flowing blood, 12 messengers crossing the gap, 13 a swelling drop of sweat, 14 a hair that stands up, 15 a filling bladder; surface 5 is spongy lung; `wet` in `anatomy.json` is how moist a part shines |
 
 A new moment: copy the nearest one in `body-scenes.json`, change it, write in `simple` what the picture simplifies, give sources that are in `evidence.json`. The tests check the rest.
 
-## Putting real organs in the place of the drawn ones
+## Real organs and drawn ones
 
-The engine uses a mesh from the model file whenever it finds a node with the part's id, and only draws the form when it does not. So a better model needs no change of code.
+The engine uses a mesh from the model file whenever it finds a node with the part's id, and draws the form only when it does not. Real since 2026-12-24: lungs with five lobes, bowel, striatum, arm and hand bones, eyes, nose, voice box, bladder, womb and ovaries, pelvis, the core of the adrenal. Drawn in code: the thyroid (no free mesh with a licence we can use) and the enlarged views, which exist nowhere at that size.
 
-BodyParts3D holds real shapes for three of the four. Add these nodes to `tools/assets/groups.json` and build the models as `docs/assets-and-licences.md` says:
+- **Enlarged parts** (group `small`: blood, skin, nerve gap) sit inside the chest at a size no body has, so they are off every page but the two inside pages: `useEnlarged()` in `useInside.ts`. A page of your own that shows such a moment must call it too.
+- **Building the models:** `node tools/assets/build-assets.mjs <atlas folder> <HuBMAP folder> body`. The lungs are eased into the ribs by a smoothed wall made from the rib cage itself, so they never cut through it.
+- Each model file stays under 1 MB; a test holds that. `body.glb` has 5 KB left: give a new organ a `ratio` before you add it.
 
-| Node | Ids in the atlas |
-|---|---|
-| `striatum` | caudate FJ1754 FJ1802, putamen FJ1776 FJ1823 (no accumbens in the atlas) |
-| `bowel` | colon FJ2566 FJ2572 FJ2567, rectum FJ2571, duodenum FJ2573, small bowel FJ2574 to FJ2628 (FJ2599 is missing) |
-| `arm-bones` | humerus FJ3262 FJ3368, radius FJ3277 FJ3349, ulna FJ3286 FJ3391 |
-| `lungs` | not in the atlas. Use the HuBMAP lung, CC BY 4.0, scaled to our ribcage: see `docs/body-guide.md` |
+## Other bodies
 
-Keep each model file under 1 MB; a test holds that. Afterwards leave `form` in `anatomy.json`: it stays as the way out if a file lacks the part.
+One set of organs, six outlines. `shapes` in `body-scenes.json` holds the child, teenager, girl, woman and pregnant woman; a man is the plain model. A shape is at most eight slices, `[height, wide, deep, tall]` against the man's body, and at most two soft rises of the skin on the front. `src/engine/shape.ts` bends all of space by them, the same sum on the graphics card and in code, so skin, organs, nerve routes, labels and the camera (`viewOf(view, shape)`) move together.
+
+- **Who wears what:** in "শরীর" the age buttons and "নারী" (`useBody()` in `useInside.ts`); a sign or road may set `"body": "woman"` in `inside.json`; the page of a problem takes it from its own person, or from `body:` in its row in `problems.mjs`.
+- **Not drawn:** the womb and child of a pregnancy (the picture says so); any chest outline on a child or teenager, on purpose.
+- **In the stories:** `src/ui/outline.ts` says whose body a place shows; the engine asks for it before every picture (`onPlace`), so the app and the stills agree. A new person or place that is not a grown man gets one word there; `tests/unit/outline.test.ts` says which. A finger finds the organs where this body holds them (`hit()`).
 
 ## Never run: look here first
 
 1. `npx tsc --noEmit -p . && npm test`. `src/body/picture.d.mts` gives the types of `picture.mjs`.
-2. Body page, moment `at-rest`: do the lungs sit inside the ribs, on the diaphragm, without cutting the heart? Shape and place are in `lungs()` in `forms.ts`.
+2. Body page, moment `at-rest`: do the lungs sit inside the ribs, on the diaphragm, without cutting the heart? Shape and place are in `lungs()` in `tools/assets/reference.mjs`. (Looked at in the cloud, both qualities, 2026-12-24: yes; a small piece of the lung artery shows through the left lung.)
 3. `breath-fast` and `slow-breath`: lungs and diaphragm must move together. The amounts are under `MOTION == 9` in `material.ts`.
 4. `belly-knot`: the bowel must stay behind the skin. `shaking` and `hands-tingle`: the arm bones must stay inside the arms, and the two hand nerves on them.
 5. A cheap phone: `body` is the heaviest look. If it drops frames, take `bowel` and `arm-bones` out of its `ghost` list.

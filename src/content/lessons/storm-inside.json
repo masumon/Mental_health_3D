@@ -300,7 +300,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala",
@@ -382,7 +413,38 @@
        "lungs": "ghost",
        "bowel": "ghost",
        "striatum": "hidden",
-       "arm-bones": "ghost"
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "ghost",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "ghost",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "heart-ventricles",
@@ -416,9 +478,9 @@
     },
     {
      "id": "ji-body-4",
-     "text": "তখনই গুছিয়ে ভাবা সবচেয়ে কঠিন।",
+     "text": "তখন গুছিয়ে ভাবা কঠিন হয়।",
      "start": 16.4,
-     "end": 20.3,
+     "end": 19.9,
      "evidence": [
       "arnsten-2009",
       "yang-2018"
@@ -462,7 +524,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala"
@@ -497,8 +590,8 @@
     {
      "id": "ji-body-5",
      "text": "ঝড়টা কেউ ইচ্ছে করে আনে না। তবে ঝড়ে কী করছি, সেটা শেখা যায়।",
-     "start": 20.3,
-     "end": 26.9,
+     "start": 19.9,
+     "end": 26.5,
      "evidence": [
       "camhs-regulation",
       "mind-managing-anger"
@@ -542,7 +635,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "prefrontal",
@@ -576,7 +700,7 @@
      "audio": null
     }
    ],
-   "duration": 26.9
+   "duration": 26.5
   },
   {
    "id": "ji-thoughts",
@@ -643,7 +767,7 @@
       "friend"
      ],
      "poses": {
-      "hero": "huddle"
+      "hero": "wipe"
      },
      "stretch": 0.8,
      "mood": 0.35
@@ -856,7 +980,7 @@
       "view": "both",
       "stage": {
        "poses": {
-        "hero": "huddle",
+        "hero": "wipe",
         "by": "lost"
        }
       }
@@ -902,7 +1026,7 @@
       "ease": 6,
       "stage": {
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        },
        "stretch": 0.6
       }
@@ -1096,7 +1220,7 @@
          "wet"
         ],
         "poses": {
-         "hero": "huddle"
+         "hero": "wipe"
         }
        }
       },
@@ -1415,7 +1539,7 @@
       "friend"
      ],
      "poses": {
-      "hero": "huddle",
+      "hero": "wipe",
       "near": "sit"
      },
      "glow": [
@@ -1584,7 +1708,7 @@
         "stretch": 0.8,
         "mood": 0.3,
         "poses": {
-         "hero": "huddle",
+         "hero": "wipe",
          "near": "sit"
         }
        }
@@ -2227,5 +2351,5 @@
    "note": "সাব্বির, কবির ও রুমার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।"
   }
  ],
- "duration": 292.1
+ "duration": 291.7
 }

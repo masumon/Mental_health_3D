@@ -667,7 +667,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "solid",
+       "voice-box": "solid",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "airways",
@@ -742,7 +773,38 @@
        "lungs": "hidden",
        "bowel": "solid",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "stomach",
@@ -818,7 +880,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -869,7 +962,7 @@
         "wave"
        ],
        "poses": {
-        "hero": "huddle"
+        "hero": "wipe"
        }
       }
      },
@@ -877,15 +970,17 @@
     },
     {
      "id": "gr-body-6",
-     "text": "নতুন বুকের ব্যথা বা শ্বাসকষ্ট হলে শোক বলে বসে থাকবেন না। আগে ডাক্তার।",
+     "text": "বুকে ব্যথা না কমলে বা সঙ্গে শ্বাসকষ্ট হলে শোক বলে বসে থাকবেন না। এখনই ৯৯৯।",
      "start": 21.3,
-     "end": 28.7,
+     "end": 29.1,
      "evidence": [
       "nhs-chest-pain",
-      "mariecurie-grief"
+      "mariecurie-grief",
+      "bd-999"
      ],
      "cue": {
       "view": "hero",
+      "overlay": "emergency",
       "stage": {
        "mood": 0.5,
        "stretch": 0.1,
@@ -985,7 +1080,7 @@
      }
     ]
    },
-   "duration": 28.7
+   "duration": 29.1
   },
   {
    "id": "gr-child",
@@ -1306,7 +1401,7 @@
       "stage": {
        "stare": 0.5,
        "poses": {
-        "hero": "huddle",
+        "hero": "wipe",
         "by": "stand"
        }
       }
@@ -1345,7 +1440,8 @@
      "start": 15.1,
      "end": 20.6,
      "evidence": [
-      "mariecurie-support"
+      "mariecurie-support",
+      "cruse-belongings"
      ],
      "cue": {
       "view": "empty",
@@ -1362,7 +1458,7 @@
     },
     {
      "id": "gr-people-5",
-     "text": "শোকের সময় জমি বা টাকার কাগজে তাড়াহুড়ো নয়। বিধবার প্রাপ্য তাঁরই।",
+     "text": "শোকের সময় না বুঝে জমি বা টাকার কাগজে সই নয়। বিধবার প্রাপ্য তাঁরই।",
      "start": 20.6,
      "end": 27.8,
      "evidence": [
@@ -1459,7 +1555,7 @@
          "waits"
         ],
         "poses": {
-         "hero": "huddle",
+         "hero": "wipe",
          "near": "tired"
         }
        }
@@ -1638,9 +1734,9 @@
     },
     {
      "id": "gr-belief-6",
-     "text": "দোয়া ও প্রার্থনা মনকে ভর দেয়। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন।",
+     "text": "দোয়া ও প্রার্থনায় অনেকে ভরসা পান। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন।",
      "start": 28.2,
-     "end": 35.7,
+     "end": 36,
      "evidence": [
       "cruse-sensing-bn",
       "nhs-grief"
@@ -1653,7 +1749,7 @@
     }
    ],
    "note": "ধর্মের কথাটা একজন আলেম দেখে ঠিক করবেন। অন্য ধর্মের মানুষ নিজের রীতিতে, নিজের মানুষদের সঙ্গে শোক করেন।",
-   "duration": 35.7
+   "duration": 36
   },
   {
    "id": "gr-story",
@@ -1969,7 +2065,7 @@
       "stage": {
        "stare": 0.4,
        "poses": {
-        "hero": "huddle",
+        "hero": "wipe",
         "by": "stand"
        }
       }
@@ -2468,7 +2564,7 @@
   {
    "term": "শোক",
    "en": "Grief",
-   "meaning": "কাউকে বা কিছু হারানোর পর মন ও শরীরের সাড়া। দুঃখ, রাগ, অসাড় লাগা, হাসি, সবই এর মধ্যে পড়ে। এটা রোগ নয়।",
+   "meaning": "কাউকে বা কিছু হারানোর পর মন ও শরীরের সাড়া। দুঃখ, রাগ, অসাড় লাগা, ক্লান্তি, সবই এর মধ্যে পড়ে। এটা রোগ নয়।",
    "evidence": [
     "nhs-grief"
    ]
@@ -2560,5 +2656,5 @@
    "note": "জোহরার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 319.3
+ "duration": 320
 }

@@ -5,7 +5,10 @@ export type PartMode = 'solid' | 'ghost' | 'hidden';
 export type AssetId = 'brain' | 'body';
 export type Tier = 'high' | 'lite';
 /** Organs drawn in code (forms.ts) until a model file holds them. */
-export type FormId = 'lungs' | 'bowel' | 'striatum' | 'arm-bones';
+export type FormId = 'thyroid' | 'vessel-wall' | 'red-cells' | 'blood-messengers'
+  | 'skin-top' | 'skin-deep' | 'skin-fat' | 'sweat-gland' | 'sweat-drops' | 'skin-hair' | 'skin-muscle' | 'skin-vessels'
+  | 'nerve-end' | 'nerve-next' | 'nerve-doors' | 'nerve-pockets' | 'nerve-messengers'
+  | 'night-water' | 'night-floor' | 'night-dreams';
 
 export interface ViewSpec {
   /** Look-at point in metres. Y up, +Z is the person's front, +X the person's left. */
@@ -42,7 +45,9 @@ export interface PartSpec {
   color: string;
   roughness: number;
   /** Which built-in deformation the part follows. */
-  motion?: 'ventricle' | 'atrium' | 'vessel' | 'ribs' | 'diaphragm' | 'airway' | 'skin' | 'muscle' | 'lung' | 'gut';
+  motion?: 'ventricle' | 'atrium' | 'vessel' | 'ribs' | 'diaphragm' | 'airway' | 'skin' | 'muscle' | 'lung' | 'gut' | 'flow' | 'cross' | 'drop' | 'hair' | 'fill';
+  /** How wet the surface looks, from 0 (dry) to 1. */
+  wet?: number;
   /** Drawn in code while the model files hold no node with this part's name. */
   form?: FormId;
   /** Can be sliced by the cutaway plane. */

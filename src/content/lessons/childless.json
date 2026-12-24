@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "childless",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "সন্তান না হওয়া, বা হারানো",
  "subtitle": "শাহিদার কাঁথা",
  "audience": "যাঁরা সন্তান চেয়ে পাননি বা হারিয়েছেন, আর যাঁরা তাঁদের পাশে থাকেন",
@@ -424,22 +424,7 @@
       "apa-stress"
      ],
      "cue": {
-      "view": "torso",
-      "highlight": [],
-      "labels": []
-     },
-     "audio": null
-    },
-    {
-     "id": "ch-body-6",
-     "text": "ঘুম আসে না, পেট খালি খালি লাগে। শোকে এগুলোও হতে পারে।",
-     "start": 24.7,
-     "end": 30.6,
-     "evidence": [
-      "mariecurie-grief"
-     ],
-     "cue": {
-      "view": "face",
+      "view": "watch",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -484,18 +469,55 @@
       "cut": 0,
       "stage": {
        "inside": 0,
+       "glow": [],
        "poses": {
-        "hero": "awake"
-       },
-       "glow": []
+        "hero": "low"
+       }
       },
       "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "ch-body-6",
+     "text": "ঘুম আসে না।",
+     "start": 24.7,
+     "end": 27.7,
+     "evidence": [
+      "mariecurie-grief"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "awake"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ch-body-6b",
+     "text": "পেট খালি খালি লাগে। শোকে এগুলোও হতে পারে।",
+     "start": 27.7,
+     "end": 32.5,
+     "evidence": [
+      "mariecurie-grief"
+     ],
+     "cue": {
+      "view": "body",
+      "ease": 6,
+      "stage": {
+       "poses": {
+        "hero": "belly"
+       }
+      }
      },
      "audio": null
     }
    ],
    "note": "শোক কোনো একটা হরমোনের ব্যাপার নয়। আর বুকে চাপ নতুন বা তীব্র হলে শোক ধরে না নিয়ে ডাক্তার দেখাতে হয়।",
-   "duration": 30.6
+   "duration": 32.5
   },
   {
    "id": "ch-thoughts",
@@ -589,6 +611,9 @@
      "cue": {
       "view": "face",
       "stage": {
+       "poses": {
+        "hero": "low"
+       },
        "thoughts": [
         "শুধু আমার হয় না",
         "আমার ভুল?"
@@ -607,8 +632,11 @@
       "who-infertility"
      ],
      "cue": {
-      "view": "watch",
+      "view": "body",
       "stage": {
+       "poses": {
+        "hero": "ashamed"
+       },
        "mood": 0.45,
        "thoughts": [
         "শুধু আমার হয় না",
@@ -631,6 +659,9 @@
      "cue": {
       "view": "face",
       "stage": {
+       "poses": {
+        "hero": "tired"
+       },
        "thoughts": [
         "আমার দাম নেই?"
        ]
@@ -666,7 +697,12 @@
       "hasan-2023"
      ],
      "cue": {
-      "view": "watch"
+      "view": "watch",
+      "stage": {
+       "poses": {
+        "hero": "absent"
+       }
+      }
      },
      "audio": null
     }
@@ -764,7 +800,7 @@
       "stage": {
        "glow": [],
        "poses": {
-        "hero": "tired"
+        "hero": "low"
        }
       }
      },
@@ -777,7 +813,12 @@
      "end": 13.6,
      "evidence": [],
      "cue": {
-      "view": "feast"
+      "view": "feast",
+      "stage": {
+       "poses": {
+        "hero": "absent"
+       }
+      }
      },
      "audio": null
     },
@@ -812,9 +853,12 @@
       "govscot-partners"
      ],
      "cue": {
-      "view": "watch",
+      "view": "body",
       "stage": {
-       "glow": []
+       "glow": [],
+       "poses": {
+        "hero": "hold"
+       }
       }
      },
      "audio": null
@@ -831,7 +875,13 @@
       "view": "face",
       "stage": {
        "mood": 0.2,
-       "pale": 0.25
+       "pale": 0.25,
+       "glow": [
+        "hot-eyes"
+       ],
+       "poses": {
+        "hero": "low"
+       }
       }
      },
      "audio": null
@@ -1477,9 +1527,9 @@
     },
     {
      "id": "ch-words-2",
-     "text": "সবাই স্ত্রীর খবর নেয়। সঙ্গীর কষ্টটা অনেক সময় চোখ এড়িয়ে যায়।",
+     "text": "অনেকে শুধু স্ত্রীর খবর নেন। সঙ্গীর কষ্টটা অনেক সময় চোখ এড়িয়ে যায়।",
      "start": 3.4,
-     "end": 10.3,
+     "end": 10.8,
      "evidence": [
       "govscot-partners",
       "hse-miscarriage"
@@ -1492,8 +1542,8 @@
     {
      "id": "ch-words-3",
      "text": "আবার সেই প্রশ্ন। এবার মামুন শাহিদার দিকে তাকালেন।",
-     "start": 10.3,
-     "end": 15.9,
+     "start": 10.8,
+     "end": 16.4,
      "evidence": [],
      "cue": {
       "view": "three",
@@ -1603,7 +1653,7 @@
      }
     ]
    },
-   "duration": 15.9
+   "duration": 16.4
   },
   {
    "id": "ch-help",
@@ -1729,9 +1779,9 @@
     },
     {
      "id": "ch-help-5",
-     "text": "গর্ভের সন্তান হারানোর পর বেশি রক্ত, তীব্র ব্যথা বা জ্বর হলে এখনই হাসপাতাল। দরকারে ৯৯৯।",
+     "text": "গর্ভের সন্তান হারানোর পর বেশি রক্ত, তীব্র ব্যথা, জ্বর বা দুর্গন্ধ স্রাব হলে এখনই হাসপাতাল। দরকারে ৯৯৯।",
      "start": 26.9,
-     "end": 35.8,
+     "end": 37.3,
      "evidence": [
       "hse-miscarriage",
       "govscot-miscarriage",
@@ -1751,8 +1801,8 @@
     {
      "id": "ch-help-6",
      "text": "মন দুই সপ্তাহের বেশি ভার থাকলে মনের ডাক্তারও। কাউন্সেলিং কারও কারও কাজে লেগেছে।",
-     "start": 35.8,
-     "end": 44.1,
+     "start": 37.3,
+     "end": 45.6,
      "evidence": [
       "nhs-grief",
       "hexi-counselling"
@@ -1772,34 +1822,39 @@
     {
      "id": "ch-help-6b",
      "text": "মন ভার চেপে রাখলে দুজনের সম্পর্কেও টান পড়তে পারে।",
-     "start": 44.1,
-     "end": 49.7,
+     "start": 45.6,
+     "end": 51.2,
      "evidence": [
       "who-depression"
      ],
      "cue": {
-      "view": "talk"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "absent"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "ch-help-7",
      "text": "কোথায় যাবেন বুঝতে না পারলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।",
-     "start": 49.7,
-     "end": 55.6,
+     "start": 51.2,
+     "end": 57.1,
      "evidence": [
       "bd-16263"
      ],
      "cue": {
-      "view": "wide"
+      "view": "door"
      },
      "audio": null
     },
     {
      "id": "ch-help-8",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 55.6,
-     "end": 61.7,
+     "start": 57.1,
+     "end": 63.2,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -1810,7 +1865,7 @@
      "audio": null
     }
    ],
-   "duration": 61.7
+   "duration": 63.2
   },
   {
    "id": "ch-close",
@@ -2093,7 +2148,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: ch-help-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: খালি পেট আর নির্ঘুম রাত আলাদা, চোখের ভার, একই ছবি বারবার আসা কমানো। কথা একই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 293
+ "duration": 296.9
 }

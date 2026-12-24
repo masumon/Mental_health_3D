@@ -54,7 +54,7 @@ export default {
         { text: 'বুক ধড়ফড় করে। শরীর ভাবছে, সামনে বিপদ।', ev: ['openstax-ans', 'nhs-stress'], cue: { ...into('heart', chest, pulled), highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
         { text: 'রাত তিনটা। চোখ খোলা। হিসাব ঘোরে মাথায়।', ev: ['rcpsych-gambling', 'nhs-insomnia'], cue: { ...back('face', { ...pulled, glow: ['bare'], poses: { hero: 'awake' } }), labels: [] } },
         { text: 'খিদে কমে, মেজাজ চড়ে। মেয়েটা ভয়ে কাছে আসে না।', ev: ['rcpsych-gambling', 'emghs-family'], cue: { view: 'hero', stage: { poses: { hero: 'cramp' } } } },
-        { text: 'নতুন বুকের ব্যথা, শ্বাসকষ্ট হলে আগে ডাক্তার। মনের চাপ বলে ধরে নেবেন না।', ev: ['nhs-chest-pain'], cue: { view: 'hero', physiology: rising, stage: { mood: 0.6, poses: { hero: 'belly' } } } },
+        { text: 'বুকে ব্যথা না কমলে বা সঙ্গে শ্বাসকষ্ট হলে এখনই ৯৯৯। মনের চাপ বলে ধরে নেবেন না।', ev: ['nhs-chest-pain', 'bd-999'], cue: { view: 'hero', overlay: 'emergency', physiology: rising, stage: { mood: 0.6, poses: { hero: 'belly' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'নিজের বা কাছের কারও মধ্যে এমন কিছু দেখছেন?',
@@ -87,8 +87,8 @@ export default {
       segments: [
         { text: 'খেলার টাকা এসেছে ধার থেকে। আজ কিস্তির দিন।', ev: ['rcpsych-gambling'], cue: { ease: 5 } },
         { text: 'একই সময়ে, একই টোকা।', ev: [], cue: { stage: { stretch: 0.6, glow: ['bare', 'knock'], poses: { hero: 'startle' } } } },
-        { text: 'টোকা পড়ার আগেই শ্বাস আটকে যায়।', ev: ['openstax-ans', 'nhs-stress'], cue: { view: 'face', physiology: high, stage: { poses: { hero: 'huddle' } } } },
-        { text: 'দরজা খুলব না। আলো নেভাই।', ev: [], ...inner, cue: { view: 'hero', stage: { thoughts: ['আলো নেভাই'], poses: { hero: 'huddle' } } } },
+        { text: 'টোকা পড়ার আগেই শ্বাস আটকে যায়।', ev: ['openstax-ans', 'nhs-stress'], cue: { view: 'face', physiology: high, stage: { poses: { hero: 'wipe' } } } },
+        { text: 'দরজা খুলব না। আলো নেভাই।', ev: [], ...inner, cue: { view: 'hero', stage: { thoughts: ['আলো নেভাই'], poses: { hero: 'wipe' } } } },
         { text: 'দেনার সঙ্গে মনমরা, দুশ্চিন্তা, এমনকি বাঁচতে না চাওয়ার চিন্তাও আসতে দেখা গেছে।', ev: ['amit-debt-2020'], cue: { view: 'wide', ease: 5, stage: { thoughts: [], glow: ['bare'], poses: { hero: 'tired' } } } },
         { text: 'দেনা টাকার হিসাব। আপনার জীবনের দাম নয়।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'hero', physiology: calm, stage: { stretch: 0, mood: 0.5, poses: { hero: 'belly' } } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'hero', overlay: 'alone' } },
@@ -108,9 +108,9 @@ export default {
       interaction: {
         type: 'say', prompt: 'রওশন কী বললে বাবুল সত্যিটা বলতে পারেন?',
         options: [
-          { text: 'সংসারটা শেষ করলে তুমি। মুখ দেখিও না।', fits: false, cue: { view: 'pair', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream'], poses: { hero: 'huddle', near: 'toRight' } } }, reply: 'রাগ হওয়াটা স্বাভাবিক। তবে দোষ শুনলে মানুষ আরও লুকায়, স্রোত আবার বাড়ে।', evidence: ['emghs-family'] },
+          { text: 'সংসারটা শেষ করলে তুমি। মুখ দেখিও না।', fits: false, cue: { view: 'pair', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream'], poses: { hero: 'wipe', near: 'toRight' } } }, reply: 'রাগ হওয়াটা স্বাভাবিক। তবে দোষ শুনলে মানুষ আরও লুকায়, স্রোত আবার বাড়ে।', evidence: ['emghs-family'] },
           { text: 'কত টাকা, আজ সত্যি বলো। একসঙ্গে শোধ করব। আর একটাকাও ওখানে না।', fits: true, cue: { view: 'pair', stage: { ...clear, mood: 0.2, away: ['by'], glow: ['thin', 'near'], poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'মানুষটার পাশে, খেলাটার পাশে নয়। কথাটায় দুটোই আছে।', evidence: ['emghs-family', 'nhs-gambling'] },
-          { text: 'গয়না বেচে দিচ্ছি। কাউকে বোলো না।', fits: false, cue: { view: 'stream', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream', 'throw'], poses: { hero: 'storm', near: 'sit' } } }, reply: 'হাতে নগদ এলে টানটা ফিরে আসতে পারে। আগে তালিকা, তারপর সরাসরি পাওনাদারকে।', evidence: ['emghs-family'] },
+          { text: 'গয়না বেচে দিচ্ছি। কাউকে বোলো না।', fits: false, cue: { view: 'stream', stage: { ...pulled, away: ['by'], glow: ['bare', 'stream', 'throw'], poses: { hero: 'storm', near: 'sit' } } }, reply: 'হাতে নগদ এলে টানটা ফিরে আসতে পারে। আগে তালিকা, তারপর একসঙ্গে শোধের পরিকল্পনা।', evidence: ['emghs-family'] },
         ],
       },
     },
@@ -122,7 +122,7 @@ export default {
         { text: 'কপাল খোলার গল্প সবাই বলে। হারার গল্প কেউ বলে না।', ev: [], cue: { view: 'wide', stage: { mood: 0.6, glow: ['thin', 'stream', 'back'] } } },
         { text: 'হারলে বেশি খেলে টাকা ফেরে, এটা ভুল বিশ্বাস।', ev: ['rcpsych-gambling'], cue: { view: 'stream', stage: { glow: ['thin', 'stream'] } } },
         { text: 'কেউ বলে, এটা শুধু চরিত্রের দোষ। তওবা করলেই হবে।', ev: [], cue: { view: 'hero', stage: { glow: ['thin'], poses: { hero: 'tired', by: 'stand' } } } },
-        { text: 'তওবা, নামাজ, প্রার্থনা মনকে জোর দেয়। সঙ্গে চিকিৎসাও নিন, দুটোয় বিরোধ নেই।', ev: ['nhs-gambling'], cue: { physiology: calm, stage: { mood: 0.3, poses: { hero: 'belly', by: 'stand' } } } },
+        { text: 'তওবা, নামাজ, প্রার্থনায় অনেকে জোর পান। সঙ্গে চিকিৎসাও নিন, দুটোয় বিরোধ নেই।', ev: ['nhs-gambling'], cue: { physiology: calm, stage: { mood: 0.3, poses: { hero: 'belly', by: 'stand' } } } },
         { text: 'বাংলাদেশে অনলাইন জুয়া আইনে শাস্তিযোগ্য। তবু চিকিৎসা চাইতে ভয় পাবেন না।', ev: ['asianews-gambling-2026'], cue: { view: 'wide', ease: 5, stage: { away: alone, poses: { hero: 'ground' } } } },
       ],
     },
@@ -131,7 +131,7 @@ export default {
       state: start('dokan', 'hero', { mood: 0.4, away: ['by'], glow: ['thin', 'stream'], poses: { hero: 'ground', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'টান উঠলে আগে একটা ধীর শ্বাস। ফোনটা অন্য ঘরে।', ev: ['nhs-breathing', 'nhs-gambling'], cue: { ease: 6, stage: { poses: { hero: 'belly', near: 'toRight' } } } },
-        { text: 'টান ঢেউয়ের মতো। ওঠে, আবার নামে। তখন কারও পাশে থাকুন।', ev: ['nhs-gambling'], cue: { view: 'pair' } },
+        { text: 'টান ঢেউয়ের মতো। ওঠে, আবার নামে। তখন কারও পাশে থাকুন।', ev: ['nhs-gambling', 'gho-urges'], cue: { view: 'pair' } },
         { text: 'হাত দিয়ে স্রোত ধরা যায় না। বাঁধ দেওয়া যায়।', ev: [], cue: { view: 'path', ease: 5, stage: { mood: 0.3 } } },
       ],
       interaction: {
@@ -144,7 +144,7 @@ export default {
           { mark: 'truth', name: 'একজনকে পুরো সত্যি', reply: 'কত গেছে, কার কাছে ধার। অর্ধেক নয়, পুরোটা। আজই একজনকে।', evidence: ['emghs-family', 'nhs-gambling'] },
           { mark: 'money', name: 'টাকার ভার অন্যের হাতে', reply: 'কিছুদিনের জন্য, দুজনের কথায়। খাওয়া বা চিকিৎসার টাকা আটকে রাখা নয়।', evidence: ['emghs-family'] },
           { mark: 'lure', name: 'অ্যাপ মুছে ফেলা', reply: 'অ্যাপ, গ্রুপ, নম্বর সব মুছুন। যে চোখে পড়ে, সে-ই টানে।', evidence: ['nhs-gambling', 'brevers-2013'] },
-          { mark: 'debts', name: 'দেনার তালিকা', reply: 'খাতায় লিখলে ভয়টা মাপা যায়। আগে জরুরি দেনা। নতুন ধার দিয়ে পুরনো ধার নয়।', evidence: ['nhs-gambling', 'emghs-family'] },
+          { mark: 'debts', name: 'দেনার তালিকা', reply: 'খাতায় লিখলে ভয়টা মাপা যায়। আগে জরুরি দেনা। নতুন ধার নেওয়ার আগে কারও পরামর্শ নিন।', evidence: ['nhs-gambling', 'emghs-family', 'moneyhelper-gambling'] },
           { mark: 'counsel', name: 'কাউন্সেলিং', reply: 'কথার চিকিৎসায় "আর একবার" ভাবনাটা চিনতে শেখা যায়।', evidence: ['rcpsych-gambling', 'nhs-gambling'] },
         ],
       },
@@ -160,7 +160,7 @@ export default {
         { text: 'পরিবারের মানুষও নিজের জন্য আসতে পারেন।', ev: ['rcpsych-gambling', 'emghs-family'], cue: { view: 'pair', stage: { glow: ['near'] } } },
         { id: 'gm-help-5b', text: 'সন্তান চুপচাপ হয়ে যায়, নিজেকে দোষ দেয়। ওকে বলুন, এতে ওর কোনো দায় নেই।', ev: ['gho-families'], cue: { view: 'pair' } },
         { text: 'দেনার চাপে মরে যাওয়ার কথা মাথায় এলে দেরি নয়। আজই, এখনই ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'emergency', stage: { glow: [] } } },
-        { text: 'কেউ এমন বললে পাশে থাকুন, সরাসরি জিজ্ঞেস করুন, একা রাখবেন না।', ev: ['nhs-helping-others'], cue: { view: 'pair', overlay: 'alone' } },
+        { text: 'কেউ এমন বললে পাশে থাকুন, সরাসরি জিজ্ঞেস করুন, একা রাখবেন না।', ev: ['nhs-helping-others', 'who-suicide'], cue: { view: 'pair', overlay: 'alone' } },
       ],
     },
     {

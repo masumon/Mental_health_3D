@@ -58,6 +58,8 @@ docs/not-tested.md-এর "Do this first, on the PC" অংশ মেনে npm 
 
 ### ১খ. code পড়ে ভুল খোঁজা
 
+> ২০২৬-১২-২৪: না-পড়া জায়গা, `styles.css`, content-এর তালিকা, গল্পের পরীক্ষা আর `tools/review`, `tools/docs` পড়া হয়েছে, পাওয়া ভুল ঠিক করা হয়েছে ([work-log](work-log.md))। ☑ পড়বে [pc-report](pc-report.md)-এর suite-গুলো পাস করলে।
+
 **যা লাগবে:** কিছু না। **শুরু:** কাজ ১ সবুজ হওয়ার পর। বেশির ভাগ ভুল `npm run check` নিজেই ধরে, তাই এখানে শুধু যা সে ধরতে পারে না।
 
 ```text

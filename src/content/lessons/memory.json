@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "memory",
- "version": "0.4.0",
+ "version": "0.5.0",
  "title": "ভুলে যাওয়া ও স্মৃতি",
  "subtitle": "ফারহানার রান্নাঘর",
  "audience": "যিনি আজকাল অনেক কিছু ভুলে যান, আর যাঁর ঘরে কেউ ভুলে যাচ্ছেন",
@@ -186,7 +186,7 @@
    "lens": "inside",
    "setting": "urban",
    "state": {
-    "view": "window",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -240,10 +240,11 @@
      "place": "ranna",
      "away": [
       "near",
-      "ma"
+      "ma",
+      "door"
      ],
      "poses": {
-      "hero": "standing"
+      "hero": "footing"
      },
      "glow": [
       "khata"
@@ -264,18 +265,123 @@
     },
     {
      "id": "me-body-2",
-     "text": "চোখে ঘুম। ঘাড় শক্ত হয়ে আছে।",
+     "text": "চোখে ঘুম।",
      "start": 4.2,
-     "end": 7.9,
+     "end": 7.2,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "footing"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "me-body-2b",
+     "text": "ঘাড় শক্ত হয়ে আছে।",
+     "start": 7.2,
+     "end": 10.2,
      "evidence": [
+      "apa-stress",
       "apa-stress"
      ],
      "cue": {
-      "view": "neck",
+      "view": "shoulders",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "ghost",
+       "spine": "solid",
+       "ribcage": "ghost",
+       "shoulder-girdle": "solid",
+       "neck-shoulder-muscles": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "neck-shoulder-muscles"
+      ],
+      "labels": [
+       "neck-shoulder-muscles"
+      ],
+      "paths": [
+       "motor"
+      ],
+      "physiology": {
+       "heartRate": 108,
+       "breathRate": 20,
+       "breathDepth": 0.7,
+       "tension": 0.83
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
       "stage": {
-       "glow": [
-        "hot-neck"
-       ]
+       "inside": 1,
+       "thoughts": []
       }
      },
      "audio": null
@@ -283,10 +389,12 @@
     {
      "id": "me-body-3",
      "text": "তাড়া এলে শরীর তৈরি হয়ে ওঠে। বুক একটু জোরে চলে।",
-     "start": 7.9,
-     "end": 13.4,
+     "start": 10.2,
+     "end": 15.7,
      "evidence": [
-      "openstax-ans"
+      "openstax-ans",
+      "openstax-ans",
+      "statpearls-stress"
      ],
      "cue": {
       "view": "person",
@@ -296,77 +404,207 @@
        "parietal": "solid",
        "temporal": "solid",
        "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
        "corpus-callosum": "hidden",
        "thalamus": "hidden",
        "hippocampus": "hidden",
        "amygdala": "hidden",
        "hypothalamus": "hidden",
        "pituitary": "hidden",
-       "cingulate": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
        "heart-ventricles": "solid",
        "heart-atria": "solid",
        "coronary-arteries": "solid",
        "great-arteries": "solid",
        "pulmonary-arteries": "solid",
        "great-veins": "solid",
-       "white-matter": "hidden",
-       "skull": "hidden",
-       "shoulder-girdle": "hidden",
-       "neck-shoulder-muscles": "hidden",
-       "kidneys": "hidden",
-       "lungs": "hidden",
-       "bowel": "hidden",
-       "striatum": "hidden",
-       "arm-bones": "hidden",
-       "insula": "hidden",
-       "brainstem": "solid",
-       "cerebellum": "solid",
-       "airways": "solid",
+       "airways": "hidden",
        "diaphragm": "ghost",
-       "spine": "ghost",
        "adrenals": "solid",
-       "stomach": "hidden",
-       "skin": "hidden",
-       "ribcage": "hidden"
+       "kidneys": "hidden",
+       "stomach": "ghost",
+       "lungs": "ghost",
+       "bowel": "ghost",
+       "striatum": "hidden",
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "ghost",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "ghost",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
-      "stage": {
-       "inside": 1,
-       "thoughts": [],
-       "glow": []
-      },
+      "highlight": [
+       "heart-ventricles",
+       "adrenals"
+      ],
+      "labels": [],
+      "paths": [
+       "sympathetic"
+      ],
       "physiology": {
        "heartRate": 98,
        "breathRate": 19,
        "breathDepth": 0.55,
        "tension": 0.3
       },
-      "paths": [
-       "sympathetic"
-      ]
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
      },
      "audio": null
     },
     {
      "id": "me-body-4",
      "text": "কিডনির ওপরের গ্রন্থি কর্টিসল ছাড়ে। কাজের শক্তি জোগাতে।",
-     "start": 13.4,
-     "end": 19.5,
+     "start": 15.7,
+     "end": 21.8,
      "evidence": [
-      "openstax-adrenal"
+      "openstax-adrenal",
+      "mcewen-2019",
+      "dickerson-kemeny-2004",
+      "statpearls-cortisol"
      ],
      "cue": {
-      "view": "adrenal",
+      "view": "glands",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "hidden",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "solid",
+       "kidneys": "ghost",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "solid",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
       "highlight": [
        "adrenals"
-      ]
+      ],
+      "labels": [
+       "adrenals"
+      ],
+      "paths": [
+       "cortisol"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 10,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
      },
      "audio": null
     },
     {
      "id": "me-body-5",
      "text": "শরীর শত্রু নয়। শুধু অনেকক্ষণ ছুটছে।",
-     "start": 19.5,
-     "end": 23.9,
+     "start": 21.8,
+     "end": 26.2,
      "evidence": [
       "apa-stress"
      ],
@@ -378,59 +616,92 @@
        "parietal": "hidden",
        "temporal": "hidden",
        "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
        "corpus-callosum": "hidden",
        "thalamus": "hidden",
        "hippocampus": "hidden",
        "amygdala": "hidden",
        "hypothalamus": "hidden",
        "pituitary": "hidden",
-       "cingulate": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
        "heart-ventricles": "hidden",
        "heart-atria": "hidden",
        "coronary-arteries": "hidden",
        "great-arteries": "hidden",
        "pulmonary-arteries": "hidden",
        "great-veins": "hidden",
-       "white-matter": "hidden",
-       "skull": "hidden",
-       "shoulder-girdle": "hidden",
-       "neck-shoulder-muscles": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
        "kidneys": "hidden",
+       "stomach": "hidden",
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
        "arm-bones": "hidden",
-       "insula": "hidden",
-       "brainstem": "hidden",
-       "cerebellum": "hidden",
-       "airways": "hidden",
-       "diaphragm": "hidden",
-       "spine": "hidden",
-       "adrenals": "hidden",
-       "stomach": "hidden",
-       "skin": "hidden",
-       "ribcage": "hidden"
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
+      "labels": [],
       "paths": [],
       "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 86,
+       "breathRate": 13,
+       "breathDepth": 0.6,
+       "tension": 0.28
+      },
       "stage": {
        "inside": 0,
        "poses": {
         "hero": "wonder"
        }
-      },
-      "physiology": {
-       "heartRate": 86,
-       "breathRate": 17,
-       "breathDepth": 0.45,
-       "tension": 0.35
       }
      },
      "audio": null
     }
    ],
-   "duration": 23.9
+   "duration": 26.2
   },
   {
    "id": "me-library",
@@ -735,6 +1006,9 @@
       "cut": 1,
       "highlight": [
        "hippocampus"
+      ],
+      "labels": [
+       "hippocampus"
       ]
      },
      "audio": null
@@ -745,13 +1019,102 @@
      "start": 10.3,
      "end": 16,
      "evidence": [
-      "greene-2021"
+      "greene-2021",
+      "ninds-brain"
      ],
      "cue": {
+      "view": "head",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "solid",
+       "irises": "solid",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
       "highlight": [
        "prefrontal",
-       "hippocampus"
-      ]
+       "temporal"
+      ],
+      "labels": [
+       "prefrontal"
+      ],
+      "paths": [],
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "cut": 0,
+      "ease": 4,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
      },
      "audio": null
     },
@@ -765,10 +1128,98 @@
      ],
      "cue": {
       "view": "brain",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
       "highlight": [
-       "hippocampus",
        "amygdala"
-      ]
+      ],
+      "labels": [
+       "amygdala"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0.35,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
      },
      "audio": null
     },
@@ -788,54 +1239,87 @@
        "parietal": "hidden",
        "temporal": "hidden",
        "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
        "corpus-callosum": "hidden",
        "thalamus": "hidden",
        "hippocampus": "hidden",
        "amygdala": "hidden",
        "hypothalamus": "hidden",
        "pituitary": "hidden",
-       "cingulate": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
        "heart-ventricles": "hidden",
        "heart-atria": "hidden",
        "coronary-arteries": "hidden",
        "great-arteries": "hidden",
        "pulmonary-arteries": "hidden",
        "great-veins": "hidden",
-       "white-matter": "hidden",
-       "skull": "hidden",
-       "shoulder-girdle": "hidden",
-       "neck-shoulder-muscles": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
        "kidneys": "hidden",
+       "stomach": "hidden",
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
        "arm-bones": "hidden",
-       "insula": "hidden",
-       "brainstem": "hidden",
-       "cerebellum": "hidden",
-       "airways": "hidden",
-       "diaphragm": "hidden",
-       "spine": "hidden",
-       "adrenals": "hidden",
-       "stomach": "hidden",
-       "skin": "hidden",
-       "ribcage": "hidden"
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
+      "labels": [],
       "paths": [],
       "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
       "stage": {
        "inside": 0,
        "stretch": 0.15,
        "poses": {
         "hero": "free"
        }
-      },
-      "physiology": {
-       "heartRate": 72,
-       "breathRate": 13,
-       "breathDepth": 0.45,
-       "tension": 0
       }
      },
      "audio": null
@@ -971,10 +1455,16 @@
       "nhs-memory-loss"
      ],
      "cue": {
-      "view": "neck",
+      "view": "face",
+      "ease": 5,
       "stage": {
-       "thoughts": [],
-       "mood": 0.3
+       "thoughts": [
+        "মাথাটা কি নষ্ট?"
+       ],
+       "mood": 0.35,
+       "poses": {
+        "hero": "footing"
+       }
       }
      },
      "voice": "inner",
@@ -1184,9 +1674,9 @@
     },
     {
      "id": "me-belief-4b",
-     "text": "ভরসার পড়শি আর দোকানিকে জানিয়ে রাখুন। একা পথে দেখলে তাঁরা যেন ফোন করেন।",
+     "text": "আগে তাঁর মত নিন। তারপর ভরসার পড়শি আর দোকানিকে বলুন, একা দেখলে যেন ফোন করেন।",
      "start": 20,
-     "end": 27.6,
+     "end": 28,
      "evidence": [
       "alz-walking"
      ],
@@ -1198,8 +1688,8 @@
     {
      "id": "me-belief-5",
      "text": "আবার ভুলে যাওয়া মানেই বড় রোগ, সেটাও নয়।",
-     "start": 27.6,
-     "end": 32.5,
+     "start": 28,
+     "end": 32.9,
      "evidence": [
       "nhs-memory-loss"
      ],
@@ -1217,8 +1707,8 @@
     {
      "id": "me-belief-6",
      "text": "চাপ, কম ঘুম, দুশ্চিন্তা, মন খারাপেও মানুষ ভোলে।",
-     "start": 32.5,
-     "end": 37.9,
+     "start": 32.9,
+     "end": 38.3,
      "evidence": [
       "nhs-memory-loss"
      ],
@@ -1233,7 +1723,7 @@
      "audio": null
     }
    ],
-   "duration": 37.9
+   "duration": 38.3
   },
   {
    "id": "me-son",
@@ -1550,7 +2040,8 @@
      "start": 0,
      "end": 6.7,
      "evidence": [
-      "nhs-breathing"
+      "nhs-breathing",
+      "cntw-panic-2020"
      ],
      "cue": {
       "ease": 4,
@@ -1568,9 +2059,9 @@
     },
     {
      "id": "me-steps-2",
-     "text": "ঘুম আগে। কম ঘুমে নতুন কথা মনে বসে না।",
+     "text": "ঘুম আগে। না ঘুমালে নতুন কথা মনে রাখা কঠিন হয়।",
      "start": 6.7,
-     "end": 11.2,
+     "end": 12,
      "evidence": [
       "newbury-2021"
      ],
@@ -1585,8 +2076,8 @@
     {
      "id": "me-steps-3",
      "text": "নিজেকে গালি দেবেন না। তাতে চিরকুট আরও ওড়ে।",
-     "start": 11.2,
-     "end": 16.2,
+     "start": 12,
+     "end": 17,
      "evidence": [
       "shields-2017"
      ],
@@ -1601,8 +2092,8 @@
     {
      "id": "me-steps-4",
      "text": "মাথার টনিক কেনার আগে ডাক্তারকে জিজ্ঞেস করুন। স্মৃতির রোগ ঠেকায়, এমন প্রমাণ নেই।",
-     "start": 16.2,
-     "end": 24.6,
+     "start": 17,
+     "end": 25.4,
      "evidence": [
       "nia-memory",
       "nccih-dementia"
@@ -1681,7 +2172,7 @@
      }
     ]
    },
-   "duration": 24.6
+   "duration": 25.4
   },
   {
    "id": "me-doctor",
@@ -2188,7 +2679,12 @@
    "version": "0.4.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: me-belief-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.5.0",
+   "date": "2026-12-24",
+   "note": "ছবি পালিশ: ঘুম আর শক্ত ঘাড় আলাদা, তাড়ার সাড়া শরীরের ভেতরে, ভয় মুখে। তথ্যে নতুন কিছু নেই।"
   }
  ],
- "duration": 283.3
+ "duration": 286.8
 }

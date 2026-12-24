@@ -318,7 +318,7 @@
      "start": 13.7,
      "end": 21.8,
      "evidence": [
-      "rmmru-2019",
+      "rmmru-2020",
       "arokkiaraj-2021"
      ],
      "cue": {
@@ -537,12 +537,12 @@
      "end": 16.4,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "wide",
       "stage": {
        "glow": [],
        "mood": 0.3,
        "poses": {
-        "hero": "late"
+        "hero": "phone"
        }
       }
      },
@@ -552,9 +552,9 @@
     },
     {
      "id": "wl-night-5",
-     "text": "ঘুম না হলে মগজ সামনের বিপদকে বড় করে দেখে।",
+     "text": "ঘুম না হলে মগজের ভয়ের জায়গা বেশি সাড়া দেয়।",
      "start": 16.4,
-     "end": 21.3,
+     "end": 21.7,
      "evidence": [
       "goldstein-2013"
      ],
@@ -597,7 +597,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "hypothalamus",
@@ -629,8 +660,8 @@
     {
      "id": "wl-night-6",
      "text": "কাঁধ আর ঘাড় শক্ত হয়ে থাকে। মাথা ধরে।",
-     "start": 21.3,
-     "end": 25.9,
+     "start": 21.7,
+     "end": 26.3,
      "evidence": [
       "apa-stress"
      ],
@@ -673,7 +704,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "ghost"
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "neck-shoulder-muscles"
@@ -703,8 +765,8 @@
     {
      "id": "wl-night-7",
      "text": "এটা ঢং নয়। মনের চাপ শরীরেও লাগে।",
-     "start": 25.9,
-     "end": 30,
+     "start": 26.3,
+     "end": 30.4,
      "evidence": [
       "apa-stress",
       "selim-2010"
@@ -748,7 +810,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -772,7 +865,7 @@
      "audio": null
     }
    ],
-   "duration": 30
+   "duration": 30.4
   },
   {
    "id": "wl-windows",
@@ -908,11 +1001,11 @@
     },
     {
      "id": "wl-windows-4",
-     "text": "বাংলাদেশের এক জরিপে, স্বামী দূরে কাজ করেন এমন স্ত্রীদের বেশির ভাগই অপমানের কথা শুনেছেন।",
+     "text": "এক জরিপে, স্বামী বিদেশে এমন দশজনে প্রায় চারজন বলেছেন, লোকে তাঁদের বিচার করে।",
      "start": 12,
-     "end": 21,
+     "end": 20.1,
      "evidence": [
-      "rmmru-2019"
+      "rmmru-2020"
      ],
      "cue": {
       "view": "watched",
@@ -925,8 +1018,8 @@
     {
      "id": "wl-windows-5",
      "text": "অন্যেরা বিচার করছে, এমন চাপে শরীরের সাড়া সবচেয়ে বড় হয়।",
-     "start": 21,
-     "end": 27.4,
+     "start": 20.1,
+     "end": 26.5,
      "evidence": [
       "dickerson-kemeny-2004"
      ],
@@ -969,7 +1062,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "solid",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "adrenals"
@@ -999,8 +1123,8 @@
     {
      "id": "wl-windows-6",
      "text": "বাজারে যাওয়া দোষ নয়। সেজে থাকাও দোষ নয়।",
-     "start": 27.4,
-     "end": 32.3,
+     "start": 26.5,
+     "end": 31.4,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -1041,7 +1165,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1066,7 +1221,7 @@
      "audio": null
     }
    ],
-   "duration": 32.3
+   "duration": 31.4
   },
   {
    "id": "wl-his",
@@ -1803,7 +1958,8 @@
      "start": 8.5,
      "end": 13.6,
      "evidence": [
-      "nhs-breathing"
+      "nhs-breathing",
+      "cntw-panic-2020"
      ],
      "cue": {
       "view": "lungs",
@@ -1844,7 +2000,38 @@
        "lungs": "solid",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "lungs",
@@ -1917,7 +2104,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -2432,7 +2650,7 @@
      "end": 31.8,
      "evidence": [
       "nhs-loneliness",
-      "rmmru-2019"
+      "rmmru-2020"
      ],
      "cue": {
       "view": "wide"
@@ -2456,7 +2674,7 @@
   {
    "term": "একা লাগা",
    "en": "Loneliness",
-   "meaning": "কাছের মানুষের অভাব মনে হওয়া। ভরা ঘরেও হতে পারে, আর এটা রোগের নাম নয়।",
+   "meaning": "কাছের মানুষের অভাব মনে হওয়া। ভরা ঘরেও হতে পারে, আর প্রায় সবারই কখনো না কখনো হয়।",
    "evidence": [
     "nhs-loneliness"
    ]
@@ -2553,5 +2771,5 @@
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: wl-help-5b, wl-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 325
+ "duration": 324.5
 }

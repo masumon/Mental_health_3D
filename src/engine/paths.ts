@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SHAPE_GLSL, shapeUniforms } from './shape';
 import type { PathSpec } from './types';
 
 /** A schematic nerve or hormone route: a thin tube with pulses that travel first point to last. */
@@ -12,16 +13,18 @@ export class FlowPath {
     for (const branch of spec.branches) {
       const curve = new THREE.CatmullRomCurve3(branch.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
       const length = curve.getLength();
-      const geometry = new THREE.TubeGeometry(curve, Math.max(24, Math.round(length * 220)), spec.width, 7);
+      const geometry = new THREE.TubeGeometry(curve, Math.max(24, Math.round(length * 220), branch.length * 4), spec.width, 7);
       for (const through of [true, false]) {
         const material = new THREE.ShaderMaterial({
           transparent: true, depthWrite: false, depthTest: !through,
           uniforms: {
+            ...shapeUniforms,
             uColor: { value: new THREE.Color(spec.color) }, uShift: { value: 0 }, uLevel: { value: 0 },
             uRepeat: { value: Math.max(1, length * spec.density) }, uThrough: { value: through ? 0.6 : 1 },
           },
-          vertexShader: `varying float vU; varying vec3 vN, vV;
-            void main(){ vU = uv.x; vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
+          vertexShader: `${SHAPE_GLSL}
+            varying float vU; varying vec3 vN, vV;
+            void main(){ vU = uv.x; vec3 p = position, n = normal; bend(p, n, 0.); vec4 mv = modelViewMatrix * vec4(p,1.); vN = normalMatrix * n; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
           fragmentShader: `uniform vec3 uColor; uniform float uShift,uLevel,uRepeat,uThrough; varying float vU; varying vec3 vN,vV;
             void main(){ float f = fract(vU * uRepeat - uShift); float pulse = smoothstep(.55,.92,f) * (1. - smoothstep(.96,1.,f));
               float body = .35 + .65 * abs(dot(normalize(vN), normalize(vV)));

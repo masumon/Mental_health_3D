@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "tension",
- "version": "0.5.0",
+ "version": "0.6.0",
  "title": "টেনশন ও দুশ্চিন্তা",
  "subtitle": "রহিমার উঠান",
  "audience": "যাঁর মাথায় চিন্তা থামে না, আর যিনি তাঁর ঘরের মানুষ",
@@ -168,7 +168,7 @@
       "nhs-gad"
      ],
      "cue": {
-      "view": "wide",
+      "view": "yard",
       "stage": {
        "glow": [],
        "thoughts": [],
@@ -375,6 +375,7 @@
       "openstax-ans"
      ],
      "cue": {
+      "view": "upper",
       "paths": [
        "sympathetic",
        "motor"
@@ -494,7 +495,7 @@
         ]
        }
       },
-      "reply": "দুশ্চিন্তায় অনেকের মাথাই আগে ধরে। বারবার হলে একবার ডাক্তার দেখান।",
+      "reply": "দুশ্চিন্তায় অনেকেরই মাথা ধরে। বারবার হলে একবার ডাক্তার দেখান।",
       "evidence": [
        "hossain-2025",
        "nhs-wales-headache"
@@ -657,6 +658,7 @@
       "nhs-gad"
      ],
      "cue": {
+      "view": "face",
       "stage": {
        "stretch": 0.6
       }
@@ -673,6 +675,7 @@
       "nhs-gad"
      ],
      "cue": {
+      "view": "knot",
       "physiology": {
        "heartRate": 98,
        "breathRate": 19,
@@ -682,7 +685,10 @@
       "ease": 5,
       "stage": {
        "stretch": 0.85,
-       "mood": 0.3
+       "mood": 0.3,
+       "poses": {
+        "hero": "cramp"
+       }
       }
      },
      "voice": "inner",
@@ -698,33 +704,194 @@
       "nice-gad-assess"
      ],
      "cue": {
+      "view": "body",
       "stage": {
-       "stretch": 1
+       "stretch": 1,
+       "poses": {
+        "hero": "press"
+       }
       }
      },
      "audio": null
     },
     {
      "id": "te-knot-5",
-     "text": "থামতে বললেও থামে না। এটা দুর্বলতা নয়।",
+     "text": "থামতে বললেও থামে না।",
      "start": 14.1,
-     "end": 18.7,
+     "end": 17.1,
+     "evidence": [
+      "nice-gad-assess",
+      "nhs-gad"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "solid",
+       "kidneys": "hidden",
+       "stomach": "ghost",
+       "lungs": "ghost",
+       "bowel": "ghost",
+       "striatum": "hidden",
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "ghost",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "ghost",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles"
+      ],
+      "labels": [],
+      "paths": [
+       "body-to-brain",
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0.2,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "te-knot-5b",
+     "text": "এটা দুর্বলতা নয়।",
+     "start": 17.1,
+     "end": 20.1,
      "evidence": [
       "nice-gad-assess",
       "nhs-gad"
      ],
      "cue": {
       "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
+       "inside": 0,
        "poses": {
         "hero": "tired"
-       }
+       },
+       "stretch": 0.6
+      },
+      "labels": [],
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 82,
+       "breathRate": 16,
+       "breathDepth": 0.4,
+       "tension": 0.35
       }
      },
      "audio": null
     }
    ],
-   "duration": 18.7
+   "duration": 20.1
   },
   {
    "id": "te-night",
@@ -1325,7 +1492,12 @@
       "lancet-stigma-2022"
      ],
      "cue": {
-      "view": "by"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "ashamed"
+       }
+      }
      },
      "audio": null
     },
@@ -1339,9 +1511,15 @@
       "nhs-gad"
      ],
      "cue": {
-      "view": "three",
+      "view": "wide",
       "stage": {
-       "stretch": 1
+       "place": "raat",
+       "away": [
+        "guard"
+       ],
+       "poses": {
+        "hero": "awake"
+       }
       }
      },
      "audio": null
@@ -1357,6 +1535,8 @@
      "cue": {
       "view": "body",
       "stage": {
+       "place": "uthan",
+       "away": [],
        "poses": {
         "hero": "press"
        },
@@ -1369,33 +1549,204 @@
     },
     {
      "id": "te-belief-4b",
-     "text": "জর্দা, গুল বা সিগারেটে একটু আরাম লাগে। নেশাটা নামলেই অস্থিরতা ফিরে আসে।",
+     "text": "জর্দা, গুল বা সিগারেটে একটু আরাম লাগে।",
      "start": 31.9,
-     "end": 39.5,
+     "end": 36.5,
      "evidence": [
       "nhs-smoking-stress",
-      "cdc-smokeless"
+      "cdc-smokeless",
+      "medline-nicotine"
      ],
      "cue": {
-      "view": "by"
+      "view": "by",
+      "stage": {
+       "glow": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "te-belief-4d",
+     "text": "নেশাটা নামলেই অস্থিরতা ফিরে আসে।",
+     "start": 36.5,
+     "end": 40.5,
+     "evidence": [
+      "nhs-smoking-stress",
+      "cdc-smokeless",
+      "medline-nicotine"
+     ],
+     "cue": {
+      "view": "reward",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "striatum",
+       "prefrontal"
+      ],
+      "labels": [
+       "striatum"
+      ],
+      "paths": [
+       "reward"
+      ],
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 5,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "poses": {
+        "hero": "sit"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "te-belief-4c",
      "text": "ছাড়তে পারলে দুশ্চিন্তা কমে বলেই দেখা গেছে। মনের ওষুধ চললে আগে ডাক্তারকে জানান।",
-     "start": 39.5,
-     "end": 47.8,
+     "start": 40.5,
+     "end": 48.8,
      "evidence": [
       "nhs-stopping-smoking"
      ],
      "cue": {
-      "view": "three"
+      "view": "pair",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "toLeft"
+       }
+      },
+      "labels": [],
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
      },
      "audio": null
     }
    ],
-   "duration": 47.8
+   "duration": 48.8
   },
   {
    "id": "te-thread",
@@ -1930,7 +2281,20 @@
       "nice-gad-assess"
      ],
      "cue": {
-      "view": "face"
+      "view": "body",
+      "stage": {
+       "place": "uthan",
+       "away": [
+        "near",
+        "by"
+       ],
+       "poses": {
+        "hero": "press"
+       },
+       "glow": [
+        "hot-head"
+       ]
+      }
      },
      "audio": null
     },
@@ -1943,7 +2307,12 @@
       "nhs-child-anxiety"
      ],
      "cue": {
-      "view": "talk"
+      "view": "talk",
+      "stage": {
+       "place": "chamber",
+       "away": [],
+       "glow": []
+      }
      },
      "audio": null
     },
@@ -2044,7 +2413,7 @@
      "poses": {
       "hero": "stir",
       "near": "toRight",
-      "by": "standing"
+      "by": "heed"
      },
      "stretch": 0.25
     }
@@ -2213,7 +2582,12 @@
    "version": "0.5.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: te-belief-2b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.6.0",
+   "date": "2026-12-24",
+   "note": "জট, ভুল ধারণা ও ডাক্তারের দৃশ্য পালিশ: বাইরে, ভেতরে, আবার মানুষের মুখে। নতুন তথ্য নেই। ফোনে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 315.4
+ "duration": 317.8
 }

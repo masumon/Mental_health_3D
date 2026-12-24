@@ -4,7 +4,7 @@
 // The wall keeps pale squares and the eye keeps drawing what stood there. At the tubewell the talk stops.
 // A child thinks it was her doing. The father says "fine". An aunt brings food and asks nothing. Three empty places get something new.
 import { calm, inner, start } from './shared.mjs';
-import { moment, sourcesOf } from './body.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const heavy = { heartRate: 78, breathRate: 14, breathDepth: 0.35, tension: 0.25 };
 const uneasy = { heartRate: 92, breathRate: 17, breathDepth: 0.4, tension: 0.35 };
@@ -15,7 +15,7 @@ const mousumi = { voice: 'other', who: 'hero' }, titli = { voice: 'other', who: 
 export default {
   schemaVersion: '1.1.0',
   id: 'after-divorce',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'তালাক বা আলাদা হওয়ার পর',
   subtitle: 'মৌসুমীর অর্ধেক খালি ঘর',
   audience: 'যাঁর সংসার ভেঙেছে, তাঁর সন্তান, পরিবার আর পাড়ার মানুষ',
@@ -37,13 +37,14 @@ export default {
     },
     {
       id: 'tl-body', title: 'শরীরও টের পায়', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('adha', 'bed', { ...alone, poses: { hero: 'awake' }, stretch: 0.7, mood: 0.25 }, { physiology: uneasy }),
+      state: start('adha', 'chest', { ...alone, poses: { hero: 'hold' }, stretch: 0.7, mood: 0.25 }, { physiology: uneasy }),
       segments: [
         { text: 'সংসার ভাঙলে শরীর আর মন দুটোই জোরে সাড়া দেয়। এটা দুর্বলতা নয়।', ev: ['healthdirect-divorce'] },
         { text: 'রাতে মাথা পাহারায় থাকে। চোখ বন্ধ, ঘুম নেই।', ev: [...sourcesOf('wide-awake'), 'healthdirect-divorce'], cue: moment('wide-awake', { ...adult }) },
         { text: 'পেট মোচড় দেয়। ভাত নামতে চায় না।', ev: [...sourcesOf('belly-knot'), 'apa-stress'], cue: moment('belly-knot', { ...adult }) },
-        { text: 'দিনে শরীর ভারী। একটা থালা ধোয়াও বড় কাজ লাগে।', ev: sourcesOf('low-energy'), cue: moment('low-energy', { ...adult }) },
-        { text: 'তবে বুকে তীব্র চাপ বা ব্যথা হলে মনের কষ্ট ধরে নেবেন না। আগে হাসপাতাল।', ev: ['nhs-chest-pain'], cue: moment('heart-race', { ...adult }) },
+        { text: 'দিনে শরীর ভারী। একটা থালা ধোয়াও বড় কাজ লাগে।', ev: sourcesOf('low-energy'), cue: leave('wide', { ...alone, poses: { hero: 'low' } }, { body: 'low' }) },
+        { text: 'তবে বুকে তীব্র চাপ বা ব্যথা হলে মনের কষ্ট ধরে নেবেন না।', ev: ['nhs-chest-pain'], cue: moment('heart-race', { ...adult }) },
+        { id: 'tl-body-5b', text: 'আগে হাসপাতাল।', ev: ['nhs-chest-pain'], cue: leave('face', { ...alone, poses: { hero: 'notice' } }) },
       ],
     },
     {
@@ -51,9 +52,10 @@ export default {
       state: start('adha', 'wide', { ...alone, poses: { hero: 'blank' }, stretch: 0.9, mood: 0.35 }, { physiology: uneasy }),
       segments: [
         { text: 'আমিই কি হারলাম?', ev: [], ...inner, cue: { stage: { thoughts: ['আমিই কি হারলাম?'] } } },
-        { text: 'লোকে কী বলবে? মেয়েটার কী হবে?', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['লোকে কী বলবে?', 'মেয়েটার কী হবে?'] } } },
-        { text: 'কখনো একটু হালকাও লাগে। তারপর সেই হালকা লাগার জন্যই লজ্জা।', ev: [], cue: { view: 'chest', stage: { thoughts: [], poses: { hero: 'hold' } } } },
-        { text: 'মানুষ বেঁচে থাকলেও শোক হয়। দুঃখ, রাগ, অপরাধবোধ, অসাড়তা একসঙ্গে আসতে পারে। কোনো ঠিক নিয়ম নেই।', ev: ['nhs-grief'], cue: { view: 'room', ease: 7, stage: { poses: { hero: 'tired' } } } },
+        { text: 'লোকে কী বলবে? মেয়েটার কী হবে?', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'press' }, thoughts: ['লোকে কী বলবে?', 'মেয়েটার কী হবে?'] } } },
+        { text: 'কখনো একটু হালকাও লাগে।', ev: [], cue: { view: 'chest', stage: { thoughts: [], mood: 0.1, poses: { hero: 'loosen' } } } },
+        { id: 'tl-thoughts-3b', text: 'তারপর সেই হালকা লাগার জন্যই লজ্জা।', ev: [], cue: { view: 'face', ease: 5, stage: { mood: 0.35, poses: { hero: 'ashamed' } } } },
+        { text: 'মানুষ বেঁচে থাকলেও শোক হয়। দুঃখ, রাগ, অপরাধবোধ, অসাড়তা একসঙ্গে আসতে পারে। কোনো ঠিক নিয়ম নেই।', ev: ['nhs-grief'], cue: { view: 'room', ease: 7, stage: { poses: { hero: 'absent' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার সঙ্গে কোনটা মেলে?',
@@ -97,7 +99,7 @@ export default {
         { text: 'জাহিদ এখন ভাড়া ঘরে একা থাকে। সন্ধ্যায় চায়ের দোকানে বসে।', ev: [], cue: { ease: 5 } },
         { text: 'ভালো আছি। কাজের চাপ একটু।', ev: [], ...jahid, cue: { view: 'from', stage: { poses: { near: 'toRight', hero: 'toLeft' } } } },
         { text: '৪৭ জন পুরুষের এক গবেষণায় কষ্ট লুকানোর কথা এসেছে। ভয়, লোকে কী ভাববে।', ev: ['oliffe-2022'], cue: { view: 'pair', ease: 6, stage: { poses: { near: 'absent' } } } },
-        { text: 'তবু সেই ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন।', ev: ['oliffe-2022'], cue: { view: 'pair', stage: { poses: { near: 'tired', hero: 'toLeft' } } } },
+        { text: 'তবু সেই ৪৭ জনের ৩৯ জন বন্ধুকে বলেছিলেন।', ev: ['oliffe-2022'], cue: { view: 'wide', stage: { poses: { near: 'tired', hero: 'toLeft' } } } },
         { text: 'ভালো না থাকলেও বলা যায়, বাবা। চা নিয়ে বসো।', ev: [], ...seller, cue: { view: 'tea' } },
         { text: 'ফোনে মেয়ে। জাহিদ "মা কী করে?" জিজ্ঞেস করতে গিয়েও থামে।', ev: ['better-health-children'], cue: { view: 'from', stage: { poses: { near: 'call' } } } },
         { text: 'আজ স্কুলে কী আঁকলে, মা?', ev: [], ...jahid, cue: { view: 'from', ease: 6, stage: { poses: { near: 'call' } } } },
@@ -147,10 +149,10 @@ export default {
       id: 'tl-help', title: 'কখন একা সামলানো নয়', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide', { poses: { hero: 'sit', near: 'toRight', doctor: 'listen' } }),
       segments: [
-        { text: 'বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক দিন থাকে।', ev: ['sbarra-2015'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'দুই সপ্তাহ ধরে রোজ মন খারাপ, বা রোজকার কাজ আটকে গেলে দেখান। যত আগে, তত ভালো।', ev: ['nhs-low-mood', 'healthdirect-divorce'], ...doctor, cue: { view: 'talk', stage: { poses: { hero: 'toLeft' } } } },
+        { text: 'বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক বেশি হয়।', ev: ['sbarra-2015'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'দুই সপ্তাহ ধরে রোজ মন খারাপ, বা রোজকার কাজ আটকে গেলে দেখান। যত আগে, তত ভালো।', ev: ['nhs-low-mood', 'healthdirect-divorce', 'who-depression'], ...doctor, cue: { view: 'talk', stage: { poses: { hero: 'toLeft' } } } },
         { text: 'কোথায় যাবেন বুঝতে না পারলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'], cue: { view: 'pair' } },
-        { text: 'দেনমোহর, ভরণপোষণ বা সন্তানের কাগজ নিয়ে প্রশ্ন? সরকারি আইনি সহায়তা, ১৬৬৯৯। ফোনে টাকা লাগে না।', ev: ['bd-16699'], cue: { view: 'talk' } },
+        { text: 'দেনমোহর, ভরণপোষণ বা সন্তানের কাগজ নিয়ে প্রশ্ন? সরকারি আইনি সহায়তা, ১৬৬৯৯। ফোনে টাকা লাগে না।', ev: ['bd-16699', 'bd-legal-aid-2000'], cue: { view: 'talk' } },
         { text: 'ঘরে মারধর বা ভয় থাকলে, আগে বা এখন, ১০৯।', ev: ['bd-109'], cue: { view: 'pair' } },
         { text: 'কেউ এখনই বিপদে থাকলে, বা বুকে তীব্র চাপ হলে, দরকারে ৯৯৯।', ev: ['nhs-chest-pain', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
         { text: 'কথা বলার মানুষ না পেলে কান পেতে রই, বেলা ৩টা থেকে রাত ৩টা। ০৯৬১২-১১৯৯১১।', ev: ['kaan-pete-roi'], cue: { view: 'pair', stage: { glow: [] } } },
@@ -180,7 +182,7 @@ export default {
   keyTerms: [
     { term: 'বিচ্ছেদের শোক', en: 'Grief after separation', meaning: 'মানুষটা বেঁচে আছেন, তবু সম্পর্ক, অভ্যাস আর ভবিষ্যতের ছবি হারায়। সেই হারানোরও শোক হয়।', evidence: ['nhs-grief'] },
     { term: 'সামলে ওঠা', en: 'Resilience', meaning: 'ধাক্কা খেয়েও ধীরে নিজের মতো চলতে পারা। বেশির ভাগ মানুষ পারেন, আর কারও কারও সাহায্য লাগে।', evidence: ['sbarra-2015'] },
-    { term: 'আইনি সহায়তা', en: 'Legal aid', meaning: 'দেনমোহর, ভরণপোষণ বা সন্তানের বিষয়ে সরকারি পরামর্শের ফোন, ১৬৬৯৯।', evidence: ['bd-16699'] },
+    { term: 'আইনি সহায়তা', en: 'Legal aid', meaning: 'দেনমোহর, ভরণপোষণ বা সন্তানের বিষয়ে সরকারি পরামর্শের ফোন, ১৬৬৯৯।', evidence: ['bd-16699', 'bd-legal-aid-2000'] },
   ],
   checks: [
     { id: 'q1', question: 'তিতলি ভাবে, তার দোষে বাবা চলে গেছে। কী করবেন?', options: ['কথা ঘুরিয়ে দেবেন', 'বারবার বলবেন, তোমার দোষ নেই', 'কার দোষ, খুলে বলবেন'], answer: 1, explain: 'শিশু সহজেই নিজেকে দায়ী ভাবে। একবার নয়, বারবার বলতে হয়।', scene: 'tl-child', evidence: ['better-health-children'] },
@@ -202,5 +204,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'মৌসুমী, তিতলি ও জাহিদের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'মৌসুমী, তিতলি ও জাহিদের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-24', note: 'দুর্বল দৃশ্য পালিশ: ভারী শরীর বাইরে থেকে, হালকা লাগা আর লজ্জা আলাদা, বুকে ব্যথায় আগে হাসপাতাল নিজের ছবিতে। কথা একই। বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -120,10 +120,10 @@ def lesson(name):
         if s.get('note'): says(t, f'{s["id"]}-note', s['note'], [], 'পর্দার ছোট লেখা')
         i = s.get('interaction')
         if i:
-            says(t, f'{s["id"]}-ask', i['prompt'], [], 'ছোঁয়ার কাজ')
-            for k, o in enumerate(i.get('options', []), 1):
+            says(t, f'{s["id"]}-ask', i['prompt'] + (f'\n{i["note"]}' if i.get('note') else ''), [], 'ছোঁয়ার কাজ')
+            for k, o in enumerate(i.get('options') or i.get('spots') or [], 1):
                 fit = {True: ' (ভালো উত্তর)', False: ' (কষ্ট বাড়ায়)'}.get(o.get('fits'), '')
-                says(t, f'{s["id"]}-reply-{k}', f'"{o["text"]}"{fit}\nউত্তরে: {o["reply"]}', o.get('evidence', []), 'বেছে নিলে')
+                says(t, f'{s["id"]}-reply-{k}', f'"{o.get("text") or o["name"]}"{fit}\nউত্তরে: {o["reply"]}', o.get('evidence', []), 'বেছে নিলে')
             for k in ('success', 'done'):
                 if i.get(k): says(t, f'{s["id"]}-done', i[k], [], 'শেষ হলে')
     doc.add_heading('শেষের পাতা', 2)
@@ -172,8 +172,6 @@ for name, d in h['doors'].items():
 for x in [em['emergency'], *em['helplines']]: says(t, x['dial'], f'{x["name"]}: {x["number"]}\n{x["detail"]} {x.get("note", "")}', [x['evidence']], f'নম্বর, {bn(em["verified"])} তারিখে মেলানো')
 for x in em['places']: says(t, 'place', f'{x["name"]}\n{x["detail"]}', x['evidence'], 'ঠিকানা')
 
-for name in STORIES: lesson(name)
-
 # ---------- sources and decision
 doc.add_page_break(); doc.add_heading('সূত্রের তালিকা', 1)
 t = grid([12, 105, 85, 65], ['', 'সূত্র', 'যা সমর্থন করে', 'সীমাবদ্ধতা'])
@@ -184,7 +182,7 @@ for i in order:
 doc.add_page_break(); doc.add_heading('সিদ্ধান্ত', 1)
 para(doc, 'এই অংশ শুধু পর্যালোচক নিজে পূরণ করবেন।', soft=True)
 t = grid([70, 197], ['বিষয়', 'পর্যালোচকের লেখা'])
-for x in ('রাকিবের গল্প', 'রহিমার গল্প', 'নাবিলার গল্প', 'সোহেলের গল্প', 'আরও গভীরে (প্যানিকের সময় মস্তিষ্ক ও শরীর)', 'শান্ত হওয়ার পাতা, কোথায় কষ্ট?, সাহায্যের পাতা'):
+for x in (*(load(f'src/content/lessons/{s}.json')['title'] for s in STORIES), 'শান্ত হওয়ার পাতা, কোথায় কষ্ট?, সাহায্যের পাতা'):
     c = row(t); para(c[0], x, bold=True); para(c[1], '☐ প্রকাশের উপযুক্ত   ☐ লেখা বদলের পর উপযুক্ত   ☐ এখনো উপযুক্ত নয়'); c[1].add_paragraph()
 for x in ('সবচেয়ে জরুরি তিনটি বদল', 'নাম ও পেশা', 'যোগ্যতা ও নিবন্ধন', 'স্বার্থের সংঘাত আছে কি না', 'তারিখ', 'স্বাক্ষর'):
     c = row(t); para(c[0], x, bold=True); [c[1].add_paragraph() for _ in range(3 if 'বদল' in x else 1)]

@@ -31,7 +31,7 @@ Batch several fixes into one round when they can be tested together: each PC run
 
 ## What the cloud cannot do, and how to get it done
 
-- **WebGL, pictures, browser suites:** no GPU here. Ask the PC through **Waiting for the PC**.
+- **A real graphics card and speed:** 3D is drawn by software here. Browser suites and stills do run (put `E2E_SCALE=0.3` in front, see [testing](testing.md)): run your own story's suite before you push; the shared ones and the full redraw belong to the cloud test agent. How fast a phone is, only a phone can tell.
 - **People models** (`tools/people/build.mjs <mhdir> <name>`): needs the MakeHuman base mesh, skeleton, weights and targets. They are CC0 ([makehumancommunity/makehuman](https://github.com/makehumancommunity/makehuman), `LICENSE.ASSETS.md`). You may sparse-clone `makehuman/data/3dobjs`, `rigs`, `targets` and flatten the targets as the PC did, or change the specs in `tools/people/people.mjs` and ask the PC to rebuild: write the names under **Waiting for the PC**.
 - **Anything that needs the owner** (money, accounts, keys, terms, release, his eye, ear or phone): write it in pc-report under **For the owner**, in Bengali, in the fixed form of [needs](needs.md).
 

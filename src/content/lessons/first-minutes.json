@@ -240,7 +240,8 @@
      "start": 0,
      "end": 5.4,
      "evidence": [
-      "mind-panic-help"
+      "mind-panic-help",
+      "nhs-wales-panic"
      ],
      "cue": {
       "view": "face"
@@ -253,7 +254,8 @@
      "start": 5.4,
      "end": 10.9,
      "evidence": [
-      "mind-panic-help"
+      "mind-panic-help",
+      "cleveland-sns"
      ],
      "cue": {
       "view": "heart",
@@ -691,7 +693,7 @@
       "mate"
      ],
      "poses": {
-      "hero": "jolt",
+      "hero": "startle",
       "near": "toLeft"
      }
     }
@@ -704,7 +706,7 @@
      "end": 5.2,
      "evidence": [],
      "cue": {
-      "view": "face"
+      "view": "chest"
      },
      "audio": null
     },
@@ -1261,9 +1263,9 @@
     },
     {
      "id": "fm-drunk-5",
-     "text": "ডেকে জাগানো না গেলে বা শ্বাস থেমে থেমে চললে এখনই ৯৯৯।",
+     "text": "ডেকে জাগানো না গেলে, খিঁচুনি হলে বা শ্বাস থেমে থেমে চললে এখনই ৯৯৯।",
      "start": 21.5,
-     "end": 27.4,
+     "end": 28.6,
      "evidence": [
       "nhs-alcohol-poisoning",
       "bd-999"
@@ -1277,8 +1279,8 @@
     {
      "id": "fm-drunk-6",
      "text": "বকাঝকা কাল। আজ শুধু প্রাণটা।",
-     "start": 27.4,
-     "end": 31,
+     "start": 28.6,
+     "end": 32.2,
      "evidence": [],
      "cue": {
       "view": "wide"
@@ -1286,7 +1288,7 @@
      "audio": null
     }
    ],
-   "duration": 31
+   "duration": 32.2
   },
   {
    "id": "fm-fit",
@@ -1667,9 +1669,9 @@
     },
     {
      "id": "fm-faint-2",
-     "text": "শ্বাস চললে চিত করে শোয়ান, পা দুটো উঁচু করে দিন।",
+     "text": "শ্বাস স্বাভাবিক চললে চিত করে শোয়ান, পা দুটো উঁচু করে দিন।",
      "start": 3.7,
-     "end": 9.2,
+     "end": 10.1,
      "evidence": [
       "nhs-fainting"
      ],
@@ -1681,8 +1683,8 @@
     {
      "id": "fm-faint-3",
      "text": "গর্ভবতী হলে কাত করে।",
-     "start": 9.2,
-     "end": 12.2,
+     "start": 10.1,
+     "end": 13.1,
      "evidence": [
       "nhs-fainting"
      ],
@@ -1699,8 +1701,8 @@
     {
      "id": "fm-faint-4",
      "text": "এক মিনিটে হুঁশ না ফিরলে, শ্বাস না চললে বা বুকে ব্যথা থাকলে ৯৯৯।",
-     "start": 12.2,
-     "end": 19,
+     "start": 13.1,
+     "end": 19.9,
      "evidence": [
       "nhs-fainting",
       "bd-999"
@@ -1712,7 +1714,7 @@
      "audio": null
     }
    ],
-   "duration": 19
+   "duration": 19.9
   },
   {
    "id": "fm-life",
@@ -1818,9 +1820,9 @@
     },
     {
      "id": "fm-life-4",
-     "text": "লজ্জা দেবেন না, তর্ক করবেন না। একা রাখবেন না।",
+     "text": "দোষ না ধরে মন দিয়ে শুনুন। একা রাখবেন না।",
      "start": 14.7,
-     "end": 19.9,
+     "end": 19.5,
      "evidence": [
       "who-suicide",
       "nhs-helping-others"
@@ -1833,8 +1835,8 @@
     {
      "id": "fm-life-5",
      "text": "ক্ষতি হতে পারে এমন জিনিস নাগালের বাইরে রাখুন।",
-     "start": 19.9,
-     "end": 25.1,
+     "start": 19.5,
+     "end": 24.7,
      "evidence": [
       "who-suicide"
      ],
@@ -1846,8 +1848,8 @@
     {
      "id": "fm-life-6",
      "text": "এখনই বিপদ মনে হলে ৯৯৯, বা কাছের হাসপাতাল। সঙ্গে যান।",
-     "start": 25.1,
-     "end": 30.9,
+     "start": 24.7,
+     "end": 30.5,
      "evidence": [
       "who-suicide",
       "bd-999"
@@ -1861,8 +1863,8 @@
     {
      "id": "fm-life-7",
      "text": "কথাটা যদি আপনার নিজের হয়, এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 30.9,
-     "end": 37.3,
+     "start": 30.5,
+     "end": 36.9,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -1872,7 +1874,7 @@
      "audio": null
     }
    ],
-   "duration": 37.3
+   "duration": 36.9
   },
   {
    "id": "fm-after",
@@ -2102,5 +2104,5 @@
    "note": "প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 271.4
+ "duration": 273.1
 }

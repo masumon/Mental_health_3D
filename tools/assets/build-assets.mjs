@@ -1,10 +1,11 @@
 /**
  * Builds the web-ready anatomy GLBs from BodyParts3D 4.0 geometry.
  *
- * Usage: node tools/assets/build-assets.mjs <dir with atlas.json and body-*.bin>
+ * Usage: node tools/assets/build-assets.mjs <dir with atlas.json and body-*.bin> <dir with the HuBMAP .glb files> [brain|body]
  *
  * Input buffers: github.com/ashemag/human-atlas public/models (BodyParts3D 4.0
  * repacked, CC BY 4.0). Every change made here is listed in docs/assets-and-licences.md.
+ * Lungs, womb and ovaries: HuBMAP Human Reference Atlas (Visible Human), CC BY 4.0; see tools/assets/reference.mjs.
  * Steps: select meshes -> merge per teaching structure -> weld -> clip skin ->
  * simplify -> bake vertex ambient occlusion -> quantise -> meshopt compress.
  */
@@ -16,9 +17,12 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { quantize, reorder } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { chest, lungs, pupils, vessel, womb } from './reference.mjs';
 
 const src = process.argv[2];
 if (!src) throw new Error('usage: build-assets.mjs <atlas model dir>');
+const reference = process.argv[3];
+if (!reference) throw new Error('the second folder, with the HuBMAP files, is missing');
 const root = resolve(import.meta.dirname, '../..');
 const out = join(root, 'public/models');
 mkdirSync(out, { recursive: true });
@@ -95,6 +99,12 @@ function simplify(m, ratio) {
   return compact(m.pos, m.nor, idx);
 }
 
+/** The inner layer of a part: the same shape drawn in by `by` metres. */
+function inset(m, by) {
+  if (!by) return m;
+  return { ...m, pos: m.pos.map((v, i) => v - m.nor[i] * by) };
+}
+
 function rays() {
   const r = [];
   const g = Math.PI * (3 - Math.sqrt(5));
@@ -123,9 +133,12 @@ function occluder(meshes) {
   return { bvh: new MeshBVH(g), size: g.boundingSphere.radius };
 }
 
-function bakeAO(m, occ) {
+function bakeAO(m, occ, shade, dark) {
   const n = m.pos.length / 3, ao = new Uint8Array(n * 4).fill(255);
-  if (!occ) return ao;
+  if (!occ) {
+    if (dark) for (let i = 0; i < n; i++) if (dark(m.pos.subarray(i * 3, i * 3 + 3))) ao[i * 4] = ao[i * 4 + 1] = ao[i * 4 + 2] = 0;
+    return ao;
+  }
   const far = occ.size * 0.45, eps = occ.size * 0.004;
   const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1);
   const N = new THREE.Vector3(), ray = new THREE.Ray();
@@ -139,21 +152,32 @@ function bakeAO(m, occ) {
       const h = occ.bvh.raycastFirst(ray, THREE.DoubleSide);
       open += !h || h.distance > far ? 1 : Math.min(1, (h.distance / far) ** 0.7);
     }
-    const v = Math.round(255 * Math.max(0.12, open / DIRS.length));
+    const v = Math.round(255 * Math.max(0.12, (open / DIRS.length) * (shade ? shade(m.pos.subarray(i * 3, i * 3 + 3)) : 1)));
     ao[i * 4] = ao[i * 4 + 1] = ao[i * 4 + 2] = v;
   }
   return ao;
 }
 
+/** Meshes that come from the second source. Each returns { mesh, shade?(position) } in body metres. */
+const FROM = { lungs, womb };
+const inPupil = ({ at, radius }) => (p) => Math.hypot(Math.abs(p[0]) - at[0], p[1] - at[1]) < radius * 1.02;
+const idsOf = (g) => g.ids ?? atlas.parts.filter((p) => p.system === g.match.system && new RegExp(g.match.name, 'i').test(p.name)).map((p) => p.id).concat(g.extra ?? []);
+const bodyIds = (node) => [...new Set(idsOf(cfg.assets.body.find((g) => g.node === node)))];
+chest(bodyIds('ribcage'), bodyIds('diaphragm'));
 const report = {};
+const only = process.argv[4];
 for (const [name, groups] of Object.entries(cfg.assets)) {
+  if (only && name !== only) continue;
   const base = new Map();
   for (const g of groups) {
-    const ids = g.ids ?? atlas.parts
-      .filter((p) => p.system === g.match.system && new RegExp(g.match.name, 'i').test(p.name))
-      .map((p) => p.id).concat(g.extra ?? []);
-    const uniq = [...new Set(ids)];
-    base.set(g.node, { g, ids: uniq, mesh: simplify(merge(uniq.map(readPart), g.clipBelow), g.ratio ?? 1) });
+    if (g.from) {
+      const near = (ids) => merge(ids.map(readPart));
+      const { mesh, shade, source } = await FROM[g.from]({ dir: reference, g, near, merge });
+      base.set(g.node, { g: { ...g, shade }, ids: source, mesh: simplify(mesh, g.ratio ?? 1) });
+      continue;
+    }
+    const uniq = [...new Set(idsOf(g))];
+    base.set(g.node, { g, ids: uniq, mesh: simplify(inset(merge([...uniq.map(readPart), ...(g.join ? vessel(g.join.way, ...g.join.radius) : []), ...(g.pupil ? pupils(g.pupil) : [])], g.clipBelow), g.inset), g.ratio ?? 1) });
   }
   const occs = new Map();
   const occFor = (g) => {
@@ -166,12 +190,12 @@ for (const [name, groups] of Object.entries(cfg.assets)) {
   };
   for (const [tier, k] of Object.entries(TIERS)) {
     const doc = new Document();
-    doc.getRoot().getAsset().copyright = 'BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International. Modified.';
+    doc.getRoot().getAsset().copyright = 'BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International. Lungs, womb and ovaries: HuBMAP Human Reference Atlas, CC BY 4.0. Modified.';
     const buf = doc.createBuffer(), scene = doc.createScene(name);
     let tris = 0;
     for (const { g, ids, mesh } of base.values()) {
       const m = simplify(mesh, k);
-      const ao = bakeAO(m, occFor(g));
+      const ao = bakeAO(m, occFor(g), g.shade, g.pupil && inPupil(g.pupil));
       const acc = (type, arr, norm) => doc.createAccessor().setType(type).setArray(arr).setNormalized(!!norm).setBuffer(buf);
       const prim = doc.createPrimitive()
         .setIndices(acc('SCALAR', m.pos.length / 3 < 65535 ? Uint16Array.from(m.idx) : m.idx))
@@ -197,4 +221,6 @@ for (const [name, groups] of Object.entries(cfg.assets)) {
     console.log(file, `${(bin.length / 1024).toFixed(0)} KB`, `${tris} triangles`);
   }
 }
-writeFileSync(join(root, 'tools/assets/build-report.json'), JSON.stringify(report, null, 1) + '\n');
+const reportFile = join(root, 'tools/assets/build-report.json');
+if (only) Object.assign(report, { ...JSON.parse(readFileSync(reportFile, 'utf8')), ...report });
+writeFileSync(reportFile, JSON.stringify(report, null, 1) + '\n');

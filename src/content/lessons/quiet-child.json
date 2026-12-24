@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "quiet-child",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "কথা থেমে যায়, কথা আটকায়",
  "subtitle": "তোয়া, সামির ও কাগজের পাখি",
  "audience": "যে শিশু ঘরে কথা বলে কিন্তু স্কুলে পারে না, যে শিশু তোতলায়, আর তাদের মা-বাবা, নানি, শিক্ষক ও বন্ধু",
@@ -408,7 +408,7 @@
      ],
      "stretch": 1,
      "poses": {
-      "hero": "frozen",
+      "hero": "tense",
       "near": "toRight"
      }
     }
@@ -484,7 +484,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "solid",
+       "voice-box": "solid",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "airways",
@@ -505,7 +536,13 @@
       "narrow": 0,
       "stage": {
        "inside": 1,
-       "thoughts": []
+       "thoughts": [],
+       "away": [
+        "up",
+        "mate",
+        "teacher",
+        "ma"
+       ]
       }
      },
      "audio": null
@@ -560,7 +597,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala",
@@ -584,7 +652,14 @@
       "narrow": 0,
       "stage": {
        "inside": 1,
-       "thoughts": []
+       "thoughts": [],
+       "away": [
+        "up",
+        "mate",
+        "teacher",
+        "came",
+        "ma"
+       ]
       }
      },
      "audio": null
@@ -755,7 +830,7 @@
       "nhs-stammering"
      ],
      "cue": {
-      "view": "row",
+      "view": "stand",
       "stage": {
        "glow": [
         "again"
@@ -773,6 +848,7 @@
       "nhs-stammering"
      ],
      "cue": {
+      "view": "row",
       "stage": {
        "glow": [
         "long"
@@ -790,10 +866,14 @@
       "nhs-stammering"
      ],
      "cue": {
+      "view": "stand",
       "stage": {
        "glow": [
         "block"
-       ]
+       ],
+       "poses": {
+        "near": "ashamed"
+       }
       }
      },
      "audio": null
@@ -942,9 +1022,9 @@
     },
     {
      "id": "qc-why-3",
-     "text": "কথা বলতে মস্তিষ্কের কয়েকটা জায়গা একসঙ্গে কাজ করে।",
+     "text": "কথা বলতে মস্তিষ্কের আলাদা জায়গা আছে। বাকি অংশও সঙ্গে কাজ করে।",
      "start": 7.8,
-     "end": 13.5,
+     "end": 14.5,
      "evidence": [
       "ninds-brain"
      ],
@@ -1008,8 +1088,8 @@
     {
      "id": "qc-why-4",
      "text": "তোতলালে সেই কাজে ছোট তফাত থাকতে পারে।",
-     "start": 13.5,
-     "end": 18,
+     "start": 14.5,
+     "end": 19,
      "evidence": [
       "nhs-stammering"
      ],
@@ -1021,13 +1101,13 @@
     {
      "id": "qc-why-5",
      "text": "যুক্তরাজ্যের হিসাবে ছোটদের ১২ জনে প্রায় ১ জন কোনো সময় তোতলায়।",
-     "start": 18,
-     "end": 24.9,
+     "start": 19,
+     "end": 25.9,
      "evidence": [
       "nhs-stammering"
      ],
      "cue": {
-      "view": "face",
+      "view": "wide",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -1065,7 +1145,38 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1086,9 +1197,9 @@
     },
     {
      "id": "qc-why-6",
-     "text": "তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন।",
-     "start": 24.9,
-     "end": 31.1,
+     "text": "তিনজনে প্রায় দুজন পরে সাবলীল হয়। কার কবে হবে, আগে বলা কঠিন।",
+     "start": 25.9,
+     "end": 32.5,
      "evidence": [
       "nhs-stammering",
       "nhs111w-stammering"
@@ -1103,8 +1214,8 @@
     {
      "id": "qc-why-7",
      "text": "তাই তোতলানো দেখলে স্পিচ থেরাপিস্টকে দেখান।",
-     "start": 31.1,
-     "end": 36,
+     "start": 32.5,
+     "end": 37.4,
      "evidence": [
       "evelina-speech",
       "nhs-stammering"
@@ -1116,7 +1227,7 @@
     }
    ],
    "note": "বড়দেরও প্রায় ৫০ জনে ১ জন তোতলান, যুক্তরাজ্যের হিসাবে। দেশের হিসাব জানা নেই।",
-   "duration": 36
+   "duration": 37.4
   },
   {
    "id": "qc-belief",
@@ -1416,7 +1527,7 @@
      ],
      "poses": {
       "hero": "sit",
-      "up": "standing",
+      "up": "rooted",
       "mate": "toRight",
       "teacher": "standing"
      }
@@ -1447,7 +1558,10 @@
       "stage": {
        "glow": [
         "block"
-       ]
+       ],
+       "poses": {
+        "up": "rooted"
+       }
       }
      },
      "audio": null
@@ -1495,6 +1609,11 @@
        "breathRate": 13,
        "breathDepth": 0.45,
        "tension": 0
+      },
+      "stage": {
+       "poses": {
+        "up": "stand"
+       }
       }
      },
      "audio": null
@@ -1519,9 +1638,9 @@
     },
     {
      "id": "qc-wait-7",
-     "text": "দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক তাঁর উত্তর শোনেননি।",
+     "text": "দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক বলতেন, কিছুই বোঝা যায়নি।",
      "start": 23.3,
-     "end": 30,
+     "end": 30.6,
      "evidence": [
       "ds-speech"
      ],
@@ -1533,8 +1652,8 @@
     {
      "id": "qc-wait-8",
      "text": "নকল করা বা হাসা ঠাট্টা নয়। কেউ করলে শিক্ষককে বলুন।",
-     "start": 30,
-     "end": 35.7,
+     "start": 30.6,
+     "end": 36.3,
      "evidence": [
       "stopbullying-kids",
       "childline-bullying"
@@ -1571,7 +1690,7 @@
     }
    },
    "note": "মিনিটের স্পন্দনগুলো শুধু বোঝানোর জন্য নেওয়া উদাহরণ।",
-   "duration": 35.7
+   "duration": 36.3
   },
   {
    "id": "qc-steps",
@@ -1836,7 +1955,8 @@
      "end": 17.1,
      "evidence": [
       "nhs-stammering",
-      "nhs-stammering-care"
+      "nhs-stammering-care",
+      "nhs111w-stammering"
      ],
      "cue": {
       "view": "three"
@@ -2030,7 +2150,7 @@
      "end": 8.6,
      "evidence": [],
      "cue": {
-      "view": "hand",
+      "view": "touch",
       "stage": {
        "glow": [
         "gift"
@@ -2207,7 +2327,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "বড়দের তোতলানো নিয়ে এক লাইন যোগ। চালিয়ে দেখা হয়নি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: জমে যাওয়ার দৃশ্যে তোয়াকে দেখাই যেত না, এখন সে বেঞ্চে শক্ত হয়ে বসে; সামিরের মাথা আর কাটা নেই; দাঁড়ানো সামিরের হাত দেখা যায়। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 263.3
+ "duration": 265.3
 }

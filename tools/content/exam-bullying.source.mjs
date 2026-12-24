@@ -1,5 +1,5 @@
 // Arko, sixteen: the night before the exam, and the school field.
-import { back, brain, calm, high, into, person, rising, start } from './shared.mjs';
+import { back, brain, calm, high, into, lungs, person, rising, start } from './shared.mjs';
 
 const arko = { voice: 'inner', who: 'hero' }, baba = { voice: 'companion', who: 'near' }, himel = { voice: 'companion', who: 'near' };
 const doctor = { voice: 'other', who: 'doctor' }, khala = { voice: 'other', who: 'by' }, shihab = { voice: 'other', who: 'by' }, sir = { voice: 'other', who: 'teacher' };
@@ -9,7 +9,7 @@ const alone = { away: ['near', 'by'] }, withBaba = { away: ['by'] }, atDoor = { 
 const facing = { away: ['near', 'teacher'] }, beside = { away: ['teacher'] };
 
 export default {
-  schemaVersion: '1.1.0', id: 'exam-bullying', version: '0.2.0',
+  schemaVersion: '1.1.0', id: 'exam-bullying', version: '0.3.0',
   title: 'সাদা পাতার দেয়াল', subtitle: 'পরীক্ষার ভয় আর বুলিং, অর্কের চোখে',
   audience: '১০ থেকে ১৭ বছরের ছেলেমেয়ে, তাদের বাবা-মা, বন্ধু আর শিক্ষক',
   ages: ['teen'],
@@ -22,7 +22,7 @@ export default {
       state: start('porar', 'wide', { ...alone, stretch: 0.05, poses: { hero: 'write' } }),
       segments: [
         { text: 'রাত অনেক। কাল এসএসসি।', ev: [] },
-        { text: 'অর্কের বয়স ষোলো। সারা বছর পড়েছে।', ev: [], cue: { view: 'face', ease: 4 } },
+        { text: 'অর্কের বয়স ষোলো। সারা বছর পড়েছে।', ev: [], cue: { view: 'page', ease: 4 } },
         { text: 'হঠাৎ খাতার পাতাটা সাদা হয়ে যায়।', ev: [], cue: { view: 'desk', ease: 5, physiology: rising, stage: { stretch: 0.4, poses: { hero: 'blank' } } } },
         { text: 'পাতাটা উঠে দাঁড়ায়। বড় হতে থাকে।', ev: [], cue: { view: 'page', ease: 6, physiology: high, stage: { stretch: 1 } } },
         { text: 'আমার কিছুই মনে নেই।', ev: [], ...arko, cue: { view: 'face', stage: { thoughts: ['সব ভুলে গেছি', 'ফেল করব'] } } },
@@ -31,19 +31,19 @@ export default {
     },
     {
       id: 'eb-body', title: 'হাত ঠান্ডা, পেট গোলায়', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('porar', 'hand', { ...alone, stretch: 0.9, poses: { hero: 'wipe' } }, { physiology: high }),
+      state: start('porar', 'hand', { ...alone, stretch: 0.3, poses: { hero: 'write' } }, { physiology: high }),
       segments: [
         { text: 'হাত ঠান্ডা। কলমটা পিছলে যায়।', ev: ['openstax-ans'] },
         { text: 'শরীর ভেবেছে, সামনে বিপদ।', ev: ['openstax-ans'], cue: { ...into('person', person), physiology: high, ease: 4 } },
         { text: 'অ্যাড্রিনালিন মেশে রক্তে। বুক জোরে চলে।', ev: ['openstax-adrenal', 'openstax-ans'], cue: { highlight: ['heart-ventricles'], labels: ['heart-ventricles'], paths: ['sympathetic'] } },
         { text: 'পেট গোলায়। মাথা ধরে। এটা বাহানা নয়।', ev: ['nhs-exam-stress', 'apa-stress'], cue: { ...into('torso', { ...person, stomach: 'solid' }), highlight: ['stomach'], labels: ['stomach'], ease: 4 } },
-        { text: 'বিপদটা সত্যি নয়, কিন্তু কষ্টটা সত্যি।', ev: ['openstax-ans', 'nhs-exam-stress'], cue: { ...back('chest', { poses: { hero: 'belly' } }), labels: [], ease: 4 } },
+        { text: 'বিপদটা সত্যি নয়, কিন্তু কষ্টটা সত্যি।', ev: ['openstax-ans', 'nhs-exam-stress'], cue: { ...back('face', { stretch: 0.9, poses: { hero: 'belly' } }), labels: [], ease: 4 } },
       ],
       interaction: {
         type: 'recognise', prompt: 'পরীক্ষার আগে তোমার কী হয়?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবে, কোথাও রাখা হয় না।',
         options: [
-          { text: 'পেট গোলায়', cue: { view: 'chest', stage: { poses: { hero: 'belly' } } }, reply: 'চাপে এমন হয়। হালকা কিছু খেয়ে নিও। ব্যথা বেশি বা বারবার হলে ডাক্তার দেখাও।', evidence: ['nhs-exam-stress', 'apa-stress'] },
+          { text: 'পেট গোলায়', cue: { view: 'wide', stage: { poses: { hero: 'belly' } } }, reply: 'চাপে এমন হয়। হালকা কিছু খেয়ে নিও। ব্যথা বেশি বা বারবার হলে ডাক্তার দেখাও।', evidence: ['nhs-exam-stress', 'apa-stress'] },
           { text: 'ঘুম আসে না', cue: { view: 'window', stage: { poses: { hero: 'tired' } } }, reply: 'চাপে ঘুম কমে। আজ রাতে বই একটু আগেই বন্ধ করা যাক।', evidence: ['nhs-exam-stress'] },
           { text: 'সব ভুলে গেছি মনে হয়', cue: { view: 'page', stage: { poses: { hero: 'blank' } } }, reply: 'সামনেই দেখবে, মাথার ভেতরে তখন কী হয়।', evidence: ['shields-2017'] },
           { text: 'রেগে যাই, কেউ কথা বললে', cue: { view: 'face', stage: { poses: { hero: 'tired' } } }, reply: 'চাপ অনেক সময় রাগ হয়ে বের হয়। ঘরের লোক এটা জানলে ভালো।', evidence: ['nhs-exam-stress'] },
@@ -55,17 +55,18 @@ export default {
       state: start('porar', 'page', { ...alone, stretch: 1, poses: { hero: 'blank' } }, { physiology: high }),
       segments: [
         { text: 'কাল বিকেলেও তো পারতাম!', ev: [], ...arko },
-        { text: 'মাথার গভীরে ছোট এই অংশ, হিপোক্যাম্পাস। স্মৃতি গুছিয়ে রাখে, খুঁজে আনে।', ev: ['ninds-brain'], cue: { ...into('brain', { ...brain, hippocampus: 'solid' }), cut: 1, highlight: ['hippocampus'], labels: ['hippocampus'], ease: 5 } },
+        { text: 'মাথার গভীরে ছোট এই অংশ, হিপোক্যাম্পাস। স্মৃতি গুছিয়ে রাখে, খুঁজে আনে।', ev: ['ninds-brain'], cue: { ...into('brain', { ...brain, hippocampus: 'solid' }, { stretch: 0 }), cut: 1, highlight: ['hippocampus'], labels: ['hippocampus'], ease: 5 } },
         { text: 'প্রচণ্ড চাপের মুহূর্তে খুঁজে আনাটা কঠিন হয়।', ev: ['shields-2017'], cue: { view: 'network', paths: ['threat-network'], highlight: ['amygdala', 'hippocampus'], labels: ['hippocampus'] } },
         { text: 'তুমি বোকা নও। স্মৃতিটা এই মুহূর্তে হাতে আসছে না।', ev: ['shields-2017'], cue: { ...back('face', { stretch: 0.95, poses: { hero: 'blank' } }), labels: [], ease: 5 } },
-        { text: 'কলম রাখো। একটু থামো। শ্বাসটা লম্বা করে ছাড়ো।', ev: ['nhs-breathing'], cue: { view: 'chest', physiology: rising, stage: { stretch: 0.8, poses: { hero: 'sit' } } } },
+        { text: 'কলম রাখো। একটু থামো।', ev: ['nhs-breathing'], cue: { view: 'wide', physiology: rising, stage: { stretch: 0.6, poses: { hero: 'sit' } } } },
+        { id: 'eb-recall-5b', text: 'শ্বাসটা লম্বা করে ছাড়ো।', ev: ['nhs-breathing', 'cntw-panic-2020'], cue: { ...into('torso', lungs, { stretch: 0 }), physiology: calm, ease: 4 } },
       ],
       interaction: {
         type: 'settle', prompt: 'অর্কের সঙ্গে ধীরে শ্বাস ছাড়ো। লেখাগুলো ঘরে ফিরুক।',
         done: 'পাতাটা আবার পাতা। কয়েকটা লাইন মনে পড়ছে।',
         note: 'জোর করে শ্বাস নিতে হবে না। মাথা ঘুরলে থামো।',
         rates: [104, 96, 88, 80, 74],
-        cue: { view: 'page', stage: { stretch: 0.08, poses: { hero: 'notice' } } },
+        cue: back('page', { stretch: 0.08, poses: { hero: 'notice' } }),
       },
     },
     {
@@ -76,7 +77,7 @@ export default {
         { text: 'এই যে, অঙ্কে-ফেল! এদিকে আয়!', ev: [], ...shihab, cue: { view: 'boys', ease: 4, stage: { stretch: 0.45, stare: 1 } } },
         { text: 'তিনজন হাসে। একজনের ফোনে লাল বাতি জ্বলে।', ev: [], cue: { view: 'film', ease: 4, stage: { glow: ['hotphone'], stretch: 0.7 } } },
         { text: 'কথাগুলো ছেঁড়া কাগজের মতো গায়ে লেগে থাকে।', ev: [], cue: { view: 'front', ease: 5, physiology: high, stage: { stretch: 1, poses: { hero: 'footing' } } } },
-        { text: 'সবাই দেখবে। কাল আমি আসব না।', ev: [], ...arko, cue: { view: 'face', stage: { glow: [], thoughts: ['সবাই হাসছে', 'আমারই দোষ'] } } },
+        { text: 'সবাই দেখবে। কাল আমি আসব না।', ev: [], ...arko, cue: { view: 'face', stage: { glow: [], thoughts: ['আমারই দোষ'] } } },
         { text: 'দোষ তার নয়। যাদের সঙ্গে এমন হয়, তারা বেশি একা বোধ করে।', ev: ['hasan-2026', 'stopbullying-kids'], cue: { view: 'wide', ease: 5, stage: { thoughts: [] } } },
       ],
     },
@@ -86,10 +87,10 @@ export default {
       segments: [
         { text: 'এত ভয় কিসের? পড়েনি নিশ্চয়ই।', ev: [], ...khala },
         { text: 'রেজাল্ট খারাপ মানে জীবন শেষ।', ev: [], ...khala, cue: { view: 'page', ease: 5, stage: { stretch: 1, thoughts: ['ফেল মানে সব শেষ'] } } },
-        { text: 'খালাও ছোটবেলায় এটাই শুনেছেন। কিন্তু কথাটা ঠিক নয়।', ev: ['nhs-exam-stress'], cue: { stage: { thoughts: [], glow: ['paths'], poses: { hero: 'notice', by: 'stand' } } } },
-        { text: 'পাতার গায়ে দরজা খোলে। একটা নয়, অনেকগুলো।', ev: [], cue: { view: 'wide', ease: 6, physiology: calm } },
-        { text: '২০২৬ সালে প্রায় সাত লাখ ছেলেমেয়ে পাস করেনি। পরের বছর আবার বসা যায়।', ev: ['bdnews24-ssc-2026', 'prothomalo-reexam-2026'], cue: { view: 'page', ease: 5 } },
-        { text: 'একটা খাতা তোমার সবটা নয়।', ev: ['nhs-exam-stress'], cue: { view: 'face', ease: 4 } },
+        { text: 'খালাও ছোটবেলায় এটাই শুনেছেন। কিন্তু কথাটা ঠিক নয়।', ev: ['nhs-exam-stress'], cue: { view: 'by', stage: { thoughts: [], glow: ['paths'], poses: { hero: 'notice', by: 'stand' } } } },
+        { text: 'পাতার গায়ে দরজা খোলে। একটা নয়, অনেকগুলো।', ev: [], cue: { view: 'page', ease: 6, physiology: calm } },
+        { text: '২০২৬ সালে প্রায় সাত লাখ ছেলেমেয়ে পাস করেনি। পরের বছর আবার বসা যায়।', ev: ['bdnews24-ssc-2026', 'prothomalo-reexam-2026'], cue: { view: 'wide', ease: 5 } },
+        { text: 'একটা খাতা তোমার সবটা নয়।', ev: ['nhs-exam-stress'], cue: { view: 'face', ease: 4, stage: { poses: { hero: 'sit', by: 'stand' } } } },
       ],
     },
     {
@@ -116,7 +117,7 @@ export default {
       id: 'eb-night', title: 'রাতটা গুছিয়ে রাখি', beat: 'steps', lens: 'outside', setting: 'urban',
       state: start('porar', 'desk', { ...alone, stretch: 0.3, poses: { hero: 'notice' } }),
       segments: [
-        { text: 'পড়া ছোট ছোট ভাগে। মাঝে একটু বিরতি।', ev: ['nhs-exam-stress'] },
+        { text: 'পড়া ছোট ছোট ভাগে। মাঝে একটু বিরতি।', ev: ['nhs-exam-stress', 'nhs-exam-prep'] },
         { text: 'হলে গিয়ে আগে সেটাই লেখো, যেটা পারো।', ev: ['childline-exams'], cue: { view: 'face', ease: 4 } },
         { text: 'তোমার বয়সে রাতে আট থেকে দশ ঘণ্টা ঘুম লাগে।', ev: ['cdc-sleep', 'nhs-exam-stress'], cue: { view: 'touch', ease: 4 } },
       ],
@@ -152,7 +153,7 @@ export default {
       segments: [
         { text: 'স্কুলে যেতে পারছ না? ঘুম, খাওয়া অনেক দিন এলোমেলো?', ev: ['nhs-exam-stress'], ...doctor, cue: { view: 'doctor' } },
         { text: 'তাহলে মনোবিজ্ঞানী, মনোরোগ বিশেষজ্ঞ বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করো।', ev: ['nhs-exam-stress', 'nhs-child-anxiety-disorders'], cue: { view: 'talk' } },
-        { text: 'কথা বলার চিকিৎসায় ভয়কে ছোট ছোট ভাগে সামলানো শেখা যায়।', ev: ['nhs-child-anxiety-disorders'], ...doctor, cue: { view: 'pair' } },
+        { text: 'কথা বলার চিকিৎসায় ভয়কে ছোট ছোট ভাগে সামলানো শেখা যায়।', ev: ['nhs-child-anxiety-disorders', 'cdc-child-anxiety'], ...doctor, cue: { view: 'pair' } },
         { text: 'কেউ কষ্ট দিলে বা ভয় দেখালে ১০৯৮। শিশুদের জন্য, দিনরাত।', ev: ['bd-1098'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { id: 'eb-help-4b', text: 'চুপ করে সয়ে গেলে পড়া আর মন দুটোই ভাঙতে পারে। বড় হয়েও রেশ থাকতে পারে।', ev: ['stopbullying-effects'], cue: { view: 'face' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
@@ -175,7 +176,7 @@ export default {
   ],
   casting: { chamber: { hero: 'arko', near: 'karim' } },
   keyTerms: [
-    { term: 'বুলিং', en: 'Bullying', meaning: 'কাউকে বারবার অপমান করা, নাম বিকৃত করে ডাকা, একঘরে করা, বা অনলাইনে হাসির পাত্র বানানো। দোষ যার সঙ্গে হয় তার নয়।', evidence: ['childline-bullying', 'stopbullying-kids'] },
+    { term: 'বুলিং', en: 'Bullying', meaning: 'কাউকে বারবার অপমান করা, নাম বিকৃত করে ডাকা, একঘরে করা, বা অনলাইনে হাসির পাত্র বানানো। দোষ যার সঙ্গে হয় তার নয়।', evidence: ['childline-bullying', 'stopbullying-kids', 'childline-bullying-about'] },
     { term: 'হিপোক্যাম্পাস', en: 'Hippocampus', meaning: 'মস্তিষ্কের গভীরে ছোট একটা অংশ, যা স্মৃতি গুছিয়ে রাখতে আর খুঁজে আনতে সাহায্য করে।', evidence: ['ninds-brain'] },
   ],
   checks: [
@@ -198,5 +199,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'অর্কের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: eb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'অর্কের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: eb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: কলম ধরা হাত ছবিতে এল, মস্তিষ্কের সামনে থেকে কাগজ সরল, শ্বাসের লাইনে ফুসফুস ভেতর থেকে, খালা ও পথের দৃশ্যে একই ছবি আর নেই। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
 };

@@ -1,6 +1,7 @@
 // Authoring source: Karim's burning stomach, a file of normal reports, and a radio that is stuck at its loudest.
 // Script outline: research topic T35. People and lines are composed examples, and the app says so.
 import { back, brain, calm, inner, into, person, rising, start, through } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const rahima = { voice: 'companion', who: 'near' };
 const doctor = { voice: 'other', who: 'doctor' };
@@ -18,7 +19,7 @@ const at = (view, stage, rest = {}) => { const { place, ...s } = stage; return s
 export default {
   schemaVersion: '1.1.0',
   id: 'body-pain',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'শরীরে কষ্ট, রিপোর্ট স্বাভাবিক',
   subtitle: 'করিমের রেডিও',
   audience: 'যাঁর কষ্ট পরীক্ষায় ধরা পড়ে না, যাঁর মাথায় রোগের ভয় ঘোরে, আর যিনি তাঁর ঘরের মানুষ',
@@ -44,8 +45,8 @@ export default {
       state: at('body', { ...alone, glow: ['file', 'hot-belly'], stretch: 0, poses: { hero: 'cramp' } }, { physiology: sore }),
       segments: [
         { text: 'কেউ বলেন গ্যাস। কেউ বলেন শরীর দুর্বল, মাথায় চাপ, মাথা কাজ করে না।', ev: ['wahid-2021', 'hossain-2025'] },
-        { text: 'গলায় দলা, বুকে ধুকপুক, হাত-পায়ে ঝিনঝিন।', ev: ['ekhuft-globus', 'nhs-mus'], cue: { view: 'neck', stage: { glow: ['file', 'hot-neck'], poses: { hero: 'neck' } } } },
-        { text: 'গ্রামে চিন্তা রোগের কথা উঠলে অনেকে শরীরের ব্যথার কথাও বলেন।', ev: ['selim-2010'], cue: { view: 'face', stage: { glow: ['file'], poses: { hero: 'tired' } } } },
+        { text: 'গলায় দলা, বুকে ধুকপুক, হাত-পায়ে ঝিনঝিন।', ev: ['ekhuft-globus', 'nhs-mus'], cue: moment('throat-tight', { stage: { glow: ['file'] } }) },
+        { text: 'গ্রামে চিন্তা রোগের কথা উঠলে অনেকে শরীরের ব্যথার কথাও বলেন।', ev: ['selim-2010'], cue: leave('face', { glow: ['file'], poses: { hero: 'tired' } }, { physiology: sore }) },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার কষ্টটা কোথায় বেশি?',
@@ -65,7 +66,7 @@ export default {
         { text: 'রিপোর্ট তো ভালো। কিছু হয় নাই তোমার!', ev: [], voice: 'other', who: 'by', cue: { view: 'by' } },
         { text: 'কাজ ফাঁকি দেওয়ার বাহানা।', ev: [], voice: 'other', who: 'by', cue: { view: 'three', stage: { poses: { hero: 'startle', near: 'toRight', by: 'shrug' } } } },
         { text: 'কথাটা ব্যথার ওপর আরেকটা ব্যথা।', ev: [], cue: { view: 'face', ease: 4, stage: { poses: { hero: 'blank', near: 'toRight', by: 'standing' }, mood: 0.4 } } },
-        { id: 'bp-outside-3b', text: 'মাঠে, হাটে, কাজের জায়গাতেও হেসে উড়িয়ে দেবেন না। জিজ্ঞেস করুন, "কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'three' } },
+        { id: 'bp-outside-3b', text: 'মাঠে, হাটে, কাজের জায়গাতেও হেসে উড়িয়ে দেবেন না। জিজ্ঞেস করুন, "কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'near' } },
         { text: 'করিম আর কাউকে বলেন না। দোকান থেকে বড়ি এনে খান।', ev: [], cue: { view: 'wide', ease: 5, stage: { ...alone, glow: ['file'], stretch: 0, mood: 0.4, poses: { hero: 'absent' } } } },
       ],
     },
@@ -75,8 +76,8 @@ export default {
       segments: [
         { text: 'রিপোর্ট ভালো মানে, যা খোঁজা হয়েছে তা পাওয়া যায়নি।', ev: ['nhs-mus'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কী কী খোঁজা হয়নি, সেটাও আমি দেখব।', ev: ['nhs-mus', 'lowe-2024'], ...doctor, cue: { view: 'talk', stage: { glow: ['paper'], poses: { hero: 'listen', near: 'toRight', doctor: 'listen' } } } },
-        { text: 'রক্তশূন্যতা, থাইরয়েড, ভিটামিনের অভাবেও বুক ধড়ফড়, দুর্বলতা আর অস্থিরতা হয়।', ev: ['nhs-iron', 'nhs-b12', 'nhs-palpitations', 'cleveland-hidden'], cue: { view: 'talk', ease: 4 } },
-        { text: 'চা-কফি কত কাপ, কী কী বড়ি, খেতে কীটনাশক দেন কি না: সব বলুন।', ev: ['cleveland-hidden'], cue: { view: 'face', stage: { glow: [] } } },
+        { text: 'রক্তশূন্যতা, থাইরয়েড, ভিটামিনের অভাবেও বুক ধড়ফড়, দুর্বলতা আর অস্থিরতা হয়।', ev: ['nhs-iron', 'nhs-b12', 'nhs-palpitations', 'cleveland-hidden'], cue: moment('thyroid', { stage: { glow: [] } }) },
+        { text: 'চা-কফি কত কাপ, কী কী বড়ি, খেতে কীটনাশক দেন কি না: সব বলুন।', ev: ['cleveland-hidden'], cue: leave('face', { glow: [], poses: { hero: 'listen' } }) },
         { text: 'জীবনে কিছু না বদলেও হঠাৎ অস্থিরতা, বা এলোমেলো কথা? তাড়াতাড়ি ডাক্তার।', ev: ['cleveland-hidden'], cue: { view: 'pair' } },
         { text: 'গিলতে কষ্ট, বমি বা পায়খানায় রক্ত, অকারণে ওজন কমা? দেরি নয়।', ev: ['nhs-indigestion'], cue: { view: 'doctor' } },
         { text: 'বুকে চাপ, শ্বাসকষ্ট, শরীরের এক পাশ অবশ: এখনই ৯৯৯।', ev: ['nhs-heart-attack', 'nhs-stroke', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
@@ -88,7 +89,7 @@ export default {
       state: at('radio', { ...alone, stretch: 0.35, poses: { hero: 'listen' } }, { physiology: calm }),
       segments: [
         { text: 'শরীরে রোগ না পাওয়া গেলে? উঠানের রেডিওটা দেখুন।', ev: [] },
-        { text: 'ভেতরের তার সব ঠিক। শুধু আওয়াজের চাবিটা ওপরে আটকে গেছে।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { view: 'radio', ease: 6, physiology: sore, stage: { stretch: 1 } } },
+        { text: 'পরীক্ষায় বড় কিছু মেলেনি। আওয়াজের চাবিটা যেন ওপরে আটকে গেছে।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { view: 'radio', ease: 6, physiology: sore, stage: { stretch: 1 } } },
         { text: 'পেট, বুক, পেশি সারাক্ষণ মস্তিষ্কে খবর পাঠায়।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { ...into('person', gut, { ...alone }), paths: ['body-to-brain'], highlight: ['stomach'], ease: 4 } },
         { text: 'মস্তিষ্ক সেই খবর নিজের আন্দাজের সঙ্গে মেলায়।', ev: ['lowe-2024', 'khalsa-2018'], cue: { ...into('brain', { ...through }, { ...alone }), paths: [], highlight: ['insula'], labels: ['insula'] } },
         { text: 'চাপ, ভয়, কম ঘুমে আওয়াজ বাড়ে। ছোট খবরও তখন চিৎকার লাগে।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { ...into('person', gut, { ...alone }), highlight: ['stomach'], labels: [], paths: ['body-to-brain', 'sympathetic'], physiology: rising } },
@@ -103,20 +104,20 @@ export default {
         { text: 'শহরে রাফির বয়স ২০। রাত দুইটায় সে নিজের নাড়ি গোনে।', ev: [], cue: { view: 'chest', ease: 4, stage: { poses: { hero: 'neck' } } } },
         { text: 'একটা বিট বাদ গেল? এটা কি হার্টের অসুখ?', ev: ['nhs-health-anxiety'], ...inner, cue: { view: 'face', stage: { poses: { hero: 'startle' }, thoughts: ['বিট বাদ গেল?', 'বড় রোগ?'] } } },
         { text: 'ফোনে খোঁজে। প্রতিটা পাতায় আরও ভয়ের নাম।', ev: ['nhs-health-anxiety', 'cntw-health-anxiety'], cue: { view: 'chest', stage: { poses: { hero: 'phone' }, thoughts: ['ক্যানসার?', 'ডাক্তার ধরেনি?', 'আরেকটা টেস্ট'] } } },
-        { text: 'ডাক্তার বলেন, ভালো আছেন। স্বস্তি থাকে দুদিন। তারপর আবার।', ev: ['cntw-health-anxiety', 'rcpsych-mus'], cue: { view: 'wide', ease: 5, physiology: calm, stage: { poses: { hero: 'free' }, thoughts: [] } } },
+        { text: 'ডাক্তার বলেন, ভালো আছেন। স্বস্তি থাকে দুদিন। তারপর আবার।', ev: ['cntw-health-anxiety', 'rcpsych-mus'], cue: { view: 'wide', ease: 5, physiology: calm, stage: { poses: { hero: 'sit' }, thoughts: [] } } },
         { text: 'শরীরের এক জায়গায় মন দিলে সেখানকার অনুভূতি বড় হয়।', ev: ['cntw-health-anxiety'], cue: { ...into('heart', person, { ...night }), highlight: ['heart-ventricles'], physiology: rising, ease: 4 } },
         { text: 'নিজের আঙুলটায় দশ সেকেন্ড মন দিন। কিছু একটা টের পাচ্ছেন?', ev: ['cntw-health-anxiety'], cue: { ...back('desk', { ...night, poses: { hero: 'notice' } }), physiology: calm, ease: 5 } },
       ],
     },
     {
       id: 'bp-child', title: 'সকাল হলেই পেটব্যথা', beat: 'belief', lens: 'outside', setting: 'urban',
-      state: at('three', { place: 'khata', stretch: 0, glow: [], poses: { hero: 'cramp', near: 'toRight', by: 'standing' } }),
+      state: at('pair', { place: 'khata', stretch: 0, glow: [], poses: { hero: 'cramp', near: 'toRight', by: 'standing' } }),
       segments: [
         { text: 'স্কুলের দিন সকালে তুলির পেট মোচড়ায়। ছুটির দিনে কম।', ev: ['nhs-child-anxiety-disorders', 'rch-anxiety'] },
-        { text: 'রোজ রোজ এক বাহানা!', ev: [], voice: 'other', who: 'by', cue: { view: 'by' } },
-        { text: 'ছোটদের ভয় অনেক সময় পেট দিয়ে কথা বলে।', ev: ['nhs-child-anxiety-disorders', 'rch-anxiety', 'ssd12-bd-2025'], cue: { view: 'face', ease: 4 } },
-        { text: 'আগে ডাক্তার পেটটা দেখুন। তারপর জিজ্ঞেস করুন, স্কুলে কী হয়?', ev: ['nhs-child-anxiety-disorders'], cue: { view: 'pair', stage: { away: ['by'], poses: { hero: 'toLeft', near: 'offerRight' } } } },
-        { text: 'হঠাৎ তীব্র ব্যথা হলে অপেক্ষা নয়, হাসপাতাল।', ev: ['nhs-stomach-ache'], cue: { view: 'three', stage: { away: [], poses: { hero: 'toLeft', near: 'offerRight', by: 'heed' } } } },
+        { text: 'রোজ রোজ এক বাহানা!', ev: [], voice: 'other', who: 'by', cue: { view: 'three' } },
+        { text: 'ছোটদের ভয় অনেক সময় পেট দিয়ে কথা বলে।', ev: ['nhs-child-anxiety-disorders', 'rch-anxiety', 'ssd12-bd-2025'], cue: moment('belly-knot', { age: 'teen' }) },
+        { text: 'আগে ডাক্তার পেটটা দেখুন। তারপর জিজ্ঞেস করুন, স্কুলে কী হয়?', ev: ['nhs-child-anxiety-disorders'], cue: leave('pair', { away: ['by'], poses: { hero: 'toLeft', near: 'offerRight' } }, { age: 'teen' }) },
+        { text: 'হঠাৎ তীব্র ব্যথা হলে অপেক্ষা নয়, হাসপাতাল।', ev: ['nhs-stomach-ache'], cue: { view: 'face', stage: { poses: { hero: 'cramp', near: 'offerRight' } } } },
       ],
     },
     {
@@ -133,8 +134,8 @@ export default {
         options: [
           { text: 'কিছু হয় নাই তোমার, বাদ দাও।', fits: false, cue: { view: 'face', stage: { ...two, poses: { hero: 'blank', near: 'shrug' } } }, reply: 'এতে মনে হয়, কেউ বিশ্বাস করছে না। কষ্টটা একা হয়ে যায়।', evidence: ['nhs-mus', 'lowe-2024'] },
           { text: 'কষ্টটা সত্যি। চলো, একজন ডাক্তারকেই সবটা বলি।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বিশ্বাসও হলো, পথও হলো। এক জায়গায় সব জানা থাকলে কিছু বাদ পড়ে কম।', evidence: ['lowe-2024', 'nhs-mus'] },
-          { text: 'চলো, আরেকটা নতুন ডাক্তার আর নতুন টেস্ট।', fits: false, cue: { view: 'file', stage: { ...two, glow: ['file'], poses: { hero: 'count', near: 'toRight' } } }, reply: 'দরকার ছাড়া পরীক্ষা চিন্তা কমায় না, কখনো বাড়ায়। কোনটা দরকার, এক ডাক্তারই বলুন।', evidence: ['rcpsych-mus'] },
-          { text: 'ভয় লাগছে বুঝি? একটু হাঁটি চলো, শুনতে শুনতে।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'রোগের উত্তর নয়, ভয়টার পাশে থাকা। বারবার আশ্বাসের চেয়ে এটা টেকে বেশি।', evidence: ['nhs-health-anxiety', 'cntw-health-anxiety'] },
+          { text: 'চলো, আরেকটা নতুন ডাক্তার আর নতুন টেস্ট।', fits: false, cue: { view: 'file', stage: { ...two, glow: ['file'], poses: { hero: 'count', near: 'toRight' } } }, reply: 'দরকার ছাড়া পরীক্ষায় চিন্তা প্রায়ই কমে না, কখনো বাড়ে। কোনটা দরকার, ডাক্তারকে জিজ্ঞেস করুন।', evidence: ['rcpsych-mus'] },
+          { text: 'ভয় লাগছে বুঝি? একটু হাঁটি চলো, শুনতে শুনতে।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'রোগের উত্তর নয়, ভয়টার পাশে থাকা। বারবার আশ্বাসের স্বস্তি বেশিক্ষণ টেকে না।', evidence: ['nhs-health-anxiety', 'cntw-health-anxiety'] },
         ],
       },
     },
@@ -153,7 +154,7 @@ export default {
         cue: { view: 'turn', stage: { ...two, poses: { hero: 'listen', near: 'toRight' } } },
         from: { stretch: 1 },
         spots: [
-          { mark: 'file', name: 'এক ফাইল, এক ডাক্তার', reply: 'একজনই সব জানেন। কিছু বাদ পড়েছে মনে হলে তাঁকেই জিজ্ঞেস।', evidence: ['nhs-mus', 'lowe-2024'], cue: { view: 'turn' } },
+          { mark: 'file', name: 'এক ফাইল', reply: 'সব কাগজ এক ফাইলে রাখুন। কিছু বাদ পড়েছে মনে হলে জিজ্ঞেস করুন, আরেকজন ডাক্তারের মতও চাইতে পারেন।', evidence: ['nhs-mus', 'lowe-2024'], cue: { view: 'turn' } },
           { mark: 'feet', name: 'একটু হাঁটা', reply: 'আজ পুকুর পর্যন্ত, পরের সপ্তাহে বাজার। ধীরে ধীরে।', evidence: ['rcpsych-mus', 'nhs-mus'], cue: { view: 'turn' } },
           { mark: 'door', name: 'ঘুমের সময়', reply: 'ভালো ঘুম হলে সকালে শরীরের আওয়াজও কম লাগে।', evidence: ['rcpsych-mus'], cue: { view: 'turn' } },
           { mark: 'near', name: 'মনের কথা', reply: 'ছেলের কথা, ঋণের কথা। বলতে বলতে গলার দলাটা একটু আলগা হয়।', evidence: ['ekhuft-globus', 'nhs-helping-others'], cue: { view: 'turn' } },
@@ -163,7 +164,7 @@ export default {
     },
     {
       id: 'bp-close', title: 'বাকি আওয়াজগুলো', beat: 'hope', lens: 'inside', setting: 'rural',
-      state: at('wide', { ...two, stretch: 0.12, mood: 0, poses: { hero: 'free', near: 'stir' } }),
+      state: at('wide', { ...two, stretch: 0.12, mood: 0, poses: { hero: 'sit', near: 'stir' } }),
       segments: [
         { text: 'পেট আজও একটু জ্বলে। তবে দিনটা আর পেটের একার নয়।', ev: ['lowe-2024'], cue: { ease: 5 } },
         { text: 'মুরগির ডাক, ভাতের গন্ধ। কত দিন পর খেয়াল হলো!', ev: [], ...inner, cue: { view: 'hens', ease: 5 } },
@@ -197,5 +198,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'করিম ও রাফির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: bp-outside-3b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'করিম ও রাফির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: bp-outside-3b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'গলার দলা, থাইরয়েড আর ছোটদের পেটের গিঁট ভেতর থেকে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

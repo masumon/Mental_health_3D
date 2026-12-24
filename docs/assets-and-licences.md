@@ -4,10 +4,11 @@ The credits people see are in the app under "পরিচিতি" and in [NOTI
 
 | Asset | Files | Source | Licence | Commercial use | State |
 |---|---|---|---|---|---|
-| Brain, heart, lungs, skeleton, skin | `public/models/brain*.glb`, `body*.glb` | BodyParts3D 4.0 | CC BY 4.0 | yes, with credit | in use |
+| Brain, heart, bowel, bones, eyes, nose, bladder, skin and the rest | `public/models/brain*.glb`, `body*.glb` | BodyParts3D 4.0 | CC BY 4.0 | yes, with credit | in use |
 | Fifty-four people, twenty-five of them children and young people with bodies of their own (`face.webp` and `eye.webp` are their shared skin and eyes) | `public/models/people/*.glb` | MakeHuman base mesh, age targets, cheek targets and expression units (github.com/makehumancommunity/makehuman, `LICENSE.ASSETS.md`; Rakib's 18 movements of the face from commit `a8bc2d54`), clothes, hair | CC0 1.0 | yes | in use |
 | One still for every spoken line | `public/fallback/*.webp` | rendered from the two above | CC BY 4.0 applies to anatomy | yes, with credit | in use |
-| Lungs, bowel, striatum, arm bones (simplified) | `src/engine/forms.ts` | this project | owner's | yes | in use until real ones are put in, see the [body guide](body-guide.md) |
+| Lungs (five lobes), womb and ovaries, in `body*.glb` | `public/models/body*.glb` | HuBMAP Human Reference Atlas, 3D Reference Object Library (Visible Human male lung; female uterus, ovaries), [page](https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html) | CC BY 4.0 | yes, with credit. **Changed by us:** inner walls taken off, points made fewer, scaled and eased into our rib cage and pelvis, tubes from womb to ovaries drawn by us | in use |
+| Thyroid, and the enlarged blood vessel, skin and nerve gap (simplified); pupils and a joining piece of the neck arteries in `body*.glb` | `src/engine/forms.ts`, `tools/assets/reference.mjs` | this project | owner's | yes | in use |
 | Places, water, boat, plants | code | this project | owner's | yes | in use |
 | River, rain, birds, night, music, heartbeat | code | this project | owner's | yes | in use |
 | Fonts | npm packages | Noto Sans Bengali, Baloo Da 2 | OFL 1.1 | yes | in use |
@@ -16,7 +17,7 @@ The credits people see are in the app under "পরিচিতি" and in [NOTI
 
 Which BodyParts3D pieces make each part, and triangle counts: `tools/assets/build-report.json`.
 
-Better free anatomy models, with licences read at their own pages, are in the [body guide](body-guide.md), §১৪. None has been downloaded.
+Better free anatomy models, with licences read at their own pages, are in the [body guide](body-guide.md), §১৪. Only the HuBMAP lungs, womb and ovaries above have been taken.
 
 **Code licence: not chosen.** Until the owner chooses one, all rights are reserved even though the repository can be read by anyone.
 

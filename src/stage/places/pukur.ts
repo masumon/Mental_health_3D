@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { Kit, PLACE_TONE, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3, type PlaceUniforms } from '../kit';
+import { Kit, PLACE_TONE, crown, grass, hut, mix, palm, placeMaterial, seeded, smooth, tree, type P3, type PlaceUniforms } from '../kit';
 import { fields, sky } from './outside';
+import { banana } from './uthan';
 import type { PlaceMaker } from './types';
 
 /** Half the width of the steps, where the first one begins, and how deep and how high each is. */
@@ -60,6 +61,17 @@ export const pukur: PlaceMaker = ({ high, u }) => {
   for (let i = 0; i < (high ? 8 : 4); i++) (i % 2 ? palm : tree)(land, [(r() - 0.5) * 34, 0, 20 + r() * 4], 4 + r() * 2.5, r);
   tree(land, [3.5, 0, -1.7], 4.6, r);
   hut(land, [-5.6, 0, -6.4], 24, '#a9b0ae', r); hut(land, [6.2, 0, -8.2], -18, '#b0705a', r);
+  // What grows round a village pond: low bushes, banana, a worn path to the houses, grass that nobody cuts.
+  for (const p of [[-3.4, 0, -4.4], [2.4, 0, -5.2], [8.6, 0, -4.6]] as P3[]) banana(land, p, r);
+  for (let i = 0; i < (high ? 17 : 9); i++) {
+    const x = -9.5 + (i / (high ? 16 : 8)) * 19 + (r() - 0.5) * 0.8, z = -3.3 - r() * 1.5, s = 0.42 + r() * 0.4; if (Math.abs(x + 1.1) < 0.7) continue;
+    land.add(new THREE.SphereGeometry(s * 0.66, 10, 8), '#37522a', { at: [x, s * 0.45, z], scale: [1.15, 0.8, 0.9] });
+    crown(land, [x, s * 0.55, z], [s * 1.2, s * 0.85, s], high ? 90 : 34, s * (high ? 0.24 : 0.36), r, i % 3 ? '#557f3c' : '#6b8a3a', '#b4bf62');
+  }
+  for (let i = 0; i < (high ? 260 : 100); i++) { const x = (r() - 0.5) * 15, z = -1.6 - r() * 3.4; if (Math.abs(x + 1.1) < 0.45 || (Math.abs(x) < 1.9 && z > -1.7)) continue; grass(land, [x, -0.03, z], 0.09 + r() * 0.2, r, '#6f8f42', '#aab75c', 5); }
+  for (let i = 0; i < (high ? 90 : 40); i++) { const s = r() < 0.5 ? -1 : 1; grass(land, [s * (2.15 + r() * 4.5), -0.03, -1.4 + r() * 1.7], 0.1 + r() * 0.2, r, '#6f8f42', '#aab75c', 5); }
+  const trail: P3[][] = Array.from({ length: 12 }, (_, i) => { const t = i / 11, x = -1.1 - 1.9 * t * t, w = 0.42 - 0.12 * t; return [w, w / 2, 0, -w / 2, -w].map((d) => [x + d, -0.006 - 0.02 * Math.abs(d), -1.5 - t * 4.4] as P3); });
+  land.sheet(trail, (p) => mix('#b18f66', '#9c7d57', 0.5 + 0.5 * Math.sin(p.x * 9 + p.z * 5)), { of: 'earth' });
   const bank = new THREE.Mesh(land.merge(), placeMaterial(u, { roughness: 1, side: THREE.DoubleSide, grain: 0.08 }));
   bank.receiveShadow = true; bank.frustumCulled = false;
   group.add(bank);

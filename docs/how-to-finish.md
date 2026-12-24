@@ -38,7 +38,7 @@ From [gaps](research/gaps.md): a line or two, or one short scene. Whoever next t
 | 3 | Child who cannot leave the mother; the school gate | T14 | in `child-fear`, scene `cf-gate` |
 | 4 | Bed-wetting: never the child's fault, never punishment | T14 | in `child-fear`, scene `cf-wet` |
 | 5 | The child who defies, breaks, lies: what happened to him first | T14, T27 | written: `cf-anger-3b`, `-3c` and `cf-doctor-5d` in `child-fear`; `an-help-3b`, `-3c` in `anger` |
-| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03, T02 | written: pills in `sleep-paralysis` (`sl-worse-4`), `after-flood`, `two-homes`, `therapies`; painkillers in `tension` (`te-belief-4`); jarda, gul, cigarettes in `tension` (`te-belief-4b`, `-4c`). No source of ours is about jarda or gul themselves: look for one from Bangladesh |
+| 6 | Sleeping pills, painkillers, tobacco, jarda; never stop sleeping pills suddenly | T19, T03, T02 | written: pills in `sleep-paralysis` (`sl-worse-4`), `after-flood`, `two-homes`, `therapies`; painkillers in `tension` (`te-belief-4`); jarda, gul, cigarettes in `tension` (`te-belief-4b`, `-4c`). A source from Dhaka is in the register now, `bd-smokeless-2016`: add it to those two lines |
 | 7 | Hair pulling, skin picking, never throwing away | T25 | written, two lines: `oc-outside-5b`, `-5c` in `ocd` |
 | 8 | Mood before the period | T15, T28 | written in `two-mirrors` (`kb-steps-2`, `-3`) and in `#/inside` (`cycle`) |
 | 9 | Those a migrant worker leaves behind | T11, T28 | one line in `men` (`mn-abroad-3b`). A wife's own story at home is written: `wife-left-home` (T55); the one study we opened from Matlab ([West 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7440486)) found no clear difference in depression, so nothing on screen says there is one |
@@ -82,13 +82,13 @@ Written: the group `care`, seven lessons (`first-visit`, `first-minutes`, `when-
 
 | Missing | Where to look | Where it goes |
 |---|---|---|
-| Which government hospitals have a mental health outdoor, by division | DGHS and each medical college's own `.gov.bd` page, or ask 16263 by phone | `places` in `src/config/emergency.json`, one entry each. If the list passes eight, let the person choose a division first in `HelpPage.tsx` |
-| NIMH outdoor times | The page says 8:00 to 14:30, but has no date and holds figures from 2019, so the app only says to ask first. Confirm by phone | `detail` of the first place |
-| Licensed private treatment centres for addiction | The list is a PDF on the DNC page in the register (`dnc-centres`), not read | A line in `wh-harm` or in `coming-back`: how to see whether a centre has a licence. Not a list of names |
+| Mental health outdoors in Chattogram, Khulna, Barishal, Mymensingh; hours in Sylhet and Rangpur | Their pages do not say it (read 24 December 2026, [help in Bangladesh](research/help-in-bangladesh.md)). By phone | `places` in `src/config/emergency.json`, one entry each. If the list passes eight, let the person choose a division first in `HelpPage.tsx` |
+| NIMH closing days and ticket price | The charter gives 8:30 to 14:00 but no date, days or price. By phone | `detail` of the first place; `fv-where-2`, `-3` |
+| A line on licences for addiction centres | Found: 384 centres in the DNC list, `dnc-centres`. The words are in [help in Bangladesh](research/help-in-bangladesh.md) | `wh-harm` or `coming-back` |
 | How often centres without a licence harm people | DNC, court or research pages | `wh-harm`, one line |
-| How long an ambulance takes in Bangladesh | Research on 999 | `wg-now`. Until then it says: take the vehicle that comes first |
-| What the law says of beating or tying up in the name of treatment | Mental Health Act 2018 and the Penal Code on `bdlaws.minlaw.gov.bd`, read with a lawyer | `wh-harm`, `rc-rights` |
-| Fees of the Dhaka University service, and other universities' services | Each university's own page | the same `places` |
+| How long an ambulance takes in Bangladesh | Searched 24 December 2026: no study, no official figure | `wg-now` stays: take the vehicle that comes first |
+| A line on the law about beating or confining | Found: Penal Code 323 and 342 (`bd-penal-hurt`, `bd-penal-confine`). The words are in [help in Bangladesh](research/help-in-bangladesh.md). A lawyer reads them before release | `wh-harm`, `rc-rights` |
+| Fees of the Dhaka University service, and other universities' services | Not on its page (24 December 2026). By phone | the same `places` |
 | 16135 | Seen named elsewhere, never on its owner's own page | nowhere until it is |
 
 **Then, what would make it better:**
@@ -97,7 +97,7 @@ Written: the group `care`, seven lessons (`first-visit`, `first-minutes`, `when-
 |---|---|---|
 | 1 | A counsellor who is only a counsellor | `apa` plays her and also the teacher. Make a person with [making-a-story](making-a-story.md), step 3, and cast her in `kotha` |
 | 2 | An imam of his own | `chacha` plays him in `wh-imam`. T37 may have one by then: use the same person |
-| 3 | The outdoor of a government hospital: ticket window, bench, crowd, a volunteer | A new place `outdoor`; then a scene between `fv-where` and `fv-close` in `first-visit`. The real first visit is a queue |
+| 3 | The outdoor of a government hospital: ticket window, bench, crowd, a volunteer | The place `outdoor` is built (24 December 2026). Left: a scene in it between `fv-where` and `fv-close` in `first-visit`. The real first visit is a queue |
 | 4 | "কী বলবেন, কী বলবেন না" on the end page of every story | One small list per story in `src/content/say.json`, taken from its `beside` scene, shown by `LessonPage.tsx` |
 | 5 | Practices that keep time in the pocket | `navigator.vibrate` at hold and let go in `PracticePage.tsx`, behind the same `buzz` setting as the breath |
 | 6 | Practice for children | A set "ছোটদের জন্য" in `src/content/practice.json`: blow the flower, float like a leaf. Needs a source for children and a child psychologist |

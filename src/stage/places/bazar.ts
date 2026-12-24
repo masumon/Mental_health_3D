@@ -90,8 +90,7 @@ const make = (open: boolean): PlaceMaker => ({ high, u }) => {
     // The shelf on the pillar that carries the clock.
     k.box([0.24, 0.02, 0.14], grain, { at: [home.clock![0], home.clock![1] - 0.085, home.clock![2]] });
     const part = (g: THREE.Group, kit: Kit, o: THREE.MeshStandardMaterialParameters & { grain?: number } = { grain: 0.03 }) => { const x = new THREE.Mesh(kit.merge(), placeMaterial(u, o)); x.castShadow = x.receiveShadow = true; g.add(x); };
-    const a = new Kit(high); a.soft([0.13, 0.035, 0.07], 0.004, (p) => (Math.abs(p.z) < 0.012 ? new THREE.Color('#5aa08f') : new THREE.Color('#f3efe2')), { at: [0, 0.018, 0] }).soft([0.1, 0.003, 0.05], 0.001, '#c9d0cd', { at: [0.02, 0.038, 0.012], turn: [0, 14, 0] });
-    for (let i = 0; i < 8; i++) a.ball(0.0062, '#f6f1e4', { at: [-0.013 + (i % 4) * 0.022, 0.041, 0.002 + Math.floor(i / 4) * 0.02], scale: [1, 0.6, 1] });
+    const a = new Kit(high); a.soft([0.13, 0.035, 0.07], 0.004, (p) => (Math.abs(p.z) < 0.012 ? new THREE.Color('#5aa08f') : new THREE.Color('#f3efe2')), { at: [0, 0.018, 0] }); // The medicine is a closed box: no strip of tablets in the picture.
     part(things.medicine, a);
     const b = new Kit(high); b.rod([-0.075, 0, 0], [0, 0, 0], 0.0105, '#d9943a', 0.0085).rod([0, 0, 0], [0.085, 0, 0], 0.0028, '#c9cfcd'); part(things.tool, b, { grain: 0, roughness: 0.45 });
     const c = new Kit(high); c.soft([0.072, 0.01, 0.148], 0.004, '#23262a'); part(things.phone, c, { grain: 0, roughness: 0.4 });

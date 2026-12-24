@@ -44,11 +44,16 @@ export function fields(u: PlaceUniforms, o: { from: number; to: number; y: numbe
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
       void main(){
         vec2 p = vec2(vP.x, vP.z + uSlide); vec2 plot = p / vec2(9., 14.), id = floor(plot), f = fract(plot);
-        float near = smoothstep(34., 5., vD), r = h(id);
+        float r = h(id);
         vec3 c = mix(uNear, uFar, r);
-        c *= 1. + near * .22 * sin(p.x * 16. + n(p * 1.5) * 3.) + .22 * (n(p * .8) - .5);
+        // Rows of plants, each a small tuft of its own; far off they run together into one green.
+        vec2 q = p * vec2(4.6, 4.) + .5 * vec2(n(p * 1.7), n(p * 1.7 + 9.)); vec2 g = fract(q) - .5 + .3 * vec2(h(floor(q)) - .5, h(floor(q) + 5.) - .5);
+        float tuft = smoothstep(.5, .12, length(g * vec2(1., .8))), close = smoothstep(24., 6., vD);
+        c *= 1. + close * (.34 * tuft - .2) + .24 * (n(p * .8) - .5) + close * .1 * (n(p * 22.) - .5);
         float wet = step(.72, r) * smoothstep(.02, .09, min(min(f.x, 1. - f.x), min(f.y, 1. - f.y)));
-        c = mix(c, uWet * (1. + .05 * sin(p.y * 9. + n(p * 2.) * 6.)), wet * .8);
+        // A plot under water holds the sky, with the young rice standing in it.
+        vec3 water = mix(uWet, uHaze, .35 + .3 * smoothstep(4., 30., vD)) * (.94 + .1 * n(vec2(p.x * 1.3, p.y * 5.)));
+        c = mix(c, mix(water, mix(uNear, uFar, .25) * 1.02, mix(.5, tuft * .85, close)), wet * .92);
         float dyke = 1. - smoothstep(.012, .03, min(min(f.x, 1. - f.x) * .64, min(f.y, 1. - f.y)));
         c = mix(c, vec3(.42, .36, .24), dyke * .7);
         c = mix(c, uHaze, smoothstep(12., 62., vD) * .9);

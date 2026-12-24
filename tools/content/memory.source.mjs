@@ -1,6 +1,7 @@
 // Authoring source: Farhana in the kitchen, and the library inside her head. The pictures carry the story and the voice explains.
 // Script outline: research topic T31. People and lines are composed examples, and the app says so.
-import { back, brain, calm, inner, into, person, rising, start } from './shared.mjs';
+import { brain, calm, inner, into, start, rising } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const busy = { heartRate: 86, breathRate: 17, breathDepth: 0.45, tension: 0.35 };
 const caller = { voice: 'other', who: 'door' };
@@ -14,7 +15,7 @@ const beside = { away: ['door', 'ma'] };
 export default {
   schemaVersion: '1.1.0',
   id: 'memory',
-  version: '0.4.0',
+  version: '0.5.0',
   title: 'ভুলে যাওয়া ও স্মৃতি',
   subtitle: 'ফারহানার রান্নাঘর',
   audience: 'যিনি আজকাল অনেক কিছু ভুলে যান, আর যাঁর ঘরে কেউ ভুলে যাচ্ছেন',
@@ -36,13 +37,14 @@ export default {
     },
     {
       id: 'me-body', title: 'চোখে ঘুম, ঘাড় শক্ত', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('ranna', 'window', { ...atDoor, poses: { hero: 'standing' }, glow: ['khata'] }, { physiology: busy }),
+      state: start('ranna', 'wide', { away: ['near', 'ma', 'door'], poses: { hero: 'footing' }, glow: ['khata'] }, { physiology: busy }),
       segments: [
         { text: 'কাল রাত একটা পর্যন্ত খাতা দেখেছেন।', ev: [], cue: { ease: 4 } },
-        { text: 'চোখে ঘুম। ঘাড় শক্ত হয়ে আছে।', ev: ['apa-stress'], cue: { view: 'neck', stage: { glow: ['hot-neck'] } } },
-        { text: 'তাড়া এলে শরীর তৈরি হয়ে ওঠে। বুক একটু জোরে চলে।', ev: ['openstax-ans'], cue: { ...into('person', { ...person, adrenals: 'solid' }, { glow: [] }), physiology: rising, paths: ['sympathetic'] } },
-        { text: 'কিডনির ওপরের গ্রন্থি কর্টিসল ছাড়ে। কাজের শক্তি জোগাতে।', ev: ['openstax-adrenal'], cue: { view: 'adrenal', highlight: ['adrenals'] } },
-        { text: 'শরীর শত্রু নয়। শুধু অনেকক্ষণ ছুটছে।', ev: ['apa-stress'], cue: { ...back('face', { poses: { hero: 'wonder' } }), physiology: busy } },
+        { text: 'চোখে ঘুম।', ev: [], cue: { view: 'face', stage: { glow: [], poses: { hero: 'footing' } } } },
+        { id: 'me-body-2b', text: 'ঘাড় শক্ত হয়ে আছে।', ev: ['apa-stress', ...sourcesOf('muscles-tight')], cue: moment('muscles-tight') },
+        { text: 'তাড়া এলে শরীর তৈরি হয়ে ওঠে। বুক একটু জোরে চলে।', ev: ['openstax-ans', ...sourcesOf('nerve-rush')], cue: moment('nerve-rush', { physiology: rising }) },
+        { text: 'কিডনির ওপরের গ্রন্থি কর্টিসল ছাড়ে। কাজের শক্তি জোগাতে।', ev: ['openstax-adrenal', ...sourcesOf('cortisol')], cue: moment('cortisol') },
+        { text: 'শরীর শত্রু নয়। শুধু অনেকক্ষণ ছুটছে।', ev: ['apa-stress'], cue: leave('face', { poses: { hero: 'wonder' } }, { body: 'easing' }) },
       ],
     },
     {
@@ -62,10 +64,10 @@ export default {
       state: start('boighor', 'drawers', { stretch: 0.6, glow: ['drawer'] }, { physiology: busy }),
       segments: [
         { text: 'কোন বই কোথায়, তা জানে এই ছোট দেরাজগুলো।', ev: ['ninds-brain'], cue: { ease: 4 } },
-        { text: 'মস্তিষ্কে এমন একটা জায়গা আছে। নাম হিপোক্যাম্পাস।', ev: ['ninds-brain'], cue: { ...into('network', brain, { stretch: 0, glow: [] }), cut: 1, highlight: ['hippocampus'] } },
-        { text: 'মন চার ভাগ হয়ে থাকলে নতুন কথা ভালো করে জমা হয় না।', ev: ['greene-2021'], cue: { highlight: ['prefrontal', 'hippocampus'] } },
-        { text: 'তাড়ার মুহূর্তে জানা কথাও মনে করা কঠিন হয়।', ev: ['shields-2017'], cue: { view: 'brain', highlight: ['hippocampus', 'amygdala'] } },
-        { text: 'মনের চাপ থেকে হওয়া ভুলে যাওয়া সাধারণত থাকে না। চাপ কমলে কমে আসে।', ev: ['nia-forgetfulness'], cue: { ...back('wide', { stretch: 0.15, poses: { hero: 'free' } }), physiology: calm } },
+        { text: 'মস্তিষ্কে এমন একটা জায়গা আছে। নাম হিপোক্যাম্পাস।', ev: ['ninds-brain'], cue: { ...into('network', brain, { stretch: 0, glow: [] }), cut: 1, highlight: ['hippocampus'], labels: ['hippocampus'] } },
+        { text: 'মন চার ভাগ হয়ে থাকলে নতুন কথা ভালো করে জমা হয় না।', ev: ['greene-2021', ...sourcesOf('a-thought')], cue: moment('a-thought') },
+        { text: 'তাড়ার মুহূর্তে জানা কথাও মনে করা কঠিন হয়।', ev: ['shields-2017'], cue: moment('thinking-dims') },
+        { text: 'মনের চাপ থেকে হওয়া ভুলে যাওয়া সাধারণত থাকে না। চাপ কমলে কমে আসে।', ev: ['nia-forgetfulness'], cue: leave('wide', { stretch: 0.15, poses: { hero: 'free' } }, { physiology: calm }) },
       ],
       note: 'ছবিটা সরল করা। মনে রাখায় মস্তিষ্কের আরও অনেক অংশ কাজ করে।',
     },
@@ -76,7 +78,7 @@ export default {
         { text: 'বউমা, লবণ দাওনি। তুমি তো কিছুই মনে রাখো না।', ev: [], ...mother, cue: { view: 'ma' } },
         { text: 'সবাই ভুলটা দেখে।', ev: [], cue: { view: 'three' } },
         { text: 'মাথায় একসঙ্গে কটা কাজ ঘুরছে, তা কেউ দেখে না।', ev: ['greene-2021'], cue: { view: 'face', stage: { poses: { hero: 'lost' }, thoughts: ['লবণ', 'খাতা', 'ওষুধ', 'বিল'], mood: 0.2 } } },
-        { text: 'আমার মাথাটা কি নষ্ট হয়ে যাচ্ছে?', ev: ['nhs-memory-loss'], ...inner, cue: { view: 'neck', stage: { thoughts: [], mood: 0.3 } } },
+        { text: 'আমার মাথাটা কি নষ্ট হয়ে যাচ্ছে?', ev: ['nhs-memory-loss'], ...inner, cue: { view: 'face', ease: 5, stage: { thoughts: ['মাথাটা কি নষ্ট?'], mood: 0.35, poses: { hero: 'footing' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনি বেশি কী ভুলে যান?',
@@ -97,7 +99,7 @@ export default {
         { text: 'খেয়েছে মা। দাদি প্রশ্নটা আজ চারবার করলেন।', ev: ['nia-memory', 'nhs-alzheimers-symptoms'], cue: { view: 'three' } },
         { text: 'বয়স হলে মানুষ ভোলে। দেখানোর কী আছে?', ev: [], ...mother, cue: { view: 'ma' } },
         { text: 'এই কথাটা অর্ধেক ঠিক। বারবার একই প্রশ্ন, চেনা পথ হারানো, এগুলো দেখাতে হয়।', ev: ['nia-memory', 'nhs-memory-loss'], cue: { view: 'three', stage: { glow: ['ma'] } } },
-        { id: 'me-belief-4b', text: 'ভরসার পড়শি আর দোকানিকে জানিয়ে রাখুন। একা পথে দেখলে তাঁরা যেন ফোন করেন।', ev: ['alz-walking'], cue: { view: 'wide' } },
+        { id: 'me-belief-4b', text: 'আগে তাঁর মত নিন। তারপর ভরসার পড়শি আর দোকানিকে বলুন, একা দেখলে যেন ফোন করেন।', ev: ['alz-walking'], cue: { view: 'wide' } },
         { text: 'আবার ভুলে যাওয়া মানেই বড় রোগ, সেটাও নয়।', ev: ['nhs-memory-loss'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'wonder' } } } },
         { text: 'চাপ, কম ঘুম, দুশ্চিন্তা, মন খারাপেও মানুষ ভোলে।', ev: ['nhs-memory-loss'], cue: { view: 'wide', stage: { glow: ['khata'] } } },
       ],
@@ -126,8 +128,8 @@ export default {
       id: 'me-steps', title: 'আলোগুলো স্থির করি', beat: 'steps', lens: 'inside', setting: 'any',
       state: start('boighor', 'wide', { stretch: 0.8, mood: 0.2 }, { physiology: busy }),
       segments: [
-        { text: 'কেন এলাম মনে না পড়লে আগে একটু থামুন। একটা লম্বা শ্বাস ছাড়ুন।', ev: ['nhs-breathing'], cue: { ease: 4, physiology: calm, stage: { stretch: 0.6 } } },
-        { text: 'ঘুম আগে। কম ঘুমে নতুন কথা মনে বসে না।', ev: ['newbury-2021'], cue: { view: 'hall', stage: { stretch: 0.45 } } },
+        { text: 'কেন এলাম মনে না পড়লে আগে একটু থামুন। একটা লম্বা শ্বাস ছাড়ুন।', ev: ['nhs-breathing', 'cntw-panic-2020'], cue: { ease: 4, physiology: calm, stage: { stretch: 0.6 } } },
+        { text: 'ঘুম আগে। না ঘুমালে নতুন কথা মনে রাখা কঠিন হয়।', ev: ['newbury-2021'], cue: { view: 'hall', stage: { stretch: 0.45 } } },
         { text: 'নিজেকে গালি দেবেন না। তাতে চিরকুট আরও ওড়ে।', ev: ['shields-2017'], cue: { view: 'slips', stage: { stretch: 0.75 } } },
         { text: 'মাথার টনিক কেনার আগে ডাক্তারকে জিজ্ঞেস করুন। স্মৃতির রোগ ঠেকায়, এমন প্রমাণ নেই।', ev: ['nia-memory', 'nccih-dementia'], cue: { view: 'face', stage: { stretch: 0.6 } } },
       ],
@@ -198,5 +200,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'হঠাৎ এলোমেলো হওয়ার কারণ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'আগে দেখানোর লাভ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: me-belief-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'ফারহানার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'হঠাৎ এলোমেলো হওয়ার কারণ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'আগে দেখানোর লাভ যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: me-belief-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.5.0', date: '2026-12-24', note: 'ছবি পালিশ: ঘুম আর শক্ত ঘাড় আলাদা, তাড়ার সাড়া শরীরের ভেতরে, ভয় মুখে। তথ্যে নতুন কিছু নেই।' }],
 };

@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "first-year",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "বিয়ের পরের প্রথম বছর",
  "subtitle": "তানিয়ার নতুন রান্নাঘর, নামহীন পাঁচটা বয়াম",
  "audience": "যাঁর নতুন বিয়ে হয়েছে, তাঁর স্বামী, শাশুড়ি, মা, আর যাঁরা নতুন কাউকে ঘরে আনছেন",
@@ -248,124 +248,10 @@
      "audio": null
     },
     {
-     "id": "fy-body-2",
-     "text": "খেতে বসে। গলা দিয়ে ভাত নামে না।",
-     "start": 3.4,
-     "end": 7.4,
-     "evidence": [
-      "apa-stress"
-     ],
-     "cue": {
-      "view": "body",
-      "stage": {
-       "glow": [
-        "hot-belly"
-       ],
-       "poses": {
-        "hero": "belly"
-       }
-      }
-     },
-     "audio": null
-    },
-    {
-     "id": "fy-body-3",
-     "text": "চোখে পানি আসে। সে ধোঁয়ার দোষ দেয়।",
-     "start": 7.4,
-     "end": 11.7,
-     "evidence": [],
-     "cue": {
-      "view": "face",
-      "stage": {
-       "glow": [
-        "hot-eyes"
-       ],
-       "poses": {
-        "hero": "stir"
-       }
-      }
-     },
-     "audio": null
-    },
-    {
-     "id": "fy-body-4",
-     "text": "চাপে শরীর কর্টিসল ছাড়ে। কিডনির ওপরের ছোট গ্রন্থি থেকে।",
-     "start": 11.7,
-     "end": 17.8,
-     "evidence": [
-      "openstax-adrenal",
-      "apa-stress"
-     ],
-     "cue": {
-      "view": "adrenal",
-      "parts": {
-       "prefrontal": "solid",
-       "motor-sensory": "solid",
-       "parietal": "solid",
-       "temporal": "solid",
-       "occipital": "solid",
-       "corpus-callosum": "hidden",
-       "thalamus": "hidden",
-       "hippocampus": "hidden",
-       "amygdala": "hidden",
-       "hypothalamus": "hidden",
-       "pituitary": "hidden",
-       "cingulate": "hidden",
-       "heart-ventricles": "solid",
-       "heart-atria": "solid",
-       "coronary-arteries": "solid",
-       "great-arteries": "solid",
-       "pulmonary-arteries": "solid",
-       "great-veins": "solid",
-       "white-matter": "hidden",
-       "skull": "hidden",
-       "shoulder-girdle": "hidden",
-       "neck-shoulder-muscles": "hidden",
-       "kidneys": "solid",
-       "lungs": "hidden",
-       "bowel": "hidden",
-       "striatum": "hidden",
-       "arm-bones": "hidden",
-       "insula": "hidden",
-       "brainstem": "solid",
-       "cerebellum": "solid",
-       "airways": "solid",
-       "diaphragm": "ghost",
-       "spine": "ghost",
-       "adrenals": "solid",
-       "stomach": "hidden",
-       "skin": "hidden",
-       "ribcage": "hidden"
-      },
-      "stage": {
-       "inside": 1,
-       "thoughts": [],
-       "away": [
-        "cook"
-       ],
-       "stretch": 1,
-       "poses": {
-        "hero": "stir",
-        "saas": "toRight",
-        "mate": "wonder"
-       },
-       "glow": []
-      },
-      "highlight": [
-       "adrenals"
-      ],
-      "labels": [
-       "adrenals"
-      ],
-      "ease": 4
-     },
-     "audio": null
-    },
-    {
      "id": "fy-body-5",
      "text": "চাপ অনেক দিন চললে ঘাড় আর মাথার পেশিও শক্ত হয়ে থাকে।",
-     "start": 17.8,
-     "end": 23.7,
+     "start": 3.4,
+     "end": 9.3,
      "evidence": [
       "apa-stress"
      ],
@@ -418,18 +304,315 @@
        ],
        "stretch": 1,
        "poses": {
-        "hero": "stir",
+        "hero": "sit",
         "saas": "toRight",
         "mate": "wonder"
-       }
+       },
+       "glow": []
       },
-      "cut": 0,
       "highlight": [
        "neck-shoulder-muscles"
       ],
       "labels": [
        "neck-shoulder-muscles"
+      ],
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "fy-body-2",
+     "text": "খেতে বসে।",
+     "start": 9.3,
+     "end": 12.3,
+     "evidence": [],
+     "cue": {
+      "view": "table",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "cook"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "low",
+        "saas": "toRight",
+        "mate": "wonder"
+       },
+       "glow": [
+        "plate"
+       ]
+      },
+      "labels": []
+     },
+     "audio": null
+    },
+    {
+     "id": "fy-body-2b",
+     "text": "গলা দিয়ে ভাত নামে না।",
+     "start": 12.3,
+     "end": 15.4,
+     "evidence": [
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "body",
+      "ease": 5,
+      "stage": {
+       "glow": [
+        "hot-throat"
+       ],
+       "poses": {
+        "hero": "throat"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "fy-body-4",
+     "text": "চাপে শরীর কর্টিসল ছাড়ে।",
+     "start": 15.4,
+     "end": 18.7,
+     "evidence": [
+      "openstax-adrenal",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "solid",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "away": [
+        "cook"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "sit",
+        "saas": "toRight",
+        "mate": "wonder"
+       },
+       "glow": []
+      },
+      "highlight": [
+       "adrenals"
+      ],
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "fy-body-4b",
+     "text": "কিডনির ওপরের ছোট গ্রন্থি থেকে।",
+     "start": 18.7,
+     "end": 22.5,
+     "evidence": [
+      "openstax-adrenal"
+     ],
+     "cue": {
+      "view": "adrenal",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "solid",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "solid",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 1
+      },
+      "highlight": [
+       "adrenals"
+      ],
+      "labels": [
+       "adrenals"
       ]
+     },
+     "audio": null
+    },
+    {
+     "id": "fy-body-3",
+     "text": "চোখে পানি আসে। সে ধোঁয়ার দোষ দেয়।",
+     "start": 22.5,
+     "end": 26.8,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "cook"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "low",
+        "saas": "toRight",
+        "mate": "wonder"
+       },
+       "mood": 0.2,
+       "glow": [
+        "hot-eyes"
+       ]
+      },
+      "labels": [],
+      "ease": 5
      },
      "audio": null
     }
@@ -580,7 +763,7 @@
      }
     ]
    },
-   "duration": 23.7
+   "duration": 26.8
   },
   {
    "id": "fy-mind",
@@ -1294,7 +1477,12 @@
      "end": 19.1,
      "evidence": [],
      "cue": {
-      "view": "mate"
+      "view": "mate",
+      "stage": {
+       "poses": {
+        "mate": "absent"
+       }
+      }
      },
      "audio": null
     },
@@ -1427,7 +1615,16 @@
      "end": 6.9,
      "evidence": [],
      "cue": {
-      "view": "pair"
+      "view": "saas",
+      "ease": 6,
+      "stage": {
+       "glow": [
+        "doorway"
+       ],
+       "poses": {
+        "saas": "gaze"
+       }
+      }
      },
      "audio": null
     },
@@ -1441,7 +1638,18 @@
      ],
      "cue": {
       "view": "wide",
-      "ease": 5
+      "ease": 5,
+      "stage": {
+       "glow": [],
+       "away": [
+        "cook",
+        "saas",
+        "mate"
+       ],
+       "poses": {
+        "hero": "low"
+       }
+      }
      },
      "audio": null
     },
@@ -1459,7 +1667,10 @@
        "mood": 0.2,
        "thoughts": [
         "শুধু আমারই?"
-       ]
+       ],
+       "poses": {
+        "hero": "absent"
+       }
       }
      },
      "audio": null
@@ -1479,7 +1690,7 @@
        "mood": 0,
        "thoughts": [],
        "poses": {
-        "hero": "toLeft"
+        "hero": "notice"
        }
       }
      },
@@ -1495,7 +1706,16 @@
       "who-depression"
      ],
      "cue": {
-      "view": "pair"
+      "view": "pair",
+      "stage": {
+       "away": [
+        "cook"
+       ],
+       "poses": {
+        "hero": "tellLeft",
+        "saas": "toLeft"
+       }
+      }
      },
      "audio": null
     }
@@ -1580,6 +1800,13 @@
      "start": 0,
      "end": 3.4,
      "evidence": [],
+     "cue": {
+      "stage": {
+       "poses": {
+        "hero": "ashamed"
+       }
+      }
+     },
      "voice": "other",
      "who": "saas",
      "audio": null
@@ -1596,7 +1823,10 @@
        "mood": 0.25,
        "thoughts": [
         "আমি পারি না"
-       ]
+       ],
+       "poses": {
+        "hero": "low"
+       }
       }
      },
      "audio": null
@@ -1627,11 +1857,17 @@
       "gopalakrishnan-2023-eating"
      ],
      "cue": {
-      "view": "body",
+      "view": "wide",
+      "ease": 5,
       "stage": {
        "glow": [],
+       "away": [
+        "cook",
+        "saas",
+        "mate"
+       ],
        "poses": {
-        "hero": "tired"
+        "hero": "ground"
        }
       }
      },
@@ -1648,6 +1884,9 @@
      "cue": {
       "view": "eyes",
       "stage": {
+       "away": [
+        "cook"
+       ],
        "mood": 0.05,
        "poses": {
         "hero": "toLeft"
@@ -2340,7 +2579,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: fy-help-4b, fy-help-1b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: মাথাধরা থেকে ঘাড়ের পেশি, থালা, আটকে যাওয়া গলা, কর্টিসলের পথ, তারপর চোখের পানি; একা খাওয়া; \"শুধু আমারই?\" থেকে বলা পর্যন্ত। কথা একই, দুটি বাক্য ভাগ। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 277.2
+ "duration": 280.3
 }

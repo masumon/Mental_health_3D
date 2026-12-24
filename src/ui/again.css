@@ -4,3 +4,6 @@
 :is(.doors a, .calls li, .ways a, .cards li)[data-now='true'] { box-shadow: 0 0 0 3px var(--accent); }
 .poster li[data-now='true'] { box-shadow: 0 0 0 3px #37685b; border-radius: 14px; }
 @media print { .poster li { box-shadow: none !important; } }
+.intro .listen { justify-items: center; }
+.intro .listen .btn { width: auto; }
+.intro :is(h2, p)[data-now='true'] { color: var(--accent); }
