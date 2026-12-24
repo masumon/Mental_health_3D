@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "exam-bullying",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "সাদা পাতার দেয়াল",
  "subtitle": "পরীক্ষার ভয় আর বুলিং, অর্কের চোখে",
  "audience": "১০ থেকে ১৭ বছরের ছেলেমেয়ে, তাদের বাবা-মা, বন্ধু আর শিক্ষক",
@@ -101,7 +101,7 @@
      "end": 7.2,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "page",
       "ease": 4
      },
      "audio": null
@@ -253,9 +253,9 @@
       "near",
       "by"
      ],
-     "stretch": 0.9,
+     "stretch": 0.3,
      "poses": {
-      "hero": "wipe"
+      "hero": "write"
      }
     }
    },
@@ -429,7 +429,7 @@
       "nhs-exam-stress"
      ],
      "cue": {
-      "view": "chest",
+      "view": "face",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -474,6 +474,7 @@
       "cut": 0,
       "stage": {
        "inside": 0,
+       "stretch": 0.9,
        "poses": {
         "hero": "belly"
        }
@@ -492,7 +493,7 @@
      {
       "text": "পেট গোলায়",
       "cue": {
-       "view": "chest",
+       "view": "wide",
        "stage": {
         "poses": {
          "hero": "belly"
@@ -685,7 +686,8 @@
       },
       "stage": {
        "inside": 1,
-       "thoughts": []
+       "thoughts": [],
+       "stretch": 0
       },
       "cut": 1,
       "highlight": [
@@ -787,14 +789,14 @@
     },
     {
      "id": "eb-recall-5",
-     "text": "কলম রাখো। একটু থামো। শ্বাসটা লম্বা করে ছাড়ো।",
+     "text": "কলম রাখো। একটু থামো।",
      "start": 21.2,
-     "end": 26.4,
+     "end": 24.2,
      "evidence": [
       "nhs-breathing"
      ],
      "cue": {
-      "view": "chest",
+      "view": "wide",
       "physiology": {
        "heartRate": 98,
        "breathRate": 19,
@@ -802,11 +804,76 @@
        "tension": 0.3
       },
       "stage": {
-       "stretch": 0.8,
+       "stretch": 0.6,
        "poses": {
         "hero": "sit"
        }
       }
+     },
+     "audio": null
+    },
+    {
+     "id": "eb-recall-5b",
+     "text": "শ্বাসটা লম্বা করে ছাড়ো।",
+     "start": 24.2,
+     "end": 27.5,
+     "evidence": [
+      "nhs-breathing",
+      "cntw-panic-2020"
+     ],
+     "cue": {
+      "view": "torso",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0
+      },
+      "physiology": {
+       "heartRate": 72,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "ease": 4
      },
      "audio": null
     }
@@ -825,7 +892,50 @@
     ],
     "cue": {
      "view": "page",
+     "parts": {
+      "prefrontal": "hidden",
+      "motor-sensory": "hidden",
+      "parietal": "hidden",
+      "temporal": "hidden",
+      "occipital": "hidden",
+      "corpus-callosum": "hidden",
+      "thalamus": "hidden",
+      "hippocampus": "hidden",
+      "amygdala": "hidden",
+      "hypothalamus": "hidden",
+      "pituitary": "hidden",
+      "cingulate": "hidden",
+      "heart-ventricles": "hidden",
+      "heart-atria": "hidden",
+      "coronary-arteries": "hidden",
+      "great-arteries": "hidden",
+      "pulmonary-arteries": "hidden",
+      "great-veins": "hidden",
+      "white-matter": "hidden",
+      "skull": "hidden",
+      "shoulder-girdle": "hidden",
+      "neck-shoulder-muscles": "hidden",
+      "kidneys": "hidden",
+      "lungs": "hidden",
+      "bowel": "hidden",
+      "striatum": "hidden",
+      "arm-bones": "hidden",
+      "insula": "hidden",
+      "brainstem": "hidden",
+      "cerebellum": "hidden",
+      "airways": "hidden",
+      "diaphragm": "hidden",
+      "spine": "hidden",
+      "adrenals": "hidden",
+      "stomach": "hidden",
+      "skin": "hidden",
+      "ribcage": "hidden"
+     },
+     "highlight": [],
+     "paths": [],
+     "cut": 0,
      "stage": {
+      "inside": 0,
       "stretch": 0.08,
       "poses": {
        "hero": "notice"
@@ -833,7 +943,7 @@
      }
     }
    },
-   "duration": 26.4
+   "duration": 27.5
   },
   {
    "id": "eb-field",
@@ -985,7 +1095,6 @@
       "stage": {
        "glow": [],
        "thoughts": [
-        "সবাই হাসছে",
         "আমারই দোষ"
        ]
       }
@@ -1124,6 +1233,7 @@
       "nhs-exam-stress"
      ],
      "cue": {
+      "view": "by",
       "stage": {
        "thoughts": [],
        "glow": [
@@ -1144,7 +1254,7 @@
      "end": 18,
      "evidence": [],
      "cue": {
-      "view": "wide",
+      "view": "page",
       "ease": 6,
       "physiology": {
        "heartRate": 72,
@@ -1165,7 +1275,7 @@
       "prothomalo-reexam-2026"
      ],
      "cue": {
-      "view": "page",
+      "view": "wide",
       "ease": 5
      },
      "audio": null
@@ -1180,7 +1290,13 @@
      ],
      "cue": {
       "view": "face",
-      "ease": 4
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "sit",
+        "by": "stand"
+       }
+      }
      },
      "audio": null
     }
@@ -1495,7 +1611,8 @@
      "start": 0,
      "end": 4.3,
      "evidence": [
-      "nhs-exam-stress"
+      "nhs-exam-stress",
+      "nhs-exam-prep"
      ],
      "audio": null
     },
@@ -1897,7 +2014,8 @@
      "start": 13.8,
      "end": 20,
      "evidence": [
-      "nhs-child-anxiety-disorders"
+      "nhs-child-anxiety-disorders",
+      "cdc-child-anxiety"
      ],
      "cue": {
       "view": "pair"
@@ -2213,7 +2331,8 @@
    "meaning": "কাউকে বারবার অপমান করা, নাম বিকৃত করে ডাকা, একঘরে করা, বা অনলাইনে হাসির পাত্র বানানো। দোষ যার সঙ্গে হয় তার নয়।",
    "evidence": [
     "childline-bullying",
-    "stopbullying-kids"
+    "stopbullying-kids",
+    "childline-bullying-about"
    ]
   },
   {
@@ -2304,7 +2423,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: eb-help-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: কলম ধরা হাত ছবিতে এল, মস্তিষ্কের সামনে থেকে কাগজ সরল, শ্বাসের লাইনে ফুসফুস ভেতর থেকে, খালা ও পথের দৃশ্যে একই ছবি আর নেই। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 280.8
+ "duration": 281.9
 }

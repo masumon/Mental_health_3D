@@ -484,7 +484,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "solid",
+       "voice-box": "solid",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "airways",
@@ -560,7 +588,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "amygdala",
@@ -942,9 +998,9 @@
     },
     {
      "id": "qc-why-3",
-     "text": "কথা বলতে মস্তিষ্কের কয়েকটা জায়গা একসঙ্গে কাজ করে।",
+     "text": "কথা বলতে মস্তিষ্কের আলাদা জায়গা আছে। বাকি অংশও সঙ্গে কাজ করে।",
      "start": 7.8,
-     "end": 13.5,
+     "end": 14.5,
      "evidence": [
       "ninds-brain"
      ],
@@ -1008,8 +1064,8 @@
     {
      "id": "qc-why-4",
      "text": "তোতলালে সেই কাজে ছোট তফাত থাকতে পারে।",
-     "start": 13.5,
-     "end": 18,
+     "start": 14.5,
+     "end": 19,
      "evidence": [
       "nhs-stammering"
      ],
@@ -1021,8 +1077,8 @@
     {
      "id": "qc-why-5",
      "text": "যুক্তরাজ্যের হিসাবে ছোটদের ১২ জনে প্রায় ১ জন কোনো সময় তোতলায়।",
-     "start": 18,
-     "end": 24.9,
+     "start": 19,
+     "end": 25.9,
      "evidence": [
       "nhs-stammering"
      ],
@@ -1065,7 +1121,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1087,8 +1171,8 @@
     {
      "id": "qc-why-6",
      "text": "তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন।",
-     "start": 24.9,
-     "end": 31.1,
+     "start": 25.9,
+     "end": 32.1,
      "evidence": [
       "nhs-stammering",
       "nhs111w-stammering"
@@ -1103,8 +1187,8 @@
     {
      "id": "qc-why-7",
      "text": "তাই তোতলানো দেখলে স্পিচ থেরাপিস্টকে দেখান।",
-     "start": 31.1,
-     "end": 36,
+     "start": 32.1,
+     "end": 37,
      "evidence": [
       "evelina-speech",
       "nhs-stammering"
@@ -1116,7 +1200,7 @@
     }
    ],
    "note": "বড়দেরও প্রায় ৫০ জনে ১ জন তোতলান, যুক্তরাজ্যের হিসাবে। দেশের হিসাব জানা নেই।",
-   "duration": 36
+   "duration": 37
   },
   {
    "id": "qc-belief",
@@ -2209,5 +2293,5 @@
    "note": "বড়দের তোতলানো নিয়ে এক লাইন যোগ। চালিয়ে দেখা হয়নি।"
   }
  ],
- "duration": 263.3
+ "duration": 264.3
 }

@@ -128,7 +128,7 @@ export default {
         type: 'say', prompt: 'বড়রা বলুন: শিশু ভয় পেলে কোনটা বলবেন?',
         options: [
           { text: 'ভয় পেয়েছ? আমি আছি।', fits: true, cue: { view: 'pair', stage: { stretch: 0.1, glow: [], poses: { hero: 'toLeft', near: 'toRight', by: 'sit' } } }, reply: 'ভয়টাকে সত্যি বলে মানা হলো। শিশু একা রইল না।', evidence: ['nhs-child-anxiety'] },
-          { text: 'এত ভিতু কেন তুমি?', fits: false, cue: { view: 'face', stage: { stretch: 0.6, glow: ['cloud'], poses: { hero: 'tired', near: 'sit', by: 'sit' } } }, reply: 'লজ্জা দিলে শিশু পরে আর বলে না। কথাটা অন্যভাবে বলা যায়।', evidence: ['who-corporal', 'rch-anxiety'] },
+          { text: 'এত ভিতু কেন তুমি?', fits: false, cue: { view: 'face', stage: { stretch: 0.6, glow: ['cloud'], poses: { hero: 'tired', near: 'sit', by: 'sit' } } }, reply: 'লজ্জা দিলে শিশু পরে আর না-ও বলতে পারে। কথাটা অন্যভাবে বলা যায়।', evidence: ['who-corporal', 'rch-anxiety'] },
           { text: 'চলো, একসঙ্গে দেখি ওটা কী।', fits: true, cue: { view: 'three', stage: { stretch: 0.1, glow: ['candle'], poses: { hero: 'gaze', near: 'toRight', by: 'notice' } } }, reply: 'হাত ধরে, একটু একটু করে। শিশু দেখে, সে পারে।', evidence: ['rch-anxiety'] },
           { text: 'চুপ করো, নইলে ভূত ধরবে।', fits: false, cue: { view: 'by', stage: { stretch: 0.8, glow: ['cloud'], poses: { hero: 'storm', near: 'sit', by: 'sit' } } }, reply: 'চুপ করে, কিন্তু শান্ত হয় না। একটা ভয়ের সঙ্গে আরেকটা যোগ হয়।', evidence: ['who-corporal'] },
         ],
@@ -150,7 +150,7 @@ export default {
         from: { stretch: 0.5 },
         spots: [
           { mark: 'box', name: 'চিন্তার বাক্স', reply: 'ভয়ের ছবিটা বাক্সে ঢুকল। কাল বাবার সঙ্গে খোলা যাবে।', evidence: ['nhs-child-anxiety'], cue: { view: 'table' } },
-          { mark: 'doll', name: 'কাপড়ের পুতুল', reply: 'পুতুলটা পাশে এল। চেনা জিনিসে আরাম লাগে।', evidence: ['nhs-child-anxiety'], cue: { view: 'touch' } },
+          { mark: 'doll', name: 'কাপড়ের পুতুল', reply: 'পুতুলটা পাশে এল। টুনির এতে আরাম লাগে।', evidence: ['nhs-child-anxiety'], cue: { view: 'touch' } },
           { mark: 'lantern', name: 'হারিকেন', reply: 'হারিকেনটা অল্প আলোয় জ্বলে। ঘর আর পুরো অন্ধকার নয়।', evidence: ['nhs-nightmares'], cue: { view: 'touch' } },
         ],
       },
@@ -203,7 +203,7 @@ export default {
         { text: 'তাহলে শিশু ডাক্তার বা শিশু মনোবিজ্ঞানীর কাছে আসুন।', ev: ['nhs-child-anxiety-disorders'], cue: { view: 'talk' } },
         { text: 'কাছে না পেলে সদর হাসপাতালের শিশু বিভাগ দিয়ে শুরু করুন।', ev: ['rch-anxiety'] },
         { id: 'cf-doctor-3b', text: 'এড়িয়ে যেতে যেতে অভ্যাসটা শক্ত হয়ে যায়। সাহায্য না পেলে কারও কারও কষ্টটা থেকেই যায়।', ev: ['rch-anxiety'], cue: { view: 'pair' } },
-        { text: 'কথা, খেলা আর ছোট ছোট ধাপে চিকিৎসা হয়। বাবা-মাও শেখেন।', ev: ['nhs-child-anxiety-disorders'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'কথা বলে আর ছোট ছোট ধাপে চিকিৎসা হয়। বাবা-মাও সঙ্গে থাকেন।', ev: ['nhs-child-anxiety-disorders', 'cdc-child-anxiety'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আগে পারত, এখন আর কথা বলে না, এমন হলে দেরি নয়।', ev: ['cdc-lost-skills'], cue: { view: 'pair' } },
         { id: 'cf-doctor-5b', text: 'চেষ্টার পরও বিছানা ভেজে? বা ছয় মাস শুকনো থেকে আবার শুরু? ডাক্তার দেখান।', ev: ['nhs-bedwetting'], ...doctor, cue: { view: 'doctor' } },
         { id: 'cf-doctor-5c', text: 'ডায়াবেটিস বা কোষ্ঠকাঠিন্য থেকেও এমন হয়।', ev: ['nhs-bedwetting'] },

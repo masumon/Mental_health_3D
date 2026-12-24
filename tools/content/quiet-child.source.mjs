@@ -85,7 +85,7 @@ export default {
       segments: [
         { text: 'আমরা কি কোনো ভুল করেছি?', ev: [], ...father, cue: { view: 'pair' } },
         { text: 'না। মা-বাবার কোনো কাজে তোতলামি হয় না।', ev: ['nhs-stammering'], ...therapist, cue: { view: 'doctor' } },
-        { text: 'কথা বলতে মস্তিষ্কের কয়েকটা জায়গা একসঙ্গে কাজ করে।', ev: ['ninds-brain'], cue: { ...into('brain', brain), highlight: ['motor-sensory', 'temporal'], labels: ['motor-sensory', 'temporal'], paths: [] } },
+        { text: 'কথা বলতে মস্তিষ্কের আলাদা জায়গা আছে। বাকি অংশও সঙ্গে কাজ করে।', ev: ['ninds-brain'], cue: { ...into('brain', brain), highlight: ['motor-sensory', 'temporal'], labels: ['motor-sensory', 'temporal'], paths: [] } },
         { text: 'তোতলালে সেই কাজে ছোট তফাত থাকতে পারে।', ev: ['nhs-stammering'], cue: { labels: [] } },
         { text: 'যুক্তরাজ্যের হিসাবে ছোটদের ১২ জনে প্রায় ১ জন কোনো সময় তোতলায়।', ev: ['nhs-stammering'], cue: { ...leave('face', {}, { age: 'child' }) } },
         { text: 'তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন।', ev: ['nhs-stammering', 'nhs111w-stammering'], ...therapist, cue: { view: 'talk' } },

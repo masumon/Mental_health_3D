@@ -33,6 +33,12 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 - Pass: typecheck, 1097 unit tests, build, browser suites `low-mood` and `adhd`.
 - Every still in `public/fallback/` that shows the doctor's room or the tea stall is now older than the code. The full redraw is the test agent's; I did not draw any into the repo.
+### 2026-12-24 · `exam-bullying` polished, job ৬, and the source corrections of six stories (Linux, Chromium with software 3D)
+
+- `npm run typecheck` 0, `npm test` 1097 passed, build done, browser suite `exam-bullying` passed
+- stills new: `eb-recall-5b`. Changed and not redrawn, for the full redraw: `eb-page-2`; `eb-body-1`, `-5`; `eb-recall-2` to `-5`; `eb-field-5`; `eb-paths-3` to `-6`
+- `node tools/review/source-fixes.mjs` for `child-fear exam-bullying quiet-child adhd autism slow-learning two-homes child-away child-bride attraction shame-cycle`: nothing left open; words changed in `child-away`, `child-bride`, `child-fear`, `exam-bullying`, `quiet-child`, `two-homes`
+
 ### 2026-12-24 · `child-fear` polished, job ৬ (Linux, Chromium with software 3D)
 
 - `npm run typecheck` 0, `npm test` 1094 passed, `npm run build` done, browser suite `child-fear` passed on its second run; the first run timed out waiting for the camera while two other programs were drawing on the same machine

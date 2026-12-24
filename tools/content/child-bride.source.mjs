@@ -63,7 +63,7 @@ export default {
         { text: 'মাকে ফোনে সে বলে, ভালো আছি।', ev: [], cue: { stage: { thoughts: ['মা কষ্ট পাবে', 'কাকে বলি?'] } } },
         { text: 'কান্না এলে চুলার দিকে মুখ ফেরায়।', ev: [], cue: { view: 'body', ease: 4, stage: { thoughts: [], glow: ['hot-eyes'], poses: { hero: 'wipe' } } } },
         { text: 'কেউ দেখে ফেললে বলে, ধোঁয়া লেগেছে।', ev: [], cue: { view: 'stove', ease: 5, stage: { glow: [], poses: { hero: 'stir' } } } },
-        { text: 'কম বয়সে বিয়ে হওয়া অনেক মেয়েই এমন একা হয়ে যায়।', ev: ['burgess-2022'], cue: { view: 'small', ease: 5 } },
+        { text: 'কম বয়সে বিয়ে হলে কোনো কোনো মেয়ে এমন একা হয়ে যেতে পারে।', ev: ['burgess-2022'], cue: { view: 'small', ease: 5 } },
       ],
     },
     {

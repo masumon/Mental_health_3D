@@ -33,7 +33,6 @@ Looked at on 2026-12-24 by the cloud test agent, on contact sheets of the stills
 | `breakup` | `br-belief-6`, `br-outside-3/4` | friend out of focus; face too bright |
 | `child-bride` | `sf-close-6`, `sf-thoughts-1` | the girl out of focus |
 | `children-away` | `ca-onset-2` | flat white ovals |
-| `exam-bullying` | `eb-recall-2/3` | a sheet of paper crosses the brain |
 | `gambling` | `gm-close-2`, `gm-onset-5`, `gm-wife-1` | faces out of focus |
 | `gambling` | `gm-knock-1/2/3` | nothing to see |
 | `gambling` | `gm-steps-3` | heads cut off |
