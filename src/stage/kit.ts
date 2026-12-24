@@ -132,6 +132,7 @@ const MATTER_COLOR = /* glsl */ `diffuseColor.rgb *= clamp(vTone, 0., 1.);
     else if (k < 1.5) { // lime wash on plaster: brush marks, damp that rose and dried, hair cracks, chips
       float big = n3(p * 1.7 + 5.), brush = n31(p * vec3(26., 7., 26.)) * .6 + n31(p * vec3(70., 15., 70.)) * .4, damp2 = smoothstep(.5, .72, n3(p * vec3(1.6, 2.4, 1.6)) + .24 * smoothstep(.9, 0., p.y));
       float w = n3(p * 2.6), crack = smoothstep(.012, .0, abs(w - .5)) * smoothstep(.52, .7, n31(p * 1.3 + 9.)) * near, chip = smoothstep(.74, .8, n3(p * 4.3 + 2.)) * smoothstep(.5, .62, n31(p * 1.1 + 4.));
+      if (crack > .001) crack *= smoothstep(0., .025, n3(p * 2.6 + vec3(.1, .03, .1)) - w); // one side of a closed line only: a ring on the wall must never look like a noose
       c *= .9 + .2 * big + .09 * (brush - .5) * mid; c = mix(c, c * vec3(.84, .83, .76), damp2 * .5); c *= 1. - .45 * crack; c = mix(c, vec3(.42, .37, .30), chip * .6);
       relief = (n31(p * 13.) * .004 + brush * .0011 * mid + n31(p * 160.) * .0004 * near - crack * .0015 - chip * .0012); }
     else if (k < 2.5) { // long fibres, darker rings, a knot here and there
