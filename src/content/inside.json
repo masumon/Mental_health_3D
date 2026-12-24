@@ -24,6 +24,10 @@
  ],
  "paths": [{"id": "chain", "name": "একটা চিন্তা শরীরে কীভাবে যায়"}, {"id": "life", "name": "কোন বয়সে কেমন"}, {"id": "back", "name": "ফেরার পথে কী বদলায়"}],
  "stills": {
+  "night-pool": "sl-switch-2",
+  "pain-comes": "muscle-1",
+  "pain-loud": "brain-1",
+  "pain-eases": "settle-1",
   "arms-close": "muscle-1",
   "dry-eyes": "brain-2",
   "eyelid": "muscle-1",
@@ -313,7 +317,7 @@
     },
     {"kind": "organ", "text": "মুখে গরম ভাব আসে, ঘামও হতে পারে।", "moment": "adrenaline", "evidence": ["nhs-blushing", "mind-anxiety-symptoms"]},
     {"kind": "feel", "text": "কান, গাল গরম। মনে হয় সবাই দেখে ফেলছে।", "moment": "light-head", "evidence": ["nhs-blushing"]},
-    {"kind": "shows", "text": "মুখ ঢাকেন, চোখ নামান, সরে যান।", "moment": "light-head", "evidence": ["nhs-blushing"]},
+    {"kind": "shows", "text": "মুখ ঢাকেন, চোখ নামান, সরে যান।", "moment": "light-head", "evidence": ["nhs-blushing", "nhs-social-anxiety"]},
     {"kind": "passes", "text": "কিছুক্ষণে গরম ভাবটা নেমে যায়।", "moment": "settled", "evidence": ["statpearls-stress"]},
     {"kind": "now", "text": "ঠান্ডা কিছু ছুঁয়ে থাকুন। আস্তে শ্বাস ছাড়ুন।", "moment": "slow-breath", "evidence": ["mind-dissociation-self", "nhs-breathing"]}
    ],
@@ -460,7 +464,7 @@
     {"kind": "feel", "text": "কামড়, ফাঁপা, হঠাৎ টয়লেটের চাপ।", "moment": "belly-knot", "evidence": ["nhs-ibs"]},
     {"kind": "shows", "text": "বাইরে যাওয়ার আগে টয়লেট খোঁজেন, দাওয়াত এড়ান।", "moment": "belly-knot", "evidence": ["nhs-ibs"]},
     {"kind": "passes", "text": "পায়খানার পরে বা টেনশন কমলে আরাম লাগতে পারে।", "moment": "gut-wakes", "evidence": ["nhs-ibs"]},
-    {"kind": "now", "text": "পানি খান। কখন হয়, কী খেলেন, লিখে রাখুন।", "moment": "gut-wakes", "evidence": ["nhs-ibs"]}
+    {"kind": "now", "text": "সময়মতো, আস্তে খান। ঝাল, তেল, চা কমান। কী খেলেন, লিখুন।", "moment": "gut-wakes", "evidence": ["nhs-ibs-diet"]}
    ],
    "say": "পেট টেনশনের খবর পেয়েছে। একটু সময় দিই।",
    "family": {"sees": "যাওয়ার আগে বারবার টয়লেটে যায়।", "says": "তোমার জন্য রোজ দেরি হয়!", "better": "সময় নাও। আগে বের হব, তাড়া নেই।", "evidence": ["nhs-helping-others"]},
@@ -574,10 +578,10 @@
    "check": false,
    "steps": [
     {"kind": "off", "text": "লম্বা চাপ, ভারী কাজ, কম ঘুম।", "moment": "a-thought", "evidence": ["apa-stress", "selim-2010"]},
-    {"kind": "brain", "text": "মস্তিষ্ক সতর্ক। শরীরের দিকে মন বেশি যায়।", "moment": "body-watched", "evidence": ["khalsa-2018"]},
+    {"kind": "brain", "text": "কম ঘুম, ভয় আর মন খারাপে মস্তিষ্ক ব্যথার আওয়াজ বাড়াতে পারে।", "moment": "pain-loud", "evidence": ["finan-2013", "ossipov-2010"]},
     {"kind": "messenger", "text": "চাপ চলতে থাকলে কর্টিসলও বাড়তে পারে। ওঠে ধীরে, নামেও ধীরে।", "moment": "slow-hormones", "evidence": ["dickerson-kemeny-2004", "apa-stress"]},
     {"kind": "organ", "text": "পেশি টান হয়ে থাকে, বিশ্রাম পায় না।", "moment": "muscles-tight", "evidence": ["apa-stress"]},
-    {"kind": "feel", "text": "ঘাড়ে, পিঠে, মাজায় ব্যথা। জায়গা বদলায়।", "moment": "muscles-tight", "evidence": ["selim-2010", "nhs-depression-symptoms"]},
+    {"kind": "feel", "text": "ঘাড়ে, পিঠে, মাজায় ব্যথা। জায়গা বদলায়।", "moment": "pain-comes", "evidence": ["selim-2010", "nhs-depression-symptoms"]},
     {"kind": "shows", "text": "মালিশ করান, একের পর এক পরীক্ষা করান।", "moment": "muscles-tight", "evidence": ["nhs-unexplained-symptoms"]},
     {"kind": "passes", "text": "নড়াচড়া, ঘুম আর কথা বলায় অনেকের কমে।", "moment": "settled", "evidence": ["nhs-unexplained-symptoms"]},
     {"kind": "now", "text": "উঠে একটু হাঁটুন। কাঁধ ঘোরান। শুয়ে থাকবেন না বেশি।", "moment": "muscles-tight", "evidence": ["nhs-unexplained-symptoms"]}
@@ -629,8 +633,8 @@
      "evidence": ["statpearls-stress", "mccorry-2007"]
     },
     {"kind": "organ", "text": "হৃৎস্পন্দন আর রক্তচাপ আগে বাড়ে, পরে হঠাৎ নামে।", "moment": "heart-race", "evidence": ["leicspart-needles"]},
-    {"kind": "feel", "text": "গা গরম, ঝাপসা, কান বন্ধ, তারপর অন্ধকার।", "moment": "light-head", "evidence": ["leicspart-needles", "nhs-fainting"]},
-    {"kind": "shows", "text": "ফ্যাকাশে হয়ে ঢলে পড়েন।", "moment": "light-head", "evidence": ["nhs-fainting"]},
+    {"kind": "feel", "text": "গা গরম, চোখ ঝাপসা, কানে ভোঁ ভোঁ, তারপর অন্ধকার।", "moment": "light-head", "evidence": ["sheffield-faints", "nhs-fainting"]},
+    {"kind": "shows", "text": "ফ্যাকাশে, ঘামে ভেজা, তারপর ঢলে পড়েন।", "moment": "light-head", "evidence": ["sheffield-faints", "nhs-fainting"]},
     {"kind": "passes", "text": "শুয়ে পা উঁচু করলে মাথায় রক্ত ফেরে।", "moment": "settled", "evidence": ["nhs-fainting"]},
     {"kind": "now", "text": "হাত, পা, পেট শক্ত করুন ১০ সেকেন্ড। ছাড়ুন। পাঁচবার।", "moment": "muscles-tight", "evidence": ["leicspart-needles"]}
    ],
@@ -1127,7 +1131,7 @@
     {"kind": "brain", "text": "মন খারাপে অনেক কিছুতেই টান কমে।", "moment": "little-pull", "evidence": ["nhs-libido", "nhs-depression-symptoms"]},
     {"kind": "messenger", "text": "থাইরয়েড কম থাকলে বা কিছু ওষুধেও ইচ্ছা কমে।", "moment": "thyroid", "evidence": ["nhs-libido"]},
     {"kind": "organ", "text": "শরীরের শক্তি কম। চাপটাই সব জায়গা নিয়ে নেয়।", "moment": "low-energy", "evidence": ["nhs-libido", "nhs-depression-symptoms"]},
-    {"kind": "feel", "text": "কাছে আসতে মন চায় না। দোষ লাগে।", "moment": "low-energy", "evidence": ["nhs-libido"]},
+    {"kind": "feel", "text": "কাছে আসতে মন চায় না। আগের টানটা নেই।", "moment": "low-energy", "evidence": ["nhs-libido"]},
     {"kind": "shows", "text": "বাইরে কিছু দেখা যায় না। দূরত্বটা দুজনেই টের পান।", "moment": "low-energy", "evidence": ["nhs-libido"]},
     {"kind": "passes", "text": "কারণটা ধরা গেলে সেটার সাহায্য আছে।", "moment": "settled", "evidence": ["nhs-libido"]},
     {"kind": "now", "text": "জোর নয়। সঙ্গীকে বলুন: আমি ক্লান্ত, তোমার ওপর রাগ নেই।", "moment": "leaning-close", "evidence": ["nhs-libido"]}
@@ -1521,8 +1525,8 @@
    "why": "ব্যথা, ঘুম আর মন একে অন্যকে টানে।",
    "asks": "ব্যথা আর মন, দুটোর কথাই ডাক্তারকে বলুন।",
    "signs": ["aches", "sleepless", "flat", "tired"],
-   "moment": "muscles-tight",
-   "evidence": ["nhs-unexplained-symptoms", "cleveland-hidden-anxiety"]
+   "moment": "pain-loud",
+   "evidence": ["nhs-unexplained-symptoms", "cleveland-hidden-anxiety", "finan-2013"]
   }
  ],
  "journeys": [
@@ -1555,7 +1559,7 @@
     {"kind": "brain", "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।", "moment": "alarm-brain", "evidence": ["dickerson-2008"]},
     {"kind": "messenger", "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।", "moment": "cortisol", "evidence": ["dickerson-kemeny-2004", "dickerson-2008"]},
     {"kind": "organ", "text": "মুখ শুকায়, তালু ঘামে, হাত কাঁপে।", "moment": "shaking", "evidence": ["openstax-ans-control", "nhs-dry-mouth"]},
-    {"kind": "shows", "text": "চোখ নামান, কথা ছোট করেন, সরে যান।", "moment": "throat-tight", "evidence": ["nhs-blushing"]},
+    {"kind": "shows", "text": "চোখ নামান, কথা ছোট করেন, সরে যান।", "moment": "throat-tight", "evidence": ["nhs-social-anxiety", "nimh-social-anxiety"]},
     {"kind": "passes", "text": "কেউ বিচার না করলে ঢেউ ছোট থাকে।", "moment": "leaning-close", "evidence": ["dickerson-2008", "mindwell-helper"]},
     {"kind": "now", "text": "একজন চেনা মুখের দিকে তাকিয়ে বলুন।", "moment": "second-look", "evidence": ["nhs-helping-others"]}
    ],
@@ -1629,12 +1633,30 @@
    "doctor": {"first": "এক মাসের বেশি থাকলে ডাক্তার দেখান।", "alarms": ["harm"], "evidence": ["nhs-ptsd", "nice-ptsd"]}
   },
   {
+   "id": "pain",
+   "name": "ব্যথার পথ",
+   "words": ["ব্যথাটা কি মনের বানানো?"],
+   "group": "chain",
+   "steps": [
+    {"kind": "off", "text": "কোথাও টান বা আঘাত। কখনো কারণ ধরা পড়ে না।", "moment": "muscles-tight", "evidence": ["nhs-unexplained-symptoms", "apa-stress"]},
+    {"kind": "messenger", "text": "খবর স্নায়ু বেয়ে মেরুদণ্ড হয়ে মস্তিষ্কে ওঠে।", "moment": "pain-comes", "evidence": ["ossipov-2010"]},
+    {"kind": "feel", "text": "মস্তিষ্ক খবরটাকে ব্যথা বানায়। তাই ব্যথাটা আসল।", "moment": "pain-comes", "evidence": ["iasp-pain", "nhs-unexplained-symptoms"]},
+    {"kind": "brain", "text": "কম ঘুম, ভয়, মন খারাপে আওয়াজ বাড়তে পারে।", "moment": "pain-loud", "evidence": ["finan-2013", "ossipov-2010"]},
+    {"kind": "passes", "text": "মস্তিষ্ক নিচে খবর পাঠিয়ে আওয়াজ কমাতেও পারে।", "moment": "pain-eases", "evidence": ["ossipov-2010"]},
+    {"kind": "now", "text": "একটু নড়ুন, হাঁটুন। মনটা অন্য কিছুতে নিন।", "moment": "pain-eases", "evidence": ["nhs-unexplained-symptoms", "ossipov-2010"]}
+   ],
+   "known": {"sure": "ব্যথা কতটা লাগে, তাতে শরীর আর মন দুটোই কাজ করে।", "unsure": "কার কেন ব্যথা থেকে যায়, সব সময় জানা যায় না।"},
+   "say": "আমার ব্যথা আসল। কমানোর পথও আছে।",
+   "doctor": {"first": "নতুন বা বাড়তে থাকা ব্যথায় আগে ডাক্তার। অন্য রোগ আছে কি না, দেখা দরকার।", "alarms": ["heart", "belly"], "evidence": ["nhs-unexplained-symptoms"]}
+  },
+  {
    "id": "dream",
    "name": "স্বপ্নের রাতে শরীর",
    "words": ["স্বপ্ন কেন দেখি?"],
    "group": "chain",
    "steps": [
     {"kind": "off", "text": "আলো নিভল। পিনিয়াল থেকে মেলাটোনিন বাড়ে।", "moment": "asleep", "evidence": ["statpearls-melatonin"]},
+    {"kind": "brain", "text": "ঘুম হালকা থেকে গভীরে নামে, আবার ওঠে। এক রাতে চার থেকে ছয় পাক।", "moment": "night-pool", "evidence": ["nhlbi-sleep"]},
     {"kind": "brain", "text": "স্বপ্নের ঘুমে ছবি আর আবেগের জায়গা জেগে থাকে।", "moment": "dreaming", "evidence": ["nir-tononi-2010", "sharon-2024"]},
     {"kind": "brain", "text": "যাচাই করার অংশ কম কাজ করে। তাই আজব জিনিসও সত্যি লাগে।", "moment": "dreaming", "evidence": ["nir-tononi-2010"]},
     {"kind": "organ", "text": "শরীর প্রায় নড়ে না। চোখ নড়ে।", "moment": "asleep", "evidence": ["sharon-2024"]},
@@ -1789,6 +1811,7 @@
     {"kind": "now", "text": "রোজ এক সময়ে উঠুন, ছুটির দিনেও।", "moment": "asleep", "evidence": ["nhs-insomnia"]},
     {"kind": "brain", "text": "ভালো ঘুমে ভয়ের জায়গা কম চমকায়।", "moment": "second-look", "evidence": ["goldstein-2013"]},
     {"kind": "messenger", "text": "রাতে কর্টিসল কম, ভোরে বেশি। ঘুম এই তালের অংশ।", "moment": "slow-hormones", "evidence": ["statpearls-cortisol", "mcewen-2019"]},
+    {"kind": "organ", "text": "রাতের শুরুতে গভীর ঘুম বেশি, ভোরের দিকে স্বপ্নের ঘুম।", "moment": "night-pool", "evidence": ["nhlbi-sleep"]},
     {"kind": "time", "text": "এক রাতে নয়। নিয়মটা ধরে রাখুন।", "moment": "settled", "evidence": ["nhs-insomnia"]}
    ],
    "known": {"sure": "ঘুম না হলে মস্তিষ্ক সামনে বেশি বিপদ দেখে।", "unsure": "কার কত ঘণ্টা লাগে, আলাদা।"}
@@ -1841,7 +1864,7 @@
     {"kind": "now", "text": "প্রথম দিন শুধু শোনা হয়। সব বলতে হয় না।", "moment": "leaning-close", "evidence": ["nhs-depression-treatment"]},
     {"kind": "brain", "text": "ঘটনাকে অন্যভাবে দেখলে ভয়ের জায়গার সাড়া কমে।", "moment": "second-look", "evidence": ["buhle-2014"]},
     {"kind": "brain", "text": "ভয়ের জিনিসের কাছে নিরাপদে গেলে নতুন শেখা হয়।", "moment": "second-look", "evidence": ["anderson-floresco-2022"]},
-    {"kind": "time", "text": "সাধারণত ৮ থেকে ১৬ বার। শুরুর দিকে কষ্ট বাড়তেও পারে।", "moment": "settled", "evidence": ["nhs-depression-treatment", "nice-ptsd"]}
+    {"kind": "time", "text": "সাধারণত ৮ থেকে ১৬ বার। কোনো দিন দেখা শেষে মন ভারী লাগতে পারে।", "moment": "settled", "evidence": ["nhs-depression-treatment", "nice-ptsd", "mind-in-therapy"]}
    ],
    "known": {"sure": "ভেবে দেখার অংশ কাজে লাগলে ভয়ের সাড়া কমতে দেখা গেছে।", "unsure": "পুরোনো ভয় মোছে না, তার পাশে নতুন শেখা বসে। তাই কখনো ফেরে।"}
   },
@@ -1865,8 +1888,8 @@
    "words": ["ভালো ছিলাম, আবার কেন?"],
    "group": "back",
    "steps": [
-    {"kind": "off", "text": "কম ঘুম, নতুন চাপ, পুরোনো জায়গা।", "moment": "a-thought", "evidence": ["anderson-floresco-2022"]},
-    {"kind": "brain", "text": "ভয় মুছে যায়নি। নতুন শেখাও আছে, একটু চাপা।", "moment": "memory-rings", "evidence": ["anderson-floresco-2022"]},
+    {"kind": "off", "text": "অনেক দিন পরে, নতুন জায়গায়, বা ঘুম কম হলে।", "moment": "a-thought", "evidence": ["anderson-fear-2026", "straus-2017"]},
+    {"kind": "brain", "text": "ভয় মুছে যায়নি। নতুন শেখাও আছে, একটু চাপা।", "moment": "memory-rings", "evidence": ["anderson-fear-2026", "anderson-floresco-2022"]},
     {"kind": "now", "text": "আগেরবার কী কাজে লেগেছিল? সেটা দিয়ে শুরু।", "moment": "second-look", "evidence": ["nhs-depression-treatment"]},
     {"kind": "passes", "text": "আবার শুরু মানে শূন্য থেকে শুরু নয়।", "moment": "leaning-close", "evidence": ["anderson-floresco-2022"]}
    ],

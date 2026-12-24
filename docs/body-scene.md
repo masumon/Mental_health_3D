@@ -37,7 +37,8 @@ const picture = moment('belly-knot', 'child'); // the same picture, as state for
 | What each organ does | `heart-race` `breath-fast` `belly-knot` `muscles-tight` `shaking` `throat-tight` `head-tight` |
 | What it feels like | `light-head` `hands-tingle` `thinking-dims` `body-watched` `fear-loop` `far-away` `on-guard` |
 | Anger, low days, wanting | `anger-rises` `low-energy` `little-pull` `pull` `fond` |
-| Memory, night, dreams | `memory-rings` `asleep` `dreaming` `wide-awake` |
+| Memory, night, dreams | `memory-rings` `asleep` `dreaming` `night-pool` `wide-awake` |
+| Pain | `pain-comes` `pain-loud` `pain-eases` |
 | How it settles again | `slow-breath` `vagus-heart` `second-look` `own-brake` `gut-wakes` `leaning-close` `settled` |
 | The still body | `at-rest` |
 

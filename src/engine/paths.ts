@@ -13,7 +13,7 @@ export class FlowPath {
     for (const branch of spec.branches) {
       const curve = new THREE.CatmullRomCurve3(branch.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
       const length = curve.getLength();
-      const geometry = new THREE.TubeGeometry(curve, Math.max(24, Math.round(length * 220)), spec.width, 7);
+      const geometry = new THREE.TubeGeometry(curve, Math.max(24, Math.round(length * 220), branch.length * 4), spec.width, 7);
       for (const through of [true, false]) {
         const material = new THREE.ShaderMaterial({
           transparent: true, depthWrite: false, depthTest: !through,

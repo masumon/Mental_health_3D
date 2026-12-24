@@ -97,6 +97,16 @@
    "solid": ["nerve-pockets", "nerve-messengers", "nerve-doors", "nerve-next", "nerve-end"],
    "ghost": []
   },
+  "night": {
+   "note": "A night of sleep as a pool cut open. A picture of a comparison, not of an organ.",
+   "solid": ["night-water", "night-floor", "night-dreams"],
+   "ghost": []
+  },
+  "back": {
+   "note": "From behind: the cord inside the spine, up to the brain.",
+   "solid": ["thalamus", "insula", "cingulate", "brainstem"],
+   "ghost": ["skin", "spine", "ribcage", "pelvis", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum"]
+  },
   "clock": {
    "note": "The brain clock and the gland of the night.",
    "solid": ["pineal", "hypothalamus"],
@@ -708,6 +718,54 @@
    "ease": 4,
    "simple": "একটা বার্তাবাহক মানে একটা অসুখ নয়। মাপ বাস্তবের মতো নয়।",
    "evidence": ["cleveland-neurotransmitters"]
+  },
+  "night-pool": {
+   "name": "রাতের ঘুমের পাক",
+   "look": "night",
+   "view": "night-pool",
+   "body": "asleep",
+   "highlight": ["night-dreams"],
+   "labels": ["night-water", "night-floor", "night-dreams"],
+   "paths": ["night"],
+   "ease": 8,
+   "simple": "এটা তুলনা: পুকুর যত গভীর, ঘুম তত গভীর। কার রাত কেমন, তা এক নয়।",
+   "evidence": ["nhlbi-sleep"]
+  },
+  "pain-comes": {
+   "name": "ব্যথার খবর ওঠে",
+   "look": "back",
+   "view": "back",
+   "body": "alert",
+   "highlight": ["thalamus"],
+   "labels": ["spine", "thalamus"],
+   "paths": ["pain-call"],
+   "ease": 5,
+   "simple": "একটা পথ দেখানো, আসলে অনেক। ব্যথা যেকোনো জায়গা থেকে আসতে পারে।",
+   "evidence": ["iasp-pain", "ossipov-2010"]
+  },
+  "pain-loud": {
+   "name": "ব্যথার আওয়াজ বেড়ে গেছে",
+   "look": "back",
+   "view": "back",
+   "body": "alert",
+   "highlight": ["insula", "cingulate", "thalamus"],
+   "labels": ["insula"],
+   "paths": ["pain-loud"],
+   "ease": 5,
+   "simple": "রেখা মোটা মানে জোরে শোনা, নতুন আঘাত নয়।",
+   "evidence": ["finan-2013", "ossipov-2010"]
+  },
+  "pain-eases": {
+   "name": "মস্তিষ্ক আওয়াজ কমায়",
+   "look": "back",
+   "view": "back",
+   "body": "easing",
+   "highlight": ["brainstem"],
+   "labels": ["brainstem"],
+   "paths": ["pain-brake", "pain-soft"],
+   "ease": 6,
+   "simple": "কতটা কমে, তা একেকজনের একেক রকম।",
+   "evidence": ["ossipov-2010"]
   },
   "day-light": {
    "name": "দিনের আলো আর ভেতরের ঘড়ি",

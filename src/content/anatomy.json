@@ -1584,6 +1584,72 @@
    ],
    "form": "nerve-next",
    "texture": "organ"
+  },
+  {
+   "id": "night-water",
+   "asset": "body",
+   "name": "হালকা ঘুম",
+   "term": "Lighter sleep",
+   "color": "#4d88b2",
+   "roughness": 0.35,
+   "group": "small",
+   "anchors": [
+    [
+     -0.0205,
+     1.3085,
+     0.0095
+    ]
+   ],
+   "info": "রাতে কয়েকবার ওপরে উঠি, আবার নামি।",
+   "evidence": [
+    "nhlbi-sleep"
+   ],
+   "form": "night-water",
+   "texture": "none"
+  },
+  {
+   "id": "night-floor",
+   "asset": "body",
+   "name": "গভীর ঘুম",
+   "term": "Deep sleep",
+   "color": "#8c7f6c",
+   "roughness": 0.85,
+   "group": "small",
+   "anchors": [
+    [
+     -0.017,
+     1.277,
+     0.02
+    ]
+   ],
+   "info": "রাতের প্রথম ভাগে বেশি।",
+   "evidence": [
+    "nhlbi-sleep"
+   ],
+   "form": "night-floor",
+   "texture": "none"
+  },
+  {
+   "id": "night-dreams",
+   "asset": "body",
+   "name": "স্বপ্নের ঘুম",
+   "term": "REM sleep",
+   "color": "#f0b7a0",
+   "roughness": 0.4,
+   "group": "small",
+   "anchors": [
+    [
+     0.0268,
+     1.3123,
+     0.0165
+    ]
+   ],
+   "info": "ভোরের দিকে লম্বা হয়।",
+   "evidence": [
+    "nhlbi-sleep"
+   ],
+   "form": "night-dreams",
+   "texture": "none"
   }
  ],
  "layers": [
@@ -1745,7 +1811,10 @@
     "nerve-pockets",
     "nerve-messengers",
     "nerve-doors",
-    "nerve-next"
+    "nerve-next",
+    "night-water",
+    "night-floor",
+    "night-dreams"
    ]
   }
  ]

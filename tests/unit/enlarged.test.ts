@@ -18,8 +18,8 @@ describe('parts drawn in code', () => {
   });
   it('enlarged views show nothing of the real size, and stand where the camera looks', () => {
     const ids = new Set(small.map((p) => p.id));
-    for (const look of ['blood', 'skin', 'synapse']) expect([...BODY.looks[look]!.solid, ...BODY.looks[look]!.ghost].every((id) => ids.has(id)), look).toBe(true);
-    for (const v of ['inside-blood', 'skin-slice', 'synapse']) expect(Math.hypot(...VIEWS[v]!.target.map((n, i) => n - SPOT[i]!))).toBeLessThan(0.03);
+    for (const look of ['blood', 'skin', 'synapse', 'night']) expect([...BODY.looks[look]!.solid, ...BODY.looks[look]!.ghost].every((id) => ids.has(id)), look).toBe(true);
+    for (const v of ['inside-blood', 'skin-slice', 'synapse', 'night-pool']) expect(Math.hypot(...VIEWS[v]!.target.map((n, i) => n - SPOT[i]!))).toBeLessThan(0.03);
   });
   it('can be taken off the list and put back', () => {
     const all = PARTS.length;

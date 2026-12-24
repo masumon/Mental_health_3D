@@ -200,9 +200,34 @@ function crossing(fine: boolean) {
   return Array.from({ length: n }, (_, i) => bead([X + (r() - 0.5) * 0.034, Y + 0.0036, Z + 0.0075 + r() * 0.006], 0.00062, (i + r() * 0.8) / n, 7, 5));
 }
 
+// ---- A night of sleep, as a pool cut open: evening on the left, morning on the right. The line of the sleeper is the path `night` in scenes.json.
+const SHORE = 0.03, WATER = 0.0165, BED = -0.0235;
+/** Where each spell of dreaming lies along the night (0 to 1), and how long it is. Longer towards morning. */
+const DREAMS: readonly (readonly [number, number])[] = [[0.19, 0.012], [0.385, 0.03], [0.575, 0.048], [0.77, 0.062], [0.955, 0.076]];
+const wave = (u: number, w: number) => 0.0005 * Math.sin(u * 34 + w * 5) + 0.0003 * Math.sin(u * 71 - w * 9);
+function nightWater(fine: boolean) {
+  const n = fine ? 72 : 36;
+  const deep = sheet(n, fine ? 26 : 14, (u, w) => [X + (u - 0.5) * SHORE * 2, Y + mix(BED - 0.004, WATER, w), Z - 0.009 - 0.004 * Math.sin(u * Math.PI)], (u, w) => 0.9 * w ** 1.7 + 0.05 * Math.sin(u * 26 + w * 7) * w);
+  const top = sheet(n, fine ? 14 : 8, (u, w) => [X + (u - 0.5) * SHORE * 2, Y + WATER + wave(u, w), Z + mix(0.006, -0.013, w)], (u, w) => 0.86 + 220 * wave(u, w));
+  return [deep, top];
+}
+function nightFloor(fine: boolean) {
+  const r = dice(23), hill = (u: number, w: number) => 0.0016 * Math.sin(u * 9 + 1) + 0.0009 * Math.sin(u * 23 + w * 4) - 0.002 * w;
+  const sand = sheet(fine ? 48 : 24, 10, (u, w) => [X + (u - 0.5) * SHORE * 2, Y + BED + hill(u, 1 - w), Z + mix(0.007, -0.0135, w)], (u, w) => 0.62 + 90 * hill(u, 1 - w));
+  const side = sheet(fine ? 48 : 24, 2, (u, w) => [X + (u - 0.5) * SHORE * 2, Y + mix(BED - 0.004, BED + hill(u, 1), w), Z + 0.007], (_u, w) => 0.3 + 0.3 * w);
+  const stones = Array.from({ length: fine ? 34 : 18 }, () => { const u = 0.03 + r() * 0.94, w = 0.1 + r() * 0.7, s = 0.0006 + r() * 0.0012; return bead([X + (u - 0.5) * SHORE * 2, Y + BED + hill(u, 1 - w) + s * 0.3, Z + mix(0.007, -0.0135, w)], s, 1, 9, 6, 0.62); });
+  return [sand, side, ...stones];
+}
+/** A soft glow just under the surface for each spell of dreaming, as long as the spell. */
+const nightDreams = (fine: boolean) => DREAMS.map(([at, long]) => {
+  const half = Math.max(0.0021, long * SHORE * 1.1), flat = (n: number) => Math.sign(n) * Math.abs(n) ** 0.75;
+  return shaded(ball(fine ? 36 : 18, fine ? 20 : 11, (d) => new THREE.Vector3(X + (at - 0.5) * SHORE * 2 + flat(d.x) * half, Y + WATER - 0.0038 + d.y * 0.0018, Z - 0.003 + d.z * 0.0024)), (p) => 0.8 + 90 * (p.y - Y - WATER + 0.0038));
+});
+
 const FORMS: Record<FormId, (fine: boolean) => THREE.BufferGeometry[]> = {
   thyroid, 'vessel-wall': vesselWall, 'red-cells': redCells, 'blood-messengers': bloodMessengers,
   'skin-top': skinTop, 'skin-deep': skinDeep, 'skin-fat': skinFat, 'sweat-gland': sweatGland, 'sweat-drops': sweatDrops, 'skin-hair': skinHair, 'skin-muscle': skinMuscle, 'skin-vessels': skinVessels,
+  'night-water': nightWater, 'night-floor': nightFloor, 'night-dreams': nightDreams,
   'nerve-end': nerveEnd, 'nerve-next': nerveNext, 'nerve-doors': doors, 'nerve-pockets': pockets, 'nerve-messengers': crossing,
 };
 

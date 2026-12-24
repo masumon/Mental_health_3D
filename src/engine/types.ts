@@ -7,7 +7,8 @@ export type Tier = 'high' | 'lite';
 /** Organs drawn in code (forms.ts) until a model file holds them. */
 export type FormId = 'thyroid' | 'vessel-wall' | 'red-cells' | 'blood-messengers'
   | 'skin-top' | 'skin-deep' | 'skin-fat' | 'sweat-gland' | 'sweat-drops' | 'skin-hair' | 'skin-muscle' | 'skin-vessels'
-  | 'nerve-end' | 'nerve-next' | 'nerve-doors' | 'nerve-pockets' | 'nerve-messengers';
+  | 'nerve-end' | 'nerve-next' | 'nerve-doors' | 'nerve-pockets' | 'nerve-messengers'
+  | 'night-water' | 'night-floor' | 'night-dreams';
 
 export interface ViewSpec {
   /** Look-at point in metres. Y up, +Z is the person's front, +X the person's left. */

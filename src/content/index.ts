@@ -44,7 +44,7 @@ export function viewOf(id: string, shape?: ShapeId): string {
   return name;
 }
 /** Views of things drawn many times enlarged. They are the same in every body. */
-const PART_VIEWS = new Set(['inside-blood', 'skin-slice', 'synapse']);
+const PART_VIEWS = new Set(['inside-blood', 'skin-slice', 'synapse', 'night-pool']);
 export const PATHS = scenes.paths as unknown as (PathSpec & { name: string })[];
 export const SOURCES = evidence.sources as EvidenceSource[];
 export const SOURCE = new Map(SOURCES.map((s) => [s.id, s]));
