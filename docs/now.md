@@ -9,7 +9,7 @@ The live board of this project. **Every agent and every developer reads this pag
 - **Branches:** only `main` (what has been tested) and `feature/work` (where every change goes first). Which commit `main` is at, and what it was tested with: [Rounds to main](#rounds-to-main).
 - **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC builds the APK and looks at the app on a phone ([pc-report](pc-report.md)). **Changed by the owner, 2026-12-24 05:26: the browser suites and the stills are now run in the cloud too, by the cloud test agent below. PC agent: do not run them again.**
 - **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: 70 passed, 3 failing, 2 not rerun after their fix; details in [pc-report](pc-report.md).
-- **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 half done (25 children built, not yet used). Everything else ☐. [work list](pc-agent-work-list.md)
+- **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 almost done (25 children wear their own bodies since `f6799e9`). Everything else ☐. [work list](pc-agent-work-list.md)
 - **Nothing is clinically reviewed, nothing is released.**
 
 ## Before you start
@@ -24,7 +24,6 @@ Write your row **before** you start, commit and push it at once, so nobody else 
 
 | Who | Job | Files or folders held | Since | Branch |
 |---|---|---|---|---|
-| Cloud agent | Items 2, 3, 4 and 7 of "Next": the three failing suites, and the 25 children's own bodies | `src/engine/AnatomyEngine.ts`, `src/stage/young.ts`, `src/stage/Stage.ts`, `src/stage/Figure.ts`, `src/ui/LessonPage.tsx`, `src/narration/`, `tests/e2e/run.mjs`, `tests/e2e/stories/{two-mirrors,hurt-at-home}*` | 2026-12-24 05:35 | `feature/work` |
 | Cloud agent 2 | Job ১খ, what is left: proof of the found list, who stands where in each story, the unread places, `styles.css`, content lists, story tests, `tools/review`, `tools/docs`, `tools/assets` | `src/stage/places/*`, `src/ui/styles.css`, `src/ui/{Listen,TopicsPage}.tsx`, `tools/review/`, `tools/stills.mjs`, `tests/unit/`, `tools/content/{online-threat,storm-inside,gambling,grief,food-and-body,voices,wife-left-home,body-pain,first-minutes,after-flood,when-to-go,breakup}.source.mjs`, generated lessons and topics | 2026-12-24 05:35 | `feature/work` |
 | Cloud test agent | Items 1 and 5 of "Next": every browser suite after a change, and the full redraw of the stills | `public/fallback/`; results in `docs/pc-report.md`; no source files | 2026-12-24 05:28 | `feature/work` |
 | Cloud agent (body) | Job ৫, the human body: [body guide §১৫](body-guide.md) items 4 to 10, in order | `src/body/`, `src/engine/{forms,material,paths,lens,labels,types}.ts`, `src/content/{anatomy,body-scenes,scenes,inside,evidence}.json`, `src/content/{index,inside}.ts`, `src/ui/{BodyPage,InsidePage,InsideList}.tsx`, `src/ui/{useInside,frames}.ts`, new: `src/ui/{ProblemPage.tsx,problem.css}`, `src/content/problems.json`, `tools/content/problems.mjs`, `docs/body-coverage.md`, `tests/unit/problems.test.ts`; `tools/content/body.mjs`, `tools/assets/`, `public/models/{body,brain}*.glb` | 2026-12-24 05:50 | `feature/work` |
@@ -49,17 +48,14 @@ The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC 
 
 | # | Who | What | Where to read |
 |---|---|---|---|
-| 2 | C | `two-mirrors`: the mark `kapor` lands at x ≈ -3 on a phone; find why `fitMarks` in `src/engine/AnatomyEngine.ts` stops short | [cloud-agent](cloud-agent.md#what-to-do-next-in-order) |
-| 3 | C | `hurt-at-home`: a deep link to `hm-close` should show which scene opens (the test waits for the heading `নিজের মাপে`); decide app or test, say why | same |
-| 4 | C | `voice`: the stand-in Android voice is never asked to speak within 20 s with `quality: 'off'` | same |
 | 5 | C (test) | All stills again, once, **after the faces and all story work are in** (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
 | 6 | P | The APK alone: `cd android`, `.\gradlew.bat assembleDebug`; then the back button on a phone (O) | [test-on-phone](../.agents/skills/test-on-phone/SKILL.md) |
-| 7 | C | Job 3: take the 25 built children out of `BORROWED` in `src/stage/young.ts`; then item 5 redraws the stills | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
+| 7 | C (holder of `tools/people/build.mjs`), then P | Job 3, what is left: the clothes of a seated child tear. `yusuf` hugging his knees (`cw-body-1`) shows a dark gap in the trousers at both thighs, `meem` seated (`kb-mother-1`) a small hole in her dress. Probably the faces cut away under the shirt when the figure is built, seen once the legs bend; not proved. Then figures for `sakib` and `emon` | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
 | 8 | C (test) | When 1 to 5 are green: tick jobs 1 and 1খ in the work list | [work list](pc-agent-work-list.md) |
 | 9 | C | Job ১গ, formatting: one commit of its own | [work list ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) |
 | 10 | O, then C | Job ৪, faces: Rakib is done (18 movements, `src/stage/face.ts`). **Wait: the owner looks at him first.** After his yes: add names to `FEELS` in `tools/people/build.mjs`, build them one by one, then the lips with the speech | [work list ৪](pc-agent-work-list.md#৪-মুখের-ভাব-তারপর-ঠোঁট) |
 | 11 | C, P | Jobs ৫ to ১১ in the work list's order | [work list](pc-agent-work-list.md) |
-| 12 | C (holder of `tools/stills.mjs`) | In `worker`, right after `await ready(page);` add `await page.evaluate((s) => window.__engine.freeze(s, 0.1), job.state);`. Without it the live picture takes every core where 3D is drawn in software, the later places never arrive and no still is drawn. Tried by the cloud test agent: with it a still takes 2.6 s | this row |
+| 12 | C (holder of `tools/stills.mjs`) | In `worker`, right after `await ready(page);` add `await page.evaluate((s) => window.__engine.freeze(s, 0.1), job.state);`. Without it the live picture takes every core where 3D is drawn in software, the later places never arrive and no still is drawn. Tried by the cloud test agent: with it a still takes 2.6 s. **With only that line, stills of a place that arrives late are framed wrong** (the view counts as set before the place is there: `an-pot-1`, `cf-gate-1`, `eb-field-1`, `kb-mother-1`). Also change the next line to `await page.evaluate(async () => { const e = window.__engine; await e.complete; e.viewId = ''; });`. Tried on those four: right again | this row |
 | 13 | C (holder of `LessonPage.tsx`, `TopicsPage.tsx`) | Every story except the four without a body now has a page of its own body, `#/body/of-<lesson id>`. Add one quiet link to it at the end of the lesson and in the topic card: "শরীরে কী হয়". `loadProblems()` in `src/content/inside.ts` says which ids exist | [body-scene](body-scene.md) |
 | 14 | C (whoever holds the story or the place) | What looks wrong in the stills of 31 stories, safety first: read your story's rows before you polish it | [pictures](review/pictures.md) |
 | — | O | GitHub Actions is off until the card on the account passes its check (Free plan, nothing owed). Later | [pc-report](pc-report.md#for-the-owner) |

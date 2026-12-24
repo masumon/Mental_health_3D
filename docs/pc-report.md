@@ -15,6 +15,8 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 - [ ] After job ৯ (easy for everyone), browser suites: `access`, `accessLesson`, `accessWorlds`, `quiet`, `ways`, `practice`, `voice`, `attraction`, `carer`, `long-illness`, `quiet-child`, `slow-learning`. In the cloud `access` (in three parts), `quiet`, `ways` and `practice` passed; the others were not run
 - [ ] On a phone, after job ৯: the bars behind the clock and the phone's own buttons follow the light in dawn, dusk and night (`Shell.java`); the picture in the list of recent apps is empty, on an Android before 13 too (`MainActivity.java`). Both were compiled against the Android classes only
 - [ ] After the page of one problem's body (`#/body/of-<lesson>`): browser suites `inside`, `body`, `access`. No still changes. Seen by eye in the cloud only
+- [ ] After the touch framing, the start of a story and the children's bodies (4c5f42b, 110fef3, f6799e9), browser suites, in the cloud by the test agent: `voice`, `accessLesson`; the 19 stories with a child: `adhd after-divorce all-eyes anger autism before-marriage child-away child-bride child-fear epilepsy exam-bullying food-and-body grief one-more quiet-child slow-learning two-homes two-mirrors wife-left-home`; the other stories with things to touch: `after-flood after-trauma attraction bipolar body-pain breakup carer caught-between childless children-away coming-back control-at-home first-year gambling hurt-at-home jinn-or-fit long-illness low-mood marriage-health memory men nightmares ocd old-age online-threat phobia postpartum practice pregnancy recovery shame-cycle sleep-paralysis storm-inside therapies unreality voices`
+- [ ] Stills after the same: every still of those 19 stories with a child, and the touch scenes of the others
 - [ ] Gradle: `cd android`, `.\gradlew.bat assembleDebug`, alone, with nothing else running
 
 ## For the owner
@@ -22,6 +24,13 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 - GitHub Actions stays off until the card on the account passes its check (Settings → Billing → Payment information). The plan is Free and nothing is owed. The owner will look later.
 
 ## Cloud results
+
+### 2026-12-24 · Three failing suites and the 25 children (Linux, Chromium with software 3D)
+
+- `voice` passed (26 s), `two-mirrors` passed (193 s), both on 110fef3. `hurt-at-home` passed (228 s) with the scene's heading but before the new touch framing: run it again.
+- None of the three was run again with the children's own bodies.
+- Seen by eye: 28 stills, one from each place where a child is, old beside new. The unit test `people.test.ts` reads all 25 models (every joint, face shape and height). In the stills the children look their age, stand right and are clothed; `chotoroton`, `jhumur` and `titli` were not in these pictures. Not kept: the test agent draws the full set.
+- Found: torn trousers on `yusuf` when he hugs his knees, a small hole in `meem`'s dress when she sits ([now](now.md), item 7).
 
 ### 2026-12-24 · `low-mood` polished, job ৬ (Linux, Chromium with software 3D)
 

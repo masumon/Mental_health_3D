@@ -41,12 +41,8 @@ The live, ordered list with who holds what is on **[now.md](now.md)**; take your
 
 The state on 2026-12-24: 68 browser suites pass on the PC; jobs 1 and 1খ are almost done. Details: [work-log](work-log.md), newest entry.
 
-1. **Browser suites still failing** (latest list in [pc-report](pc-report.md)):
-   - `two-mirrors`: the mark `kapor` lands just off the left edge on a phone (x ≈ -3). The touch framing is `fitMarks` in `src/engine/AnatomyEngine.ts`; find why it stops short here.
-   - `hurt-at-home`: after opening `#/lesson/hurt-at-home/hm-close` and pressing start, the test waits for a heading `নিজের মাপে` (the scene title). The app shows scene titles only in `.chapter`, not as a heading. Decide whether the start card should show the scene a deep link opens (better for someone who comes back to one scene), or whether the test is old; change one of them and say why.
-   - `voice`: the stand-in Android voice (`window.MindVoice` in `tests/e2e/run.mjs`) is never asked to speak within 20 s with `quality: 'off'`. Check that the lesson plays without 3D (`onReady` in `src/ui/LessonPage.tsx`) and that `AndroidVoice` in `src/narration/voices.ts` is chosen.
-   - `child-away`, `ways`, `body`, `after-divorce`: fixes are pushed (hostel `add()`, test words); wait for the PC's result.
-2. **Job 3, the children** ([work list](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর)): 25 children now have their own models in `public/models/people/` (built, heights at the WHO median). Remove those 25 names from `BORROWED` in `src/stage/young.ts` (keep `sakib` and `emon`, who have no model yet), check that `Stage.ts` loads `models/people/<name>.glb` for them, then ask the PC for the stills of every lesson that shows a child and for the suites of those lessons.
+1. **The three failing browser suites** (`two-mirrors`, `hurt-at-home`, `voice`): done 2026-12-24, causes in the [work-log](work-log.md).
+2. **Job 3, the children**: 25 wear their own bodies since f6799e9. Left: the tears in seated clothes, `sakib` and `emon` ([now](now.md), item 7).
 3. **Job ১গ, formatting**, exactly as the work list says: one commit of its own, nothing else in it.
 4. **Job ৪, faces**: the MakeHuman expression units are in the PC's data (`expression-units`): squint → `eye-*-slit`, wide → `eye-*-opened-up`, brow in → `eyebrows-*-inner-up`, brow down → `eyebrows-*-down`, smile → `mouth-corner-puller`, press → `mouth-compression`, jaw → `mouth-open`, round → `mouth-pursing`, spread → `mouth-retraction`. Add them as morph targets in `tools/people/build.mjs`, drive them from the moods in `src/stage/Figure.ts`, then ask the PC to rebuild the people and redraw.
 5. Then jobs ৫ to ১১ of the [work list](pc-agent-work-list.md), in its order.
