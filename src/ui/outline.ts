@@ -16,7 +16,7 @@ const WHO: Record<ShapeId, readonly Who[]> = {
 /** The same for a place where the story gives the part to nobody else. */
 const LIVES: Record<ShapeId, readonly PlaceId[]> = {
   woman: ['stall', 'chamber', 'bus', 'uthan', 'raat', 'aal', 'campus', 'shopno', 'khat', 'khata', 'kone', 'bhara', 'baranda', 'nishi', 'akika', 'sanjh', 'ranna', 'bikel', 'boighor', 'badh', 'atur', 'bhor', 'heshel', 'nishut', 'sondhya', 'pukur',
-    'karkhana', 'kash', 'gada', 'chup', 'korridor', 'poth', 'lift', 'cabin', 'biye', 'janala', 'adha', 'sebaghor', 'sebaraat', 'ward', 'duighor', 'dialysis', 'dughori', 'nirjhum'],
+    'karkhana', 'kash', 'gada', 'chup', 'korridor', 'poth', 'lift', 'cabin', 'biye', 'janala', 'adha', 'sebaghor', 'sebaraat', 'ward', 'duighor', 'dialysis', 'dughori', 'nirjhum', 'bosti', 'flat'],
   expecting: ['brishti', 'sokal'],
   girl: ['khela', 'chula', 'maaghor', 'shreni', 'thala', 'meje', 'klas', 'bichana'],
   teen: ['porar', 'maath', 'tiffin', 'ayna', 'nouka'],

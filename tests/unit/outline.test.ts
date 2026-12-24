@@ -29,9 +29,11 @@ it('every place has the outline of the one who lives there', async () => {
   vi.stubGlobal('window', globalThis);
   vi.stubGlobal('document', { createElement: () => ({ width: 1, height: 1, style: {}, getContext: () => pen }), fonts: { load: async () => [], ready: Promise.resolve() } });
   const { PLACES } = await import('../../src/stage/places'), { placeUniforms } = await import('../../src/stage/kit');
+  const wrong: string[] = [];
   for (const [id, make] of Object.entries(PLACES)) {
     const place = make({ high: false, u: placeUniforms() }), who = place.cast.find((c) => c.id === place.hero)!.who;
-    expect(outlineOf(id as PlaceId), `${id}, ${who}: add the place to LIVES in src/ui/outline.ts`).toBe(really(who));
+    if (outlineOf(id as PlaceId) !== really(who)) wrong.push(`${id}: ${really(who) ?? 'no line, a grown man'}`);
   }
+  expect(wrong, 'put these into LIVES in src/ui/outline.ts').toEqual([]);
   vi.unstubAllGlobals();
 }, 60_000);
