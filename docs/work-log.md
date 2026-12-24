@@ -30,7 +30,7 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 
 - করা হলো: ভেতরের ছবিতে এখন শিশু, কিশোর, কিশোরী, নারী বা গর্ভবতীর নিজের মাপ ও রূপ, পুরুষেরটা নয়; আঙুলের ছোঁয়াও সেই মাপে অঙ্গ খুঁজে পায়; পরিচিতি পাতায় HuBMAP-এর credit। কীভাবে: [body-scene](body-scene.md#other-bodies)
 - আগে ও পরে ছবি: ৮ গল্পের ১৬ লাইন মিলিয়ে দেখা; `cf-body-4b`-তে সবচেয়ে স্পষ্ট: শিশুর পাকস্থলী এখন তার নিজের পেটে
-- চালানো হয়েছে: typecheck, npm test, build; ব্রাউজারে `slow-learning`, `quiet-child` পাস (cloud)
+- চালানো হয়েছে: typecheck, npm test, build; ব্রাউজারে `slow-learning`, `quiet-child`, `attraction`, `carer`, `pregnancy`, `lesson`, `inside` পাস (cloud)
 - পরের ধাপ: পুরোনো স্থির ছবিতে এখনো পুরুষের রূপ, পুরো redraw-এ ঠিক হবে
 
 ## 2026-12-24 · কাজ ৯: সবার জন্য সহজ, code-এর অংশ · শেষ
