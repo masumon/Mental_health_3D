@@ -33,6 +33,10 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 - Pass: typecheck, 1097 unit tests, build, browser suites `low-mood` and `adhd`.
 - Every still in `public/fallback/` that shows the doctor's room or the tea stall is now older than the code. The full redraw is the test agent's; I did not draw any into the repo.
+### 2026-12-24 · `child-fear` polished, job ৬ (Linux, Chromium with software 3D)
+
+- `npm run typecheck` 0, `npm test` 1094 passed, `npm run build` done, browser suite `child-fear` passed on its second run; the first run timed out waiting for the camera while two other programs were drawing on the same machine
+- stills new: `cf-body-3b`, `cf-body-4b`. Changed and not redrawn, for the full redraw: `cf-body-3`, `-4`, `-5`; `cf-torch-5`, `-6`; `cf-gate-2`; `cf-wet-8`, `-9`; `cf-doctor-4`, `-5`
 
 ### 2026-12-24 · Three failing suites and the 25 children (Linux, Chromium with software 3D)
 

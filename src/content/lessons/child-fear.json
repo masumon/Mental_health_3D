@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "child-fear",
- "version": "0.3.0",
+ "version": "0.4.0",
  "title": "টুনির ঘরে ছায়া",
  "subtitle": "ছোটদের ভয় ও রাগ, মা-বাবার সঙ্গে বসে দেখার গল্প",
  "audience": "৫ থেকে ৯ বছরের শিশু, সঙ্গে একজন বড় মানুষ",
@@ -278,32 +278,202 @@
     },
     {
      "id": "cf-body-3",
-     "text": "রক্তে মেশে অ্যাড্রিনালিন নামের এক বার্তা। বুক তাই জোরে চলে।",
+     "text": "রক্তে মেশে অ্যাড্রিনালিন নামের এক বার্তা।",
      "start": 9.6,
-     "end": 16.1,
+     "end": 14.4,
      "evidence": [
       "openstax-adrenal"
      ],
      "cue": {
-      "view": "chest"
+      "view": "chest",
+      "stage": {
+       "glow": [],
+       "stretch": 0.3,
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-body-3b",
+     "text": "বুক তাই জোরে চলে।",
+     "start": 14.4,
+     "end": 17.4,
+     "evidence": [
+      "openstax-adrenal"
+     ],
+     "cue": {
+      "view": "chest",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "ghost",
+       "diaphragm": "ghost",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": []
+      },
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.65,
+       "tension": 0.6
+      }
      },
      "audio": null
     },
     {
      "id": "cf-body-4",
-     "text": "পেটটাও মোচড় দেয়। এটা বাহানা নয়।",
-     "start": 16.1,
-     "end": 20.3,
+     "text": "পেটটাও মোচড় দেয়।",
+     "start": 17.4,
+     "end": 20.4,
      "evidence": [
       "nhs-child-anxiety-disorders",
       "rch-anxiety"
      ],
      "cue": {
       "view": "chest",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
+       "inside": 0,
        "poses": {
         "hero": "belly"
        }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cf-body-4b",
+     "text": "এটা বাহানা নয়।",
+     "start": 20.4,
+     "end": 23.4,
+     "evidence": [
+      "nhs-child-anxiety-disorders",
+      "rch-anxiety"
+     ],
+     "cue": {
+      "view": "chest",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "ghost",
+       "diaphragm": "ghost",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
       }
      },
      "audio": null
@@ -318,10 +488,54 @@
       "text": "বুক ধুকপুক করে",
       "cue": {
        "view": "chest",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "glow": [
          "bird"
         ],
+        "stretch": 0.9,
         "poses": {
          "hero": "storm"
         }
@@ -336,7 +550,50 @@
       "text": "পেট ব্যথা করে",
       "cue": {
        "view": "chest",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "glow": [],
         "poses": {
          "hero": "belly"
@@ -353,7 +610,50 @@
       "text": "কান্না পায়, কাউকে জড়িয়ে ধরি",
       "cue": {
        "view": "pair",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "away": [
          "up",
          "by"
@@ -375,7 +675,50 @@
       "text": "রাগ হয়",
       "cue": {
        "view": "chest",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "glow": [
          "ember"
         ],
@@ -393,7 +736,7 @@
      }
     ]
    },
-   "duration": 20.3
+   "duration": 23.4
   },
   {
    "id": "cf-cloud",
@@ -861,11 +1204,16 @@
        "tension": 0
       },
       "stage": {
-       "stretch": 0.1,
+       "away": [
+        "up",
+        "by"
+       ],
        "poses": {
-        "hero": "notice",
-        "up": "guard"
-       }
+        "hero": "toLeft",
+        "near": "toRight"
+       },
+       "stretch": 0.1,
+       "glow": []
       }
      },
      "voice": "inner",
@@ -881,18 +1229,21 @@
       "openstax-ans"
      ],
      "cue": {
-      "view": "wide",
+      "view": "pair",
       "ease": 5,
       "stage": {
-       "stretch": 0,
-       "glow": [
-        "bell",
-        "bird"
+       "away": [
+        "up",
+        "by"
        ],
        "poses": {
-        "hero": "sit",
-        "up": "guard"
-       }
+        "hero": "toLeft",
+        "near": "toRight"
+       },
+       "stretch": 0,
+       "glow": [
+        "bird"
+       ]
       }
      },
      "audio": null
@@ -1607,7 +1958,6 @@
      "end": 8.3,
      "evidence": [],
      "cue": {
-      "view": "gate",
       "ease": 5,
       "physiology": {
        "heartRate": 114,
@@ -2004,6 +2354,17 @@
      "evidence": [
       "nhs-bedwetting"
      ],
+     "cue": {
+      "view": "pair",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "heed",
+        "near": "kneelCalm",
+        "by": "sit"
+       }
+      }
+     },
      "audio": null
     },
     {
@@ -2015,12 +2376,17 @@
       "nhs-bedwetting"
      ],
      "cue": {
-      "view": "fence",
+      "view": "wide",
       "ease": 5,
       "stage": {
        "glow": [
         "open"
-       ]
+       ],
+       "poses": {
+        "hero": "heed",
+        "near": "kneelCalm",
+        "by": "notice"
+       }
       }
      },
      "audio": null
@@ -2221,7 +2587,7 @@
       "nhs-child-anxiety-disorders"
      ],
      "cue": {
-      "view": "pair"
+      "view": "doctor"
      },
      "voice": "other",
      "who": "doctor",
@@ -2236,7 +2602,7 @@
       "cdc-lost-skills"
      ],
      "cue": {
-      "view": "face"
+      "view": "pair"
      },
      "audio": null
     },
@@ -2646,7 +3012,7 @@
  "safetyNotes": [
   "চরিত্র ও সংলাপ সাজানো, কোনো আসল শিশুর উদ্ধৃতি নয়।",
   "ছায়াটা শুরু থেকেই জামার আকারের। হঠাৎ কিছু আসে না, জোরে শব্দ হয় না। ছবিটা নতুন ভয় তৈরি করে কি না, শিশু মনোবিজ্ঞানী আগে দেখবেন।",
-  "পাখি, মেঘ, আগুনের বল আর পাহারাদার শেখানোর ছবি, মস্তিষ্কের সত্যিকার অংশের ছবি নয়। শিশুর শরীর খুলে দেখানো হয়নি।",
+  "পাখি, মেঘ, আগুনের বল আর পাহারাদার শেখানোর ছবি, মস্তিষ্কের সত্যিকার অংশের ছবি নয়। শরীরের ভেতর দুইবার দেখা যায়, এক লাইন করে: হৃৎপিণ্ড আর পেট। এই বয়সের শিশুর কাছে সেটা ভয়ের লাগে কি না, শিশু মনোবিজ্ঞানী দেখবেন।",
   "শিশুকে কোনো কথা গোপন রাখতে বলা হয়নি, নাম বা ঠিকানাও চাওয়া হয়নি।",
   "বিছানা ভেজানোর দৃশ্যে শুধু চাদর আর বালতি দেখানো হয়। টুনি পুরো গল্পে কাপড় পরা, শরীর নিয়ে কোনো ছবি নেই।",
   "মায়ের শরীর এখন লাবণীর মডেল, অন্য রঙে।",
@@ -2676,7 +3042,12 @@
    "version": "0.3.0",
    "date": "2026-12-23",
    "note": "ফেলে রাখলে কী হয়, তা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.4.0",
+   "date": "2026-12-24",
+   "note": "ছবি পালিশ, কথা বদলায়নি: ভয়ে হৃৎপিণ্ড আর পেট ভেতর থেকে দেখা যায়, আর যেসব ছবিতে শুধু দেয়াল বা পিঠ ছিল সেগুলো ঠিক হয়েছে। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 344.1
+ "duration": 347.2
 }
