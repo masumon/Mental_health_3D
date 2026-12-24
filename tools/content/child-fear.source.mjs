@@ -78,7 +78,7 @@ export default {
         { text: 'মাথার ভেতরে যেন এক ছোট পাহারাদার আছে।', ev: ['fanselow-2018'] },
         { text: 'বিপদ মনে হলেই সে ঘণ্টা বাজায়।', ev: ['fanselow-2018', 'openstax-ans'] },
         { text: 'সে তোমাকে বাঁচাতে চায়।', ev: ['openstax-ans'], cue: { view: 'face' } },
-        { text: 'তাড়াহুড়ায় কখনো একটা জামা দেখেও বাজিয়ে দেয়।', ev: ['fanselow-2018', 'nhs-child-anxiety'], cue: { view: 'shadow', ease: 5 } },
+        { text: 'অন্ধকারে কখনো একটা জামা দেখেও বাজিয়ে দেয়।', ev: ['fanselow-2018', 'nhs-child-anxiety'], cue: { view: 'shadow', ease: 5 } },
         { text: 'তখন আলো নিয়ে দেখতে হয়, বড় কাউকে সঙ্গে নিয়ে।', ev: ['nhs-child-anxiety', 'rch-anxiety'], cue: { view: 'wide', stage: { glow: ['bell', 'candle'] } } },
       ],
     },

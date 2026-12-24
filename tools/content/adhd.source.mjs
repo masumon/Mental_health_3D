@@ -38,7 +38,7 @@ export default {
       segments: [
         { text: 'পা নিজে থেকেই নড়ে।', ev: ['nhs-adhd-young'], cue: { view: 'touch', stage: { glow: ['hot-feet'], poses: { hero: 'around' } } } },
         { text: 'আঙুল কলম ঘোরায়, খাতার কোণ মোড়ায়।', ev: ['nhs-adhd-young'], cue: { view: 'page', stage: { glow: ['hot-hand'], poses: { hero: 'write' } } } },
-        { text: 'চুপ করে বসে থাকতেই তার সব শক্তি খরচ হয়ে যায়।', ev: ['understood-adhd', 'cdc-adhd-class'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } } },
+        { text: 'মন ধরে রাখতে তার বাড়তি শক্তি লাগে। তাই সে ক্লান্ত হয়ে পড়ে।', ev: ['understood-adhd', 'cdc-adhd-class'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } } },
         { text: 'কারও শরীর ছোটে। কারও শুধু মন। মেয়েদেরটা তাই চোখে কম পড়ে।', ev: ['nhs-adhd-young'], cue: { view: 'pair', stage: { poses: { hero: 'gaze' } } } },
       ],
       interaction: {
@@ -46,7 +46,7 @@ export default {
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
           { text: 'কাজ শুরু করি, শেষ করতে পারি না', cue: { view: 'page', stage: { stretch: 0.7, poses: { hero: 'write' } } }, reply: 'মাঝে মাঝে সবারই হয়। ঘরে ও বাইরে, অনেক দিন ধরে হলে দেখিয়ে নেওয়ার মতো।', evidence: ['nimh-adhd'] },
-          { text: 'জিনিস হারাই, কথা ভুলে যাই', cue: { view: 'window', stage: { stretch: 0.8, poses: { hero: 'around' } } }, reply: 'ভুলে যাওয়া মানে গুরুত্ব না দেওয়া নয়। তালিকা চোখের সামনে রাখলে সুবিধা হয়।', evidence: ['nhs-adhd-young', 'understood-adhd'] },
+          { text: 'জিনিস হারাই, কথা ভুলে যাই', cue: { view: 'window', stage: { stretch: 0.8, poses: { hero: 'around' } } }, reply: 'ভুলে যাওয়া মানে গুরুত্ব না দেওয়া নয়। তালিকা চোখের সামনে রাখলে সুবিধা হয়।', evidence: ['nhs-adhd-young', 'understood-adhd', 'nimh-adhd'] },
           { text: 'বসে থাকলে ভেতরটা ছটফট করে', cue: { view: 'body', stage: { stretch: 0.6, glow: ['hot-feet'], poses: { hero: 'gaze' } } }, reply: 'বড়দেরও হয়। তখন বাইরে শান্ত দেখালেও ভেতরে ছুট চলে।', evidence: ['rcpsych-adhd', 'nimh-adhd'] },
           { text: 'আমার এমন হয় না', cue: { view: 'room', stage: { stretch: 0.3, poses: { hero: 'write' } } }, reply: 'এই দেশে ৭ থেকে ১৭ বছরের প্রতি ১০০ জনে প্রায় একজনের হয়। আপনার চেনা কেউ হতে পারে।', evidence: ['nimh-bd-2019'] },
         ],
@@ -82,7 +82,7 @@ export default {
       segments: [
         { text: 'আবার জানালায়? তোমার মন কোথায় থাকে?', ev: [], ...teacher },
         { text: 'সবাই ঘুরে তাকায়। খাতার পাতা অর্ধেক খালি।', ev: [], cue: { view: 'room', physiology: rising, stage: { stare: 0.7, poses: { hero: 'startle' } } } },
-        { text: 'অলস। ফাঁকিবাজ। শুনতে শুনতে সে নিজেও তা-ই ভাবে।', ev: ['understood-adhd'], cue: { view: 'face', stage: { stare: 0.3, poses: { hero: 'tired' } } } },
+        { text: 'অলস। ফাঁকিবাজ। শুনতে শুনতে সে নিজেও তা-ই ভাবে।', ev: ['understood-adhd', 'rcpsych-adhd'], cue: { view: 'face', stage: { stare: 0.3, poses: { hero: 'tired' } } } },
         { text: 'আমারই দোষ।', ev: sourcesOf('heart-race'), ...inner, cue: moment('heart-race', { age: 'teen', physiology: rising, stage: { stare: 0, mood: 0.4 } }) },
         { id: 'ad-blame-4b', text: 'আমি পারি না।', ev: [], ...inner, cue: leave('face', { poses: { hero: 'ashamed' } }, { age: 'teen' }) },
         { text: 'আপা খারাপ মানুষ নন। তাঁকেও কেউ বলেনি, এর একটা নাম আছে।', ev: [], cue: { view: 'by', stage: { mood: 0.2 } } },
@@ -137,7 +137,7 @@ export default {
       segments: [
         { text: 'আপা, নদী সোজা যায় না কেন?', ev: [], voice: 'other', who: 'hero' },
         { text: 'এই প্রশ্নটা আজ পর্যন্ত কেউ করেনি।', ev: [], ...teacher, cue: { view: 'by' } },
-        { text: 'যা ভালো লাগে, তাতে তার মন ঘণ্টার পর ঘণ্টা থাকতে পারে।', ev: ['rcpsych-adhd'], cue: { view: 'sky', stage: { stretch: 0.6, poses: { hero: 'gaze' } } } },
+        { text: 'যা ভালো লাগে, তাতে তার মন গভীরে ডুবে যেতে পারে।', ev: ['rcpsych-adhd'], cue: { view: 'sky', stage: { stretch: 0.6, poses: { hero: 'gaze' } } } },
         { text: 'নতুন চিন্তা, কৌতূহল, বিপদে ঠান্ডা মাথা: অনেকে নিজের এই দিকগুলোর কথা বলেন।', ev: ['rcpsych-adhd'], cue: { view: 'window' } },
         { text: 'ভালোটুকু তখনই বলুন। "প্রথম লাইনটা সুন্দর হয়েছে।"', ev: ['nhs-adhd-young', 'nimh-adhd', 'cdc-adhd-class'], cue: { view: 'page', stage: { stretch: 0.12, poses: { hero: 'write' } } } },
         { text: 'বাড়ির কাজ কী, আমি লিখে দেব। তুই ব্যাগে লাগিয়ে রাখিস।', ev: ['nhs-adhd-young'], ...friend, cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'toRight' } } } },
@@ -155,7 +155,7 @@ export default {
         { text: 'পাঁচ বছরের ছোট শিশু এমনিতেই ছটফটে। তাড়াহুড়ো করে নাম দেবেন না।', ev: ['nhs-adhd-young'], cue: { view: 'pair' } },
         { text: 'ওষুধ সবার লাগে না। লাগলে বিশেষজ্ঞ ঠিক করবেন, নিজে শুরু বা বন্ধ নয়।', ev: ['nhs-adhd-young'], ...doctor, cue: { view: 'doctor' } },
         { text: 'মেডিকেল কলেজের মানসিক রোগ বিভাগ বা শিশু বিকাশ কেন্দ্র। ঢাকায় জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট।', ev: ['adhd-dhaka', 'ds-bikash', 'nimh-contact'], cue: { view: 'door', stage: { glow: ['door'] } } },
-        { text: 'দেরি হলে বকা আর হারের ভার জমে। তখন মন খারাপ বা দুশ্চিন্তাও চেপে বসতে পারে।', ev: ['nhs-adhd-young'], cue: { view: 'face', stage: { glow: [] } } },
+        { text: 'এর সঙ্গে মন খারাপ বা দুশ্চিন্তাও থাকতে পারে। তাই সেটাও দেখানো দরকার।', ev: ['nhs-adhd-young'], cue: { view: 'face', stage: { glow: [] } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts', 'nhs-adhd-young'], cue: { view: 'pair', overlay: 'alone' } },
       ],
     },
@@ -178,7 +178,7 @@ export default {
   casting: { chamber: { hero: 'meem', near: 'selim' } },
   keyTerms: [
     { term: 'ADHD', en: 'Attention deficit hyperactivity disorder', meaning: 'মন ধরে রাখা, স্থির থাকা বা হুট করে কিছু করা থামানো বেশি কঠিন হয়, এমন একটা ধরন। ছোটবেলা থেকে থাকে। আলসেমি বা বেয়াদবি নয়।', evidence: ['nhs-adhd-young', 'nhsw-adhd'] },
-    { term: 'গভীর মনোযোগ', en: 'Hyperfocus', meaning: 'ভালো লাগা কাজে এত ডুবে যাওয়া যে সময় বা ডাক টের পাওয়া যায় না।', evidence: ['rcpsych-adhd'] },
+    { term: 'গভীর মনোযোগ', en: 'Hyperfocus', meaning: 'ভালো লাগা কাজে মন খুব গভীরে ডুবে যাওয়া। তখন কাজ অনেক এগোতে পারে।', evidence: ['rcpsych-adhd'] },
   ],
   checks: [
     { id: 'q1', question: 'লামিয়া আবার জানালায় তাকিয়ে। কোন কথাটা সাহায্য করে?', options: ['"সবার সামনে দাঁড়িয়ে থাকো।"', '"শুধু প্রথম লাইনটা লেখো।"', '"জুঁইকে দেখে শেখো।"'], answer: 1, explain: 'একবারে একটা ছোট কাজ, শান্ত গলায় বললে ধরা সহজ হয়।', scene: 'ad-tether', evidence: ['nhs-adhd-young', 'cdc-adhd-class'] },

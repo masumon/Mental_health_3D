@@ -137,7 +137,8 @@
      "start": 15.2,
      "end": 19.8,
      "evidence": [
-      "leics-differences"
+      "leics-differences",
+      "nhs-autism-signs"
      ],
      "cue": {
       "view": "pair"
@@ -493,11 +494,12 @@
     },
     {
      "id": "au-body-4",
-     "text": "কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান।",
+     "text": "কারও উল্টো হয়। ব্যথা, গরম বা ঠান্ডা কম টের পান।",
      "start": 17.6,
-     "end": 22.9,
+     "end": 23.1,
      "evidence": [
-      "nas-sensory"
+      "nas-sensory",
+      "rcn-autism-senses"
      ],
      "cue": {
       "view": "face",
@@ -640,7 +642,8 @@
       "reply": "কথা বোঝার ধরন আলাদা হতে পারে। সোজা কথা বললে সবার সুবিধা।",
       "evidence": [
        "nhs-autism",
-       "leics-differences"
+       "leics-differences",
+       "nhs-autism-signs"
       ]
      },
      {
@@ -661,7 +664,7 @@
      }
     ]
    },
-   "duration": 22.9
+   "duration": 23.1
   },
   {
    "id": "au-full",
@@ -1158,9 +1161,9 @@
     },
     {
      "id": "au-brain-2",
-     "text": "দরকারি খবরটা বেছে নেওয়ার কাজ সবার মস্তিষ্ক একভাবে করে না।",
+     "text": "সব খবর একসঙ্গে এলে সবার মস্তিষ্ক একভাবে সামলায় না।",
      "start": 4.8,
-     "end": 11.2,
+     "end": 10.5,
      "evidence": [
       "nas-sensory",
       "nhs-autism"
@@ -1218,8 +1221,8 @@
     {
      "id": "au-brain-3",
      "text": "অটিজম মানে মস্তিষ্কের বেড়ে ওঠার ধরন আলাদা। জন্ম থেকেই।",
-     "start": 11.2,
-     "end": 17.3,
+     "start": 10.5,
+     "end": 16.6,
      "evidence": [
       "nhs-autism",
       "who-autism"
@@ -1273,11 +1276,12 @@
     {
      "id": "au-brain-4",
      "text": "টিকা থেকে হয় না। মায়ের ভুল থেকেও নয়।",
-     "start": 17.3,
-     "end": 21.9,
+     "start": 16.6,
+     "end": 21.2,
      "evidence": [
       "nhs-autism",
-      "who-autism"
+      "who-autism",
+      "autistica-causes"
      ],
      "cue": {
       "view": "near",
@@ -1338,8 +1342,8 @@
     {
      "id": "au-brain-5",
      "text": "পৃথিবীতে প্রতি ১২৭ জনে প্রায় একজন অটিস্টিক।",
-     "start": 21.9,
-     "end": 27,
+     "start": 21.2,
+     "end": 26.3,
      "evidence": [
       "who-autism"
      ],
@@ -1350,7 +1354,7 @@
     }
    ],
    "note": "সরল করা ছবি। ঠিক কেন এমন হয়, গবেষকেরা এখনো পুরো জানেন না।",
-   "duration": 27
+   "duration": 26.3
   },
   {
    "id": "au-stare",
@@ -1808,7 +1812,8 @@
      "end": 4.9,
      "evidence": [
       "nas-meltdown",
-      "nas-sensory"
+      "nas-sensory",
+      "leics-meltdown"
      ],
      "audio": null
     },
@@ -2112,7 +2117,8 @@
      "end": 33.5,
      "evidence": [
       "leics-differences",
-      "meltdown-2023"
+      "meltdown-2023",
+      "nhs-autism-adults"
      ],
      "cue": {
       "view": "face"
@@ -2204,7 +2210,8 @@
      "start": 0,
      "end": 7.6,
      "evidence": [
-      "nhs-autism-signs"
+      "nhs-autism-signs",
+      "cdc-autism-signs"
      ],
      "cue": {
       "view": "talk"
@@ -2477,11 +2484,12 @@
     "মস্তিষ্ক জন্ম থেকেই একটু অন্যভাবে গড়ে ওঠে বলে"
    ],
    "answer": 2,
-   "explain": "টিকা বা মায়ের কাজ থেকে অটিজম হয় না। ঠিক কারণ এখনো পুরো জানা যায়নি।",
+   "explain": "টিকা থেকে অটিজম হয় না, মায়ের লালনপালনের দোষেও নয়। ঠিক কারণ এখনো পুরো জানা যায়নি।",
    "scene": "au-brain",
    "evidence": [
     "nhs-autism",
-    "who-autism"
+    "who-autism",
+    "autistica-causes"
    ]
   }
  ],
@@ -2532,5 +2540,5 @@
    "note": "কথা বদলায়নি। দুর্বল দৃশ্য পালিশ: ভেতর থেকে জোরে চলা হৃৎপিণ্ড, ছোট শ্বাস আর মস্তিষ্কের বিপদের ঘণ্টা, প্রতিবার আবার আয়ানের মুখে ফেরা; স্কুলের কথায় একই ছবি দুবার নেই। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 257.7
+ "duration": 257.2
 }

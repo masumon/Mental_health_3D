@@ -44,7 +44,7 @@ Found by the second reading, pages opened a third time before the change:
 
 ## To fix
 
-260 corrections of both halves, each a few words or a better source, stand in `tools/review/source-fixes.json` with the old and the new words; what a line got wrong is in the table below. In so far, from this half: `after-flood`, `body-pain`, `first-minutes`, `gambling`, `grief`, `hurt-at-home`, `online-threat`, `storm-inside`, `two-mirrors`, `voices`, `when-to-go`, `wife-left-home`, `practice.json`, and what the holders have put in since. **If you ran the command before 09:20 on 2026-12-24, run it again: the second reading added 51.**
+Some 260 corrections of both halves, each a few words or a better source, stand in `tools/review/source-fixes.json` with the old and the new words; what a line got wrong is in the table below. In so far, from this half: `after-flood`, `body-pain`, `first-minutes`, `gambling`, `grief`, `hurt-at-home`, `online-threat`, `storm-inside`, `two-mirrors`, `voices`, `when-to-go`, `wife-left-home`, `practice.json`, and what the holders have put in since. **If you ran the command before 09:20 on 2026-12-24, run it again: the second reading added 51.**
 
 ```sh
 node tools/review/source-fixes.mjs                 # what is still open
