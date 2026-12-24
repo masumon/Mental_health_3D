@@ -117,7 +117,7 @@ export default {
         { text: 'আমার হাত ঠিকমতো পরিষ্কার হয়েছে তো?', ev: ['nhs-ocd-symptoms'], voice: 'other', who: 'hero', cue: { view: 'face', stage: { thoughts: ['হয়েছে তো?'] } } },
         { text: 'হয়েছে বললে একটু শান্তি লাগে। একটু পরে আবার জিজ্ঞেস করতে হয়।', ev: ['mind-ocd-friends'], cue: moment('fear-loop', { stage: { ...beside, poses: { hero: 'tired', near: 'listen' } } }) },
         { text: 'উত্তরটা আবার দেব না, এতে তোর কষ্ট বাড়ে। কিন্তু আমি পাশে বসছি।', ev: ['mind-ocd-friends'], ...friend, cue: leave('pair', { ...beside, thoughts: [], poses: { hero: 'toLeft', near: 'toRight' } }, { body: 'alert' }) },
-        { text: 'কথাটা দুজনে আগে থেকে ঠিক করে নিলে ভালো। না হলে রাগের মতো শোনায়।', ev: ['mind-ocd-friends'], cue: { view: 'face', physiology: calm, ease: 8, stage: { poses: { hero: 'hear' } } } },
+        { text: 'কথাটা দুজনে আগে থেকে ঠিক করে নিলে ভালো। নরম করে বুঝিয়ে বলুন।', ev: ['mind-ocd-friends'], cue: { view: 'face', physiology: calm, ease: 8, stage: { poses: { hero: 'hear' } } } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি রাফির জায়গায় হলে কী বলতেন?',
@@ -140,7 +140,7 @@ export default {
         { text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ বুঝতে ১২ সপ্তাহও লাগতে পারে, নিজে বন্ধ করবেন না।', ev: ['nhs-ocd-treatment'], cue: { view: 'face' } },
         { text: 'দিনের অনেকটা সময় গেলে, বা পড়া, নামাজ, সম্পর্ক আটকে গেলে দেরি নয়।', ev: ['nhs-ocd-symptoms', 'nhs-wales-ocd'], cue: { view: 'side', ease: 4, stage: { place: 'kol', ...alone, glow: ['tap'], stretch: 0.5, poses: { hero: 'wash' } } } },
         { text: 'সাহায্য ছাড়া এটা সাধারণত কমে না।', ev: ['nhs-wales-ocd'], cue: { view: 'pair', stage: { place: 'chamber', away: [], poses: { hero: 'hear', near: 'offerRight' } } } },
-        { id: 'oc-doctor-6b', text: 'অনেকের শুরু হয় কিশোর বা তরুণ বয়সে। শিশু নিজে না-ও বুঝতে পারে, বড়রা খেয়াল করুন।', ev: ['nimh-ocd-2023'], cue: { view: 'talk' } },
+        { id: 'oc-doctor-6b', text: 'অনেকের শুরু হয় শৈশবের শেষ থেকে তরুণ বয়সে। শিশু নিজে না-ও বুঝতে পারে, বড়রা খেয়াল করুন।', ev: ['nimh-ocd-2023'], cue: { view: 'talk' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { poses: { hero: 'tired', near: 'offerRight' } } } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-wales-ocd', 'nhs-ocd-treatment'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],

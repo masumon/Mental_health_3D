@@ -150,7 +150,7 @@ export default {
         { text: 'আপনি ভান করছেন না। আমি বিশ্বাস করি।', ev: ['epsoc-fds', 'ilae-pnes-voices'], ...doctor, cue: { view: 'doctor' } },
         { text: 'এতদিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
         { text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।', ev: ['epsoc-fds', 'ninds-fnd'], cue: moment('own-brake') },
-        { text: 'মেডিসিন বা নিউরোলজির ডাক্তার, তারপর মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী। কাছের হাসপাতাল দিয়েই শুরু করুন।', ev: ['ds-conversion-2025', 'ninds-fnd'], cue: leave('door', { glow: ['door'] }) },
+        { text: 'কাছের হাসপাতাল দিয়েই শুরু করুন। মৃগী কি না, আগে দেখা দরকার। দরকারে মনোরোগ বিশেষজ্ঞ।', ev: ['ds-conversion-2025', 'ninds-fnd'], cue: leave('door', { glow: ['door'] }) },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
       ],
     },
@@ -179,7 +179,7 @@ export default {
   casting: { chamber: { hero: 'shiuli', near: 'rahima' } },
   keyTerms: [
     { term: 'বিচ্ছিন্নতাজনিত বা ফাংশনাল খিঁচুনি', en: 'Dissociative or functional seizure', meaning: 'মৃগীর মতো দেখতে কাঁপা বা সাড়া বন্ধ হওয়া, যাতে মস্তিষ্কের বিদ্যুৎ সংকেত এলোমেলো হয় না। ইচ্ছে করে করা নয়। আছে কি না, তা পরীক্ষা করে শুধু ডাক্তার বলতে পারেন।', evidence: ['epsoc-fds', 'nhsscot-fds'] },
-    { term: 'মৃগী', en: 'Epilepsy', meaning: 'মস্তিষ্কের রোগ, যাতে বিদ্যুৎ সংকেত এলোমেলো হয়ে বারবার খিঁচুনি হয়। ছোঁয়াচে নয়, অভিশাপও নয়। চিকিৎসা আছে।', evidence: ['nhs-seizure', 'epilepsy-bd-2020'] },
+    { term: 'মৃগী', en: 'Epilepsy', meaning: 'মস্তিষ্কের রোগ, যাতে বিদ্যুৎ সংকেত এলোমেলো হয়ে বারবার খিঁচুনি হয়। ছোঁয়াচে নয়, অভিশাপও নয়। চিকিৎসা আছে।', evidence: ['nhs-seizure', 'epilepsy-bd-2020', 'who-epilepsy'] },
   ],
   checks: [
     { id: 'q1', question: 'কেউ শুয়ে কাঁপছে। প্রথমে কী করবেন?', options: ['মুখে চামচ দেবেন', 'চেপে ধরে রাখবেন', 'মাথার নিচে নরম কিছু দিয়ে জায়গা ফাঁকা করবেন'], answer: 2, explain: 'মুখে কিছু দেওয়া বা চেপে ধরা ক্ষতি করে। মাথা বাঁচান, সময় দেখুন, পাশে থাকুন।', scene: 'jf-aid', evidence: ['nhs-seizure', 'epsoc-fds'] },

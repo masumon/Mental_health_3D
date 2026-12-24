@@ -141,7 +141,7 @@ export default {
       segments: [
         { text: 'এখনো কি অচেনা লাগছে? এখন?', ev: ['hunter-2003'], ...inner, cue: { stage: { stretch: 0.75, pale: 0.6 } } },
         { text: 'বারবার নিজেকে পরখ করলে ভয় বাড়তে পারে, অনুভূতিটাও থেকে যেতে পারে।', ev: ['hunter-2003'], cue: moment('fear-loop', { stage: { stretch: 1, pale: 0.8, mood: 0.25 } }) },
-        { text: 'তার চেয়ে হাতের কাজে মন দিন।', ev: ['mind-dissociation-self', 'hunter-2003'], cue: leave('things', { stretch: 0.4, pale: 0.35, mood: 0, poses: { hero: 'hold' } }) },
+        { text: 'তার চেয়ে হাতের কাছের কিছু ছুঁয়ে দেখুন।', ev: ['mind-dissociation-self', 'hunter-2003'], cue: leave('things', { stretch: 0.4, pale: 0.35, mood: 0, poses: { hero: 'hold' } }) },
         { text: 'গাঁজা বা অন্য নেশা থেকেও এমন লাগা শুরু হতে পারে।', ev: ['cleveland-dpdr', 'msd-dpdr'], cue: { view: 'wide', stage: { poses: { hero: 'absent' } } } },
         { text: 'একা ঘরে আটকে থাকবেন না। একজনকে বলুন।', ev: ['mind-dissociation-self', 'mind-dissociation-friends'], cue: { view: 'pair', stage: { stretch: 0.15, pale: 0.1, poses: { hero: 'tellLeft', near: 'toRight' } } } },
       ],

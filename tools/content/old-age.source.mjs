@@ -161,7 +161,7 @@ export default {
       id: 'oa-help', title: 'ডাক্তারের ঘরে', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide'),
       segments: [
-        { text: 'কান, চোখ, রক্ত, মন। সবটাই একবার দেখি।', ev: ['nhs-memory', 'nia-forget'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'কান, চোখ, রক্ত, মন। সবটাই একবার দেখি।', ev: ['nhs-memory', 'nia-forget', 'alzsoc-gp-check'], ...doctor, cue: { view: 'doctor' } },
         { text: 'চেনা পথে হারালে, টাকা বা রান্নায় বারবার ভুল হলে, খাওয়া কমলে আর দেরি নয়।', ev: ['nia-forget', 'nia-signs'], cue: { view: 'face' } },
         { text: 'সঙ্গে একজন যান। তবে কথাটা তাঁকেই বলতে দিন।', ev: ['nhs-memory', 'nhs-dementia-talk'], cue: { view: 'pair' } },
         { text: 'কয়েক ঘণ্টায় হঠাৎ এলোমেলো হয়ে গেলে, এটা বয়স ভাববেন না। এখনই হাসপাতাল।', ev: ['nhsw-confusion'], cue: { view: 'talk', overlay: 'emergency' } },
@@ -192,7 +192,7 @@ export default {
   keyTerms: [
     { term: 'একা লাগা', en: 'Loneliness', meaning: 'মানুষের মাঝে থেকেও আলাদা মনে হওয়া। শুধু একা থাকা নয়।', evidence: ['nia-connect'] },
     { term: 'হিপোক্যাম্পাস', en: 'Hippocampus', meaning: 'মস্তিষ্কের যে অংশ নতুন কথা মনে রাখতে লাগে।', evidence: ['openstax-memory'] },
-    { term: 'হঠাৎ বিভ্রান্তি', en: 'Delirium', meaning: 'কয়েক ঘণ্টা বা দিনে মাথা এলোমেলো হওয়া। এটা জরুরি অবস্থা।', evidence: ['nhsw-confusion'] },
+    { term: 'হঠাৎ বিভ্রান্তি', en: 'Delirium', meaning: 'কয়েক ঘণ্টা বা দিনে মাথা এলোমেলো হওয়া। এটা জরুরি অবস্থা।', evidence: ['nhsw-confusion', 'healthdirect-delirium'] },
   ],
   checks: [
     { id: 'q1', question: 'সকালে ঠিক ছিলেন, বিকেলে হঠাৎ এলোমেলো কথা। কী করবেন?', options: ['বয়স ভেবে ঘুমাতে দেব', 'এখনই হাসপাতাল', 'কাল দেখব'], answer: 1, explain: 'হঠাৎ বিভ্রান্তি বয়সের দোষ নয়। এটা জরুরি।', scene: 'oa-help', evidence: ['nhsw-confusion'] },

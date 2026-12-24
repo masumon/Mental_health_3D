@@ -187,7 +187,7 @@ export default {
   casting: { tong: { hero: 'karim', near: 'pahara' }, chamber: { hero: 'karim', near: 'pahara' }, nishi: { hero: 'arif', near: 'tania' } },
   keyTerms: [
     { term: 'বিষণ্নতা', en: 'Depression', meaning: 'সপ্তাহের পর সপ্তাহ মন খারাপ বা কিছুতে আগ্রহ না থাকা। এটা দুর্বলতা নয়।', evidence: ['nhs-depression'] },
-    { term: 'খিটখিটে মেজাজ', en: 'Irritability', meaning: 'অল্প কথায় রাগ উঠে আসা। অনেক সময় এর নিচে মন খারাপ থাকে।', evidence: ['nimh-men'] },
+    { term: 'খিটখিটে মেজাজ', en: 'Irritability', meaning: 'অল্প কথায় রাগ উঠে আসা। কখনো কখনো এটা বিষণ্নতার লক্ষণ।', evidence: ['nimh-men', 'mayo-male-depression'] },
     { term: 'চাপ', en: 'Stress', meaning: 'কঠিন কিছুর সামনে শরীর আর মনের তৈরি হয়ে ওঠা। অনেক দিন চললে ক্লান্ত করে।', evidence: ['apa-stress'] },
   ],
   checks: [

@@ -2402,7 +2402,8 @@
      "end": 4.5,
      "evidence": [
       "nhs-memory",
-      "nia-forget"
+      "nia-forget",
+      "alzsoc-gp-check"
      ],
      "cue": {
       "view": "doctor"
@@ -2802,7 +2803,8 @@
    "en": "Delirium",
    "meaning": "কয়েক ঘণ্টা বা দিনে মাথা এলোমেলো হওয়া। এটা জরুরি অবস্থা।",
    "evidence": [
-    "nhsw-confusion"
+    "nhsw-confusion",
+    "healthdirect-delirium"
    ]
   }
  ],

@@ -2419,9 +2419,9 @@
     },
     {
      "id": "un-worse-3",
-     "text": "তার চেয়ে হাতের কাজে মন দিন।",
+     "text": "তার চেয়ে হাতের কাছের কিছু ছুঁয়ে দেখুন।",
      "start": 10.5,
-     "end": 14.1,
+     "end": 15.2,
      "evidence": [
       "mind-dissociation-self",
       "hunter-2003"
@@ -2524,8 +2524,8 @@
     {
      "id": "un-worse-4",
      "text": "গাঁজা বা অন্য নেশা থেকেও এমন লাগা শুরু হতে পারে।",
-     "start": 14.1,
-     "end": 19.6,
+     "start": 15.2,
+     "end": 20.7,
      "evidence": [
       "cleveland-dpdr",
       "msd-dpdr"
@@ -2543,8 +2543,8 @@
     {
      "id": "un-worse-5",
      "text": "একা ঘরে আটকে থাকবেন না। একজনকে বলুন।",
-     "start": 19.6,
-     "end": 24,
+     "start": 20.7,
+     "end": 25.1,
      "evidence": [
       "mind-dissociation-self",
       "mind-dissociation-friends"
@@ -2563,7 +2563,7 @@
      "audio": null
     }
    ],
-   "duration": 24
+   "duration": 25.1
   },
   {
    "id": "un-help",
@@ -3194,5 +3194,5 @@
    "note": "দূরে সরে যাওয়ার অনুভূতি, ভয়ের চক্র আর শক্তি কমা ভেতর থেকে দেখা যায়, তারপর আবার মুখে ফেরা। কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 269.4
+ "duration": 270.5
 }

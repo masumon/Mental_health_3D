@@ -80,7 +80,7 @@ export default {
         { text: 'তার ওপর ভাঙা ভাঙা ঘুম। যাঁর ঘুম খারাপ, তাঁর মনও বেশি নেমে থাকতে দেখা যায়।', ev: ['witkowska-2024'], cue: { ...back('wide', { ...alone, poses: { hero: 'cradleAway' }, glow: ['kanna'], mood: 0.35 }), labels: [], ease: 5 } },
         { text: 'ঘরে অশান্তি বা নির্যাতন থাকলে, মেয়ে হলো বলে কথা শুনতে হলে ঝুঁকি আরও বাড়ে।', ev: ['bd-pnd-review-2025'], cue: { view: 'three', stage: { ...crowd, glow: [], mood: 0.4 } } },
         { text: 'দশজন মায়ের অন্তত একজনের এমন হয়। রোজিনা একা নয়।', ev: ['who-mhgap-dep', 'rcpsych-pnd-carers'], cue: { view: 'room', ease: 5, stage: { ...alone, mood: 0.25 } } },
-        { text: 'কারণ একটা নয়, অনেকগুলো একসঙ্গে। দোষ মায়ের নয়।', ev: ['nhs-postnatal-depression', 'rcpsych-pnd-carers'], cue: { view: 'face', ease: 5, stage: { poses: { hero: 'cradle' }, mood: 0.15 } } },
+        { text: 'একটা নয়, অনেক কিছু মিলে এমন হতে পারে। দোষ মায়ের নয়।', ev: ['nhs-postnatal-depression', 'rcpsych-pnd-carers'], cue: { view: 'face', ease: 5, stage: { poses: { hero: 'cradle' }, mood: 0.15 } } },
       ],
       note: 'মস্তিষ্কের আলোগুলো বোঝানোর জন্য। কোনো একটা জায়গা বা একটা হরমোনকে একমাত্র কারণ বলা যায় না।',
     },
@@ -101,7 +101,7 @@ export default {
         options: [
           { text: 'সবাই তো মা হয়। তোমার এত কী?', fits: false, cue: { view: 'face', stage: { ...alone, poses: { hero: 'cradleWeep' }, mood: 0.5 } }, reply: 'এটা ইচ্ছা করে হয় না। শুনলে মনে হয়, দোষটা আমার।', evidence: ['rcpsych-pnd-carers', 'nhs-postnatal-depression'] },
           { text: 'তুমি কেমন আছ? আজ তোমার কথা শুনি।', fits: true, cue: { view: 'three', stage: { ...all, mood: 0.1 } }, reply: 'একুশ দিনে এই প্রথম কেউ মায়ের কথা জিজ্ঞেস করল।', evidence: ['nhs-helping-others', 'nhs-postnatal-depression'] },
-          { text: 'শুকরিয়া করো, কত মানুষের সন্তান হয় না!', fits: false, cue: { view: 'face', stage: { ...alone, mood: 0.5 } }, reply: 'সন্তানের জন্য শুকরিয়া আর নিজের কষ্ট, দুটোই একসঙ্গে থাকতে পারে। এতে শুধু অপরাধবোধ বাড়ে।', evidence: ['nhs-postnatal-depression', 'rcpsych-depression'] },
+          { text: 'শুকরিয়া করো, কত মানুষের সন্তান হয় না!', fits: false, cue: { view: 'face', stage: { ...alone, mood: 0.5 } }, reply: 'সন্তানের জন্য শুকরিয়া আর নিজের কষ্ট, দুটোই একসঙ্গে থাকতে পারে। এতে অপরাধবোধ বাড়তে পারে।', evidence: ['nhs-postnatal-depression', 'rcpsych-depression'] },
           { text: 'ওকে আমার কাছে দাও। তুমি একটু শোও।', fits: true, cue: { view: 'three', stage: { ...all, mood: 0.1, poses: { hero: 'toRight', near: 'toRight', by: 'cradleStand' } } }, reply: 'কথার চেয়েও বড় সাহায্য। মায়ের ঘুমটা সত্যিই দরকার।', evidence: ['nhs-postnatal-depression', 'womenshealth-ppd'] },
         ],
       },

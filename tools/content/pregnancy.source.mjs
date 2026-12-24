@@ -83,7 +83,7 @@ export default {
         { text: 'হরমোনের এই বদলে ক্লান্তি আসে, বমি লাগে, অল্পতেই কান্না পায়।', ev: ['nhs-preg-tired'], cue: { ...back('face', { glow: ['hot-eyes'], mood: 0.2, poses: { hero: 'low' } }), highlight: [], labels: [], ease: 5 } },
         { text: 'ঘুম কম হলে মস্তিষ্কের ভয়ের জায়গা বেশি সাড়া দেয়।', ev: ['goldstein-2013', 'motomura-2013'], cue: { ...into('network', brain, { glow: [] }), cut: 1, paths: ['threat-network'], highlight: ['amygdala', 'insula'], labels: ['amygdala'], ease: 5 } },
         { text: 'হরমোন, কম ঘুম, দুশ্চিন্তা। তিনটা ফোঁটা একসঙ্গে পড়ে।', ev: ['mind-perinatal', 'nhs-preg-tired'], cue: { ...back('leak', { glow: [], stretch: 1 }), labels: [] } },
-        { text: 'কোনোটা একা দায়ী নয়। আপনিও দায়ী নন।', ev: ['mind-perinatal'], cue: { view: 'face', stage: { mood: 0, poses: { hero: 'sit' } } } },
+        { text: 'সাধারণত কয়েকটা কারণ মিলে হয়। আপনার দোষ নয়।', ev: ['mind-perinatal', 'rcpsych-pnd-carers'], cue: { view: 'face', stage: { mood: 0, poses: { hero: 'sit' } } } },
       ],
       note: 'মস্তিষ্কের ছবিটা একটা ধারণা, আপনার মস্তিষ্কের ছবি নয়।',
     },
@@ -116,7 +116,7 @@ export default {
         { text: 'কথাটায় মায়া আছে। তবে গ্রহণে পেটের বাচ্চার ক্ষতি হয় না।', ev: ['nasa-eclipse'], cue: { view: 'three' } },
         { text: 'খালি চোখে সূর্যের দিকে তাকাবেন না। সেটা সবার জন্য।', ev: ['nasa-eclipse'], cue: { view: 'door', stage: { away: ['hero', 'near', 'by'] } } },
         { text: 'কেউ বলেন, বেশি খেলে বাচ্চা বড় হয়ে যাবে।', ev: ['rangdin-food'], cue: { view: 'by', stage: { away: [] } } },
-        { text: 'পেট ভরে খাওয়া দরকার। কম খেলে বাচ্চা কম ওজনের হতে পারে।', ev: ['who-preg-food'], cue: { view: 'belly', stage: { poses: { hero: 'belly' } } } },
+        { text: 'পুষ্টির খাবার ঠিকমতো দরকার। মা অপুষ্টিতে ভুগলে বাচ্চা কম ওজনের হতে পারে।', ev: ['who-preg-food'], cue: { view: 'belly', stage: { poses: { hero: 'belly' } } } },
         { text: 'ছেলে না মেয়ে, সেটা কেউ ঠিক করে না। মা-ও না, বাবা-ও না।', ev: ['thetech-sex'], cue: { view: 'pair', stage: { poses: { hero: 'toLeft' } } } },
         { text: 'মুরব্বির যত্নটা নিন। খাওয়া আর চিকিৎসা ডাক্তারের সঙ্গে মিলিয়ে নিন।', ev: ['who-preg-food', 'who-anc-2016'], cue: { view: 'three', stage: { poses: { hero: 'toRight' } } } },
       ],
@@ -205,11 +205,11 @@ export default {
   casting: { chamber: { hero: 'nazma', near: 'selim' } },
   keyTerms: [
     { term: 'গর্ভফুল', en: 'Placenta', meaning: 'জরায়ুর ভেতরে মা আর বাচ্চার মাঝের অংশ। এখান থেকে গর্ভাবস্থার হরমোনও আসে।', evidence: ['oregon-pregnancy'] },
-    { term: 'প্রোজেস্টেরন', en: 'Progesterone', meaning: 'গর্ভাবস্থায় যে হরমোনগুলো অনেক বাড়ে, তার একটা।', evidence: ['oregon-pregnancy'] },
+    { term: 'প্রোজেস্টেরন', en: 'Progesterone', meaning: 'গর্ভাবস্থায় গর্ভফুল থেকে যে হরমোনগুলো আসে, তার একটা।', evidence: ['oregon-pregnancy'] },
     { term: 'গর্ভকালীন চেকআপ', en: 'Antenatal care', meaning: 'প্রসবের আগে মা ও বাচ্চার নিয়মিত পরীক্ষা। শরীরের সঙ্গে মনেরও।', evidence: ['who-anc-2016', 'dghs-danger', 'nhs-preg-mind'] },
   ],
   checks: [
-    { id: 'q1', question: 'গর্ভাবস্থায় মন দোলে কেন?', options: ['মা দুর্বল বলে', 'হরমোন, কম ঘুম আর চিন্তা মিলে', 'শুধু হরমোনের জন্য'], answer: 1, explain: 'কোনোটা একা দায়ী নয়। মা-ও দায়ী নন।', scene: 'pr-brain', evidence: ['mind-perinatal', 'nhs-preg-tired'] },
+    { id: 'q1', question: 'গর্ভাবস্থায় মন দোলে কেন?', options: ['মা দুর্বল বলে', 'হরমোন, কম ঘুম আর চিন্তা মিলে', 'শুধু হরমোনের জন্য'], answer: 1, explain: 'সাধারণত কয়েকটা কারণ মিলে হয়। মায়ের দোষ নয়।', scene: 'pr-brain', evidence: ['mind-perinatal', 'nhs-preg-tired', 'rcpsych-pnd-carers'] },
     { id: 'q2', question: 'সন্ধ্যা থেকে বাচ্চার নড়াচড়া কম। কী করবেন?', options: ['কাল সকাল পর্যন্ত দেখব', 'এখনই হাসপাতালে যাব', 'মিষ্টি খেয়ে শুয়ে পড়ব'], answer: 1, explain: 'নড়াচড়া কমলে পরের দিনের জন্য অপেক্ষা নয়।', scene: 'pr-danger', evidence: ['nhs-baby-moves'] },
   ],
   summary: [

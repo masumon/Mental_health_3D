@@ -134,7 +134,7 @@ export default {
         { text: 'শুধু মন খারাপের কথা নয়, উঁচু দিনগুলোর কথাও বলুন।', ev: ['nimh-bipolar'], ...doctor, cue: { view: 'doctor' } },
         { text: 'এক দিকের কথা জানলে চিকিৎসা ভুল পথে যেতে পারে।', ev: ['nimh-bipolar'], cue: { view: 'talk' } },
         { text: 'আমি ভাবতাম, ছেলেটা বদলে গেছে। বুঝিনি, ও কষ্টে আছে।', ev: [], voice: 'other', who: 'near', cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight', doctor: 'listen' } } } },
-        { text: 'ওষুধ আর কথা বলার চিকিৎসায় অনেকের মন মাঝামাঝি থাকে।', ev: ['nhs-bipolar-living', 'nhs-bipolar'], cue: moment('own-brake') },
+        { text: 'ওষুধ আর কথা বলার চিকিৎসা মন মাঝামাঝি রাখতে সাহায্য করতে পারে।', ev: ['nhs-bipolar-living', 'nhs-bipolar'], cue: moment('own-brake') },
         { text: 'ভালো লাগলেও নিজে থেকে ওষুধ বন্ধ করবেন না।', ev: ['nhs-bipolar'], ...doctor, cue: leave('doctor') },
         { text: 'কয়েক দিন প্রায় ঘুম নেই, খাওয়া নেই, বেপরোয়া কাজ? আজই ডাক্তার।', ev: ['rcpsych-bipolar', 'nhs-bipolar'], cue: { view: 'face', ease: 4 } },
         { text: 'নিজের বা অন্যের বিপদ মনে হলে এখনই ৯৯৯।', ev: ['bd-999', 'nhs-bipolar'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },

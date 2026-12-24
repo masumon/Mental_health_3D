@@ -106,7 +106,7 @@ export default {
       state: start('mess', 'pair', { away: ['mate'], poses: { hero: 'ground' }, mood: 0.25, stretch: 0.4 }, { physiology: { ...rising, heartRate: 104 } }),
       segments: [
         { text: 'জায়গাটা নিরাপদ হলে সেখানেই বসুন।', ev: ['nhs-wales-panic'] },
-        { text: 'পা দুটো মাটিতে চাপ দিন।', ev: ['mind-panic-help'], cue: { view: 'feet', stage: { glow: ['feet'] } } },
+        { text: 'পা দুটো মাটিতে চাপ দিন।', ev: ['mind-panic-help', 'rbft-grounding'], cue: { view: 'feet', stage: { glow: ['feet'] } } },
         { text: 'চারপাশে দেখুন। জানালা, বাতি, বই, বোতল।', ev: ['nhsinform-grounding'], cue: { view: 'wide', stage: { poses: { hero: 'around' }, glow: ['window', 'lamp', 'book', 'bottle'], inTurn: true, stretch: 0.2 } } },
         { text: 'এবার হালকা করে শ্বাস নিন, বুক ভরে নয়। আস্তে ছাড়ুন।', ev: ['nhs-breathing'], cue: { view: 'chest', physiology: { ...calm, heartRate: 96, breathRate: 7 }, ease: 5, stage: { poses: { hero: 'belly' }, glow: [], mood: 0.1 } } },
         { text: 'মাথা ঘুরলে বা অস্থির লাগলে শ্বাসের দিকে মন দেওয়া থামান।', ev: ['meuret-ritz-2010', 'baker-2022'], cue: { view: 'pair' } },
@@ -128,7 +128,7 @@ export default {
         { text: 'দোয়া করেন খালা। আজ ডাক্তারও দেখাব।', ev: [], voice: 'other', who: 'hero' },
         { text: 'দোয়া চলুক, চিকিৎসাও চলুক। একটার জন্য আরেকটা থামাতে হয় না।', ev: [], cue: { view: 'tea' } },
         { text: 'আমারও হয়েছিল। বাসে।', ev: [], voice: 'other', who: 'beside', cue: { view: 'trio', stage: { poses: { hero: 'toRight', beside: 'tellLeft' } } } },
-        { id: 'in-belief-6', text: 'প্যানিক অনেকেরই হয়। অনেকে লজ্জায় বলেন না।', ev: ['cntw-panic-2020', 'baker-2022'], cue: { view: 'wide' } },
+        { id: 'in-belief-6', text: 'প্যানিক অনেকেরই হয়। কেউ কেউ লজ্জায় লুকিয়ে রাখেন।', ev: ['cntw-panic-2020', 'baker-2022'], cue: { view: 'wide' } },
         { id: 'in-belief-7', text: 'কেউ নিজের কথা খুলে বললে অন্যের লজ্জাও কমে। হাসবেন না, পাশে বসে শুনুন।', ev: ['lancet-stigma-2022'], cue: { view: 'trio' } },
       ],
     },

@@ -136,7 +136,7 @@ export default {
       state: start('akika', 'near', { poses: { hero: 'hold', near: 'tired' }, glow: ['tug-ask', 'tug-quiet'], pale: 0.2, mood: 0.25 }, { physiology: pulled }),
       segments: [
         { text: 'আমারও কষ্ট হয়। বলব কাকে?', ev: ['hexi-men'], ...mamun },
-        { text: 'সবাই স্ত্রীর খবর নেয়। সঙ্গীর কষ্টটা অনেক সময় চোখ এড়িয়ে যায়।', ev: ['govscot-partners', 'hse-miscarriage'], cue: { view: 'pair' } },
+        { text: 'অনেকে শুধু স্ত্রীর খবর নেন। সঙ্গীর কষ্টটা অনেক সময় চোখ এড়িয়ে যায়।', ev: ['govscot-partners', 'hse-miscarriage'], cue: { view: 'pair' } },
         { text: 'আবার সেই প্রশ্ন। এবার মামুন শাহিদার দিকে তাকালেন।', ev: [], cue: { view: 'three', stage: { glow: ['tug-ask'], poses: { near: 'toRight', hero: 'toLeft' } } } },
       ],
       interaction: {

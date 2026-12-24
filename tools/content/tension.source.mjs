@@ -50,7 +50,7 @@ export default {
         type: 'recognise', prompt: 'আপনার কোথায় ধরে থাকে?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
-          { text: 'মাথা', cue: { view: 'body', stage: { poses: { hero: 'press' }, glow: ['hot-head'] } }, reply: 'দুশ্চিন্তায় অনেকের মাথাই আগে ধরে। বারবার হলে একবার ডাক্তার দেখান।', evidence: ['hossain-2025', 'nhs-wales-headache'] },
+          { text: 'মাথা', cue: { view: 'body', stage: { poses: { hero: 'press' }, glow: ['hot-head'] } }, reply: 'দুশ্চিন্তায় অনেকেরই মাথা ধরে। বারবার হলে একবার ডাক্তার দেখান।', evidence: ['hossain-2025', 'nhs-wales-headache'] },
           { text: 'ঘাড় বা কাঁধ', cue: { view: 'neck', stage: { poses: { hero: 'neck' }, glow: ['hot-neck'] } }, reply: 'চিন্তায় পেশি শক্ত হয়ে থাকে, টের পাওয়া যায় পরে। আপনার কাঁধ দুটো এখন কেমন আছে?', evidence: ['nice-gad-assess', 'apa-stress'] },
           { text: 'পেট', cue: { view: 'body', stage: { poses: { hero: 'cramp' }, glow: ['hot-belly'] } }, reply: 'দুশ্চিন্তায় পেটও অস্থির হয়। তবু পেটের কষ্ট থেকে গেলে ডাক্তারকে পেটের কথাও বলুন।', evidence: ['apa-stress', 'nhs-gad', 'nice-cg113-public'] },
           { text: 'ঘুম', cue: { view: 'face', stage: { poses: { hero: 'awake' }, glow: [] } }, reply: 'রাতে চিন্তা বাড়ে, ঘুম কমে। সামনে রহিমার সেই রাতটা আছে।', evidence: ['richards-2020', 'nhs-gad'] },

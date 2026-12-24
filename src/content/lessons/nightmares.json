@@ -449,10 +449,11 @@
         }
        }
       },
-      "reply": "অনেকেরই আসে। দিনের বেলা এর শেষটা বদলানো যায়, সামনেই দেখবেন।",
+      "reply": "কারও কারও আসে। দিনের বেলা এর শেষটা বদলানো যায়, সামনেই দেখবেন।",
       "evidence": [
        "cleveland-nightmare",
-       "aasm-nightmare-2018"
+       "aasm-nightmare-2018",
+       "rcn-nightmares"
       ]
      },
      {
@@ -1213,7 +1214,7 @@
         }
        }
       },
-      "reply": "এতে ভয় আরও বাড়ে। এখন দরকার আলো আর একটু সময়।",
+      "reply": "এতে কাজ হয় না। আস্তে, ছোট কথায় পাশে থাকুন।",
       "evidence": [
        "mindwell-helper"
       ]
@@ -1630,7 +1631,8 @@
      "end": 5.8,
      "evidence": [
       "aasm-nightmare-2018",
-      "aasm-irt-children"
+      "aasm-irt-children",
+      "rcn-nightmares"
      ],
      "audio": null
     },
@@ -1647,9 +1649,9 @@
     },
     {
      "id": "dr-rewrite-2",
-     "text": "স্বপ্নটা আঁকুন বা লিখুন। তারপর শেষটা বদলে দিন।",
+     "text": "স্বপ্নটা ভাবুন, চাইলে আঁকুন। তারপর শেষটা বদলে দিন।",
      "start": 14.1,
-     "end": 19.4,
+     "end": 19.7,
      "evidence": [
       "aasm-nightmare-2018",
       "cleveland-nightmare"
@@ -1668,8 +1670,8 @@
     {
      "id": "dr-rewrite-3",
      "text": "সিঁড়ির মাথায় একটা দরজা দিই।",
-     "start": 19.4,
-     "end": 23.1,
+     "start": 19.7,
+     "end": 23.4,
      "evidence": [],
      "cue": {
       "view": "page",
@@ -1684,8 +1686,8 @@
     {
      "id": "dr-rewrite-4",
      "text": "নতুন শেষটা রোজ দিনের বেলা একটু ভাবুন।",
-     "start": 23.1,
-     "end": 27.6,
+     "start": 23.4,
+     "end": 27.9,
      "evidence": [
       "cleveland-nightmare",
       "aasm-nightmare-2018"
@@ -1773,7 +1775,7 @@
      }
     ]
    },
-   "duration": 27.6
+   "duration": 27.9
   },
   {
    "id": "dr-night",
@@ -2972,5 +2974,5 @@
    "note": "বাইরে থেকে দেখা, ভুল ধারণা আর পরের দিনের দৃশ্যে মুখ ও শরীরের আলাদা ছবি। কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 275
+ "duration": 275.3
 }

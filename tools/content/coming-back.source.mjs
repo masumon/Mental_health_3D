@@ -57,7 +57,7 @@ export default {
         { text: 'হৃৎপিণ্ড দ্রুত চলে।', ev: ['nhs-alcohol-2026', ...sourcesOf('heart-race')], cue: moment('heart-race') },
         { text: 'রাতে ঘুম নেই।', ev: ['nida-treatment', ...sourcesOf('wide-awake')], cue: moment('wide-awake') },
         { id: 'cb-body-3b', text: 'অস্থির লাগে, মন ভেঙে আসে।', ev: ['nida-treatment'], cue: leave('face', { ...grey, poses: { hero: 'low', near: 'toRight' } }, { body: 'alert' }) },
-        { text: 'কিছু নেশা হঠাৎ একা ছাড়লে খিঁচুনি হতে পারে। প্রাণের ঝুঁকিও আছে।', ev: ['nhs-alcohol-2026', 'nhs-diazepam'], cue: { view: 'hero', stage: { poses: { hero: 'storm', near: 'offerRight' } } } },
+        { text: 'কিছু নেশা হঠাৎ একা ছাড়লে খিঁচুনি হতে পারে। এটা খুব বিপজ্জনক।', ev: ['nhs-alcohol-2026', 'nhs-diazepam'], cue: { view: 'hero', stage: { poses: { hero: 'storm', near: 'offerRight' } } } },
         { text: 'তাই একা নয়। ছাড়ার শুরুটা হোক ডাক্তারের সঙ্গে।', ev: ['nhs-alcohol-2026', 'nhs-drug-help'], cue: { view: 'pair', physiology: rising, stage: { mood: 0.5, stretch: 0.2, glow: ['hold'], poses: { hero: 'tired', near: 'offerRight' } } } },
       ],
       interaction: {
