@@ -21,7 +21,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await p.getByText('করিমের রেডিওর আওয়াজ কমান। পাঁচটা জিনিস ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
-  const spots = Object.entries({ file: 'এক ফাইল, এক ডাক্তার', feet: 'একটু হাঁটা', door: 'ঘুমের সময়', near: 'মনের কথা', radio: 'শরীর থেকে মন সরানো' });
+  const spots = Object.entries({ file: 'এক ফাইল', feet: 'একটু হাঁটা', door: 'ঘুমের সময়', near: 'মনের কথা', radio: 'শরীর থেকে মন সরানো' });
   for (const [i, [mark, name]] of spots.entries()) {
     const spot = await engine(p, (e, m) => e.screenPoint(m), mark);
     assert.ok(spot.x > canvas.x && spot.x < canvas.x + canvas.width && spot.y > canvas.y && spot.y < panel.y, `${mark} is in the picture, above the words`);

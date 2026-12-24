@@ -153,7 +153,7 @@ export default {
         cue: { view: 'turn', stage: { ...two, poses: { hero: 'listen', near: 'toRight' } } },
         from: { stretch: 1 },
         spots: [
-          { mark: 'file', name: 'এক ফাইল, এক ডাক্তার', reply: 'একজনই সব জানেন। কিছু বাদ পড়েছে মনে হলে তাঁকেই জিজ্ঞেস।', evidence: ['nhs-mus', 'lowe-2024'], cue: { view: 'turn' } },
+          { mark: 'file', name: 'এক ফাইল', reply: 'সব কাগজ এক ফাইলে রাখুন। কিছু বাদ পড়েছে মনে হলে জিজ্ঞেস করুন, আরেকজন ডাক্তারের মতও চাইতে পারেন।', evidence: ['nhs-mus', 'lowe-2024'], cue: { view: 'turn' } },
           { mark: 'feet', name: 'একটু হাঁটা', reply: 'আজ পুকুর পর্যন্ত, পরের সপ্তাহে বাজার। ধীরে ধীরে।', evidence: ['rcpsych-mus', 'nhs-mus'], cue: { view: 'turn' } },
           { mark: 'door', name: 'ঘুমের সময়', reply: 'ভালো ঘুম হলে সকালে শরীরের আওয়াজও কম লাগে।', evidence: ['rcpsych-mus'], cue: { view: 'turn' } },
           { mark: 'near', name: 'মনের কথা', reply: 'ছেলের কথা, ঋণের কথা। বলতে বলতে গলার দলাটা একটু আলগা হয়।', evidence: ['ekhuft-globus', 'nhs-helping-others'], cue: { view: 'turn' } },

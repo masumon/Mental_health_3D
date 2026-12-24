@@ -45,7 +45,7 @@ export default {
         { text: 'বুক ধুকপুক। স্নায়ুর সংকেতে হৃৎপিণ্ড জোরে চলে।', ev: sourcesOf('heart-race'), cue: moment('heart-race') },
         { text: 'থালার ভাত ঠান্ডা। আজ খিদেই নেই।', ev: [], cue: leave('plate', { glow: ['thala'], stretch: 0.45 }) },
         { text: 'বালিশ পাশে। ঘুম আসে না, মাথায় শুধু একটা নাম।', ev: [], cue: { view: 'pillow', stage: { glow: ['balish'], stretch: 0.55 } } },
-        { text: 'তবে বুকে ব্যথা বা জ্ঞান হারানোর ভাব হলে আগে ডাক্তার।', ev: ['nhs-chest-pain'], cue: { view: 'chest', stage: { glow: ['hot-chest'] } } },
+        { text: 'তবে বুকে ব্যথা না কমলে, বা সঙ্গে জ্ঞান হারানোর ভাব হলে এখনই ৯৯৯।', ev: ['nhs-chest-pain', 'bd-999'], cue: { view: 'chest', overlay: 'emergency', stage: { glow: ['hot-chest'] } } },
       ],
       note: 'নতুন ভালো লাগায় খিদে বা ঘুম কমতে পারে, আবার না-ও পারে। একেকজনের একেক রকম।',
     },

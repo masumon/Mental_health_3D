@@ -136,7 +136,7 @@ export default {
       state: start('ghor', 'wide', { away: ['by'], poses: { hero: 'rested', near: 'sit' } }),
       segments: [
         { text: 'ডাকুন। সাড়া আছে? শ্বাস চলছে?', ev: ['nhs-fainting'], cue: { view: 'face' } },
-        { text: 'শ্বাস চললে চিত করে শোয়ান, পা দুটো উঁচু করে দিন।', ev: ['nhs-fainting'], cue: { view: 'wide' } },
+        { text: 'শ্বাস স্বাভাবিক চললে চিত করে শোয়ান, পা দুটো উঁচু করে দিন।', ev: ['nhs-fainting'], cue: { view: 'wide' } },
         { text: 'গর্ভবতী হলে কাত করে।', ev: ['nhs-fainting'], cue: { view: 'sleep', stage: { poses: { hero: 'side' } } } },
         { text: 'এক মিনিটে হুঁশ না ফিরলে, শ্বাস না চললে বা বুকে ব্যথা থাকলে ৯৯৯।', ev: ['nhs-fainting', 'bd-999'], cue: { view: 'near', overlay: 'emergency' } },
       ],

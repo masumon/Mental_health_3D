@@ -356,10 +356,10 @@
    "family": {
     "sees": "বুক ধরে থাকে, দীর্ঘশ্বাস ফেলে।",
     "says": "গ্যাস হয়েছে, একটা ট্যাবলেট খাও।",
-    "better": "প্রথমবার? তাহলে আগে ডাক্তার। আমি যাচ্ছি সঙ্গে।",
-    "evidence": ["mindwell-helper", "mind-panic-help"]
+    "better": "চাপটা কমছে না? তাহলে এখনই ৯৯৯। আমি আছি সঙ্গে।",
+    "evidence": ["mindwell-helper", "mind-panic-help", "nhs-chest-pain", "bd-999"]
    },
-   "doctor": {"first": "বুকে চাপ প্রথমবার হলে আগে ডাক্তার। গ্যাস ভেবে বসে থাকবেন না।", "alarms": ["heart", "breath", "faint"], "evidence": ["nhs-chest-pain", "nice-cg113-public"]},
+   "doctor": {"first": "বুকে চাপ না কমলে এখনই ৯৯৯। কমে গেলেও প্রথমবার হলে ডাক্তার দেখান। গ্যাস ভেবে বসে থাকবেন না।", "alarms": ["heart", "breath", "faint"], "evidence": ["nhs-chest-pain", "nice-cg113-public", "bd-999"]},
    "known": {"sure": "প্যানিকে বুকে চাপ হতে পারে।", "unsure": "হার্ট অ্যাটাকের চাপও একই রকম লাগতে পারে। ঘরে বসে আলাদা করা যায় না।"}
   },
   {

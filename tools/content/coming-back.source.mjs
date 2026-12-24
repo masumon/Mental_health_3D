@@ -144,7 +144,7 @@ export default {
         { text: 'একটা কথা পরিবারও জানুন। কিছুদিন ছাড়ার পর শরীর আর আগের মতো সয় না।', ev: ['nida-treatment'], cue: { view: 'hero' } },
         { text: 'তখন আবার নিলে মৃত্যুও হতে পারে।', ev: ['nida-treatment'], cue: { view: 'pair', ease: 5 } },
         { text: 'ডাকলে সাড়া নেই, শ্বাস ধীর বা বন্ধ, খিঁচুনি, ঠোঁট নীল। এখনই ৯৯৯।', ev: ['bd-999', 'frank-emergency'], cue: { overlay: 'emergency' } },
-        { text: 'শ্বাস চললে এক পাশে কাত করে শোয়ান। একা রেখে যাবেন না।', ev: ['frank-emergency'], cue: { view: 'near', overlay: 'emergency' } },
+        { text: 'শ্বাস চললে কাত করে শোয়ান। শ্বাস বন্ধ হলে বুকে চাপ দেওয়া শুরু করুন। একা রাখবেন না।', ev: ['frank-emergency'], cue: { view: 'near', overlay: 'emergency' } },
         { text: 'কী হয়েছে, ডাক্তারকে সত্যিটা বলুন। বকাঝকা পরে।', ev: ['frank-emergency'], cue: { view: 'pair' } },
       ],
     },

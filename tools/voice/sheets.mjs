@@ -13,7 +13,9 @@ const PLACES = 'src/stage/places', LESSONS = 'src/content/lessons', OUT = 'docs/
 const URGENT = /৯৯৯|দেরি নয়|দেরি না করে|জরুরি/;
 
 /* ---- the people: a woman, a man, a girl or a boy ---- */
-const sex = Object.fromEntries([...source('tools/people/people.mjs').matchAll(/(\w+): \{ sex: '(female|male)', age: \{([^}]*)\}/g)].map((m) => [m[1], m[3].includes('child') ? (m[2] === 'female' ? 'girl' : 'boy') : m[2] === 'female' ? 'woman' : 'man']));
+// A child with a body of their own says how tall they are; a teenager as tall as a grown-up (1.55 m) is read in a grown-up's voice.
+const sex = Object.fromEntries([...source('tools/people/people.mjs').matchAll(/(\w+): \{ (?:tall: ([\d.]+), )?sex: '(female|male)', age: \{([^}]*)\}/g)]
+  .map(([, id, tall, born, age]) => [id, age.includes('child') && !(+tall >= 1.55) ? (born === 'female' ? 'girl' : 'boy') : born === 'female' ? 'woman' : 'man']));
 for (const m of source('src/stage/young.ts').matchAll(/(\w+): \{ from: '(\w+)', look: \{ (?:young: \{ size: ([\d.]+))?/g)) {
   const grown = sex[m[2]]; if (!grown) throw new Error(`${m[1]} borrows ${m[2]}, who is not in people.mjs`);
   sex[m[1]] = +(m[3] ?? 1) < 0.9 ? (grown === 'woman' ? 'girl' : 'boy') : grown;

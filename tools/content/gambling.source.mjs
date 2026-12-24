@@ -54,7 +54,7 @@ export default {
         { text: 'বুক ধড়ফড় করে। শরীর ভাবছে, সামনে বিপদ।', ev: ['openstax-ans', 'nhs-stress'], cue: { ...into('heart', chest, pulled), highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
         { text: 'রাত তিনটা। চোখ খোলা। হিসাব ঘোরে মাথায়।', ev: ['rcpsych-gambling', 'nhs-insomnia'], cue: { ...back('face', { ...pulled, glow: ['bare'], poses: { hero: 'awake' } }), labels: [] } },
         { text: 'খিদে কমে, মেজাজ চড়ে। মেয়েটা ভয়ে কাছে আসে না।', ev: ['rcpsych-gambling', 'emghs-family'], cue: { view: 'hero', stage: { poses: { hero: 'cramp' } } } },
-        { text: 'নতুন বুকের ব্যথা, শ্বাসকষ্ট হলে আগে ডাক্তার। মনের চাপ বলে ধরে নেবেন না।', ev: ['nhs-chest-pain'], cue: { view: 'hero', physiology: rising, stage: { mood: 0.6, poses: { hero: 'belly' } } } },
+        { text: 'বুকে ব্যথা না কমলে বা সঙ্গে শ্বাসকষ্ট হলে এখনই ৯৯৯। মনের চাপ বলে ধরে নেবেন না।', ev: ['nhs-chest-pain', 'bd-999'], cue: { view: 'hero', overlay: 'emergency', physiology: rising, stage: { mood: 0.6, poses: { hero: 'belly' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'নিজের বা কাছের কারও মধ্যে এমন কিছু দেখছেন?',

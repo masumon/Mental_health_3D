@@ -60,7 +60,7 @@ export default {
         { text: 'ভাত মুখে তুলতে ইচ্ছা করে না। পেট খালি, তবু ভরা।', ev: ['mariecurie-grief', ...sourcesOf('belly-knot')], cue: moment('belly-knot', { stage: heavy, labels: ['stomach'], paths: [] }) },
         { text: 'রাতে ঘুম ভাঙে। সারাদিন শরীর ভারী।', ev: ['mariecurie-grief', 'nhs-grief'], cue: leave('hero', { ...heavy, away: alone, glow: ['wave'], poses: { hero: 'cramp' } }, { body: 'low' }) },
         { text: 'তারপর শোকের একটা ঢেউ আসে। সব ঢেকে যায়। আবার সরে।', ev: ['sueryder-guilt', 'nhs-grief'], cue: { view: 'yard', ease: 6, stage: { mood: 0.8, stretch: 0.5, glow: ['wave'], poses: { hero: 'huddle' } } } },
-        { text: 'নতুন বুকের ব্যথা বা শ্বাসকষ্ট হলে শোক বলে বসে থাকবেন না। আগে ডাক্তার।', ev: ['nhs-chest-pain', 'mariecurie-grief'], cue: { view: 'hero', stage: { mood: 0.5, stretch: 0.1, glow: [], poses: { hero: 'belly' } } } },
+        { text: 'বুকে ব্যথা না কমলে বা সঙ্গে শ্বাসকষ্ট হলে শোক বলে বসে থাকবেন না। এখনই ৯৯৯।', ev: ['nhs-chest-pain', 'mariecurie-grief', 'bd-999'], cue: { view: 'hero', overlay: 'emergency', stage: { mood: 0.5, stretch: 0.1, glow: [], poses: { hero: 'belly' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'হারানোর পর এমন কিছু আপনার হয়েছে?',

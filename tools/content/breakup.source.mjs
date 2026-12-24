@@ -48,7 +48,7 @@ export default {
         { text: 'এক ছোট গবেষণায় সম্পর্ক ভাঙা মানুষকে পুরোনো ছবি দেখানো হয়েছিল।', ev: ['kross-2011'], cue: { view: 'head', parts: hurt, cut: 1, paths: [], highlight: [], labels: [] } },
         { text: 'মস্তিষ্কের যে কয়টা জায়গা শরীরের ব্যথায় জাগে, তার কিছু তখনও জেগেছিল।', ev: ['kross-2011'], cue: { highlight: ['cingulate', 'insula', 'thalamus'], labels: ['cingulate', 'insula', 'thalamus'] } },
         { text: 'চাপের হরমোন কর্টিসলও বাড়ে। খিদে কমতে বা বাড়তে পারে।', ev: ['apa-stress', 'openstax-adrenal'], cue: { view: 'adrenal', parts: glands, cut: 0, highlight: ['adrenals'], labels: ['adrenals'] } },
-        { text: 'তবে বুকের ব্যথা নতুন, তীব্র বা না কমলে মন ভেবে বসে থাকবেন না। আগে ডাক্তার।', ev: ['nhs-chest-pain'], cue: { ...back('chest', { poses: { hero: 'hold' }, glow: ['hot-chest'] }), labels: [] } },
+        { text: 'তবে বুকের ব্যথা নতুন হলে মন ভেবে বসে থাকবেন না, ডাক্তার দেখান। তীব্র হলে বা না কমলে এখনই ৯৯৯।', ev: ['nhs-chest-pain', 'bd-999'], cue: { ...back('chest', { poses: { hero: 'hold' }, glow: ['hot-chest'] }), labels: [], overlay: 'emergency' } },
       ],
       note: 'গবেষণাটি মাত্র ৪০ জনের। একই জায়গা জাগা মানে দুটো ব্যথা হুবহু এক, তা নয়।',
     },
@@ -79,7 +79,7 @@ export default {
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
           { text: 'বারবার তার পাতা দেখি', cue: { view: 'cards', stage: { glow: ['old', 'seen'], poses: { hero: 'phone' } } }, reply: 'অনেকেরই হয়। কিছুদিন লুকিয়ে রাখলে টানটা কমতে পারে।', evidence: ['ccf-breakup', 'marshall-2012'] },
-          { text: 'বুক চেপে থাকে, ঘুম নেই', cue: { view: 'chest', stage: { glow: ['hot-chest'], poses: { hero: 'hold' } } }, reply: 'কষ্ট শরীরেও লাগে। ব্যথা তীব্র হলে বা না কমলে আগে ডাক্তার।', evidence: ['apa-stress', 'nhs-chest-pain'] },
+          { text: 'বুক চেপে থাকে, ঘুম নেই', cue: { view: 'chest', overlay: 'emergency', stage: { glow: ['hot-chest'], poses: { hero: 'hold' } } }, reply: 'কষ্ট শরীরেও লাগে। তবে ব্যথা তীব্র হলে বা না কমলে এখনই ৯৯৯।', evidence: ['apa-stress', 'nhs-chest-pain', 'bd-999'] },
           { text: 'নিজেকেই দোষ দিই', cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } }, reply: 'সম্পর্ক দুজনের। ভাঙাটা সাধারণত একজনের দোষে হয় না।', evidence: ['kidshelpline-breakup'] },
           { text: 'কোনোটাই না', cue: { view: 'wide', stage: { glow: [], poses: { hero: 'sit' } } }, reply: 'সেটাও ঠিক আছে। একেকজনের কষ্ট একেক রকম, সময়ও একেক রকম।', evidence: ['brook-breakup'] },
         ],
