@@ -691,7 +691,7 @@
       "mate"
      ],
      "poses": {
-      "hero": "brace",
+      "hero": "startle",
       "near": "toLeft"
      }
     }
@@ -704,7 +704,7 @@
      "end": 5.2,
      "evidence": [],
      "cue": {
-      "view": "face"
+      "view": "chest"
      },
      "audio": null
     },

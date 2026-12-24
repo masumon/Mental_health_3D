@@ -71,7 +71,7 @@ export default {
         { text: 'রাত দুইটা। পাখির জ্বর।', ev: [], cue: { view: 'sleeper' } },
         { text: 'সন্ধ্যায় ডাক্তার দেখেছেন। তবু মায়ের চোখ লাগে না।', ev: [], cue: { view: 'face' } },
         { text: 'ওখানে রাত এগারোটা। ফোন বাজে, কেউ ধরে না।', ev: [], cue: { view: 'clocks', stage: { glow: ['thread', 'clock'], poses: { hero: 'call' } } } },
-        { text: 'এত রাতে কাকে ডাকব?', ev: [], ...inner, who: 'hero', cue: { view: 'face', stage: { glow: [], mood: 0.3, poses: { hero: 'phone' } } } },
+        { text: 'এত রাতে কাকে ডাকব?', ev: [], ...inner, who: 'hero', cue: { view: 'wide', stage: { glow: [], mood: 0.3, poses: { hero: 'phone' } } } },
         { text: 'ঘুম না হলে মগজ সামনের বিপদকে বড় করে দেখে।', ev: ['goldstein-2013'], cue: moment('wide-awake') },
         { text: 'কাঁধ আর ঘাড় শক্ত হয়ে থাকে। মাথা ধরে।', ev: ['apa-stress'], cue: moment('muscles-tight') },
         { text: 'এটা ঢং নয়। মনের চাপ শরীরেও লাগে।', ev: ['apa-stress', 'selim-2010'], cue: leave('wide', { mood: 0.2, poses: { hero: 'neck' } }) },

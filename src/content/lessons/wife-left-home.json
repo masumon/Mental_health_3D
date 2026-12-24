@@ -537,7 +537,7 @@
      "end": 16.4,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "wide",
       "stage": {
        "glow": [],
        "mood": 0.3,
