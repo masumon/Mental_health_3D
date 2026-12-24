@@ -10,6 +10,7 @@ The meeting place of the cloud agent and the PC agent ([cloud-agent.md](cloud-ag
 
 The cloud agent adds a line here for each thing to run; the PC agent moves it to its results when done.
 
+- [ ] After the source check, second half (words only, no picture changes), browser suites, in the cloud by the test agent: `first-minutes first-visit long-illness online-threat practice recovery who-helps wife-left-home inside body`
 - [ ] `npm run build`, then `sh tools/e2e-each.sh ways body` (fixed in 6b3ca8ab, not rerun)
 - [ ] `npm run stills` (all): the shader fix of 4d2dae9f changes every scene with the light beam; then `python tools/review/changed.py <copy of the old stills>` and look at the changed ones
 - [ ] After job ৯ (easy for everyone), browser suites: `access`, `accessLesson`, `accessWorlds`, `quiet`, `ways`, `practice`, `voice`, `attraction`, `carer`, `long-illness`, `quiet-child`, `slow-learning`. In the cloud `access` (in three parts), `quiet`, `ways` and `practice` passed; the others were not run

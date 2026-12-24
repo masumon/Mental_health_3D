@@ -147,7 +147,7 @@ export default {
         { text: 'ও রাতে ঘুমায় না, ডাক্তার আপা।', ev: [], ...wife, cue: { view: 'pair' } },
         { text: 'ঘুম না হওয়া, ক্লান্তি শরীর থেকেও হয়, মন থেকেও। দুটোই দেখব।', ev: ['rcpsych-physical'], ...doctor, cue: { view: 'talk' } },
         { text: 'মনের চিকিৎসাও আছে। কোনো ওষুধ নিজে থেকে বন্ধ করবেন না।', ev: ['nice-cg91-public', 'rcpsych-physical'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'অন্য পায়ে নতুন ঘা, ফোলা, রং বদল বা দুর্গন্ধ? এক দিনের মধ্যে ডাক্তার দেখান।', ev: ['duk-foot-urgent', 'niddk-foot'], cue: { view: 'wide' } },
+        { text: 'অন্য পায়ে নতুন ঘা, ফোলা, রং বদল বা দুর্গন্ধ? এক দিনের মধ্যে ডাক্তার। সঙ্গে জ্বর বা এলোমেলো কথা? এখনই ৯৯৯।', ev: ['duk-foot-urgent', 'niddk-foot'], cue: { view: 'wide' } },
         { text: 'নিজের ক্ষতি করে ফেলার ভয় হলে এখনই ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { overlay: 'emergency' } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { overlay: 'alone' } },
       ],

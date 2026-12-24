@@ -50,6 +50,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 
 ## Not run
 
+- [ ] **Lines changed by the source check** (2026-12-24, [source-check-2](research/source-check-2.md#changed-at-once-2026-12-24)): eight stories and ten body cards. Types, unit tests and build pass; no browser suite was run and nobody has seen whether the longer lines fit a small phone. The new lines have not been heard
 - [ ] **`npm run e2e` on the current code**, partly done 2026-12-24 (Windows 11, Chrome 158, branch `fix/job-1b-code-reading`). Run one at a time with `sh tools/e2e-each.sh <names>`; results in `test-results/e2e-status.txt`. Passed after the player and touch fixes: most suites up to `food-and-body`. Still failing: `storm-inside`, `two-mirrors`, `after-trauma`, `after-divorce`, `child-away`, `voice`, `ways`, `body`. Not yet run on the fixed build: `hurt-at-home` to `quiet-child` (12 suites)
 - [ ] **Touch framing on a phone** (`src/engine/frameMarks.ts`): worked out exactly since 110fef3; six unit tests and the suite `two-mirrors` pass. Not run: the suites of the other stories with things to touch. Not looked at on a real phone
 - [ ] **25 children's own bodies** (`public/models/people/<name>.glb`): used by the app since f6799e9. Seen in 28 stills in the cloud (2026-12-24), front view only. Not seen: moving, from every side, their hands on things (string, paper, plate, spoon), on a phone; their browser suites. Known: torn clothes on `yusuf` and `meem` when seated
@@ -92,6 +93,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 
 ## Not judged by an expert
 
+- [ ] The seven points at the top of [source-check-2](research/source-check-2.md#for-the-expert-first): stopping alcohol, low sugar, confidentiality and the 2018 Act (a lawyer too), muscle exercise with back trouble, foot wounds, medicine for children, papers read only in summary
 - [ ] Everything clinical: [register](clinical-review-register.md), [self-review](review/self-review.md)
 - [ ] The Bengali, by an editor
 
