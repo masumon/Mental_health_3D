@@ -320,7 +320,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "amygdala",
@@ -403,7 +431,35 @@
        "lungs": "ghost",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "heart-ventricles",
@@ -484,7 +540,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "solid"
+       "arm-bones": "solid",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "solid",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "neck-shoulder-muscles"
@@ -562,7 +646,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "solid",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "amygdala"
@@ -641,7 +753,35 @@
        "lungs": "solid",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "lungs",
@@ -2045,9 +2185,9 @@
     },
     {
      "id": "ot-help-4",
-     "text": "চেপে রাখলে ভয়, ঘুমহীনতা, মন খারাপ জমতে থাকে। তাই দেরি নয়।",
+     "text": "এমন হলে ভয়, ঘুমহীনতা, মন খারাপ আসতে পারে। তাই দেরি নয়, কাউকে বলুন।",
      "start": 21.1,
-     "end": 27.6,
+     "end": 28.4,
      "evidence": [
       "rahman-2023",
       "nhs-low-mood"
@@ -2060,8 +2200,8 @@
     {
      "id": "ot-help-5",
      "text": "কেউ এখনই ক্ষতি করতে এলে, বা বুকে তীব্র চাপ হলে, দেরি নয়। দরকারে ৯৯৯।",
-     "start": 27.6,
-     "end": 35,
+     "start": 28.4,
+     "end": 35.8,
      "evidence": [
       "nhs-chest-pain",
       "bd-999"
@@ -2080,8 +2220,8 @@
     {
      "id": "ot-help-6",
      "text": "কথা বলার মানুষ না পেলে কান পেতে রই, বেলা ৩টা থেকে রাত ৩টা। ০৯৬১২-১১৯৯১১।",
-     "start": 35,
-     "end": 42.6,
+     "start": 35.8,
+     "end": 43.4,
      "evidence": [
       "kaan-pete-roi"
      ],
@@ -2096,8 +2236,8 @@
     {
      "id": "ot-help-7",
      "text": "আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।",
-     "start": 42.6,
-     "end": 48.7,
+     "start": 43.4,
+     "end": 49.5,
      "evidence": [
       "nhs-suicidal-thoughts"
      ],
@@ -2108,7 +2248,7 @@
      "audio": null
     }
    ],
-   "duration": 48.7
+   "duration": 49.5
   },
   {
    "id": "ot-morning",
@@ -2300,7 +2440,8 @@
    "en": "Take It Down",
    "meaning": "আঠারোর আগে তোলা ছবি কিছু অ্যাপে আটকানোর বিনা খরচের সেবা। ছবিটা নিজের ফোনেই থাকে।",
    "evidence": [
-    "takeitdown-faq"
+    "takeitdown-faq",
+    "unicef-sextortion"
    ]
   },
   {
@@ -2395,5 +2536,5 @@
    "note": "লিনা ও শিলার গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।"
   }
  ],
- "duration": 305.9
+ "duration": 306.7
 }

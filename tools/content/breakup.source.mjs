@@ -125,7 +125,7 @@ export default {
       state: start('hall', 'pair', { poses: { hero: 'tired', near: 'toRight' }, mood: 0.1 }, { physiology: heavy }),
       segments: [
         { text: 'ছেলেরা এসব নিয়ে কাঁদে নাকি?', ev: [], ...tareq },
-        { text: 'কষ্ট ছেলে মেয়ে দেখে আসে না। কান্না চেপে রাখতে হবে, এমনও নয়।', ev: ['ccf-breakup', 'rcpsych-depression'], cue: { view: 'face' } },
+        { text: 'কষ্ট ছেলে মেয়ে দেখে আসে না। কান্না চেপে রাখতে হবে, এমনও নয়।', ev: ['ccf-breakup', 'rcpsych-depression', 'cruse-men'], cue: { view: 'face' } },
         { text: 'লেগে থাক। বারবার ফোন দে, ঠিক ফিরবে।', ev: [], ...tareq, cue: { view: 'friend', stage: { glow: ['draft'] } } },
         { text: 'না। কেউ সরে যেতে চাইলে তার পিছু নেওয়া বা ভয় দেখানো ভালোবাসা নয়।', ev: [], cue: { view: 'pair', stage: { glow: [] } } },
         { text: 'মদে ভুলতে গেলে পরে মন আরও খারাপ হয়।', ev: ['rcpsych-depression'], cue: { view: 'plate' } },

@@ -45,7 +45,7 @@ export default {
         { text: 'মন বিপদ ভাবলে পেটের কাজ ধীর হয়ে আসে। এটা ভান নয়।', ev: ['openstax-ans', 'apa-stress'], cue: { ...into('torso', { ...person, stomach: 'solid' }, { glow: [] }), highlight: ['stomach'], labels: ['stomach'], ease: 4 } },
         { text: 'খাওয়ার কষ্ট চলতে থাকলে শীত লাগে, মাথা ঘোরে, শরীর ভেঙে আসে।', ev: ['nhs-eating'], cue: { ...back('body', { poses: { hero: 'tired' }, glow: ['hands', 'head'] }), labels: [], physiology: calm } },
         { text: 'মাসিক বন্ধ হতে পারে। হৃৎপিণ্ড ধীর হতে পারে, হাড় দুর্বল হতে পারে।', ev: ['nhs-eating', 'nimh-eating'], cue: { ...into('torso', { ...person, spine: 'solid', ribcage: 'ghost' }, { glow: [] }), physiology: slow, highlight: ['heart-ventricles', 'spine'], labels: ['heart-ventricles', 'spine'] } },
-        { text: 'অন্য অসুখেও এমন হয়। তাই আগে ডাক্তার।', ev: ['nhs-eating'], cue: { ...back('pair', { poses: { hero: 'tired', near: 'toRight' } }), labels: [], physiology: calm } },
+        { text: 'শরীরটাও দেখে নেওয়া দরকার। তাই আগে ডাক্তার।', ev: ['nhs-eating'], cue: { ...back('pair', { poses: { hero: 'tired', near: 'toRight' } }), labels: [], physiology: calm } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার বা আপনার কাছের কারও কি এমন হয়?',
@@ -88,7 +88,7 @@ export default {
       segments: [
         { text: 'জেদ করিস না তো। সবাই দেখছে।', ev: [], ...mother },
         { text: 'বাইরে থেকে দেখায় জেদ। ভেতরে ভয় আর লজ্জা।', ev: ['nhs-eating-parents'], cue: { view: 'face', stage: { stretch: 0.8, poses: { hero: 'wipe' } } } },
-        { text: 'এ দেশে অনেকে ভাবেন, এমন কষ্ট শুধু বিদেশে হয়।', ev: ['ds-eating'], cue: { view: 'wide', stage: { stretch: 0.8, poses: { hero: 'ground', near: 'sit' } } } },
+        { text: 'এ দেশে অনেকে মানতেই চান না, এমন কষ্টও হয়।', ev: ['ds-eating'], cue: { view: 'wide', stage: { stretch: 0.8, poses: { hero: 'ground', near: 'sit' } } } },
         { text: 'ফুফু খারাপ মানুষ নন। তিনিও ছোটবেলায় এসব শুনেই বড় হয়েছেন।', ev: [], cue: { view: 'by' } },
         { text: 'এক জরিপে মেয়েরা বলেছেন, এমন কথা বন্ধুর চেয়ে আত্মীয়ের মুখেই বেশি শোনেন।', ev: ['anchal-2022'], cue: { view: 'over' } },
       ],

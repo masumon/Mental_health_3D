@@ -7656,6 +7656,204 @@
    "reviewed": "2026-12-24",
    "supports": "বিপদে সিমপ্যাথেটিক স্নায়ু মণি বড় করে, হৃৎস্পন্দন বাড়ায়, শ্বাসনালি ঢিলা করে, হজম ধীর করে, যকৃতের জমা শক্তি ছাড়ে",
    "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা; ত্বক আর মূত্রথলিতে কী হয়, এখানে বলা নেই"
+  },
+  {
+   "id": "autistica-causes",
+   "org": "Autistica",
+   "title": "Myths and causes - Autism",
+   "year": "2026",
+   "kind": "charity",
+   "url": "https://www.autistica.org.uk/what-is-autism/autism-myths-and-causes",
+   "reviewed": "2026-12-24",
+   "supports": "টিকা বা মা-বাবার লালনপালন থেকে অটিজম হয় না",
+   "limits": "মায়ের কথা আলাদা করে নেই, আছে মা-বাবার"
+  },
+  {
+   "id": "rcn-autism-senses",
+   "org": "Raising Children Network (Australia)",
+   "title": "Sensory sensitivities & autism: 4-18 years",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://raisingchildren.net.au/autism/behaviour/understanding-behaviour/sensory-sensitivities-asd",
+   "reviewed": "2026-12-24",
+   "supports": "কোনো কোনো অটিস্টিক শিশু ব্যথা, গরম বা ঠান্ডা কম টের পায়",
+   "limits": "শব্দ কম টের পাওয়ার কথা নেই"
+  },
+  {
+   "id": "nhs-autism-adults",
+   "org": "NHS",
+   "title": "Signs of autism in adults",
+   "year": "2026",
+   "kind": "health service",
+   "url": "https://www.nhs.uk/conditions/autism/signs-in-adults",
+   "reviewed": "2026-12-24",
+   "supports": "বড়দের, বিশেষ করে মেয়েদের অটিজম চোখে পড়া কঠিন; লুকিয়ে চলতে ক্লান্তি আসে",
+   "limits": "যুক্তরাজ্যের পাতা"
+  },
+  {
+   "id": "cdc-autism-signs",
+   "org": "CDC",
+   "title": "Signs and Symptoms of Autism Spectrum Disorder",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://www.cdc.gov/autism/signs-symptoms/index.html",
+   "reviewed": "2026-12-24",
+   "supports": "৯ মাসে নামে সাড়া না দেওয়া, ১৮ মাসে আঙুল দিয়ে না দেখানো, কথা দেরিতে আসা",
+   "limits": "লক্ষণ থাকলেই অটিজম নয়; ডাক্তার দেখেন"
+  },
+  {
+   "id": "nhs-ibs-diet",
+   "org": "NHS",
+   "title": "Diet, lifestyle and medicines for IBS",
+   "year": "2025",
+   "kind": "health service",
+   "url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/",
+   "reviewed": "2026-12-24",
+   "supports": "কী খেলেন আর কষ্ট কখন হয়, লিখে রাখা; পানি খাওয়া",
+   "limits": "যুক্তরাজ্যের পাতা"
+  },
+  {
+   "id": "sheffield-faints",
+   "org": "Sheffield Children's NHS Foundation Trust",
+   "title": "Faints",
+   "year": "2024",
+   "kind": "health service",
+   "url": "https://library.sheffieldchildrens.nhs.uk/faints/",
+   "reviewed": "2026-12-24",
+   "supports": "জ্ঞান হারানোর আগে গরম লাগা, চোখে ঝাপসা, কানে ভোঁ ভোঁ",
+   "limits": "শিশুদের হাসপাতালের পাতা"
+  },
+  {
+   "id": "straus-2017",
+   "org": "Straus and others",
+   "title": "Sleep Deprivation Disrupts Recall of Conditioned Fear Extinction",
+   "year": "2017",
+   "kind": "study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5526630/",
+   "reviewed": "2026-12-24",
+   "supports": "না ঘুমিয়ে শিখলে, ভয় কমানোর নতুন শেখা পরদিন কম মনে থাকে",
+   "limits": "৭১ জন সুস্থ তরুণ, ৩৬ ঘণ্টা একটানা না ঘুমিয়ে; রোজকার কম ঘুম নয়"
+  },
+  {
+   "id": "anderson-fear-2026",
+   "org": "Anderson and others",
+   "title": "A systematic review of spontaneous recovery in human fear conditioning",
+   "year": "2026",
+   "kind": "systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13397500/",
+   "reviewed": "2026-12-24",
+   "supports": "পুরোনো ভয়ের স্মৃতি মোছে না, নতুন শেখার সঙ্গে পাল্লা দেয়",
+   "limits": "পরীক্ষাগারের গবেষণার সংকলন; শেষ অংশ পড়া হয়নি"
+  },
+  {
+   "id": "cruse-belongings",
+   "org": "Cruse Bereavement Support",
+   "title": "Sorting through belongings after a death",
+   "year": "2021",
+   "kind": "charity",
+   "url": "https://www.cruse.org.uk/sorting-through-belongings-after-a-death/",
+   "reviewed": "2026-12-24",
+   "supports": "প্রিয়জনের জিনিস কবে গোছাবেন, তা শোকে থাকা মানুষের নিজের সিদ্ধান্ত",
+   "limits": "একজন স্বেচ্ছাসেবকের লেখা"
+  },
+  {
+   "id": "slam-cbt",
+   "org": "South London and Maudsley NHS Foundation Trust",
+   "title": "Cognitive Behavioural Therapy",
+   "year": "2026",
+   "kind": "health service",
+   "url": "https://slam.nhs.uk/cognitive-behavioural-therapy",
+   "reviewed": "2026-12-24",
+   "supports": "ভাবনা, মন, শরীর আর কাজ একটার সঙ্গে আরেকটা জড়ানো",
+   "limits": "পাতায় তারিখ নেই"
+  },
+  {
+   "id": "apa-what-psychotherapy",
+   "org": "American Psychiatric Association",
+   "title": "What is Psychotherapy?",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://www.psychiatry.org/patients-families/psychotherapy/",
+   "reviewed": "2026-12-24",
+   "supports": "কথার চিকিৎসায় প্রায় চারজনে তিনজন কিছু না কিছু উপকার পান",
+   "limits": "কতটা উপকার, বলা নেই"
+  },
+  {
+   "id": "who-child-antidepressants",
+   "org": "WHO",
+   "title": "Antidepressants in children 6-12 years of age with depressive episode/disorder",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/child-and-adolescent-mental-disorders/antidepressants-tca",
+   "reviewed": "2026-12-24",
+   "supports": "১২ বছর পর্যন্ত বিষণ্নতার ওষুধ নয়; কিশোর বয়সে লাগলে বিশেষজ্ঞকে জানিয়ে",
+   "limits": "শুধু বিষণ্নতা আর উদ্বেগের ওষুধ নিয়ে"
+  },
+  {
+   "id": "mind-crisis-plan",
+   "org": "Mind",
+   "title": "How to plan for a mental health crisis",
+   "year": "2026",
+   "kind": "charity",
+   "url": "https://www.mind.org.uk/information-support/guides-to-support-and-services/crisis-services/planning-for-a-crisis/",
+   "reviewed": "2026-12-24",
+   "supports": "ভালো থাকতেই খারাপ দিনের পরিকল্পনা করে রাখা",
+   "limits": "যুক্তরাজ্যের সেবার কথা"
+  },
+  {
+   "id": "unicef-play",
+   "org": "UNICEF",
+   "title": "Why play matters in emergencies",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://www.unicef.org/parenting/emergencies/play-in-emergencies",
+   "reviewed": "2026-12-24",
+   "supports": "শিশু যা কথায় বলতে পারে না, খেলায় আর ছবিতে বলে",
+   "limits": "দুর্যোগের সময় নিয়ে লেখা; পাতায় তারিখ নেই"
+  },
+  {
+   "id": "rcn-teen-moods",
+   "org": "Raising Children Network (Australia)",
+   "title": "Teen moods: managing the ups and downs",
+   "year": "2024",
+   "kind": "reference",
+   "url": "https://raisingchildren.net.au/pre-teens/mental-health-physical-health/about-mental-health/ups-downs",
+   "reviewed": "2026-12-24",
+   "supports": "এই বয়সে মনের ওঠানামা বেশি হয়, জোরেও হয়; দুই সপ্তাহের বেশি হলে দেখানো",
+   "limits": "কান্নার কথা আলাদা করে নেই"
+  },
+  {
+   "id": "medline-nicotine",
+   "org": "MedlinePlus",
+   "title": "Nicotine and tobacco",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://medlineplus.gov/ency/article/000953.htm",
+   "reviewed": "2026-12-24",
+   "supports": "ধোঁয়াছাড়া তামাকেও নেশা হয়; নামলে উদ্বেগ আর অস্থিরতা আসে",
+   "limits": "জর্দা বা গুলের নাম নেই"
+  },
+  {
+   "id": "childmind-boys",
+   "org": "Child Mind Institute",
+   "title": "How to Build Boys' Self-Confidence",
+   "year": "2026",
+   "kind": "charity",
+   "url": "https://childmind.org/article/how-to-build-boys-self-confidence/",
+   "reviewed": "2026-12-24",
+   "supports": "ছেলেকেও কাঁদতে দেওয়া; কান্না দুর্বলতা নয়",
+   "limits": "যুক্তরাষ্ট্রের লেখা"
+  },
+  {
+   "id": "va-seated",
+   "org": "US Department of Veterans Affairs",
+   "title": "Seated Meditation",
+   "year": "2020",
+   "kind": "health service",
+   "url": "https://www.va.gov/wholehealth/veteran-handouts/docs/SeatedMeditation_Final508_07-25-2019.pdf",
+   "reviewed": "2026-12-24",
+   "supports": "চুপ করে বসার চর্চায় চোখ খোলা রেখে মেঝে বা দেয়ালে তাকানো যায়",
+   "limits": "অস্থিরতা বাড়ার কথা নেই, শুধু অস্বস্তির"
   }
  ]
 }

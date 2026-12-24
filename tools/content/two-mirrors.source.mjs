@@ -58,7 +58,7 @@ export default {
           { text: 'মুখে ব্রণ', cue: { view: 'glass', stage: { glow: ['grow'] } }, reply: 'এই বয়সে ত্বকে তেল বেশি হয়, তাই ব্রণ ওঠে। তুমি নোংরা নও।', evidence: ['raisingchildren-puberty'] },
           { text: 'গলা ভেঙে যায়', cue: { view: 'face', stage: { poses: { hero: 'voice', by: 'stand' } } }, reply: 'গলাটা বড় হচ্ছে। ভাঙা একসময় থামে। জোরে পড়া ছেড়ো না।', evidence: ['raisingchildren-puberty'] },
           { text: 'মাসিক নিয়ে লজ্জা', cue: { view: 'her', stage: { poses: { hero: 'stand', by: 'bagHeld' } } }, reply: 'মাসিক স্বাভাবিক, লুকানোর কিছু নয়। মা, বোন বা ম্যাডামকে জিজ্ঞেস করা যায়।', evidence: ['unicef-bd-periods-2022'] },
-          { text: 'একটুতেই রাগ বা কান্না', cue: { view: 'mirrors', stage: { glow: [], stretch: 0.6 } }, reply: 'মনও এখন বদলাচ্ছে। কদিনে হালকা না হলে বিশ্বাসের একজনকে বলো।', evidence: ['raisingchildren-puberty', 'nhs-low-mood'] },
+          { text: 'একটুতেই রাগ বা কান্না', cue: { view: 'mirrors', stage: { glow: [], stretch: 0.6 } }, reply: 'মনও এখন বদলাচ্ছে। কদিনে হালকা না হলে বিশ্বাসের একজনকে বলো।', evidence: ['raisingchildren-puberty', 'nhs-low-mood', 'rcn-teen-moods'] },
         ],
       },
     },
@@ -135,7 +135,7 @@ export default {
       state: start('bichana', 'wide', { ...talk, stretch: 0.45, poses: { hero: 'sit', near: 'toRight' } }, { physiology: calm }),
       segments: [
         { text: 'এই বয়সে রোজ আট থেকে দশ ঘণ্টা ঘুম লাগে।', ev: ['cdc-sleep'] },
-        { text: 'মাসিকের কদিন আগে মন খারাপ বা রাগ হয়? দুই মাস তারিখ লিখে দেখো।', ev: ['nhs-pms', 'nhsinform-pms'], cue: { view: 'diary', ease: 5, stage: { glow: ['diary'] } } },
+        { text: 'মাসিকের কদিন আগে মন খারাপ বা রাগ হয়? দুই মাস তারিখ লিখে দেখো।', ev: ['nhs-pms', 'nhsinform-pms', 'nhs-pmdd'], cue: { view: 'diary', ease: 5, stage: { glow: ['diary'] } } },
         { text: 'মাসিক শুরু হলে অনেকের মন আবার হালকা হয়।', ev: ['nhsinform-pms'], cue: { view: 'things', ease: 6, stage: { glow: [] } } },
       ],
       interaction: {

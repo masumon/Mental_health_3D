@@ -156,7 +156,7 @@ export default {
         { text: 'বিপদ কমলেও ভয়টা শরীরে কিছুদিন থেকে যেতে পারে। ঘুম ভাঙে, বুক ধড়ফড় করে।', ev: ['apa-stress', 'nimh-ptsd'] },
         { text: 'দুই সপ্তাহের বেশি মন ভার, বা পড়া, খাওয়া, ঘুম থেমে গেলে দেখান। আগে এলেও ক্ষতি নেই।', ev: ['nhs-low-mood', 'nhs-depression-symptoms'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কী হয়েছিল, সবটা বলতে হবে না। যতটুকু পারো।', ev: [], ...doctor, cue: { view: 'talk', stage: { poses: { hero: 'toLeft', near: 'offerRight' } } } },
-        { text: 'চেপে রাখলে ভয়, ঘুমহীনতা, মন খারাপ জমতে থাকে। তাই দেরি নয়।', ev: ['rahman-2023', 'nhs-low-mood'], cue: { view: 'pair' } },
+        { text: 'এমন হলে ভয়, ঘুমহীনতা, মন খারাপ আসতে পারে। তাই দেরি নয়, কাউকে বলুন।', ev: ['rahman-2023', 'nhs-low-mood'], cue: { view: 'pair' } },
         { text: 'কেউ এখনই ক্ষতি করতে এলে, বা বুকে তীব্র চাপ হলে, দেরি নয়। দরকারে ৯৯৯।', ev: ['nhs-chest-pain', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
         { text: 'কথা বলার মানুষ না পেলে কান পেতে রই, বেলা ৩টা থেকে রাত ৩টা। ০৯৬১২-১১৯৯১১।', ev: ['kaan-pete-roi'], cue: { view: 'pair', stage: { glow: [] } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'talk', overlay: 'alone' } },
@@ -178,7 +178,7 @@ export default {
   casting: { chamber: { hero: 'moyna', near: 'shiuli' } },
   keyTerms: [
     { term: 'অনলাইন ব্ল্যাকমেইল', en: 'Online blackmail (sextortion)', meaning: 'ছবি বা গোপন কথা ছড়ানোর ভয় দেখিয়ে টাকা বা অন্য কিছু চাওয়া। দোষ যে ভয় দেখায় তার।', evidence: ['nca-sextortion', 'ceop-blackmail'] },
-    { term: 'টেক ইট ডাউন', en: 'Take It Down', meaning: 'আঠারোর আগে তোলা ছবি কিছু অ্যাপে আটকানোর বিনা খরচের সেবা। ছবিটা নিজের ফোনেই থাকে।', evidence: ['takeitdown-faq'] },
+    { term: 'টেক ইট ডাউন', en: 'Take It Down', meaning: 'আঠারোর আগে তোলা ছবি কিছু অ্যাপে আটকানোর বিনা খরচের সেবা। ছবিটা নিজের ফোনেই থাকে।', evidence: ['takeitdown-faq', 'unicef-sextortion'] },
     { term: 'স্টপ এনসিআইআই', en: 'StopNCII', meaning: 'আঠারো বা তার পরে তোলা ছবির জন্য একই রকম সেবা। শুধু অংশ নেওয়া অ্যাপে কাজ করে।', evidence: ['stopncii-faq'] },
     { term: 'অ্যাড্রিনালিন', en: 'Adrenaline', meaning: 'বিপদ মনে হলে কিডনির ওপরের গ্রন্থি থেকে বের হওয়া হরমোন। বুক জোরে চলে, শরীর তৈরি হয়।', evidence: ['openstax-adrenal'] },
   ],

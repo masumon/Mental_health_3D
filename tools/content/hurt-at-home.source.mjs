@@ -145,7 +145,7 @@ export default {
       segments: [
         { text: 'পাল্টা অপমান নয়, হাত তোলা তো নয়ই। কষ্ট কাউকে আঘাত করার ছাড় দেয় না।', ev: ['mensadviceline'], cue: { view: 'chest' } },
         { text: 'একজন বিশ্বস্ত মানুষ যেন জানে।', ev: ['mensadviceline', 'who-lives-2014'], cue: { view: 'frame', stage: { glow: ['frame'], stretch: 0.35 } } },
-        { text: 'নিরাপদ মনে হলে লিখে রাখুন কবে কী হয়েছে। লেখাটা ঘরে রাখবেন না।', ev: ['mensadviceline', 'ndah-plan'], cue: { view: 'wallet', stage: { glow: ['wallet'] } } },
+        { text: 'নিরাপদ মনে হলে লিখে রাখুন কবে কী হয়েছে। এমন জায়গায় রাখুন, যেখানে সে পাবে না।', ev: ['mensadviceline', 'ndah-plan'], cue: { view: 'wallet', stage: { glow: ['wallet'] } } },
         { text: 'দরকারি কাগজ আর অল্প টাকা বিশ্বস্ত কারও কাছে। ফোনে চার্জ রাখুন।', ev: ['mensadviceline', 'ndah-plan', 'mayo-men-abuse'], cue: { view: 'phone', stage: { glow: ['phone'], stretch: 0.2 } } },
         { text: 'থাকবেন না যাবেন, আর কবে, সেটা ঠিক করবেন ফারুক নিজে।', ev: ['who-lives-2014', 'nhs-abuse'], cue: { view: 'door', stage: { glow: [] } } },
         { text: 'এই পাতা লুকাতে উপরের ক্যালেন্ডার চিহ্নে চাপ দিন। শুধু ক্যালেন্ডার থাকবে।', ev: [], cue: { view: 'wide', physiology: calm, ease: 8, stage: { stretch: 0.1, mood: 0, poses: { hero: 'sit' } } } },

@@ -2,7 +2,7 @@
 
 Records 344 to 686 of [`evidence.json`](../../src/content/evidence.json) in file order, then our own [additions](additions.md). First half: `source-check-1.md`. Every page was opened on 2026-12-24 and read against the lines that cite it. **Nothing here is clinically reviewed; that comes before release.**
 
-> **সংক্ষেপে:** ৩৪৩টা উৎসের ২৪৫টা পুরো মেলে, ৯৬টা আংশিক, ২টা দেখা যায়নি। কোনো উৎস গল্পের উল্টো কথা বলে না। যা মানুষের ক্ষতি করতে পারত, তা ঠিক করা হয়েছে। ছোট ৮৭টা লাইন নিচে "To fix"-এ আছে: যাঁর হাতে গল্প, তিনি পালিশ করার সময় ঠিক করে নিন।
+> **সংক্ষেপে:** ৩৪৩টা উৎসের ২৪৫টা পুরো মেলে, ৯৬টা আংশিক, ২টা দেখা যায়নি। কোনো উৎস গল্পের উল্টো কথা বলে না। যা মানুষের ক্ষতি করতে পারত, তা ঠিক করা হয়েছে। ছোট ৭০টা সংশোধন এক command-এ বসে: যাঁর হাতে গল্প, তিনি পালিশ করার সময় চালিয়ে নিন (নিচে "To fix")।
 
 | Matches | Partly | Does not | Not checked |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Records 344 to 686 of [`evidence.json`](../../src/content/evidence.json) in file
 | `gilovich-2000` (508) | PubMed asked for a robot check, and it has no summary there. Left alone |
 | `savitsky-2003` (509) | The publisher's page refused the reader. No copy was used |
 
-Also not read: DNC's list of private treatment centres (a separate file), and the seven records added after 686 on the same day, which their own agent opened.
+Also not read: DNC's list of private treatment centres (a separate file). Records after 686 were added on 2026-12-24 and opened by whoever added them.
 
 ## Our own additions
 
@@ -55,7 +55,7 @@ Also not read: DNC's list of private treatment centres (a separate file), and th
 | Line | Result |
 |---|---|
 | A1 bodily causes, "ask a doctor sooner" | matches Cleveland Clinic |
-| A2 lump in the throat | matches the East Kent leaflet. "Trouble swallowing goes to a doctor" is **not** on it: use `hey-globus` or another page for that half |
+| A2 lump in the throat | matches the East Kent leaflet. "Trouble swallowing goes to a doctor" is **not** on it: another page is needed for that half |
 | A2 the words of young men in a Dhaka slum | matches (60 interviews, Bhashantek, men of 18 to 29) |
 | A4 change of life, 7 to 9 years | matches NHS, reviewed 19 May 2026 |
 | A6 low mood is not simply low serotonin | matches the 2022 review. It says nothing against antidepressants working; never let the line sound like "medicine is useless". The replies to it were not read |
@@ -65,239 +65,247 @@ The lines marked LEAD are ideas, not claims. Those that became stories or body c
 
 ## To fix
 
-87 small lines. We judged none of them dangerous. **Whoever holds the story: do these while you polish it, then strike the row.** "Add source" with an address means: open it, then add it to `evidence.json`.
+70 corrections, each a few words or a better source, wait in the same list as the first half's, `tools/review/source-fixes.json`. We judged none of them dangerous. **Whoever holds a story puts them in with one command:**
 
-### adhd
+```sh
+node tools/review/source-fixes.mjs                 # what is still open
+node tools/review/source-fixes.mjs autism phobia   # these stories; also inside.json
+npm run content && npm run sheets && npm run register && node tools/content/problems.mjs
+```
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| check item, also near.json adhd | জিনিস হারাই, কথা ভুলে যাই | Page has forgetting everyday tasks, not losing things. NIMH lists losing things. | add source nimh-adhd | `nhs-adhd-young` |
-| ad-doctor-8 | দেরি হলে বকা আর হারের ভার জমে। তখন মন খারাপ বা দুশ্চিন্তাও চেপে বসতে পারে। | Page only says anxiety or depression may be more likely with ADHD; it does not say delay or scolding causes it. | ADHD থাকলে মন খারাপ বা দুশ্চিন্তাও বেশি হতে পারে। তাই সেটাও দেখানো দরকার। | `nhs-adhd-young` |
-| ad-strength-3 | যা ভালো লাগে, তাতে তার মন ঘণ্টার পর ঘণ্টা থাকতে পারে। | Page says some can hyper-focus on what interests them; no duration. | যা ভালো লাগে, তাতে তার মন গভীরে ডুবে যেতে পারে। | `rcpsych-adhd` |
-| glossary Hyperfocus | ভালো লাগা কাজে এত ডুবে যাওয়া যে সময় বা ডাক টের পাওয়া যায় না। | Not noticing time or calls is not on the page. | ভালো লাগা কাজে মন খুব গভীরে ডুবে যাওয়া। তখন কাজ অনেক এগোতে পারে। | `rcpsych-adhd` |
-| ad-doctor-7 | মেডিকেল কলেজের মানসিক রোগ বিভাগ বা শিশু বিকাশ কেন্দ্র। ঢাকায় জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট। | Page does not name hospitals or say where to go; ds-bikash and nimh-contact must carry this. | drop source adhd-dhaka from this line | `adhd-dhaka` |
-| ad-blame-3 | অলস। ফাঁকিবাজ। শুনতে শুনতে সে নিজেও তা-ই ভাবে। | "Lazy" is not on this page. RCPsych speaks of being labelled lazy and of low self-esteem. | replace source with rcpsych-adhd | `understood-adhd` |
-| choice | "জুঁই পারে, তুমি পারো না কেন?" | No comparison by others on this page. | drop source understood-adhd; add a source on comparison and shame if who-corporal lacks it | `understood-adhd` |
-| ad-body-3 | চুপ করে বসে থাকতেই তার সব শক্তি খরচ হয়ে যায়। | Neither cited page says sitting still uses all energy. CDC: paying attention takes extra effort and can be very tiring. | মন ধরে রাখতে তার বাড়তি শক্তি লাগে। তাই সে ক্লান্ত হয়ে পড়ে। | `understood-adhd` |
-| ad-body-3 | চুপ করে বসে থাকতেই তার সব শক্তি খরচ হয়ে যায়। | Page: paying attention takes extra effort and can be very tiring. | মন ধরে রাখতে তার বাড়তি শক্তি লাগে। তাই সে ক্লান্ত হয়ে পড়ে। | `cdc-adhd-class` |
+The whole set, both halves, was put into a copy on 2026-12-24: typecheck and all 1132 tests green. Eighteen new sources were opened for it the same day and stand at the end of `evidence.json`. "+" is a source added; where no new wording is given the words stay. Already in: `breakup`, `food-and-body`, `grief`, `hurt-at-home`, `online-threat`, `two-mirrors`, `voices`.
 
-### after-divorce
+**inside.json**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| tl-help-2 | দুই সপ্তাহ ধরে রোজ মন খারাপ, বা রোজকার কাজ আটকে গেলে দেখান। যত আগে, তত ভালো। | Daily tasks affected and "seek help early" are here; "two weeks" is not on the page, and this is the only source | add source: WHO, Depressive disorder fact sheet (https://www.who.int/news-room/fact-sheets/detail/depression): nearly every day for at least two weeks | `healthdirect-divorce` |
-| tl-help-1 | বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক দিন থাকে। | Page says how hard these 10-15% struggle, not how long | বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক বেশি হয়। | `sbarra-2015` |
+| Now | New |
+|---|---|
+| মাথা চেপে ধরা, ভারী, চোখের পেছনে টান। | মাথা ব্যথা, ভারী ভাব, কাঁধ আর পেশিতে টান। |
+| পানি খান। কখন হয়, কী খেলেন, লিখে রাখুন। | +`nhs-ibs-diet` |
+| গা গরম, ঝাপসা, কান বন্ধ, তারপর অন্ধকার। | গা গরম, ঝাপসা, কান ভোঁ ভোঁ, তারপর অন্ধকার। +`sheffield-faints` |
+| কম ঘুম, নতুন চাপ, পুরোনো জায়গা। | +`straus-2017` |
+| ভয় মুছে যায়নি। নতুন শেখাও আছে, একটু চাপা। | +`anderson-fear-2026` |
 
-### attraction
+**adhd**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| tn-steps-2 | বারবার না দেখে, দেখার একটা সময় ঠিক করুন। | Setting a time is not in the readable part. Headspace advises muting or unfollowing when posts hurt. | বারবার না দেখে, কিছুদিন মিউট করে রাখুন। (source headspace-breakup) | `harvard-dopamine` |
+| Now | New |
+|---|---|
+| জিনিস হারাই, কথা ভুলে যাই | +`nimh-adhd` |
+| যা ভালো লাগে, তাতে তার মন ঘণ্টার পর ঘণ্টা থাকতে পারে। | যা ভালো লাগে, তাতে তার মন গভীরে ডুবে যেতে পারে। |
+| ভালো লাগা কাজে এত ডুবে যাওয়া যে সময় বা ডাক টের পাওয়া যায় না। | ভালো লাগা কাজে মন খুব গভীরে ডুবে যাওয়া। তখন কাজ অনেক এগোতে পারে। |
+| অলস। ফাঁকিবাজ। শুনতে শুনতে সে নিজেও তা-ই ভাবে। | +`rcpsych-adhd` |
+| চুপ করে বসে থাকতেই তার সব শক্তি খরচ হয়ে যায়। | মন ধরে রাখতে তার বাড়তি শক্তি লাগে। তাই সে ক্লান্ত হয়ে পড়ে। |
+| দেরি হলে বকা আর হারের ভার জমে। তখন মন খারাপ বা দুশ্চিন্তাও চেপে বসতে পারে। | এর সঙ্গে মন খারাপ বা দুশ্চিন্তাও থাকতে পারে। তাই সেটাও দেখানো দরকার। |
 
-### autism
+**after-divorce**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| au-brain-4 | টিকা থেকে হয় না। মায়ের ভুল থেকেও নয়। | Vaccine half is here; 'not the mother's fault' is on neither cited page (346, 347). True, but unsourced. Same for q2 'মায়ের কাজ' and the glossary 'কারও দোষও নয়'. | keep line; add source https://www.autistica.org.uk/what-is-autism/autism-myths-and-causes (says parenting is not to blame) | `nhs-autism` |
-| q2 | টিকা বা মায়ের কাজ থেকে অটিজম হয় না। ঠিক কারণ এখনো পুরো জানা যায়নি। | WHO says nothing on parenting; it does list some pregnancy factors as linked (older parents, maternal diabetes, valproate), so 'মায়ের কাজ' is broader than any cited page | টিকা থেকে অটিজম হয় না, মায়ের লালনপালনের দোষেও নয়। ঠিক কারণ এখনো পুরো জানা যায়নি। (add source https://www.autistica.org.uk/what-is-autism/autism-myths-and-causes (says parenting is not to blame)) | `who-autism` |
-| au-calm-1 | এই সময় বোঝানো, বকা বা প্রশ্ন কাজে আসে না। | This page tells you to ask if they are OK and wait for the reply; 'avoid questions' is on the Leicestershire page (359), which this line does not cite | add source leics-meltdown | `nas-meltdown` |
-| au-body-4 | কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান। | Only 'less aware of sound' is on this page; less aware of pain or heat is not | add source https://raisingchildren.net.au/autism/behaviour/understanding-behaviour/sensory-sensitivities-asd (less aware of pain, warm clothes in summer) | `nas-sensory` |
-| au-brain-2 | দরকারি খবরটা বেছে নেওয়ার কাজ সবার মস্তিষ্ক একভাবে করে না। | Filtering out what matters is not described; page speaks of taking in too much and being unable to process more. NHS (346) says only that attention can differ | সব খবর একসঙ্গে এলে সবার মস্তিষ্ক একভাবে সামলায় না। | `nas-sensory` |
-| au-school-5 | মেয়েদের আর বড়দের অটিজম অনেক সময় চোখে পড়ে না। তাঁরা লুকিয়ে ক্লান্ত হয়ে যান। | Abstract does not mention missed autism, women, masking or tiredness (full text not read) | drop source here; add source https://www.nhs.uk/conditions/autism/signs-in-adults (masking, harder to see in women, exhausting) | `meltdown-2023` |
-| au-doctor-1 | নাম ধরে ডাকলে ফেরে না, আঙুল দিয়ে দেখায় না, কথা আসতে দেরি: দেখিয়ে নিন। | Name and late speech are here; pointing is not, only 'fewer gestures' | add source https://www.cdc.gov/autism/signs-symptoms/index.html (no response to name by 9 months, no pointing by 18 months) | `nhs-autism-signs` |
-| au-onset-4 | মা ডাকলে সে সব সময় ফেরে না। তবে শোনে। | Not responding when called is not on this page | add source nhs-autism-signs | `leics-differences` |
-| au-school-5 | মেয়েদের আর বড়দের অটিজম অনেক সময় চোখে পড়ে না। তাঁরা লুকিয়ে ক্লান্ত হয়ে যান। | Only women and girls being less recognised is here; adults, hiding and tiredness are not | add source https://www.nhs.uk/conditions/autism/signs-in-adults | `leics-differences` |
-| মানুষের ইশারা বা ঠাট্টা ধরতে পারি না | মানুষের ইশারা বা ঠাট্টা ধরতে পারি না | Gesture is here; jokes are not | add source nhs-autism-signs (not understanding sarcasm, taking things literally) | `leics-differences` |
+| Now | New |
+|---|---|
+| বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক দিন থাকে। | বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক বেশি হয়। |
+| দুই সপ্তাহ ধরে রোজ মন খারাপ, বা রোজকার কাজ আটকে গেলে দেখান। যত আগে, তত ভালো। | +`who-depression` |
 
-### body cards (`inside.json`)
+**attraction**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| withdrawal (name) | মদ বা নেশা হঠাৎ ছাড়া | Page is about alcohol only | add a source for other drugs, or name: মদ হঠাৎ ছাড়া | `nhs-alcohol-disorder` |
-| bowel (now) | পানি খান। কখন হয়, কী খেলেন, লিখে রাখুন। | Not on the symptoms page; it is on NHS's own IBS diet page | add source https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/ | `nhs-ibs` |
-| bowel (shows) | বাইরে যাওয়ার আগে টয়লেট খোঁজেন, দাওয়াত এড়ান। | Behaviour not described on the page | drop source, or add one on living with IBS | `nhs-ibs` |
-| blush (shows) | মুখ ঢাকেন, চোখ নামান, সরে যান। | Behaviour not on this page; same for 'চোখ নামান, কথা ছোট করেন, সরে যান।' in judged | drop source here; add one on social anxiety behaviour | `nhs-blushing` |
-|  | গা গরম, ঝাপসা, কান বন্ধ, তারপর অন্ধকার। | signs before a faint are not on this page (hot, fading vision, ringing ears are on the Sheffield Children's NHS page) | add source https://library.sheffieldchildrens.nhs.uk/faints/ | `leicspart-needles` |
-|  | মাথা চেপে ধরা, ভারী, চোখের পেছনে টান। | only "headaches"; tightness and pull behind the eyes not listed | মাথা ব্যথা, ভারী ভাব, কাঁধ আর পেশিতে টান। | `mind-anxiety-symptoms` |
-|  | কম ঘুম, নতুন চাপ, পুরোনো জায়গা। | stress and context are here, sleep is not | add source https://pmc.ncbi.nlm.nih.gov/articles/PMC5526630/ (71 adults: 36 hours without sleep before the new learning weakened its recall) | `anderson-floresco-2022` |
-|  | ভয় মুছে যায়নি। নতুন শেখাও আছে, একটু চাপা। | this model stresses inhibition and does not plainly say old fear stays beside new learning | add source https://pmc.ncbi.nlm.nih.gov/articles/PMC13397500/ (2026 review: old fear memory competes with a new one) | `anderson-floresco-2022` |
-| talk therapy (time) | সাধারণত ৮ থেকে ১৬ বার। শুরুর দিকে কষ্ট বাড়তেও পারে। | The number is on the page; feeling worse at first is not | look on the page of `mind-in-therapy`, or drop the second half | `nhs-depression-treatment` |
+| Now | New |
+|---|---|
+| বারবার না দেখে, দেখার একটা সময় ঠিক করুন। | বারবার না দেখে, কিছুদিন মিউট করে রাখুন। +`headspace-breakup` |
 
-### breakup
+**autism**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| br-belief-2 | কষ্ট ছেলে মেয়ে দেখে আসে না। কান্না চেপে রাখতে হবে, এমনও নয়। | Not holding feelings back is here; that it hits men and women alike is not, crying is not named | add a source on men and heartbreak or grief for the first half (see cruse-men in the register) | `ccf-breakup` |
+| Now | New |
+|---|---|
+| এই সময় বোঝানো, বকা বা প্রশ্ন কাজে আসে না। | +`leics-meltdown` |
+| দরকারি খবরটা বেছে নেওয়ার কাজ সবার মস্তিষ্ক একভাবে করে না। | সব খবর একসঙ্গে এলে সবার মস্তিষ্ক একভাবে সামলায় না। |
+| মা ডাকলে সে সব সময় ফেরে না। তবে শোনে। | +`nhs-autism-signs` |
+| মানুষের ইশারা বা ঠাট্টা ধরতে পারি না | +`nhs-autism-signs` |
+| টিকা থেকে হয় না। মায়ের ভুল থেকেও নয়। | +`autistica-causes` |
+| টিকা বা মায়ের কাজ থেকে অটিজম হয় না। ঠিক কারণ এখনো পুরো জানা যায়নি। | টিকা থেকে অটিজম হয় না, মায়ের লালনপালনের দোষেও নয়। ঠিক কারণ এখনো পুরো জানা যায়নি। +`autistica-causes` |
+| কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান। | কারও উল্টো হয়। ব্যথা, গরম বা ঠান্ডা কম টের পান। +`rcn-autism-senses` |
+| মেয়েদের আর বড়দের অটিজম অনেক সময় চোখে পড়ে না। তাঁরা লুকিয়ে ক্লান্ত হয়ে যান। | +`nhs-autism-adults` |
+| নাম ধরে ডাকলে ফেরে না, আঙুল দিয়ে দেখায় না, কথা আসতে দেরি: দেখিয়ে নিন। | +`cdc-autism-signs` |
 
-### food-and-body
+**breakup**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| fb-body-5 | অন্য অসুখেও এমন হয়। তাই আগে ডাক্তার। | Page never says other illnesses give the same signs; it only says a GP checks overall health and weight. Advice itself is safe. | শরীরটাও দেখে নেওয়া দরকার। তাই আগে ডাক্তার। | `nhs-eating` |
-| fb-outside-3 | এ দেশে অনেকে ভাবেন, এমন কষ্ট শুধু বিদেশে হয়। | Page says many refuse to acknowledge these disorders exist and that people in Bangladesh get them too; not that they think it happens only abroad. | এ দেশে অনেকে মানতেই চান না, এমন কষ্টও হয়। | `ds-eating` |
+| Now | New |
+|---|---|
+| কষ্ট ছেলে মেয়ে দেখে আসে না। কান্না চেপে রাখতে হবে, এমনও নয়। | +`cruse-men` |
 
-### grief
+**food-and-body**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| gr-belief-6 | দোয়া ও প্রার্থনা মনকে ভর দেয়। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন। | talking to a faith leader is here; that prayer supports the mind is not | দোয়া ও প্রার্থনায় অনেকে ভরসা পান। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন। | `cruse-sensing-bn` |
-| gr-people-4 | কী রাখবেন, কী সরাবেন, কবে, সেটা তিনিই ঠিক করবেন। | not on this page; Cruse says exactly this ("it's your choice and only you can know when it's the right time") | add source https://www.cruse.org.uk/sorting-through-belongings-after-a-death/ | `mariecurie-support` |
-| gr-people-5 | শোকের সময় জমি বা টাকার কাগজে তাড়াহুড়ো নয়। বিধবার প্রাপ্য তাঁরই। | her right to property is here (as a recommendation); "do not rush land or money papers" is our own advice, not in the abstract | শোকের সময় না বুঝে জমি বা টাকার কাগজে সই নয়। বিধবার প্রাপ্য তাঁরই। (note in register: first sentence is our own advice) | `widows-bd-2026` |
+| Now | New |
+|---|---|
+| অন্য অসুখেও এমন হয়। তাই আগে ডাক্তার। | শরীরটাও দেখে নেওয়া দরকার। তাই আগে ডাক্তার। |
+| এ দেশে অনেকে ভাবেন, এমন কষ্ট শুধু বিদেশে হয়। | এ দেশে অনেকে মানতেই চান না, এমন কষ্টও হয়। |
 
-### hurt-at-home
+**grief**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| hm-steps-3 | নিরাপদ মনে হলে লিখে রাখুন কবে কী হয়েছে। লেখাটা ঘরে রাখবেন না। | the record part is here; "do not keep it at home" is our own addition (cautious, not harmful) | নিরাপদ মনে হলে লিখে রাখুন কবে কী হয়েছে। লেখাটা নিরাপদ জায়গায় রাখুন। | `mensadviceline` |
+| Now | New |
+|---|---|
+| দোয়া ও প্রার্থনা মনকে ভর দেয়। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন। | দোয়া ও প্রার্থনায় অনেকে ভরসা পান। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন। |
+| কী রাখবেন, কী সরাবেন, কবে, সেটা তিনিই ঠিক করবেন। | +`cruse-belongings` |
+| শোকের সময় জমি বা টাকার কাগজে তাড়াহুড়ো নয়। বিধবার প্রাপ্য তাঁরই। | শোকের সময় না বুঝে জমি বা টাকার কাগজে সই নয়। বিধবার প্রাপ্য তাঁরই। |
 
-### long-illness
+**hurt-at-home**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| symptom item | দুই সপ্তাহ ধরে কিছুই ভালো লাগে না | The page gives no two-week limit. NIMH's Depression page does: most of the day, nearly every day, at least 2 weeks. | add source NIMH Depression https://www.nimh.nih.gov/health/publications/depression | `nice-cg91-public` |
-| glossary Diabetes burnout, and register | বিষণ্নতা আর এটা এক জিনিস নয়। | The page says this of diabetes distress, not burnout, and adds that it can turn into depression if it does not go away. | বিষণ্নতার সঙ্গে এক নয়, তবে অনেক দিন চললে বিষণ্নতাও আসতে পারে। ডাক্তারকে জানান। | `duk-burnout` |
-| lg-steps-4, and register | প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্রে থেরাপি, কাউন্সেলিং, ক্রাচ দেওয়ার কথা। | Therapy and counselling are at the centres. Crutches are listed separately under the foundation; a 2018 news report shows one centre (Gaibandha) giving crutches. | প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্রে থেরাপি, কাউন্সেলিং দেওয়ার কথা। ক্রাচের খোঁজও সেখানে নিন। | `crpd-bgd-2020` |
+| Now | New |
+|---|---|
+| নিরাপদ মনে হলে লিখে রাখুন কবে কী হয়েছে। লেখাটা ঘরে রাখবেন না। | নিরাপদ মনে হলে লিখে রাখুন কবে কী হয়েছে। এমন জায়গায় রাখুন, যেখানে সে পাবে না। |
 
-### marriage-health
+**long-illness**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| mh-brain-2 | "আজ পারতেই হবে।" এই চাপটাকে মাথা বিপদের মতো ধরে। | worry about being able is here; that the brain takes the pressure as danger is not | "আজ পারতেই হবে।" এই চাপে দুশ্চিন্তা বাড়ে, শরীর সাড়া দিতে চায় না। | `ouh-anxiety-sex` |
-| mh-sign-3 | আগে ভয় দেখানো হয়। তারপর বোতল। | both cited pages say sellers profit from men's fear, not that they first scare them | ভয়টা আগে থেকেই থাকে। সেটাকেই পুঁজি করে বোতল। | `tbs-street-cure-2022` |
+| Now | New |
+|---|---|
+| বিষণ্নতা আর এটা এক জিনিস নয়। | বিষণ্নতার সঙ্গে এক নয়, তবে অনেক দিন চললে বিষণ্নতাও আসতে পারে। ডাক্তারকে জানান। |
+| প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্রে থেরাপি, কাউন্সেলিং, ক্রাচ দেওয়ার কথা। | প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্রে থেরাপি, কাউন্সেলিং দেওয়ার কথা। ক্রাচের খোঁজও সেখানে নিন। |
+| দুই সপ্তাহ ধরে কিছুই ভালো লাগে না | +`who-depression` |
 
-### memory
+**marriage-health**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| me-belief-4b | ভরসার পড়শি আর দোকানিকে জানিয়ে রাখুন। একা পথে দেখলে তাঁরা যেন ফোন করেন। | Leaves out the page's condition: get the person's consent first if they can give it (our register lists it too). | আগে তাঁর মত নিন। তারপর ভরসার পড়শি আর দোকানিকে বলুন, একা দেখলে যেন ফোন করেন। | `alz-walking` |
+| Now | New |
+|---|---|
+| আজ পারতেই হবে।" এই চাপটাকে মাথা বিপদের মতো ধরে। | আজ পারতেই হবে।" এই চাপে দুশ্চিন্তা বাড়ে, শরীর সাড়া দিতে চায় না। |
+| আগে ভয় দেখানো হয়। তারপর বোতল। | ভয়টা আগে থেকেই থাকে। সেটাকেই পুঁজি করে বোতল। |
 
-### men
+**memory**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| mn-belief-4c | আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন। | The APA page has no advice to parents. Child Mind Institute's page does: let boys cry, no shame, be open about feelings. | add source Child Mind https://childmind.org/article/how-to-build-boys-self-confidence/ | `apa-boys-2019` |
+| Now | New |
+|---|---|
+| ভরসার পড়শি আর দোকানিকে জানিয়ে রাখুন। একা পথে দেখলে তাঁরা যেন ফোন করেন। | আগে তাঁর মত নিন। তারপর ভরসার পড়শি আর দোকানিকে বলুন, একা দেখলে যেন ফোন করেন। |
 
-### nightmares
+**men**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| dr-help-1b | ফেলে রাখলে দিনে ঝিমুনি আসে, পড়া আর মেজাজ নষ্ট হয়, শুতেও ভয় লাগে। | Stated as certain for any nightmare; page says may, and only for the disorder of frequent nightmares. | ঘন ঘন হলে দিনে ঝিমুনি আসতে পারে, পড়া আর মেজাজে টান পড়তে পারে, শুতেও ভয় লাগতে পারে। | `mayo-nightmare` |
+| Now | New |
+|---|---|
+| আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন। | +`childmind-boys` |
 
-### one-more
+**nightmares**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| om-why-3 | মন খারাপ, চাপ বা একা লাগা ভুলতে অনেকে গেমে ডুবে যায়। | page names stress, anxiety, sadness, boredom, anger; not loneliness; only source on this line | মন খারাপ, চাপ বা একঘেয়েমি ভুলতে অনেকে গেমে ডুবে যায়। | `raisingchildren-gaming` |
+| Now | New |
+|---|---|
+| ফেলে রাখলে দিনে ঝিমুনি আসে, পড়া আর মেজাজ নষ্ট হয়, শুতেও ভয় লাগে। | ঘন ঘন হলে দিনে ঝিমুনি আসতে পারে, পড়া আর মেজাজে টান পড়তে পারে, শুতেও ভয় লাগতে পারে। |
 
-### online-threat
+**one-more**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| choice "বার্তা মুছে ফেলেছি" | তবু সাহায্য চাওয়া যায়। নাম, সময়, যেটুকু মনে আছে, লিখে রাখুন। | Page has nothing on already deleted messages or writing down what you remember. Advice is harmless. | add a source for this advice | `nca-sextortion` |
-| glossary Take It Down, and register | আঠারোর আগে তোলা ছবি কিছু অ্যাপে আটকানোর বিনা খরচের সেবা। ছবিটা নিজের ফোনেই থাকে। | "Free" is not on the FAQ page; unicef-sextortion says it is free and anonymous. | add source unicef-sextortion | `takeitdown-faq` |
-| ot-help-4 | চেপে রাখলে ভয়, ঘুমহীনতা, মন খারাপ জমতে থাকে। তাই দেরি নয়। | Study did not measure keeping it secret, and cannot show cause. | এমন হলে ভয়, ঘুমহীনতা, মন খারাপ আসতে পারে। তাই দেরি নয়, কাউকে বলুন। | `rahman-2023` |
+| Now | New |
+|---|---|
+| মন খারাপ, চাপ বা একা লাগা ভুলতে অনেকে গেমে ডুবে যায়। | মন খারাপ, চাপ বা একঘেয়েমি ভুলতে অনেকে গেমে ডুবে যায়। |
 
-### phobia
+**online-threat**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| glossary Phobia | একটা জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবনে বাধা দেয়। | "Bigger than the real danger" is not on this page; NHS 111 Wales says exaggerated or unrealistic sense of danger. | add source nhs111w-phobias | `nhs-phobias` |
-| ph-mock-5 | ভয়টা বিপদের চেয়ে অনেক বড়। তবু কষ্টটা সত্যি। | Same gap. | add source nhs111w-phobias, drop nhs-phobias | `nhs-phobias` |
-| ph-needle-6 | ভয়ে টিকা বা চিকিৎসা বাদ দেবেন না। | Page says nothing on needles, vaccines or skipping care. Advice is safe. | drop source nhs-phobias, add a source on needle fear and vaccines | `nhs-phobias` |
-| ph-ladder-3 | একটা ধাপে থাকে, যতক্ষণ ভয়টা না নামে। তারপর পরেরটা। | Page and dailystar-lift-2025 only say time is increased gradually; neither says stay until fear drops. | একটা ধাপে একটু একটু করে সময় বাড়ায়। সহজ লাগলে তারপর পরেরটা। | `nhs111w-phobias` |
-| glossary Graded exposure | ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। এক ধাপে ভয় নামলে তারপর পরের ধাপ। | Same: the second sentence is not on the page. | ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। সময় বাড়ে একটু একটু করে। | `nhs111w-phobias` |
-| ph-avoid-2, q1 | মস্তিষ্ক তখন একটা ভুল শেখে: পালিয়েই বেঁচেছি। | Page says avoidance makes things worse, but not that the brain learns this. Mechanism needs its own source. | add a source on avoidance learning | `nhs111w-phobias` |
-| ph-ladder-3 | একটা ধাপে থাকে, যতক্ষণ ভয়টা না নামে। তারপর পরেরটা। | Article: stay a short time, then lengthen it gradually; nothing on waiting for fear to fall. | একটা ধাপে একটু একটু করে সময় বাড়ায়। সহজ লাগলে তারপর পরেরটা। | `dailystar-lift-2025` |
+| Now | New |
+|---|---|
+| আঠারোর আগে তোলা ছবি কিছু অ্যাপে আটকানোর বিনা খরচের সেবা। ছবিটা নিজের ফোনেই থাকে। | +`unicef-sextortion` |
+| চেপে রাখলে ভয়, ঘুমহীনতা, মন খারাপ জমতে থাকে। তাই দেরি নয়। | এমন হলে ভয়, ঘুমহীনতা, মন খারাপ আসতে পারে। তাই দেরি নয়, কাউকে বলুন। |
 
-### practice
+**phobia**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| pc-stop-1 | মাথা ঘুরলে, ব্যথা হলে, ভয় বাড়লে থামুন। | Pain/cramp is here; dizziness and rising fear are not (nor dizziness in nccih-meditation). Safe advice, only unsourced | keep the line; mark dizziness as our own advice or add a source | `va-pmr` |
-| pc-careful-2 | চোখ বুজে চুপ করে বসলে কারও কারও অস্থিরতা বাড়ে। তাঁরা চোখ খোলা রাখুন। | More anxiety in some people is supported; closed eyes as the trigger and keeping eyes open are not on the page | add source: VA Seated Meditation handout (https://www.va.gov/wholehealth/veteran-handouts/docs/SeatedMeditation_Final508_07-25-2019.pdf), eyes may stay open | `nccih-meditation` |
+| Now | New |
+|---|---|
+| একটা জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবনে বাধা দেয়। | +`nhs111w-phobias` |
+| একটা ধাপে থাকে, যতক্ষণ ভয়টা না নামে। তারপর পরেরটা। | একটা ধাপে একটু একটু করে সময় বাড়ায়। সহজ লাগলে তারপর পরেরটা। |
+| ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। এক ধাপে ভয় নামলে তারপর পরের ধাপ। | ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। সময় বাড়ে একটু একটু করে। |
+| ভয়টা বিপদের চেয়ে অনেক বড়। তবু কষ্টটা সত্যি। | +`nhs111w-phobias` |
 
-### quiet-child
+**practice**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| qc-why-6 | তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন। | page says it is hard to predict when this will happen in a particular child, not who | তিনজনে প্রায় দুজন পরে সাবলীল হয়। কার কবে হবে, আগে বলা কঠিন। | `nhs-stammering` |
-| qc-when-2b | বড়রাও তোতলান। আটকে গেলে কথাটা তাঁকেই শেষ করতে দিন। | adults 1 in 50 is here; "let them finish" is not on this page | add source nhs111w-stammering (589), which says to avoid finishing their sentences | `nhs-stammering` |
-| qc-why-6 | তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন। | page says it is hard to predict when this will happen in a particular child | তিনজনে প্রায় দুজন পরে সাবলীল হয়। কার কবে হবে, আগে বলা কঠিন। | `nhs111w-stammering` |
-| qc-wait-7 | দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক তাঁর উত্তর শোনেননি। | he said the teacher put him down by saying they had not understood anything he said; not that they did not listen | দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক বলতেন, কিছুই বোঝা যায়নি। | `ds-speech` |
-| qc-when-5 | স্পিচ থেরাপি দেশের সব জায়গায় নেই। কোথায় যাবেন, জানতে ১৬২৬৩। | therapy part is here; the 16263 number is not on this page and no other source is on this line | add the source used elsewhere in the register for 16263 | `ds-speech` |
+| Now | New |
+|---|---|
+| চোখ বুজে চুপ করে বসলে কারও কারও অস্থিরতা বাড়ে। তাঁরা চোখ খোলা রাখুন। | +`va-seated` |
 
-### recovery
+**quiet-child**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| rc-plan-1 | খারাপ দিনে কী করবেন, ভালো দিনে লিখে রাখি। | Leaflet has only a written list of signs; making a plan while well is not on it, and this is the only source | add source: Mind, Planning for a mental health crisis (https://www.mind.org.uk/information-support/guides-to-support-and-services/crisis-services/planning-for-a-crisis/) | `nhsborders-relapse` |
-| rc-child-1 | শিশু সব কথায় বলে না। খেলায়, ছবিতে বলে। | Page says nothing about children expressing feelings through play or drawing; only source on this line | add source: UNICEF, Why play matters in emergencies (https://www.unicef.org/parenting/emergencies/play-in-emergencies) | `nimh-children` |
-| rc-rights-4 | নিজের ইচ্ছায় ভর্তি হলে ছুটিও চাওয়া যায়। | True under section 14, but not once the stay has become an involuntary one | নিজের ইচ্ছায় ভর্তি হলে সাধারণত ছুটিও চাওয়া যায়। | `bd-mha-2018` |
+| Now | New |
+|---|---|
+| তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন। | তিনজনে প্রায় দুজন পরে সাবলীল হয়। কার কবে হবে, আগে বলা কঠিন। |
+| বড়রাও তোতলান। আটকে গেলে কথাটা তাঁকেই শেষ করতে দিন। | +`nhs111w-stammering` |
+| দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক তাঁর উত্তর শোনেননি। | দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক বলতেন, কিছুই বোঝা যায়নি। |
+| স্পিচ থেরাপি দেশের সব জায়গায় নেই। কোথায় যাবেন, জানতে ১৬২৬৩। | +`bd-16263` |
 
-### shame-cycle
+**recovery**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| sc-brain-8 | একটু থেমে ভাবলে সামনের মস্তিষ্ক সাহায্য করে। "এটা টান, হুকুম নয়।" | the only cited page does not mention the front of the brain | একটু থামলে টানটা নেমে যাওয়ার সময় পায়। "এটা টান, হুকুম নয়।" | `gho-urges` |
+| Now | New |
+|---|---|
+| খারাপ দিনে কী করবেন, ভালো দিনে লিখে রাখি। | +`mind-crisis-plan` |
+| শিশু সব কথায় বলে না। খেলায়, ছবিতে বলে। | +`unicef-play` |
+| নিজের ইচ্ছায় ভর্তি হলে ছুটিও চাওয়া যায়। | নিজের ইচ্ছায় ভর্তি হলে সাধারণত ছুটিও চাওয়া যায়। |
 
-### slow-learning
+**shame-cycle**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| lt-school-5 | মারলে শেখা হয় না। দেশে স্কুলে মারা আইনে নিষেধ। | Ban rests on a court judgment and ministry rules; the page says no law passed by Parliament confirms it | মারলে শেখা হয় না। দেশে স্কুলে মারা আদালতের রায়ে নিষেধ। | `endcp-bd` |
-| symptom label | চোখে কম তাকায়, একা একা খেলে | Page has "prefers to play alone", but nothing on poor eye contact as a sign | add source nhs-autism-signs (its page lists less eye contact) | `aap-language-delay` |
-| lt-belief-2 | কারও দেরি সত্যিই কেটে যায়। কার কাটবে, আগে বোঝা যায় না। | First half is on the page; that nobody can tell beforehand is not stated | কারও দেরি সত্যিই কেটে যায়। কার কাটবে, জানতে দেখিয়ে নেওয়া ভালো। | `aap-language-delay` |
-| lt-school-5c | আগে চোখ আর কান দেখান। তারপর শিক্ষকের সঙ্গে বসুন। | Order is reversed: page (and our own register) puts talking to the school first, then hearing and eyes. | আগে শিক্ষকের সঙ্গে বসুন। চোখ আর কানও দেখান। | `nhs-dyslexia` |
+| Now | New |
+|---|---|
+| একটু থেমে ভাবলে সামনের মস্তিষ্ক সাহায্য করে। "এটা টান, হুকুম নয়। | একটু থামলে টানটা নেমে যাওয়ার সময় পায়। "এটা টান, হুকুম নয়। |
 
-### storm-inside
+**slow-learning**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| ji-help-4 | বন্ধুত্ব, পড়া বা কাজ বারবার ভাঙলে, বা রাগে কেউ আঘাত পেলে, দেরি নয়। | Page mentions break-ups but not study, work or this threshold for seeking help; safe advice, only unsourced here | keep the line; add a source on when to seek help | `nhs-mood-swings-empty` |
+| Now | New |
+|---|---|
+| মারলে শেখা হয় না। দেশে স্কুলে মারা আইনে নিষেধ। | মারলে শেখা হয় না। দেশে স্কুলে মারা আদালতের রায়ে নিষেধ। |
+| চোখে কম তাকায়, একা একা খেলে | +`nhs-autism-signs` |
+| কারও দেরি সত্যিই কেটে যায়। কার কাটবে, আগে বোঝা যায় না। | কারও দেরি সত্যিই কেটে যায়। কার কাটবে, জানতে দেখিয়ে নেওয়া ভালো। |
+| আগে চোখ আর কান দেখান। তারপর শিক্ষকের সঙ্গে বসুন। | আগে শিক্ষকের সঙ্গে বসুন। চোখ আর কানও দেখান। |
 
-### tension
+**tension**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| te-belief-4b | জর্দা, গুল বা সিগারেটে একটু আরাম লাগে। নেশাটা নামলেই অস্থিরতা ফিরে আসে। | relief and withdrawal are only in 629, which is about cigarettes; for smokeless tobacco neither page says it | add source MedlinePlus nicotine and tobacco, https://medlineplus.gov/ency/article/000953.htm (covers smokeless tobacco; withdrawal: anxiety, tense, restless); wording can stay | `cdc-smokeless` |
+| Now | New |
+|---|---|
+| জর্দা, গুল বা সিগারেটে একটু আরাম লাগে। নেশাটা নামলেই অস্থিরতা ফিরে আসে। | +`medline-nicotine` |
 
-### therapies
+**therapies**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| th-onset-1 | ভাবনা, মন, শরীর, কাজ। একটা টানলে আরেকটা শক্ত হয়। | Page only says CBT changes how you think and act; the thought-feeling-body-action link is not on it, and this is the line's only source | add source: South London and Maudsley NHS, CBT page (https://slam.nhs.uk/cognitive-behavioural-therapy), which says all four are interconnected | `nhs-talking-types` |
-| th-cbt-5 | ভাবনাটা বদলালে মন, শরীর আর কাজও একটু বদলায়। | Same gap: body not on this page | add the same South London and Maudsley CBT source | `nhs-talking-types` |
-| th-close-2 | বেশির ভাগ মানুষ কোনো না কোনো পথে আগের চেয়ে ভালো থাকেন। | Page says treatment works but not that most people improve. The other source (nhs-ptsd-treatment) says it for PTSD only, so the general claim has no source | drop source here; add American Psychiatric Association, What is Psychotherapy? (https://www.psychiatry.org/patients-families/psychotherapy/: about 75% show some benefit), and write: কথার চিকিৎসায় বেশির ভাগ মানুষ কিছু না কিছু উপকার পান। | `who-mental-disorders` |
-| th-child-4 | শিশুর ওষুধ লাগলে ঠিক করেন শুধু বিশেষজ্ঞ। | Not readable on the linked page; the sub-page on antidepressants (2023 update) carries it for depression, another for anxiety | keep the line; change URL to https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/child-and-adolescent-mental-disorders/antidepressants-tca | `who-mhgap-child` |
+| Now | New |
+|---|---|
+| ভাবনা, মন, শরীর, কাজ। একটা টানলে আরেকটা শক্ত হয়। | +`slam-cbt` |
+| ভাবনাটা বদলালে মন, শরীর আর কাজও একটু বদলায়। | +`slam-cbt` |
+| বেশির ভাগ মানুষ কোনো না কোনো পথে আগের চেয়ে ভালো থাকেন। | কথার চিকিৎসায় বেশির ভাগ মানুষ কিছু না কিছু উপকার পান। +`apa-what-psychotherapy` |
+| শিশুর ওষুধ লাগলে ঠিক করেন শুধু বিশেষজ্ঞ। | +`who-child-antidepressants` |
 
-### two-homes
+**two-homes**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| tw-first-4 | পাকিস্তানের কয়েকজন স্ত্রী গবেষকদের বলেছেন, তাঁরা কাঁদতেন একা একা। | only one first wife says "I used to cry in isolation"; others say lonely and distressed | পাকিস্তানের এক প্রথম স্ত্রী গবেষকদের বলেছেন, তিনি কাঁদতেন একা একা। | `naseer-2021` |
-| tw-second-6 | সেই গবেষণায় দ্বিতীয় স্ত্রীরাও বলেছেন একা লাগা, ভয় আর খোঁটার কথা। | second wives tell of loneliness, being ignored and criticism; "afraid" and "uncertain" are a first wife's words | সেই গবেষণায় দ্বিতীয় স্ত্রীরাও বলেছেন একা লাগা, অবহেলা আর খোঁটার কথা। | `naseer-2021` |
+| Now | New |
+|---|---|
+| পাকিস্তানের কয়েকজন স্ত্রী গবেষকদের বলেছেন, তাঁরা কাঁদতেন একা একা। | পাকিস্তানের এক প্রথম স্ত্রী গবেষকদের বলেছেন, তিনি কাঁদতেন একা একা। |
+| সেই গবেষণায় দ্বিতীয় স্ত্রীরাও বলেছেন একা লাগা, ভয় আর খোঁটার কথা। | সেই গবেষণায় দ্বিতীয় স্ত্রীরাও বলেছেন একা লাগা, অবহেলা আর খোঁটার কথা। |
 
-### two-mirrors
+**two-mirrors**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| symptom chip | একটুতেই রাগ বা কান্না | moods are not described on this page and it is the only source on the line | add source raisingchildren.net.au "Moods: helping pre-teens and teens manage emotional ups and downs" (2024), https://raisingchildren.net.au/pre-teens/mental-health-physical-health/about-mental-health/ups-downs (says ups and downs come more often and stronger; does not mention crying) | `raisingchildren-puberty` |
-| kb-steps-2 | মাসিকের কদিন আগে মন খারাপ বা রাগ হয়? দুই মাস তারিখ লিখে দেখো। | page says keep a diary but gives no number of cycles | add source nhs-pmdd (619): at least 2 menstrual cycles; or see what nhs-pms (400) says | `nhsinform-pms` |
+| Now | New |
+|---|---|
+| মাসিকের কদিন আগে মন খারাপ বা রাগ হয়? দুই মাস তারিখ লিখে দেখো। | +`nhs-pmdd` +`nhs-pms` |
+| একটুতেই রাগ বা কান্না | +`rcn-teen-moods` |
 
-### voices
+**voices**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| vo-belief-8 | দোয়া আর ডাক্তার, দুটোই একসঙ্গে চলতে পারে। | Survey has no finding on both together; it is the app's own advice. Line is safe, the source only half fits. | keep line, drop source or add one that says prayer can go along with treatment | `arafat-imams-2025` |
-| vo-belief-3 | কড়াইলের রোগীদের এক গবেষণায় প্রায় অর্ধেক আগে কবিরাজ বা ধর্মীয় চিকিৎসকের কাছে গিয়েছিলেন। | 46% fits, but the group appears to be only 33 people; the line and limits do not say so | কড়াইলের অল্প কয়েকজন রোগীর এক গবেষণায় প্রায় অর্ধেক আগে কবিরাজ বা ধর্মীয় চিকিৎসকের কাছে গিয়েছিলেন। (limits: মাত্র ৩৩ জন; পুরো লেখায় মিলিয়ে নিতে হবে) | `dhaka-help-2026` |
+| Now | New |
+|---|---|
+| কড়াইলের রোগীদের এক গবেষণায় প্রায় অর্ধেক | কড়াইলের অল্প কয়েকজন রোগীর এক গবেষণায় প্রায় অর্ধেক |
 
-### who-helps
+**who-helps**
 
-| Line | It says now | What the page says | New wording or source | Source |
-|---|---|---|---|---|
-| wh-harm-2 | বেঁধে রাখলে শরীর শুকায়, ঘা হয়, নতুন আঘাত জমে। | Page says infections, nerve damage, muscle wasting; sores are not mentioned, nor found in the part of the full report read | বেঁধে রাখলে শরীর শুকায়, সংক্রমণ হয়, মনে নতুন আঘাত জমে। | `hrw-chains-2020` |
-| wh-harm-3 | মার, ছ্যাঁকা, না খাইয়ে রাখা। এগুলো চিকিৎসা নয়, নির্যাতন। | Beating and forced fasting are here; burning is not, and the other source is the 2018 Act | add a source on burning by healers, or: মার, শিকল, না খাইয়ে রাখা। এগুলো চিকিৎসা নয়, নির্যাতন। | `hrw-chains-2020` |
-| wh-teacher-2 | সবার সামনে নয়, একা জিজ্ঞেস করা। | Page is written for the pupil and does not say a teacher should ask in private; only source on this line | keep as our own advice, or add a source for teachers | `youngminds-school` |
+| Now | New |
+|---|---|
+| বেঁধে রাখলে শরীর শুকায়, ঘা হয়, নতুন আঘাত জমে। | বেঁধে রাখলে শরীর শুকায়, সংক্রমণ হয়, মনে নতুন আঘাত জমে। |
+| মার, ছ্যাঁকা, না খাইয়ে রাখা। এগুলো চিকিৎসা নয়, নির্যাতন। | মার, শিকল, না খাইয়ে রাখা। এগুলো চিকিৎসা নয়, নির্যাতন। |
+
+
+### No page found for these
+
+Safe, sensible lines whose page does not say them. They are our own advice until someone finds a page: whoever polishes the story may drop them, and the expert should read them.
+
+| Where | Line | What is missing |
+|---|---|---|
+| body cards: withdrawal | মদ বা নেশা হঠাৎ ছাড়া | the page is only about alcohol |
+| body cards: bowel | বাইরে যাওয়ার আগে টয়লেট খোঁজেন, দাওয়াত এড়ান। | the behaviour is not on the page |
+| body cards: blush | মুখ ঢাকেন, চোখ নামান, সরে যান। | the behaviour is not on the page |
+| body cards: talk therapy | শুরুর দিকে কষ্ট বাড়তেও পারে। | not on the page cited |
+| voices: vo-belief-8 | দোয়া আর ডাক্তার, দুটোই একসঙ্গে চলতে পারে। | the page does not speak of prayer |
+| adhd: ad-doctor-7 | মেডিকেল কলেজের মানসিক রোগ বিভাগ বা শিশু বিকাশ কেন্দ্র। | `adhd-dhaka` does not list places |
+| adhd: a choice | জুঁই পারে, তুমি পারো না কেন? | comparing children is not on the page |
+| online-threat: a choice | তবু সাহায্য চাওয়া যায়। নাম, সময়, যেটুকু মনে আছে, লিখে রাখুন। | advice after messages were deleted |
+| phobia: ph-needle-6 | ভয়ে টিকা বা চিকিৎসা বাদ দেবেন না। | not on `nhs-phobias` |
+| phobia: ph-avoid-2 | মস্তিষ্ক তখন একটা ভুল শেখে: পালিয়েই বেঁচেছি। | learning by avoiding is not explained there |
+| practice: pc-stop-1 | মাথা ঘুরলে, ব্যথা হলে, ভয় বাড়লে থামুন। | dizziness is not named |
+| who-helps: wh-teacher-2 | সবার সামনে নয়, একা জিজ্ঞেস করা। | not on the page |
+| storm-inside: ji-help-4 | বন্ধুত্ব, পড়া বা কাজ বারবার ভাঙলে, বা রাগে কেউ আঘাত পেলে, দেরি নয়। | when to seek help is not on the page |
+
 
 ## Every record
 
@@ -398,7 +406,7 @@ The lines marked LEAD are ideas, not claims. Those that became stories or body c
 | 436 | [cardoso-2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10903672/) | shame-cycle | loneliness link, most use not problematic, moral burden and shame | partly |
 | 437 | [phw-pornography](https://phw.nhs.wales/knowledge-article/sexual-health-information/pornography) | shame-cycle | false expectations; physical act not loving relationship; no pressure | matches |
 | 438 | [relate-porn](https://relate.org.uk/get-help/porn-addiction) | shame-cycle | counselling alone or with partner; partner's pain | partly |
-| 439 | [gho-urges](https://www.gamblinghelponline.org.au/support-yourself-or-others/maintaining-change/understanding-urges) | shame-cycle | urge as wave; delay, distract; practice; front of brain helps | partly |
+| 439 | [gho-urges](https://www.gamblinghelponline.org.au/support-yourself-or-others/maintaining-change/understanding-urges) | gambling, shame-cycle | urge as wave; delay, distract; practice; front of brain helps | partly |
 | 440 | [harvard-detox](https://www.health.harvard.edu/brain-health/do-you-need-a-dopamine-detox) | shame-cycle | dopamine cannot be removed; change habits and surroundings | matches |
 | 441 | [bd-cyber-2026](https://bdlaws.minlaw.gov.bd/act-1710/section-57966.html) | attraction, shame-cycle | the 2026 cyber law and its punishments | matches |
 | 442 | [esafety-sextortion](https://www.esafety.gov.au/key-issues/image-based-abuse/take-action/deal-with-sextortion) | online-threat, shame-cycle | do not pay or send; keep evidence; block; tell someone; police; bank; not your fault | matches |

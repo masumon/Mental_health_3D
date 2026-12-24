@@ -667,7 +667,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "solid",
+       "voice-box": "solid",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "airways",
@@ -742,7 +770,35 @@
        "lungs": "hidden",
        "bowel": "solid",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "stomach",
@@ -818,7 +874,35 @@
        "lungs": "hidden",
        "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "hidden"
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1347,7 +1431,8 @@
      "start": 15.1,
      "end": 20.6,
      "evidence": [
-      "mariecurie-support"
+      "mariecurie-support",
+      "cruse-belongings"
      ],
      "cue": {
       "view": "empty",
@@ -1364,7 +1449,7 @@
     },
     {
      "id": "gr-people-5",
-     "text": "শোকের সময় জমি বা টাকার কাগজে তাড়াহুড়ো নয়। বিধবার প্রাপ্য তাঁরই।",
+     "text": "শোকের সময় না বুঝে জমি বা টাকার কাগজে সই নয়। বিধবার প্রাপ্য তাঁরই।",
      "start": 20.6,
      "end": 27.8,
      "evidence": [
@@ -1640,9 +1725,9 @@
     },
     {
      "id": "gr-belief-6",
-     "text": "দোয়া ও প্রার্থনা মনকে ভর দেয়। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন।",
+     "text": "দোয়া ও প্রার্থনায় অনেকে ভরসা পান। ইমাম বা ভরসার মানুষের সঙ্গে কথাও বলুন।",
      "start": 28.2,
-     "end": 35.7,
+     "end": 36,
      "evidence": [
       "cruse-sensing-bn",
       "nhs-grief"
@@ -1655,7 +1740,7 @@
     }
    ],
    "note": "ধর্মের কথাটা একজন আলেম দেখে ঠিক করবেন। অন্য ধর্মের মানুষ নিজের রীতিতে, নিজের মানুষদের সঙ্গে শোক করেন।",
-   "duration": 35.7
+   "duration": 36
   },
   {
    "id": "gr-story",
@@ -2562,5 +2647,5 @@
    "note": "জোহরার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 319.7
+ "duration": 320
 }

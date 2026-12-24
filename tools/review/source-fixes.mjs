@@ -1,4 +1,4 @@
-// Puts the corrections of the source check (docs/research/source-check-1.md) into the stories, words and source ids only, never a cue.
+// Puts the corrections of the source check (docs/research/source-check-1.md and source-check-2.md) into the stories, words and source ids only, never a cue.
 //   node tools/review/source-fixes.mjs                 what is still open, per file
 //   node tools/review/source-fixes.mjs ocd grief       does those stories; `inside.json`, `anatomy.json` and the like work too; `all` does every one
 // Safe to run twice. A line that was reworded since is not touched, it is printed: correct it by hand, or leave it if the claim is gone.
