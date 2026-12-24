@@ -37,7 +37,8 @@ const btn = (p, name) => p.getByRole('button', { name, exact: typeof name === 's
 const engine = (p, fn, arg) => p.evaluate(`(${fn})(window.__engine, ${JSON.stringify(arg)})`);
 const until = async (p, fn, arg) => {
   // Polled from here, because the page's own policy forbids evaluating code inside it.
-  for (const end = Date.now() + 20000; !(await engine(p, fn, arg));) { assert.ok(Date.now() < end, `waited for ${fn}`); await p.waitForTimeout(100); }
+  // A camera move is at least 24 drawn pictures, because one picture never counts for more than 0.1 s. Drawn without a graphics card that is over 20 s.
+  for (const end = Date.now() + 90000; !(await engine(p, fn, arg));) { assert.ok(Date.now() < end, `waited for ${fn}`); await p.waitForTimeout(100); }
 };
 const step = (p, n) => p.locator('.steps button').nth(n - 1).click();
 const clean = (p, allow = []) => assert.deepEqual(p.errors.filter((e) => !allow.some((a) => e.includes(a))), []);

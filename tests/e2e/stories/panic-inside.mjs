@@ -20,7 +20,7 @@ export default async ({ site, lesson, at, btn, engine, step, clean, ready, LITE 
   await p.getByText('ছোট, সত্যি, আর ভরসা দেয়।').waitFor();
   await p.locator('.ask .btn').last().click();
   assert.equal((await at(p)).scene, 'in-steps');
-  await p.locator('.settle').waitFor({ timeout: 60000 });
+  await p.locator('.settle').waitFor({ timeout: 240000 });
   for (let i = 0; i < 6 && await p.locator('.settle').isEnabled().catch(() => false); i++) { await p.locator('.settle').click(); await p.waitForTimeout(120); }
   await p.getByText('এই তো, ঢেউটা নেমে গেছে').waitFor();
   // Leaving and coming back finds the same scene.
