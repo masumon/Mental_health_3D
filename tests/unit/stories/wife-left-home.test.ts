@@ -11,7 +11,7 @@ const scene = (id: string) => story.scenes.find((s) => s.id === id)!;
 describe('two clocks', () => {
   it('answers what the neighbours say with a source, and lays no fault on her', () => {
     const at = lines.findIndex((g) => g.text.includes('কষ্ট কিসের')); expect(at).toBeGreaterThan(0);
-    expect(lines[at + 1]).toMatchObject({ evidence: ['rmmru-2019'] });
+    expect(lines[at + 1]).toMatchObject({ evidence: ['rmmru-2020'] });
     expect(scene('wl-windows').segments.map((g) => g.text).join(' ')).toContain('বাজারে যাওয়া দোষ নয়');
   });
   it('never says that every wife left at home breaks down', () => {

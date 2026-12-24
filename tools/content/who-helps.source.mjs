@@ -116,7 +116,7 @@ export default {
       state: start('chamber', 'talk', {}, { physiology: low }),
       segments: [
         { text: 'আগে শরীরটা দেখি। তারপর মনের কথা।', ev: ['nhs-low-mood'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'আপনার কথা আপনার অনুমতি ছাড়া কাউকে বলা যায় না।', ev: ['bd-mha-2018'], cue: { view: 'talk' } },
+        { text: 'আপনার কথা গোপন থাকার কথা। কে কে জানবে, শুরুতেই জিজ্ঞেস করুন।', ev: ['mind-in-therapy', 'nimh-psychotherapies'], cue: { view: 'talk' } },
         { text: 'ভালো ডাক্তার বকেন না। প্রশ্ন করলে উত্তর দেন।', ev: ['bd-mha-2018'], cue: { view: 'pair' } },
         { text: 'মন না মিললে অন্য কারও কাছে যাওয়া যায়।', ev: ['mind-in-therapy'], cue: { view: 'door' } },
       ],

@@ -107,7 +107,7 @@ export default {
         { text: 'জেগে থাকলে বসিয়ে রাখুন। না জাগলে কাত করে শোয়ান।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'sleep' } },
         { text: 'শ্বাস চলছে কি না, বারবার দেখুন।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'cheek' } },
         { text: 'বমি করানো, ঠান্ডা পানিতে গোসল, কফি: কোনোটাই নয়।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'pair' } },
-        { text: 'ডেকে জাগানো না গেলে বা শ্বাস থেমে থেমে চললে এখনই ৯৯৯।', ev: ['nhs-alcohol-poisoning', 'bd-999'], cue: { view: 'near', overlay: 'emergency' } },
+        { text: 'ডেকে জাগানো না গেলে, খিঁচুনি হলে বা শ্বাস থেমে থেমে চললে এখনই ৯৯৯।', ev: ['nhs-alcohol-poisoning', 'bd-999'], cue: { view: 'near', overlay: 'emergency' } },
         { text: 'বকাঝকা কাল। আজ শুধু প্রাণটা।', ev: [], cue: { view: 'wide' } },
       ],
     },

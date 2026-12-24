@@ -3600,17 +3600,17 @@
    "year": "2025",
    "kind": "study",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11760037/",
-   "supports": "বাংলাদেশের নমুনায় শরীরের কষ্টের মধ্যে ব্যথার কথা সবচেয়ে বেশি এসেছে; শিশু-কিশোরদের মধ্যে পেটব্যথার কথা উল্লেখ আছে",
-   "limits": "২০০ জনের নমুনা"
+   "supports": "ভূমিকায় আগের গবেষণার বরাতে লেখা: রোগীদের মধ্যে ব্যথাই সবচেয়ে সাধারণ, আর বাংলাদেশের শিশু-কিশোরদের মধ্যে পেটব্যথা",
+   "limits": "২০০ জন বড় মানুষের নমুনা; লক্ষণের নিজস্ব হিসাব নেই"
   },
   {
    "id": "nimh-somatic-2021",
    "org": "Bangladesh Journal of Psychiatry",
-   "title": "Somatic symptoms among psychiatric outpatients",
+   "title": "Treatment seeking pathway of patients with somatic symptoms attending the outpatient department of a tertiary level psychiatry hospital in Bangladesh",
    "year": "2021",
    "kind": "study",
    "url": "https://banglajol.info/index.php/bjpsy/article/view/71928",
-   "supports": "ঢাকার জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটে শরীরের কষ্ট নিয়ে আসা রোগীদের ৪০.৭% আগে চিকিৎসক নন এমন কারও কাছে গিয়েছিলেন",
+   "supports": "শরীরের কষ্ট নিয়ে আসা ৩৫২ জনের ৬৪.৩% আগে চিকিৎসা খুঁজেছিলেন; তাঁদের ৪০.৭% গিয়েছিলেন চিকিৎসক নন এমন কারও কাছে",
    "limits": "এক হাসপাতালের রোগী, সারা দেশের ছবি নয়"
   },
   {
@@ -3620,7 +3620,7 @@
    "year": "2026",
    "kind": "guideline",
    "url": "https://www.nhs.uk/conditions/autism/what-is-autism/",
-   "supports": "মস্তিষ্ক অন্যভাবে গড়ে ওঠে; জন্ম থেকেই; অসুখ নয়; টিকা বা লালনপালন থেকে নয়; সারানোর কিছু নেই, সহায়তা আছে",
+   "supports": "মস্তিষ্ক অন্যভাবে গড়ে ওঠে; জন্ম থেকেই; অসুখ নয়; টিকা বা ওষুধ থেকে নয়; সারানোর কিছু নেই, সহায়তা আছে",
    "limits": "ব্রিটিশ সাধারণ তথ্য; ঠিক কারণ অজানা বলে লেখা"
   },
   {
@@ -3667,7 +3667,7 @@
   {
    "id": "sylhet-autism",
    "org": "International Journal of Anthropology and Ethnology 2023",
-   "title": "Parenting in context: parents of autistic children in Sylhet",
+   "title": "Parenting in context: parents' experiences of caring for a child with autism in Bangladesh",
    "year": "2023",
    "kind": "গুণগত গবেষণা",
    "url": "https://link.springer.com/article/10.1186/s41257-023-00089-w",
@@ -3698,11 +3698,11 @@
   {
    "id": "pa-autism",
    "org": "প্রথম আলো (মতামত)",
-   "title": "অটিজম ও মায়ের ওপর দোষ চাপানো নিয়ে লেখা",
-   "year": "",
+   "title": "অটিজম: সচেতনতা থেকে অন্তর্ভুক্তি এবং এক মানবিক সমাজের সন্ধানে",
+   "year": "2026",
    "kind": "commentary",
    "url": "https://www.prothomalo.com/opinion/column/cl7cywqjjx",
-   "supports": "অটিজম লুকানো হয়, মাকে দোষ দেওয়া হয়",
+   "supports": "লজ্জায় অনেক পরিবার শিশুকে আড়ালে রাখে; একটি পরিবারে মায়ের চাকরিকে দোষ দেওয়া হয়েছে",
    "limits": "একজন লেখকের মত"
   },
   {
@@ -3742,7 +3742,7 @@
    "year": "",
    "kind": "institution",
    "url": "https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/",
-   "supports": "হাত নাড়া, দোলা বা একই জিনিস দেখা নিজেকে শান্ত করতে সাহায্য করে",
+   "supports": "একই নড়াচড়া বারবার করা, দোলা, নকশা বা ঘুরতে থাকা জিনিস দেখা শান্ত করতে পারে; উজ্জ্বল আলো ও কাপড়ের লেবেল অস্বস্তি দেয়",
    "limits": "একটি হাসপাতালের পাতা"
   },
   {
@@ -3789,7 +3789,7 @@
    "id": "ccf-breakup",
    "org": "Cleveland Clinic",
    "title": "How To Get Over a Breakup",
-   "year": "2026",
+   "year": "2025",
    "kind": "guideline",
    "url": "https://health.clevelandclinic.org/how-to-get-over-a-breakup",
    "supports": "আবেগ আসতে দেওয়া, ঘুম ও রুটিন, বার্তা পাঠানো বা পাতা দেখা থেকে বিরত থাকা, আনফলো, পাঠাতে ইচ্ছে হলে ভরসার মানুষকে ফোন; কোনো বাঁধা সময় নেই; নেশা বা ক্ষতির চিন্তা এলে পেশাদার সাহায্য",
@@ -3809,7 +3809,7 @@
    "id": "brook-breakup",
    "org": "Brook",
    "title": "How to get over a breakup",
-   "year": "2026",
+   "year": "2025",
    "kind": "guideline",
    "url": "https://www.brook.org.uk/your-life/how-to-get-over-a-breakup/",
    "supports": "যোগাযোগ বা পাতা বন্ধ রাখা; সবার সামনে রাগ না ঝাড়া, বদনাম না করা; ভরসার বন্ধু; কোনো বাঁধা সময় নেই; ব্যায়াম, লেখা; রাগ সামলানো কঠিন হলে কাউন্সেলর",
@@ -3953,7 +3953,7 @@
    "kind": "study",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12528799",
    "supports": "৩৫৮ জন ইমাম: প্রায় ৮৭ শতাংশ মনে করেন মানসিক অসুস্থতা একটা রোগ, প্রায় ৮৫ শতাংশ মনে করেন চিকিৎসায় ভালো হতে পারে",
-   "limits": "জরিপ, দেশের সব ইমামের কথা নয়; প্রায় ২৪ শতাংশ জিনকেও প্রায়ই কারণ ভাবেন"
+   "limits": "জরিপ, দেশের সব ইমামের কথা নয়; প্রায় ২৪ শতাংশ জিনকেও প্রায়ই কারণ ভাবেন; প্রায় ৫৮ শতাংশ আগে ধর্মীয় নেতার কাছে যেতে বলেন, ৭২ শতাংশ বিশ্বাসকেই সেরা চিকিৎসা ভাবেন"
   },
   {
    "id": "dhaka-help-2026",
@@ -4254,7 +4254,7 @@
    "kind": "guideline",
    "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2021/08/overcoming-your-fear-of-needlesv1.pdf",
    "supports": "রক্ত বা সুচ দেখলে হৃৎস্পন্দন ও রক্তচাপ আগে বাড়ে, পরে হঠাৎ নামে, তাই অজ্ঞান হওয়া; হাত, পা, শরীর ১০ থেকে ১৫ সেকেন্ড শক্ত করা, ২০ থেকে ৩০ সেকেন্ড ছাড়া, পাঁচবার",
-   "limits": "অসুখ বা গর্ভাবস্থায় আগে ডাক্তারকে জিজ্ঞাসা"
+   "limits": "গর্ভাবস্থায় ও বেশির ভাগ অসুখে নিরাপদ বলা আছে; শরীরের যে অংশে সমস্যা আছে, সেখানে সাবধান"
   },
   {
    "id": "nhs-unexplained-symptoms",
@@ -4408,7 +4408,7 @@
    "year": "2022",
    "kind": "study",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426265/",
-   "supports": "৩১১ জন বিবাহিত পুরুষের ৪৮.৬% এক বছরে অন্তত একটি যৌন স্বাস্থ্য সমস্যার কথা বলেছেন; ৬৩.৪% আগে গেছেন অপ্রশিক্ষিত চিকিৎসকের কাছে; রাস্তার বিক্রেতারা বীর্য ক্ষয়ের সমস্যা বলে ওষুধ বেচেন",
+   "supports": "৩১১ জন বিবাহিত পুরুষের ৪৮.৬% এক বছরে অন্তত একটি যৌন স্বাস্থ্য সমস্যার কথা বলেছেন; যাঁরা চিকিৎসা নিয়েছেন তাঁদের ৬৩.৪% আগে গেছেন অপ্রশিক্ষিত চিকিৎসকের কাছে; রাস্তার বিক্রেতারা বীর্য ক্ষয়ের সমস্যা বলে ওষুধ বেচেন",
    "limits": "তথ্য ২০০৮ থেকে ২০০৯ সালের, তিনটি এলাকা; সারা দেশের হার নয়"
   },
   {
@@ -4550,7 +4550,7 @@
   {
    "id": "cardoso-2023",
    "org": "Cardoso et al. (PMC)",
-   "title": "Pornography use, loneliness and shame",
+   "title": "Difficulties in Emotion Regulation and Problematic Pornography Use: The Mediating Role of Loneliness",
    "year": "2023",
    "kind": "study",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10903672/",
@@ -4575,7 +4575,7 @@
    "year": "2026",
    "kind": "guideline",
    "url": "https://relate.org.uk/get-help/porn-addiction",
-   "supports": "একা বা সঙ্গীর সঙ্গে কাউন্সেলিংয়ে সাহায্য নেওয়া যায়",
+   "supports": "প্রশিক্ষিত কাউন্সেলরের সাহায্য নেওয়া যায়",
    "limits": "যুক্তরাজ্যের কাউন্সেলিং সংস্থার নিজের সেবার পাতা"
   },
   {
@@ -4902,7 +4902,7 @@
   {
    "id": "adhd-dhaka",
    "org": "Bangladesh Journal of Psychiatry 2025;39(1):6-9",
-   "title": "ADHD among children attending hospitals in Dhaka",
+   "title": "Patterns of symptom presentation of attention-deficit/hyperactivity disorder in children and adolescents attending two tertiary care hospitals in Dhaka city",
    "year": "2025",
    "kind": "study",
    "url": "https://www.banglajol.info/index.php/bjpsy/article/view/93181",
@@ -4928,7 +4928,7 @@
    "kind": "commentary",
    "url": "https://www.understood.org/en/articles/what-adhd-feels-like-to-me",
    "supports": "ভেতর থেকে কেমন লাগে: কথা হারিয়ে যাওয়া, শব্দ ও অস্থিরতা, সারাক্ষণ চেষ্টা, নিজেকে আলাদা ভাবা",
-   "limits": "কয়েকজন মানুষের অভিজ্ঞতা, শুধু অনুভূতির জন্য; কোনো কথা হুবহু নেওয়া হয়নি"
+   "limits": "একজন মানুষের অভিজ্ঞতা, শুধু অনুভূতির জন্য; কোনো কথা হুবহু নেওয়া হয়নি"
   },
   {
    "id": "cdc-adhd-class",
@@ -5112,7 +5112,7 @@
    "year": "2024",
    "kind": "institution",
    "url": "https://prod.lsa.umich.edu/psych/news-events/all-news/faculty-news/dopamine--explained.html",
-   "supports": "ডোপামিন সরাসরি আনন্দ নয়, চাওয়া ও এগিয়ে যাওয়ার তাগিদের সঙ্গে বেশি যুক্ত",
+   "supports": "ডোপামিন সরাসরি আনন্দ নয়; এগিয়ে যাওয়ার তাগিদসহ নানা কাজে লাগে",
    "limits": "একটি সংবাদ লেখার অংশ; বড় ভিত্তি প্রাণীর ওপর গবেষণা"
   },
   {
@@ -5341,7 +5341,7 @@
    "year": "2026",
    "kind": "guideline",
    "url": "https://www.unicef.org/parenting/child-care/digital-parenting/what-is-sextortion",
-   "supports": "একা চেপে না রাখা, দাবি না মানা, ব্লক করা; বাবা মা শান্ত থাকবেন, দোষ দেবেন না, একসঙ্গে কাজ করবেন; শিশু সহায়তা বা পুলিশ",
+   "supports": "একা চেপে না রাখা, দাবি না মানা, ব্লক করা; বাবা মা পাশে থাকবেন, দোষ দেবেন না, একসঙ্গে কাজ করবেন; শিশু সহায়তা বা পুলিশ",
    "limits": "সাধারণ পরামর্শ, গবেষণাপত্র নয়; দেশভেদে সেবা আলাদা"
   },
   {
@@ -5367,7 +5367,7 @@
   {
    "id": "rahman-2023",
    "org": "Rahman ME et al. Journal of Health, Population and Nutrition 2023;42:119",
-   "title": "Cyber-victimisation, depression and anxiety among university students in Bangladesh",
+   "title": "Influence of cyber-victimization and other factors on depression and anxiety among university students in Bangladesh",
    "year": "2023",
    "kind": "study",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629170/",
@@ -5507,7 +5507,7 @@
    "year": "2016",
    "kind": "guideline",
    "url": "https://www.va.gov/WHOLEHEALTHLIBRARY/tools/progressive-muscle-relaxation.asp",
-   "supports": "প্রায় ৫ সেকেন্ড আলতো করে শক্ত করা; টান ধরলে বা ব্যথা হলে থামা; বড় আঘাত, পেশির খিঁচুনি বা পিঠের সমস্যা থাকলে আগে ডাক্তারকে জিজ্ঞেস করা; শ্বাস আটকে না রাখা",
+   "supports": "প্রায় ৫ সেকেন্ড আলতো করে শক্ত করা; টান ধরলে বা ব্যথা হলে থামা; বড় আঘাত, পেশির খিঁচুনি বা পিঠের সমস্যা থাকলে এই চর্চা না করা; অন্যদেরও আগে ডাক্তারকে জিজ্ঞেস করা; শ্বাস আটকে না রাখা",
    "limits": "যুক্তরাষ্ট্রের সাবেক সেনাদের স্বাস্থ্যসেবার পাতা; ২০১৬ সালে লেখা"
   },
   {
@@ -5554,11 +5554,11 @@
    "id": "nhsborders-relapse",
    "org": "NHS Borders",
    "title": "Relapse prevention",
-   "year": "2024",
+   "year": "",
    "kind": "guideline",
    "url": "https://rightdecisions.scot.nhs.uk/patient-information-leaflets/mental-health/relapse-prevention",
    "supports": "নিজের আগাম লক্ষণ লিখে রাখা: ঘুম কমা, মন না বসা, আচরণ বদলানো; বদল মানেই অসুখ ফেরা নয়; পরিবার, বন্ধু, ধর্মীয় নেতা, ডাক্তার সাহায্য করতে পারেন",
-   "limits": "পর্যালোচনার তারিখ (৩১ মার্চ ২০২৬) পেরিয়েছে; বছরটি যাচাই দরকার"
+   "limits": "পর্যালোচনার তারিখ (৩১ মার্চ ২০২৬) পেরিয়েছে; বছরটি যাচাই দরকার; পাতায় প্রকাশের তারিখ লেখা নেই"
   },
   {
    "id": "nice-ng222-context",
@@ -5649,8 +5649,8 @@
    "year": "2018",
    "kind": "official",
    "url": "https://bdlaws.minlaw.gov.bd/act-details-1273.html",
-   "supports": "রোগীর মর্যাদা ও অধিকার (ধারা ৬); রোগী বা অভিভাবকের অনুমতি ছাড়া তথ্য প্রকাশ নয় (ধারা ৯); বুঝে সম্মতি দেওয়া (ধারা ২); স্বেচ্ছায় ভর্তি ও ছুটি চাওয়া (ধারা ১২); নাবালকের বেলায় অভিভাবকের সম্মতি (ধারা ১১); লাইসেন্স ছাড়া মানসিক হাসপাতাল চালালে জরিমানা (ধারা ১০); দায়িত্বে অবহেলা করলে অভিভাবক বা ব্যবস্থাপকের সাজা (ধারা ২৩)",
-   "limits": "আইনের পাঠ; সব জায়গায় একইভাবে মানা হয় কি না, আইন তা বলে না; আইনি পরামর্শ নয়"
+   "supports": "রোগীর মর্যাদা ও অধিকার (ধারা ৬); সরকারি পরিদর্শনের সময় রোগী বা অভিভাবকের অনুমতি ছাড়া রোগীর নথি নেওয়া বা প্রকাশ নয় (ধারা ৯); বুঝে সম্মতি দেওয়া (ধারা ২); স্বেচ্ছায় ভর্তি ও ছুটি চাওয়া (ধারা ১২); নাবালকের বেলায় অভিভাবকের সম্মতি (ধারা ১১); লাইসেন্স ছাড়া মানসিক হাসপাতাল চালালে জরিমানা (ধারা ১০); দায়িত্বে অবহেলা করলে অভিভাবক বা ব্যবস্থাপকের সাজা (ধারা ২৩)",
+   "limits": "আইনের পাঠ; সব জায়গায় একইভাবে মানা হয় কি না, আইন তা বলে না; আইনি পরামর্শ নয়; ধারা ৯-এ ডাক্তারের মুখের গোপনীয়তার কথা নেই; নিজের ইচ্ছায় ছুটির কথা অনিচ্ছায় ভর্তি রোগীর বেলায় খাটে না (ধারা ১৪)"
   },
   {
    "id": "bd-mha-commentary",
@@ -5749,8 +5749,8 @@
    "year": "2023",
    "kind": "guideline",
    "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/child-and-adolescent-mental-disorders",
-   "supports": "শিশুর বেলায় কথা ও চর্চার চিকিৎসা, মা-বাবাকে শেখানো; সাধারণ কেন্দ্রে ওষুধ নয় বা শুধু বিশেষজ্ঞের হাতে",
-   "limits": "অনেকগুলো প্রশ্নের সংক্ষেপ; বছরটি যাচাই দরকার"
+   "supports": "১২ বছর পর্যন্ত বিষণ্নতার ওষুধ নয়; ১৩ থেকে ১৭ বছরে কথা বলে চিকিৎসায় না কমলে বিশেষজ্ঞের কাছে; উদ্বেগের ওষুধ সাধারণ কেন্দ্রে নয়",
+   "limits": "অনেকগুলো প্রশ্নের সংক্ষেপ; বছরটি যাচাই দরকার; এই পাতায় শুধু শিরোনাম; কথাগুলো আলাদা উপপাতায়"
   },
   {
    "id": "nhs-mh-services",
@@ -5917,7 +5917,7 @@
    "id": "youngminds-school",
    "org": "YoungMinds",
    "title": "Problems at school",
-   "year": "",
+   "year": "2026",
    "kind": "charity",
    "url": "https://www.youngminds.org.uk/young-person/coping-with-life/problems-at-school/",
    "supports": "কোনটা কঠিন, শিক্ষককে আগে জানানো; ধীরে ফেরা, কম ক্লাস, বাড়তি বিরতি চাওয়া যায়; যা বলতে চায় না, তা বলতে হয় না",
@@ -5937,21 +5937,21 @@
    "id": "nhs-mood-swings-empty",
    "org": "NHS",
    "title": "Symptoms",
-   "year": "2026",
+   "year": "2022",
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/symptoms/",
    "supports": "অল্প সময়ে মেজাজের বড় ওঠানামা, দীর্ঘদিনের ফাঁকা লাগা, দরকারের সময় সবাই ছেড়ে যাবে এই ভয় ও তার থেকে রাগ, মানুষকে হয় পুরো ভালো নয় পুরো খারাপ মনে হওয়া",
-   "limits": "একটি নির্দিষ্ট রোগের পাতা; গল্প সেই রোগের নাম বলে না, আর এমন হওয়া মানেই সেই রোগ নয়; যুক্তরাজ্যের পাঠকের জন্য"
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; গল্প সেই রোগের নাম বলে না, আর এমন হওয়া মানেই সেই রোগ নয়; যুক্তরাজ্যের পাঠকের জন্য; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
   },
   {
    "id": "nhs-mood-causes",
    "org": "NHS",
    "title": "Causes",
-   "year": "2026",
+   "year": "2022",
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/causes/",
    "supports": "একটা কারণ নেই, কয়েকটা জিনিস মিলে হয়: জন্মগত ঝোঁক, পরিবার, ছোটবেলার লম্বা ভয় বা কষ্ট",
-   "limits": "একটি নির্দিষ্ট রোগের পাতা; পাতার মস্তিষ্কের রাসায়নিকের কথাটা অনুমান হিসেবে লেখা, তাই গল্পে নেওয়া হয়নি; ছোটবেলার নির্যাতনের কথা পাতায় আছে, গল্পে বিস্তারিত নেই"
+   "limits": "একটি নির্দিষ্ট রোগের পাতা; পাতার মস্তিষ্কের রাসায়নিকের কথাটা অনুমান হিসেবে লেখা, তাই গল্পে নেওয়া হয়নি; ছোটবেলার নির্যাতনের কথা পাতায় আছে, গল্পে বিস্তারিত নেই; পরবর্তী পর্যালোচনার তারিখ পেরিয়ে গেছে"
   },
   {
    "id": "camhs-regulation",
@@ -5967,7 +5967,7 @@
    "id": "mind-managing-anger",
    "org": "Mind",
    "title": "Managing anger",
-   "year": "2026",
+   "year": "2023",
    "kind": "guideline",
    "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anger/managing-anger/",
    "supports": "সাড়া দিতে একটু দেরি করা, ধীরে শ্বাস, সরে যাওয়া, ফোন বা কম্পিউটার থেকে ওঠা, সামলে নিয়ে আবার কথায় ফেরা",
@@ -5977,11 +5977,11 @@
    "id": "mind-friends-limits",
    "org": "Mind",
    "title": "For friends and family",
-   "year": "2026",
+   "year": "2022",
    "kind": "guideline",
    "url": "https://mind.org.uk/information-support/types-of-mental-health-problems/borderline-personality-disorder-bpd/for-friends-and-family/",
    "supports": "গরম মুহূর্তে তর্ক না করা, একটু সরে গিয়ে ফেরা, শান্ত সময়ে পরিষ্কার সীমা ঠিক করা, কী হলে শুরু হয় তা চেনা, নিজের যত্ন নেওয়া",
-   "limits": "একটি নির্দিষ্ট রোগের পাতা, নাম গল্পে নেই; পরামর্শ, পরীক্ষা করা ফল নয়"
+   "limits": "একটি নির্দিষ্ট রোগের পাতা, নাম গল্পে নেই; পরামর্শ, পরীক্ষা করা ফল নয়; পাতাটা এখন পর্যালোচনায়"
   },
   {
    "id": "burklund-2014",
@@ -6027,7 +6027,7 @@
    "id": "healthdirect-divorce",
    "org": "Healthdirect Australia",
    "title": "Coping with divorce or breakup",
-   "year": "2026",
+   "year": "2025",
    "kind": "guideline",
    "url": "https://www.healthdirect.gov.au/coping-with-divorce-or-breakup",
    "supports": "শরীর ও মনে জোরালো সাড়া স্বাভাবিক, ঘুমের কষ্টও; যা হাতে আছে তা দিয়ে শুরু, সাহায্য চাওয়া, যোগাযোগ রাখা, চেপে না রাখা, সময় লাগে; খারাপ চিন্তা চলতে থাকলে বা কাজ আটকালে আগে আগে ডাক্তার; সন্তানকে বলা যে তার দোষ নয়, সে সব সময় ভালোবাসার, দিক বাছতে না বলা",
@@ -6037,11 +6037,11 @@
    "id": "better-health-children",
    "org": "Better Health Channel, Victoria State Government",
    "title": "Family breakups - supporting children",
-   "year": "2026",
+   "year": "2014",
    "kind": "guideline",
    "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/family-breakups-supporting-children",
    "supports": "তাদের দোষ নয়, দুজনেই ভালোবাসেন, এ কথা বারবার বলা; সন্তানকে দিয়ে অন্যজনের খোঁজ নেওয়া নয়, বড়দের রাগে না টানা; নিয়মিত রুটিন; কষ্টের চিহ্ন দুঃস্বপ্ন, জেদ, স্কুলে সমস্যা, খাওয়া, মাথাব্যথা, বিছানা ভেজানো",
-   "limits": "অস্ট্রেলিয়ার একটি রাজ্যের সরকারি পাতা, গবেষণাপত্র নয়; ঘরে নির্যাতন থাকলে দুই বাড়ির নিয়ম আলাদা করে ভাবতে হয়"
+   "limits": "অস্ট্রেলিয়ার একটি রাজ্যের সরকারি পাতা, গবেষণাপত্র নয়; ঘরে নির্যাতন থাকলে দুই বাড়ির নিয়ম আলাদা করে ভাবতে হয়; ২০১৪ সালে পর্যালোচিত, বারো বছরের পুরোনো"
   },
   {
    "id": "sbarra-2015",
@@ -6113,17 +6113,17 @@
    "kind": "guideline",
    "url": "https://111.wales.nhs.uk/Stammering/",
    "reviewed": "2025-08-07",
-   "supports": "কথা শেষ করে না দেওয়া, তাড়া বা \"আস্তে বলো\" না বলা, নিজে ধীরে ছোট বাক্যে বলা; চোখ টেপা, ঠোঁট কাঁপা থাকতে পারে; কার কেটে যাবে আগে বলা কঠিন",
+   "supports": "কথা শেষ করে না দেওয়া, তাড়া বা \"আস্তে বলো\" না বলা, নিজে ধীরে ছোট বাক্যে বলা; চোখ টেপা, ঠোঁট কাঁপা থাকতে পারে; কোন শিশুর কবে কাটবে আগে বলা কঠিন",
    "limits": "যুক্তরাজ্যের জন্য লেখা"
   },
   {
    "id": "ds-speech",
    "org": "The Daily Star, Rising Stars",
    "title": "Growing up and navigating life with speech disorders",
-   "year": "",
+   "year": "2024",
    "kind": "commentary",
    "url": "https://tds-images.thedailystar.net/rising-stars/news/growing-and-navigating-life-speech-disorders-3683766",
-   "supports": "দেশে কথার সমস্যার ঠিক হিসাব নেই; থেরাপি সব জায়গায় মেলে না; ক্লাসে আটকে গেলে একজনের উত্তর শিক্ষক শোনেননি",
+   "supports": "দেশে কথার সমস্যার ঠিক হিসাব নেই; থেরাপি সব জায়গায় মেলে না; ক্লাসে আটকে গেলে একজনকে শিক্ষক বলতেন, কিছুই বোঝা যায়নি",
    "limits": "সংবাদপত্রের লেখা, কয়েকজনের কথা; পাতায় তারিখ দেখা যায়নি"
   },
   {
@@ -6144,7 +6144,7 @@
    "year": "2021",
    "kind": "study",
    "url": "https://www.aseanjournalofpsychiatry.org/articles/causes-and-consequences-of-polygamy-an-understanding-of-coping-strategies-by-cowives-in-polygamous-marriage-79225.html",
-   "supports": "পাকিস্তানের পাঞ্জাবে ১১ জন স্ত্রীর সাক্ষাৎকার: প্রথম স্ত্রীরা একা কান্না, একা লাগা, সন্তানের খরচ কমার কথা বলেছেন; দ্বিতীয় স্ত্রীরা হিংসা, অনিশ্চয়তা, একা লাগা, প্রথম স্ত্রী ও শ্বশুরবাড়ির সমালোচনার কথা বলেছেন",
+   "supports": "পাকিস্তানের পাঞ্জাবে ১১ জন স্ত্রীর সাক্ষাৎকার: একজন প্রথম স্ত্রী একা কাঁদার কথা, কয়েকজন একা লাগা ও সন্তানের খরচ কমার কথা বলেছেন; দ্বিতীয় স্ত্রীরা একা লাগা, অবহেলা ও সমালোচনার কথা বলেছেন; হিংসার কথা সব স্ত্রীর মধ্যেই",
    "limits": "মাত্র ১১ জন, চেনাজানার সূত্রে বাছাই; স্বামীদের কথা প্রায় নেই; বাংলাদেশের নয়",
    "reviewed": "2026-12-23"
   },
@@ -6259,7 +6259,7 @@
    "id": "medline-caregiver",
    "org": "MedlinePlus",
    "title": "Caregiver Health",
-   "year": "2026",
+   "year": "2020",
    "kind": "guideline",
    "url": "https://medlineplus.gov/caregiverhealth.html",
    "supports": "সেবাকারীর চাপের চিহ্ন ও ঝুঁকি; কাজের তালিকা থেকে অন্যদের বেছে নিতে দেওয়া; নিজের ঘুম ও ডাক্তার দেখানো",
@@ -6299,7 +6299,7 @@
   {
    "id": "alz-carers",
    "org": "Alzheimer's Society",
-   "title": "Caring for a person with dementia: looking after yourself",
+   "title": "Your emotional wellbeing as a carer for a person with dementia",
    "year": "",
    "kind": "institution",
    "url": "https://www.alzheimers.org.uk/get-support/help-dementia-care/caring-for-person-dementia",
@@ -6474,7 +6474,7 @@
    "kind": "commentary",
    "url": "https://www.dhakatribune.com/amp/bangladesh/289151/study-nearly-47%25-of-women-on-public-transport",
    "reviewed": "2022-06-03",
-   "supports": "ঢাকায় ৮০৫ জন ১৩ থেকে ৩৫ বছরের মেয়ে ও নারীর জরিপ; ছয় মাসে ৬৩.৪% কোনো না কোনো হয়রানির শিকার; ২৯.৪% ভয়ে থাকেন; ২০.৪% বাস বা ট্রেনে ওঠা ছেড়েছেন",
+   "supports": "ঢাকায় ৮০৫ জন ১৩ থেকে ৩৫ বছরের মেয়ে ও নারীর জরিপ; ছয় মাসে ৬৩.৪% কোনো না কোনো হয়রানির শিকার; ২৯.৪% ভয়ে থাকেন; ২০.৪% গণপরিবহনে ওঠা ছেড়েছেন",
    "limits": "সংবাদপত্রের খবর; কীভাবে বাছাই করা হয়েছে লেখা নেই, সমকক্ষ পর্যালোচনা হয়নি; শুধু ঢাকা, তাই গল্পে সংখ্যা বলা হয়নি"
   },
   {
@@ -6550,7 +6550,7 @@
    "kind": "official",
    "url": "https://www.cdc.gov/tobacco/other-tobacco-products/smokeless-tobacco-health-effects.html",
    "reviewed": "2024-05-15",
-   "supports": "ধোঁয়াহীন তামাকে নিকোটিন থাকতে পারে, আর নিকোটিনে নেশা হয়",
+   "supports": "ধোঁয়াহীন তামাকে নিকোটিন থাকে, আর নিকোটিনে নেশা হয়",
    "limits": "যুক্তরাষ্ট্রের তথ্যপাতা; জর্দা ও গুলের নাম আলাদা করে নেই"
   },
   {
@@ -6949,7 +6949,7 @@
    "kind": "study",
    "url": "https://www.thedailystar.net/city/news/sufferings-migrants-spouses-go-unnoticed-1708375",
    "supports": "২০১৪ থেকে ২০১৭ সালে ১,৭৪১ পরিবারের জরিপ: ঘরে থাকা স্ত্রীদের প্রায় ৮৯% অপমানজনক কথা শুনেছেন; একা লাগা, চলাফেরায় বাধা, শ্বশুরবাড়ির নিয়ন্ত্রণ, নিরাপত্তার ভয়; আবার সিদ্ধান্ত নেওয়ার স্বাধীনতাও বেড়েছে",
-   "limits": "খবরের কাগজে গবেষণার সারাংশ; পুরো প্রতিবেদনের সঙ্গে মেলানো হয়নি; দেশের ভেতরে দূরে থাকা স্বামীর স্ত্রীরাও এতে আছেন"
+   "limits": "খবরের কাগজে গবেষণার সারাংশ; ৮৯% কার মধ্যে, লেখা নেই, আর RMMRU-র নিজের বইয়ে (rmmru-2020) এই সংখ্যা নেই: সংখ্যাটা ব্যবহার করবেন না; দেশের ভেতরে দূরে থাকা স্বামীর স্ত্রীরাও এতে আছেন"
   },
   {
    "id": "arokkiaraj-2021",
@@ -7212,6 +7212,16 @@
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4978394/",
    "supports": "ঢাকার ২০০ জন জর্দা, সাদাপাতা বা গুল ব্যবহারকারীর লালায় নিকোটিনের চিহ্ন খুব বেশি; গবেষকেরা একে প্রবল নেশার ইঙ্গিত বলেছেন",
    "limits": "শুধু ঢাকার, বাছাই করা মানুষ; বেশির ভাগ জর্দা দিয়ে পান, গুলের হিসাব আলাদা নেই"
+  },
+  {
+   "id": "rmmru-2020",
+   "org": "RMMRU ও SDC",
+   "title": "Social Cost of Migration: Left-behind Children, Husbands and Wives in Bangladesh",
+   "year": "2020",
+   "kind": "study",
+   "url": "https://www.rmmru.org/newsite/wp-content/uploads/2020/03/Social-Cost-of-Migration.pdf",
+   "supports": "ঘরে থাকা ১,০৯৪ জন স্ত্রী (ছক ৫.১.১): বিদেশে থাকা মানুষের স্ত্রীদের ৬৯.৬% একা লাগা, ৬৬.৯% বাড়তি দায়, ৪৬.৮% হয়রানির ভয়, ৪০.৪% সমাজের বিচার, ৩৩.৭% চলাফেরায় বাধার কথা বলেছেন; দেশের ভেতরে দূরে থাকা মানুষের স্ত্রীদের মধ্যে একা লাগা ৩০.০%, সমাজের বিচার ৩.১%",
+   "limits": "স্ত্রীরা নিজেরা যা বলেছেন; ১২ জেলা; জরিপ ২০১৮ সালে লেখা"
   }
  ]
 }

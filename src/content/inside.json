@@ -118,7 +118,7 @@
     {"kind": "brain", "text": "মস্তিষ্ক ভাবল বিপদ। কয়েকটা জায়গা একসঙ্গে জেগে উঠল।", "moment": "alarm-brain", "evidence": ["kyriakoulis-2025", "feinstein-2013"]},
     {"kind": "messenger", "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।", "moment": "slow-hormones", "evidence": ["dickerson-kemeny-2004", "apa-stress"]},
     {"kind": "organ", "text": "ঘাড়, কপাল আর মাথার পেশি টান হয়ে থাকে।", "moment": "head-tight", "evidence": ["apa-stress"]},
-    {"kind": "feel", "text": "মাথা গরম লাগে, জ্বলে, ভেতরে চাপ চাপ।", "moment": "head-tight", "evidence": ["hossain-2025", "mind-anxiety-symptoms"]},
+    {"kind": "feel", "text": "মাথা গরম লাগে, ব্যথা করে, ভারী ভারী।", "moment": "head-tight", "evidence": ["nhs-anxiety-fear-panic", "hossain-2025", "mind-anxiety-symptoms"]},
     {"kind": "shows", "text": "মাথায় পানি ঢালেন, তেল দেন, কথায় রেগে যান।", "moment": "head-tight", "evidence": ["wahid-2021"]},
     {"kind": "passes", "text": "পেশি ঢিলা হলে, ঘুম হলে চাপটা কমতে পারে।", "moment": "own-brake", "evidence": ["apa-stress", "statpearls-cortisol"]},
     {"kind": "now", "text": "মুখে ঠান্ডা পানি দিন। কাঁধ নামান। চিন্তাটা কাগজে লিখুন।", "moment": "slow-breath", "evidence": ["mind-dissociation-self", "nhs-worries"]}
@@ -251,11 +251,11 @@
     {"kind": "feel", "text": "চোয়াল, কান আর কপালের পাশে ব্যথা।", "moment": "head-tight", "evidence": ["nhs-tmd"]},
     {"kind": "shows", "text": "ঘুমে দাঁত ঘষেন, মুখ খুলতে কষ্ট হয়।", "moment": "head-tight", "evidence": ["nhs-tmd", "mind-anxiety-symptoms"]},
     {"kind": "passes", "text": "চোয়াল ঢিলা রাখলে পেশি বিশ্রাম পায়।", "moment": "settled", "evidence": ["nhs-tmd"]},
-    {"kind": "now", "text": "ঠোঁট বন্ধ, দাঁত ফাঁকা। চোয়াল আলতো মালিশ করুন।", "moment": "slow-breath", "evidence": ["nhs-tmd"]}
+    {"kind": "now", "text": "দাঁত ফাঁকা রাখুন। চোয়াল আলতো মালিশ করুন।", "moment": "slow-breath", "evidence": ["nhs-tmd"]}
    ],
    "say": "দাঁত চেপে ধরেছি। চোয়ালটা একটু ছেড়ে দিই।",
    "family": {"sees": "ঘুমে দাঁতে শব্দ হয়, খেতে কষ্ট।", "says": "পেটে কৃমি হয়েছে।", "better": "দাঁত চেপে ঘুমাও দেখছি। কিছু নিয়ে চাপে আছ?", "evidence": ["nhs-helping-others"]},
-   "doctor": {"first": "ব্যথা না কমলে ডাক্তার বা দাঁতের ডাক্তার দেখান।", "alarms": ["heart", "head"], "evidence": ["nhs-tmd"]},
+   "doctor": {"first": "চোখে কম বা দুটো দেখলে, মাথার চামড়ায় ব্যথা হলে, মুখ না খুললে আজই ডাক্তার। না কমলেও।", "alarms": ["heart", "head"], "evidence": ["nhs-tmd"]},
    "known": {"sure": "দাঁত চাপা আর চাপের সঙ্গে চোয়ালব্যথার যোগ আছে।", "unsure": "চোয়ালব্যথার অন্য কারণও থাকে। বুকব্যথার সঙ্গে হলে সেটা হৃদ্‌রোগ হতে পারে।"}
   },
   {
@@ -265,12 +265,12 @@
    "group": "head",
    "check": false,
    "steps": [
-    {"kind": "off", "text": "চাপ, কম ঘুম। কান চুপচাপ ঘরে নিজের শব্দ শোনে।", "moment": "a-thought", "evidence": ["nhs-tinnitus"]},
-    {"kind": "brain", "text": "মস্তিষ্ক শব্দটাকে বিপদ ভেবে বারবার শোনে।", "moment": "body-watched", "evidence": ["khalsa-2018", "nhs-tinnitus"]},
+    {"kind": "off", "text": "চাপ, কম ঘুম। একদম চুপ ঘরে শব্দটা বেশি টের পাওয়া যায়।", "moment": "a-thought", "evidence": ["nhs-tinnitus"]},
+    {"kind": "brain", "text": "মন বারবার শব্দটার দিকেই ফিরে যায়।", "moment": "body-watched", "evidence": ["khalsa-2018", "nhs-tinnitus"]},
     {"kind": "messenger", "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।", "moment": "slow-hormones", "evidence": ["dickerson-kemeny-2004", "apa-stress"]},
     {"kind": "organ", "text": "শরীর সজাগ থাকে। ছোট শব্দও বড় হয়ে লাগে।", "moment": "on-guard", "evidence": ["nhs-hyperacusis", "cleveland-hypervigilance"]},
-    {"kind": "feel", "text": "কানে ভোঁ ভোঁ, রাতে বেশি।", "moment": "on-guard", "evidence": ["nhs-tinnitus"]},
-    {"kind": "shows", "text": "কান চেপে ধরেন, ভিড় এড়ান।", "moment": "on-guard", "evidence": ["nhs-hyperacusis"]},
+    {"kind": "feel", "text": "কানে ভোঁ ভোঁ, কখনো থামে, কখনো চলে।", "moment": "on-guard", "evidence": ["nhs-tinnitus"]},
+    {"kind": "shows", "text": "কান চেপে ধরেন, ভিড় এড়ান। সব সময় এড়ালে কান আরও স্পর্শকাতর হয়।", "moment": "on-guard", "evidence": ["nhs-hyperacusis"]},
     {"kind": "passes", "text": "চাপ কমলে অনেকের বিরক্তি কমে। শব্দটা থাকতেও পারে।", "moment": "settled", "evidence": ["nhs-tinnitus"]},
     {"kind": "now", "text": "একদম চুপ ঘরে নয়। হালকা শব্দ রাখুন, পাখা বা বৃষ্টি।", "moment": "slow-breath", "evidence": ["nhs-tinnitus"]}
    ],
@@ -409,7 +409,7 @@
      "evidence": ["statpearls-stress", "mccorry-2007"]
     },
     {"kind": "organ", "text": "হজমের কাজ ধীর হয়। পেটে রক্তও কম যায়।", "moment": "belly-knot", "evidence": ["statpearls-stress", "mccorry-2007"]},
-    {"kind": "feel", "text": "পেট মোচড়, গা গুলানো, খিদে নেই।", "moment": "belly-knot", "evidence": ["konturek-2011", "mind-anxiety-symptoms"]},
+    {"kind": "feel", "text": "পেট মোচড়, গা গুলানো, খিদে নেই।", "moment": "belly-knot", "evidence": ["nhs-anxiety-fear-panic", "konturek-2011", "mind-anxiety-symptoms"]},
     {"kind": "shows", "text": "খেতে বসে উঠে যান, পেট চেপে বসেন।", "moment": "belly-knot", "evidence": ["apa-stress"]},
     {"kind": "passes", "text": "শরীর শান্ত হলে পেট আবার কাজে নামে।", "moment": "gut-wakes", "evidence": ["mccorry-2007", "openstax-ans"]},
     {"kind": "now", "text": "পেটে হাত রেখে আস্তে শ্বাস ছাড়ুন। অল্প অল্প খান।", "moment": "slow-breath", "evidence": ["nhs-breathing"]}
@@ -465,7 +465,7 @@
      "moment": "nerve-rush",
      "evidence": ["statpearls-stress", "mccorry-2007"]
     },
-    {"kind": "organ", "text": "শরীর সতর্ক, তলপেটের ছোট চাপও বড় লাগে।", "moment": "body-watched", "evidence": ["khalsa-2018", "mind-anxiety-symptoms"]},
+    {"kind": "organ", "text": "শরীর সতর্ক, তাই বারবার যেতে ইচ্ছে করে।", "moment": "body-watched", "evidence": ["khalsa-2018", "mind-anxiety-symptoms"]},
     {"kind": "feel", "text": "এই তো গেলাম, আবার পাচ্ছে।", "moment": "belly-knot", "evidence": ["mind-anxiety-symptoms"]},
     {"kind": "shows", "text": "বাসে ওঠার আগে, নামাজের আগে বারবার যান।", "moment": "belly-knot", "evidence": ["mind-anxiety-symptoms"]},
     {"kind": "passes", "text": "টেনশন কমলে তাড়াটাও কমতে পারে।", "moment": "settled", "evidence": ["mind-anxiety-symptoms"]},
@@ -797,7 +797,7 @@
     {"kind": "off", "text": "কষ্ট, শোক, অপমান। কখনো ছোট একটা গান।", "moment": "a-thought", "evidence": ["nhs-grief", "crying-review-2018"]},
     {"kind": "brain", "text": "আবেগের কয়েকটা জায়গা একসঙ্গে কাজ করে।", "moment": "memory-rings", "evidence": ["crying-review-2018"]},
     {"kind": "messenger", "text": "মস্তিষ্কের গোড়া থেকে স্নায়ু চোখের গ্রন্থিতে খবর পাঠায়।", "moment": "a-thought", "evidence": ["crying-review-2018"]},
-    {"kind": "organ", "text": "চোখে পানি, গলায় দলা, শ্বাস কাঁপে।", "moment": "throat-tight", "evidence": ["crying-review-2018", "hey-globus"]},
+    {"kind": "organ", "text": "চোখে পানি, গলায় দলা, শ্বাস বদলায়।", "moment": "throat-tight", "evidence": ["ekhuft-globus", "crying-review-2018", "hey-globus"]},
     {"kind": "feel", "text": "কারও হালকা লাগে, কারও লাগে না। দুটোই হয়।", "moment": "low-energy", "evidence": ["crying-review-2018"]},
     {"kind": "shows", "text": "মুখ লুকান, বাথরুমে কাঁদেন, বা পাথর হয়ে যান।", "moment": "low-energy", "evidence": ["nhs-grief"]},
     {"kind": "passes", "text": "পাশে কেউ নরম হয়ে থাকলে বেশি হালকা লাগে।", "moment": "leaning-close", "evidence": ["crying-review-2018"]},
@@ -948,7 +948,7 @@
    "name": "রক্তে চিনি কমে যাওয়া",
    "feels": "ঘাম, কাঁপুনি, খিদে, মাথা ঘোরা, ধড়ফড়, রাগ।",
    "why": "ডায়াবেটিসের ওষুধে বা ইনসুলিনে বেশি হয়।",
-   "asks": "তখনই চিনি মাপা হয়। ডায়াবেটিস থাকলে সঙ্গে সঙ্গে মিষ্টি খান।",
+   "asks": "তখনই চিনি মাপা হয়। ডায়াবেটিস থাকলে সঙ্গে সঙ্গে মিষ্টি খান, ১৫ মিনিট পরে আবার মাপুন। হুঁশ না থাকলে মুখে কিছু নয়, কাত করে শুইয়ে ৯৯৯।",
    "signs": ["shaking", "dizzy", "pounding", "anger"],
    "moment": "shaking",
    "evidence": ["nhs-low-sugar"],
@@ -1002,10 +1002,10 @@
    "name": "চা, কফি, এনার্জি ড্রিংক বেশি",
    "feels": "ধড়ফড়, অস্থির, ঘুম নেই, বারবার প্রস্রাব।",
    "why": "ক্যাফেইন শরীরকে জাগিয়ে রাখে।",
-   "asks": "দিনে কয় কাপ, লিখে রাখুন। আস্তে আস্তে কমান।",
+   "asks": "দিনে কয় কাপ, লিখে রাখুন, কমান। শ্বাসকষ্ট, এলোমেলো কথা বা খিঁচুনি হলে এখনই হাসপাতাল।",
    "signs": ["pounding", "urine", "sleepless", "shaking", "bowel"],
    "moment": "wide-awake",
-   "evidence": ["cleveland-caffeine"]
+   "evidence": ["cleveland-caffeine"], "alarms": ["breath", "confusion", "seizure"]
   },
   {
    "id": "medicine",
@@ -1087,7 +1087,7 @@
    "name": "মদ বা নেশা হঠাৎ ছাড়া",
    "feels": "ঘাম, কাঁপুনি, ধড়ফড়, ভয়, ঘুম নেই।",
    "why": "শরীর অভ্যস্ত ছিল, হঠাৎ না পেয়ে অস্থির।",
-   "asks": "একা হঠাৎ ছাড়া বিপজ্জনক। আগে ডাক্তার, তারপর ছাড়া।",
+   "asks": "একা হঠাৎ ছাড়া বিপজ্জনক। আগে ডাক্তার, তারপর ছাড়া। খুব কাঁপুনি, ভুল দেখা বা যেকোনো খিঁচুনি হলে এখনই ৯৯৯ বা হাসপাতাল।",
    "signs": ["shaking", "sleepless", "pounding", "worry-loop"],
    "moment": "shaking",
    "evidence": ["nhs-alcohol-disorder"],
@@ -1287,7 +1287,7 @@
    "steps": [
     {"kind": "messenger", "text": "হরমোন ওঠে নামে। কেউ কেউ বেশি টের পান।", "moment": "slow-hormones", "evidence": ["nhs-pms"]},
     {"kind": "feel", "text": "কান্না পায়, রাগ হয়, পেট ফাঁপে, ক্লান্ত লাগে।", "moment": "low-energy", "evidence": ["nhs-pms"]},
-    {"kind": "passes", "text": "মাসিক শুরু হলে সাধারণত কমে।", "moment": "settled", "evidence": ["nhs-pms"]},
+    {"kind": "passes", "text": "মাসিক শুরু হলে সাধারণত কমে।", "moment": "settled", "evidence": ["nhs-pmdd", "nhs-pms"]},
     {"kind": "now", "text": "দুই মাস তারিখ আর মন লিখে রাখুন।", "moment": "second-look", "evidence": ["nhs-pms"]}
    ],
    "known": {"sure": "মাসিকের আগে মন আর শরীর বদলানো চেনা ব্যাপার।", "unsure": "ঠিক কেন হয়, পুরো জানা নেই। এটা অজুহাত নয়, ঢংও নয়।"},
@@ -1302,7 +1302,7 @@
     {"kind": "messenger", "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।", "moment": "slow-hormones", "evidence": ["nhs-preg-tired"]},
     {"kind": "feel", "text": "অদ্ভুত স্বপ্ন, দুশ্চিন্তা, একা লাগা।", "moment": "dreaming", "evidence": ["nhs-preg-tired", "nhs-preg-mind"]},
     {"kind": "shows", "text": "চুপ হয়ে যান, কাঁদেন, কাউকে বলেন না।", "moment": "low-energy", "evidence": ["nhs-preg-mind"]},
-    {"kind": "body", "text": "মায়ের উদ্বেগের সঙ্গে শিশুর যোগ মিলেছে, তবে খুব ছোট।", "moment": "leaning-close", "evidence": ["rees-2018"]},
+    {"kind": "body", "text": "মায়ের উদ্বেগের সঙ্গে শিশুর যোগ মিলেছে, তবে ছোট।", "moment": "leaning-close", "evidence": ["rees-2018"]},
     {"kind": "now", "text": "একজনকে বলুন। চেকআপে মনের কথাও বলুন।", "moment": "leaning-close", "evidence": ["nhs-preg-mind"]}
    ],
    "known": {"sure": "গর্ভাবস্থায় মন খারাপ বা উদ্বেগ হতে পারে, সাহায্য আছে।", "unsure": "যোগ মানেই কারণ নয়। পরিবারের কষ্টও মেশানো থাকে। মাকে দোষ দেবেন না।"},
@@ -1402,10 +1402,10 @@
    "words": ["ভোরের রোদ"],
    "group": "back",
    "steps": [
-    {"kind": "now", "text": "সকালে একটু বাইরে দাঁড়ান।", "moment": "settled", "evidence": ["nhs-sad-treatment"]},
+    {"kind": "now", "text": "দিনের আলোয় একটু বাইরে দাঁড়ান।", "moment": "settled", "evidence": ["nhs-sad-treatment"]},
     {"kind": "brain", "text": "চোখ দিয়ে আলোর খবর শরীরের ঘড়িতে যায়।", "moment": "asleep", "evidence": ["statpearls-melatonin"]},
     {"kind": "messenger", "text": "দিনে মেলাটোনিন কম, রাতে বেশি।", "moment": "asleep", "evidence": ["statpearls-melatonin"]},
-    {"kind": "time", "text": "এক দিনে নয়। রোজ একই সময়ে, অভ্যাস করে।", "moment": "settled", "evidence": ["nhs-insomnia", "nhs-sad-treatment"]}
+    {"kind": "time", "text": "এক দিনে নয়। রোজ একটু করে, অভ্যাস করে।", "moment": "settled", "evidence": ["nhs-insomnia", "nhs-sad-treatment"]}
    ],
    "known": {"sure": "আলো আর অন্ধকার শরীরের ঘড়ি মেলায়।", "unsure": "রোদ একাই বিষণ্নতা সারায়, এমন প্রমাণ নেই। আলোর বাক্সেরও প্রমাণ কম।"}
   },

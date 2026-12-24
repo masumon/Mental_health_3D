@@ -130,7 +130,7 @@ export default {
         options: [
           { text: 'বলে ভালো করেছ। একসঙ্গে দেখছি।', fits: true, cue: { view: 'pair', stage: { glow: ['lamp'], mood: 0, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'শান্ত থাকা, দোষ না দেওয়া, একসঙ্গে করা। ভয় দেখানো মানুষটার জোর এখানেই কমে।', evidence: ['unicef-sextortion'] },
           { text: 'ছবি দিতে গেলে কেন?', fits: false, cue: { view: 'face', stage: { glow: ['hush'], mood: 0.4, poses: { hero: 'huddle', near: 'sit' } } }, reply: 'এই প্রশ্নে মুখটা আবার বন্ধ হয়ে যায়। কীভাবে গেল, সে কথা এখন জরুরি নয়।', evidence: ['unicef-sextortion', 'ceop-blackmail'] },
-          { text: 'ছবিটা আমাকে দেখতে হবে না।', fits: true, cue: { view: 'sister', stage: { glow: ['lamp'], mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বড় স্বস্তির কথা। সাহায্য করতে বার্তাগুলোই যথেষ্ট।', evidence: ['nca-sextortion'] },
+          { text: 'ছবিটা আমাকে দেখতে হবে না।', fits: true, cue: { view: 'sister', stage: { glow: ['lamp'], mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বড় স্বস্তির কথা। ছবি না দেখেও পাশে থাকা যায়। তবে কিছু মুছবেন না।', evidence: ['nca-sextortion'] },
           { text: 'দাও, ওকে আমি গালি দিই।', fits: false, cue: { view: 'window', stage: { glow: ['hush', 'pay'], mood: 0.35, poses: { hero: 'startle', near: 'sit' } } }, reply: 'রাগ হওয়া স্বাভাবিক। তবু উত্তর নয়। কথা বন্ধ রাখাটাই এখন কাজের।', evidence: ['nca-sextortion', 'esafety-sextortion'] },
         ],
       },

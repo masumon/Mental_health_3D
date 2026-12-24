@@ -82,7 +82,7 @@ export default {
       state: start('kotha', 'pair', { stretch: 0.6, poses: { hero: 'toRight', near: 'toLeft' } }),
       segments: [
         { text: 'খালা, উনি কি তোমাকে সব বলে দেবেন?', ev: [], voice: 'other', who: 'hero' },
-        { text: 'আপনার কথা আপনার অনুমতি ছাড়া বলা যায় না। দেশের আইনেও এ কথা আছে।', ev: ['bd-mha-2018'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'আপনার কথা গোপন থাকার কথা। রোগীর কাগজ অনুমতি ছাড়া প্রকাশ করা আইনে মানা।', ev: ['mind-in-therapy', 'bd-mha-2018'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'ব্যতিক্রমও আছে। যেমন, কারও প্রাণের বড় বিপদ হলে।', ev: ['mind-in-therapy'], cue: { view: 'apa', stage: { glow: [] } } },
         { text: 'ছোটদের বেলায় মা-বাবা বা অভিভাবকের সম্মতি লাগে।', ev: ['bd-mha-2018'], cue: { view: 'pair' } },
         { text: 'তাই শুরুতেই জিজ্ঞেস করুন: আমার কথা কে কে জানবে?', ev: ['nimh-psychotherapies', 'mind-in-therapy'], cue: { view: 'talk', stage: { poses: { hero: 'tellLeft', apa: 'hear' } } } },
