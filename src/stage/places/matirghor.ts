@@ -141,7 +141,7 @@ export const matirghor: PlaceMaker = ({ high, u }) => {
       { id: 'sister', who: 'jhumur', at: [-0.42, 0, 0.92], turn: 150, pose: 'standing' },
       { id: 'aunt', who: 'rahima', at: [0.98, 0, 1.36], turn: 208, pose: 'wonder', look: { tint: { cloth: '#e6c7a0' } } },
       // Four years earlier: he is three, on his feet in the yard, and points at the hen.
-      { id: 'small', who: 'chotoroton', at: [-0.16, 0, 0.86], turn: -58, pose: 'standing' },
+      { id: 'small', who: 'chotoroton', at: [-0.16, 0, 0.86], turn: -58, pose: 'free' },
     ],
     light: { sun: '#ffe0b0', sunAt: [-3.0, 2.8, 2.8], sunPower: 3.7, sky: '#cfdfe2', ground: '#a88a62', fill: 1.05 },
     shots: {

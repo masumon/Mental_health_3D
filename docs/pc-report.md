@@ -29,7 +29,7 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 - `voice` passed (26 s), `two-mirrors` passed (193 s), both on 110fef3. `hurt-at-home` passed (228 s) with the scene's heading but before the new touch framing: run it again.
 - None of the three was run again with the children's own bodies.
-- Seen by eye: 28 stills, one from each place where a child is, old beside new. The unit test `people.test.ts` reads all 25 models (every joint, face shape and height). In the stills the children look their age, stand right and are clothed; `chotoroton`, `jhumur` and `titli` were not in these pictures. Not kept: the test agent draws the full set.
+- Seen by eye: 28 stills, one from each place where a child is, old beside new. The unit test `people.test.ts` reads all 25 models (every joint, face shape and height). In the stills the children look their age, stand right and are clothed; `chotoroton` and `titli` were looked at afterwards (his hands sank into his belly, now free at his sides); `jhumur` was in none of the pictures. Not kept: the test agent draws the full set.
 - Found: torn trousers on `yusuf` when he hugs his knees, a small hole in `meem`'s dress when she sits ([now](now.md), item 7).
 
 ### 2026-12-24 · `low-mood` polished, job ৬ (Linux, Chromium with software 3D)
