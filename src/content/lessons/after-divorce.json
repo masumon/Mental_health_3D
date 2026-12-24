@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "after-divorce",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "তালাক বা আলাদা হওয়ার পর",
  "subtitle": "মৌসুমীর অর্ধেক খালি ঘর",
  "audience": "যাঁর সংসার ভেঙেছে, তাঁর সন্তান, পরিবার আর পাড়ার মানুষ",
@@ -163,7 +163,7 @@
    "lens": "inside",
    "setting": "urban",
    "state": {
-    "view": "bed",
+    "view": "chest",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -223,7 +223,7 @@
       "two"
      ],
      "poses": {
-      "hero": "awake"
+      "hero": "hold"
      },
      "stretch": 0.7,
      "mood": 0.25
@@ -476,13 +476,13 @@
       "nhs-tiredness"
      ],
      "cue": {
-      "view": "person",
+      "view": "wide",
       "parts": {
-       "prefrontal": "solid",
-       "motor-sensory": "solid",
-       "parietal": "solid",
-       "temporal": "solid",
-       "occipital": "solid",
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
        "white-matter": "hidden",
        "cingulate": "hidden",
        "insula": "hidden",
@@ -492,40 +492,40 @@
        "amygdala": "hidden",
        "hypothalamus": "hidden",
        "pituitary": "hidden",
-       "brainstem": "solid",
-       "cerebellum": "solid",
-       "skin": "ghost",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
        "skull": "hidden",
-       "spine": "ghost",
-       "ribcage": "ghost",
+       "spine": "hidden",
+       "ribcage": "hidden",
        "shoulder-girdle": "hidden",
        "neck-shoulder-muscles": "hidden",
-       "heart-ventricles": "solid",
-       "heart-atria": "solid",
-       "coronary-arteries": "solid",
-       "great-arteries": "solid",
-       "pulmonary-arteries": "solid",
-       "great-veins": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
        "airways": "hidden",
-       "diaphragm": "ghost",
-       "adrenals": "solid",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
        "kidneys": "hidden",
-       "stomach": "ghost",
-       "lungs": "ghost",
-       "bowel": "ghost",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
        "striatum": "hidden",
-       "arm-bones": "ghost",
+       "arm-bones": "hidden",
        "adrenal-core": "hidden",
        "thyroid": "hidden",
        "voice-box": "hidden",
-       "hand-bones": "ghost",
+       "hand-bones": "hidden",
        "eyes": "hidden",
        "irises": "hidden",
        "tear-glands": "hidden",
        "nose": "hidden",
        "bladder": "hidden",
        "womb": "hidden",
-       "pelvis": "ghost",
+       "pelvis": "hidden",
        "pineal": "hidden",
        "vessel-wall": "hidden",
        "red-cells": "hidden",
@@ -547,34 +547,35 @@
       "highlight": [],
       "labels": [],
       "paths": [],
+      "cut": 0,
+      "narrow": 0,
       "physiology": {
        "heartRate": 66,
        "breathRate": 12,
        "breathDepth": 0.35,
        "tension": 0.17
       },
-      "cut": 0,
-      "ease": 10,
-      "narrow": 0,
       "stage": {
-       "inside": 1,
-       "thoughts": [],
+       "inside": 0,
        "away": [
         "aunt",
         "girl",
         "she",
         "one",
         "two"
-       ]
+       ],
+       "poses": {
+        "hero": "low"
+       }
       }
      },
      "audio": null
     },
     {
      "id": "tl-body-5",
-     "text": "তবে বুকে তীব্র চাপ বা ব্যথা হলে মনের কষ্ট ধরে নেবেন না। আগে হাসপাতাল।",
+     "text": "তবে বুকে তীব্র চাপ বা ব্যথা হলে মনের কষ্ট ধরে নেবেন না।",
      "start": 21.3,
-     "end": 28.7,
+     "end": 27.4,
      "evidence": [
       "nhs-chest-pain"
      ],
@@ -679,9 +680,113 @@
       }
      },
      "audio": null
+    },
+    {
+     "id": "tl-body-5b",
+     "text": "আগে হাসপাতাল।",
+     "start": 27.4,
+     "end": 30.4,
+     "evidence": [
+      "nhs-chest-pain"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "away": [
+        "aunt",
+        "girl",
+        "she",
+        "one",
+        "two"
+       ],
+       "poses": {
+        "hero": "notice"
+       }
+      }
+     },
+     "audio": null
     }
    ],
-   "duration": 28.7
+   "duration": 30.4
   },
   {
    "id": "tl-thoughts",
@@ -782,6 +887,9 @@
      "cue": {
       "view": "face",
       "stage": {
+       "poses": {
+        "hero": "press"
+       },
        "thoughts": [
         "লোকে কী বলবে?",
         "মেয়েটার কী হবে?"
@@ -793,16 +901,35 @@
     },
     {
      "id": "tl-thoughts-3",
-     "text": "কখনো একটু হালকাও লাগে। তারপর সেই হালকা লাগার জন্যই লজ্জা।",
+     "text": "কখনো একটু হালকাও লাগে।",
      "start": 6.8,
-     "end": 13.1,
+     "end": 9.9,
      "evidence": [],
      "cue": {
       "view": "chest",
       "stage": {
        "thoughts": [],
+       "mood": 0.1,
        "poses": {
-        "hero": "hold"
+        "hero": "loosen"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "tl-thoughts-3b",
+     "text": "তারপর সেই হালকা লাগার জন্যই লজ্জা।",
+     "start": 9.9,
+     "end": 14.1,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "mood": 0.35,
+       "poses": {
+        "hero": "ashamed"
        }
       }
      },
@@ -811,8 +938,8 @@
     {
      "id": "tl-thoughts-4",
      "text": "মানুষ বেঁচে থাকলেও শোক হয়। দুঃখ, রাগ, অপরাধবোধ, অসাড়তা একসঙ্গে আসতে পারে। কোনো ঠিক নিয়ম নেই।",
-     "start": 13.1,
-     "end": 22.8,
+     "start": 14.1,
+     "end": 23.8,
      "evidence": [
       "nhs-grief"
      ],
@@ -821,7 +948,7 @@
       "ease": 7,
       "stage": {
        "poses": {
-        "hero": "tired"
+        "hero": "absent"
        }
       }
      },
@@ -897,7 +1024,7 @@
      }
     ]
    },
-   "duration": 22.8
+   "duration": 23.8
   },
   {
    "id": "tl-tap",
@@ -1372,7 +1499,7 @@
       "oliffe-2022"
      ],
      "cue": {
-      "view": "pair",
+      "view": "wide",
       "stage": {
        "poses": {
         "near": "tired",
@@ -1993,7 +2120,8 @@
      "start": 22,
      "end": 31.6,
      "evidence": [
-      "bd-16699"
+      "bd-16699",
+      "bd-legal-aid-2000"
      ],
      "cue": {
       "view": "talk"
@@ -2363,7 +2491,8 @@
    "en": "Legal aid",
    "meaning": "দেনমোহর, ভরণপোষণ বা সন্তানের বিষয়ে সরকারি পরামর্শের ফোন, ১৬৬৯৯।",
    "evidence": [
-    "bd-16699"
+    "bd-16699",
+    "bd-legal-aid-2000"
    ]
   }
  ],
@@ -2439,7 +2568,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "মৌসুমী, তিতলি ও জাহিদের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি, দৃশ্যগুলো এখনো চালিয়ে দেখা হয়নি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: ভারী শরীর বাইরে থেকে, হালকা লাগা আর লজ্জা আলাদা, বুকে ব্যথায় আগে হাসপাতাল নিজের ছবিতে। কথা একই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 308.9
+ "duration": 311.6
 }
