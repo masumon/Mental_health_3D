@@ -17,6 +17,12 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 
 ---
 
+## 2026-12-25 · ক্লাউড: PC-র Claude Code-এর জন্য সাজানো · শেষ
+
+- করা হলো: ছোট `CLAUDE.md`; `next-step`, `phone-speed`, `plate-scene`, `body-layers` skill; `.claude/skills`-এ সব skill-এর কপি (`node tools/skills.mjs`); tool-এর নিয়ম: থাকলে ব্যবহার, না থাকলে বসানো; থেমে যাওয়া এজেন্টদের সারি মোছা। অ্যাপের code বদলায়নি
+- চালানো হয়েছে: skill-এর নাম ও link মেলানো। PC-তে Claude Code দিয়ে চালানো হয়নি
+- পরের ধাপ: PC-তে `/next-step`; পরিকল্পনার ধাপ ০, ফোনে শুরুর মাপ
+
 ## 2026-12-24 · PC: আসল ফোনে সার্জিক্যাল অডিট, সব ৫৪ চরিত্রের মুখ, বাংলা কণ্ঠ ও ফাইনাল APK · শেষ
 
 - করা হলো: (১) Vivo V2317 (Android 15)-এ ২১টি পাতা/৩ডি দৃশ্য সার্জিক্যাল অডিট ও সব ফিক্স: মেমোরি লিক (৮৩০ MB → `__engine = null` + `forceContextLoss`), `#/plan` রঙ/প্রস্থ, বাটনে `user-select: none`, লোডিং বার পজিশন, ফোনে `pixelRatio` `1.5` ক্যাপ, এনাটমি টিস্যুর সাবসারফেস/clearcoat (`material.ts`), রাতের দৃশ্যে মুখের আলো ও ভাসমান চিন্তার স্পষ্টতা (`Stage.ts`), ও সাইকোলজিক্যাল UI/টাইপোগ্রাফি/গ্লাস-ডেপথ পলিশ (`styles.css`); (২) MakeHuman CC0 থেকে **সব ৫৪ জন চরিত্রের** ১৮টি মুখের ভাব ও ঠোঁট নড়া (`build.mjs`) বিল্ড; (৩) Libra-TTS বাংলা কণ্ঠ (`libra.py` `onnx/` + `tokenizers 1.0` ফিক্স) নামিয়ে `calm` (১৮) ও `panic-inside` (৮২) — মোট ১০০ লাইন (৩ MB) অ্যাপে প্যাক (`assets-and-licences.md`-এ মালিকের অনুমতিসহ); (৪) ৬২ গল্পের `docs/review/clinical-review.docx` (৫,৩০২ লাইন, ৬৮৯ সূত্র) তৈরি

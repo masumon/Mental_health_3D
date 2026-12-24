@@ -14,6 +14,8 @@
 
 ## ০. Antigravity, এভাবে শুরু করুন
 
+> **Claude Code হলে:** শুধু `/next-step` লিখুন। নিয়মটা [next-step](../.agents/skills/next-step/SKILL.md) skill-এ।
+
 মালিক প্রতিবার শুধু এটুকু লিখবেন:
 
 ```text
@@ -764,11 +766,11 @@ if (type(path).startsWith("video/")) {
 | অ্যাপ | React 19, Vite 8, TypeScript 7, Three.js 0.188 | MIT / Apache-2.0 | সব | আছে |
 | ব্রাউজার পরীক্ষা | Playwright, Vitest | Apache-2.0 / MIT | সব ধাপ | আছে |
 | মানুষ | MakeHuman আর Blender-এর MPFB | output CC0 | ৭ | আছে; skin pack ০১, ০২ ও hair ০১ CC0; hair ০২, ০৩ CC BY, নাম দিতে হবে [S5] |
-| আঁকা, কাপড়, আলো | Blender LTS (needs.md-এ ৪.৫; নতুন LTS ৫.২ [S6]) | GPL, ছবি আপনার | ৬, ৭ | বসাতে মালিকের হ্যাঁ |
+| আঁকা, কাপড়, আলো | Blender LTS (needs.md-এ ৪.৫; নতুন LTS ৫.২ [S6]) | GPL, ছবি আপনার | ৬, ৭ | মালিক বলেছেন বসানো আছে (২৫ ডিসেম্বর) |
 | শরীর | BodyParts3D (human-atlas-এর সাজানো ফাইল) | CC BY 4.0, নাম দিতে হবে [S7] | ৪ | আছে |
 | নারী অঙ্গ, ফুসফুস | HuBMAP / HRA | assets-and-licences.md দেখুন | ৪ | আছে |
 | texture, আকাশের আলো | Poly Haven, ambientCG | CC0 | ৬ | নামানোর আগে ফাইলের পাতায় licence মিলিয়ে নিন |
-| ভিডিও | FFmpeg | LGPL/GPL, অ্যাপে ঢোকে না | ৬ | বসাতে মালিকের হ্যাঁ |
+| ভিডিও | FFmpeg | LGPL/GPL, অ্যাপে ঢোকে না | ৬ | মালিক বলেছেন বসানো আছে (২৫ ডিসেম্বর) |
 | ঠোঁট | Rhubarb Lip Sync, Blender add-on | MIT | ৭ | ঐচ্ছিক |
 | ফোনে মাপ | adb, `chrome://inspect` | বিনামূল্যে | ০, ১, ৬ | skill `test-on-phone` |
 | অনেক ছবি আঁকা | SheepIt render farm | নিজের PC দিয়ে point জমিয়ে | ৮ | account লাগে, তাই মালিকের সিদ্ধান্ত; ফাইল অন্যের PC-তে যায় |
@@ -779,7 +781,7 @@ if (type(path).startsWith("video/")) {
 
 আগে থেকে আছে, ধাপে ব্যবহার করুন: `body` (৪), `make-person` (৭), `make-place` (৬), `make-story` (৫), `polish-scene` (৭, ৮), `fix-checks` (সব), `test-on-phone` (০, ১, ৬)।
 
-তিনটা নতুন লাগবে। যে ধাপে প্রথম দরকার, সেই ধাপের শুরুতে বানান, আর AGENTS.md-এর Skills ছকে এক সারি করে। Antigravity `.agents/skills/<নাম>/SKILL.md` নিজে পড়ে; বানানোর পর `/skills reload` [S9]।
+তিনটা নতুন, ২৫ ডিসেম্বর বানানো হয়েছে, আবার বানাতে হবে না। Antigravity `.agents/skills/<নাম>/SKILL.md` নিজে পড়ে; বানানোর পর `/skills reload` [S9]।
 
 `.agents/skills/phone-speed/SKILL.md`
 
@@ -900,7 +902,7 @@ AGENTS.md এখনই ২১,৪০০ byte, আর এক rule ফাইলে
 ## ২০. শুধু মালিক ঠিক করবেন
 
 1. Libra কণ্ঠ থাকবে, নাকি স্বেচ্ছাসেবকের কণ্ঠ।
-2. PC-তে Blender ও FFmpeg বসানো, ফোনে debug APK।
+2. ফোনে debug APK।
 3. নিচের bar-এর নতুন চার নাম (৩.১)।
 4. ধাপ ৬-এর পরে সব গল্পে প্লেট, নাকি আগের মতো।
 5. Z-Anatomy, SheepIt, MetaHuman: নেবেন কি না। না নিলে কিছু আটকায় না।

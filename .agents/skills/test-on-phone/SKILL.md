@@ -1,6 +1,6 @@
 ---
 name: test-on-phone
-description: Puts the app on a real Android phone and measures it: APK, speed, heat, battery, offline, TalkBack, Bengali voice. Use for jobs 2, 8 and 9 of the work list, or when asked for an APK.
+description: 'Puts the app on a real Android phone and measures it: APK, speed, heat, battery, offline, TalkBack, Bengali voice. Use for jobs 2, 8 and 9 of the work list, or when asked for an APK.'
 ---
 
 # Test on a phone

@@ -1,6 +1,6 @@
 ---
 name: polish-scene
-description: Makes an existing scene look real and alive: light, pose, camera, faces, cloth, movement. Use for job 6 of the work list, or when someone says a scene looks fake, stiff, empty or like a doll.
+description: 'Makes an existing scene look real and alive: light, pose, camera, faces, cloth, movement. Use for job 6 of the work list, or when someone says a scene looks fake, stiff, empty or like a doll.'
 ---
 
 # Polish a scene
