@@ -1,0 +1,3612 @@
+{
+ "note": "Written by tools/content/problems.mjs. Edit it there.",
+ "problems": [
+  {
+   "id": "panic-inside",
+   "place": "mess",
+   "pose": "storm",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
+    "evidence": [
+     "kyriakoulis-2025",
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "nhs-wales-panic"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "storm",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "msd-hyperventilation"
+     ]
+    },
+    {
+     "id": "dizzy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "msd-hyperventilation",
+      "meuret-ritz-2010"
+     ]
+    },
+    {
+     "id": "numb",
+     "spot": "hands",
+     "pose": "ground",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "msd-hyperventilation"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "storm",
+     "evidence": [
+      "nhs-anxiety-fear-panic"
+     ]
+    },
+    {
+     "id": "dying",
+     "spot": "whole",
+     "pose": "storm",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "baker-2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panic-attack",
+   "place": null,
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
+    "evidence": [
+     "kyriakoulis-2025",
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "evidence": [
+      "nhs-anxiety-fear-panic"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "mccorry-2007"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "evidence": [
+      "msd-hyperventilation"
+     ]
+    },
+    {
+     "id": "dizzy",
+     "spot": "head",
+     "evidence": [
+      "msd-hyperventilation",
+      "meuret-ritz-2010"
+     ]
+    },
+    {
+     "id": "numb",
+     "spot": "hands",
+     "evidence": [
+      "msd-hyperventilation"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "evidence": [
+      "nhs-wales-panic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tension",
+   "place": "uthan",
+   "pose": "tired",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
+    "evidence": [
+     "kyriakoulis-2025",
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "hot-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "hossain-2025"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "hossain-2025",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "nice-gad-assess",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhs-gad",
+      "who-anxiety"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "nhs-gad",
+      "richards-2020"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "hossain-2025"
+     ]
+    },
+    {
+     "id": "dizzy",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "nhs-gad"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "count",
+     "evidence": [
+      "nhs-gad"
+     ]
+    },
+    {
+     "id": "urine",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unreality",
+   "place": "campus",
+   "pose": "absent",
+   "brain": {
+    "moment": "far-away",
+    "text": "শরীরের খবর পড়ার জায়গা কম সাড়া দিতে দেখা গেছে।",
+    "evidence": [
+     "medford-2016"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "unreal",
+     "spot": "face",
+     "pose": "strange",
+     "evidence": [
+      "nhs-dissociative",
+      "msd-dpdr"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-adrenal",
+      "carter-goldstein-2015"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "sleep-dissociation-2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sleep-paralysis",
+   "place": "ghor",
+   "pose": "frozen",
+   "brain": {
+    "moment": "asleep",
+    "text": "মন জাগল। স্বপ্নের ঘুমের পেশি-ঢিলা ভাব তখনো কাটেনি।",
+    "evidence": [
+     "cleveland-sleep-paralysis"
+    ]
+   },
+   "signs": [
+    {
+     "id": "nightmare",
+     "spot": "whole",
+     "pose": "frozen",
+     "evidence": [
+      "nhs-sleep-paralysis",
+      "cleveland-sleep-paralysis"
+     ]
+    },
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "frozen",
+     "evidence": [
+      "nhs-sleep-paralysis",
+      "olunu-2018"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "frozen",
+     "evidence": [
+      "nhs-sleep-paralysis",
+      "nhs-insomnia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nightmares",
+   "place": "khat",
+   "pose": "frozen",
+   "brain": {
+    "moment": "dreaming",
+    "text": "স্বপ্নের ঘুমে ছবি আর আবেগের জায়গা জেগে থাকে।",
+    "evidence": [
+     "nir-tononi-2010",
+     "sharon-2024"
+    ]
+   },
+   "hormone": {
+    "moment": "nerve-rush",
+    "text": "ঘুম ভাঙতেই স্নায়ু সতর্ক, বুক ধড়ফড়।",
+    "evidence": [
+     "statpearls-stress",
+     "cleveland-nightmare"
+    ]
+   },
+   "signs": [
+    {
+     "id": "nightmare",
+     "spot": "whole",
+     "pose": "frozen",
+     "evidence": [
+      "nhs-nightmares",
+      "cleveland-nightmare"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "frozen",
+     "evidence": [
+      "cleveland-nightmare"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "frozen",
+     "evidence": [
+      "cleveland-nightmare"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "frozen",
+     "evidence": [
+      "nhs-nightmares",
+      "nhs-insomnia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "low-mood",
+   "place": "uthan",
+   "pose": "absent",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "একটা জায়গা নয়, কয়েকটা জালের যোগাযোগ বদলায়।",
+    "evidence": [
+     "kaiser-2015"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কারও কর্টিসল একটু বেশি থাকে, সবার নয়।",
+    "evidence": [
+     "stetler-miller-2011"
+    ]
+   },
+   "signs": [
+    {
+     "id": "flat",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-depression-symptoms",
+      "who-depression"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "nhs-depression-symptoms",
+      "who-depression"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "nhs-depression-symptoms",
+      "selim-2010"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "absent",
+     "evidence": [
+      "wahid-2021",
+      "kaiser-2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "body-pain",
+   "place": "uthan",
+   "pose": "cramp",
+   "brain": {
+    "moment": "body-watched",
+    "text": "শরীরের ছোট খবরও মস্তিষ্কে বড় হয়ে পৌঁছায়।",
+    "evidence": [
+     "khalsa-2018",
+     "rcpsych-mus"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "nhs-mus",
+      "selim-2010"
+     ]
+    },
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "startle",
+     "evidence": [
+      "ekhuft-globus",
+      "nhs-mus"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "ekhuft-globus",
+      "nhs-palpitations"
+     ]
+    },
+    {
+     "id": "numb",
+     "spot": "hands",
+     "pose": "strange",
+     "evidence": [
+      "nhs-mus",
+      "ekhuft-globus"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "wahid-2021",
+      "hossain-2025"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "rcpsych-mus",
+      "nhs-child-anxiety-disorders"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "count",
+     "evidence": [
+      "rcpsych-mus",
+      "ohst-2018"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phobia",
+   "place": "lift",
+   "pose": "rooted",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "জিনিসটা চোখে পড়তেই মস্তিষ্ক বিপদ ধরে নিল।",
+    "evidence": [
+     "kyriakoulis-2025",
+     "nhs-phobias"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "jolt",
+     "evidence": [
+      "nhs-phobias"
+     ]
+    },
+    {
+     "id": "dizzy",
+     "spot": "head",
+     "pose": "lost",
+     "evidence": [
+      "nhs-phobias"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-phobias",
+      "nhs-tremor"
+     ]
+    },
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "jolt",
+     "evidence": [
+      "nhs-phobias"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-phobias"
+     ]
+    },
+    {
+     "id": "blood-faint",
+     "spot": "whole",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-fainting",
+      "leicspart-needles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control-at-home",
+   "place": "bhara",
+   "pose": "hold",
+   "brain": {
+    "moment": "on-guard",
+    "text": "মস্তিষ্ক সারাক্ষণ বিপদ খোঁজে। এটা নিজেকে বাঁচানোর উপায়।",
+    "evidence": [
+     "cleveland-hypervigilance"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "startle",
+     "spot": "face",
+     "pose": "startle",
+     "evidence": [
+      "cleveland-hypervigilance"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "who-vaw"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "who-vaw"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-hypervigilance",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "who-vaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "before-marriage",
+   "place": "kone",
+   "pose": "wipe",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
+    "evidence": [
+     "dickerson-2008"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "dry-mouth",
+     "spot": "face",
+     "pose": "throat",
+     "evidence": [
+      "nhs-dry-mouth",
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhs-stress",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "count",
+     "evidence": [
+      "nhs-stress",
+      "nhs-gad"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "nhs-gad"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-year",
+   "place": "heshel",
+   "pose": "tired",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
+    "evidence": [
+     "dickerson-2008"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "tired",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-stress",
+      "egner-2023"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "apa-stress",
+      "nhs-stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pregnancy",
+   "place": "brishti",
+   "pose": "belly",
+   "brain": {
+    "moment": "a-thought",
+    "text": "মন খারাপ বা উদ্বেগ কারও কারও এই সময়েই প্রথম আসে।",
+    "evidence": [
+     "nhs-preg-mind"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।",
+    "evidence": [
+     "nhs-preg-tired"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-preg-tired"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-preg-vomit",
+      "nhs-preg-tired"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-preg-tired"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-preg-tired",
+      "nhs-preg-mind"
+     ]
+    },
+    {
+     "id": "nightmare",
+     "spot": "whole",
+     "pose": "startle",
+     "evidence": [
+      "nhs-preg-tired"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "postpartum",
+   "place": "atur",
+   "pose": "cradleAway",
+   "brain": {
+    "moment": "wide-awake",
+    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "evidence": [
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "প্রথম দিনেই হরমোন দ্রুত আগের মাপে নামে।",
+    "evidence": [
+     "womenshealth-ppd"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "cradleAway",
+     "evidence": [
+      "nhs-postnatal-depression"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "cradleAway",
+     "evidence": [
+      "nhs-postnatal-depression",
+      "witkowska-2024"
+     ]
+    },
+    {
+     "id": "flat",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "nhs-postnatal-depression"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "cradleAway",
+     "evidence": [
+      "nhs-tiredness",
+      "womenshealth-ppd"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "cradleAway",
+     "evidence": [
+      "nhs-best-start-crying"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "childless",
+   "place": "akika",
+   "pose": "toLeft",
+   "brain": {
+    "moment": "memory-rings",
+    "text": "কষ্টের স্মৃতি আগে মনে আসে।",
+    "evidence": [
+     "kohler-2015"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "throat",
+     "evidence": [
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-grief"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "apa-stress",
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "rcpsych-depression"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caught-between",
+   "place": "bansh",
+   "pose": "ground",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চাপে গুছিয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
+    "evidence": [
+     "yang-2018",
+     "arnsten-2009"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-stress",
+      "nimh-men"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhs-stress",
+      "nimh-men"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "apa-stress",
+      "nhs-stress"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "ground",
+     "evidence": [
+      "nimh-men",
+      "nhs-anger"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nimh-men"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hurt-at-home",
+   "place": "tul",
+   "pose": "hold",
+   "brain": {
+    "moment": "on-guard",
+    "text": "মস্তিষ্ক সারাক্ষণ বিপদ খোঁজে। এটা নিজেকে বাঁচানোর উপায়।",
+    "evidence": [
+     "cleveland-hypervigilance"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "startle",
+     "spot": "face",
+     "pose": "startle",
+     "evidence": [
+      "cleveland-hypervigilance"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-hypervigilance"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "nimh-men",
+      "cleveland-hypervigilance"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "nhs-stress",
+      "nimh-men"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhs-stress",
+      "nimh-men"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "huddle",
+     "evidence": [
+      "huntley-2019"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after-divorce",
+   "place": "adha",
+   "pose": "gaze",
+   "brain": {
+    "moment": "memory-rings",
+    "text": "কষ্টের স্মৃতি আগে মনে আসে।",
+    "evidence": [
+     "kohler-2015"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "healthdirect-divorce",
+      "richards-2020"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "apa-stress",
+      "konturek-2011"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-tiredness",
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-grief"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "nhs-grief"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voices",
+   "place": "bazar",
+   "pose": "listen",
+   "brain": {
+    "moment": "a-thought",
+    "text": "বাইরে শব্দ নেই। তবু কথা শোনার জায়গা সক্রিয় হতে দেখা গেছে।",
+    "evidence": [
+     "jardri-voices"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-psychosis",
+      "sleep-dissociation-2015"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nimh-psychosis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ocd",
+   "place": "kol",
+   "pose": "standing",
+   "brain": {
+    "moment": "second-look",
+    "text": "\"বিপদ কেটে গেছে\", এই সংকেত দুর্বল থাকতে পারে।",
+    "evidence": [
+     "shephard-2021"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "standing",
+     "evidence": [
+      "nhs-ocd-symptoms"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "jolt",
+     "evidence": [
+      "nhs-ocd-symptoms",
+      "openstax-ans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "place": "ranna",
+   "pose": "standing",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চাপের সময় জানা জিনিসও মনে আনা কঠিন হয়।",
+    "evidence": [
+     "shields-2017"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "lost",
+     "evidence": [
+      "nhs-memory",
+      "shields-2017"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "standing",
+     "evidence": [
+      "nhs-memory"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "standing",
+     "evidence": [
+      "apa-stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bipolar",
+   "place": "mess",
+   "pose": "write",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চিন্তা কখনো খুব দ্রুত, কখনো থেমে যাওয়া। কারণ পুরো জানা নেই।",
+    "evidence": [
+     "nhs-bipolar"
+    ]
+   },
+   "signs": [
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-bipolar",
+      "rcpsych-bipolar"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "nhs-bipolar"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-bipolar"
+     ]
+    },
+    {
+     "id": "flat",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "nhs-bipolar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jinn-or-fit",
+   "place": "sondhya",
+   "pose": "absent",
+   "brain": {
+    "moment": "far-away",
+    "text": "মস্তিষ্কের গঠন ঠিক আছে। জায়গাগুলোর একসঙ্গে কাজের ধরন বদলায়।",
+    "evidence": [
+     "ninds-fnd"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "nhsscot-fds"
+     ]
+    },
+    {
+     "id": "unreal",
+     "spot": "face",
+     "pose": "strange",
+     "evidence": [
+      "nhs-dissociative",
+      "nhsscot-fds"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "absent",
+     "evidence": [
+      "nhs-anxiety-fear-panic"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "absent",
+     "evidence": [
+      "nhs-anxiety-fear-panic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "men",
+   "place": "mess",
+   "pose": "call",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চাপে গুছিয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
+    "evidence": [
+     "yang-2018",
+     "arnsten-2009"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "jaw",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "nhs-stress",
+      "nimh-men"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nimh-men",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "nimh-men"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "nimh-men",
+      "wahid-2021"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nimh-men"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anger",
+   "place": "chulo",
+   "pose": "rooted",
+   "head": [
+    -0.06,
+    0.13
+   ],
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চাপে গুছিয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
+    "evidence": [
+     "yang-2018",
+     "arnsten-2009"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-anger"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "jolt",
+     "evidence": [
+      "nhs-anger"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-anger",
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "hot-head",
+     "spot": "head",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-anger",
+      "wahid-2021"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-tremor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marriage-health",
+   "place": null,
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
+    "evidence": [
+     "dickerson-2008"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "evidence": [
+      "nhs-erection"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "evidence": [
+      "bd-men-worry-2022",
+      "phw-psychosexual"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attraction",
+   "place": "poth",
+   "pose": "phone",
+   "brain": {
+    "moment": "fond",
+    "text": "টান আর আনন্দের পথ বেশি কাজ করে।",
+    "evidence": [
+     "acevedo-2012"
+    ]
+   },
+   "hormone": {
+    "moment": "pull",
+    "text": "ডোপামিন বলে: চাই। ভালো লাগবে, এ কথা দেয় না।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "mccorry-2007",
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "blush",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "nhs-blushing"
+     ]
+    },
+    {
+     "id": "dry-mouth",
+     "spot": "face",
+     "pose": "throat",
+     "evidence": [
+      "nhs-dry-mouth",
+      "openstax-ans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "child-fear",
+   "age": "child",
+   "place": "tuni",
+   "pose": "storm",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
+    "evidence": [
+     "kyriakoulis-2025",
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-child-anxiety",
+      "rch-anxiety"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-adrenal",
+      "cdc-child-anxiety"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "nhs-child-anxiety"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "nhs-child-anger",
+      "nhs-child-anxiety"
+     ]
+    },
+    {
+     "id": "nightmare",
+     "spot": "whole",
+     "pose": "startle",
+     "evidence": [
+      "nhs-nightmares",
+      "nhs-child-anxiety"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "rch-anxiety"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-mirrors",
+   "age": "teen",
+   "place": "bichana",
+   "pose": "bagSit",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "ভেবে থামার অংশ সবার শেষে পাকে।",
+    "evidence": [
+     "nimh-teen-brain"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "মস্তিষ্কের ডাকে হরমোন বের হতে শুরু করে। তাই বয়ঃসন্ধি।",
+    "evidence": [
+     "raisingchildren-puberty"
+    ]
+   },
+   "signs": [
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "nhs-pms",
+      "shimbo-2024"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "raisingchildren-puberty",
+      "cdc-sleep"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-pms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exam-bullying",
+   "age": "teen",
+   "place": "porar",
+   "pose": "blank",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চাপের সময় জানা জিনিসও মনে আনা কঠিন হয়।",
+    "evidence": [
+     "shields-2017",
+     "yang-2018"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-exam-stress"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-exam-stress"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-exam-stress"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "shields-2017"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "nhs-exam-stress"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-ans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "online-threat",
+   "age": "teen",
+   "place": "janala",
+   "pose": "phone",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
+    "evidence": [
+     "dickerson-2008"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "nhs-tremor",
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "mccorry-2007"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-child-anxiety"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "apa-stress",
+      "nhs-insomnia"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "nhs-child-anxiety"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "huddle",
+     "evidence": [
+      "rahman-2023"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "all-eyes",
+   "place": "klas",
+   "pose": "paper",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
+    "evidence": [
+     "dickerson-2008"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "blush",
+     "spot": "face",
+     "pose": "paper",
+     "evidence": [
+      "nhs-social-anxiety"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "paper",
+     "evidence": [
+      "nhs-social-anxiety",
+      "nhs-tremor"
+     ]
+    },
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "paper",
+     "evidence": [
+      "hey-globus"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "paper",
+     "evidence": [
+      "nhs-social-anxiety"
+     ]
+    },
+    {
+     "id": "dry-mouth",
+     "spot": "face",
+     "pose": "paper",
+     "evidence": [
+      "nhs-dry-mouth",
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "paper",
+     "evidence": [
+      "nhs-social-anxiety"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autism",
+   "age": "child",
+   "place": "chorki",
+   "pose": "cover",
+   "brain": {
+    "moment": "on-guard",
+    "text": "শব্দ, আলো, ছোঁয়ার খবর একসঙ্গে এসে ভিড় করে।",
+    "evidence": [
+     "openstax-senses",
+     "nas-sensory"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "ringing",
+     "spot": "head",
+     "pose": "cover",
+     "evidence": [
+      "nas-sensory",
+      "nhs-hyperacusis"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "storm",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "nas-meltdown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adhd",
+   "age": "child",
+   "place": "shreni",
+   "pose": "gaze",
+   "brain": {
+    "moment": "a-thought",
+    "text": "মন ধরে রাখার অংশের যোগাযোগ একটু অন্য রকম দেখা গেছে।",
+    "evidence": [
+     "nimh-adhd-brain"
+    ]
+   },
+   "signs": [
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-adhd-young"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "cdc-adhd-class"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food-and-body",
+   "age": "teen",
+   "place": "thala",
+   "pose": "ground",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "শক্তি কমলে মন বসে না। একই চিন্তা ঘোরে।",
+    "evidence": [
+     "cci-starvation"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "nhs-eating"
+     ]
+    },
+    {
+     "id": "dizzy",
+     "spot": "head",
+     "pose": "ground",
+     "evidence": [
+      "nhs-eating"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-eating"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "count",
+     "evidence": [
+      "cci-starvation",
+      "nhs-eating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-more",
+   "age": "teen",
+   "place": "dupur",
+   "pose": "phone",
+   "brain": {
+    "moment": "pull",
+    "text": "টানের পথ জেগে ওঠে। চাওয়া বাড়ে, আনন্দ তত নয়।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "hormone": {
+    "moment": "asleep",
+    "text": "পর্দার আলো মেলাটোনিন কমায়। ঘুমের ডাক দেরিতে আসে।",
+    "evidence": [
+     "lebourgeois-2017",
+     "statpearls-melatonin"
+    ]
+   },
+   "signs": [
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "lebourgeois-2017"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "cleveland-eye-strain"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "cleveland-eye-strain"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "yang-2018",
+      "nhs-tiredness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shame-cycle",
+   "place": null,
+   "brain": {
+    "moment": "pull",
+    "text": "টানের পথ জেগে ওঠে। চাওয়া বাড়ে, আনন্দ তত নয়।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "evidence": [
+      "nm-pornography-2026"
+     ]
+    },
+    {
+     "id": "flat",
+     "spot": "face",
+     "evidence": [
+      "nm-pornography-2026"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "evidence": [
+      "nm-pornography-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coming-back",
+   "place": "chhauni",
+   "pose": "tired",
+   "brain": {
+    "moment": "pull",
+    "text": "টানের পথ জেগে ওঠে। চাওয়া বাড়ে, আনন্দ তত নয়।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "hormone": {
+    "moment": "pull",
+    "text": "ডোপামিন বলে: চাই। ভালো লাগবে, এ কথা দেয় না।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "signs": [
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "storm",
+     "evidence": [
+      "nhs-alcohol-2026"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "nhs-alcohol-2026"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "nhs-alcohol-2026",
+      "nida-treatment"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "nida-treatment"
+     ]
+    },
+    {
+     "id": "flat",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nida-treatment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gambling",
+   "place": "dokan",
+   "pose": "tired",
+   "brain": {
+    "moment": "pull",
+    "text": "টানের পথ জেগে ওঠে। চাওয়া বাড়ে, আনন্দ তত নয়।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "hormone": {
+    "moment": "pull",
+    "text": "ডোপামিন বলে: চাই। ভালো লাগবে, এ কথা দেয় না।",
+    "evidence": [
+     "berridge-robinson-2016"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "openstax-ans",
+      "nhs-stress"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "storm",
+     "evidence": [
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "rcpsych-gambling"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "rcpsych-gambling"
+     ]
+    },
+    {
+     "id": "worry-loop",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "rcpsych-gambling"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "huddle",
+     "evidence": [
+      "rcpsych-gambling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after-flood",
+   "place": "badh",
+   "pose": "startle",
+   "brain": {
+    "moment": "memory-rings",
+    "text": "টুকরো স্মৃতি বেজে ওঠে, তারিখ ছাড়া।",
+    "evidence": [
+     "brewin-2018"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "startle",
+     "spot": "face",
+     "pose": "startle",
+     "evidence": [
+      "koyra-2020",
+      "nhs-ptsd"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "nimh-ptsd"
+     ]
+    },
+    {
+     "id": "nightmare",
+     "spot": "whole",
+     "pose": "startle",
+     "evidence": [
+      "koyra-2020",
+      "nhs-ptsd"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "koyra-2020",
+      "nhs-ptsd"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "storm",
+     "evidence": [
+      "openstax-ans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after-trauma",
+   "place": "mor",
+   "pose": "rooted",
+   "brain": {
+    "moment": "memory-rings",
+    "text": "টুকরো স্মৃতি বেজে ওঠে, তারিখ ছাড়া।",
+    "evidence": [
+     "brewin-2018"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "startle",
+     "spot": "face",
+     "pose": "jolt",
+     "evidence": [
+      "nhs-ptsd",
+      "who-ptsd"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "jolt",
+     "evidence": [
+      "nimh-ptsd"
+     ]
+    },
+    {
+     "id": "shaking",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "nhs111w-ptsd"
+     ]
+    },
+    {
+     "id": "unreal",
+     "spot": "face",
+     "pose": "lost",
+     "evidence": [
+      "nhs-ptsd",
+      "nhs-dissociative"
+     ]
+    },
+    {
+     "id": "nightmare",
+     "spot": "whole",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-ptsd"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-ptsd"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-ptsd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grief",
+   "place": "kash",
+   "pose": "toLeft",
+   "brain": {
+    "moment": "memory-rings",
+    "text": "কষ্টের স্মৃতি আগে মনে আসে।",
+    "evidence": [
+     "kohler-2015"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "startle",
+     "evidence": [
+      "mariecurie-grief",
+      "hey-globus"
+     ]
+    },
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-grief",
+      "mariecurie-grief"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "nhs-grief",
+      "crying-review-2018"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "children-away",
+   "place": "baranda",
+   "pose": "tired",
+   "brain": {
+    "moment": "wide-awake",
+    "text": "গরম লাগা, ঘুম ভাঙা, একা ঘর। তিনটা একসঙ্গে মনকে ভারী করে।",
+    "evidence": [
+     "nhs-loneliness",
+     "nhs-menopause-symptoms"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "ডিম্বাশয়ের হরমোন কমে, ওঠানামা করে।",
+    "evidence": [
+     "nhsw-menopause"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "nhs-menopause-symptoms"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-menopause-symptoms"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-menopause-symptoms"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhsw-menopause"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-loneliness"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-tiredness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "old-age",
+   "age": "older",
+   "place": "dawa",
+   "pose": "sit",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "একটা জায়গা নয়, কয়েকটা জালের যোগাযোগ বদলায়।",
+    "evidence": [
+     "kaiser-2015"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কারও কর্টিসল একটু বেশি থাকে, সবার নয়।",
+    "evidence": [
+     "stetler-miller-2011"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "tired",
+     "evidence": [
+      "nia-depression"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "tired",
+     "evidence": [
+      "nia-depression"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-memory"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-loneliness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-minutes",
+   "place": "ghor",
+   "pose": "side",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
+    "evidence": [
+     "kyriakoulis-2025",
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "dying",
+     "spot": "whole",
+     "pose": "side",
+     "evidence": [
+      "mind-panic-help",
+      "nhs-anxiety-fear-panic"
+     ]
+    },
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "side",
+     "evidence": [
+      "nhs-chest-pain"
+     ]
+    },
+    {
+     "id": "blood-faint",
+     "spot": "whole",
+     "pose": "side",
+     "evidence": [
+      "nhs-fainting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-to-go",
+   "place": "uthan",
+   "pose": "press",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "একটা জায়গা নয়, কয়েকটা জালের যোগাযোগ বদলায়।",
+    "evidence": [
+     "kaiser-2015"
+    ]
+   },
+   "signs": [
+    {
+     "id": "chest-tight",
+     "spot": "chest",
+     "pose": "press",
+     "evidence": [
+      "nhs-chest-pain"
+     ]
+    },
+    {
+     "id": "numb",
+     "spot": "hands",
+     "pose": "press",
+     "evidence": [
+      "nhs-stroke"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-low-mood"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "place": "pukur",
+   "pose": "belly",
+   "brain": {
+    "moment": "second-look",
+    "text": "ঘটনাকে আবার ভেবে দেখলে ভয়ের জায়গার সাড়া কমে।",
+    "evidence": [
+     "buhle-2014"
+    ]
+   },
+   "hormone": {
+    "moment": "own-brake",
+    "text": "কর্টিসল মস্তিষ্ককে বলে: যথেষ্ট হয়েছে।",
+    "evidence": [
+     "statpearls-cortisol"
+    ]
+   },
+   "signs": [
+    {
+     "id": "breath",
+     "spot": "chest",
+     "pose": "storm",
+     "evidence": [
+      "nhs-breathing"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "tired",
+     "evidence": [
+      "nhsinform-pmr",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhs-insomnia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "epilepsy",
+   "place": "tiffin",
+   "pose": "awake",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "একদল কোষে হঠাৎ বাড়তি বিদ্যুৎ সংকেত।",
+    "evidence": [
+     "who-epilepsy"
+    ]
+   },
+   "signs": [
+    {
+     "id": "unreal",
+     "spot": "face",
+     "pose": "strange",
+     "evidence": [
+      "nidirect-epilepsy",
+      "epilepsy-action"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "epilepsy-action"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "absent",
+     "evidence": [
+      "epilepsy-action"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm-inside",
+   "place": "jhor",
+   "pose": "huddle",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
+    "evidence": [
+     "dickerson-2008"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "shimbo-2024",
+      "nhs-mood-swings-empty"
+     ]
+    },
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "startle",
+     "evidence": [
+      "statpearls-stress"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "statpearls-stress",
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "flat",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "nhs-mood-swings-empty"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "crying-review-2018"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slow-learning",
+   "age": "child",
+   "place": "matirghor",
+   "pose": "hold",
+   "brain": {
+    "moment": "thinking-dims",
+    "text": "চাপে গুছিয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
+    "evidence": [
+     "yang-2018",
+     "arnsten-2009"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "কেউ বিচার করছে মনে হলে কর্টিসল বেশি বাড়তে দেখা গেছে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "dickerson-2008"
+    ]
+   },
+   "signs": [
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "konturek-2011",
+      "rch-anxiety"
+     ]
+    },
+    {
+     "id": "foggy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-dyslexia",
+      "yang-2018"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "nhs-child-anxiety"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "child-bride",
+   "age": "teen",
+   "place": "chula",
+   "pose": "stir",
+   "brain": {
+    "moment": "on-guard",
+    "text": "মস্তিষ্ক সারাক্ষণ বিপদ খোঁজে। এটা নিজেকে বাঁচানোর উপায়।",
+    "evidence": [
+     "cleveland-hypervigilance"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "konturek-2011",
+      "statpearls-stress"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "apa-stress",
+      "konturek-2011"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-tiredness",
+      "nhs-child-depression"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cdc-sleep"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-child-depression"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "breakup",
+   "place": "hall",
+   "pose": "phone",
+   "brain": {
+    "moment": "body-watched",
+    "text": "মনের আঘাতে এমন কিছু জায়গা জাগে, যা শরীরের ব্যথায়ও জাগে।",
+    "evidence": [
+     "kross-2011"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "ccf-breakup"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "ccf-breakup",
+      "nhs-depression-symptoms"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "brook-breakup"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-tiredness"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-loneliness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "child-away",
+   "age": "child",
+   "place": "hostel",
+   "pose": "huddle",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "চেনা গলা নেই, চেনা গন্ধ নেই। মস্তিষ্ক সাবধান হয়।",
+    "evidence": [
+     "aboutkidshealth-homesick",
+     "kyriakoulis-2025"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "aboutkidshealth-homesick"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "huddle",
+     "evidence": [
+      "aboutkidshealth-homesick"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "huddle",
+     "evidence": [
+      "aboutkidshealth-homesick"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "aboutkidshealth-homesick",
+      "thi-2021"
+     ]
+    },
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "huddle",
+     "evidence": [
+      "hey-globus"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "huddle",
+     "evidence": [
+      "aboutkidshealth-homesick"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-homes",
+   "place": "duighor",
+   "pose": "huddle",
+   "brain": {
+    "moment": "body-watched",
+    "text": "মনের আঘাতে এমন কিছু জায়গা জাগে, যা শরীরের ব্যথায়ও জাগে।",
+    "evidence": [
+     "kross-2011"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "pounding",
+     "spot": "chest",
+     "pose": "huddle",
+     "evidence": [
+      "mccorry-2007",
+      "openstax-ans"
+     ]
+    },
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "huddle",
+     "evidence": [
+      "hey-globus"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "richards-2020",
+      "goldstein-2013"
+     ]
+    },
+    {
+     "id": "tears",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "naseer-2021"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "huddle",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "huddle",
+     "evidence": [
+      "apa-stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quiet-child",
+   "age": "child",
+   "place": "bencho",
+   "pose": "sit",
+   "brain": {
+    "moment": "alarm-brain",
+    "text": "কথা বলার ডাক এলেই মস্তিষ্ক বিপদ ধরে। শরীর জমে যায়।",
+    "evidence": [
+     "nhs-selective-mutism"
+    ]
+   },
+   "hormone": {
+    "moment": "adrenaline",
+    "text": "স্নায়ু আর অ্যাড্রিনালিন সারা শরীরকে তৈরি করে।",
+    "evidence": [
+     "openstax-adrenal",
+     "statpearls-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "throat",
+     "spot": "neck",
+     "pose": "throat",
+     "evidence": [
+      "nhs-selective-mutism",
+      "hey-globus"
+     ]
+    },
+    {
+     "id": "unreal",
+     "spot": "face",
+     "pose": "strange",
+     "evidence": [
+      "nhs-selective-mutism"
+     ]
+    },
+    {
+     "id": "belly",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhs-child-anxiety-disorders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carer",
+   "place": "sebaghor",
+   "pose": "toLeft",
+   "brain": {
+    "moment": "wide-awake",
+    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "evidence": [
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "cortisol",
+    "text": "চাপ না থামলে শরীর ক্ষয় হয়। এই সাড়ায় কর্টিসলও থাকে।",
+    "evidence": [
+     "mcewen-2019",
+     "dickerson-kemeny-2004"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-tiredness"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "tired",
+     "evidence": [
+      "owh-caregiver"
+     ]
+    },
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "press",
+     "evidence": [
+      "owh-caregiver"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "owh-caregiver"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "owh-caregiver",
+      "fca-frustration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long-illness",
+   "place": "dorji",
+   "pose": "toLeft",
+   "brain": {
+    "moment": "body-watched",
+    "text": "পা নেই, তবু তার খবর আসে। মস্তিষ্ক সেটা সত্যিই টের পায়।",
+    "evidence": [
+     "cam-phantom"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-dialysis",
+      "rcpsych-physical"
+     ]
+    },
+    {
+     "id": "dizzy",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "nhs-dialysis"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "rcpsych-physical"
+     ]
+    },
+    {
+     "id": "appetite",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "rcpsych-physical"
+     ]
+    },
+    {
+     "id": "anger",
+     "spot": "face",
+     "pose": "storm",
+     "evidence": [
+      "kcuk-haemodialysis"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "rcpsych-physical"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wife-left-home",
+   "place": "dughori",
+   "pose": "notice",
+   "brain": {
+    "moment": "wide-awake",
+    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "evidence": [
+     "goldstein-2013"
+    ]
+   },
+   "hormone": {
+    "moment": "slow-hormones",
+    "text": "চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে।",
+    "evidence": [
+     "dickerson-kemeny-2004",
+     "apa-stress"
+    ]
+   },
+   "signs": [
+    {
+     "id": "tight-head",
+     "spot": "head",
+     "pose": "blank",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "aches",
+     "spot": "back",
+     "pose": "neck",
+     "evidence": [
+      "apa-stress"
+     ]
+    },
+    {
+     "id": "sleepless",
+     "spot": "face",
+     "pose": "awake",
+     "evidence": [
+      "goldstein-2013",
+      "richards-2020"
+     ]
+    },
+    {
+     "id": "tired",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-tiredness",
+      "nhs-iron-anaemia"
+     ]
+    },
+    {
+     "id": "alone",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-loneliness"
+     ]
+    }
+   ]
+  }
+ ]
+}

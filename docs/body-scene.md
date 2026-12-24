@@ -64,6 +64,14 @@ const { first, alarms, ev } = doctorOf('chest-tight'); // what goes to a doctor 
 
 What is known, what is disputed and what to build next: [the body guide](body-guide.md).
 
+## One problem on one body: `#/body/of-<lesson>`
+
+58 of the 62 stories have a page of their own in "শরীর": the story's own person, in the story's own room. It opens on the first sign as others see it, goes in **through the same spot**, says what the mind feels, and gives the doctor's part. Then the head (brain, then nerves and hormones), then the other signs. If one of its signs can be a physical emergency, the danger signs and ৯৯৯ come before anything else.
+
+- **What belongs to which problem:** `tools/content/problems.mjs`, one row a problem, every sign with its source. `node tools/content/problems.mjs` writes `src/content/problems.json` (what the page reads) and [body-coverage](body-coverage.md) (the table). A test fails when they are out of date.
+- **Where the camera stands:** `around()` in `src/ui/frames.ts` works it out from the room's own `face` picture. If a pose holds the head elsewhere, give that row `head: [sideways, up]` in metres.
+- **To add a sign to a problem:** write the sign in `inside.json` if it is new, then its id and source in the row. Nothing else.
+
 ## Where it lives
 
 | File | What is in it |

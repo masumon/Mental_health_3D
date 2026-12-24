@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import type { Inside } from '../content/inside';
+import { useEffect, useState } from 'react';
+import { GROUPS, TOPICS } from '../content';
+import { loadProblems, type Inside } from '../content/inside';
 import { Icon } from './icons';
 import { Listen } from './Listen';
 import { useInside } from './useInside';
@@ -39,8 +40,24 @@ export function InsideList() {
           ))}
         </>
       )}
+      {data && !group && <Problems />}
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
     </main>
+  );
+}
+
+/** Every problem, and what it does in the body. Adult topics are not named here, as on the page of topics. */
+function Problems() {
+  const [ids, setIds] = useState<Set<string>>(new Set());
+  useEffect(() => { let live = true; loadProblems().then((all) => { if (live) setIds(new Set(all.map((p) => p.id))); }, () => {}); return () => { live = false; }; }, []);
+  return (
+    <section aria-labelledby="in-problems">
+      <h2 id="in-problems">কোন সমস্যায় শরীরে কী হয়</h2>
+      {GROUPS.map((g) => {
+        const of = TOPICS.filter((t) => t.group === g.id && !t.adultOnly && ids.has(t.id));
+        return of.length > 0 && <details key={g.id}><summary>{g.name}</summary><ul className="problems">{of.map((t) => <li key={t.id}><a href={`#/body/of-${t.id}`}>{t.title}</a></li>)}</ul></details>;
+      })}
+    </section>
   );
 }
 

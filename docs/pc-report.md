@@ -14,6 +14,7 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 - [ ] `npm run stills` (all): the shader fix of 4d2dae9f changes every scene with the light beam; then `python tools/review/changed.py <copy of the old stills>` and look at the changed ones
 - [ ] After job ৯ (easy for everyone), browser suites: `access`, `accessLesson`, `accessWorlds`, `quiet`, `ways`, `practice`, `voice`, `attraction`, `carer`, `long-illness`, `quiet-child`, `slow-learning`. In the cloud `access` (in three parts), `quiet`, `ways` and `practice` passed; the others were not run
 - [ ] On a phone, after job ৯: the bars behind the clock and the phone's own buttons follow the light in dawn, dusk and night (`Shell.java`); the picture in the list of recent apps is empty, on an Android before 13 too (`MainActivity.java`). Both were compiled against the Android classes only
+- [ ] After the page of one problem's body (`#/body/of-<lesson>`): browser suites `inside`, `body`, `access`. No still changes. Seen by eye in the cloud only
 - [ ] Gradle: `cd android`, `.\gradlew.bat assembleDebug`, alone, with nothing else running
 
 ## For the owner

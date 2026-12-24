@@ -1,4 +1,6 @@
 import type { AgeId } from '../body/picture.mjs';
+import type { PlaceId } from '../stage/places/ids';
+import type { PoseId } from '../stage/poses';
 
 /** What the row of steps is about. The names people read are in `kinds` of inside.json. */
 export type StepKind = 'off' | 'brain' | 'messenger' | 'organ' | 'feel' | 'shows' | 'passes' | 'now' | 'body' | 'time';
@@ -32,3 +34,15 @@ export interface InsideData {
 let kept: Promise<InsideData> | null = null;
 /** Loaded only when someone asks what is happening inside, so the first screen stays light. */
 export const loadInside = () => (kept ??= import('./inside.json').then((m) => m.default as unknown as InsideData).catch((e) => { kept = null; throw e; }));
+
+/** One sign of one problem: what is seen from outside, and where on the body the way in is. Its words are the sign's own. */
+export interface ProblemSign { id: string; spot: 'head' | 'face' | 'neck' | 'chest' | 'belly' | 'hands' | 'back' | 'whole'; pose?: PoseId; evidence: string[] }
+interface ProblemStep { moment: string; text: string; evidence: string[] }
+/** A problem and the signs that belong to it. `id` is the lesson's. Written by tools/content/problems.mjs */
+export interface Problem { id: string; age?: AgeId; place: PlaceId | null; pose?: PoseId;
+  /** Metres sideways and up, where this pose holds the head elsewhere than the room's close picture expects. */
+  head?: [number, number];
+  brain: ProblemStep; hormone?: ProblemStep; signs: ProblemSign[] }
+
+let problems: Promise<Problem[]> | null = null;
+export const loadProblems = () => (problems ??= import('./problems.json').then((m) => (m.default as unknown as { problems: Problem[] }).problems).catch((e) => { problems = null; throw e; }));
