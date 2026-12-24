@@ -1,5 +1,7 @@
 // Authoring source for the Panic Attack lesson. `npm run content` turns this into
 // src/content/lessons/panic-attack.json with subtitle timestamps.
+import { back, chest, into, lungs, person as whole, start } from './shared.mjs';
+
 const calm = { heartRate: 70, breathRate: 14, breathDepth: 0.45, tension: 0 };
 const alarm = { heartRate: 124, breathRate: 27, breathDepth: 0.75, tension: 0.8 };
 const cortexGhost = { prefrontal: 'ghost', 'motor-sensory': 'ghost', parietal: 'ghost', temporal: 'ghost', occipital: 'ghost' };
@@ -12,7 +14,7 @@ const person = { skin: 'ghost', ...cortexSolid, brainstem: 'solid', cerebellum: 
 export default {
   schemaVersion: '1.1.0',
   id: 'panic-attack',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'প্যানিক অ্যাটাক',
   subtitle: 'হঠাৎ তীব্র ভয়ের সময় মস্তিষ্ক ও শরীরে কী ঘটে',
   audience: 'প্রাপ্তবয়স্ক সাধারণ মানুষ, পরিবার ও শিক্ষার্থী',
@@ -83,13 +85,15 @@ export default {
     },
     {
       id: 'breath', title: 'শ্বাস, মাথা ঘোরা, ঝিনঝিন',
-      state: { view: 'breathing', parts: { skin: 'ghost', ribcage: 'ghost', ...breath }, highlight: [], labels: ['airways', 'diaphragm'], paths: [], physiology: calm, cut: 0 },
+      state: start('mess', 'face', { away: ['near', 'mate'], poses: { hero: 'storm' }, mood: 0.35 }, { physiology: calm }),
       segments: [
-        { text: 'শ্বাস নিলে ডায়াফ্রাম নিচে নামে, পাঁজর বাইরের দিকে সরে, আর ফুসফুসে বাতাস ঢোকে।', ev: ['openstax-breathing'], cue: { highlight: ['diaphragm'] } },
-        { text: 'ভয়ের সময় শ্বাস দ্রুত হয়। কেউ কেউ শরীরের দরকারের চেয়ে বেশি শ্বাস নিতে থাকেন।', ev: ['openstax-breathing', 'meuret-ritz-2010'], cue: { physiology: alarm, highlight: [] } },
-        { text: 'তখন রক্তে কার্বন ডাই-অক্সাইড কমে যায়। এতে মাথা হালকা লাগা, ঠোঁটের চারপাশে বা আঙুলে ঝিনঝিন, আর দম না পাওয়ার অনুভূতি হতে পারে।', ev: ['msd-hyperventilation', 'meuret-ritz-2010'], cue: { highlight: ['airways'], view: 'upper' } },
-        { text: 'তাই এই সময় জোর করে বড় বড় শ্বাস নিলে অস্বস্তি বাড়তে পারে। হালকা ও আরামের শ্বাসই ভালো।', ev: ['meuret-ritz-2010', 'nhs-breathing'], cue: { physiology: { ...calm, breathRate: 9 }, highlight: [], view: 'breathing' } },
-        { text: 'তবে শ্বাসকষ্টের অন্য কারণও থাকে, যেমন হাঁপানি বা হৃদরোগ। সব শ্বাসকষ্টকে প্যানিক ভাববেন না।', ev: ['msd-hyperventilation', 'nhs-chest-pain'] },
+        { text: 'শ্বাস নিলে ডায়াফ্রাম নিচে নামে, পাঁজর বাইরের দিকে সরে, আর ফুসফুসে বাতাস ঢোকে।', ev: ['openstax-breathing'], cue: { ...into('breathing', lungs), highlight: ['diaphragm'], labels: ['airways', 'diaphragm'] } },
+        { text: 'ভয়ের সময় শ্বাস দ্রুত হয়।', ev: ['openstax-breathing', 'meuret-ritz-2010'], cue: { ...back('face'), labels: [], physiology: alarm } },
+        { id: 'breath-2b', text: 'কেউ কেউ শরীরের দরকারের চেয়ে বেশি শ্বাস নিতে থাকেন।', ev: ['openstax-breathing', 'meuret-ritz-2010'], cue: into('breathing', lungs) },
+        { text: 'তখন রক্তে কার্বন ডাই-অক্সাইড কমে যায়।', ev: ['msd-hyperventilation', 'meuret-ritz-2010'], cue: { ...into('upper', lungs), highlight: ['airways'] } },
+        { id: 'breath-3b', text: 'এতে মাথা হালকা লাগা, ঠোঁটের চারপাশে বা আঙুলে ঝিনঝিন, আর দম না পাওয়ার অনুভূতি হতে পারে।', ev: ['msd-hyperventilation', 'meuret-ritz-2010'], cue: back('desk', { poses: { hero: 'blank' }, stretch: 0.3 }) },
+        { text: 'তাই এই সময় জোর করে বড় বড় শ্বাস নিলে অস্বস্তি বাড়তে পারে। হালকা ও আরামের শ্বাসই ভালো।', ev: ['meuret-ritz-2010', 'nhs-breathing'], cue: { view: 'chest', physiology: { ...calm, breathRate: 9 }, stage: { poses: { hero: 'belly' }, stretch: 0, mood: 0.1 } } },
+        { text: 'তবে শ্বাসকষ্টের অন্য কারণও থাকে, যেমন হাঁপানি বা হৃদরোগ। সব শ্বাসকষ্টকে প্যানিক ভাববেন না।', ev: ['msd-hyperventilation', 'nhs-chest-pain'], cue: { view: 'talk', stage: { place: 'chamber', mood: 0 } } },
       ],
     },
     {
@@ -125,27 +129,29 @@ export default {
     },
     {
       id: 'cope', title: 'সেই মুহূর্তে কী করবেন',
-      state: { view: 'breathing', parts: { skin: 'ghost', ribcage: 'ghost', ...breath, ...heart }, highlight: [], labels: [], paths: ['vagus'], physiology: { heartRate: 78, breathRate: 7, breathDepth: 0.5, tension: 0 }, cut: 0 },
+      state: start('mess', 'face', { away: ['near', 'mate'], poses: { hero: 'storm' }, mood: 0.35, stretch: 0.2 }, { physiology: { ...alarm, heartRate: 108, breathRate: 20 } }),
       segments: [
         { text: 'আগে ভেবে দেখুন, এটি আপনার চেনা প্যানিকের মতো কি না। নতুন ধরনের বুকব্যথা বা বিপদচিহ্ন থাকলে এই ধাপগুলো নয়, আগে জরুরি সাহায্য।', ev: ['nhs-heart-attack', 'nhs-chest-pain'] },
-        { text: 'নিরাপদ হলে যেখানে আছেন সেখানেই থাকুন। নিজেকে মনে করান, এটি প্যানিকের ঢেউ, এটি কেটে যাবে।', ev: ['nhs-wales-panic'] },
-        { text: 'জোর না করে হালকা শ্বাস নিন, ধীরে ছাড়ুন। চাইলে মনে মনে গুনতে পারেন। মাথা ঘুরলে গোনা থামিয়ে স্বাভাবিক শ্বাসে ফিরুন।', ev: ['nhs-breathing', 'meuret-ritz-2010'], cue: { highlight: ['diaphragm'], labels: ['diaphragm'] } },
-        { text: 'মনোযোগ আশপাশে আনুন। পাঁচটি জিনিস দেখুন, চারটি ছুঁয়ে দেখুন, তিনটি শব্দ শুনুন।', ev: ['nhsinform-grounding'], cue: { highlight: [], labels: [] } },
-        { text: 'এগুলো চিকিৎসার বিকল্প নয়, আর সবার ক্ষেত্রে সমান কাজও করে না। কাজ না হলে সেটা আপনার ব্যর্থতা নয়।', ev: ['meuret-ritz-2010', 'nhsinform-grounding'] },
+        { text: 'নিরাপদ হলে যেখানে আছেন সেখানেই থাকুন। নিজেকে মনে করান, এটি প্যানিকের ঢেউ, এটি কেটে যাবে।', ev: ['nhs-wales-panic'], cue: { view: 'pair', stage: { away: ['mate'], poses: { hero: 'ground' }, mood: 0.25 } } },
+        { text: 'জোর না করে হালকা শ্বাস নিন, ধীরে ছাড়ুন।', ev: ['nhs-breathing', 'meuret-ritz-2010'], cue: { view: 'chest', physiology: { heartRate: 88, breathRate: 7, breathDepth: 0.5, tension: 0 }, ease: 5, stage: { poses: { hero: 'belly' }, stretch: 0, mood: 0.1 } } },
+        { id: 'cope-3b', text: 'চাইলে মনে মনে গুনতে পারেন। মাথা ঘুরলে গোনা থামিয়ে স্বাভাবিক শ্বাসে ফিরুন।', ev: ['nhs-breathing', 'meuret-ritz-2010'], cue: { ...into('breathing', { ...lungs, ...chest, airways: 'solid', diaphragm: 'solid' }), paths: ['vagus'], highlight: ['diaphragm'] } },
+        { text: 'মনোযোগ আশপাশে আনুন। পাঁচটি জিনিস দেখুন, চারটি ছুঁয়ে দেখুন, তিনটি শব্দ শুনুন।', ev: ['nhsinform-grounding'], cue: { ...back('wide', { poses: { hero: 'around' }, glow: ['window', 'lamp', 'book', 'glass', 'bottle'], inTurn: true }), physiology: calm } },
+        { text: 'এগুলো চিকিৎসার বিকল্প নয়, আর সবার ক্ষেত্রে সমান কাজও করে না। কাজ না হলে সেটা আপনার ব্যর্থতা নয়।', ev: ['meuret-ritz-2010', 'nhsinform-grounding'], cue: { view: 'pair', stage: { poses: { hero: 'toLeft' }, glow: [], mood: 0 } } },
       ],
       note: 'শ্বাসের গতি শুধু উদাহরণ। আপনার আরামই আসল মাপ।',
     },
     {
       id: 'help', title: 'কখন সাহায্য নেবেন',
-      state: { view: 'person', parts: person, highlight: [], labels: [], paths: [], physiology: calm, cut: 0 },
+      state: start('chamber', 'talk', {}, { physiology: calm }),
       segments: [
-        { text: 'বুকে চাপ বা চেপে ধরা ব্যথা, হঠাৎ শুরু হয়ে না কমা বুকব্যথা, ব্যথা হাতে, ঘাড়ে, চোয়ালে বা পিঠে ছড়ানো, তীব্র শ্বাসকষ্ট, জ্ঞান হারানো: এগুলোকে কখনো প্যানিক ভেবে বসে থাকবেন না।', ev: ['nhs-heart-attack', 'nhs-chest-pain'], cue: { highlight: ['heart-ventricles', 'coronary-arteries'], labels: ['heart-ventricles'], overlay: 'emergency' } },
-        { text: 'বাংলাদেশে জরুরি অ্যাম্বুলেন্সের জন্য ৯৯৯ নম্বরে ফোন করুন।', ev: ['bd-999'], cue: { overlay: 'emergency' } },
-        { text: 'বারবার অ্যাটাক হলে, বা আবার হবে এই ভয়ে কাজ, পড়া বা বাইরে যাওয়া বন্ধ হয়ে গেলে চিকিৎসক বা মানসিক স্বাস্থ্য পেশাজীবীর সঙ্গে কথা বলুন। কার্যকর চিকিৎসা আছে।', ev: ['nhs-wales-panic', 'nhs-anxiety-fear-panic'], cue: { highlight: [], labels: [] } },
-        { text: 'প্যানিক অ্যাটাক ভয়ংকর লাগে, কিন্তু এটি বোঝা যায়, আর এর সাহায্যও আছে। আপনি একা নন।', ev: ['nhs-wales-panic'] },
+        { text: 'বুকে চাপ বা চেপে ধরা ব্যথা, হঠাৎ শুরু হয়ে না কমা বুকব্যথা, ব্যথা হাতে, ঘাড়ে, চোয়ালে বা পিঠে ছড়ানো, তীব্র শ্বাসকষ্ট, জ্ঞান হারানো: এগুলোকে কখনো প্যানিক ভেবে বসে থাকবেন না।', ev: ['nhs-heart-attack', 'nhs-chest-pain'], cue: { ...into('person', whole), highlight: ['heart-ventricles', 'coronary-arteries'], labels: ['heart-ventricles'], overlay: 'emergency' } },
+        { text: 'বাংলাদেশে জরুরি অ্যাম্বুলেন্সের জন্য ৯৯৯ নম্বরে ফোন করুন।', ev: ['bd-999'], cue: { ...back('door', { glow: ['door'] }), labels: [], overlay: 'emergency' } },
+        { text: 'বারবার অ্যাটাক হলে, বা আবার হবে এই ভয়ে কাজ, পড়া বা বাইরে যাওয়া বন্ধ হয়ে গেলে চিকিৎসক বা মানসিক স্বাস্থ্য পেশাজীবীর সঙ্গে কথা বলুন। কার্যকর চিকিৎসা আছে।', ev: ['nhs-wales-panic', 'nhs-anxiety-fear-panic'], cue: { view: 'talk', stage: { glow: [] } } },
+        { text: 'প্যানিক অ্যাটাক ভয়ংকর লাগে, কিন্তু এটি বোঝা যায়, আর এর সাহায্যও আছে। আপনি একা নন।', ev: ['nhs-wales-panic'], cue: { view: 'trio', stage: { place: 'tong' } } },
       ],
     },
   ],
+  casting: { chamber: { hero: 'rakib', near: 'tanvir' } },
   keyTerms: [
     { term: 'প্যানিক অ্যাটাক', en: 'Panic attack', meaning: 'হঠাৎ আসা তীব্র ভয় ও শারীরিক লক্ষণের ঢেউ।', evidence: ['nhs-wales-panic'] },
     { term: 'প্যানিক ডিসঅর্ডার', en: 'Panic disorder', meaning: 'বারবার অপ্রত্যাশিত অ্যাটাক এবং অন্তত এক মাস ধরে পরের অ্যাটাক নিয়ে দুশ্চিন্তা। শুধু পেশাজীবীই এটি নির্ণয় করতে পারেন।', evidence: ['nhs-wales-panic'] },
@@ -172,5 +178,8 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-22', note: 'প্রথম prototype, বিশেষজ্ঞের পর্যালোচনা বাকি।' }],
+  revisions: [
+    { version: '0.1.0', date: '2026-12-22', note: 'প্রথম prototype, বিশেষজ্ঞের পর্যালোচনা বাকি।' },
+    { version: '0.2.0', date: '2026-12-24', note: 'শ্বাস, সামলানো ও সাহায্যের দৃশ্যে রাকিব: আগে বাইরে, পরে ভেতরে, আবার বাইরে। কথা একই। বিশেষজ্ঞ দেখেননি।' },
+  ],
 };

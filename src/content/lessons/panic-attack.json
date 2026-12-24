@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "panic-attack",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "প্যানিক অ্যাটাক",
  "subtitle": "হঠাৎ তীব্র ভয়ের সময় মস্তিষ্ক ও শরীরে কী ঘটে",
  "audience": "প্রাপ্তবয়স্ক সাধারণ মানুষ, পরিবার ও শিক্ষার্থী",
@@ -610,18 +610,48 @@
    "id": "breath",
    "title": "শ্বাস, মাথা ঘোরা, ঝিনঝিন",
    "state": {
-    "view": "breathing",
+    "view": "face",
     "parts": {
-     "skin": "ghost",
-     "ribcage": "ghost",
-     "airways": "solid",
-     "diaphragm": "solid"
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
     },
     "highlight": [],
-    "labels": [
-     "airways",
-     "diaphragm"
-    ],
+    "labels": [],
     "paths": [],
     "physiology": {
      "heartRate": 70,
@@ -629,7 +659,18 @@
      "breathDepth": 0.45,
      "tension": 0
     },
-    "cut": 0
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "poses": {
+      "hero": "storm"
+     },
+     "mood": 0.35
+    }
    },
    "segments": [
     {
@@ -641,7 +682,55 @@
       "openstax-breathing"
      ],
      "cue": {
+      "view": "breathing",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
       "highlight": [
+       "diaphragm"
+      ],
+      "labels": [
+       "airways",
        "diaphragm"
       ]
      },
@@ -649,75 +738,297 @@
     },
     {
      "id": "breath-2",
-     "text": "ভয়ের সময় শ্বাস দ্রুত হয়। কেউ কেউ শরীরের দরকারের চেয়ে বেশি শ্বাস নিতে থাকেন।",
+     "text": "ভয়ের সময় শ্বাস দ্রুত হয়।",
      "start": 8.2,
-     "end": 16.5,
+     "end": 11.8,
      "evidence": [
       "openstax-breathing",
       "meuret-ritz-2010"
      ],
      "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0
+      },
+      "labels": [],
       "physiology": {
        "heartRate": 124,
        "breathRate": 27,
        "breathDepth": 0.75,
        "tension": 0.8
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "breath-2b",
+     "text": "কেউ কেউ শরীরের দরকারের চেয়ে বেশি শ্বাস নিতে থাকেন।",
+     "start": 11.8,
+     "end": 17.5,
+     "evidence": [
+      "openstax-breathing",
+      "meuret-ritz-2010"
+     ],
+     "cue": {
+      "view": "breathing",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
       },
-      "highlight": []
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
      },
      "audio": null
     },
     {
      "id": "breath-3",
-     "text": "তখন রক্তে কার্বন ডাই-অক্সাইড কমে যায়। এতে মাথা হালকা লাগা, ঠোঁটের চারপাশে বা আঙুলে ঝিনঝিন, আর দম না পাওয়ার অনুভূতি হতে পারে।",
-     "start": 16.5,
-     "end": 29.1,
+     "text": "তখন রক্তে কার্বন ডাই-অক্সাইড কমে যায়।",
+     "start": 17.5,
+     "end": 22.1,
      "evidence": [
       "msd-hyperventilation",
       "meuret-ritz-2010"
      ],
      "cue": {
+      "view": "upper",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "ghost",
+       "heart-atria": "ghost",
+       "coronary-arteries": "ghost",
+       "great-arteries": "ghost",
+       "pulmonary-arteries": "ghost",
+       "great-veins": "ghost",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
       "highlight": [
        "airways"
-      ],
-      "view": "upper"
+      ]
+     },
+     "audio": null
+    },
+    {
+     "id": "breath-3b",
+     "text": "এতে মাথা হালকা লাগা, ঠোঁটের চারপাশে বা আঙুলে ঝিনঝিন, আর দম না পাওয়ার অনুভূতি হতে পারে।",
+     "start": 22.1,
+     "end": 31.1,
+     "evidence": [
+      "msd-hyperventilation",
+      "meuret-ritz-2010"
+     ],
+     "cue": {
+      "view": "desk",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "blank"
+       },
+       "stretch": 0.3
+      }
      },
      "audio": null
     },
     {
      "id": "breath-4",
      "text": "তাই এই সময় জোর করে বড় বড় শ্বাস নিলে অস্বস্তি বাড়তে পারে। হালকা ও আরামের শ্বাসই ভালো।",
-     "start": 29.1,
-     "end": 38.2,
+     "start": 31.1,
+     "end": 40.2,
      "evidence": [
       "meuret-ritz-2010",
       "nhs-breathing"
      ],
      "cue": {
+      "view": "chest",
       "physiology": {
        "heartRate": 70,
        "breathRate": 9,
        "breathDepth": 0.45,
        "tension": 0
       },
-      "highlight": [],
-      "view": "breathing"
+      "stage": {
+       "poses": {
+        "hero": "belly"
+       },
+       "stretch": 0,
+       "mood": 0.1
+      }
      },
      "audio": null
     },
     {
      "id": "breath-5",
      "text": "তবে শ্বাসকষ্টের অন্য কারণও থাকে, যেমন হাঁপানি বা হৃদরোগ। সব শ্বাসকষ্টকে প্যানিক ভাববেন না।",
-     "start": 38.2,
-     "end": 47.5,
+     "start": 40.2,
+     "end": 49.5,
      "evidence": [
       "msd-hyperventilation",
       "nhs-chest-pain"
      ],
+     "cue": {
+      "view": "talk",
+      "stage": {
+       "place": "chamber",
+       "mood": 0
+      }
+     },
      "audio": null
     }
    ],
-   "duration": 47.5
+   "duration": 49.5
   },
   {
    "id": "muscle",
@@ -1070,31 +1381,68 @@
    "id": "cope",
    "title": "সেই মুহূর্তে কী করবেন",
    "state": {
-    "view": "breathing",
+    "view": "face",
     "parts": {
-     "skin": "ghost",
-     "ribcage": "ghost",
-     "airways": "solid",
-     "diaphragm": "solid",
-     "heart-ventricles": "solid",
-     "heart-atria": "solid",
-     "coronary-arteries": "solid",
-     "great-arteries": "solid",
-     "pulmonary-arteries": "solid",
-     "great-veins": "solid"
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
     },
     "highlight": [],
     "labels": [],
-    "paths": [
-     "vagus"
-    ],
+    "paths": [],
     "physiology": {
-     "heartRate": 78,
-     "breathRate": 7,
-     "breathDepth": 0.5,
-     "tension": 0
+     "heartRate": 108,
+     "breathRate": 20,
+     "breathDepth": 0.75,
+     "tension": 0.8
     },
-    "cut": 0
+    "cut": 0,
+    "stage": {
+     "place": "mess",
+     "away": [
+      "near",
+      "mate"
+     ],
+     "poses": {
+      "hero": "storm"
+     },
+     "mood": 0.35,
+     "stretch": 0.2
+    }
    },
    "segments": [
     {
@@ -1116,22 +1464,106 @@
      "evidence": [
       "nhs-wales-panic"
      ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "mate"
+       ],
+       "poses": {
+        "hero": "ground"
+       },
+       "mood": 0.25
+      }
+     },
      "audio": null
     },
     {
      "id": "cope-3",
-     "text": "জোর না করে হালকা শ্বাস নিন, ধীরে ছাড়ুন। চাইলে মনে মনে গুনতে পারেন। মাথা ঘুরলে গোনা থামিয়ে স্বাভাবিক শ্বাসে ফিরুন।",
+     "text": "জোর না করে হালকা শ্বাস নিন, ধীরে ছাড়ুন।",
      "start": 21.6,
-     "end": 33.2,
+     "end": 26.3,
      "evidence": [
       "nhs-breathing",
       "meuret-ritz-2010"
      ],
      "cue": {
-      "highlight": [
-       "diaphragm"
+      "view": "chest",
+      "physiology": {
+       "heartRate": 88,
+       "breathRate": 7,
+       "breathDepth": 0.5,
+       "tension": 0
+      },
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "belly"
+       },
+       "stretch": 0,
+       "mood": 0.1
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "cope-3b",
+     "text": "চাইলে মনে মনে গুনতে পারেন। মাথা ঘুরলে গোনা থামিয়ে স্বাভাবিক শ্বাসে ফিরুন।",
+     "start": 26.3,
+     "end": 34.1,
+     "evidence": [
+      "nhs-breathing",
+      "meuret-ritz-2010"
+     ],
+     "cue": {
+      "view": "breathing",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
+      "paths": [
+       "vagus"
       ],
-      "labels": [
+      "highlight": [
        "diaphragm"
       ]
      },
@@ -1140,57 +1572,146 @@
     {
      "id": "cope-4",
      "text": "মনোযোগ আশপাশে আনুন। পাঁচটি জিনিস দেখুন, চারটি ছুঁয়ে দেখুন, তিনটি শব্দ শুনুন।",
-     "start": 33.2,
-     "end": 41.3,
+     "start": 34.1,
+     "end": 42.2,
      "evidence": [
       "nhsinform-grounding"
      ],
      "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
       "highlight": [],
-      "labels": []
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "around"
+       },
+       "glow": [
+        "window",
+        "lamp",
+        "book",
+        "glass",
+        "bottle"
+       ],
+       "inTurn": true
+      },
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 14,
+       "breathDepth": 0.45,
+       "tension": 0
+      }
      },
      "audio": null
     },
     {
      "id": "cope-5",
      "text": "এগুলো চিকিৎসার বিকল্প নয়, আর সবার ক্ষেত্রে সমান কাজও করে না। কাজ না হলে সেটা আপনার ব্যর্থতা নয়।",
-     "start": 41.3,
-     "end": 51.2,
+     "start": 42.2,
+     "end": 52.1,
      "evidence": [
       "meuret-ritz-2010",
       "nhsinform-grounding"
      ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "toLeft"
+       },
+       "glow": [],
+       "mood": 0
+      }
+     },
      "audio": null
     }
    ],
    "note": "শ্বাসের গতি শুধু উদাহরণ। আপনার আরামই আসল মাপ।",
-   "duration": 51.2
+   "duration": 52.1
   },
   {
    "id": "help",
    "title": "কখন সাহায্য নেবেন",
    "state": {
-    "view": "person",
+    "view": "talk",
     "parts": {
-     "skin": "ghost",
-     "prefrontal": "solid",
-     "motor-sensory": "solid",
-     "parietal": "solid",
-     "temporal": "solid",
-     "occipital": "solid",
-     "brainstem": "solid",
-     "cerebellum": "solid",
-     "heart-ventricles": "solid",
-     "heart-atria": "solid",
-     "coronary-arteries": "solid",
-     "great-arteries": "solid",
-     "pulmonary-arteries": "solid",
-     "great-veins": "solid",
-     "airways": "solid",
-     "diaphragm": "solid",
-     "adrenals": "solid",
-     "kidneys": "solid",
-     "stomach": "ghost"
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
     },
     "highlight": [],
     "labels": [],
@@ -1201,7 +1722,10 @@
      "breathDepth": 0.45,
      "tension": 0
     },
-    "cut": 0
+    "cut": 0,
+    "stage": {
+     "place": "chamber"
+    }
    },
    "segments": [
     {
@@ -1214,6 +1738,50 @@
       "nhs-chest-pain"
      ],
      "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      },
       "highlight": [
        "heart-ventricles",
        "coronary-arteries"
@@ -1234,6 +1802,56 @@
       "bd-999"
      ],
      "cue": {
+      "view": "door",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "glow": [
+        "door"
+       ]
+      },
+      "labels": [],
       "overlay": "emergency"
      },
      "audio": null
@@ -1248,8 +1866,10 @@
       "nhs-anxiety-fear-panic"
      ],
      "cue": {
-      "highlight": [],
-      "labels": []
+      "view": "talk",
+      "stage": {
+       "glow": []
+      }
      },
      "audio": null
     },
@@ -1261,12 +1881,24 @@
      "evidence": [
       "nhs-wales-panic"
      ],
+     "cue": {
+      "view": "trio",
+      "stage": {
+       "place": "tong"
+      }
+     },
      "audio": null
     }
    ],
    "duration": 47
   }
  ],
+ "casting": {
+  "chamber": {
+   "hero": "rakib",
+   "near": "tanvir"
+  }
+ },
  "keyTerms": [
   {
    "term": "প্যানিক অ্যাটাক",
@@ -1420,7 +2052,12 @@
    "version": "0.1.0",
    "date": "2026-12-22",
    "note": "প্রথম prototype, বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-24",
+   "note": "শ্বাস, সামলানো ও সাহায্যের দৃশ্যে রাকিব: আগে বাইরে, পরে ভেতরে, আবার বাইরে। কথা একই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 439.3
+ "duration": 442.2
 }

@@ -79,7 +79,8 @@
   },
   {
    "id": "panic-attack",
-   "place": null,
+   "place": "mess",
+   "pose": "storm",
    "brain": {
     "moment": "alarm-brain",
     "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",
@@ -100,6 +101,7 @@
     {
      "id": "chest-tight",
      "spot": "chest",
+     "pose": "storm",
      "evidence": [
       "nhs-anxiety-fear-panic"
      ]
@@ -107,6 +109,7 @@
     {
      "id": "pounding",
      "spot": "chest",
+     "pose": "startle",
      "evidence": [
       "nhs-anxiety-fear-panic",
       "mccorry-2007"
@@ -115,6 +118,7 @@
     {
      "id": "breath",
      "spot": "chest",
+     "pose": "storm",
      "evidence": [
       "msd-hyperventilation"
      ]
@@ -122,6 +126,7 @@
     {
      "id": "dizzy",
      "spot": "head",
+     "pose": "blank",
      "evidence": [
       "msd-hyperventilation",
       "meuret-ritz-2010"
@@ -130,6 +135,7 @@
     {
      "id": "numb",
      "spot": "hands",
+     "pose": "ground",
      "evidence": [
       "msd-hyperventilation"
      ]
@@ -137,6 +143,7 @@
     {
      "id": "belly",
      "spot": "belly",
+     "pose": "belly",
      "evidence": [
       "nhs-anxiety-fear-panic",
       "apa-stress"
@@ -145,6 +152,7 @@
     {
      "id": "tired",
      "spot": "whole",
+     "pose": "tired",
      "evidence": [
       "nhs-wales-panic"
      ]
