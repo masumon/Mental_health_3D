@@ -1976,7 +1976,7 @@
     {
      "id": "tears",
      "spot": "face",
-     "pose": "huddle",
+     "pose": "wipe",
      "evidence": [
       "nhs-child-anxiety"
      ]
@@ -1984,7 +1984,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "huddle",
+     "pose": "absent",
      "evidence": [
       "rahman-2023"
      ]
@@ -2438,7 +2438,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "huddle",
+     "pose": "tired",
      "evidence": [
       "rcpsych-gambling"
      ]
@@ -2985,7 +2985,7 @@
   {
    "id": "storm-inside",
    "place": "jhor",
-   "pose": "huddle",
+   "pose": "wipe",
    "brain": {
     "moment": "alarm-brain",
     "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
@@ -3039,7 +3039,7 @@
     {
      "id": "tears",
      "spot": "face",
-     "pose": "huddle",
+     "pose": "wipe",
      "evidence": [
       "crying-review-2018"
      ]

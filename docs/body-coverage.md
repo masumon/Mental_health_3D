@@ -13,7 +13,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | empty | Not a known part of this problem. Nothing is made up to fill the row |
 | ⁺ | Column added by us. The owner named the brain, hormones, heart, lungs, nose and the outside |
 
-"Shown in the story" is worked out from the parts the story lights up and the way its person sits or stands, so it says that the part is there, not how good it looks. Now: ● 260, ◐ 213, ○ 18, ✕ 9.
+"Shown in the story" is worked out from the parts the story lights up and the way its person sits or stands, so it says that the part is there, not how good it looks. Now: ● 259, ◐ 214, ○ 18, ✕ 9.
 
 | সমস্যা | মুখ | চোখ ⁺ | নাক | ত্বক, ঘাম ⁺ | হাত | ভঙ্গি | মস্তিষ্ক | হরমোন | হৃৎপিণ্ড | ফুসফুস | গলা ⁺ | পেট ⁺ | পেশি ⁺ | স্নায়ু ⁺ | মূত্রথলি ⁺ | ঘুম ⁺ | খিদে ⁺ | যৌন, মাসিক ⁺ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -69,7 +69,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | কে কী করতে পারেন |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | সেরে ওঠা আসলে কেমন |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | মৃগী ও খিঁচুনি |  | ● |  |  |  | ● | ● | ✕ | ✕ |  |  |  | ◐ |  |  |  |  |  |
-| হঠাৎ আবেগের ঝড়, তারপর ফাঁকা | ● | ● |  |  | ● | ● | ● | ○ | ● |  | ◐ |  | ◐ |  |  |  |  |  |
+| হঠাৎ আবেগের ঝড়, তারপর ফাঁকা | ● | ● |  |  | ● | ◐ | ● | ○ | ● |  | ◐ |  | ◐ |  |  |  |  |  |
 | শিখতে বা কথা বলতে দেরি |  | ◐ |  |  |  | ◐ | ● | ◐ |  |  | ◐ | ● |  |  |  |  |  |  |
 | বয়সের আগে বিয়ে |  | ● |  |  |  | ● | ● | ● |  |  |  | ● | ◐ |  |  | ◐ | ◐ |  |
 | সম্পর্ক ভেঙে গেলে | ◐ | ● |  |  |  | ● | ● | ● | ◐ |  | ◐ |  | ◐ |  |  | ◐ | ◐ |  |
