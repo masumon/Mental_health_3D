@@ -115,6 +115,8 @@ export const POSES = {
   awake: of(sit, { lean: 4, nod: 1, look: 12, eyes: [5, 3], shoulders: 0.016, worry: 0.6, ease: 0, handL: [0.05, 0.63, 0.27], handR: [-0.05, 0.64, 0.275], palmL: [-1, -0.4, 0], palmR: [1, -0.4, 0], aimL: [-0.7, -0.05, 0.7], aimR: [0.7, -0.05, 0.7], curlL: 0.6, curlR: 0.6 }),
   /** Looking at one's own hand as if it were someone else's. */
   strange: of(sit, { lean: 6, nod: 15, look: -3, headTilt: 3, eyes: [-3, -8], shoulders: 0.012, worry: 0.6, ease: 0, mouth: 0.2, handR: [-0.055, 0.87, 0.33], palmR: [0.12, 0.25, -1], aimR: [0.1, 1, 0.12], elbowR: [-0.8, -1, 0], curlR: 0.18, handL: [0.12, 0.6, 0.25] }),
+  /** Very low for weeks: the back gives way, the head hangs, the eyes stay down, the hands lie where they fell. No tears, no drama: a face that hardly moves. */
+  low: of(sit, { lean: 12, nod: 14, look: -9, headTilt: 5, eyes: [-2, -11], shoulders: -0.012, worry: 0.42, ease: 0, mouth: 0, handL: [0.09, 0.6, 0.27], handR: [-0.05, 0.605, 0.265], palmL: [-0.35, 0.9, 0.1], palmR: [0.1, -1, 0], aimL: [-0.75, -0.1, 0.6], aimR: [0.7, -0.15, 0.7], curlL: 0.4, curlR: 0.35 }),
   /** Awake but not quite here: the eyes rest on nothing. */
   absent: of(sit, { lean: 2, nod: 3, look: -7, eyes: [-2, 1], worry: 0.2, ease: 0, mouth: 0.15, handL: [0.11, 0.6, 0.25], handR: [-0.11, 0.6, 0.24], aimL: [-0.3, -0.2, 1], aimR: [0.3, -0.2, 1], curlL: 0.3, curlR: 0.3 }),
   /** Both hands around something cold, held at the chest. */
