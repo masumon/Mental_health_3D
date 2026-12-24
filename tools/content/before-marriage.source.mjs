@@ -19,7 +19,7 @@ const porch = { away: ['aunt', 'near', 'dress', 'glass'], stretch: 0.6, poses: {
 export default {
   schemaVersion: '1.1.0',
   id: 'before-marriage',
-  version: '0.4.0',
+  version: '0.5.0',
   title: 'বিয়ের আগে',
   subtitle: 'তানিয়া, আরিফ আর মাঝখানের দেয়াল',
   audience: 'যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন',
@@ -44,8 +44,9 @@ export default {
       segments: [
         { text: 'তানিয়ার হাতের তালু ভেজা।', ev: ['nhs-anxiety-fear-panic', 'openstax-ans'] },
         { text: 'গলা শুকিয়ে কাঠ।', ev: ['nhs-dry-mouth'], cue: { view: 'body', stage: { glow: ['hot-throat'], poses: { hero: 'throat' } } } },
-        { text: 'পেটটা মোচড়ায়। সকাল থেকে কিছু মুখে দেয়নি।', ev: ['nhs-stress', 'apa-stress'], cue: { view: 'body', stage: { glow: ['hot-belly'], poses: { hero: 'wipe' } } } },
-        { text: 'বুকও একটু জোরে চলে।', ev: ['nhs-stress', 'mccorry-2007'], cue: { ...into('person', person, { ...mirror, glow: [] }), highlight: ['heart-ventricles'], labels: ['heart-ventricles'], physiology: high, ease: 4 } },
+        { id: 'bm-body-4', text: 'বুকও একটু জোরে চলে।', ev: ['nhs-stress', 'mccorry-2007'], cue: { ...into('person', person, { ...mirror, glow: [], poses: { ...mirror.poses, hero: 'sit' } }), highlight: ['heart-ventricles'], labels: ['heart-ventricles'], physiology: high, ease: 4 } },
+        { id: 'bm-body-3', text: 'পেটটা মোচড়ায়।', ev: ['nhs-stress', 'apa-stress'], cue: { ...back('body', { ...mirror, glow: ['hot-belly'], poses: { ...mirror.poses, hero: 'cramp' } }), highlight: [], labels: [], physiology: rising } },
+        { id: 'bm-body-3b', text: 'সকাল থেকে কিছু মুখে দেয়নি।', ev: [], cue: { view: 'face', ease: 5, stage: { glow: [], poses: { hero: 'low' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'বড় কোনো দিনের আগে আপনার শরীর কোথায় টের পায়?',
@@ -76,12 +77,12 @@ export default {
       state: start('kone', 'aunt', { ...guests }, { physiology: rising }),
       segments: [
         { text: 'মেয়ে আমাদের খুব লাজুক!', ev: [], ...aunt },
-        { text: 'বাইরে থেকে দেখা যায় শুধু নিচু চোখ।', ev: [], cue: { view: 'face' } },
-        { text: 'প্রশ্নটা কেউ দেখে না।', ev: [], cue: { view: 'body', stage: { mood: 0.15, thoughts: ['আমার মত?'] } } },
-        { id: 'bm-outside-3b', text: 'কদিন ধরে সে কথা কম বলে। ভাতও সরিয়ে রাখে।', ev: [], cue: { view: 'hers', stage: { thoughts: [], poses: { hero: 'wipe', near: 'toLeft' } } } },
-        { id: 'bm-outside-3c', text: 'এত ভাব দেখাস কেন? নখরা রাখ তো।', ev: [], ...aunt, cue: { view: 'aunt' } },
-        { id: 'bm-outside-3d', text: 'এটা নখরা নয়। বড় সিদ্ধান্তের চাপ শরীরেও লাগে, পেটেও।', ev: ['nhs-stress', 'apa-stress'], cue: { view: 'body', stage: { mood: 0.2, thoughts: ['আমার মত?'] } } },
-        { text: 'আরিফকে দেখে সবাই বলে, ছেলে কত নিশ্চিন্ত।', ev: [], cue: { view: 'mirror', stage: { mood: 0.1, thoughts: [] } } },
+        { text: 'বাইরে থেকে দেখা যায় শুধু নিচু চোখ।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'low' } } } },
+        { text: 'প্রশ্নটা কেউ দেখে না।', ev: [], cue: { view: 'body', stage: { mood: 0.15, thoughts: ['আমার মত?'], poses: { hero: 'absent' } } } },
+        { id: 'bm-outside-3b', text: 'কদিন ধরে সে কথা কম বলে। ভাতও সরিয়ে রাখে।', ev: [], cue: { view: 'hers', stage: { thoughts: [], away: ['near', 'girl', 'mate', 'aunt'], poses: { hero: 'ground' } } } },
+        { id: 'bm-outside-3c', text: 'এত ভাব দেখাস কেন? নখরা রাখ তো।', ev: [], ...aunt, cue: { view: 'aunt', stage: { away: guests.away, poses: { hero: 'ashamed' } } } },
+        { id: 'bm-outside-3d', text: 'এটা নখরা নয়। বড় সিদ্ধান্তের চাপ শরীরেও লাগে, পেটেও।', ev: ['nhs-stress', 'apa-stress'], cue: { ...into('belly', { ...person, stomach: 'solid', bowel: 'solid' }, { poses: { hero: 'sit' } }), highlight: ['stomach'], ease: 4 } },
+        { text: 'আরিফকে দেখে সবাই বলে, ছেলে কত নিশ্চিন্ত।', ev: [], cue: { ...back('mirror', { ...guests, mood: 0.1, thoughts: [] }), highlight: [] } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি তানিয়ার মায়ের জায়গায় হলে কী বলতেন?',
@@ -100,7 +101,7 @@ export default {
       segments: [
         { text: 'মন খারাপ? বিয়ে হলেই সব ঠিক হয়ে যাবে।', ev: [], ...aunt },
         { text: 'খালা মায়া থেকেই বলেন। কথাটা অনেক ঘরে চলে।', ev: ['sharma-2013', 'sharma-2015'], cue: { view: 'hers' } },
-        { text: 'তবে আগে থেকে থাকা কষ্ট শুধু বিয়েতে যায় না। কারও কারও বাড়ে।', ev: ['sharma-2013'], cue: { view: 'face', stage: { mood: 0.2 } } },
+        { text: 'তবে আগে থেকে থাকা কষ্ট শুধু বিয়েতে যায় না। কারও কারও বাড়ে।', ev: ['sharma-2013'], cue: { view: 'face', stage: { mood: 0.2, poses: { hero: 'absent' } } } },
         { text: 'তার জন্য দরকার চিকিৎসা। বিয়ে সেটার বদলে নয়।', ev: ['who-anxiety', 'sharma-2013'], cue: { view: 'green', stage: { mood: 0 } } },
         { text: 'মনের অসুখ নিয়েও বহু মানুষ সংসার করেন।', ev: ['sharma-2015'], cue: { ...back('both', { ...chair, mood: 0 }) } },
       ],
@@ -172,7 +173,7 @@ export default {
       segments: [
         { text: 'অসুখ লুকালে পরে জানাজানি হয়। তখন বিশ্বাস ভাঙে।', ev: ['sharma-2015'] },
         { text: 'শান্ত গলায় সহজ করে বলুন, কী কষ্ট আর কী হলে ভালো থাকেন।', ev: ['relate-telling'], cue: { view: 'window', stage: { mood: 0, poses: { hero: 'toLeft', mate: 'toRight' } } } },
-        { text: '"না করলে মান যাবে।" ভয় দেখিয়ে রাজি করানো মানে মত নেওয়া নয়।', ev: ['gov-forced-marriage'], cue: { view: 'face', stage: { mood: 0.3, poses: { hero: 'wipe' } } } },
+        { text: '"না করলে মান যাবে।" ভয় দেখিয়ে রাজি করানো মানে মত নেওয়া নয়।', ev: ['gov-forced-marriage'], cue: { view: 'face', stage: { mood: 0.3, poses: { hero: 'low' } } } },
         { text: 'যৌতুক চাওয়া, দেওয়া বা নেওয়া আইনে শাস্তিযোগ্য অপরাধ।', ev: ['bd-dowry-2018'], cue: { view: 'both', stage: { mood: 0.1 } } },
       ],
     },
@@ -182,9 +183,9 @@ export default {
       segments: [
         { text: 'মিম স্কুলে পড়ে। আজ সে শুধু দেখতে এসেছে।', ev: [] },
         { text: 'মেয়ের ১৮ আর ছেলের ২১ বছরের আগে বিয়ে আইনে নিষেধ।', ev: ['bd-child-marriage-2017'], cue: { view: 'girl' } },
-        { text: 'এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।', ev: ['unicef-bd-child-marriage', 'burgess-2022'] },
-        { text: 'আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।', ev: ['bd-child-marriage-2017'], cue: { view: 'porch' } },
-        { text: 'এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।', ev: ['bd-child-marriage-2017', 'bd-1098', 'bd-109', 'bd-999'], cue: { view: 'girl' } },
+        { text: 'এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্টের ঝুঁকিও বাড়ে।', ev: ['unicef-bd-child-marriage', 'burgess-2022'], cue: { view: 'girl', stage: { mood: 0.2, poses: { girl: 'low' } } } },
+        { text: 'আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।', ev: ['bd-child-marriage-2017'], cue: { view: 'porch', stage: { mood: 0, poses: { girl: 'lost' } } } },
+        { text: 'এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।', ev: ['bd-child-marriage-2017', 'bd-1098', 'bd-109', 'bd-999'], cue: { view: 'girl', stage: { poses: { girl: 'listen' } } } },
       ],
       note: 'ছোট কারও বিয়ের কথা উঠলে কাজটা তাকে তৈরি করা নয়, থামানো।',
     },
@@ -237,5 +238,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.3.0', date: '2026-12-23', note: 'চাপ বাইরে কেমন দেখায় আর তাকে "নখরা" বলার উত্তর যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: bm-help-2b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.3.0', date: '2026-12-23', note: 'চাপ বাইরে কেমন দেখায় আর তাকে "নখরা" বলার উত্তর যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বিয়ে হয়নি বলে বারবার একই প্রশ্ন শোনার দৃশ্য যোগ হয়েছে, একজন পুরুষ আর একজন নারীর। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তানিয়া ও আরিফের গল্পের প্রথম খসড়া। ভাষা, আইন ও চিকিৎসার দিক কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: bm-help-2b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.5.0', date: '2026-12-24', note: 'দুর্বল দৃশ্য পালিশ: শুকনো গলা থেকে বুকের ভেতর, তারপর পেট আর না খাওয়া মুখ; "লজ্জা"-র আড়ালে একা বসা আর পেটের ভেতরের চাপ। কথা একই। বিশেষজ্ঞ দেখেননি।' }],
 };

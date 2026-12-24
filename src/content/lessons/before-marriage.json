@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "before-marriage",
- "version": "0.4.0",
+ "version": "0.5.0",
  "title": "বিয়ের আগে",
  "subtitle": "তানিয়া, আরিফ আর মাঝখানের দেয়াল",
  "audience": "যাঁর বিয়ের কথা চলছে, আর যাঁরা তাঁর মা, বাবা, ভাই, বোন",
@@ -250,32 +250,10 @@
      "audio": null
     },
     {
-     "id": "bm-body-3",
-     "text": "পেটটা মোচড়ায়। সকাল থেকে কিছু মুখে দেয়নি।",
-     "start": 6.4,
-     "end": 11.4,
-     "evidence": [
-      "nhs-stress",
-      "apa-stress"
-     ],
-     "cue": {
-      "view": "body",
-      "stage": {
-       "glow": [
-        "hot-belly"
-       ],
-       "poses": {
-        "hero": "wipe"
-       }
-      }
-     },
-     "audio": null
-    },
-    {
      "id": "bm-body-4",
      "text": "বুকও একটু জোরে চলে।",
-     "start": 11.4,
-     "end": 14.4,
+     "start": 6.4,
+     "end": 9.4,
      "evidence": [
       "nhs-stress",
       "mccorry-2007"
@@ -331,7 +309,7 @@
        ],
        "stretch": 1,
        "poses": {
-        "hero": "wipe",
+        "hero": "sit",
         "near": "sit",
         "dress": "ready",
         "glass": "ready"
@@ -351,6 +329,105 @@
        "tension": 0.6
       },
       "ease": 4
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-body-3",
+     "text": "পেটটা মোচড়ায়।",
+     "start": 9.4,
+     "end": 12.4,
+     "evidence": [
+      "nhs-stress",
+      "apa-stress"
+     ],
+     "cue": {
+      "view": "body",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
+      "stage": {
+       "inside": 0,
+       "away": [
+        "aunt",
+        "girl",
+        "mate"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "cramp",
+        "near": "sit",
+        "dress": "ready",
+        "glass": "ready"
+       },
+       "glow": [
+        "hot-belly"
+       ]
+      },
+      "labels": [],
+      "physiology": {
+       "heartRate": 98,
+       "breathRate": 19,
+       "breathDepth": 0.55,
+       "tension": 0.3
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "bm-body-3b",
+     "text": "সকাল থেকে কিছু মুখে দেয়নি।",
+     "start": 12.4,
+     "end": 16,
+     "evidence": [],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "low"
+       }
+      }
      },
      "audio": null
     }
@@ -490,7 +567,7 @@
      }
     ]
    },
-   "duration": 14.4
+   "duration": 16
   },
   {
    "id": "bm-brain",
@@ -931,7 +1008,12 @@
      "end": 7.5,
      "evidence": [],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "low"
+       }
+      }
      },
      "audio": null
     },
@@ -947,7 +1029,10 @@
        "mood": 0.15,
        "thoughts": [
         "আমার মত?"
-       ]
+       ],
+       "poses": {
+        "hero": "absent"
+       }
       }
      },
      "audio": null
@@ -962,9 +1047,14 @@
       "view": "hers",
       "stage": {
        "thoughts": [],
+       "away": [
+        "near",
+        "girl",
+        "mate",
+        "aunt"
+       ],
        "poses": {
-        "hero": "wipe",
-        "near": "toLeft"
+        "hero": "ground"
        }
       }
      },
@@ -977,7 +1067,17 @@
      "end": 19.1,
      "evidence": [],
      "cue": {
-      "view": "aunt"
+      "view": "aunt",
+      "stage": {
+       "away": [
+        "near",
+        "girl",
+        "mate"
+       ],
+       "poses": {
+        "hero": "ashamed"
+       }
+      }
      },
      "voice": "other",
      "who": "aunt",
@@ -993,13 +1093,57 @@
       "apa-stress"
      ],
      "cue": {
-      "view": "body",
+      "view": "belly",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "solid",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
       "stage": {
-       "mood": 0.2,
-       "thoughts": [
-        "আমার মত?"
-       ]
-      }
+       "inside": 1,
+       "thoughts": [],
+       "poses": {
+        "hero": "sit"
+       }
+      },
+      "highlight": [
+       "stomach"
+      ],
+      "ease": 4
      },
      "audio": null
     },
@@ -1011,7 +1155,60 @@
      "evidence": [],
      "cue": {
       "view": "mirror",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
+       "inside": 0,
+       "away": [
+        "near",
+        "girl",
+        "mate"
+       ],
+       "stretch": 1,
+       "poses": {
+        "hero": "wipe",
+        "aunt": "wonder"
+       },
        "mood": 0.1,
        "thoughts": []
       }
@@ -1223,7 +1420,10 @@
      "cue": {
       "view": "face",
       "stage": {
-       "mood": 0.2
+       "mood": 0.2,
+       "poses": {
+        "hero": "absent"
+       }
       }
      },
      "audio": null
@@ -2133,7 +2333,7 @@
       "stage": {
        "mood": 0.3,
        "poses": {
-        "hero": "wipe"
+        "hero": "low"
        }
       }
      },
@@ -2254,33 +2454,48 @@
     },
     {
      "id": "bm-young-3",
-     "text": "এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্ট বাড়ে।",
+     "text": "এতে অনেকের পড়া থেমে যায়। শরীর আর মনের কষ্টের ঝুঁকিও বাড়ে।",
      "start": 10.3,
-     "end": 16,
+     "end": 16.9,
      "evidence": [
       "unicef-bd-child-marriage",
       "burgess-2022"
      ],
+     "cue": {
+      "view": "girl",
+      "stage": {
+       "mood": 0.2,
+       "poses": {
+        "girl": "low"
+       }
+      }
+     },
      "audio": null
     },
     {
      "id": "bm-young-4",
      "text": "আইনে একটা বিশেষ বিধান আছে। তাতেও আদালতের আদেশ লাগে।",
-     "start": 16,
-     "end": 21.7,
+     "start": 16.9,
+     "end": 22.6,
      "evidence": [
       "bd-child-marriage-2017"
      ],
      "cue": {
-      "view": "porch"
+      "view": "porch",
+      "stage": {
+       "mood": 0,
+       "poses": {
+        "girl": "lost"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "bm-young-5",
      "text": "এমন কথা উঠলে শিক্ষক বা ইউএনওকে জানান। ফোন করুন ১০৯৮, ১০৯ বা ৯৯৯ নম্বরে।",
-     "start": 21.7,
-     "end": 29.3,
+     "start": 22.6,
+     "end": 30.2,
      "evidence": [
       "bd-child-marriage-2017",
       "bd-1098",
@@ -2288,13 +2503,18 @@
       "bd-999"
      ],
      "cue": {
-      "view": "girl"
+      "view": "girl",
+      "stage": {
+       "poses": {
+        "girl": "listen"
+       }
+      }
      },
      "audio": null
     }
    ],
    "note": "ছোট কারও বিয়ের কথা উঠলে কাজটা তাকে তৈরি করা নয়, থামানো।",
-   "duration": 29.3
+   "duration": 30.2
   },
   {
    "id": "bm-help",
@@ -2703,7 +2923,12 @@
    "version": "0.4.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: bm-help-2b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.5.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: শুকনো গলা থেকে বুকের ভেতর, তারপর পেট আর না খাওয়া মুখ; \"লজ্জা\"-র আড়ালে একা বসা আর পেটের ভেতরের চাপ। কথা একই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 308.2
+ "duration": 310.7
 }
