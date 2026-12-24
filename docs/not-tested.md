@@ -78,7 +78,15 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 - [ ] The `bs-…` still of each body moment: not drawn yet, older stills stand in
 - [ ] Start page and end page of each story after the text changes
 - [ ] The lines added to older stories, with the picture under each: `in-thoughts-3b`, `in-thoughts-4b`, `in-belief-6`, `te-outside-5`, `te-help-5b`, `un-help-5b`, `sl-help-5a`, `dr-wake-5`, `dr-help-4b`, `lo-help-2b`, `lo-help-5b`, `oc-doctor-6b`, `at-help-3b`, `co-help-3b`
-- [ ] TalkBack with a person
+- [ ] TalkBack with a person: one whole story with the screen covered, one of them with a "find it" question (`#/lesson/slow-learning`, step 3). In Chromium the order of focus and the buttons were checked, not what TalkBack says
+- [ ] A deaf person through one story with "চুপচাপ", and one with the words always on
+- [ ] A hand that shakes, on a real phone: "next" and "previous" take a second touch within 0.4 s as one. Whether 0.4 s is right is for such a person to say
+- [ ] Someone who cannot read, alone from the first page to the end of a story, with "শুনুন"
+- [ ] A ten-year-old, alone, without help
+- [ ] The colours through other eyes on a phone's own screen in sunlight; only simulated on stills
+- [ ] The page for the wall on real paper, from two steps away (`#/poster`)
+- [ ] On a phone: the bars behind the clock follow the light; the picture among the recent apps is empty
+- [ ] Whether the end of each of the fourteen sensitive stories feels soft enough: a person, then an expert
 - [ ] The ABO ENTERPRISE link in the first page's foot and on the About page: whether it opens the right page. The site could not be reached from the cloud; only the address on the link was checked
 
 ## Not heard

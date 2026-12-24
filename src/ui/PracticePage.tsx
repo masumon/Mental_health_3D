@@ -43,8 +43,9 @@ const About = ({ ids }: { ids: string[] }) => <details className="about"><summar
 
 function Guided({ set }: { set: Practice }) {
   const [i, setI] = useState(0);
-  const [once] = useState(() => steady());
-  const to = (n: number) => once(() => setI(n));
+  const [on] = useState(() => steady());
+  const [back] = useState(() => steady());
+  const to = (n: number) => (n > i ? on : back)(() => setI(n));
   const step = set.steps[i]!;
   const lines = [{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }];
   const last = i === set.steps.length - 1;

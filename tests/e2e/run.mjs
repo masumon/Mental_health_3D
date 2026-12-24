@@ -212,7 +212,11 @@ const suites = {
     assert.equal((await at(p)).scene, 'in-companion');
     // Slow breathing: starts and stops at a tap.
     await p.goto(`${site.url}#/calm`);
-    for (let i = 0; i < 8 && !(await btn(p, 'ছন্দ চালান').count()); i++) await btn(p, 'পরেরটা').click();
+    for (let i = 0; i < 8 && !(await btn(p, 'ছন্দ চালান').count()); i++) {
+      await btn(p, 'পরেরটা').click();
+      // Two presses within 0.4 s count as one, for hands that shake.
+      await p.waitForTimeout(450);
+    }
     await btn(p, 'ছন্দ চালান').click();
     await p.locator('.guide', { hasText: 'হালকা করে নিন' }).waitFor();
     await p.locator('.guide', { hasText: 'ধীরে ছাড়ুন' }).waitFor({ timeout: 9000 });

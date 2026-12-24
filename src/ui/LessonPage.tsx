@@ -11,11 +11,16 @@ import { createVoices, onVoicesChanged } from '../narration/voices';
 import { SOUND } from '../stage/places/sound';
 import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
 import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, VoiceHelp } from './common';
+import { loadProblems } from '../content/inside';
+import { choices } from './choices';
 import { Icon } from './icons';
 import { Ask } from './Interactions';
+import { Listen } from './Listen';
 import { keepPlace } from './place';
 import { SceneView } from './SceneView';
 import { bn, getSettings, updateSettings, useSettings } from './settings';
+import { live } from './spoken';
+import { steady } from './twice';
 
 const LOOP = ['শরীরের অনুভূতি', 'ভয়ংকর অর্থ করা', 'ভয় বাড়ে', 'শরীরের সাড়া বাড়ে'];
 const SPEEDS = [0.75, 1, 1.25, 1.5];
@@ -64,6 +69,13 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [cue, setCue] = useState<Cue | undefined>();
   const [found, setFound] = useState<'no' | 'yes' | 'wrong'>('no');
   const [touched, setTouched] = useState<{ mark: string } | null>(null);
+  const [intro, setIntro] = useState(-1);
+  const title = useRef<HTMLHeadingElement>(null);
+  // A hand that shakes moves one step, not two, by button, key or question. Each way has its own guard, so a wrong press can be taken back at once.
+  const [on] = useState(() => steady());
+  const [back] = useState(() => steady());
+  const next = () => on(() => player.next());
+  const previous = () => back(() => player.previous());
   const [voiceOk, setVoiceOk] = useState(() => player.hasVoice());
 
   const scene = lesson.scenes[snap.scene]!;
@@ -72,6 +84,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const base = useMemo(() => (task ? askState(scene, cue) : resolveState(scene, snap.segment)), [scene, snap.segment, task, cue]);
   const state = useMemo(() => (body ? { ...base, physiology: { ...base.physiology, ...body }, ease: 2 } : base), [base, body]);
   const places = useMemo(() => placesOf(lesson, lesson.scenes[snap.scene]!.state.stage?.place), [lesson]);
+  const parts = useMemo(() => (task?.type === 'find' ? choices(task.target, state.labels, state.parts, PART.keys()).map((id) => ({ id, name: PART.get(id)!.name })) : undefined), [task, scene]);
   const playing = snap.status === 'playing';
   const place = scene.state.stage?.place;
   const part = selected && !task ? PART.get(selected) : undefined;
@@ -129,15 +142,31 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     const key = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest('button, input, a, summary, dialog')) return;
       if (e.key === ' ') { e.preventDefault(); player.toggle(); }
-      if (e.key === 'n') player.next();
-      if (e.key === 'p') player.previous();
+      if (e.key === 'n') next();
+      if (e.key === 'p') previous();
       if (e.key === 'm') toggleMute();
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
 
-  const start = () => { setTone(null); pair.current.begun = true; setBegun(true); if (pair.current.ready) player.play(); };
+  // The story arrives after its page: without this the focus would be left on nothing.
+  useEffect(() => { if (document.activeElement === document.body) title.current?.focus({ preventScroll: true }); }, []);
+  // A question that the app does not say aloud is read out by the screen reader, if there is one.
+  useEffect(() => {
+    const p = task && live() === 'polite' ? over.current?.querySelector<HTMLElement>('.ask p') : null;
+    if (p) { p.tabIndex = -1; p.focus({ preventScroll: true }); }
+  }, [task]);
+
+  const start = () => {
+    hush();
+    // The button that was pressed is about to go.
+    title.current?.focus({ preventScroll: true });
+    setTone(null);
+    pair.current.begun = true;
+    setBegun(true);
+    if (pair.current.ready) player.play();
+  };
   const toggleMute = () => { player.setMuted(!snap.muted); updateSettings({ muted: !snap.muted }); };
   const onSelect = (id: string | null) => {
     if (!begun) return;
@@ -153,7 +182,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
 
   return (
     <main className="lesson" tabIndex={-1} data-status={begun ? snap.status : 'intro'} data-scene={scene.id} data-segment={segment.id}>
-      <h1 className="sr">{lesson.title}</h1>
+      <h1 className="sr" ref={title} tabIndex={-1}>{lesson.title}</h1>
       <SceneView state={state} motion={!begun || playing || !!task} speed={snap.speed} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={segment.id}
         places={places} casting={lesson.casting} inset={inset} beats={begun} tools={false} onSelect={onSelect} onTouch={(mark) => setTouched({ mark })} engine={engine}
         onReady={() => { pair.current.ready = true; setReady(true); if (pair.current.begun) player.play(); }} />
@@ -164,11 +193,12 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
       <div className="over" ref={over} data-intro={!begun}>
         {!begun ? (
           <section className="intro">
-            <h2>{lesson.subtitle}</h2>
-            <p>{lesson.contentNote}</p>
-            <button className="btn big" onClick={start}><Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}</button>
+            <h2 data-now={intro === 0}>{lesson.subtitle}</h2>
+            <p data-now={intro === 1}>{lesson.contentNote}</p>
+            <button className="btn big" onClick={start} data-now={intro === 2}><Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}</button>
             <a className="before" href="#/calm"><Icon name="leaf" />এখন এমন হচ্ছে? আগে শান্ত হই</a>
             {from && <ReviewNote />}
+            <Listen lines={[{ id: `ui-${lesson.id}-sub`, text: lesson.subtitle }, { id: `ui-${lesson.id}-note`, text: lesson.contentNote }, { id: 'ui-start', text: from ? 'এখান থেকে দেখি' : 'শুরু করি' }]} onLine={setIntro} />
             <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা বা কোনো দৃশ্য এড়িয়ে যাওয়া যায়।</small>
           </section>
         ) : (
@@ -177,13 +207,13 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               <PartCard part={part} isolated={isolated === part.id} onIsolate={() => setIsolated(isolated ? null : part.id)} onClose={() => onSelect(null)}
                 onSpeak={voiceOk && !snap.muted ? () => say([{ id: `part-${part.id}`, text: `${part.name}। ${part.info}` }]) : null} />
             ) : task ? (
-              <Ask key={scene.id} id={scene.id} task={task} found={found} touched={touched} foundName={selected ? PART.get(selected)?.name : undefined} onCue={setCue} onBody={setBody} onNext={() => player.next()} />
+              <Ask key={scene.id} id={scene.id} task={task} found={found} touched={touched} foundName={selected ? PART.get(selected)?.name : undefined} parts={parts} onFind={onSelect} onCue={setCue} onBody={setBody} onNext={next} />
             ) : (
               <>
                 {base.overlay === 'emergency' && <a className="btn call" href="tel:999"><Icon name="phone" /> ৯৯৯</a>}
                 {base.overlay === 'alone' && <a className="btn call" href="#/help/alone"><Icon name="together" /> এখনই সাহায্য</a>}
                 {state.loop && <ol className="loop" aria-label="ভয়ের চক্র">{LOOP.map((t, i) => <li key={t} aria-current={state.loop === i + 1 ? 'step' : undefined}>{t}</li>)}</ol>}
-                {caption && <p className="caption" data-voice={segment.voice ?? 'narrator'} aria-live="off">{segment.text}</p>}
+                {caption && <p className="caption" data-voice={segment.voice ?? 'narrator'} aria-live={snap.voice && !snap.muted ? 'off' : 'polite'}>{segment.text}</p>}
                 {snap.status === 'paused' && ready && <p className="rest"><span>থেমে থাকাও ঠিক আছে।</span> <a href="#/calm">একটু শান্ত হই</a> <a href="#/">আজ এটুকুই</a></p>}
               </>
             )}
@@ -198,9 +228,9 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
             </ol>
             <div className="dock" role="group" aria-label="পাঠ নিয়ন্ত্রণ">
               <a className="icon" href="#/calm" aria-label="একটু শান্ত হই"><Icon name="leaf" /><small>শান্ত</small></a>
-              <button className="icon" onClick={() => player.previous()} aria-label="আগের ধাপ"><Icon name="prev" fill /><small>আগের</small></button>
+              <button className="icon" onClick={previous} aria-label="আগের ধাপ"><Icon name="prev" fill /><small>আগের</small></button>
               <button className="icon main" onClick={() => { setSelected(null); setIsolated(null); player.toggle(); }} aria-label={playing ? 'থামান' : 'চালান'}><Icon name={playing ? 'pause' : 'play'} fill={!playing} /><small>{playing ? 'থামান' : 'চালান'}</small></button>
-              <button className="icon" onClick={() => player.next()} aria-label="পরের ধাপ"><Icon name="next" fill /><small>পরের</small></button>
+              <button className="icon" onClick={next} aria-label="পরের ধাপ"><Icon name="next" fill /><small>পরের</small></button>
               <button className="icon" onClick={() => setSheet('more')} aria-label="আরও"><Icon name="more" /><small>আরও</small></button>
             </div>
           </>
@@ -236,27 +266,40 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   );
 }
 
+type Door = { to: string; icon: Parameters<typeof Icon>[0]['name']; say: string };
 function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => void }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [now, setNow] = useState(-1);
   const top = useRef<HTMLHeadingElement>(null);
+  // Nearly every story also has a page of what happens in the body. The link stands there only when the page does.
+  const [inside, setInside] = useState(false);
+  useEffect(() => { let here = true; loadProblems().then((all) => { if (here) setInside(all.some((x) => x.id === lesson.id)); }, () => {}); return () => { here = false; }; }, [lesson.id]);
   const more = TOPICS.find((t) => t.id === lesson.id)?.more;
   useEffect(() => { if (!lesson.sensitive) keepPlace(null); top.current?.focus(); window.scrollTo(0, 0); }, []);
+  const calm: Door = { to: '#/calm', icon: 'leaf', say: 'একটু শান্ত হই' };
+  const doors: Door[] = [
+    // After a hard story the soft place comes first.
+    ...(lesson.sensitive ? [calm] : []),
+    { to: '#/help/doctor', icon: 'doctor', say: 'ডাক্তার দেখাতে চাই' },
+    { to: '#/help/talk', icon: 'talk', say: 'কারও সঙ্গে কথা বলি' },
+    ...(lesson.sensitive ? [{ to: '#/help/danger', icon: 'emergency', say: 'এখনই বিপদ হলে' } as Door]
+      : family.never.includes(lesson.id) ? [] : [{ to: `#/family/${lesson.id}`, icon: 'show', say: 'কাছের মানুষকে দেখাই' } as Door]),
+    ...(lesson.sensitive ? [] : [calm]),
+    ...(more ? [more] : []),
+  ];
+  const said = lesson.summary.length + 2;
+  const lines = ['আজ এটুকুই যথেষ্ট', ...lesson.summary.map((s) => s.text), 'আপনি একা নন। সাহায্য আছে।', ...doors.map((d) => d.say)].map((text, i) => ({ id: `ui-end-${lesson.id}-${i}`, text }));
   return (
     <main className="page end" tabIndex={-1}>
       <h1 ref={top} tabIndex={-1}>আজ এটুকুই যথেষ্ট</h1>
-      <ul className="cards">{lesson.summary.map((s) => <li key={s.text}><img src={`${import.meta.env.BASE_URL}fallback/${s.still}.webp`} alt="" loading="lazy" /><span>{s.text}</span></li>)}</ul>
+      <Listen lines={lines} onLine={setNow} />
+      <ul className="cards">{lesson.summary.map((s, i) => <li key={s.text} data-now={now === i + 1}><img src={`${import.meta.env.BASE_URL}fallback/${s.still}.webp`} alt="" loading="lazy" /><span>{s.text}</span></li>)}</ul>
       <section className="then-what" aria-labelledby="then">
         <h2 id="then">আপনি একা নন। সাহায্য আছে।</h2>
         <ul className="tiles">
-          <li><a className="tile" href="#/help/doctor"><Icon name="doctor" /><b>ডাক্তার দেখাতে চাই</b></a></li>
-          <li><a className="tile" href="#/help/talk"><Icon name="talk" /><b>কারও সঙ্গে কথা বলি</b></a></li>
-          {lesson.sensitive
-            ? <li><a className="tile" href="#/help/danger"><Icon name="emergency" /><b>এখনই বিপদ হলে</b></a></li>
-            : !family.never.includes(lesson.id) && <li><a className="tile" href={`#/family/${lesson.id}`}><Icon name="show" /><b>কাছের মানুষকে দেখাই</b></a></li>}
-          <li><a className="tile" href="#/calm"><Icon name="leaf" /><b>একটু শান্ত হই</b></a></li>
-          {more && <li><a className="tile" href={more.to}><Icon name={more.icon} /><b>{more.say}</b></a></li>}
+          {doors.map((d, i) => <li key={d.to}><a className="tile" href={d.to} data-now={now === said + i}><Icon name={d.icon} /><b>{d.say}</b></a></li>)}
         </ul>
-        <p className="row"><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button></p>
+        <p className="row"><button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}><Icon name="replay" />আবার দেখি</button>{inside && <a className="btn quiet" href={`#/body/of-${lesson.id}`}><Icon name="body" />শরীরে কী হয়</a>}</p>
       </section>
       <a className="lowline" href="#/help/alone">আর বাঁচতে ইচ্ছে করছে না? এখানে চাপুন</a>
       <details><summary>কতটা বুঝলাম</summary>

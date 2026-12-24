@@ -7,6 +7,7 @@ import { SourceList } from './common';
 import { getPlace } from './place';
 import { bn, updateSettings, useSettings, type Settings } from './settings';
 import { live } from './spoken';
+import { steady } from './twice';
 
 const STEPS = calm.steps;
 const PACES: { value: Settings['pace']; label: string }[] = [{ value: 4, label: 'আরামের গতি' }, { value: 5, label: 'আরও ধীর' }, { value: 0, label: 'নিজের গতি' }];
@@ -14,7 +15,9 @@ const PACES: { value: Settings['pace']; label: string }[] = [{ value: 4, label: 
 /** For someone unsettled right now: one thing at a time, spoken, no choices to make first, and a way out on every step. */
 export function CalmPage() {
   const [i, setI] = useState(0);
-  const to = (n: number) => setI(n);
+  const [on] = useState(() => steady());
+  const [back] = useState(() => steady());
+  const to = (n: number) => (n > i ? on : back)(() => setI(n));
   const step = STEPS[i]!;
   const lines = [{ id: `${step.id}-a`, text: step.text }, { id: `${step.id}-b`, text: step.more }];
   const last = i === STEPS.length - 1;
