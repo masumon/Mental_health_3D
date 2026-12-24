@@ -481,7 +481,7 @@ export class Stage {
       open = 1 - this.u.uDim.value * 0.75;
     this.sun.intensity = l.sunPower * open * (1 - 0.45 * this.u.uMood.value);
     // Half of the soft light comes evenly from above, the rest from the picture taken all round.
-    this.fill.intensity = l.fill * open * 0.45;
+    this.fill.intensity = l.fill * open * 0.55;
     for (const m of b.lit ?? []) m.envMapIntensity = AROUND * open;
     b.place.update(t, dt, moving, this.stretch, s, instant);
     for (const { figure, spec } of b.people.values()) {
@@ -657,11 +657,14 @@ function wordTexture(text: string) {
   g.font = font;
   g.textBaseline = 'middle';
   g.textAlign = 'center';
-  g.fillStyle = 'rgba(24,34,48,.62)';
+  g.fillStyle = 'rgba(18,28,40,.78)';
   g.beginPath();
   g.roundRect(4, 8, c.width - 8, c.height - 16, 54);
   g.fill();
-  g.fillStyle = '#f6ecda';
+  g.strokeStyle = 'rgba(246,236,218,.28)';
+  g.lineWidth = 2.5;
+  g.stroke();
+  g.fillStyle = '#fff7e8';
   g.fillText(text, c.width / 2, c.height * 0.54);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;

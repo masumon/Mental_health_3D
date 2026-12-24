@@ -94,6 +94,17 @@ Types 0 errors, unit tests pass, build passes, browser suite `quiet-child` PASS 
 
 ## PC results
 
+### 2026-12-24 · Real phone surgical audit (Vivo V2317, Android 15, 1080×2400)
+
+- **Tested 21 routes/scenes on device via WebView DevTools:** home, body, body/sweat, body/pounding (child), panic-inside (outside, thoughts, inside body), child-fear, first-visit/fv-outdoor, hurt-at-home/hm-signs, calm, practice, plan, help, poster, sources, topics (dawn), family (dawn), calendar.
+- **Passed:** 0 JS errors, 0 failed requests, 0 horizontal overflow, 0 clipped buttons, 0 broken images; `MindVoice` (`hasBengali: true`), `MindShell` (status bar adapts dark/light in dawn/night), Android 15 back button works.
+- **Found and fixed on PC:**
+  1. Memory leak across 3D pages (139 MB → 830 MB): cleared `window.__engine` on `SceneView` unmount and called `renderer.forceContextLoss()` in `AnatomyEngine.dispose()`.
+  2. `#/plan` dark-on-dark contrast & narrow textareas: fixed with theme variables (`--surface`, `--text`, `--surface-2`) and print styles in `PlanPage.tsx` / `poster.css`.
+  3. Button long-press `Copy / Select all` popup: disabled via `user-select: none` on buttons/nav controls in `styles.css`.
+  4. Loading overlay (`.stage-msg`) overlapping story title: moved to top (`align-content: start`).
+  5. Mobile 3D FPS & realism: capped mobile `pixelRatio` to `1.5` (`1.25` lite) in `AnatomyEngine.ts`; enhanced tissue subsurface rim & clearcoat wetness in `material.ts`; slightly lifted stage fill light (`0.55`) and added crisp border/contrast to floating thoughts (`wordTexture`) in `Stage.ts`.
+
 ### 2026-12-24 · Windows 11, Node 24.18, Chrome · `feature/work` (PC wrap-up before APK)
 
 - **Passed:** `npm run format:check`, `npm run content`, `npm run typecheck` (0 errors), `npm run build` (`index.js` 1105 KB → 550 KB after lazy `sources` chunk), `npm run stills -- --missing` (all 13 missing `bs-*` + 4 `fv-outdoor-*` + 4 fixed scenes drawn), `npm test` (43 files, 1,191 tests passed).

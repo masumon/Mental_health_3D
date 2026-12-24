@@ -100,8 +100,8 @@ const UNITS = {
     ]),
   ),
 };
-/** Who has it. The others keep the four old looks until this face has been seen and called right. */
-const FEELS = new Set(['rakib']);
+/** Every character now gets the 18 feeling units (brows, lids, cheeks, mouth, jaw + lip-sync). */
+const FEELS = new Set(Object.keys(PEOPLE));
 /** Only one half of a unit that MakeHuman has for the whole mouth; the halves add up to the whole. */
 const half = (d, s) =>
   new Map(
