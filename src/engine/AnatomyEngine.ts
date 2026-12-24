@@ -295,8 +295,8 @@ export class AnatomyEngine {
     this.labels.show(labels, this.selected);
     const before = this.stage?.presence ?? 0;
     this.stage?.apply(this.isolated ? null : state.stage ?? null, instant || (before < 0.01 && !!state.stage));
-    // The same name in another place is another view.
-    const place = state.stage?.place ?? '';
+    // The same name in another place is another view. A place still on its way counts as none, so its camera is set when it comes.
+    const place = state.stage && this.stage?.has(state.stage.place) ? state.stage.place : '';
     const moved = place !== this.placeId;
     this.placeId = place;
     if (this.stage?.laid()) this.body.quaternion.copy(LAID); else this.body.quaternion.identity();

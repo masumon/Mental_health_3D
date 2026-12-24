@@ -336,6 +336,23 @@ const suites = {
     clean(p, ['3D scene failed', 'Failed to load resource']);
     await p.context().close();
 
+    // A slow line, and a jump to a chapter whose place has not come yet: when it comes, the camera must look where that place wants it.
+    let hold = true; const held = [];
+    const s = await lesson({ id: 'low-mood', context: { serviceWorkers: 'block' }, routes: (page) => page.route(/people\/(?!jamila|moyna|dadi)[^/]*\.glb/, (r) => (hold ? void held.push(r) : r.continue())) });
+    await ready(s);
+    await btn(s, 'থামান').click();
+    await step(s, 7);
+    const spot = () => engine(s, (e) => { const { x, y, z } = e.camera.position; return [x, y, z].map((v) => Math.round(v * 100) / 100); });
+    assert.equal(await engine(s, (e) => e.stage.has(e.state.stage.place)), false, 'the place is still on its way');
+    hold = false;
+    await Promise.all(held.map((r) => r.continue()));
+    await until(s, (e) => e.stage.has(e.state.stage.place) && e.placeId === e.state.stage.place && !e.cameraState().moving);
+    const came = await spot();
+    await engine(s, (e) => { e.placeId = ''; e.applyState(e.state, true); });
+    assert.deepEqual(came, await spot(), 'the camera was set for the place when it came');
+    clean(s);
+    await s.context().close();
+
     const noGl = () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; };
     const q = await lesson({ init: noGl });
     await q.getByText('এই যন্ত্রে 3D চলছে না').waitFor();
