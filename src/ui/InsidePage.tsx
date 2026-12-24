@@ -11,12 +11,13 @@ import { Icon } from './icons';
 import { ProblemPage } from './ProblemPage';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
-import { useInside } from './useInside';
+import { useEnlarged, useInside } from './useInside';
 
 /** "What is happening inside me, and why": one feeling, told by the moving body in a few short steps. `#/body/<id>` */
 export const InsidePage = ({ id }: { id: string }) => (id.startsWith('of-') ? <ProblemPage id={id.slice(3)} /> : <Feeling id={id} />);
 
 function Feeling({ id }: { id: string }) {
+  useEnlarged();
   const { data, failed } = useInside();
   const x = data && find(data, id);
   if (data && x) return <Player x={x} data={data} />;

@@ -7436,6 +7436,226 @@
    "reviewed": "2026-07-23",
    "supports": "প্রসবের পরের মানসিক জরুরি অবস্থায় মা আর শিশু কাউকে একা না রাখা",
    "limits": "হাসপাতালের কর্মীদের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-adrenal",
+   "org": "Cleveland Clinic",
+   "title": "Adrenal Gland",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/23005-adrenal-gland",
+   "reviewed": "2026-12-24",
+   "supports": "দুই কিডনির ওপরে দুটি গ্রন্থি; বাইরের অংশ (কর্টেক্স) কর্টিসল ও অ্যালডোস্টেরন, ভেতরের অংশ (মেডালা) অ্যাড্রিনালিন ও নরঅ্যাড্রিনালিন ছাড়ে",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-thyroid",
+   "org": "Cleveland Clinic",
+   "title": "Thyroid",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/23188-thyroid",
+   "reviewed": "2026-12-24",
+   "supports": "গলার সামনে, শ্বাসনালির ওপর প্রজাপতির মতো গ্রন্থি, প্রায় ২ ইঞ্চি; শরীরের গতি, হৃৎস্পন্দন, হজম, তাপমাত্রায় কাজ; সমস্যা হলে বুক ধড়ফড় বা ধীর নাড়ি, ওজন বদল, গরম বা শীত সহ্য না হওয়া, মন খারাপ বা উদ্বেগ, মাসিকের বদল",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা; কোন লক্ষণ বেশি আর কোনটা কম হরমোনের, পাতায় আলাদা করে বলা নেই"
+  },
+  {
+   "id": "nakatani-2011",
+   "org": "Nakatani S. J Cardiovasc Ultrasound 2011;19(1):1-6",
+   "title": "Left Ventricular Rotation and Twist: Why Should We Learn?",
+   "year": "2011",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3079077",
+   "reviewed": "2026-12-24",
+   "supports": "হৃৎপিণ্ডের আগা আর গোড়া উল্টো দিকে ঘোরে, নিংড়ানোর মতো; এতে রক্ত বের হয়, পরে ঘোরা খুলে ভরতে সাহায্য করে",
+   "limits": "কত ডিগ্রি, তা এখানে বলা নেই; ছবিতে ঘোরাটা চোখে পড়ার মতো ধরা"
+  },
+  {
+   "id": "cleveland-nose",
+   "org": "Cleveland Clinic",
+   "title": "Nose",
+   "year": "2024",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/21778-nose",
+   "reviewed": "2026-12-24",
+   "supports": "নাক বাতাস গরম, ভেজা ও পরিষ্কার করে; ভেতরের ভাঁজ (টারবিনেট) এই কাজ করে; গন্ধের কোষ মস্তিষ্কে খবর পাঠায়",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-crying",
+   "org": "Cleveland Clinic",
+   "title": "Crying",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/articles/crying",
+   "reviewed": "2026-12-24",
+   "supports": "তীব্র আবেগে সিমপ্যাথেটিক স্নায়ু জেগে বাড়তি চোখের পানি হতে পারে; গ্রন্থি নালির চেয়ে দ্রুত পানি বানালে গড়িয়ে পড়ে; এক গবেষণায় কাঁদার পরপরই খারাপ, ৯০ মিনিট পরে আগের চেয়ে ভালো লেগেছে; কান্না জীবনে বাধা দিলে ডাক্তার, ঘন ঘন আবেগের কান্নায় মনের চিকিৎসক সাহায্য করতে পারেন",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা; ব্যথা কমায় বলে প্রমাণ নেই"
+  },
+  {
+   "id": "aao-emotional-tears",
+   "org": "American Academy of Ophthalmology",
+   "title": "All About Emotional Tears",
+   "year": "2017",
+   "kind": "reference",
+   "url": "https://www.aao.org/eye-health/tips-prevention/all-about-emotional-tears",
+   "reviewed": "2026-12-24",
+   "supports": "আবেগের জায়গা থেকে মস্তিষ্কের কাণ্ডে খবর যায়, সেখান থেকে চোখের পানির গ্রন্থিতে",
+   "limits": "কীভাবে হয়, আরও গবেষণা দরকার বলে পাতায় লেখা"
+  },
+  {
+   "id": "cleveland-tears",
+   "org": "Cleveland Clinic",
+   "title": "Tear System (Lacrimal Apparatus)",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/24415-lacrimal-apparatus",
+   "reviewed": "2026-12-24",
+   "supports": "চোখের বাইরের ওপরের কোণের পেছনে পানির গ্রন্থি; পানি ভেতরের কোণের ছিদ্র ও নালি দিয়ে নাকের পেছনে নামে; কাঁদলে বেশি পানি নামে বলে নাক বন্ধ লাগতে পারে",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-uterus",
+   "org": "Cleveland Clinic",
+   "title": "Uterus",
+   "year": "2026",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/22467-uterus",
+   "reviewed": "2026-12-24",
+   "supports": "তলপেটে মূত্রথলি আর মলাশয়ের মাঝে জরায়ু, উল্টো নাশপাতির মতো, প্রায় মুঠোর সমান; দুই পাশে নালি; ভেতরের আবরণ ঝরে মাসিক হয়",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-stress-period",
+   "org": "Cleveland Clinic",
+   "title": "How Stress Can Impact Your Menstrual Cycle",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://health.clevelandclinic.org/can-stress-cause-you-to-skip-a-period",
+   "reviewed": "2026-12-24",
+   "supports": "মস্তিষ্কের হাইপোথ্যালামাস, পিটুইটারি ও ডিম্বাশয় মিলে মাসিক চালায়; চাপে এই যোগাযোগ বিঘ্নিত হয়ে মাসিক দেরি, কম বা বন্ধ হতে পারে; গর্ভধারণ, থাইরয়েড, বয়সের বদলও কারণ; পরপর তিনবার না হলে ডাক্তার",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-libido",
+   "org": "NHS",
+   "title": "Low sex drive (loss of libido)",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/loss-of-libido/",
+   "reviewed": "2026-12-24",
+   "supports": "চাপ, উদ্বেগ, মন খারাপ, সম্পর্কের কষ্ট, গর্ভ ও সন্তানের জন্ম, বয়স, ওষুধ, মদ, ডায়াবেটিস, হৃদরোগ, কম থাইরয়েডে যৌন ইচ্ছা কমতে পারে; চিন্তা হলে বা ওষুধের পরে শুরু হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-twitching",
+   "org": "NHS",
+   "title": "Twitching eyes and muscles",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/symptoms/twitching-eyes-and-muscles/",
+   "reviewed": "2026-12-24",
+   "supports": "চাপ ও উদ্বেগ, ক্লান্তি, চা-কফি, মদ, কিছু ওষুধে চোখের পাতা বা পেশি লাফাতে পারে; বিশ্রাম, শিথিল হওয়া, টান দেওয়া, চা-কফি কমানো; দুই সপ্তাহের বেশি, একাধিক জায়গায়, দুর্বল বা শক্ত লাগলে ডাক্তার; ওষুধ নিজে বন্ধ নয়",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhsw-constipation",
+   "org": "NHS 111 Wales",
+   "title": "Constipation in adults",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://111.wales.nhs.uk/encyclopaedia/c/article/constipationinadults",
+   "reviewed": "2026-12-24",
+   "supports": "চাপ, উদ্বেগ, মন খারাপ, কম আঁশ, কম পানি, কম নড়াচড়া, কিছু ওষুধে কোষ্ঠকাঠিন্য হতে পারে; আঁশ, পানি, হাঁটা, নিয়মিত সময়; রক্ত গেলে, ওজন কমলে, হঠাৎ বদলালে, পেটে ব্যথা হলে ডাক্তার",
+   "limits": "যুক্তরাজ্যের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-sweat-gland",
+   "org": "Cleveland Clinic",
+   "title": "Eccrine Glands",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/eccrine-glands",
+   "reviewed": "2026-12-24",
+   "supports": "ত্বকের গভীরে প্যাঁচানো ঘামের গ্রন্থি, নালি দিয়ে ঘাম ওপরে ওঠে; হাতের তালু আর পায়ের তলায় সবচেয়ে ঘন; মস্তিষ্কের হাইপোথ্যালামাস স্নায়ু দিয়ে চালায়",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা; আবেগের ঘামের কথা এই পাতায় নেই"
+  },
+  {
+   "id": "cleveland-goosebumps",
+   "org": "Cleveland Clinic",
+   "title": "Why You Have 'Goosebumps' on Your Skin",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://health.clevelandclinic.org/why-do-you-get-goosebumps",
+   "reviewed": "2026-12-24",
+   "supports": "হঠাৎ ভয়, ঠান্ডা, রাগ, উত্তেজনা বা গানে সিমপ্যাথেটিক স্নায়ু জেগে লোমের গোড়ার ছোট পেশি টানে, লোম দাঁড়ায়; উদ্বেগেও কাঁপুনি-শীত হয়; কারণ ছাড়া বারবার হলে দেখানো",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-neurotransmitters",
+   "org": "Cleveland Clinic",
+   "title": "Neurotransmitters",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/articles/22513-neurotransmitters",
+   "reviewed": "2026-12-24",
+   "supports": "স্নায়ুর শেষে ছোট থলিতে বার্তাবাহক জমা থাকে; সংকেত এলে ফাঁকে ছাড়ে, ওপারের দরজায় লাগে; কাজ শেষে ভেসে যায়, ফেরত নেওয়া হয় বা ভেঙে যায়; অন্তত ১০০ রকম আছে; একটা বার্তাবাহক অনেক অবস্থায়, একটা অবস্থায় অনেক বার্তাবাহক",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "cleveland-hormones",
+   "org": "Cleveland Clinic",
+   "title": "Hormones",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/articles/22464-hormones",
+   "reviewed": "2026-12-24",
+   "supports": "হরমোন রক্তে ভেসে যায়; যে কোষে তার মাপের দরজা আছে, শুধু সেখানে কাজ করে, তালা-চাবির মতো",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা; কতক্ষণ থাকে, বলা নেই"
+  },
+  {
+   "id": "cleveland-blood",
+   "org": "Cleveland Clinic",
+   "title": "Blood",
+   "year": "2025",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/24836-blood",
+   "reviewed": "2026-12-24",
+   "supports": "রক্তের প্রায় ৫৫ ভাগ হলদে তরল, ৪৪ ভাগ লাল কণা (অক্সিজেন বয়), বাকি ১ ভাগ শ্বেতকণা ও অণুচক্রিকা",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা, সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhlbi-sleep-cycle",
+   "org": "NHLBI, NIH",
+   "title": "How Sleep Works: Your Sleep/Wake Cycle",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle",
+   "reviewed": "2026-12-24",
+   "supports": "জেগে থাকলে মস্তিষ্কে অ্যাডেনোসিন জমে, ঘুমের চাপ বাড়ে; মস্তিষ্কের ঘড়ি আলো দেখে সময় ধরে; সন্ধ্যায় মেলাটোনিন বাড়ে, রাতের উজ্জ্বল আলো তা চাপা দিতে পারে; ভোরে আলো বাড়লে কর্টিসল জাগার জন্য তৈরি করে; কিশোর দেরিতে, বয়স্করা আগে জাগেন",
+   "limits": "যুক্তরাষ্ট্রের সরকারি পাতা; কার কতটা, তা বলে না"
+  },
+  {
+   "id": "vermetten-bremner-2003",
+   "org": "Vermetten E, Bremner JD. J Clin Psychiatry 2003",
+   "title": "Olfaction as a Traumatic Reminder in Posttraumatic Stress Disorder: Case Reports and Review",
+   "year": "2003",
+   "kind": "review",
+   "url": "https://www.psychiatrist.com/jcp/trauma/ptsd/olfaction-traumatic-reminder-posttraumatic-stress/",
+   "reviewed": "2026-12-24",
+   "supports": "আঘাতের পরে কোনো গন্ধ পুরোনো ঘটনা হঠাৎ জোরে ফিরিয়ে আনতে পারে; গন্ধ আর আবেগের স্মৃতি কাছাকাছি",
+   "limits": "তিনজনের বর্ণনা, শুধু সারাংশ পড়া; কতজনের হয়, বলা যায় না"
+  },
+  {
+   "id": "cleveland-sns",
+   "org": "Cleveland Clinic",
+   "title": "Sympathetic Nervous System (SNS)",
+   "year": "2022",
+   "kind": "reference",
+   "url": "https://my.clevelandclinic.org/health/body/23262-sympathetic-nervous-system-sns-fight-or-flight",
+   "reviewed": "2026-12-24",
+   "supports": "বিপদে সিমপ্যাথেটিক স্নায়ু মণি বড় করে, হৃৎস্পন্দন বাড়ায়, শ্বাসনালি ঢিলা করে, হজম ধীর করে, যকৃতের জমা শক্তি ছাড়ে",
+   "limits": "যুক্তরাষ্ট্রের হাসপাতালের পাতা; ত্বক আর মূত্রথলিতে কী হয়, এখানে বলা নেই"
   }
  ]
 }

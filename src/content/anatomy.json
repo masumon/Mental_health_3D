@@ -564,7 +564,8 @@
    ],
    "info": "নিচের দুটি প্রকোষ্ঠ। এরা সংকুচিত হয়ে ফুসফুসে ও সারা শরীরে রক্ত পাঠায়।",
    "evidence": [
-    "openstax-heart"
+    "openstax-heart",
+    "nakatani-2011"
    ]
   },
   {
@@ -742,7 +743,7 @@
    "asset": "body",
    "name": "অ্যাড্রিনাল গ্রন্থি",
    "term": "Adrenal glands",
-   "color": "#cdab73",
+   "color": "#d8b26a",
    "roughness": 0.45,
    "texture": "organ",
    "group": "stress",
@@ -758,10 +759,11 @@
      -0.015
     ]
    ],
-   "info": "দুই কিডনির ওপরে থাকা দুটি ছোট গ্রন্থি। সংকেত পেলে রক্তে অ্যাড্রিনালিন ও নরঅ্যাড্রিনালিন ছাড়ে।",
+   "info": "দুই কিডনির ওপরে থাকা দুটি ছোট গ্রন্থি। বাইরের স্তর কর্টিসল বানায়, ভেতরেরটা অ্যাড্রিনালিন।",
    "evidence": [
     "openstax-adrenal",
-    "mccorry-2007"
+    "mccorry-2007",
+    "cleveland-adrenal"
    ]
   },
   {
@@ -795,7 +797,7 @@
    "asset": "body",
    "name": "পাকস্থলী",
    "term": "Stomach",
-   "color": "#c39c91",
+   "color": "#b27a6b",
    "roughness": 0.45,
    "texture": "organ",
    "group": "digest",
@@ -818,25 +820,24 @@
    "asset": "body",
    "name": "ফুসফুস",
    "term": "Lungs",
-   "color": "#cf9a94",
+   "color": "#bf756f",
    "roughness": 0.62,
    "texture": "lung",
    "motion": "lung",
-   "form": "lungs",
    "group": "breath",
    "anchors": [
     [
      0.09,
-     1.31,
-     0.06
+     1.33,
+     0.055
     ],
     [
      -0.09,
-     1.31,
-     0.06
+     1.33,
+     0.055
     ]
    ],
-   "info": "শ্বাস নিলে ফোলে, ছাড়লে ছোট হয়। আকারটি সরল করে আঁকা, আসল শ্বাসনালির চারপাশে বসানো।",
+   "info": "শ্বাস নিলে ফোলে, ছাড়লে ছোট হয়। ডানে তিন ভাগ, বামে দুই। একজন সত্যিকার মানুষের ফুসফুস থেকে তৈরি, এই বুকের মাপে বসানো।",
    "evidence": [
     "openstax-breathing"
    ]
@@ -846,11 +847,10 @@
    "asset": "body",
    "name": "অন্ত্র",
    "term": "Small and large intestine",
-   "color": "#c79384",
+   "color": "#b9705f",
    "roughness": 0.5,
    "texture": "organ",
    "motion": "gut",
-   "form": "bowel",
    "group": "digest",
    "anchors": [
     [
@@ -859,7 +859,7 @@
      0.07
     ]
    ],
-   "info": "খাবার ধীরে সামনে ঠেলে নেয়। চাপের সময় এই চলা কমতে বা বদলাতে পারে। ভাঁজগুলো সরল করে আঁকা।",
+   "info": "খাবার ধীরে সামনে ঠেলে নেয়। চাপের সময় এই চলা কমতে বা বদলাতে পারে।",
    "evidence": [
     "statpearls-stress",
     "konturek-2011"
@@ -869,25 +869,24 @@
    "id": "striatum",
    "asset": "brain",
    "name": "স্ট্রায়াটাম (টান ও অভ্যাস)",
-   "term": "Striatum: caudate, putamen, accumbens",
+   "term": "Striatum: caudate and putamen",
    "color": "#c99a86",
    "roughness": 0.5,
    "texture": "organ",
-   "form": "striatum",
    "group": "deep",
    "anchors": [
     [
-     0.011,
-     1.623,
-     0.02
+     0.013,
+     1.645,
+     0.012
     ],
     [
-     -0.011,
-     1.623,
-     0.02
+     -0.013,
+     1.645,
+     0.012
     ]
    ],
-   "info": "নড়াচড়া, অভ্যাস আর কিছু পাওয়ার টানে কাজ করে। একা কোনো অনুভূতি তৈরি করে না। আকার সরল করে আঁকা।",
+   "info": "নড়াচড়া, অভ্যাস আর কিছু পাওয়ার টানে কাজ করে। একা কোনো অনুভূতি তৈরি করে না।",
    "evidence": [
     "ninds-brain",
     "berridge-robinson-2016"
@@ -896,29 +895,693 @@
   {
    "id": "arm-bones",
    "asset": "body",
-   "name": "হাতের হাড়",
-   "term": "Humerus, radius and ulna",
+   "name": "কনুই থেকে কবজির হাড়",
+   "term": "Radius and ulna",
    "color": "#d9cdb4",
    "roughness": 0.6,
    "texture": "bone",
-   "form": "arm-bones",
    "group": "bone",
    "anchors": [
     [
-     0.206,
-     1.25,
-     -0.02
+     0.24,
+     1.0,
+     -0.01
     ],
     [
-     -0.206,
-     1.25,
-     -0.02
+     -0.24,
+     1.0,
+     -0.01
     ]
    ],
    "info": "হাতের নড়াচড়া, কাঁপুনি আর ঝিনঝিন কোথায়, তা বোঝাতে আঁকা। হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
    "evidence": [
     "bodyparts3d"
    ]
+  },
+  {
+   "id": "adrenal-core",
+   "asset": "body",
+   "name": "অ্যাড্রিনালের ভেতরের স্তর",
+   "term": "Adrenal medulla",
+   "color": "#8d4a3c",
+   "roughness": 0.45,
+   "group": "stress",
+   "anchors": [
+    [
+     0.05,
+     1.165,
+     -0.012
+    ],
+    [
+     -0.045,
+     1.155,
+     -0.012
+    ]
+   ],
+   "info": "এখান থেকে অ্যাড্রিনালিন আর নরঅ্যাড্রিনালিন রক্তে যায়। বাইরের স্তরটা কর্টিসলের।",
+   "evidence": [
+    "cleveland-adrenal"
+   ],
+   "texture": "organ"
+  },
+  {
+   "id": "thyroid",
+   "asset": "body",
+   "name": "থাইরয়েড গ্রন্থি",
+   "term": "Thyroid gland",
+   "color": "#8f342f",
+   "roughness": 0.4,
+   "group": "throat",
+   "anchors": [
+    [
+     0.018,
+     1.462,
+     0.01
+    ],
+    [
+     -0.018,
+     1.462,
+     0.01
+    ]
+   ],
+   "info": "শরীর কত জোরে চলবে, তাতে হাত আছে। বেশি বা কম কাজ করলে মনের অসুখের মতো লাগতে পারে। আকার হাতে আঁকা।",
+   "evidence": [
+    "cleveland-thyroid"
+   ],
+   "texture": "organ",
+   "form": "thyroid"
+  },
+  {
+   "id": "voice-box",
+   "asset": "body",
+   "name": "স্বরযন্ত্র",
+   "term": "Larynx: thyroid and cricoid cartilage, epiglottis",
+   "color": "#dccfb0",
+   "roughness": 0.45,
+   "group": "throat",
+   "anchors": [
+    [
+     0,
+     1.492,
+     0.022
+    ]
+   ],
+   "info": "গলার শক্ত উঁচু জায়গা। কথার শব্দ এখানে তৈরি হয়। বয়ঃসন্ধিতে বড় হয়।",
+   "evidence": [
+    "bodyparts3d",
+    "raisingchildren-puberty"
+   ],
+   "texture": "bone",
+   "wet": 0.4
+  },
+  {
+   "id": "hand-bones",
+   "asset": "body",
+   "name": "হাতের কবজি ও আঙুলের হাড়",
+   "term": "Bones of the hand",
+   "color": "#e3d8c0",
+   "roughness": 0.6,
+   "group": "bone",
+   "anchors": [
+    [
+     0.28,
+     0.83,
+     0.05
+    ],
+    [
+     -0.28,
+     0.83,
+     0.05
+    ]
+   ],
+   "info": "আঙুলের কাঁপুনি আর ঝিনঝিন কোথায়, তা বোঝাতে। হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
+   "evidence": [
+    "bodyparts3d"
+   ],
+   "texture": "bone"
+  },
+  {
+   "id": "eyes",
+   "asset": "body",
+   "name": "চোখ",
+   "term": "Eyeballs",
+   "color": "#efeae2",
+   "roughness": 0.18,
+   "group": "face",
+   "anchors": [
+    [
+     0.03,
+     1.596,
+     0.064
+    ],
+    [
+     -0.03,
+     1.596,
+     0.064
+    ]
+   ],
+   "info": "আলো ধরে মস্তিষ্কে পাঠায়। সজাগ থাকলে মণি বড় হয়।",
+   "evidence": [
+    "bodyparts3d",
+    "cleveland-sns"
+   ],
+   "texture": "none",
+   "wet": 1
+  },
+  {
+   "id": "irises",
+   "asset": "body",
+   "name": "চোখের মণি",
+   "term": "Iris",
+   "color": "#3c2416",
+   "roughness": 0.3,
+   "group": "face",
+   "anchors": [
+    [
+     0.03,
+     1.596,
+     0.066
+    ],
+    [
+     -0.03,
+     1.596,
+     0.066
+    ]
+   ],
+   "info": "আলো আর সজাগ ভাব বুঝে মাঝের ছিদ্র ছোট-বড় হয়।",
+   "evidence": [
+    "bodyparts3d",
+    "cleveland-sns"
+   ],
+   "texture": "none",
+   "wet": 1
+  },
+  {
+   "id": "tear-glands",
+   "asset": "body",
+   "name": "চোখের পানির গ্রন্থি ও নালি",
+   "term": "Lacrimal glands, sacs and ducts",
+   "color": "#c4756a",
+   "roughness": 0.4,
+   "group": "face",
+   "anchors": [
+    [
+     0.04,
+     1.607,
+     0.056
+    ],
+    [
+     -0.04,
+     1.607,
+     0.056
+    ]
+   ],
+   "info": "বাইরের কোণের ওপরে পানি তৈরি হয়, ভেতরের কোণ দিয়ে নাকে নামে।",
+   "evidence": [
+    "cleveland-tears"
+   ],
+   "texture": "organ"
+  },
+  {
+   "id": "nose",
+   "asset": "body",
+   "name": "নাকের ভেতরের ভাঁজ ও তরুণাস্থি",
+   "term": "Inferior nasal conchae and nasal cartilages",
+   "color": "#b4635c",
+   "roughness": 0.4,
+   "group": "face",
+   "anchors": [
+    [
+     0,
+     1.568,
+     0.095
+    ]
+   ],
+   "info": "বাতাস গরম আর ভেজা করে, তারপর নিচে পাঠায়।",
+   "evidence": [
+    "cleveland-nose"
+   ],
+   "texture": "organ"
+  },
+  {
+   "id": "bladder",
+   "asset": "body",
+   "name": "মূত্রথলি",
+   "term": "Urinary bladder",
+   "color": "#b5786a",
+   "roughness": 0.35,
+   "group": "pelvis",
+   "anchors": [
+    [
+     0,
+     0.893,
+     0.02
+    ]
+   ],
+   "info": "প্রস্রাব জমা রাখে। চাপ আর উদ্বেগে বারবার যাওয়ার তাগিদ লাগতে পারে।",
+   "evidence": [
+    "bodyparts3d",
+    "mind-anxiety-symptoms"
+   ],
+   "texture": "organ"
+  },
+  {
+   "id": "womb",
+   "asset": "body",
+   "name": "জরায়ু ও ডিম্বাশয়",
+   "term": "Uterus, uterine tubes and ovaries",
+   "color": "#a9524f",
+   "roughness": 0.35,
+   "group": "pelvis",
+   "anchors": [
+    [
+     0,
+     0.925,
+     0.004
+    ]
+   ],
+   "info": "নারীর শরীরে, মূত্রথলি আর মলাশয়ের মাঝে। মস্তিষ্কের হরমোনের ডাকে মাসিক চলে। নালি দুটি হাতে আঁকা।",
+   "evidence": [
+    "cleveland-uterus",
+    "cleveland-stress-period"
+   ],
+   "texture": "organ"
+  },
+  {
+   "id": "pelvis",
+   "asset": "body",
+   "name": "কোমরের হাড়",
+   "term": "Hip bones and sacrum",
+   "color": "#e4dac4",
+   "roughness": 0.7,
+   "group": "pelvis",
+   "anchors": [
+    [
+     0.1,
+     0.96,
+     0.0
+    ],
+    [
+     -0.1,
+     0.96,
+     0.0
+    ]
+   ],
+   "info": "পেটের নিচের অঙ্গগুলোকে ঘিরে রাখে।",
+   "evidence": [
+    "bodyparts3d"
+   ],
+   "texture": "bone"
+  },
+  {
+   "id": "pineal",
+   "asset": "brain",
+   "name": "পিনিয়াল গ্রন্থি",
+   "term": "Pineal gland",
+   "color": "#e2b98d",
+   "roughness": 0.4,
+   "group": "deep",
+   "anchors": [
+    [
+     0,
+     1.622,
+     -0.035
+    ]
+   ],
+   "info": "অন্ধকার নামলে এখান থেকে মেলাটোনিন ছাড়ে, ঘুমের সময় জানায়।",
+   "evidence": [
+    "nhlbi-sleep-cycle",
+    "bodyparts3d"
+   ],
+   "texture": "organ"
+  },
+  {
+   "id": "vessel-wall",
+   "asset": "body",
+   "name": "রক্তনালির দেয়াল",
+   "term": "Wall of a blood vessel, cut open",
+   "color": "#b5524a",
+   "roughness": 0.38,
+   "group": "small",
+   "anchors": [
+    [
+     0.03,
+     1.316,
+     0.02
+    ]
+   ],
+   "info": "ভেতরটা মসৃণ, ভেজা। দেখার জন্য কেটে খোলা, অনেক বড় করে আঁকা।",
+   "evidence": [
+    "cleveland-blood"
+   ],
+   "form": "vessel-wall",
+   "texture": "organ"
+  },
+  {
+   "id": "red-cells",
+   "asset": "body",
+   "name": "লাল রক্তকণা",
+   "term": "Red blood cells",
+   "color": "#b3221c",
+   "roughness": 0.32,
+   "group": "small",
+   "anchors": [
+    [
+     0.01,
+     1.303,
+     0.032
+    ]
+   ],
+   "info": "অক্সিজেন বয়ে নেয়। মাঝখানে একটু দাবানো।",
+   "evidence": [
+    "cleveland-blood"
+   ],
+   "form": "red-cells",
+   "texture": "none",
+   "motion": "flow",
+   "wet": 0.8
+  },
+  {
+   "id": "blood-messengers",
+   "asset": "body",
+   "name": "রক্তে ভাসা হরমোন",
+   "term": "Hormones in the blood, drawn far too large",
+   "color": "#ffd66b",
+   "roughness": 0.3,
+   "group": "small",
+   "anchors": [
+    [
+     -0.02,
+     1.306,
+     0.034
+    ]
+   ],
+   "info": "রক্তে ভেসে সবখানে যায়, কিন্তু কাজ করে শুধু যেখানে তার দরজা আছে।",
+   "evidence": [
+    "cleveland-hormones"
+   ],
+   "form": "blood-messengers",
+   "texture": "none",
+   "motion": "flow",
+   "wet": 1
+  },
+  {
+   "id": "skin-top",
+   "asset": "body",
+   "name": "ত্বকের ওপরের স্তর",
+   "term": "Epidermis",
+   "color": "#a9745a",
+   "roughness": 0.62,
+   "group": "small",
+   "anchors": [
+    [
+     -0.02,
+     1.3185,
+     0.03
+    ]
+   ],
+   "info": "আমরা বাইরে থেকে যে ত্বক দেখি।",
+   "evidence": [
+    "cleveland-sweat-gland"
+   ],
+   "form": "skin-top",
+   "texture": "none",
+   "wet": 0.12
+  },
+  {
+   "id": "skin-deep",
+   "asset": "body",
+   "name": "ত্বকের ভেতরের স্তর",
+   "term": "Dermis",
+   "color": "#d99a8a",
+   "roughness": 0.6,
+   "group": "small",
+   "anchors": [
+    [
+     0.028,
+     1.298,
+     0.034
+    ]
+   ],
+   "info": "এখানে ঘামের গ্রন্থি, লোমের গোড়া আর সরু রক্তনালি।",
+   "evidence": [
+    "cleveland-sweat-gland"
+   ],
+   "form": "skin-deep",
+   "texture": "none",
+   "wet": 0.35
+  },
+  {
+   "id": "skin-fat",
+   "asset": "body",
+   "name": "চর্বির স্তর",
+   "term": "Fat under the skin",
+   "color": "#e8c47c",
+   "roughness": 0.45,
+   "group": "small",
+   "anchors": [
+    [
+     0,
+     1.283,
+     0.034
+    ]
+   ],
+   "info": "সবার নিচে নরম চর্বি।",
+   "evidence": [
+    "cleveland-sweat-gland"
+   ],
+   "form": "skin-fat",
+   "texture": "none"
+  },
+  {
+   "id": "sweat-gland",
+   "asset": "body",
+   "name": "ঘামের গ্রন্থি",
+   "term": "Eccrine sweat gland and duct",
+   "color": "#e9b9a6",
+   "roughness": 0.32,
+   "group": "small",
+   "anchors": [
+    [
+     0.006,
+     1.292,
+     0.036
+    ]
+   ],
+   "info": "নিচে প্যাঁচানো নল, ওপরে ছিদ্র। স্নায়ুর ডাকে ঘাম ছাড়ে। হাতের তালুতে সবচেয়ে ঘন।",
+   "evidence": [
+    "cleveland-sweat-gland"
+   ],
+   "form": "sweat-gland",
+   "texture": "none"
+  },
+  {
+   "id": "sweat-drops",
+   "asset": "body",
+   "name": "ঘামের ফোঁটা",
+   "term": "Sweat",
+   "color": "#dfeef2",
+   "roughness": 0.04,
+   "group": "small",
+   "anchors": [
+    [
+     0.006,
+     1.322,
+     0.034
+    ]
+   ],
+   "info": "শরীর তৈরি হলে ফোঁটা বড় হয়।",
+   "evidence": [
+    "cleveland-sweat-gland"
+   ],
+   "form": "sweat-drops",
+   "texture": "none",
+   "motion": "drop",
+   "wet": 1
+  },
+  {
+   "id": "skin-hair",
+   "asset": "body",
+   "name": "লোম",
+   "term": "Hair and follicle",
+   "color": "#2a1d16",
+   "roughness": 0.5,
+   "group": "small",
+   "anchors": [
+    [
+     0.0045,
+     1.33,
+     0.033
+    ]
+   ],
+   "info": "ভয় বা ঠান্ডায় সোজা হয়ে দাঁড়ায়।",
+   "evidence": [
+    "cleveland-goosebumps"
+   ],
+   "form": "skin-hair",
+   "texture": "none",
+   "motion": "hair",
+   "wet": 0.3
+  },
+  {
+   "id": "skin-muscle",
+   "asset": "body",
+   "name": "লোমের ছোট পেশি",
+   "term": "Arrector pili muscle",
+   "color": "#b0473f",
+   "roughness": 0.45,
+   "group": "small",
+   "anchors": [
+    [
+     0.022,
+     1.306,
+     0.035
+    ]
+   ],
+   "info": "এটা টানলেই গায়ে কাঁটা দেয়।",
+   "evidence": [
+    "cleveland-goosebumps"
+   ],
+   "form": "skin-muscle",
+   "texture": "none"
+  },
+  {
+   "id": "skin-vessels",
+   "asset": "body",
+   "name": "ত্বকের সরু রক্তনালি",
+   "term": "Small vessels of the skin",
+   "color": "#c22f2b",
+   "roughness": 0.35,
+   "group": "small",
+   "anchors": [
+    [
+     -0.02,
+     1.307,
+     0.035
+    ]
+   ],
+   "info": "চওড়া হলে ত্বক গরম আর লাল, সরু হলে ঠান্ডা আর ফ্যাকাশে।",
+   "evidence": [
+    "openstax-heat",
+    "statpearls-stress"
+   ],
+   "form": "skin-vessels",
+   "texture": "none",
+   "motion": "vessel"
+  },
+  {
+   "id": "nerve-end",
+   "asset": "body",
+   "name": "স্নায়ুর শেষ মাথা",
+   "term": "Axon terminal",
+   "color": "#d9b08c",
+   "roughness": 0.4,
+   "group": "small",
+   "anchors": [
+    [
+     0.016,
+     1.326,
+     0.015
+    ]
+   ],
+   "info": "সংকেত এখানে এসে থামে, তারপর বার্তাবাহক ছাড়ে।",
+   "evidence": [
+    "cleveland-neurotransmitters"
+   ],
+   "form": "nerve-end",
+   "texture": "organ",
+   "motion": "fill"
+  },
+  {
+   "id": "nerve-pockets",
+   "asset": "body",
+   "name": "বার্তার থলি",
+   "term": "Synaptic vesicles",
+   "color": "#8fb7d9",
+   "roughness": 0.3,
+   "group": "small",
+   "anchors": [
+    [
+     -0.006,
+     1.317,
+     0.028
+    ]
+   ],
+   "info": "ভেতরে হাজার হাজার বার্তাবাহক।",
+   "evidence": [
+    "cleveland-neurotransmitters"
+   ],
+   "form": "nerve-pockets",
+   "texture": "none",
+   "wet": 1
+  },
+  {
+   "id": "nerve-messengers",
+   "asset": "body",
+   "name": "বার্তাবাহক",
+   "term": "Neurotransmitters, drawn far too large",
+   "color": "#ffe08a",
+   "roughness": 0.25,
+   "group": "small",
+   "anchors": [
+    [
+     0.004,
+     1.301,
+     0.034
+    ]
+   ],
+   "info": "ফাঁক পেরিয়ে ওপারে যায়, কাজ শেষে সরে যায়। অন্তত একশ রকম আছে।",
+   "evidence": [
+    "cleveland-neurotransmitters"
+   ],
+   "form": "nerve-messengers",
+   "texture": "none",
+   "motion": "cross",
+   "wet": 1
+  },
+  {
+   "id": "nerve-doors",
+   "asset": "body",
+   "name": "বার্তা নেওয়ার দরজা",
+   "term": "Receptors",
+   "color": "#7a5aa6",
+   "roughness": 0.4,
+   "group": "small",
+   "anchors": [
+    [
+     -0.01,
+     1.2965,
+     0.034
+    ]
+   ],
+   "info": "প্রতিটা বার্তার আলাদা দরজা।",
+   "evidence": [
+    "cleveland-neurotransmitters"
+   ],
+   "form": "nerve-doors",
+   "texture": "none"
+  },
+  {
+   "id": "nerve-next",
+   "asset": "body",
+   "name": "পরের স্নায়ুকোষ",
+   "term": "The receiving nerve cell",
+   "color": "#c98f7e",
+   "roughness": 0.42,
+   "group": "small",
+   "anchors": [
+    [
+     0.022,
+     1.29,
+     0.034
+    ]
+   ],
+   "info": "বার্তা পেয়ে জাগে, বা শান্ত হয়।",
+   "evidence": [
+    "cleveland-neurotransmitters"
+   ],
+   "form": "nerve-next",
+   "texture": "organ"
   }
  ],
  "layers": [
@@ -936,7 +1599,8 @@
     "skull",
     "spine",
     "ribcage",
-    "shoulder-girdle"
+    "shoulder-girdle",
+    "pelvis"
    ]
   },
   {
@@ -971,6 +1635,7 @@
    "name": "অ্যাড্রিনাল, কিডনি ও পাকস্থলী",
    "parts": [
     "adrenals",
+    "adrenal-core",
     "kidneys",
     "stomach"
    ]
@@ -1000,7 +1665,8 @@
     "hypothalamus",
     "pituitary",
     "brainstem",
-    "cerebellum"
+    "cerebellum",
+    "pineal"
    ]
   },
   {
@@ -1028,7 +1694,56 @@
    "id": "arms",
    "name": "হাতের হাড়",
    "parts": [
-    "arm-bones"
+    "arm-bones",
+    "hand-bones"
+   ]
+  },
+  {
+   "id": "throat",
+   "name": "থাইরয়েড ও স্বরযন্ত্র",
+   "parts": [
+    "thyroid",
+    "voice-box"
+   ]
+  },
+  {
+   "id": "face",
+   "name": "চোখ, চোখের পানি, নাক",
+   "parts": [
+    "eyes",
+    "irises",
+    "tear-glands",
+    "nose"
+   ]
+  },
+  {
+   "id": "pelvis",
+   "name": "মূত্রথলি ও জরায়ু",
+   "parts": [
+    "bladder",
+    "womb"
+   ]
+  },
+  {
+   "id": "small",
+   "name": "অনেক বড় করে দেখা",
+   "parts": [
+    "vessel-wall",
+    "red-cells",
+    "blood-messengers",
+    "skin-top",
+    "skin-deep",
+    "skin-fat",
+    "sweat-gland",
+    "sweat-drops",
+    "skin-hair",
+    "skin-muscle",
+    "skin-vessels",
+    "nerve-end",
+    "nerve-pockets",
+    "nerve-messengers",
+    "nerve-doors",
+    "nerve-next"
    ]
   }
  ]

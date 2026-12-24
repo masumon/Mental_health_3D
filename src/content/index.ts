@@ -18,9 +18,16 @@ export interface EvidenceSource {
   doi?: string; reviewed?: string; supports: string; limits: string;
 }
 
-export const PARTS = anatomy.parts as unknown as AnatomyPart[];
-export const PART = new Map(PARTS.map((p) => [p.id, p]));
-export const LAYERS = anatomy.layers;
+const EVERY = anatomy.parts as unknown as AnatomyPart[];
+/** The list the 3D view reads when it starts. The app takes the enlarged parts off it (see `enlarged`). */
+export const PARTS = [...EVERY];
+export const PART = new Map(EVERY.map((p) => [p.id, p]));
+export const LAYERS = [...anatomy.layers];
+/** What is drawn many times enlarged (a blood vessel, skin, a nerve gap) is on these lists only while an inside page is open, so the others stay light. A prop of SceneView would be plainer; asked for in docs/now.md. */
+export const enlarged = {
+  on: () => { PARTS.splice(0, PARTS.length, ...EVERY); LAYERS.splice(0, LAYERS.length, ...anatomy.layers); },
+  off: () => { PARTS.splice(0, PARTS.length, ...EVERY.filter((p) => p.group !== 'small')); LAYERS.splice(0, LAYERS.length, ...anatomy.layers.filter((l) => l.id !== 'small')); },
+};
 /** The living body: looks, moments, ages and messengers. docs/body-scene.md */
 export const BODY = bodyScenes as unknown as BodyScenes;
 export const moment = (id: string, age: AgeId = 'adult') => picture(BODY, PARTS.map((p) => p.id), id, age);

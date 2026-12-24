@@ -4,27 +4,12 @@
  "looks": {
   "body": {
    "note": "Whole person from outside in: brain and heart clear, everything else like glass.",
-   "solid": [
-    "prefrontal",
-    "motor-sensory",
-    "parietal",
-    "temporal",
-    "occipital",
-    "brainstem",
-    "cerebellum",
-    "heart-ventricles",
-    "heart-atria",
-    "coronary-arteries",
-    "great-arteries",
-    "pulmonary-arteries",
-    "great-veins",
-    "adrenals"
-   ],
-   "ghost": ["skin", "ribcage", "spine", "lungs", "diaphragm", "stomach", "bowel", "arm-bones"]
+   "solid": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "brainstem", "cerebellum", "heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins", "adrenals"],
+   "ghost": ["skin", "ribcage", "spine", "lungs", "diaphragm", "stomach", "bowel", "arm-bones", "hand-bones", "pelvis"]
   },
   "head": {
    "note": "The brain inside the head.",
-   "solid": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "brainstem", "cerebellum"],
+   "solid": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "brainstem", "cerebellum", "eyes", "irises"],
    "ghost": ["skin"]
   },
   "brain": {
@@ -42,7 +27,11 @@
    "solid": ["lungs", "diaphragm", "heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins"],
    "ghost": ["ribcage", "airways"]
   },
-  "belly": {"note": "Stomach and bowel in front of the spine.", "solid": ["stomach", "bowel"], "ghost": ["skin", "spine", "diaphragm", "kidneys"]},
+  "belly": {
+   "note": "Stomach and bowel in front of the spine.",
+   "solid": ["stomach", "bowel"],
+   "ghost": ["skin", "spine", "diaphragm", "kidneys"]
+  },
   "shoulders": {
    "note": "Muscles of neck and shoulders on the real bones.",
    "solid": ["neck-shoulder-muscles", "shoulder-girdle", "spine"],
@@ -50,28 +39,68 @@
   },
   "arms": {
    "note": "Both arms, for numbness, sweat and shaking.",
-   "solid": ["arm-bones", "shoulder-girdle", "neck-shoulder-muscles"],
+   "solid": ["arm-bones", "shoulder-girdle", "neck-shoulder-muscles", "hand-bones"],
    "ghost": ["skin", "spine", "ribcage", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital"]
   },
-  "throat": {"note": "Windpipe and neck muscles.", "solid": ["airways"], "ghost": ["skin", "spine", "neck-shoulder-muscles"]},
+  "throat": {
+   "note": "Windpipe and neck muscles.",
+   "solid": ["airways", "voice-box", "thyroid"],
+   "ghost": ["skin", "spine", "neck-shoulder-muscles"]
+  },
   "glands": {
    "note": "From the base of the brain down to the glands on the kidneys.",
-   "solid": ["hypothalamus", "pituitary", "brainstem", "adrenals"],
-   "ghost": [
-    "skin",
-    "kidneys",
-    "prefrontal",
-    "motor-sensory",
-    "parietal",
-    "temporal",
-    "occipital",
-    "heart-ventricles",
-    "heart-atria",
-    "coronary-arteries",
-    "great-arteries",
-    "pulmonary-arteries",
-    "great-veins"
-   ]
+   "solid": ["hypothalamus", "pituitary", "brainstem", "adrenals", "thyroid"],
+   "ghost": ["skin", "kidneys", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins"]
+  },
+  "gland-neck": {
+   "note": "The thyroid under the voice box, on the windpipe.",
+   "solid": ["thyroid", "voice-box", "airways"],
+   "ghost": ["skin", "spine", "neck-shoulder-muscles", "great-arteries"]
+  },
+  "eyes": {
+   "note": "Eyes, tear glands and the way down into the nose.",
+   "solid": ["eyes", "irises", "tear-glands", "nose"],
+   "ghost": ["skin"]
+  },
+  "nose": {
+   "note": "Air through the folds of the nose, and the way of a smell.",
+   "solid": ["nose", "airways", "hippocampus", "amygdala"],
+   "ghost": ["skin", "temporal", "prefrontal"]
+  },
+  "pelvis": {
+   "note": "Bladder and womb inside the hip bones. Only for a woman.",
+   "solid": ["bladder", "womb"],
+   "ghost": ["skin", "pelvis", "spine"]
+  },
+  "bladder": {
+   "note": "The bladder inside the hip bones.",
+   "solid": ["bladder"],
+   "ghost": ["skin", "pelvis", "spine"]
+  },
+  "adrenal": {
+   "note": "One adrenal gland on its kidney, cut to its inner layer by looking through.",
+   "solid": ["adrenal-core"],
+   "ghost": ["adrenals", "kidneys"]
+  },
+  "blood": {
+   "note": "Inside a blood vessel, many thousand times larger than life.",
+   "solid": ["vessel-wall", "red-cells", "blood-messengers"],
+   "ghost": []
+  },
+  "skin": {
+   "note": "A cut slice of skin, many times larger than life.",
+   "solid": ["skin-top", "skin-deep", "skin-fat", "sweat-gland", "sweat-drops", "skin-hair", "skin-muscle", "skin-vessels"],
+   "ghost": []
+  },
+  "synapse": {
+   "note": "Where one nerve cell ends and the next begins.",
+   "solid": ["nerve-pockets", "nerve-messengers", "nerve-doors", "nerve-next", "nerve-end"],
+   "ghost": []
+  },
+  "clock": {
+   "note": "The brain clock and the gland of the night.",
+   "solid": ["pineal", "hypothalamus"],
+   "ghost": ["brainstem", "thalamus", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum", "skin", "eyes"]
   }
  },
  "bodies": {
@@ -426,30 +455,8 @@
    "simple": "অল্প কয়েকজনের মস্তিষ্কের ছবি থেকে জানা। ভালোবাসা মাপা যায় না।",
    "evidence": ["acevedo-2012"]
   },
-  "asleep": {
-   "name": "ঘুম",
-   "look": "head",
-   "view": "head",
-   "body": "asleep",
-   "highlight": [],
-   "labels": [],
-   "paths": [],
-   "ease": 12,
-   "simple": "ঘুমের কয়েকটি ধাপ আছে, এখানে একটাই দেখানো।",
-   "evidence": ["sharon-2024"]
-  },
-  "dreaming": {
-   "name": "স্বপ্ন",
-   "look": "brain",
-   "view": "brain",
-   "body": "dreaming",
-   "highlight": ["occipital", "amygdala", "hippocampus"],
-   "labels": ["occipital", "hippocampus"],
-   "paths": [],
-   "ease": 8,
-   "simple": "স্বপ্ন কেন হয়, এখনো জানা নেই।",
-   "evidence": ["nir-tononi-2010", "sharon-2024"]
-  },
+  "asleep": {"name": "ঘুম", "look": "head", "view": "head", "body": "asleep", "highlight": [], "labels": [], "paths": [], "ease": 12, "simple": "ঘুমের কয়েকটি ধাপ আছে, এখানে একটাই দেখানো।", "evidence": ["sharon-2024"]},
+  "dreaming": {"name": "স্বপ্ন", "look": "brain", "view": "brain", "body": "dreaming", "highlight": ["occipital", "amygdala", "hippocampus"], "labels": ["occipital", "hippocampus"], "paths": [], "ease": 8, "simple": "স্বপ্ন কেন হয়, এখনো জানা নেই।", "evidence": ["nir-tononi-2010", "sharon-2024"]},
   "wide-awake": {
    "name": "ঘুম আসে না",
    "look": "brain",
@@ -533,6 +540,198 @@
    "ease": 10,
    "simple": "কাছের মানুষের উপস্থিতি কার কতটা কাজে লাগে, আলাদা। আগে জিজ্ঞেস করতে হয়।",
    "evidence": ["mindwell-helper", "mind-panic-help"]
+  },
+  "thyroid": {
+   "name": "থাইরয়েড",
+   "look": "gland-neck",
+   "view": "gland-neck",
+   "body": "rest",
+   "highlight": ["thyroid"],
+   "labels": ["thyroid", "voice-box"],
+   "paths": ["thyroid-call"],
+   "ease": 4,
+   "simple": "গ্রন্থিটা হাতে আঁকা, আকার মানুষভেদে আলাদা। কম না বেশি চলছে, শুধু রক্ত পরীক্ষায় জানা যায়।",
+   "evidence": ["cleveland-thyroid"]
+  },
+  "tears-rise": {
+   "name": "চোখের পানি",
+   "look": "eyes",
+   "view": "eyes",
+   "body": "low",
+   "highlight": ["tear-glands"],
+   "labels": ["tear-glands", "nose"],
+   "paths": ["tears"],
+   "ease": 4,
+   "simple": "পানির পথ আলো দিয়ে দেখানো। কান্নায় কার কেমন লাগবে, এক নয়।",
+   "evidence": ["cleveland-tears", "cleveland-crying", "aao-emotional-tears"]
+  },
+  "nose-air": {
+   "name": "নাক দিয়ে শ্বাস",
+   "look": "nose",
+   "view": "nose",
+   "body": "easing",
+   "highlight": ["nose"],
+   "labels": ["nose"],
+   "paths": ["air"],
+   "ease": 4,
+   "simple": "বাতাস চোখে দেখা যায় না, পথ বোঝাতে আঁকা।",
+   "evidence": ["cleveland-nose"]
+  },
+  "smell-back": {
+   "name": "গন্ধ থেকে মনে পড়া",
+   "look": "nose",
+   "view": "nose",
+   "body": "alert",
+   "highlight": ["hippocampus", "amygdala"],
+   "labels": ["nose", "amygdala"],
+   "paths": ["smell"],
+   "ease": 4,
+   "simple": "সবার হয় না। গন্ধ আর স্মৃতির পথ সরল করে আঁকা।",
+   "evidence": ["cleveland-nose", "vermetten-bremner-2003"]
+  },
+  "bladder-calls": {
+   "name": "বারবার টয়লেটের তাগিদ",
+   "look": "bladder",
+   "view": "pelvis",
+   "body": "alert",
+   "highlight": ["bladder"],
+   "labels": ["bladder"],
+   "paths": ["bladder-call"],
+   "ease": 4,
+   "simple": "থলি ভরা না হলেও তাগিদ লাগতে পারে। কারণ একটাই নয়।",
+   "evidence": ["mind-anxiety-symptoms"]
+  },
+  "cycle": {
+   "name": "মাসিকের হরমোনের পথ",
+   "look": "pelvis",
+   "view": "pelvis",
+   "body": "rest",
+   "highlight": ["womb"],
+   "labels": ["womb", "bladder"],
+   "paths": ["cycle-call"],
+   "ease": 4,
+   "simple": "হরমোন রক্তে যায়, এমন সোজা তারে নয়।",
+   "evidence": ["cleveland-stress-period", "cleveland-uterus"]
+  },
+  "cycle-brain": {
+   "name": "মস্তিষ্ক থেকে মাসিকের ডাক",
+   "look": "brain",
+   "view": "network",
+   "body": "alert",
+   "highlight": ["hypothalamus", "pituitary"],
+   "labels": ["hypothalamus", "pituitary"],
+   "paths": ["cycle-call"],
+   "ease": 4,
+   "simple": "এখান থেকে ডাক রক্তে নামে ডিম্বাশয়ে।",
+   "evidence": ["cleveland-stress-period"]
+  },
+  "adrenal-core": {
+   "name": "অ্যাড্রিনালের ভেতরে",
+   "look": "adrenal",
+   "view": "adrenal-close",
+   "body": "alarm",
+   "highlight": ["adrenal-core"],
+   "labels": ["adrenal-core", "adrenals"],
+   "paths": [],
+   "ease": 4,
+   "simple": "ভেতরের স্তর দেখতে বাইরেরটা কাচের মতো করা।",
+   "evidence": ["cleveland-adrenal", "statpearls-stress"]
+  },
+  "sweat": {
+   "name": "ঘাম",
+   "look": "skin",
+   "view": "skin-slice",
+   "body": "alarm",
+   "highlight": ["sweat-gland"],
+   "labels": ["sweat-gland", "sweat-drops"],
+   "paths": [],
+   "ease": 4,
+   "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
+   "evidence": ["cleveland-sweat-gland", "mind-anxiety-symptoms"]
+  },
+  "hair-rise": {
+   "name": "গায়ে কাঁটা",
+   "look": "skin",
+   "view": "skin-slice",
+   "body": "alarm",
+   "highlight": ["skin-muscle"],
+   "labels": ["skin-muscle", "skin-hair"],
+   "paths": [],
+   "ease": 4,
+   "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
+   "evidence": ["cleveland-goosebumps"]
+  },
+  "blood-flow": {
+   "name": "রক্তের ভেতরে",
+   "look": "blood",
+   "view": "inside-blood",
+   "body": "alarm",
+   "highlight": ["blood-messengers"],
+   "labels": ["red-cells", "blood-messengers"],
+   "paths": [],
+   "ease": 4,
+   "simple": "হরমোন আসলে কণার চেয়ে অনেক ছোট আর সংখ্যায় আলাদা। চোখে পড়ার জন্য বড় করা।",
+   "evidence": ["cleveland-blood", "cleveland-hormones"]
+  },
+  "nerve-gap": {
+   "name": "দুই স্নায়ুর মাঝখানে",
+   "look": "synapse",
+   "view": "synapse",
+   "body": "alert",
+   "highlight": ["nerve-messengers"],
+   "labels": ["nerve-pockets", "nerve-messengers", "nerve-doors"],
+   "paths": [],
+   "ease": 4,
+   "simple": "একটা বার্তাবাহক মানে একটা অসুখ নয়। মাপ বাস্তবের মতো নয়।",
+   "evidence": ["cleveland-neurotransmitters"]
+  },
+  "day-light": {
+   "name": "দিনের আলো আর ভেতরের ঘড়ি",
+   "look": "clock",
+   "view": "day-clock",
+   "body": "rest",
+   "highlight": ["hypothalamus", "pineal"],
+   "labels": ["hypothalamus", "pineal"],
+   "paths": ["day-light"],
+   "ease": 4,
+   "simple": "আলো চোখ দিয়ে ঘড়িতে যায়, ঘড়ি পিনিয়ালকে জানায়।",
+   "evidence": ["nhlbi-sleep-cycle", "statpearls-melatonin"]
+  },
+  "eyelid": {
+   "name": "চোখের পাতা লাফানো",
+   "look": "eyes",
+   "view": "eyes",
+   "body": "alert",
+   "highlight": ["eyes"],
+   "labels": ["eyes"],
+   "paths": ["lid-call"],
+   "ease": 4,
+   "simple": "ছোট পেশিটা এখানে আঁকা নেই, শুধু স্নায়ুর ডাক দেখানো।",
+   "evidence": ["nhs-twitching"]
+  },
+  "dry-eyes": {
+   "name": "চোখ শুকনো",
+   "look": "eyes",
+   "view": "eyes",
+   "body": "rest",
+   "highlight": ["eyes"],
+   "labels": ["eyes", "tear-glands"],
+   "paths": [],
+   "ease": 4,
+   "simple": "চোখ আর পানির গ্রন্থি। পলক কম পড়লে ওপরের ভেজা ভাব শুকায়।",
+   "evidence": ["cleveland-eye-strain", "cleveland-tears"]
+  },
+  "arms-close": {
+   "name": "হাতের ভেতরে",
+   "look": "arms",
+   "view": "hands",
+   "body": "alarm",
+   "highlight": ["hand-bones"],
+   "labels": ["hand-bones", "arm-bones"],
+   "paths": ["sympathetic"],
+   "ease": 4,
+   "simple": "হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
+   "evidence": ["mind-anxiety-symptoms"]
   }
  },
  "ages": [

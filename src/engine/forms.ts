@@ -3,22 +3,29 @@ import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferG
 import type { FormId, Tier } from './types';
 
 /**
- * Organs drawn in code, because the anatomy files hold no lungs, bowel, striatum or arm bones yet.
- * Each sits inside the real bones and vessels of BodyParts3D and is an honest simplification of shape.
- * As soon as a model file holds a node of the same name, the engine uses that and this file is not asked.
- * How to put real meshes in: docs/body-scene.md.
+ * Parts drawn in code. The organs are real meshes in the model files; what stands here is either in no
+ * open anatomy source (the thyroid gland) or too small for one (inside a blood vessel, a slice of skin,
+ * the gap between two nerve cells). The small ones are drawn many thousand times larger than life at
+ * one spot in the chest, and are only shown alone. If a model file ever holds a node of the same name,
+ * the engine uses that and this file is not asked.
+ *
+ * Vertex colour: red is shade, as in the model files. Green is a private number from 0 to 1 for each
+ * small thing that moves by itself (motions `flow`, `cross`, `drop` in material.ts).
  */
 type P3 = readonly [number, number, number];
 const v = (p: P3) => new THREE.Vector3(...p);
-const mirror = (ps: readonly P3[]): P3[] => ps.map(([x, y, z]) => [-x, y, z]);
 const mix = THREE.MathUtils.lerp;
 const step = THREE.MathUtils.smoothstep;
+/** Where the enlarged views stand. Views `inside-blood`, `skin-slice` and `synapse` look here. */
+export const SPOT: P3 = [0, 1.3, 0.02];
+/** A fixed row of numbers, so that every phone draws the same picture. */
+const dice = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
-/** The baked shade that the model files carry in the red of their vertex colour. */
-function shaded(g: THREE.BufferGeometry, shade: (p: THREE.Vector3, i: number) => number = () => 1) {
+function shaded(g: THREE.BufferGeometry, shade: (p: THREE.Vector3, i: number) => number = () => 1, own = 1) {
   const pos = g.getAttribute('position'), color = new Float32Array(pos.count * 4).fill(1), p = new THREE.Vector3();
-  for (let i = 0; i < pos.count; i++) color[i * 4] = THREE.MathUtils.clamp(shade(p.fromBufferAttribute(pos, i), i), 0, 1);
+  for (let i = 0; i < pos.count; i++) { color[i * 4] = THREE.MathUtils.clamp(shade(p.fromBufferAttribute(pos, i), i), 0, 1); color[i * 4 + 1] = own; }
   g.setAttribute('color', new THREE.BufferAttribute(color, 4));
+  if (g.getAttribute('uv')) g.deleteAttribute('uv');
   return g;
 }
 /** A closed skin without a seam, whose points are then moved by hand. */
@@ -30,7 +37,7 @@ function ball(across: number, down: number, place: (dir: THREE.Vector3) => THREE
   g.computeVertexNormals();
   return g;
 }
-const egg = (c: P3, r: P3, across = 18, down = 12) => shaded(ball(across, down, (d) => new THREE.Vector3(c[0] + d.x * r[0], c[1] + d.y * r[1], c[2] + d.z * r[2])), (p) => mix(0.62, 1, step(p.y, c[1] - r[1], c[1] + r[1] * 0.4)));
+const bead = (c: P3, r: number, own = 1, across = 10, down = 7, squash = 1) => shaded(ball(across, down, (d) => new THREE.Vector3(c[0] + d.x * r, c[1] + d.y * r * squash, c[2] + d.z * r)), (p) => mix(0.7, 1, step(p.y, c[1] - r, c[1] + r * 0.5)), own);
 /** A tube whose thickness changes along its way. Ends are closed by drawing the last rings in. */
 function tube(points: readonly P3[], rings: number, sides: number, radius: (t: number) => number, shade?: (t: number, around: number) => number) {
   const curve = new THREE.CatmullRomCurve3(points.map(v), false, 'centripetal');
@@ -54,71 +61,150 @@ function tube(points: readonly P3[], rings: number, sides: number, radius: (t: n
   g.setIndex(index);
   return g;
 }
-
-/** Two lungs that fill the ribcage: a narrow top above the collar bone, a hollow base on the diaphragm, room for the heart on the left. */
-function lungs(fine: boolean) {
-  const one = (side: 1 | -1) => {
-    const g = ball(fine ? 56 : 32, fine ? 44 : 24, (d) => {
-      const t = (d.y + 1) / 2, r = Math.hypot(d.x, d.z), full = r ** mix(0.42, 0.95, t);
-      const nx = (d.x / (r || 1)) * side, nz = d.z / (r || 1);
-      // Outside follows the ribs, inside is nearly flat against the heart and windpipe.
-      let x = 0.067 + nx * full * mix(0.052, 0.03, t ** 1.6) * (nx < 0 ? 0.74 : 1) - 0.018 * t * t;
-      let y = 1.314 + d.y * 0.112;
-      const z = 0.004 + nz * full * mix(0.078, 0.034, t ** 1.5) - 0.022 * t;
-      // The dome of the diaphragm pushes the base up; the outer rim hangs lower, behind most of all.
-      y += (1 - step(t, 0, 0.34)) * (0.034 * (1 - full) - 0.016 * full * Math.max(0, nx) - 0.012 * full * Math.max(0, -nz));
-      const heart = side > 0 ? step(-nx, -0.15, 0.75) * step(nz, -0.35, 0.6) * step(t, 0.02, 0.2) * (1 - step(t, 0.5, 0.72)) : 0.35 * step(-nx, 0.2, 0.9) * (1 - step(t, 0.4, 0.7));
-      x += 0.021 * heart;
-      return new THREE.Vector3(side * x, y, z);
-    });
-    // The lines between the lobes: one slanting on both sides, one level on the right.
-    return shaded(g, (p) => {
-      const slant = Math.abs(p.y - (1.318 - 0.62 * p.z)), level = side < 0 && p.z > 0.005 ? Math.abs(p.y - 1.322) : 1;
-      return mix(0.5, 1, step(Math.min(slant, level), 0.0008, 0.005)) * mix(0.72, 1, step(Math.abs(p.x), 0.022, 0.05));
-    });
-  };
-  return [one(1), one(-1)];
+/** A sheet from a grid of points; `at` gets two numbers from 0 to 1. */
+function sheet(nx: number, ny: number, at: (u: number, w: number) => P3, shade: (u: number, w: number) => number = () => 1) {
+  const pos: number[] = [], index: number[] = [], shades: number[] = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { pos.push(...at(i / nx, j / ny)); shades.push(shade(i / nx, j / ny)); }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i; index.push(k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(index);
+  g.computeVertexNormals();
+  return shaded(g, (_p, i) => shades[i]!);
 }
-/** Small bowel folded in rows, with the large bowel around it like a frame. */
-function bowel(fine: boolean) {
-  const small: P3[] = [];
-  for (let i = 0; i <= 96; i++) {
-    const t = i / 96, a = t * Math.PI * 2;
-    small.push([0.004 + 0.063 * Math.sin(a * 4.5) * mix(1, 0.8, t), 1.1 - 0.152 * t + 0.006 * Math.cos(a * 9), 0.05 + 0.017 * Math.sin(a * 7.3 + 1)]);
+const [X, Y, Z] = SPOT;
+
+/** Two lobes on the windpipe under the voice box, joined by a narrow bridge. About five centimetres tall (cleveland-thyroid). */
+function thyroid(fine: boolean) {
+  const lobe = (s: 1 | -1) => shaded(ball(fine ? 30 : 18, fine ? 26 : 14, (d) => {
+    const t = (d.y + 1) / 2, wide = mix(1, 0.5, step(t, 0.35, 1));
+    const lump = 1 + 0.05 * Math.sin(d.x * 9 + d.y * 13 + s) * Math.sin(d.z * 11 + 2);
+    // Hollow on the inner side, where it lies against the windpipe.
+    const inner = step(-d.x * s, 0.1, 0.9);
+    return new THREE.Vector3(s * (0.0172 + 0.0025 * t) + d.x * 0.0085 * wide * lump * (1 - 0.35 * inner), 1.4635 + d.y * 0.0235, 0.0005 - 0.004 * t + d.z * 0.0098 * wide * lump - s * d.x * 0.003);
+  }), (p) => mix(0.6, 1, step(Math.abs(p.x), 0.009, 0.018)));
+  const bridge = tube([[-0.0165, 1.4505, 0.0055], [-0.009, 1.4525, 0.0125], [0, 1.453, 0.0142], [0.009, 1.4525, 0.0125], [0.0165, 1.4505, 0.0055]], fine ? 26 : 14, fine ? 12 : 8, (t) => 0.0046 - 0.0012 * Math.sin(t * Math.PI));
+  return [lobe(1), lobe(-1), bridge];
+}
+
+/** A vessel cut open along its length. Lies along x. */
+function vesselWall(fine: boolean) {
+  const n = fine ? 36 : 18, m = fine ? 22 : 12, R = 0.0175, T = 0.0032;
+  const arc = (u: number, r: number, w: number): P3 => { const a = mix(0.62, Math.PI * 2 - 0.62, w), k = r * (1 + 0.025 * Math.sin(u * 19 + w * 7)); return [X + (u - 0.5) * 0.16, Y + Math.sin(a) * k, Z + Math.cos(a) * k]; };
+  const inside = sheet(n * 2, m * 2, (u, w) => arc(u, R - 0.0004 * Math.abs(Math.sin(u * 70) * Math.sin(w * 30)), w), (u, w) => 0.72 + 0.28 * Math.abs(Math.sin(u * 70) * Math.sin(w * 30)));
+  const outside = sheet(n, m, (u, w) => arc(1 - u, R + T, w), () => 0.8);
+  const lip = (w: number, turn: boolean) => sheet(n, 3, (u, k) => arc(turn ? u : 1 - u, R + T * k, w), (_u, k) => (k > 0.3 && k < 0.7 ? 0.7 : 1));
+  return [inside, outside, lip(0, false), lip(1, true)];
+}
+/** Red cells: round, dented on both sides. The cell's own number is where it starts on its way. */
+function redCells(fine: boolean) {
+  const r = dice(7), out: THREE.BufferGeometry[] = [], turn = new THREE.Euler(), q = new THREE.Vector3();
+  const body = ball(fine ? 16 : 11, fine ? 10 : 7, (d) => {
+    const f = Math.hypot(d.x, d.z), thick = 0.00062 + 0.0011 * f * f * (1 - 0.35 * f * f);
+    return new THREE.Vector3(d.x * 0.0046, Math.sign(d.y) * Math.min(1, Math.abs(d.y) * 1.8) * thick * 1.25, d.z * 0.0046);
+  });
+  const count = fine ? 78 : 44;
+  for (let i = 0; i < count; i++) {
+    const g = body.clone(), a = r() * Math.PI * 2, far = Math.sqrt(r()) * 0.0125;
+    turn.set(r() * 6.3, r() * 6.3, r() * 6.3);
+    const pos = g.getAttribute('position'), size = 0.92 + 0.16 * r();
+    for (let k = 0; k < pos.count; k++) { q.fromBufferAttribute(pos, k); q.multiplyScalar(size).applyEuler(turn); pos.setXYZ(k, X + q.x, Y + Math.sin(a) * far + q.y, Z + Math.cos(a) * far * 0.9 + q.z); }
+    g.computeVertexNormals();
+    out.push(shaded(g, () => 1, (i + r() * 0.8) / count));
   }
-  const large: P3[] = [[-0.092, 0.955, 0.018], [-0.1, 1.02, 0.014], [-0.098, 1.086, 0.012], [-0.082, 1.112, 0.038], [-0.036, 1.1, 0.07], [0.012, 1.094, 0.078], [0.06, 1.116, 0.058], [0.094, 1.134, 0.012], [0.1, 1.08, -0.004], [0.099, 1.01, 0], [0.088, 0.952, 0.02], [0.05, 0.93, 0.03], [0.018, 0.938, 0.002], [0.002, 0.915, -0.032]];
-  const beads = (t: number) => Math.abs(Math.sin(t * Math.PI * 30));
-  return [
-    tube(small, fine ? 420 : 210, fine ? 12 : 7, (t) => 0.0098 + 0.0008 * Math.sin(t * 260), (_t, a) => mix(0.66, 1, (Math.sin(a) + 1) / 2)),
-    tube(large, fine ? 240 : 120, fine ? 16 : 9, (t) => mix(0.0195, 0.0135, t) * (0.84 + 0.2 * beads(t)), (t) => 0.55 + 0.45 * beads(t)),
-  ];
+  body.dispose();
+  return out;
 }
-/** Caudate, putamen and the small accumbens under them: the deep parts for movement, habit and wanting. */
-function striatum(fine: boolean) {
-  const tail: P3[] = [[0.0115, 1.629, 0.02], [0.0135, 1.641, 0.011], [0.0165, 1.6485, -0.005], [0.022, 1.6475, -0.02], [0.029, 1.639, -0.032], [0.033, 1.627, -0.032], [0.0335, 1.619, -0.02]];
-  const half = (s: 1 | -1) => [
-    tube(s > 0 ? tail : mirror(tail), fine ? 48 : 26, fine ? 12 : 8, (t) => mix(0.0056, 0.0014, step(t, 0.08, 0.8)), (_t, a) => mix(0.72, 1, (Math.cos(a) + 1) / 2)),
-    egg([s * 0.0255, 1.6345, -0.002], [0.0048, 0.0098, 0.0178]),
-    egg([s * 0.0108, 1.6225, 0.0158], [0.0043, 0.0037, 0.0056]),
-  ];
-  return [...half(1), ...half(-1)];
-}
-/** Upper arm, radius and ulna, hanging from the real shoulder. */
-function armBones(fine: boolean) {
-  const shaft = (a: P3, mid: P3, b: P3, thin: number, top: number, foot: number) => tube([a, mid, b], fine ? 34 : 18, fine ? 14 : 9, (t) => thin + (top - thin) * (1 - step(t, 0, 0.2)) + (foot - thin) * step(t, 0.8, 1));
-  const half = (s: 1 | -1) => {
-    const at = (p: P3): P3 => [p[0] * s, p[1], p[2]];
-    return [
-      egg(at([0.171, 1.392, -0.024]), [0.0225, 0.0225, 0.0225], fine ? 22 : 14, fine ? 16 : 10),
-      shaft(at([0.18, 1.39, -0.024]), at([0.205, 1.25, -0.027]), at([0.225, 1.112, -0.024]), 0.0105, 0.019, 0.0205),
-      shaft(at([0.217, 1.127, -0.038]), at([0.226, 1.01, -0.018]), at([0.239, 0.888, 0.008]), 0.0068, 0.0125, 0.0075),
-      shaft(at([0.236, 1.105, -0.014]), at([0.252, 1.0, -0.004]), at([0.262, 0.89, 0.013]), 0.0068, 0.0095, 0.0135),
-    ];
-  };
-  return [...half(1), ...half(-1)];
+/** Messengers in the blood: far fewer and far smaller in life. Drawn as bright grains so that they can be seen at all. */
+function bloodMessengers(fine: boolean) {
+  const r = dice(31), n = fine ? 46 : 28;
+  return Array.from({ length: n }, (_, i) => { const a = r() * 6.3, far = Math.sqrt(r()) * 0.0145; return bead([X, Y + Math.sin(a) * far, Z + Math.cos(a) * far], 0.00085, (i + r() * 0.8) / n, 7, 5); });
 }
 
-const FORMS: Record<FormId, (fine: boolean) => THREE.BufferGeometry[]> = { lungs, bowel, striatum, 'arm-bones': armBones };
+/** A small block of skin, cut in front. */
+const W = 0.034, TOP = Y + 0.018;
+const ridge = (u: number, w: number) => 0.0007 * Math.sin(u * 33 + 2 * Math.sin(w * 6)) + 0.0004 * Math.sin(w * 47);
+const under = (u: number) => 0.0045 + 0.0011 * Math.sin(u * 44);
+function skinTop(fine: boolean) {
+  const n = fine ? 64 : 34;
+  const top = sheet(n, fine ? 32 : 18, (u, w) => [X + (u - 0.5) * W * 2, TOP + ridge(u, w), Z + mix(0.014, -0.02, w)], (u, w) => 0.82 + 180 * ridge(u, w) * 0.9);
+  const front = sheet(n, 3, (u, w) => [X + (u - 0.5) * W * 2, mix(TOP - under(u), TOP + ridge(u, 0), w), Z + 0.014], (_u, w) => 0.7 + 0.3 * w);
+  return [top, front];
+}
+function skinDeep(fine: boolean) {
+  const n = fine ? 64 : 34, low = Y - 0.012;
+  const front = sheet(n, fine ? 14 : 8, (u, w) => [X + (u - 0.5) * W * 2, mix(low - 0.0012 * Math.sin(u * 21), TOP - under(u), w), Z + 0.0138], (u, w) => 0.72 + 0.16 * Math.sin(u * 60 + w * 9) * Math.sin(w * 40) + 0.12 * w);
+  const side = (s: 1 | -1) => sheet(6, 8, (u, w) => [X + s * W, mix(low - 0.0012 * Math.sin(s > 0 ? 21 : 0), TOP - 0.0035, w), Z + mix(0.014, -0.02, s > 0 ? u : 1 - u)], () => 0.7);
+  return [front, side(1), side(-1)];
+}
+function skinFat(fine: boolean) {
+  const r = dice(19), out: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < (fine ? 46 : 30); i++) out.push(bead([X + (r() - 0.5) * W * 1.9, Y - 0.0165 - r() * 0.006, Z + 0.011 - r() * 0.006], 0.0032 + r() * 0.0014, 1, fine ? 12 : 8, fine ? 9 : 6, 0.85));
+  return out;
+}
+/** The coil deep down that makes sweat, and its winding way up to the pore. */
+const PORES = [-0.019, 0.006, 0.026];
+function sweatGland(fine: boolean) {
+  return PORES.map((x, k) => {
+    const way: P3[] = [];
+    for (let i = 0; i <= 60; i++) { const t = i / 60, a = t * Math.PI * 11 + k; way.push([X + x + Math.cos(a) * (0.0036 - 0.0011 * Math.sin(t * 9)), Y - 0.0095 + 0.0042 * Math.sin(t * Math.PI * 3.2 + k), Z + 0.0142 + Math.sin(a) * 0.0017]); }
+    for (let i = 1; i <= 26; i++) { const t = i / 26; way.push([X + x + 0.0012 * Math.sin(t * 5) + (t > 0.72 ? 0.0011 * Math.sin(t * 60) : 0), mix(Y - 0.006, TOP, t), Z + 0.0143]); }
+    return tube(way, fine ? 330 : 170, fine ? 8 : 6, (t) => (t < 0.7 ? 0.00092 : 0.0007), (_t, a) => mix(0.7, 1, (Math.sin(a) + 1) / 2));
+  });
+}
+const sweatDrops = (fine: boolean) => PORES.map((x, i) => bead([X + x + 0.0012 * Math.sin(5), TOP + 0.0012, Z + 0.0115], 0.0033, i / 3, fine ? 22 : 12, fine ? 14 : 8, 0.62));
+/** Three hairs, each lying at a slant in its sheath with a small muscle to its lower end. */
+const HAIRS = [-0.031, -0.0065, 0.0165];
+const skinHair = (fine: boolean) => HAIRS.map((x) => {
+  const g = tube([[X + x + 0.001, Y - 0.0045, Z + 0.0142], [X + x + 0.0035, Y + 0.007, Z + 0.0144], [X + x + 0.0072, TOP, Z + 0.0142], [X + x + 0.016, TOP + 0.011, Z + 0.0142], [X + x + 0.026, TOP + 0.018, Z + 0.013]], fine ? 44 : 24, fine ? 8 : 6, (t) => mix(0.00105, 0.00032, step(t, 0.02, 1)) * (t < 0.08 ? 1.8 : 1));
+  const color = g.getAttribute('color'); for (let i = 0; i < color.count; i++) color.setY(i, (x + 0.05) * 10);
+  return g;
+});
+const skinMuscle = (fine: boolean) => HAIRS.map((x) => tube([[X + x + 0.0022, Y + 0.001, Z + 0.0146], [X + x + 0.0055, Y + 0.0052, Z + 0.0148], [X + x + 0.0098, TOP - 0.0065, Z + 0.0146]], fine ? 16 : 10, fine ? 8 : 6, (t) => 0.00055 + 0.00075 * Math.sin(t * Math.PI)));
+/** Two layers of fine vessels with loops that reach up under the surface. */
+function skinVessels(fine: boolean) {
+  const line = (y: number, wave: number, r: number, from: number): THREE.BufferGeometry => tube(Array.from({ length: 13 }, (_, i): P3 => [X + mix(-W, W, i / 12), y + wave * Math.sin(i * 1.7 + from), Z + 0.0143]), fine ? 60 : 32, fine ? 8 : 6, () => r);
+  const loops = Array.from({ length: 11 }, (_, i) => { const x = X + mix(-W * 0.92, W * 0.92, i / 10); return tube([[x - 0.0011, TOP - 0.0105, Z + 0.0142], [x - 0.0009, TOP - 0.0065, Z + 0.0143], [x, TOP - 0.0056, Z + 0.0143], [x + 0.0009, TOP - 0.0065, Z + 0.0143], [x + 0.0011, TOP - 0.0105, Z + 0.0142]], fine ? 16 : 10, 6, () => 0.0004); });
+  return [line(TOP - 0.0108, 0.0004, 0.0009, 0), line(Y - 0.0118, 0.0006, 0.0015, 2), ...loops];
+}
+
+/** The end of one nerve cell, the narrow gap, and the start of the next. The front half is taken away, so that the pockets show. */
+function nerveEnd(fine: boolean) {
+  const n = fine ? 34 : 18, m = fine ? 46 : 26, from = Math.PI * 0.5 + 0.12, to = Math.PI * 1.5 - 0.12, T = 0.0011;
+  // Outline from the flat foot up over the bulb into the long thin thread.
+  const line = new THREE.SplineCurve([[0.0002, 0.0044], [0.013, 0.0043], [0.0185, 0.0062], [0.0218, 0.0125], [0.0195, 0.0205], [0.0115, 0.0265], [0.0062, 0.0315], [0.0052, 0.041], [0.005, 0.056]].map(([r, y]) => new THREE.Vector2(r, y)));
+  const at = (u: number, w: number, inner: number): P3 => { const p = line.getPoint(w), a = mix(from, to, u), r = Math.max(0.0001, p.x - inner), y = p.y + (w < 0.2 ? inner : 0); return [X + Math.sin(a) * r, Y + y, Z + 0.004 + Math.cos(a) * r * 0.7]; };
+  const inside = sheet(n, m, (u, w) => at(u, w, T), (u) => 0.62 + 0.3 * Math.abs(u - 0.5));
+  const outside = sheet(n, m, (u, w) => at(1 - u, w, 0));
+  const lip = (u: number, turn: boolean) => sheet(2, m, (k, w) => at(u, w, T * (turn ? k : 1 - k)));
+  return [inside, outside, lip(0, true), lip(1, false)];
+}
+function nerveNext(fine: boolean) {
+  const n = fine ? 52 : 28;
+  const top = sheet(n, fine ? 20 : 12, (u, w) => { const x = (u - 0.5) * 0.07, z = mix(0.013, -0.02, w); return [X + x, Y - 0.0045 - 0.35 * (x * x) / 0.05 - 0.0004 * Math.sin(u * 40) * Math.sin(w * 20), Z + z]; }, (u) => 0.75 + 0.25 * Math.sin(u * Math.PI));
+  const front = sheet(n, 6, (u, w) => { const x = (u - 0.5) * 0.07; return [X + x, mix(Y - 0.03 + 0.4 * (x * x) / 0.08, Y - 0.0045 - 0.35 * (x * x) / 0.05, w), Z + 0.013]; }, (_u, w) => 0.55 + 0.45 * w);
+  return [top, front];
+}
+/** The doors on the receiving side: each messenger fits its own kind. */
+const doors = (fine: boolean) => Array.from({ length: 9 }, (_, i) => {
+  const x = X + (i - 4) * 0.0052, y = Y - 0.0042 - 0.35 * ((x - X) ** 2) / 0.05;
+  return [-1, 1].map((s) => tube([[x + s * 0.0004, y - 0.0034, Z + 0.0125], [x + s * 0.0008, y - 0.0005, Z + 0.0132], [x + s * 0.0017, y + 0.0018, Z + 0.0132]], fine ? 12 : 8, fine ? 8 : 6, (t) => 0.00075 + 0.0004 * t));
+}).flat();
+function pockets(fine: boolean) {
+  const r = dice(5), out: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < (fine ? 26 : 17); i++) { const a = r() * Math.PI * 2, f = Math.sqrt(r()); out.push(bead([X + Math.cos(a) * f * 0.0155, Y + 0.0155 + Math.sin(a) * f * 0.0085, Z + 0.0045 + r() * 0.0025], 0.0021, r(), fine ? 14 : 9, fine ? 10 : 7)); }
+  return out;
+}
+function crossing(fine: boolean) {
+  const r = dice(11), n = fine ? 70 : 42;
+  return Array.from({ length: n }, (_, i) => bead([X + (r() - 0.5) * 0.034, Y + 0.0036, Z + 0.0075 + r() * 0.006], 0.00062, (i + r() * 0.8) / n, 7, 5));
+}
+
+const FORMS: Record<FormId, (fine: boolean) => THREE.BufferGeometry[]> = {
+  thyroid, 'vessel-wall': vesselWall, 'red-cells': redCells, 'blood-messengers': bloodMessengers,
+  'skin-top': skinTop, 'skin-deep': skinDeep, 'skin-fat': skinFat, 'sweat-gland': sweatGland, 'sweat-drops': sweatDrops, 'skin-hair': skinHair, 'skin-muscle': skinMuscle, 'skin-vessels': skinVessels,
+  'nerve-end': nerveEnd, 'nerve-next': nerveNext, 'nerve-doors': doors, 'nerve-pockets': pockets, 'nerve-messengers': crossing,
+};
 
 export function buildForm(form: FormId, tier: Tier): THREE.Mesh {
   const pieces = FORMS[form](tier === 'high');

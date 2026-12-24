@@ -15,13 +15,14 @@ import { around, LAID, stopsOf, type Spot } from './frames';
 import { Icon } from './icons';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
-import { useInside } from './useInside';
+import { useEnlarged, useInside } from './useInside';
 import './problem.css';
 
 type Cast = Partial<Record<PlaceId, Casting>>;
 
 /** One problem on one person: how it looks from outside, then in through the same spot, then what it does to the mind. `#/body/of-<lesson>` */
 export function ProblemPage({ id }: { id: string }) {
+  useEnlarged();
   const { data, failed } = useInside();
   const [got, setGot] = useState<{ id: string; problem?: Problem; cast?: Cast } | null>(null);
   const topic = TOPICS.find((t) => t.id === id);
