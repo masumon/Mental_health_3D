@@ -105,7 +105,7 @@ One set of organs, six outlines. `shapes` in `body-scenes.json` holds the child,
 
 - **Who wears what:** in "শরীর" the age buttons and "নারী" (`useBody()` in `useInside.ts`); a sign or road may set `"body": "woman"` in `inside.json`; the page of a problem takes it from its own person, or from `body:` in its row in `problems.mjs`.
 - **Not drawn:** the womb and child of a pregnancy (the picture says so); any chest outline on a child or teenager, on purpose.
-- **Not yet:** the stories' own inside scenes. They need one call, `wear(BODY.shapes[id])`, where the scene is applied.
+- **In the stories:** `src/ui/outline.ts` says whose body a place shows; the engine asks for it before every picture (`onPlace`), so the app and the stills agree. A new person or place that is not a grown man gets one word there; `tests/unit/outline.test.ts` says which. A finger finds the organs where this body holds them (`hit()`).
 
 ## Never run: look here first
 
