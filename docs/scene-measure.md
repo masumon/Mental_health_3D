@@ -65,5 +65,5 @@
 ## একসঙ্গে কোন কোন গল্প
 
 - প্রতি গল্পের নিজের ফাইল পাঁচটা: `tools/content/<গল্প>.source.mjs`, `src/content/lessons/<গল্প>.json`, `tests/e2e/stories/<গল্প>.mjs`, `docs/scene-look/T__.md`, `docs/voice/<গল্প>.csv`। **শুধু এগুলো ছুঁলে যেকোনো গল্প যেকোনো গল্পের সঙ্গে একসঙ্গে চলে।** `npm run content` সব পাঠ আবার লেখে; নিজেরটা ছাড়া কিছু বদলালে `git checkout` করুন।
-- **জায়গার ফাইল ভাগের।** `chamber` (ডাক্তারের ঘর) ৫৭টা গল্পে, `tong` ১১, `mess` ও `uthan` ৭, `campus`, `bela`, `aal`, `pukur` ৫। এগুলো গল্পের agent ছোঁবেন না: কী লাগবে লিখে রাখবেন, একজন agent শুধু জায়গা ধরবেন। `chamber` একবার ভালো হলে ৫৭টা গল্প ভালো হয়, তাই ওটা আগে।
+- **জায়গার ফাইল ভাগের।** `chamber` (ডাক্তারের ঘর) ৫৭টা গল্পে, `tong` ১১, `mess` ও `uthan` ৭, `campus`, `bela`, `aal`, `pukur` ৫। এগুলো গল্পের agent ছোঁবেন না: কী লাগবে [scene-wishes](scene-wishes.md)-এ লিখবেন, একজন agent শুধু জায়গা ধরবেন। `chamber` একবার ভালো হলে ৫৭টা গল্প ভালো হয়, তাই ওটা আগে।
 - বাকি ভাগের জিনিস, এক সময়ে একজন: `src/stage/poses.ts`, `evidence.json`, `public/fallback/`, `docs/voice/README.md`, `tools/content/shared.mjs`।
