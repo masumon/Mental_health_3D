@@ -104,6 +104,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 |---|---|---|---|
 | 2026-12-23 | `before-marriage` (Tania and Arif) | types, unit tests, build, all 49 still pictures looked at | its browser suite `before-marriage`, sound, a phone; the law lines by a lawyer |
 | 2026-12-23 | `control-at-home` (Salma) | types, unit tests, build | its browser suite `control-at-home`, sound, a phone; the law and safety lines by a lawyer and a women's support organisation |
+| 2026-12-24 | The shared places `chamber` (d132538) and `tong` (3dd5fbf) | types, unit tests, build, browser suites `low-mood` and `adhd`, 21 scenes looked at (5 in a phone's shape), software 3D | the browser suites of the other stories that use them, a real phone and its speed, `stall` (the village one, in `first-visit`); the pictures in `public/fallback/` still show the old rooms until the full redraw |
 | 2026-12-24 | `low-mood`, after its polish | types, unit tests, build, its browser suite `low-mood`, the changed scenes looked at in a square and in a phone's shape, on software 3D | sound, a real phone, a psychiatrist's look at the pose `low` and the views inside |
 | 2026-12-23 | `ocd` | types, unit tests, build | its browser suite `ocd`, sound, a phone; the lines on prayer and faith by a religious scholar |
 | 2026-12-23 | `after-trauma` | read only, not run | its browser suite `after-trauma`, sound, a phone; its 47 still pictures; hearing by someone who has lived through a crash |

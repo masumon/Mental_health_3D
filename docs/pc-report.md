@@ -29,6 +29,11 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 ## Cloud results
 
+### 2026-12-24 · Shared places: `chamber` and `tong` (Linux, Chromium with software 3D)
+
+- Pass: typecheck, 1097 unit tests, build, browser suites `low-mood` and `adhd`.
+- Every still in `public/fallback/` that shows the doctor's room or the tea stall is now older than the code. The full redraw is the test agent's; I did not draw any into the repo.
+
 ### 2026-12-24 · Three failing suites and the 25 children (Linux, Chromium with software 3D)
 
 - `voice` passed (26 s), `two-mirrors` passed (193 s), both on 110fef3. `hurt-at-home` passed (228 s) with the scene's heading but before the new touch framing: run it again.
