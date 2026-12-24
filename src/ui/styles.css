@@ -483,6 +483,11 @@ dd { margin: 0; }
 }
 /* Large and simple: the second lines go, the first ones stay. The voice says the rest. */
 [data-easy] :is(.line, .tile i, .ways i, .btn.first i) { display: none; }
+/* The round buttons grow too: the ones that move a story most of all, since they are pressed most. */
+[data-easy] .dock .icon { min-width: min(64px, 17vw); min-height: 64px; }
+[data-easy] .top :is(.icon, .sos) { min-width: 52px; height: auto; min-height: 52px; }
+[data-easy] .top .sos { border-radius: 26px; }
+[data-easy] :is(.dock, .top) .icon svg { scale: 1.2; }
 /* For eyes that need sharper edges, when the phone says so. */
 @media (prefers-contrast: more) {
   :root { --dim: var(--text); --line: var(--text); }
