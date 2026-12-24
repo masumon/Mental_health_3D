@@ -42,6 +42,7 @@ export function InsideList() {
       )}
       {data && !group && <Problems />}
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
+      <p className="review">শরীরের ৩D: BodyParts3D, © The Database Center for Life Science; ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas। দুটোই CC BY 4.0, আমরা বদলে নিয়েছি।</p>
     </main>
   );
 }

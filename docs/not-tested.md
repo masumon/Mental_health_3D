@@ -73,7 +73,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
-- [ ] The living body (`src/content/body-scenes.json`): lungs, bowel, striatum and arm bones are shapes drawn in code and have never been seen. The order to look in is at the end of [body-scene](body-scene.md)
+- [ ] The living body with its new real organs (2026-12-24): 20 moments looked at in the cloud on a drawn phone screen, both qualities. **Not on a real phone**, where the thin glass skin, the enlarged blood, skin and nerve views, and the frame rate of `body` are the things to look at
 - [ ] `#/inside` and all 54 pages at `#/body/<id>`: the picture under each step, whether the words cover it on a small phone, the alarm signs that come first, the age buttons, the voice moving the steps on
 - [ ] The `bs-…` still of each body moment: not drawn yet, older stills stand in
 - [ ] Start page and end page of each story after the text changes
