@@ -8,7 +8,7 @@ The live board of this project. **Every agent and every developer reads this pag
 
 - **Branches:** only `main` (what has been tested) and `feature/work` (where every change goes first). Which commit `main` is at, and what it was tested with: [Rounds to main](#rounds-to-main).
 - **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC builds the APK and looks at the app on a phone ([pc-report](pc-report.md)). **Changed by the owner, 2026-12-24 05:26: the browser suites and the stills are now run in the cloud too, by the cloud test agent below. PC agent: do not run them again.**
-- **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: 70 passed, 3 failing, 2 not rerun after their fix; details in [pc-report](pc-report.md).
+- **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: none known to fail (cloud, 2026-12-24); which ran at which commit: [Rounds to main](#rounds-to-main).
 - **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 almost done (25 children wear their own bodies since `f6799e9`). Everything else ☐. [work list](pc-agent-work-list.md)
 - **Nothing is clinically reviewed, nothing is released.**
 
@@ -73,6 +73,7 @@ Changed by the owner, 2026-12-24 05:33: finished work goes to `main` too, safely
 
 | When | `main` at | Tested with | Not tested here |
 |---|---|---|---|
+| 2026-12-24 09:20 | `f7b59ae` | cloud, 3D drawn by software: typecheck, build, 1,094 unit tests, and the 50 browser suites touched since `8fe3d07` ([list](pc-report.md#2026-12-24--round-1-to-main-f7b59ae-linux-chromium-with-software-3d)). `two-mirrors`, `hurt-at-home` and `voice`, which failed before, pass | APK, phone, the stills, speed on a real graphics card |
 | 2026-12-24 | `8fe3d07` | the PC's round: [pc-report](pc-report.md) | APK, phone |
 
 ## Before you stop: update these

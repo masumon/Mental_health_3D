@@ -8,12 +8,13 @@ The meeting place of the cloud agent and the PC agent ([cloud-agent.md](cloud-ag
 
 ## Waiting for the PC
 
+**Every browser suite and every still named below is run in the cloud by the test agent (the owner's word, 2026-12-24). For the PC only the APK (Gradle) and the phone lines are left.**
+
 The cloud agent adds a line here for each thing to run; the PC agent moves it to its results when done.
 
 - [ ] After the source check, second half (words only, no picture changes), browser suites, in the cloud by the test agent: `first-minutes first-visit long-illness online-threat practice recovery who-helps wife-left-home inside body`
-- [ ] `npm run build`, then `sh tools/e2e-each.sh ways body` (fixed in 6b3ca8ab, not rerun)
 - [ ] `npm run stills` (all): the shader fix of 4d2dae9f changes every scene with the light beam; then `python tools/review/changed.py <copy of the old stills>` and look at the changed ones
-- [ ] After job ৯ (easy for everyone), browser suites on the PC, one at a time: `access`, `accessLesson`, `accessWorlds`, `lesson`, `tasks`, `quiet`, `ways`, `practice`, `sound`, `reduced`, `voice`, `attraction`, `carer`, `long-illness`, `quiet-child`, `slow-learning`. All sixteen passed in the cloud on 2026-12-24. `carer`, `long-illness`, `quiet-child` and `slow-learning` passed there only from an uncommitted copy of `run.mjs` that draws the 3D at a fifth of its size: without a graphics card the story's clock runs too slowly for the 240 s limit. Stills: none change
+- [x] (all sixteen pass again in the cloud at `f7b59ae`, not for the PC) After job ৯ (easy for everyone), browser suites: `access`, `accessLesson`, `accessWorlds`, `lesson`, `tasks`, `quiet`, `ways`, `practice`, `sound`, `reduced`, `voice`, `attraction`, `carer`, `long-illness`, `quiet-child`, `slow-learning`. All sixteen passed in the cloud on 2026-12-24. `carer`, `long-illness`, `quiet-child` and `slow-learning` passed there only from an uncommitted copy of `run.mjs` that draws the 3D at a fifth of its size: without a graphics card the story's clock runs too slowly for the 240 s limit. Stills: none change
 - [ ] After the new body models and the sixteen new moments: browser suites `inside`, `body`, `explore`, `access`. **Stills:** every one that shows the body or brain changes (`bs-…` and the inside scenes of the stories), and these are new: `npm run stills -- --missing`
 - [ ] On a phone, after job ৯: the bars behind the clock and the phone's own buttons follow the light in dawn, dusk and night (`Shell.java`); the picture in the list of recent apps is empty, on an Android before 13 too (`MainActivity.java`). Both were compiled against the Android classes only
 - [ ] After the page of one problem's body (`#/body/of-<lesson>`): browser suites `inside`, `body`, `access`. No still changes. Seen by eye in the cloud only
@@ -31,6 +32,13 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 - GitHub Actions stays off until the card on the account passes its check (Settings → Billing → Payment information). The plan is Free and nothing is owed. The owner will look later.
 
 ## Cloud results
+
+### 2026-12-24 · Round 1 to main, `f7b59ae` (Linux, Chromium with software 3D)
+
+- Pass: typecheck, build, 1,094 unit tests, and 50 browser suites: access, accessLesson, accessWorlds, adhd, after-divorce, all-eyes, anger, attraction, autism, before-marriage, bipolar, body, body-pain, breakup, carer, child-away, child-bride, child-fear, coming-back, epilepsy, exam-bullying, failure, first-minutes, food-and-body, grief, hurt-at-home, inside, lesson, long-illness, low-mood, men, model, offline, one-more, panic-inside, practice, quiet, quiet-child, reduced, slow-learning, sound, storm-inside, tasks, two-homes, two-mirrors, unreality, voice, ways, who-helps, wife-left-home.
+- `child-bride`, `panic-inside` and `all-eyes` first failed on a wait only: a camera move is at least 24 drawn pictures, and without a graphics card that took longer than the 20 s allowed. The wait is now 90 s; what is waited for did not change. All three then passed.
+- About half were drawn at 0.3 of the size (`E2E_SCALE`, see [testing](testing.md)); the checks are the same.
+- Not run here: APK, phone, a real graphics card. How fast it runs here says nothing about a phone.
 
 ### 2026-12-24 · Eight shared places (Linux, Chromium with software 3D)
 
