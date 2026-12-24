@@ -45,11 +45,10 @@ The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC 
 
 | # | Who | What | Where to read |
 |---|---|---|---|
-| 1 | C (test) | Rerun `ways`, `body` (fixed, not rerun): `npm run build`, then `sh tools/e2e-each.sh ways body` | [pc-report](pc-report.md) |
 | 2 | C | `two-mirrors`: the mark `kapor` lands at x ≈ -3 on a phone; find why `fitMarks` in `src/engine/AnatomyEngine.ts` stops short | [cloud-agent](cloud-agent.md#what-to-do-next-in-order) |
 | 3 | C | `hurt-at-home`: a deep link to `hm-close` should show which scene opens (the test waits for the heading `নিজের মাপে`); decide app or test, say why | same |
 | 4 | C | `voice`: the stand-in Android voice is never asked to speak within 20 s with `quality: 'off'` | same |
-| 5 | C (test) | All stills again, once, after item 7 is in (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
+| 5 | C (test) | All stills again, once, **after the faces and all story work are in** (`npm run stills`), then `python tools/review/changed.py <copy of old stills>`; look at the changed ones; commit them | [pc-report](pc-report.md) |
 | 6 | P | The APK alone: `cd android`, `.\gradlew.bat assembleDebug`; then the back button on a phone (O) | [test-on-phone](../.agents/skills/test-on-phone/SKILL.md) |
 | 7 | C | Job 3: take the 25 built children out of `BORROWED` in `src/stage/young.ts`; then item 5 redraws the stills | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
 | 8 | C (test) | When 1 to 5 are green: tick jobs 1 and 1খ in the work list | [work list](pc-agent-work-list.md) |
@@ -58,6 +57,7 @@ The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC 
 | 11 | C, P | Jobs ৫ to ১১ in the work list's order | [work list](pc-agent-work-list.md) |
 | 12 | C (holder of `tools/stills.mjs`) | In `worker`, right after `await ready(page);` add `await page.evaluate((s) => window.__engine.freeze(s, 0.1), job.state);`. Without it the live picture takes every core where 3D is drawn in software, the later places never arrive and no still is drawn. Tried by the cloud test agent: with it a still takes 2.6 s | this row |
 | 13 | C (holder of `LessonPage.tsx`, `TopicsPage.tsx`) | Every story except the four without a body now has a page of its own body, `#/body/of-<lesson id>`. Add one quiet link to it at the end of the lesson and in the topic card: "শরীরে কী হয়". `loadProblems()` in `src/content/inside.ts` says which ids exist | [body-scene](body-scene.md) |
+| 14 | C (whoever holds the story or the place) | What looks wrong in the stills of 31 stories, safety first: read your story's rows before you polish it | [pictures](review/pictures.md) |
 | — | O | GitHub Actions is off until the card on the account passes its check (Free plan, nothing owed). Later | [pc-report](pc-report.md#for-the-owner) |
 
 ## Rounds to main
