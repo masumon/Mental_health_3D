@@ -1,6 +1,7 @@
 // Authoring source: Hasina's veranda. The pictures carry the story and the voice explains.
 // Script outline: research topic T28. People and lines are composed examples, and the app says so.
 import { all, back, brain, calm, CORTEX, HEART, inner, into, person, rising, start } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const low = { heartRate: 76, breathRate: 14, breathDepth: 0.38, tension: 0.2 };
 const warm = { heartRate: 94, breathRate: 17, breathDepth: 0.5, tension: 0.2 };
@@ -14,7 +15,7 @@ const inbody = { ...person, ...all(CORTEX, 'ghost'), ...all(HEART, 'solid'), hyp
 export default {
   schemaVersion: '1.1.0',
   id: 'children-away',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'সন্তান দূরে, মাসিক বন্ধ',
   subtitle: 'হাসিনার বারান্দা',
   audience: 'মাঝবয়সী নারী, আর তাঁর স্বামী ও সন্তান',
@@ -54,9 +55,9 @@ export default {
         { text: 'একটু পরেই শীত। পাখা বন্ধ।', ev: ['nhsw-menopause'], cue: { view: 'wide', physiology: low, ease: 8, stage: { glow: [], poses: { hero: 'belly' } } } },
         { text: 'চলুন, ভেতরে দেখি।', ev: [], cue: into('person', inbody, { glow: [] }) },
         { text: 'মস্তিষ্কের এই ছোট জায়গাটা শরীরের তাপ সামলায়।', ev: ['openstax-heat'], cue: { view: 'network', highlight: ['hypothalamus'] } },
-        { text: 'মাসিক বন্ধের বয়সে হরমোন কমে। তখন কারও কারও এমন গরমের ঝলক আসে।', ev: ['nhsw-menopause', 'who-menopause'], cue: { view: 'upper', physiology: warm, ease: 6 } },
-        { text: 'বুকও ধড়ফড় করতে পারে। করলে ডাক্তারকে জানান।', ev: ['nhsw-menopause'], cue: { view: 'heart', highlight: ['heart-ventricles'] } },
-        { text: 'বুকে ব্যথা না কমলে, বা শ্বাস আটকে এলে, এটা ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-chest-pain', 'bd-999'], cue: { ...back('face', { glow: [], poses: { hero: 'sit' } }), physiology: calm, ease: 10, overlay: 'emergency' } },
+        { text: 'মাসিক বন্ধের বয়সে হরমোন কমে। তখন কারও কারও এমন গরমের ঝলক আসে।', ev: ['nhsw-menopause', 'who-menopause'], cue: { ...back('face', { glow: ['hot-neck', 'hot-face'], poses: { hero: 'wipe' } }), physiology: warm, ease: 6 } },
+        { text: 'বুকও ধড়ফড় করতে পারে। করলে ডাক্তারকে জানান।', ev: ['nhsw-menopause'], cue: moment('heart-race', { labels: [], stage: { glow: [], poses: { hero: 'hold' } } }) },
+        { text: 'বুকে ব্যথা না কমলে, বা শ্বাস আটকে এলে, এটা ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-chest-pain', 'bd-999'], cue: { ...leave('face', { glow: [], poses: { hero: 'sit' } }), physiology: calm, ease: 10, overlay: 'emergency' } },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার কোনটা চেনা লাগে?',
@@ -75,7 +76,7 @@ export default {
       segments: [
         { text: 'রাত তিনটা। গা ঘেমে ঘুম ভেঙে গেছে।', ev: ['nhsw-menopause'], cue: { stage: { glow: ['hot-neck'] } } },
         { text: 'আজও ঘুমটা হলো না।', ev: [], ...inner, cue: { view: 'face', stage: { glow: [], thoughts: ['আজও না'] } } },
-        { text: 'ঘুম কম হলে মন সামান্য কথাতেও বেশি নড়ে ওঠে।', ev: ['goldstein-2013'], cue: { ...into('network', { ...brain, ...all(CORTEX, 'ghost') }), highlight: ['amygdala'], physiology: rising, ease: 10 } },
+        { text: 'ঘুম কম হলে মন অল্পেই বেশি নড়ে উঠতে পারে।', ev: ['goldstein-2013', 'motomura-2013'], cue: { ...into('network', { ...brain, ...all(CORTEX, 'ghost') }), highlight: ['amygdala'], physiology: rising, ease: 10 } },
         { text: 'হরমোনের বদল, ভাঙা ঘুম, ফাঁকা ঘর। তিনটা একসঙ্গে এলে মন ভারী হতে পারে।', ev: ['nhsw-menopause', 'who-menopause', 'nhs-loneliness'], cue: { view: 'brain', highlight: [], physiology: low } },
         { text: 'এটা আপনার দোষ নয়, দুর্বলতাও নয়।', ev: ['nhs-depression'], cue: { ...back('wide', { stretch: 0.3 }), physiology: low } },
       ],
@@ -86,7 +87,7 @@ export default {
       state: start('baranda', 'pair', { ...two, poses: { hero: 'blank', near: 'toRight' } }, { physiology: low }),
       segments: [
         { text: 'এত মেজাজ কিসের? ঘরে তো এখন কাজও কম।', ev: [], ...husband, cue: { view: 'near' } },
-        { text: 'হাসিনা কিছু বললেন না।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'ground' }, mood: 0.2 } } },
+        { text: 'হাসিনা কিছু বললেন না।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'low' }, mood: 0.2 } } },
         { text: 'স্বামী মেজাজ দেখলেন। ভাঙা ঘুমটা দেখলেন না।', ev: ['nhsw-menopause'], cue: { view: 'empty', stage: { stretch: 0.8 } } },
       ],
       interaction: {
@@ -113,8 +114,8 @@ export default {
       id: 'ca-day', title: 'দিনটা একটু ভরুন', beat: 'steps', lens: 'inside', setting: 'rural',
       state: start('baranda', 'wide', { ...alone, stretch: 0.7, mood: 0.15 }, { physiology: low }),
       segments: [
-        { text: 'সুতির হালকা কাপড়। হাতের কাছে পানি আর পাখা।', ev: ['nhsw-menopause'], cue: { view: 'fan', stage: { glow: ['fan'] } } },
-        { text: 'চা বা ঝালে গরম বাড়ে কি না, নিজেই খেয়াল করুন।', ev: ['nhsw-menopause'], cue: { view: 'body', stage: { glow: [] } } },
+        { text: 'সুতির হালকা কাপড়। হাতের কাছে পানি আর পাখা।', ev: ['nhsw-menopause'], cue: { view: 'body', stage: { poses: { hero: 'wipe' } } } },
+        { text: 'চা বা ঝালে গরম বাড়ে কি না, নিজেই খেয়াল করুন।', ev: ['nhsw-menopause'], cue: { view: 'rack', stage: { poses: { hero: 'sit' } } } },
         { text: 'নিজে নিজে হরমোনের বড়ি নয়। আগে ডাক্তারের সঙ্গে কথা।', ev: ['who-menopause', 'nhsw-menopause'], cue: { view: 'face' } },
       ],
       interaction: {
@@ -149,9 +150,9 @@ export default {
         { id: 'ca-help-2b', text: 'হরমোন দিয়ে হয়, হরমোন ছাড়াও হয়। আপনার আগের অসুখ আর আপনার ইচ্ছা, দুটোই দেখব।', ev: ['who-menopause'], ...doctor, cue: { view: 'doctor' } },
         { text: 'মাসিক পুরো এক বছর বন্ধ থাকার পর আবার রক্ত গেলে, একবার হলেও তাড়াতাড়ি দেখান।', ev: ['nhs-postmeno-bleeding', 'nhsw-menopause'], cue: { view: 'face' } },
         { text: 'বেশির ভাগ সময় বড় কিছু নয়। তবু পরীক্ষাটা দরকার।', ev: ['nhs-postmeno-bleeding'], cue: { view: 'pair' } },
-        { text: '৪৫ বছরের আগে মাসিক বন্ধ হলেও ডাক্তারকে জানান।', ev: ['nhsw-menopause'], cue: { view: 'talk' } },
-        { id: 'ca-help-5b', text: 'লজ্জায় চেপে রাখবেন না। এই বয়সে হাড় দুর্বল হতে পারে, হৃদ্‌রোগের ঝুঁকিও বাড়ে।', ev: ['who-menopause'], cue: { view: 'face' } },
-        { text: 'দুই সপ্তাহ ধরে প্রায় সারা দিন মন খারাপ, বা কিছুই ভালো না লাগা। এটাও বলার মতো কষ্ট।', ev: ['who-depression'], cue: { view: 'face' } },
+        { text: '৪৫ বছরের আগে মাসিক বন্ধ হলেও ডাক্তারকে জানান।', ev: ['nhsw-menopause', 'nhs-early-menopause'], cue: { view: 'talk' } },
+        { id: 'ca-help-5b', text: 'লজ্জায় চেপে রাখবেন না। এই বয়সে হাড় দুর্বল হতে পারে, হৃদ্‌রোগের ঝুঁকিও বাড়ে।', ev: ['who-menopause'], cue: { view: 'pair' } },
+        { text: 'দুই সপ্তাহ ধরে প্রায় সারা দিন মন খারাপ, বা কিছুই ভালো না লাগা। এটাও বলার মতো কষ্ট।', ev: ['who-depression'], cue: { view: 'face', stage: { poses: { hero: 'low' } } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
         { text: 'স্ত্রীরোগের ডাক্তার, বা কাছের স্বাস্থ্যকেন্দ্র দিয়ে শুরু করুন।', ev: ['who-menopause'], cue: { view: 'door', stage: { glow: ['door'] } } },
       ],
@@ -192,5 +193,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসিনার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: ca-help-2b, ca-help-5b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'হাসিনার গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: ca-help-2b, ca-help-5b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'দুর্বল দৃশ্য পালিশ: গরমের ঝলক মুখে ফিরে দেখা, ধড়ফড় ভেতর থেকে, একই ছবি বারবার আসা কমানো। কথা একই। বিশেষজ্ঞ দেখেননি।' }],
 };

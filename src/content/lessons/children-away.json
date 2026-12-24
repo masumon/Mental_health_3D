@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "children-away",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "সন্তান দূরে, মাসিক বন্ধ",
  "subtitle": "হাসিনার বারান্দা",
  "audience": "মাঝবয়সী নারী, আর তাঁর স্বামী ও সন্তান",
@@ -537,43 +537,6 @@
       "who-menopause"
      ],
      "cue": {
-      "view": "upper",
-      "physiology": {
-       "heartRate": 94,
-       "breathRate": 17,
-       "breathDepth": 0.5,
-       "tension": 0.2
-      },
-      "ease": 6
-     },
-     "audio": null
-    },
-    {
-     "id": "ca-heat-7",
-     "text": "বুকও ধড়ফড় করতে পারে। করলে ডাক্তারকে জানান।",
-     "start": 25.9,
-     "end": 31,
-     "evidence": [
-      "nhsw-menopause"
-     ],
-     "cue": {
-      "view": "heart",
-      "highlight": [
-       "heart-ventricles"
-      ]
-     },
-     "audio": null
-    },
-    {
-     "id": "ca-heat-8",
-     "text": "বুকে ব্যথা না কমলে, বা শ্বাস আটকে এলে, এটা ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।",
-     "start": 31,
-     "end": 39.6,
-     "evidence": [
-      "nhs-chest-pain",
-      "bd-999"
-     ],
-     "cue": {
       "view": "face",
       "parts": {
        "prefrontal": "hidden",
@@ -619,16 +582,224 @@
       "cut": 0,
       "stage": {
        "inside": 0,
-       "glow": [],
+       "glow": [
+        "hot-neck",
+        "hot-face"
+       ],
        "poses": {
-        "hero": "sit"
+        "hero": "wipe"
        }
       },
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 17,
+       "breathDepth": 0.5,
+       "tension": 0.2
+      },
+      "ease": 6
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-7",
+     "text": "বুকও ধড়ফড় করতে পারে। করলে ডাক্তারকে জানান।",
+     "start": 25.9,
+     "end": 31,
+     "evidence": [
+      "nhsw-menopause"
+     ],
+     "cue": {
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "glow": [],
+       "poses": {
+        "hero": "hold"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ca-heat-8",
+     "text": "বুকে ব্যথা না কমলে, বা শ্বাস আটকে এলে, এটা ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।",
+     "start": 31,
+     "end": 39.6,
+     "evidence": [
+      "nhs-chest-pain",
+      "bd-999"
+     ],
+     "cue": {
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
       "physiology": {
        "heartRate": 72,
        "breathRate": 13,
        "breathDepth": 0.45,
        "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "glow": [],
+       "poses": {
+        "hero": "sit"
+       }
       },
       "ease": 10,
       "overlay": "emergency"
@@ -825,11 +996,12 @@
     },
     {
      "id": "ca-night-3",
-     "text": "ঘুম কম হলে মন সামান্য কথাতেও বেশি নড়ে ওঠে।",
+     "text": "ঘুম কম হলে মন অল্পেই বেশি নড়ে উঠতে পারে।",
      "start": 7.1,
-     "end": 12.1,
+     "end": 11.9,
      "evidence": [
-      "goldstein-2013"
+      "goldstein-2013",
+      "motomura-2013"
      ],
      "cue": {
       "view": "network",
@@ -892,8 +1064,8 @@
     {
      "id": "ca-night-4",
      "text": "হরমোনের বদল, ভাঙা ঘুম, ফাঁকা ঘর। তিনটা একসঙ্গে এলে মন ভারী হতে পারে।",
-     "start": 12.1,
-     "end": 19.4,
+     "start": 11.9,
+     "end": 19.2,
      "evidence": [
       "nhsw-menopause",
       "who-menopause",
@@ -914,8 +1086,8 @@
     {
      "id": "ca-night-5",
      "text": "এটা আপনার দোষ নয়, দুর্বলতাও নয়।",
-     "start": 19.4,
-     "end": 23.5,
+     "start": 19.2,
+     "end": 23.3,
      "evidence": [
       "nhs-depression"
      ],
@@ -978,7 +1150,7 @@
     }
    ],
    "note": "ঘর বড় হওয়া একটা উপমা। মনের ভার মস্তিষ্কের একটা জায়গা থেকে আসে না।",
-   "duration": 23.5
+   "duration": 23.3
   },
   {
    "id": "ca-outside",
@@ -1072,7 +1244,7 @@
       "view": "face",
       "stage": {
        "poses": {
-        "hero": "ground"
+        "hero": "low"
        },
        "mood": 0.2
       }
@@ -1390,11 +1562,11 @@
       "nhsw-menopause"
      ],
      "cue": {
-      "view": "fan",
+      "view": "body",
       "stage": {
-       "glow": [
-        "fan"
-       ]
+       "poses": {
+        "hero": "wipe"
+       }
       }
      },
      "audio": null
@@ -1408,9 +1580,11 @@
       "nhsw-menopause"
      ],
      "cue": {
-      "view": "body",
+      "view": "rack",
       "stage": {
-       "glow": []
+       "poses": {
+        "hero": "sit"
+       }
       }
      },
      "audio": null
@@ -1747,7 +1921,8 @@
      "start": 32.6,
      "end": 37.8,
      "evidence": [
-      "nhsw-menopause"
+      "nhsw-menopause",
+      "nhs-early-menopause"
      ],
      "cue": {
       "view": "talk"
@@ -1763,7 +1938,7 @@
       "who-menopause"
      ],
      "cue": {
-      "view": "face"
+      "view": "pair"
      },
      "audio": null
     },
@@ -1776,7 +1951,12 @@
       "who-depression"
      ],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "low"
+       }
+      }
      },
      "audio": null
     },
@@ -2072,7 +2252,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: ca-help-2b, ca-help-5b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: গরমের ঝলক মুখে ফিরে দেখা, ধড়ফড় ভেতর থেকে, একই ছবি বারবার আসা কমানো। কথা একই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 263.6
+ "duration": 263.4
 }
