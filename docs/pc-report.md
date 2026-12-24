@@ -22,6 +22,11 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 ## Cloud results
 
+### 2026-12-24 · `low-mood` polished, job ৬ (Linux, Chromium with software 3D)
+
+- `npm run typecheck` 0, `npm test` 1033 passed, `npm run build` done, browser suite `low-mood` passed; no other suite was run for this change
+- stills new: `lo-body-2b`, `-3b`, `-4b`. Redrawn: `lo-onset-2`; `lo-body-3`, `-5`; `lo-thoughts-1`, `-3`, `-4`, `-5`, `-6b`; `lo-wheel-6`; `lo-outside-1`, `-2`; `lo-belief-2`, `-6`; `lo-beside-4`, `-5`; `lo-help-1` to `-5b`; `lo-close-3`, `-5`. The full redraw covers them again
+
 ### 2026-12-24 · Easy for everyone, job ৯ (Linux, Chromium with software 3D)
 
 - `npm run typecheck` 0, `npm test` 1033 passed, `npm run build` done; suites `quiet`, `ways`, `practice`, `access` passed

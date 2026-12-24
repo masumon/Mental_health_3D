@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "low-mood",
- "version": "0.3.0",
+ "version": "0.4.0",
  "title": "মন খারাপ থেকে বিষণ্নতা",
  "subtitle": "দুটো ঘর, একই ভার",
  "audience": "যাঁর কিছুই আর ভালো লাগে না, আর যিনি তাঁর পাশে থাকেন",
@@ -123,7 +123,7 @@
         "by"
        ],
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        },
        "stretch": 0,
        "mood": 1
@@ -321,11 +321,10 @@
     },
     {
      "id": "lo-body-2",
-     "text": "থালা পড়ে আছে। কারও খিদে কমে, কারও আবার বাড়ে।",
+     "text": "থালা পড়ে আছে।",
      "start": 4.6,
-     "end": 9.9,
+     "end": 7.6,
      "evidence": [
-      "who-depression",
       "nhs-depression-symptoms"
      ],
      "cue": {
@@ -334,42 +333,274 @@
      "audio": null
     },
     {
+     "id": "lo-body-2b",
+     "text": "কারও খিদে কমে, কারও আবার বাড়ে।",
+     "start": 7.6,
+     "end": 11.5,
+     "evidence": [
+      "who-depression",
+      "nhs-depression-symptoms"
+     ],
+     "cue": {
+      "view": "torso",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "solid",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "ghost",
+       "diaphragm": "ghost",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "uthan",
+       "away": [
+        "near",
+        "by"
+       ],
+       "poses": {
+        "hero": "low"
+       },
+       "stretch": 0,
+       "mood": 0.4
+      },
+      "highlight": [
+       "stomach"
+      ],
+      "labels": [
+       "stomach"
+      ]
+     },
+     "audio": null
+    },
+    {
      "id": "lo-body-3",
-     "text": "জমিলার ঘুম ভাঙে রাত থাকতে। আর আসে না।",
-     "start": 9.9,
-     "end": 14.4,
+     "text": "জমিলার ঘুম ভাঙে রাত থাকতে।",
+     "start": 11.5,
+     "end": 15,
      "evidence": [
       "nhs-depression-symptoms",
       "selim-2010"
      ],
      "cue": {
       "view": "watch",
-      "ease": 5,
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
+       "inside": 0,
        "place": "raat",
        "away": [
         "guard"
        ],
        "mood": 0.5,
        "poses": {
-        "hero": "absent"
-       }
-      }
+        "hero": "low"
+       },
+       "stretch": 0
+      },
+      "labels": [],
+      "ease": 5
+     },
+     "audio": null
+    },
+    {
+     "id": "lo-body-3b",
+     "text": "আর আসে না।",
+     "start": 15,
+     "end": 18,
+     "evidence": [
+      "nhs-depression-symptoms",
+      "selim-2010"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "ghost",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "raat",
+       "away": [
+        "guard"
+       ],
+       "mood": 0.5,
+       "poses": {
+        "hero": "low"
+       },
+       "stretch": 0
+      },
+      "highlight": [
+       "prefrontal",
+       "parietal"
+      ],
+      "ease": 5
      },
      "audio": null
     },
     {
      "id": "lo-body-4",
-     "text": "দিনে মাথা আর ঘাড় ব্যথা। কারণ খুঁজে পাওয়া যায় না।",
-     "start": 14.4,
-     "end": 20.1,
+     "text": "দিনে মাথা আর ঘাড় ব্যথা।",
+     "start": 18,
+     "end": 21.3,
      "evidence": [
       "nhs-depression-symptoms",
       "selim-2010"
      ],
      "cue": {
       "view": "body",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
+       "inside": 0,
        "place": "uthan",
        "away": [
         "near",
@@ -385,20 +616,144 @@
      "audio": null
     },
     {
+     "id": "lo-body-4b",
+     "text": "কারণ খুঁজে পাওয়া যায় না। তবু ব্যথাটা সত্যি।",
+     "start": 21.3,
+     "end": 26.5,
+     "evidence": [
+      "nhs-depression-symptoms",
+      "selim-2010"
+     ],
+     "cue": {
+      "view": "shoulders",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "solid",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "uthan",
+       "away": [
+        "near",
+        "by"
+       ],
+       "poses": {
+        "hero": "neck"
+       },
+       "stretch": 0,
+       "mood": 0.4
+      },
+      "highlight": [
+       "neck-shoulder-muscles"
+      ]
+     },
+     "audio": null
+    },
+    {
      "id": "lo-body-5",
      "text": "মন আর শরীর আলাদা দুটো ঘর নয়। একটার ভার আরেকটায় নামে।",
-     "start": 20.1,
-     "end": 26.1,
+     "start": 26.5,
+     "end": 32.5,
      "evidence": [
       "who-depression"
      ],
      "cue": {
-      "view": "wide",
+      "view": "person",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "corpus-callosum": "hidden",
+       "thalamus": "solid",
+       "hippocampus": "hidden",
+       "amygdala": "solid",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "ghost",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "solid",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "solid",
+       "diaphragm": "ghost",
+       "spine": "ghost",
+       "adrenals": "hidden",
+       "stomach": "solid",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
       "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "uthan",
+       "away": [
+        "near",
+        "by"
+       ],
        "poses": {
-        "hero": "tired"
-       }
-      }
+        "hero": "low"
+       },
+       "stretch": 0,
+       "mood": 0.4
+      },
+      "highlight": [],
+      "paths": [
+       "vagus",
+       "body-to-brain"
+      ],
+      "ease": 6
      },
      "audio": null
     }
@@ -412,15 +767,59 @@
       "text": "রাত থাকতে ঘুম ভেঙে যায়",
       "cue": {
        "view": "face",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "place": "raat",
         "away": [
          "guard"
         ],
         "mood": 0.5,
         "poses": {
-         "hero": "absent"
-        }
+         "hero": "low"
+        },
+        "stretch": 0
        }
       },
       "reply": "মন খুব নেমে গেলে অনেকেরই এমন হয়। এটা অলসতা নয়।",
@@ -433,7 +832,50 @@
       "text": "পছন্দের কাজও আর টানে না",
       "cue": {
        "view": "cycle",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "place": "ghupchi",
         "away": [
          "bed",
@@ -456,7 +898,50 @@
       "text": "শরীর ব্যথা, কিন্তু কারণ মেলে না",
       "cue": {
        "view": "body",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "place": "uthan",
         "away": [
          "near",
@@ -479,14 +964,57 @@
       "text": "আমার হয় না",
       "cue": {
        "view": "wide",
+       "parts": {
+        "prefrontal": "hidden",
+        "motor-sensory": "hidden",
+        "parietal": "hidden",
+        "temporal": "hidden",
+        "occipital": "hidden",
+        "corpus-callosum": "hidden",
+        "thalamus": "hidden",
+        "hippocampus": "hidden",
+        "amygdala": "hidden",
+        "hypothalamus": "hidden",
+        "pituitary": "hidden",
+        "cingulate": "hidden",
+        "heart-ventricles": "hidden",
+        "heart-atria": "hidden",
+        "coronary-arteries": "hidden",
+        "great-arteries": "hidden",
+        "pulmonary-arteries": "hidden",
+        "great-veins": "hidden",
+        "white-matter": "hidden",
+        "skull": "hidden",
+        "shoulder-girdle": "hidden",
+        "neck-shoulder-muscles": "hidden",
+        "kidneys": "hidden",
+        "lungs": "hidden",
+        "bowel": "hidden",
+        "striatum": "hidden",
+        "arm-bones": "hidden",
+        "insula": "hidden",
+        "brainstem": "hidden",
+        "cerebellum": "hidden",
+        "airways": "hidden",
+        "diaphragm": "hidden",
+        "spine": "hidden",
+        "adrenals": "hidden",
+        "stomach": "hidden",
+        "skin": "hidden",
+        "ribcage": "hidden"
+       },
+       "highlight": [],
+       "paths": [],
+       "cut": 0,
        "stage": {
+        "inside": 0,
         "place": "uthan",
         "away": [
          "near",
          "by"
         ],
         "poses": {
-         "hero": "absent"
+         "hero": "low"
         },
         "stretch": 0,
         "mood": 0.2
@@ -499,7 +1027,7 @@
      }
     ]
    },
-   "duration": 26.1
+   "duration": 32.5
   },
   {
    "id": "lo-thoughts",
@@ -508,7 +1036,7 @@
    "lens": "inside",
    "setting": "any",
    "state": {
-    "view": "sad",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -579,13 +1107,8 @@
      "end": 3,
      "evidence": [],
      "cue": {
-      "view": "face",
-      "ease": 5,
-      "stage": {
-       "thoughts": [
-        "আমি একটা বোঝা"
-       ]
-      }
+      "view": "sad",
+      "ease": 5
      },
      "voice": "inner",
      "audio": null
@@ -597,6 +1120,8 @@
      "end": 6.3,
      "evidence": [],
      "cue": {
+      "view": "face",
+      "ease": 5,
       "stage": {
        "thoughts": [
         "আমি একটা বোঝা",
@@ -622,7 +1147,7 @@
         "by"
        ],
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        },
        "stretch": 0,
        "mood": 0.75,
@@ -640,10 +1165,70 @@
      "end": 15,
      "evidence": [
       "who-depression",
-      "nhs-depression-symptoms"
+      "nhs-depression-symptoms",
+      "kaiser-2015"
      ],
      "cue": {
-      "view": "face"
+      "view": "brain",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "cingulate": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "ghost",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "place": "uthan",
+       "away": [
+        "near",
+        "by"
+       ],
+       "poses": {
+        "hero": "low"
+       },
+       "stretch": 0,
+       "mood": 0.4
+      },
+      "highlight": [
+       "prefrontal",
+       "parietal",
+       "temporal"
+      ],
+      "ease": 5
      },
      "audio": null
     },
@@ -658,11 +1243,62 @@
      ],
      "cue": {
       "view": "face",
-      "ease": 5,
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
-       "mood": 0.6,
-       "thoughts": []
-      }
+       "inside": 0,
+       "place": "uthan",
+       "away": [
+        "near",
+        "by"
+       ],
+       "poses": {
+        "hero": "awake"
+       },
+       "stretch": 0,
+       "mood": 0.45
+      },
+      "ease": 6
      },
      "audio": null
     },
@@ -704,7 +1340,15 @@
       "nhs-low-mood"
      ],
      "cue": {
-      "view": "face"
+      "view": "pair",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "toLeft",
+        "near": "offerRight",
+        "by": "standing"
+       }
+      }
      },
      "audio": null
     }
@@ -926,7 +1570,7 @@
         "by"
        ],
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        },
        "stretch": 0,
        "mood": 0.2,
@@ -1087,7 +1731,7 @@
       "near"
      ],
      "poses": {
-      "hero": "absent"
+      "hero": "low"
      },
      "stretch": 0,
      "mood": 0.15
@@ -1292,7 +1936,7 @@
         "by"
        ],
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        },
        "stretch": 0,
        "mood": 0.5
@@ -1369,7 +2013,7 @@
         "by"
        ],
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        },
        "stretch": 0,
        "mood": 0.45
@@ -1538,7 +2182,7 @@
         "by"
        ],
        "poses": {
-        "hero": "tired",
+        "hero": "low",
         "near": "toRight"
        },
        "stretch": 0,
@@ -1920,7 +2564,7 @@
     "stage": {
      "place": "chamber",
      "poses": {
-      "hero": "tired",
+      "hero": "low",
       "near": "toRight",
       "doctor": "listen"
      }
@@ -2190,7 +2834,7 @@
      "end": 12.5,
      "evidence": [],
      "cue": {
-      "view": "out",
+      "view": "call",
       "ease": 5,
       "stage": {
        "place": "rodela",
@@ -2238,20 +2882,62 @@
      "end": 22.3,
      "evidence": [],
      "cue": {
-      "view": "call",
+      "view": "breathing",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "solid",
+       "diaphragm": "solid",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
       "stage": {
-       "place": "rodela",
+       "inside": 1,
+       "thoughts": [],
+       "place": "uthan",
        "away": [
-        "hero",
         "near",
-        "sun"
+        "by"
        ],
+       "poses": {
+        "hero": "awake"
+       },
        "stretch": 0,
-       "glow": [
-        "clean"
-       ],
        "mood": 0.08
-      }
+      },
+      "highlight": [],
+      "ease": 6
      },
      "audio": null
     },
@@ -2265,8 +2951,50 @@
      ],
      "cue": {
       "view": "cycle",
-      "ease": 6,
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "cingulate": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "white-matter": "hidden",
+       "skull": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "kidneys": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "insula": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
+       "adrenals": "hidden",
+       "stomach": "hidden",
+       "skin": "hidden",
+       "ribcage": "hidden"
+      },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
+       "inside": 0,
        "place": "rodela",
        "away": [
         "hero",
@@ -2278,7 +3006,8 @@
         "clean"
        ],
        "mood": 0.03
-      }
+      },
+      "ease": 6
      },
      "audio": null
     }
@@ -2406,7 +3135,12 @@
    "version": "0.3.0",
    "date": "2026-12-23",
    "note": "বদলের পরের স্বাভাবিক কষ্টের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.4.0",
+   "date": "2026-12-24",
+   "note": "তিন দৃশ্যে বাইরে আর ভেতর একসঙ্গে: শরীর, চিন্তা, শেষ। শেষের ফোনের দৃশ্য থেকে রেলিং সরানো। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 313.1
+ "duration": 319.5
 }
