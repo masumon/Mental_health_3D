@@ -31,10 +31,12 @@ The cloud agent adds a line here for each thing to run; the PC agent moves it to
 
 ## Cloud results
 
-### 2026-12-24 · Shared places: `chamber` and `tong` (Linux, Chromium with software 3D)
+### 2026-12-24 · Eight shared places (Linux, Chromium with software 3D)
 
-- Pass: typecheck, 1097 unit tests, build, browser suites `low-mood` and `adhd`.
-- Every still in `public/fallback/` that shows the doctor's room or the tea stall is now older than the code. The full redraw is the test agent's; I did not draw any into the repo.
+- Pass: typecheck, 1181 unit tests, build. Browser suites: low-mood, adhd, first-visit, practice, unreality, bipolar, panic-inside, sleep-paralysis, child-fear (all pass).
+- Fixed on the way: blue bars across `bela` by day (the camera stood in the ridges of the tin wall).
+- Every still in `public/fallback/` that shows one of these places (`chamber`, `tong`, `mess`, `bela`, `campus`, `aal`, `pukur`, `uthan`, `tuni`) is now older than the code. The full redraw is the test agent's; I did not draw any into the repo.
+
 ### 2026-12-24 · `exam-bullying` polished, job ৬, and the source corrections of six stories (Linux, Chromium with software 3D)
 
 - `npm run typecheck` 0, `npm test` 1097 passed, build done, browser suite `exam-bullying` passed
