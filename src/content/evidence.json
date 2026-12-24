@@ -347,7 +347,7 @@
    "id": "nhs-panic-disorder",
    "org": "NHS",
    "title": "Panic disorder",
-   "year": "2026",
+   "year": "2023",
    "kind": "official",
    "url": "https://www.nhs.uk/conditions/panic-disorder/",
    "supports": "বেশির ভাগ প্যানিক অ্যাটাক ৫ থেকে ২০ মিনিট থাকে, কিছু এক ঘণ্টা পর্যন্ত; কথা বলে চিকিৎসা ও ওষুধ মূল চিকিৎসা; আবার হওয়ার ভয়ে জায়গা এড়িয়ে চলা শুরু হতে পারে",
@@ -886,7 +886,7 @@
    "kind": "review",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4539877",
    "supports": "বিয়ের আগে অসুখ লুকানো ও পরে জানাজানি হলে প্রতারণার অভিযোগ; মনের অসুখ থাকা বেশির ভাগ মানুষের বিয়ে হয়; চিকিৎসায় অনেকে ভালো থাকেন",
-   "limits": "ভারতের কথা; আইনের অংশ বাংলাদেশে খাটে না"
+   "limits": "ভারতের কথা; আইনের অংশ বাংলাদেশে খাটে না। বেশির ভাগের বিয়ে হয়, এটা খুব গুরুতর নয় এমন অসুখ নিয়ে বলা; বিয়ে নিয়ে app-এর পরামর্শ app-এর নিজের"
   },
   {
    "id": "unicef-bd-child-marriage",
@@ -1363,7 +1363,7 @@
    "title": "PTSD and complex PTSD: for friends and family",
    "year": "2026",
    "kind": "guideline",
-   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd-and-complex-ptsd/for-friends-and-family/",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd/how-to-help-someone-with-ptsd/",
    "supports": "ফ্ল্যাশব্যাকের সময় শান্ত থাকা, আস্তে জানানো, হঠাৎ না নড়া, ধীরে শ্বাস, কাছের জিনিসের বর্ণনা; খুঁটিয়ে বলতে জোর না করা; চমকে না দেওয়া; \"আরও খারাপ হতে পারত\" না বলা",
    "limits": "যুক্তরাজ্যের একটি সেবা সংস্থার পরামর্শ, গবেষণাপত্র নয়"
   },
@@ -1373,7 +1373,7 @@
    "title": "PTSD and complex PTSD: self-care",
    "year": "2026",
    "kind": "guideline",
-   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd-and-complex-ptsd/self-care/",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/post-traumatic-stress-disorder-ptsd/self-care-for-ptsd/",
    "supports": "নিজেকে বলা যে সেই সময়টা পার হয়েছে; কোনো জিনিস ছোঁয়া বা দেখা; চারপাশের জিনিসের নাম বলা; শব্দ বা জায়গা মনে করিয়ে দিতে পারে",
    "limits": "যুক্তরাজ্যের একটি সেবা সংস্থার পরামর্শ; সবার কাজে লাগে না"
   },
@@ -1481,7 +1481,7 @@
    "kind": "guideline",
    "url": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-in-children/",
    "reviewed": "2026-08-05",
-   "supports": "ছোট শিশু অনেক সময় বুঝতে বা বলতে পারে না কী লাগছে; অন্ধকারের ভয় এ বয়সে অনেকের হয়; খিটখিটে, রাগ, কান্না, গা ঘেঁষে থাকা, রাতে জাগা, বিছানা ভেজানো, পেট ব্যথা; কথা বলা, ভয় আঁকা, চিন্তার বাক্স, রোজকার নিয়ম; বেশি বা অনেক দিন চললে ডাক্তার",
+   "supports": "ছোট শিশু অনেক সময় বুঝতে বা বলতে পারে না কী লাগছে; অন্ধকারের ভয় এ বয়সে অনেকের হয়; খিটখিটে, রাগ, কান্না, গা ঘেঁষে থাকা, রাতে জাগা, বিছানা ভেজানো; কথা বলা, ভয় আঁকা, চিন্তার বাক্স, রোজকার নিয়ম; বেশি বা অনেক দিন চললে ডাক্তার",
    "limits": "বাবা-মায়ের জন্য সাধারণ পরামর্শ; রোগ নির্ণয়ের তালিকা নয়"
   },
   {
@@ -2267,7 +2267,7 @@
    "title": "Learn the Signs. Act Early.: Milestones by 18 months",
    "year": "2025",
    "kind": "guideline",
-   "url": "https://www.cdc.gov/ncbddd/actearly/milestones/milestones-18mo.html",
+   "url": "https://www.cdc.gov/act-early/milestones/18-months.html",
    "supports": "শিশু আগে পারত এমন কিছু হারিয়ে ফেললে ডাক্তারকে বলা ও দেরি না করা",
    "limits": "ছোট শিশুর বেড়ে ওঠার তালিকা; সাত বছরের শিশুর জন্য আলাদা লেখা নয়"
   },
@@ -2321,7 +2321,7 @@
    "title": "Confusion (delirium)",
    "year": "2025",
    "kind": "guideline",
-   "url": "https://111.wales.nhs.uk/confusion(delirium)/",
+   "url": "https://111.wales.nhs.uk/Confusion(delirium)/",
    "reviewed": "2025-10-02",
    "supports": "হঠাৎ বিভ্রান্তি জরুরি অবস্থা, পাশে থাকা ও হাসপাতাল; কারণ সংক্রমণ, স্ট্রোক, রক্তে চিনি কমা, মাথায় আঘাত, ওষুধ; ধীরে ধীরে ভুলে যাওয়ায় ডাক্তার",
    "limits": "যুক্তরাজ্যের তথ্যপাতা; বাংলাদেশের সেবার ধাপ আলাদা"
@@ -2405,10 +2405,10 @@
   {
    "id": "openstax-memory",
    "org": "OpenStax",
-   "title": "Psychology 8.2, Parts of the Brain Involved with Memory",
-   "year": "2014",
+   "title": "Psychology 2e 8.2, Parts of the Brain Involved with Memory",
+   "year": "2020",
    "kind": "textbook",
-   "url": "https://openstax.org/books/psychology/pages/8-2-parts-of-the-brain-involved-with-memory",
+   "url": "https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory",
    "supports": "নতুন স্মৃতি গড়তে হিপোক্যাম্পাস লাগে; তা হারানো মানুষেরও পুরোনো স্মৃতি থাকতে পারে; স্মৃতিতে মস্তিষ্কের অনেক জায়গা কাজ করে",
    "limits": "সাধারণ পাঠ্যবই"
   },
@@ -2548,7 +2548,7 @@
    "kind": "reference",
    "url": "https://www.prothomalo.com/bangladesh/wvgkkx2ghe",
    "supports": "দেশে মাদক নেন এমন মানুষ আনুমানিক ৮৩ লাখ",
-   "limits": "সংবাদ প্রতিবেদন; তখন জরিপটি প্রকাশিত হয়নি; সবাই আসক্ত, এমন নয়",
+   "limits": "সংবাদ প্রতিবেদন; তখন জরিপটি প্রকাশিত হয়নি। খবরে ৮৩ লাখের সবাইকে \"আসক্ত\" বলা হয়েছে; app তা বলে না",
    "reviewed": "2025-06-26"
   },
   {
@@ -2670,8 +2670,8 @@
    "year": "",
    "kind": "guideline",
    "url": "https://www.rightdecisions.scot.nhs.uk/dissociative-seizures/what-are-dissociative-seizures/?topic=neurology",
-   "supports": "হঠাৎ ফাঁকা হয়ে যাওয়া, কাঁপা বা পড়ে যাওয়া; সব বয়সে, সব সংস্কৃতিতে হয়; মস্তিষ্কের ক্ষতি করে না; একজনের মৃগী ও এটি দুটোই থাকতে পারে; শান্ত থাকা, নরম কিছু দেওয়া, জিনিস সরানো",
-   "limits": "স্কটল্যান্ডের তথ্যপাতা; রোগ নির্ণয় শুধু বিশেষজ্ঞ করবেন"
+   "supports": "হঠাৎ ফাঁকা হয়ে যাওয়া, কাঁপা বা পড়ে যাওয়া; সব বয়সে, সব সংস্কৃতিতে হয়; মস্তিষ্কের ক্ষতি করে না; একজনের মৃগী ও এটি দুটোই থাকতে পারে",
+   "limits": "স্কটল্যান্ডের তথ্যপাতা; কাঁপুনির সময় কী করতে হয় তা এই পাতায় নেই; রোগ নির্ণয় শুধু বিশেষজ্ঞ করবেন"
   },
   {
    "id": "epsoc-fds",
@@ -2774,7 +2774,7 @@
    "kind": "study",
    "url": "https://pubmed.ncbi.nlm.nih.gov/41174073/",
    "supports": "NIMH-এ আসা রোগীদের ৪৬% আগে ধর্মীয় বা লোকজ চিকিৎসকের কাছে গেছেন",
-   "limits": "ঢাকাকেন্দ্রিক; সারাংশ পড়া হয়েছে"
+   "limits": "ঢাকাকেন্দ্রিক; সারাংশ পড়া হয়েছে। সারাংশ থেকে মনে হয় ৪৬% কড়াইলের ৩৩ জন রোগীর কথা, NIMH-এর সবার নয়; পুরো লেখা পড়ে মেলাতে হবে"
   },
   {
    "id": "hrw-shackling",
@@ -2821,11 +2821,11 @@
    "id": "mind-bipolar-friends",
    "org": "Mind",
    "title": "Bipolar disorder: helping someone else",
-   "year": "2022",
+   "year": "2026",
    "kind": "guideline",
    "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/bipolar-disorder/for-friends-family/",
    "supports": "ভালো সময়ে পরিকল্পনা; আগাম লক্ষণ চেনা; বড় পরিকল্পনায় আরেকজনের মত; ঘুম, খাওয়া ও টাকায় হাত লাগানো; সব মন বদলকে অসুখ না ভাবা; নিজের যত্ন",
-   "limits": "দাতব্য সংস্থার লেখা; বছরটা আবার মেলাতে হবে"
+   "limits": "দাতব্য সংস্থার লেখা"
   },
   {
    "id": "nimh-bipolar",
@@ -2895,7 +2895,7 @@
    "kind": "meta-analysis",
    "url": "https://pubmed.ncbi.nlm.nih.gov/15122924/",
    "supports": "২০৮টি গবেষণা: কর্টিসল চাপ শুরুর ২১ থেকে ৪০ মিনিটে সবচেয়ে বেশি; নিজের হাতে নেই আর অন্যেরা বিচার করছে, এমন চাপে সাড়া সবচেয়ে বড়; সব চাপে কর্টিসল বাড়ে না",
-   "limits": "গবেষণাগারের কাজ নিয়ে; ঘরের বা কাজের চাপ সরাসরি মাপা নয়"
+   "limits": "গবেষণাগারের কাজ নিয়ে; ঘরের বা কাজের চাপ সরাসরি মাপা নয়। ২০২৬-১২-২৪-এ পাতাটা খোলা যায়নি; ২০৮টি গবেষণা আর বিচারের চাপে বড় সাড়া আরেকটি লেখা থেকে মেলানো, ২১ থেকে ৪০ মিনিট মেলানো যায়নি"
   },
   {
    "id": "dickerson-2008",
@@ -3350,7 +3350,7 @@
    "kind": "reference",
    "url": "https://asianews.network/bangladesh-parliament-passes-anti-gambling-law/",
    "supports": "২০২৬ সালের জুয়া প্রতিরোধ আইনে অনলাইন জুয়ায় অংশ নেওয়াও শাস্তিযোগ্য",
-   "limits": "সংবাদ প্রতিবেদন; কবে থেকে কার্যকর তা লেখা নেই; আইনজীবীর দেখা দরকার",
+   "limits": "সংবাদ প্রতিবেদন। আইনটি এখন ২০২৬ সালের ৯৮ নম্বর আইন, মূল লেখা bdlaws.minlaw.gov.bd/act-print-1727.html; চিকিৎসার কথা তাতে নেই; আইনজীবীর দেখা দরকার",
    "reviewed": "2026-07-01"
   },
   {
@@ -3543,12 +3543,11 @@
    "id": "nhs-indigestion",
    "org": "NHS",
    "title": "Indigestion",
-   "year": "2026",
+   "year": "2023",
    "kind": "guideline",
    "url": "https://www.nhs.uk/conditions/indigestion/",
    "supports": "বদহজমে বুক জ্বালা, পেট ভরা বা ফাঁপা; ওজন কমা, গিলতে কষ্ট, বারবার বমি, রক্তশূন্যতা, পেটে চাকা, বমি বা পায়খানায় রক্ত থাকলে দেরি না করে ডাক্তার",
-   "limits": "যুক্তরাজ্যের তথ্যপাতা",
-   "reviewed": "2026-12-21"
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
   },
   {
    "id": "nhs-iron",
@@ -7222,6 +7221,221 @@
    "url": "https://www.rmmru.org/newsite/wp-content/uploads/2020/03/Social-Cost-of-Migration.pdf",
    "supports": "ঘরে থাকা ১,০৯৪ জন স্ত্রী (ছক ৫.১.১): বিদেশে থাকা মানুষের স্ত্রীদের ৬৯.৬% একা লাগা, ৬৬.৯% বাড়তি দায়, ৪৬.৮% হয়রানির ভয়, ৪০.৪% সমাজের বিচার, ৩৩.৭% চলাফেরায় বাধার কথা বলেছেন; দেশের ভেতরে দূরে থাকা মানুষের স্ত্রীদের মধ্যে একা লাগা ৩০.০%, সমাজের বিচার ৩.১%",
    "limits": "স্ত্রীরা নিজেরা যা বলেছেন; ১২ জেলা; জরিপ ২০১৮ সালে লেখা"
+  },
+  {
+   "id": "nhs-early-menopause",
+   "org": "NHS",
+   "title": "Early or premature menopause",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/conditions/early-or-premature-menopause/",
+   "reviewed": "2025-03-11",
+   "supports": "৪৫ বছরের আগে মাসিক বন্ধ হয়ে গেলে তা আগাম মেনোপজ হতে পারে; লক্ষণ থাকলে ডাক্তার দেখানো",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "nhs-reframing",
+   "org": "NHS",
+   "title": "Reframing unhelpful thoughts",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/",
+   "supports": "চিন্তাটা থামিয়ে দেখা: প্রমাণ কী, আর কীভাবে ভাবা যায়",
+   "limits": "নিজে করার কৌশল; চিকিৎসার বদলে নয়"
+  },
+  {
+   "id": "nhs-exam-prep",
+   "org": "NHS",
+   "title": "Tips on preparing for exams",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/children-and-young-adults/help-for-teenagers-young-adults-and-students/tips-on-preparing-for-exams",
+   "reviewed": "2023-10-24",
+   "supports": "পড়া ছোট ছোট ভাগে করা, মাঝে বিরতি",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "hse-panic",
+   "org": "HSE Ireland",
+   "title": "Panic attacks: signs, causes, diagnosis and treatments",
+   "year": "2025",
+   "kind": "guideline",
+   "url": "https://www.hse.ie/conditions/panic-attacks/",
+   "reviewed": "2025-07-14",
+   "supports": "প্যানিক কমে এলে ক্লান্ত লাগতে পারে",
+   "limits": "আয়ারল্যান্ডের তথ্যপাতা"
+  },
+  {
+   "id": "bhf-needles",
+   "org": "British Heart Foundation",
+   "title": "Needle phobia: how to get over your fear of needles",
+   "year": "2021",
+   "kind": "guideline",
+   "url": "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/phobia-of-needles",
+   "supports": "সুচ দেওয়ার আগেই জানানো; শুয়ে নিতে সাহায্য পাওয়া যায়",
+   "limits": "দাতব্য সংস্থার লেখা"
+  },
+  {
+   "id": "childline-bullying-about",
+   "org": "Childline",
+   "title": "Bullying and cyberbullying",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/bullying/",
+   "supports": "নাম ধরে খেপানো, বাদ দেওয়া, অনলাইনে অপমান, সবই নিপীড়ন; যার সঙ্গে হয় তার দোষ কখনো নয়",
+   "limits": "শিশুদের জন্য লেখা; যুক্তরাজ্যের"
+  },
+  {
+   "id": "childline-bullying-help",
+   "org": "Childline",
+   "title": "Getting help with bullying",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/getting-help-if-youre-being-bullied/",
+   "supports": "বিশ্বাসের কাউকে বলা; তিনি না শুনলে আর কাকে বলা যায় ভাবা",
+   "limits": "শিশুদের জন্য লেখা; যুক্তরাজ্যের"
+  },
+  {
+   "id": "childline-sexual-abuse",
+   "org": "Childline",
+   "title": "Sexual abuse",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/abuse-safety/sexual-abuse/",
+   "supports": "যৌন নির্যাতন কখনো শিশুর দোষ নয়; বিশ্বাসের কাউকে বলা",
+   "limits": "শিশুদের জন্য লেখা; যুক্তরাজ্যের"
+  },
+  {
+   "id": "nspcc-emotional",
+   "org": "NSPCC",
+   "title": "Emotional abuse",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.nspcc.org.uk/what-is-child-abuse/types-of-abuse/emotional-abuse/",
+   "supports": "বারবার চিৎকার ও ভয় দেখানো শিশুর মনে ক্ষত করে; শিশু নিজেকে দোষ দিতে পারে; অনেক দিন না-ও বলতে পারে",
+   "limits": "নির্যাতন নিয়ে লেখা; একবার রাগ করা আর নির্যাতন এক নয়"
+  },
+  {
+   "id": "elft-ba",
+   "org": "East London NHS Foundation Trust",
+   "title": "Behavioural Activation: Tackling Withdrawal in Low Mood",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.elft.nhs.uk/sites/default/files/2022-05/behavioural-activation.pdf",
+   "supports": "মন ভালো হওয়ার অপেক্ষা না করে আগে ছোট কাজ; কাজ থেকে মন ওঠে; বড় হলে আরও ছোট ধাপ",
+   "limits": "থেরাপির সঙ্গে দেওয়ার পুস্তিকা"
+  },
+  {
+   "id": "nida-principles-2018",
+   "org": "NIDA",
+   "title": "Principles of Drug Addiction Treatment: A Research-Based Guide (Third Edition)",
+   "year": "2018",
+   "kind": "guideline",
+   "url": "https://nida.nih.gov/sites/default/files/podat-3rdEd-508.pdf",
+   "supports": "যত আগে চিকিৎসা, তত ভালো ফলের সম্ভাবনা; অন্তত তিন মাস; নেশার বদলে অন্য আনন্দের কাজ; পরে অনেক দিন যোগাযোগ",
+   "limits": "যুক্তরাষ্ট্রের; পুরোনো সংস্করণ"
+  },
+  {
+   "id": "nida-stigma",
+   "org": "NIDA",
+   "title": "Addressing the Stigma that Surrounds Addiction",
+   "year": "2020",
+   "kind": "commentary",
+   "url": "https://drugabuse.gov/about-nida/noras-blog/2020/04/addressing-stigma-surrounds-addiction",
+   "supports": "লজ্জা আর দোষ দেওয়ায় মানুষ সাহায্য নিতে দেরি করে বা নেয় না",
+   "limits": "পরিচালকের লেখা, গবেষণাপত্র নয়; এখন মহাফেজখানায়"
+  },
+  {
+   "id": "frank-child",
+   "org": "FRANK",
+   "title": "Advice for parents and carers",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.talktofrank.com/worried-about-a-child",
+   "supports": "কোনো একটা লক্ষণ দেখে মাদক নিয়ে নিশ্চিত হওয়া যায় না; আগে শান্তভাবে কথা",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা"
+  },
+  {
+   "id": "forthvalley-nightmares",
+   "org": "NHS Forth Valley",
+   "title": "Flashbacks and Nightmares Stabilisation Pack",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://nhsforthvalley.com/wp-content/uploads/2020/07/Flashbacks-and-Nightmares.pdf",
+   "supports": "দুঃস্বপ্ন থেকে জেগে আলো জ্বালানো, এটা স্বপ্ন ছিল বলা, এখন কোথায় আছি দেখা",
+   "limits": "Cwm Taf University Health Board-এর পুস্তিকা; আঘাতের পরের দুঃস্বপ্ন নিয়ে"
+  },
+  {
+   "id": "moneyhelper-gambling",
+   "org": "MoneyHelper",
+   "title": "Tackling problem gambling and debt",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/tackling-problem-gambling-and-debt",
+   "supports": "দেনার তালিকা করা; আগে জরুরি দেনা; বিনা খরচের পরামর্শ নেওয়া",
+   "limits": "যুক্তরাজ্যের আইন ও সেবা; নতুন ধার নিয়ে সরাসরি কিছু নেই"
+  },
+  {
+   "id": "russo-2017",
+   "org": "Russo MA, Santarelli DM, O'Rourke D. Breathe 13(4)",
+   "title": "The physiological effects of slow breathing in the healthy human",
+   "year": "2017",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5709795/",
+   "supports": "শ্বাস ছাড়ার সময় হৃৎস্পন্দন একটু ধীর হয়",
+   "limits": "সুস্থ মানুষের কথা; চিকিৎসার প্রমাণ নয়"
+  },
+  {
+   "id": "grotle-2023",
+   "org": "Frontiers in Physiology",
+   "title": "Age-related alterations in the cardiovascular responses to acute exercise in males and females: role of the exercise pressor reflex",
+   "year": "2023",
+   "kind": "review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10652405/",
+   "supports": "বয়স বাড়লে পরিশ্রমে রক্তচাপ বেশি বাড়তে পারে",
+   "limits": "ব্যায়ামের কথা, ভয়ের নয়; পুরুষ ও নারীতে ফল আলাদা"
+  },
+  {
+   "id": "cleveland-serotonin",
+   "org": "Cleveland Clinic",
+   "title": "Serotonin",
+   "year": "2022",
+   "kind": "clinical reference",
+   "url": "https://my.clevelandclinic.org/health/articles/22572-serotonin",
+   "reviewed": "2022-03-18",
+   "supports": "শরীরের বেশির ভাগ সেরোটোনিন অন্ত্রে; ঘুম, খিদে, মনের অবস্থায় কাজ করে",
+   "limits": "সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "jauhar-2023",
+   "org": "Jauhar S and others. Molecular Psychiatry",
+   "title": "A leaky umbrella has little value: evidence clearly indicates the serotonin system is implicated in depression",
+   "year": "2023",
+   "kind": "commentary",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10618084/",
+   "supports": "moncrieff-2022-এর জবাব: বিষণ্নতায় সেরোটোনিনের ভূমিকা আছে বলে এই গবেষকদের মত",
+   "limits": "গবেষকদের মতভেদ আছে; app কোনো পক্ষকে শেষ কথা বলে না"
+  },
+  {
+   "id": "motomura-2013",
+   "org": "Motomura Y and others. PLOS ONE",
+   "title": "Sleep Debt Elicits Negative Emotional Reaction Through Diminished Amygdala-Anterior Cingulate Functional Connectivity",
+   "year": "2013",
+   "kind": "study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23418586/",
+   "supports": "পাঁচ রাত চার ঘণ্টা করে ঘুমালে ভয়ের মুখ দেখে অ্যামিগডালা বেশি সাড়া দেয়",
+   "limits": "মাত্র ১৪ জন সুস্থ পুরুষ"
+  },
+  {
+   "id": "gmmh-perinatal-emergency",
+   "org": "Greater Manchester Mental Health NHS Foundation Trust",
+   "title": "Pathway for Perinatal Psychiatric Emergency",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.england.nhs.uk/north-west/wp-content/uploads/sites/48/2026/08/GMMH817-Pathway-for-Perinatal-Psychiatric-Emergency-A4-booklet-0.3-e-copy.pdf",
+   "reviewed": "2026-07-23",
+   "supports": "প্রসবের পরের মানসিক জরুরি অবস্থায় মা আর শিশু কাউকে একা না রাখা",
+   "limits": "হাসপাতালের কর্মীদের জন্য লেখা"
   }
  ]
 }

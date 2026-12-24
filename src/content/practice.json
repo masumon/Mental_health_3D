@@ -41,10 +41,10 @@
     {
       "id": "walk", "icon": "well", "title": "ছোট একটা কাজ",
       "steps": [
-        { "id": "do-walk-1", "kind": "say", "text": "মন ভালো হওয়ার অপেক্ষা নয়", "more": "আগে ছোট একটা কাজ, মন পরে আসে।", "evidence": ["southwark-ba"] },
+        { "id": "do-walk-1", "kind": "say", "text": "মন ভালো হওয়ার অপেক্ষা নয়", "more": "আগে ছোট একটা কাজ, মন পরে আসে।", "evidence": ["southwark-ba", "elft-ba"] },
         { "id": "do-walk-2", "kind": "say", "text": "সবচেয়ে সহজটা বাছুন", "more": "উঠান পর্যন্ত হাঁটা, একটা প্লেট ধোয়া, একজনকে ফোন।", "evidence": ["southwark-ba", "rethink-recovery"] },
         { "id": "do-walk-3", "kind": "say", "text": "ফোন রেখে করে আসুন", "more": "অর্ধেক করলেও হলো।", "evidence": ["southwark-ba"] },
-        { "id": "do-walk-4", "kind": "after", "text": "কাল আবার একটা", "more": "না পারলে দোষ নেই। আরও ছোট একটা বাছুন।", "evidence": ["southwark-ba"] }
+        { "id": "do-walk-4", "kind": "after", "text": "কাল আবার একটা", "more": "না পারলে দোষ নেই। আরও ছোট একটা বাছুন।", "evidence": ["southwark-ba", "elft-ba"] }
       ]
     }
   ]
