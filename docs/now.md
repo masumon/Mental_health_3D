@@ -3,6 +3,8 @@
 The live board of this project. **Every agent and every developer reads this page before starting, and updates it before stopping.** It says where the work stands, who is doing what right now, what is next, and what to update at the end. Rules, limits and the Never list are in [AGENTS.md](../AGENTS.md); this page does not repeat them.
 
 > **সংক্ষেপে:** কাজ শুরুর আগে এই পাতা পড়ুন। **ক্লাউড এজেন্টের পূর্ণাঙ্গ অডিট নির্দেশনা: [docs/cloud-audit-brief.md](cloud-audit-brief.md)**। নিচের "কে কী করছে" ছকে নিজের সারি লিখে push করুন, তারপর কাজ। শেষ হলে "শেষ করার আগে" তালিকা ধরে সব আপডেট করে নিজের সারি মুছুন। একসাথে কয়েকজন কাজ করলে কেউ অন্যের সারির ফাইলে হাত দেবেন না।
+>
+> **শেষ বাস্তবায়নের পরিকল্পনা, এখান থেকে কাজ ধরুন: [docs/implementation-plan.md](implementation-plan.md)**
 
 ## Where it stands (updated 2026-12-24, PC wrap-up)
 
