@@ -473,7 +473,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "stomach",
@@ -578,7 +581,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala"
@@ -678,7 +684,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],

@@ -1,6 +1,7 @@
 // Authoring source: Lamia, thirteen, on the second bench beside an open window, with attention like a paper kite. The pictures carry the story and the voice explains.
 // Script outline: research topic T39. People and lines are composed examples, and the app says so.
 import { all, back, brain, calm, CORTEX, DEEP, inner, into, outside, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const friend = { voice: 'companion', who: 'near' };
 const teacher = { voice: 'other', who: 'by' };
@@ -10,7 +11,7 @@ const doctor = { voice: 'other', who: 'doctor' };
 export default {
   schemaVersion: '1.1.0',
   id: 'adhd',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'মন যখন ঘুড়ির মতো উড়ে যায় (ADHD)',
   subtitle: 'লামিয়ার ঘুড়ি',
   audience: 'যাঁর মন এক জায়গায় থাকে না, তাঁর মা, বাবা, শিক্ষক আর বন্ধু',
@@ -35,8 +36,8 @@ export default {
       id: 'ad-body', title: 'পা থামে না', beat: 'body', lens: 'inside', setting: 'rural',
       state: start('shreni', 'body', { stretch: 0.6, poses: { hero: 'gaze' } }),
       segments: [
-        { text: 'পা নিজে থেকেই নড়ে।', ev: ['nhs-adhd-young'], cue: { stage: { glow: ['hot-feet'] } } },
-        { text: 'আঙুল কলম ঘোরায়, খাতার কোণ মোড়ায়।', ev: ['nhs-adhd-young'], cue: { stage: { glow: ['hot-hand'] } } },
+        { text: 'পা নিজে থেকেই নড়ে।', ev: ['nhs-adhd-young'], cue: { view: 'touch', stage: { glow: ['hot-feet'], poses: { hero: 'around' } } } },
+        { text: 'আঙুল কলম ঘোরায়, খাতার কোণ মোড়ায়।', ev: ['nhs-adhd-young'], cue: { view: 'page', stage: { glow: ['hot-hand'], poses: { hero: 'write' } } } },
         { text: 'চুপ করে বসে থাকতেই তার সব শক্তি খরচ হয়ে যায়।', ev: ['understood-adhd', 'cdc-adhd-class'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } } },
         { text: 'কারও শরীর ছোটে। কারও শুধু মন। মেয়েদেরটা তাই চোখে কম পড়ে।', ev: ['nhs-adhd-young'], cue: { view: 'pair', stage: { poses: { hero: 'gaze' } } } },
       ],
@@ -58,9 +59,10 @@ export default {
         { text: 'পাখা ডাকে।', ev: [], cue: { stage: { glow: ['pakha'] } } },
         { text: 'জানালায় চড়ুই ডাকে।', ev: [], cue: { view: 'window', stage: { glow: ['bird'], poses: { hero: 'gaze' } } } },
         { text: 'জুঁইয়ের পেনসিল বাক্সটাও ডাকে।', ev: [], cue: { view: 'pair', stage: { glow: ['box'], poses: { hero: 'toLeft' } } } },
-        { text: 'কী যেন লিখছিলাম?', ev: [], ...inner, cue: { view: 'face', stage: { glow: [], stretch: 1, poses: { hero: 'around' }, thoughts: ['চিল কোথায় ঘুমায়?', 'টিফিনে কী আছে?', 'পাখাটা দোলে', 'কাল কী বার?'] } } },
+        { text: 'কী যেন লিখছিলাম?', ev: [], ...inner, cue: { view: 'window', stage: { glow: [], stretch: 1, poses: { hero: 'around' }, thoughts: ['চিল কোথায় ঘুমায়?', 'টিফিনে কী আছে?'] } } },
         { text: 'বোর্ডের লেখা আছে। শুধু তার কাছে পৌঁছায় না।', ev: ['nhs-adhd-young', 'understood-adhd'], cue: { view: 'board', stage: { thoughts: [] } } },
-        { text: 'সে চেষ্টা করে না, তা নয়। সে সারাক্ষণ চেষ্টাই করছে।', ev: ['understood-adhd', 'cdc-adhd-class'], cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
+        { text: 'সে চেষ্টা করে না, তা নয়।', ev: ['understood-adhd', 'cdc-adhd-class'], cue: { view: 'room', stage: { poses: { hero: 'write' } } } },
+        { id: 'ad-calls-6b', text: 'সে সারাক্ষণ চেষ্টাই করছে।', ev: ['understood-adhd', 'cdc-adhd-class', ...sourcesOf('a-thought')], cue: moment('a-thought', { age: 'teen', stage: { stretch: 0 } }) },
       ],
     },
     {
@@ -81,7 +83,8 @@ export default {
         { text: 'আবার জানালায়? তোমার মন কোথায় থাকে?', ev: [], ...teacher },
         { text: 'সবাই ঘুরে তাকায়। খাতার পাতা অর্ধেক খালি।', ev: [], cue: { view: 'room', physiology: rising, stage: { stare: 0.7, poses: { hero: 'startle' } } } },
         { text: 'অলস। ফাঁকিবাজ। শুনতে শুনতে সে নিজেও তা-ই ভাবে।', ev: ['understood-adhd'], cue: { view: 'face', stage: { stare: 0.3, poses: { hero: 'tired' } } } },
-        { text: 'আমারই দোষ। আমি পারি না।', ev: [], ...inner, cue: { stage: { stare: 0, mood: 0.4 } } },
+        { text: 'আমারই দোষ।', ev: sourcesOf('heart-race'), ...inner, cue: moment('heart-race', { age: 'teen', physiology: rising, stage: { stare: 0, mood: 0.4 } }) },
+        { id: 'ad-blame-4b', text: 'আমি পারি না।', ev: [], ...inner, cue: leave('face', { poses: { hero: 'ashamed' } }, { age: 'teen' }) },
         { text: 'আপা খারাপ মানুষ নন। তাঁকেও কেউ বলেনি, এর একটা নাম আছে।', ev: [], cue: { view: 'by', stage: { mood: 0.2 } } },
       ],
       interaction: {
@@ -130,7 +133,7 @@ export default {
     },
     {
       id: 'ad-strength', title: 'ঘুড়ি উড়তেও জানে', beat: 'hope', lens: 'outside', setting: 'rural',
-      state: start('shreni', 'face', { stretch: 0.15, poses: { hero: 'awake' } }),
+      state: start('shreni', 'face', { stretch: 0.15, poses: { hero: 'explain' } }),
       segments: [
         { text: 'আপা, নদী সোজা যায় না কেন?', ev: [], voice: 'other', who: 'hero' },
         { text: 'এই প্রশ্নটা আজ পর্যন্ত কেউ করেনি।', ev: [], ...teacher, cue: { view: 'by' } },
@@ -197,5 +200,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'লামিয়ার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ঘরের মানুষ কী করবেন, তা যোগ: ad-strength-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'লামিয়ার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ঘরের মানুষ কী করবেন, তা যোগ: ad-strength-6b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: নড়া পা আর খাতায় হাত দেখা যায়, "চেষ্টাই করছে" লাইনে জাগা মস্তিষ্ক, বকা শুনে ভেতর থেকে জোরে চলা হৃৎপিণ্ড, তারপর আবার মুখ। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
 };

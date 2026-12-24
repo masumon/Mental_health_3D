@@ -13,7 +13,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | empty | Not a known part of this problem. Nothing is made up to fill the row |
 | ⁺ | Column added by us. The owner named the brain, hormones, heart, lungs, nose and the outside |
 
-"Shown in the story" is worked out from the parts the story lights up and the way its person sits or stands, so it says that the part is there, not how good it looks. Now: ● 268, ◐ 258, ○ 1, ✕ 9.
+"Shown in the story" is worked out from the parts the story lights up and the way its person sits or stands, so it says that the part is there, not how good it looks. Now: ● 269, ◐ 257, ○ 1, ✕ 9.
 
 | সমস্যা | মুখ | চোখ ⁺ | নাক | ত্বক, ঘাম ⁺ | হাত | ভঙ্গি | মস্তিষ্ক | হরমোন | হৃৎপিণ্ড | ফুসফুস | গলা ⁺ | পেট ⁺ | পেশি ⁺ | স্নায়ু ⁺ | মূত্রথলি ⁺ | ঘুম ⁺ | খিদে ⁺ | যৌন, মাসিক ⁺ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -49,7 +49,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | পরীক্ষার ভয় ও বুলিং | ● | ◐ |  | ◐ | ● | ● | ● | ◐ | ● |  |  | ● | ◐ | ◐ |  | ◐ | ◐ |  |
 | ছবি দিয়ে কেউ ভয় দেখালে |  | ● |  |  | ● | ● | ● | ● | ● |  | ◐ | ◐ | ● |  |  | ◐ |  |  |
 | লোকের সামনে ভয় | ● |  |  | ◐ | ◐ | ● | ● | ● | ● |  | ● |  | ● | ◐ |  |  |  |  |
-| অটিজম: অন্যভাবে দেখা একটা মন | ● | ● |  |  | ● | ◐ | ● | ◐ | ◐ | ◐ | ◐ |  |  |  |  |  |  |  |
+| অটিজম: অন্যভাবে দেখা একটা মন | ● | ◐ |  |  | ● | ◐ | ● | ● | ● | ● | ◐ |  |  |  |  |  |  |  |
 | মন বসে না, স্থির থাকা যায় না (ADHD) |  |  |  |  |  | ● | ● | ✕ | ✕ |  |  |  | ◐ |  |  |  |  |  |
 | খাওয়া আর শরীর নিয়ে কষ্ট |  |  |  | ◐ |  | ● | ● | ● | ● | ◐ |  | ● | ◐ |  |  |  | ◐ | ◐ |
 | মোবাইল ও গেম | ◐ | ● |  |  |  | ◐ | ● | ● |  |  |  |  | ● | ◐ |  | ◐ |  |  |
@@ -75,7 +75,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | সম্পর্ক ভেঙে গেলে | ◐ | ● | ◐ |  |  | ● | ● | ● | ◐ |  | ◐ |  | ◐ |  |  | ◐ | ◐ |  |
 | বাড়ি থেকে দূরে থাকা শিশু | ◐ | ◐ |  |  |  | ● | ● | ● |  |  | ● | ● | ● |  |  | ◐ | ◐ |  |
 | স্বামীর দ্বিতীয় বিয়ে | ◐ | ◐ | ◐ |  | ◐ | ● | ● | ● | ● |  | ● | ◐ | ● |  |  | ◐ |  |  |
-| স্কুলে চুপ, বা কথা আটকায় | ◐ | ◐ |  |  |  | ● | ● | ● |  |  | ● | ◐ |  |  |  |  |  |  |
+| স্কুলে চুপ, বা কথা আটকায় | ◐ | ◐ |  |  |  | ◐ | ● | ● |  |  | ● | ◐ |  |  |  |  |  |  |
 | সবার সেবা করি, আমার খোঁজ কে নেয়? | ◐ | ● |  |  |  | ● | ● | ● | ● |  |  |  | ● | ◐ |  | ◐ |  |  |
 | অসুখটা বহুদিনের, মনের কথা কেউ জিজ্ঞেস করে না | ◐ | ● |  |  |  | ◐ | ● | ✕ | ◐ | ◐ |  |  | ◐ |  |  | ◐ | ◐ |  |
 | স্বামী বিদেশে, ঘরে একা | ● | ● |  |  |  | ● | ● | ● |  |  |  |  | ● |  |  | ◐ |  |  |

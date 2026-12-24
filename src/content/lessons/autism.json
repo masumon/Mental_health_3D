@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "autism",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "অটিজম: জগৎটা যখন বেশি জোরে",
  "subtitle": "আয়ানের চরকি",
  "audience": "অটিস্টিক মানুষ, তাঁদের মা, বাবা, শিক্ষক, আর বাসে পাশে বসা যে কেউ",
@@ -273,18 +273,220 @@
     },
     {
      "id": "au-body-3",
-     "text": "বুক ধড়ফড় করে, শ্বাস ছোট হয়ে আসে।",
+     "text": "বুক ধড়ফড় করে,",
      "start": 11.6,
-     "end": 15.9,
+     "end": 14.6,
      "evidence": [
       "openstax-ans",
-      "nhs-anxiety-fear-panic"
+      "nhs-anxiety-fear-panic",
+      "openstax-ans",
+      "mccorry-2007"
      ],
      "cue": {
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 132,
+       "breathRate": 29,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
       "stage": {
-       "glow": [
-        "hot-chest"
-       ]
+       "inside": 1,
+       "thoughts": [],
+       "glow": [],
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "au-body-3b",
+     "text": "শ্বাস ছোট হয়ে আসে।",
+     "start": 14.6,
+     "end": 17.6,
+     "evidence": [
+      "openstax-ans",
+      "nhs-anxiety-fear-panic",
+      "openstax-breathing",
+      "msd-hyperventilation"
+     ],
+     "cue": {
+      "view": "lungs",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "ghost",
+       "diaphragm": "solid",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "solid",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "lungs",
+       "diaphragm"
+      ],
+      "labels": [
+       "diaphragm"
+      ],
+      "paths": [
+       "breath-nerve"
+      ],
+      "physiology": {
+       "heartRate": 126,
+       "breathRate": 35,
+       "breathDepth": 0.75,
+       "tension": 0.5
+      },
+      "cut": 0,
+      "ease": 4,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
       }
      },
      "audio": null
@@ -292,15 +494,97 @@
     {
      "id": "au-body-4",
      "text": "কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান।",
-     "start": 15.9,
-     "end": 21.2,
+     "start": 17.6,
+     "end": 22.9,
      "evidence": [
       "nas-sensory"
      ],
      "cue": {
       "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 88,
+       "breathRate": 18,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
       "stage": {
-       "glow": []
+       "inside": 0,
+       "stretch": 0.6
       }
      },
      "audio": null
@@ -377,7 +661,7 @@
      }
     ]
    },
-   "duration": 21.2
+   "duration": 22.9
   },
   {
    "id": "au-full",
@@ -507,9 +791,9 @@
     },
     {
      "id": "au-full-4",
-     "text": "এটা জেদ নয়, চালাকিও নয়। ভেতরে আর জায়গা নেই।",
+     "text": "এটা জেদ নয়, চালাকিও নয়।",
      "start": 13.1,
-     "end": 18.4,
+     "end": 16.5,
      "evidence": [
       "nas-meltdown",
       "meltdown-2023"
@@ -520,22 +804,219 @@
      "audio": null
     },
     {
+     "id": "au-full-4b",
+     "text": "ভেতরে আর জায়গা নেই।",
+     "start": 16.5,
+     "end": 19.5,
+     "evidence": [
+      "nas-meltdown",
+      "meltdown-2023",
+      "kyriakoulis-2025",
+      "feinstein-2013",
+      "fanselow-2018"
+     ],
+     "cue": {
+      "view": "network",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "labels": [
+       "amygdala",
+       "hypothalamus"
+      ],
+      "paths": [
+       "threat-network"
+      ],
+      "physiology": {
+       "heartRate": 112,
+       "breathRate": 23,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "stretch": 0
+      }
+     },
+     "audio": null
+    },
+    {
      "id": "au-full-5",
      "text": "কেউ চিৎকার করেন, কেউ একদম চুপ হয়ে যান। দুটোই একই কষ্ট।",
-     "start": 18.4,
-     "end": 24.5,
+     "start": 19.5,
+     "end": 25.6,
      "evidence": [
       "leics-meltdown",
       "nas-meltdown"
      ],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 88,
+       "breathRate": 18,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "stretch": 1
+      }
      },
      "audio": null
     }
    ],
    "note": "চরকি একটা উপমা। সব অটিস্টিক মানুষের অভিজ্ঞতা এক নয়।",
-   "duration": 24.5
+   "duration": 25.6
   },
   {
    "id": "au-brain",
@@ -1237,7 +1718,7 @@
       "view": "three",
       "stage": {
        "poses": {
-        "hero": "awake",
+        "hero": "toLeft",
         "near": "toLeft",
         "dadi": "toRight"
        }
@@ -1568,6 +2049,16 @@
       "nas-sensory",
       "leics-differences"
      ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "away": [
+        "far",
+        "farther",
+        "by"
+       ]
+      }
+     },
      "voice": "companion",
      "who": "by",
      "audio": null
@@ -2034,7 +2525,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "আয়ানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-24",
+   "note": "কথা বদলায়নি। দুর্বল দৃশ্য পালিশ: ভেতর থেকে জোরে চলা হৃৎপিণ্ড, ছোট শ্বাস আর মস্তিষ্কের বিপদের ঘণ্টা, প্রতিবার আবার আয়ানের মুখে ফেরা; স্কুলের কথায় একই ছবি দুবার নেই। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 254.9
+ "duration": 257.7
 }

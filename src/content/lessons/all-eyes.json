@@ -341,7 +341,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "heart-ventricles",
@@ -444,7 +447,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "neck-shoulder-muscles"
@@ -546,7 +552,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "airways",
@@ -645,7 +654,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -896,7 +908,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala",
@@ -1002,7 +1017,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala"
@@ -1104,7 +1122,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "insula"
@@ -1138,7 +1159,8 @@
      "end": 24.6,
      "evidence": [
       "ohst-2018",
-      "khalsa-2018"
+      "khalsa-2018",
+      "cntw-panic-2020"
      ],
      "cue": {
       "view": "face",
@@ -1207,7 +1229,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],

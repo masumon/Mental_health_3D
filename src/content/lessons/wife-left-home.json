@@ -625,7 +625,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "hypothalamus",
@@ -729,7 +732,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "neck-shoulder-muscles"
@@ -832,7 +838,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1081,7 +1090,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "adrenals"
@@ -1181,7 +1193,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -2013,7 +2028,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "lungs",
@@ -2114,7 +2132,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],

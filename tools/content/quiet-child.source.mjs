@@ -20,7 +20,7 @@ const without = (...here) => ['hero', 'near', 'up', 'mate', 'teacher', 'came', '
 export default {
   schemaVersion: '1.1.0',
   id: 'quiet-child',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'কথা থেমে যায়, কথা আটকায়',
   subtitle: 'তোয়া, সামির ও কাগজের পাখি',
   audience: 'যে শিশু ঘরে কথা বলে কিন্তু স্কুলে পারে না, যে শিশু তোতলায়, আর তাদের মা-বাবা, নানি, শিক্ষক ও বন্ধু',
@@ -55,12 +55,12 @@ export default {
     },
     {
       id: 'qc-freeze', title: 'জেদ নয়, জমে যাওয়া', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('bencho', 'body', { away: without('hero', 'near'), stretch: 1, poses: { hero: 'frozen', near: 'toRight' } }, { physiology: rising }),
+      state: start('bencho', 'body', { away: without('hero', 'near'), stretch: 1, poses: { hero: 'tense', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'দেখে মনে হয় জেদ। আসলে শরীরটা জমে গেছে।', ev: ['nhs-selective-mutism'] },
         { text: 'মুখ স্থির, চোখ স্থির।', ev: ['nhs-selective-mutism'], cue: { view: 'face' } },
-        { text: 'ভয়ে গলায় চাপ লাগে।', ev: sourcesOf('throat-tight'), cue: moment('throat-tight', { age: 'child' }) },
-        { text: 'মস্তিষ্ক ভাবছে, এখানে কথা বলা বিপদ।', ev: ['nhs-selective-mutism', ...sourcesOf('alarm-brain')], cue: moment('alarm-brain', { age: 'child' }) },
+        { text: 'ভয়ে গলায় চাপ লাগে।', ev: sourcesOf('throat-tight'), cue: moment('throat-tight', { age: 'child', stage: { away: without('hero', 'near', 'came') } }) }, // her birds wait at the door, or they would cross the throat
+        { text: 'মস্তিষ্ক ভাবছে, এখানে কথা বলা বিপদ।', ev: ['nhs-selective-mutism', ...sourcesOf('alarm-brain')], cue: moment('alarm-brain', { age: 'child', stage: { away: without('hero', 'near') } }) },
         { text: 'এই সাড়া নিজে থেকে আসে। তোয়া বেছে নেয়নি।', ev: ['nhs-selective-mutism'], cue: { ...into('brain', { ...brain, ...all(['temporal'], 'ghost'), amygdala: 'solid' }), highlight: ['amygdala'], labels: ['amygdala'], paths: [] } },
       ],
       interaction: { type: 'find', target: 'amygdala', prompt: 'বিপদের সাড়ায় কোন অংশ থাকে? খুঁজে ছুঁয়ে দিন।', success: 'ঠিক। এটা অ্যামিগডালা। একা নয়, আরও অনেক অংশের সঙ্গে কাজ করে।' },
@@ -71,9 +71,9 @@ export default {
       state: start('bencho', 'near', { away: without('hero', 'near', 'mate'), stretch: 0.8, poses: { hero: 'sit', near: 'tellLeft', mate: 'toRight' } }),
       segments: [
         { text: 'সামিরের কথাও আটকায়। তবে অন্যভাবে।', ev: ['nhs-stammering'] },
-        { text: 'কখনো একই শব্দ বারবার আসে।', ev: ['nhs-stammering'], cue: { view: 'row', stage: { glow: ['again'] } } },
-        { text: 'কখনো শব্দটা লম্বা হয়ে যায়।', ev: ['nhs-stammering'], cue: { stage: { glow: ['long'] } } },
-        { text: 'কখনো শব্দ বেরোতেই চায় না।', ev: ['nhs-stammering'], cue: { stage: { glow: ['block'] } } },
+        { text: 'কখনো একই শব্দ বারবার আসে।', ev: ['nhs-stammering'], cue: { view: 'stand', stage: { glow: ['again'] } } },
+        { text: 'কখনো শব্দটা লম্বা হয়ে যায়।', ev: ['nhs-stammering'], cue: { view: 'row', stage: { glow: ['long'] } } },
+        { text: 'কখনো শব্দ বেরোতেই চায় না।', ev: ['nhs-stammering'], cue: { view: 'stand', stage: { glow: ['block'], poses: { near: 'ashamed' } } } },
         { text: 'তাড়াতাড়ি বল না!', ev: [], ...mate, cue: { view: 'mate' } },
         { text: 'কী বলব, আমি জানি। শব্দটা শুধু আটকে আছে।', ev: [], voice: 'inner', who: 'near', cue: { view: 'near', stage: { thoughts: [] } } },
         { text: 'দুটো আলাদা জিনিস। তোয়ার কথা ভয়ে থামে। সামিরেরটা বলার পথে আটকায়।', ev: ['nhs-selective-mutism', 'nhs-stammering'], cue: { view: 'pair', ease: 4 } },
@@ -87,7 +87,7 @@ export default {
         { text: 'না। মা-বাবার কোনো কাজে তোতলামি হয় না।', ev: ['nhs-stammering'], ...therapist, cue: { view: 'doctor' } },
         { text: 'কথা বলতে মস্তিষ্কের আলাদা জায়গা আছে। বাকি অংশও সঙ্গে কাজ করে।', ev: ['ninds-brain'], cue: { ...into('brain', brain), highlight: ['motor-sensory', 'temporal'], labels: ['motor-sensory', 'temporal'], paths: [] } },
         { text: 'তোতলালে সেই কাজে ছোট তফাত থাকতে পারে।', ev: ['nhs-stammering'], cue: { labels: [] } },
-        { text: 'যুক্তরাজ্যের হিসাবে ছোটদের ১২ জনে প্রায় ১ জন কোনো সময় তোতলায়।', ev: ['nhs-stammering'], cue: { ...leave('face', {}, { age: 'child' }) } },
+        { text: 'যুক্তরাজ্যের হিসাবে ছোটদের ১২ জনে প্রায় ১ জন কোনো সময় তোতলায়।', ev: ['nhs-stammering'], cue: { ...leave('wide', {}, { age: 'child' }) } },
         { text: 'তিনজনে প্রায় দুজন পরে সাবলীল হয়। কে হবে, আগে বলা কঠিন।', ev: ['nhs-stammering', 'nhs111w-stammering'], ...therapist, cue: { view: 'talk' } },
         { text: 'তাই তোতলানো দেখলে স্পিচ থেরাপিস্টকে দেখান।', ev: ['evelina-speech', 'nhs-stammering'], cue: { view: 'pair' } },
       ],
@@ -116,13 +116,13 @@ export default {
     },
     {
       id: 'qc-wait', title: 'আমরা শুনছি', beat: 'help', lens: 'outside', setting: 'urban',
-      state: start('bencho', 'class', { away: without('hero', 'up', 'mate', 'teacher'), stretch: 0.8, glow: ['again'], poses: { hero: 'sit', up: 'standing', mate: 'toRight', teacher: 'standing' } }, { physiology: rising }),
+      state: start('bencho', 'class', { away: without('hero', 'up', 'mate', 'teacher'), stretch: 0.8, glow: ['again'], poses: { hero: 'sit', up: 'rooted', mate: 'toRight', teacher: 'standing' } }, { physiology: rising }),
       segments: [
         { text: 'সামির, তোমার গল্পটা বলো।', ev: [], ...teacher, cue: { view: 'teacher' } },
-        { text: 'সামির দাঁড়াল। প্রথম শব্দটাই আটকে গেল।', ev: [], cue: { view: 'stand', stage: { glow: ['block'] } } },
+        { text: 'সামির দাঁড়াল। প্রথম শব্দটাই আটকে গেল।', ev: [], cue: { view: 'stand', stage: { glow: ['block'], poses: { up: 'rooted' } } } },
         { text: 'আমি বলে দিই?', ev: [], ...mate, cue: { view: 'mate' } },
         { text: 'না। সামিরই বলবে। আমরা শুনছি।', ev: ['nhs111w-stammering'], ...teacher, cue: { view: 'teacher' } },
-        { text: 'আপা তাড়া দিলেন না। কথা শেষও করে দিলেন না।', ev: ['nhs111w-stammering'], cue: { view: 'up', physiology: calm } },
+        { text: 'আপা তাড়া দিলেন না। কথা শেষও করে দিলেন না।', ev: ['nhs111w-stammering'], cue: { view: 'up', physiology: calm, stage: { poses: { up: 'stand' } } } },
         { text: 'শব্দগুলো এল। সব কটা, নিজের মতো।', ev: [], cue: { view: 'class', ease: 4, stage: { glow: ['go'], stretch: 0.2 } } },
         { text: 'দেশের একজন বলেছেন, ক্লাসে আটকে গেলে শিক্ষক তাঁর উত্তর শোনেননি।', ev: ['ds-speech'], cue: { view: 'up' } },
         { text: 'নকল করা বা হাসা ঠাট্টা নয়। কেউ করলে শিক্ষককে বলুন।', ev: ['stopbullying-kids', 'childline-bullying'], cue: { view: 'class' } },
@@ -178,7 +178,7 @@ export default {
       state: start('bencho', 'pair', { away: without('hero', 'near'), stretch: 0.3, glow: ['one'], poses: { hero: 'toLeft', near: 'toRight' } }),
       segments: [
         { text: 'কয়েক মাস পরে। একটা পাখি নিজে থেকেই নামল।', ev: [], cue: { ease: 4 } },
-        { text: 'তোয়া সেটা সামিরের সামনে রাখল।', ev: [], cue: { view: 'hand', stage: { glow: ['gift'], poses: { hero: 'toLeft', near: 'toRight' } } } },
+        { text: 'তোয়া সেটা সামিরের সামনে রাখল।', ev: [], cue: { view: 'touch', stage: { glow: ['gift'], poses: { hero: 'toLeft', near: 'toRight' } } } },
         { text: 'তোর জন্য।', ev: [], ...child, cue: { view: 'face', stage: { poses: { hero: 'tellLeft' } } } },
         { text: 'তুই বল। আমি শুনছি।', ev: [], ...boy, cue: { view: 'near' } },
         { text: 'কাল হয়তো আবার চুপ থাকবে। তাতেও ক্ষতি নেই।', ev: ['nhs-selective-mutism'], cue: { view: 'pair' } },
@@ -211,5 +211,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তোয়া ও সামিরের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বড়দের তোতলানো নিয়ে এক লাইন যোগ। চালিয়ে দেখা হয়নি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তোয়া ও সামিরের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'বড়দের তোতলানো নিয়ে এক লাইন যোগ। চালিয়ে দেখা হয়নি।' }, { version: '0.3.0', date: '2026-12-24', note: 'কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: জমে যাওয়ার দৃশ্যে তোয়াকে দেখাই যেত না, এখন সে বেঞ্চে শক্ত হয়ে বসে; সামিরের মাথা আর কাটা নেই; দাঁড়ানো সামিরের হাত দেখা যায়। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
 };

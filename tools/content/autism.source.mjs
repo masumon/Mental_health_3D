@@ -1,6 +1,7 @@
 // Authoring source: Ayan, eight, by the window of a local bus, when the world grows too loud. The pictures carry the story and the voice explains.
 // Script outline: research topic T38. People and lines are composed examples, and the app says so.
 import { all, back, brain, calm, CORTEX, DEEP, high, inner, into, outside, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const mother = { voice: 'companion', who: 'near' };
 const teacher = { voice: 'companion', who: 'by' };
@@ -11,7 +12,7 @@ const seat = ['far', 'farther', 'by'], stared = ['by'], stood = ['far', 'farther
 export default {
   schemaVersion: '1.1.0',
   id: 'autism',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'অটিজম: জগৎটা যখন বেশি জোরে',
   subtitle: 'আয়ানের চরকি',
   audience: 'অটিস্টিক মানুষ, তাঁদের মা, বাবা, শিক্ষক, আর বাসে পাশে বসা যে কেউ',
@@ -37,8 +38,9 @@ export default {
       segments: [
         { text: 'আপনার কানে বাসের শব্দ পেছনে পড়ে থাকে। আয়ানের কানে সব সামনে।', ev: ['nas-sensory'] },
         { text: 'আলো চোখে লাগে। জামার কলার ঘাড়ে খোঁচা দেয়।', ev: ['nas-sensory', 'leics-sensory'], cue: { view: 'body', stage: { glow: ['hot-neck'] } } },
-        { text: 'বুক ধড়ফড় করে, শ্বাস ছোট হয়ে আসে।', ev: ['openstax-ans', 'nhs-anxiety-fear-panic'], cue: { stage: { glow: ['hot-chest'] } } },
-        { text: 'কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান।', ev: ['nas-sensory'], cue: { view: 'face', stage: { glow: [] } } },
+        { text: 'বুক ধড়ফড় করে,', ev: ['openstax-ans', 'nhs-anxiety-fear-panic', ...sourcesOf('heart-race')], cue: moment('heart-race', { age: 'child', stage: { glow: [], stretch: 0 } }) },
+        { id: 'au-body-3b', text: 'শ্বাস ছোট হয়ে আসে।', ev: ['openstax-ans', 'nhs-anxiety-fear-panic', ...sourcesOf('breath-fast')], cue: moment('breath-fast', { age: 'child' }) },
+        { text: 'কারও উল্টো হয়। ব্যথা, গরম বা শব্দ কম টের পান।', ev: ['nas-sensory'], cue: leave('face', { stretch: 0.6 }, { age: 'child' }) },
       ],
       interaction: {
         type: 'recognise', prompt: 'আপনার বা আপনার শিশুর কি এমন হয়?',
@@ -58,8 +60,9 @@ export default {
         { text: 'চরকি এত জোরে ঘোরে যে রংগুলো আর আলাদা থাকে না।', ev: [], cue: { view: 'wheel' } },
         { text: 'থামাও। থামাও। থামাও।', ev: [], ...inner, cue: { view: 'face', physiology: high, stage: { stretch: 1, poses: { hero: 'cover' }, thoughts: ['খুব জোরে', 'খুব আলো'] } } },
         { text: 'আয়ান কানে হাত চাপা দেয়। তারপর কেঁদে ওঠে।', ev: ['nas-meltdown'], cue: { view: 'body', stage: { thoughts: [] } } },
-        { text: 'এটা জেদ নয়, চালাকিও নয়। ভেতরে আর জায়গা নেই।', ev: ['nas-meltdown', 'meltdown-2023'], cue: { view: 'noise' } },
-        { text: 'কেউ চিৎকার করেন, কেউ একদম চুপ হয়ে যান। দুটোই একই কষ্ট।', ev: ['leics-meltdown', 'nas-meltdown'], cue: { view: 'face' } },
+        { text: 'এটা জেদ নয়, চালাকিও নয়।', ev: ['nas-meltdown', 'meltdown-2023'], cue: { view: 'noise' } },
+        { id: 'au-full-4b', text: 'ভেতরে আর জায়গা নেই।', ev: ['nas-meltdown', 'meltdown-2023', ...sourcesOf('alarm-brain')], cue: moment('alarm-brain', { age: 'child', stage: { stretch: 0 } }) },
+        { text: 'কেউ চিৎকার করেন, কেউ একদম চুপ হয়ে যান। দুটোই একই কষ্ট।', ev: ['leics-meltdown', 'nas-meltdown'], cue: leave('face', { stretch: 1 }, { age: 'child' }) },
       ],
       note: 'চরকি একটা উপমা। সব অটিস্টিক মানুষের অভিজ্ঞতা এক নয়।',
     },
@@ -103,7 +106,7 @@ export default {
         { text: 'দাদি ভালোবেসেই বলেন। অনেক পরিবার প্রথমে এটাই ভাবে।', ev: ['sylhet-autism'], cue: { view: 'three' } },
         { text: 'দোয়া মনে শক্তি দেয়। তবে অটিজম কোনো নজর বা অভিশাপ নয়।', ev: ['nhs-autism', 'who-autism'], cue: { view: 'pair' } },
         { text: 'তাবিজ আর অপেক্ষায় বছর চলে গেলে শেখার সময়টাও চলে যায়।', ev: ['sylhet-autism', 'who-autism'], cue: { view: 'near' } },
-        { text: 'দোয়া চলুক। সঙ্গে ওকে বোঝে, এমন মানুষও খুঁজুন।', ev: ['who-autism'], cue: { view: 'three', stage: { poses: { hero: 'awake', near: 'toLeft', dadi: 'toRight' } } } },
+        { text: 'দোয়া চলুক। সঙ্গে ওকে বোঝে, এমন মানুষও খুঁজুন।', ev: ['who-autism'], cue: { view: 'three', stage: { poses: { hero: 'toLeft', near: 'toLeft', dadi: 'toRight' } } } },
       ],
     },
     {
@@ -133,7 +136,7 @@ export default {
       state: start('chorki', 'by', { away: stood, stretch: 0.15, poses: { hero: 'toLeft', near: 'notice' } }),
       segments: [
         { text: 'আয়ান আমার ক্লাসে পড়ে। ওকে সামনের কোণে বসাই, দরজা থেকে দূরে।', ev: ['nas-sensory'], ...teacher },
-        { text: 'দিনের কাজগুলো ছবিতে এঁকে দিই। কী হবে, আগে জানলে ওর ভয় কমে।', ev: ['nas-sensory', 'leics-differences'], ...teacher },
+        { text: 'দিনের কাজগুলো ছবিতে এঁকে দিই। কী হবে, আগে জানলে ওর ভয় কমে।', ev: ['nas-sensory', 'leics-differences'], ...teacher, cue: { view: 'pair', stage: { away: seat } } },
         { text: 'চাকা কীভাবে ঘোরে, ও আমাকে শেখায়।', ev: ['leics-differences'], ...teacher, cue: { view: 'wheel', stage: { away: seat, glow: ['wheel'] } } },
         { text: 'কেউ কথা বলেন না, কেউ বেশি বলেন। কারও সারা জীবন সাহায্য লাগে, কেউ একাই চলেন।', ev: ['who-autism', 'nhs-autism'], cue: { view: 'window', stage: { glow: [] } } },
         { text: 'মেয়েদের আর বড়দের অটিজম অনেক সময় চোখে পড়ে না। তাঁরা লুকিয়ে ক্লান্ত হয়ে যান।', ev: ['leics-differences', 'meltdown-2023'], cue: { view: 'face' } },
@@ -193,5 +196,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আয়ানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আয়ানের গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'কথা বদলায়নি। দুর্বল দৃশ্য পালিশ: ভেতর থেকে জোরে চলা হৃৎপিণ্ড, ছোট শ্বাস আর মস্তিষ্কের বিপদের ঘণ্টা, প্রতিবার আবার আয়ানের মুখে ফেরা; স্কুলের কথায় একই ছবি দুবার নেই। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
 };

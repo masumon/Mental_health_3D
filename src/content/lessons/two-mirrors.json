@@ -511,7 +511,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "hypothalamus",
@@ -612,7 +615,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -957,7 +963,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "heart-ventricles",
@@ -1060,7 +1069,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "prefrontal",
@@ -1165,7 +1177,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "lungs",
@@ -1268,7 +1283,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],

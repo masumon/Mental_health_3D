@@ -18,6 +18,19 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 ---
 
 ## 2026-12-24 · কাজ ৯: সবার জন্য সহজ, code-এর অংশ · শেষ
+## 2026-12-24: autism polished
+
+Ayan's pounding heart, short breath and alarm are seen from inside, each time coming back to him. Compared with two opened sources (`docs/scene-look/T38.md`). His hands still rest beside his ears, not on them: asked for in `docs/scene-wishes.md`.
+
+## 2026-12-24: adhd polished
+
+Lamia's restless feet show, her thoughts no longer cover her face, and two new inside views (the drifting mind, the heart after a scolding) come back to her. Compared with three opened sources (`docs/scene-look/T39.md`).
+
+## 2026-12-24: quiet-child polished
+
+Toya was hidden in class (she was in a lying pose); she now sits frozen on the bench. Her paper birds no longer cross the inside view, Samir's hands show, and no picture stands twice in a row. Compared with four opened sources (`docs/scene-look/T51.md`).
+
+## 2026-12-24 · কাজ ৬: ভাগের জায়গা, ডাক্তারের ঘর আর চায়ের দোকান · চলছে
 
 - করা হলো: পাঁচজন হয়ে হেঁটে দেখা। দাদি: প্রথম পাতা, গল্পের শুরু ও শেষ, সব তালিকা চুপ ছিল, এখন "শুনুন" আছে। চোখে না দেখা: ৭টা "খুঁজুন" প্রশ্ন শুধু ছবিতে ছুঁয়ে হতো, এখন বোতামেও; পাতা বদলালে focus হারাত, এখন সঙ্গে যায়। কাঁপা হাত: ০.৪ সেকেন্ডে দ্বিতীয় ছোঁয়া গোনা হয় না। কানে না শোনা ও দশ বছরের শিশু: আটকানোর কিছু মেলেনি। কঠিন গল্পের শেষে আগে "একটু শান্ত হই"। Android-এর বার, recent apps-এর ছবি, ছাপার পাতা, credit
 - আগে ও পরে ছবি: রাখা হয়নি; still বদলায় না

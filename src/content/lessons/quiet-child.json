@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "quiet-child",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "কথা থেমে যায়, কথা আটকায়",
  "subtitle": "তোয়া, সামির ও কাগজের পাখি",
  "audience": "যে শিশু ঘরে কথা বলে কিন্তু স্কুলে পারে না, যে শিশু তোতলায়, আর তাদের মা-বাবা, নানি, শিক্ষক ও বন্ধু",
@@ -408,7 +408,7 @@
      ],
      "stretch": 1,
      "poses": {
-      "hero": "frozen",
+      "hero": "tense",
       "near": "toRight"
      }
     }
@@ -512,7 +512,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "airways",
@@ -533,7 +536,13 @@
       "narrow": 0,
       "stage": {
        "inside": 1,
-       "thoughts": []
+       "thoughts": [],
+       "away": [
+        "up",
+        "mate",
+        "teacher",
+        "ma"
+       ]
       }
      },
      "audio": null
@@ -616,7 +625,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "amygdala",
@@ -640,7 +652,14 @@
       "narrow": 0,
       "stage": {
        "inside": 1,
-       "thoughts": []
+       "thoughts": [],
+       "away": [
+        "up",
+        "mate",
+        "teacher",
+        "came",
+        "ma"
+       ]
       }
      },
      "audio": null
@@ -811,7 +830,7 @@
       "nhs-stammering"
      ],
      "cue": {
-      "view": "row",
+      "view": "stand",
       "stage": {
        "glow": [
         "again"
@@ -829,6 +848,7 @@
       "nhs-stammering"
      ],
      "cue": {
+      "view": "row",
       "stage": {
        "glow": [
         "long"
@@ -846,10 +866,14 @@
       "nhs-stammering"
      ],
      "cue": {
+      "view": "stand",
       "stage": {
        "glow": [
         "block"
-       ]
+       ],
+       "poses": {
+        "near": "ashamed"
+       }
       }
      },
      "audio": null
@@ -1083,7 +1107,7 @@
       "nhs-stammering"
      ],
      "cue": {
-      "view": "face",
+      "view": "wide",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -1149,7 +1173,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1500,7 +1527,7 @@
      ],
      "poses": {
       "hero": "sit",
-      "up": "standing",
+      "up": "rooted",
       "mate": "toRight",
       "teacher": "standing"
      }
@@ -1531,7 +1558,10 @@
       "stage": {
        "glow": [
         "block"
-       ]
+       ],
+       "poses": {
+        "up": "rooted"
+       }
       }
      },
      "audio": null
@@ -1579,6 +1609,11 @@
        "breathRate": 13,
        "breathDepth": 0.45,
        "tension": 0
+      },
+      "stage": {
+       "poses": {
+        "up": "stand"
+       }
       }
      },
      "audio": null
@@ -2114,7 +2149,7 @@
      "end": 8.6,
      "evidence": [],
      "cue": {
-      "view": "hand",
+      "view": "touch",
       "stage": {
        "glow": [
         "gift"
@@ -2291,6 +2326,11 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "বড়দের তোতলানো নিয়ে এক লাইন যোগ। চালিয়ে দেখা হয়নি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: জমে যাওয়ার দৃশ্যে তোয়াকে দেখাই যেত না, এখন সে বেঞ্চে শক্ত হয়ে বসে; সামিরের মাথা আর কাটা নেই; দাঁড়ানো সামিরের হাত দেখা যায়। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
  "duration": 264.3
