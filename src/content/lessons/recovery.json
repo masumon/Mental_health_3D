@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "recovery",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "সেরে ওঠা আসলে কেমন",
  "subtitle": "ওঠা, নামা, আবার ওঠা",
  "audience": "যিনি সেরে উঠছেন, আর তাঁর পরিবার",
@@ -25,7 +25,7 @@
    "lens": "inside",
    "setting": "rural",
    "state": {
-    "view": "steps",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -110,7 +110,7 @@
       "rethink-recovery"
      ],
      "cue": {
-      "view": "steps",
+      "view": "wide",
       "stage": {
        "thoughts": [],
        "stretch": 0.4
@@ -142,7 +142,7 @@
       "rethink-recovery"
      ],
      "cue": {
-      "view": "wide",
+      "view": "lamp",
       "physiology": {
        "heartRate": 72,
        "breathRate": 13,
@@ -334,37 +334,133 @@
     "labels": [],
     "paths": [],
     "physiology": {
-     "heartRate": 98,
-     "breathRate": 19,
-     "breathDepth": 0.55,
-     "tension": 0.3
+     "heartRate": 80,
+     "breathRate": 15,
+     "breathDepth": 0.4,
+     "tension": 0.25
     },
     "cut": 0,
     "stage": {
      "place": "pukur",
      "stretch": 0.7,
-     "mood": 0.2,
+     "mood": 0.35,
      "away": [
       "by"
      ],
      "poses": {
-      "hero": "tired"
+      "hero": "low",
+      "near": "toRight"
      }
     }
    },
    "segments": [
     {
      "id": "rc-again-1",
-     "text": "আবার শুরু হলো। আমারই দোষ।",
+     "text": "আবার শুরু হলো।",
      "start": 0,
-     "end": 3.4,
+     "end": 3,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "pair"
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "rc-again-1b",
+     "text": "আমারই দোষ।",
+     "start": 3,
+     "end": 6,
+     "evidence": [
+      "ninds-brain"
+     ],
+     "cue": {
+      "view": "head",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "solid",
+       "irises": "solid",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [
+       "prefrontal",
+       "temporal"
+      ],
+      "labels": [],
+      "paths": [],
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "cut": 0,
+      "ease": 4,
+      "narrow": 0,
       "stage": {
-       "thoughts": [
-        "আমারই দোষ"
-       ]
+       "inside": 1,
+       "thoughts": []
       }
      },
      "voice": "inner",
@@ -373,15 +469,94 @@
     {
      "id": "rc-again-2",
      "text": "দোষ নয়। প্রথমবারের পরে প্রায় অর্ধেক মানুষের বিষণ্নতা আবার আসে।",
-     "start": 3.4,
-     "end": 10.3,
+     "start": 6,
+     "end": 12.9,
      "evidence": [
       "nice-ng222-context"
      ],
      "cue": {
-      "view": "pair",
+      "view": "face",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 66,
+       "breathRate": 12,
+       "breathDepth": 0.35,
+       "tension": 0.17
+      },
       "stage": {
-       "thoughts": []
+       "inside": 0,
+       "mood": 0.2
       }
      },
      "audio": null
@@ -389,13 +564,18 @@
     {
      "id": "rc-again-3",
      "text": "গতবার কীসে ভালো লেগেছিল? সেটা এখনো জানা আছে।",
-     "start": 10.3,
-     "end": 15.4,
+     "start": 12.9,
+     "end": 18,
      "evidence": [
       "rethink-recovery"
      ],
      "cue": {
-      "view": "near"
+      "view": "near",
+      "stage": {
+       "poses": {
+        "near": "offerRight"
+       }
+      }
      },
      "voice": "companion",
      "who": "near",
@@ -404,8 +584,8 @@
     {
      "id": "rc-again-4",
      "text": "আগে জানালে আগে সাহায্য মেলে। ডাক্তারকে বলুন।",
-     "start": 15.4,
-     "end": 20.5,
+     "start": 18,
+     "end": 23.1,
      "evidence": [
       "nhsborders-relapse"
      ],
@@ -422,14 +602,14 @@
        "mood": 0,
        "stretch": 0.5,
        "poses": {
-        "hero": "sit"
+        "hero": "toLeft"
        }
       }
      },
      "audio": null
     }
    ],
-   "duration": 20.5
+   "duration": 23.1
   },
   {
    "id": "rc-signs",
@@ -438,7 +618,7 @@
    "lens": "inside",
    "setting": "rural",
    "state": {
-    "view": "steps",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -638,7 +818,8 @@
      "start": 0,
      "end": 4.8,
      "evidence": [
-      "nhsborders-relapse"
+      "nhsborders-relapse",
+      "mind-crisis-plan"
      ],
      "cue": {
       "view": "doctor"
@@ -657,7 +838,16 @@
       "rethink-recovery"
      ],
      "cue": {
-      "view": "pair"
+      "view": "talk",
+      "stage": {
+       "glow": [
+        "paper"
+       ],
+       "poses": {
+        "hero": "explain",
+        "near": "toRight"
+       }
+      }
      },
      "audio": null
     },
@@ -670,7 +860,13 @@
       "nhs-antidepressant-stop"
      ],
      "cue": {
-      "view": "talk"
+      "view": "face",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "sit"
+       }
+      }
      },
      "audio": null
     },
@@ -688,7 +884,13 @@
        "breathDepth": 0.45,
        "tension": 0
       },
-      "ease": 8
+      "ease": 8,
+      "stage": {
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
+      }
      },
      "voice": "companion",
      "who": "near",
@@ -768,8 +970,17 @@
      "start": 0,
      "end": 4.7,
      "evidence": [
-      "nimh-children"
+      "nimh-children",
+      "unicef-play"
      ],
+     "cue": {
+      "view": "table",
+      "stage": {
+       "glow": [
+        "chobi"
+       ]
+      }
+     },
      "audio": null
     },
     {
@@ -781,7 +992,10 @@
       "nimh-children"
      ],
      "cue": {
-      "view": "pair"
+      "view": "pair",
+      "stage": {
+       "glow": []
+      }
      },
      "audio": null
     },
@@ -810,7 +1024,12 @@
       "evelina-school"
      ],
      "cue": {
-      "view": "face"
+      "view": "wide",
+      "stage": {
+       "poses": {
+        "hero": "sit"
+       }
+      }
      },
      "voice": "other",
      "who": "hero",
@@ -823,14 +1042,19 @@
      "end": 22.1,
      "evidence": [],
      "cue": {
-      "view": "wide",
+      "view": "talk",
       "physiology": {
        "heartRate": 72,
        "breathRate": 13,
        "breathDepth": 0.45,
        "tension": 0
       },
-      "ease": 8
+      "ease": 8,
+      "stage": {
+       "poses": {
+        "hero": "play"
+       }
+      }
      },
      "audio": null
     }
@@ -907,16 +1131,117 @@
    "segments": [
     {
      "id": "rc-work-1",
-     "text": "কাল অফিস। কী বলব সবাইকে?",
+     "text": "কাল অফিস।",
      "start": 0,
-     "end": 3.3,
+     "end": 3,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "pair"
+     },
+     "voice": "inner",
+     "audio": null
+    },
+    {
+     "id": "rc-work-1b",
+     "text": "কী বলব সবাইকে?",
+     "start": 3,
+     "end": 6,
+     "evidence": [
+      "openstax-ans",
+      "mccorry-2007"
+     ],
+     "cue": {
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
       "stage": {
-       "thoughts": [
-        "কী বলব?"
-       ]
+       "inside": 1,
+       "thoughts": [],
+       "poses": {
+        "hero": "sit"
+       }
       }
      },
      "voice": "inner",
@@ -925,15 +1250,97 @@
     {
      "id": "rc-work-2",
      "text": "প্রথম দিন আমি সঙ্গে যাব।",
-     "start": 3.3,
-     "end": 6.6,
+     "start": 6,
+     "end": 9.3,
      "evidence": [
       "mind-return-work"
      ],
      "cue": {
       "view": "from",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 94,
+       "breathRate": 18,
+       "breathDepth": 0.5,
+       "tension": 0.39
+      },
       "stage": {
-       "thoughts": []
+       "inside": 0,
+       "poses": {
+        "hero": "toLeft",
+        "near": "toRight"
+       }
       }
      },
      "voice": "companion",
@@ -943,8 +1350,8 @@
     {
      "id": "rc-work-3",
      "text": "প্রথম কয়েক সপ্তাহ একটু কম কাজ, একটু একটু করে বেশি।",
-     "start": 6.6,
-     "end": 12.3,
+     "start": 9.3,
+     "end": 15,
      "evidence": [
       "mind-return-work"
      ],
@@ -1016,7 +1423,7 @@
      }
     ]
    },
-   "duration": 12.3
+   "duration": 15
   },
   {
    "id": "rc-marriage",
@@ -1096,9 +1503,9 @@
     },
     {
      "id": "rc-marriage-2",
-     "text": "মনের অসুখ থাকা বেশির ভাগ মানুষেরই বিয়ে হয়। পাশের দেশের গবেষণা এটাই বলে।",
+     "text": "অসুখ খুব গুরুতর না হলে, মনের অসুখ থাকা বেশির ভাগ মানুষেরই বিয়ে হয়। পাশের দেশের একটা লেখা এটাই বলে।",
      "start": 3,
-     "end": 10.7,
+     "end": 13.2,
      "evidence": [
       "sharma-2015"
      ],
@@ -1110,8 +1517,8 @@
     {
      "id": "rc-marriage-3",
      "text": "তবে বিয়ে ওষুধ নয়। আগে নিজে একটু থিতু হই।",
-     "start": 10.7,
-     "end": 15.6,
+     "start": 13.2,
+     "end": 18.1,
      "evidence": [
       "sharma-2013"
      ],
@@ -1125,8 +1532,8 @@
     {
      "id": "rc-marriage-4",
      "text": "লুকিয়ে রাখলে পরে কষ্ট বাড়ে। কখন, কতটা বলবেন, ডাক্তারের সঙ্গে ভেবে ঠিক করুন।",
-     "start": 15.6,
-     "end": 23.7,
+     "start": 18.1,
+     "end": 26.2,
      "evidence": [
       "sharma-2015"
      ],
@@ -1136,7 +1543,7 @@
      "audio": null
     }
    ],
-   "duration": 23.7
+   "duration": 26.2
   },
   {
    "id": "rc-rights",
@@ -1238,9 +1645,9 @@
     },
     {
      "id": "rc-rights-4",
-     "text": "নিজের ইচ্ছায় ভর্তি হলে ছুটিও চাওয়া যায়।",
+     "text": "নিজের ইচ্ছায় ভর্তি হলে সাধারণত ছুটিও চাওয়া যায়।",
      "start": 16.1,
-     "end": 21,
+     "end": 21.7,
      "evidence": [
       "bd-mha-2018"
      ],
@@ -1252,8 +1659,8 @@
     {
      "id": "rc-rights-5",
      "text": "আইনের সাহায্য, শিশু আর নারীর সাহায্যের নম্বর \"সাহায্য\" পাতায় আছে।",
-     "start": 21,
-     "end": 28.1,
+     "start": 21.7,
+     "end": 28.8,
      "evidence": [
       "bd-16699",
       "bd-1098",
@@ -1266,7 +1673,7 @@
     }
    ],
    "note": "আইনের কথা ছোট করে বলা। নিজের ঘটনায় আইনের মানুষের পরামর্শ নিন।",
-   "duration": 28.1
+   "duration": 28.8
   },
   {
    "id": "rc-close",
@@ -1275,7 +1682,7 @@
    "lens": "inside",
    "setting": "rural",
    "state": {
-    "view": "steps",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -1480,7 +1887,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-24",
+   "note": "ছবি পালিশ: আবার খারাপ হওয়া আর কাজে ফেরার চাপ বাইরে ও ভেতরে, শিশুর দৃশ্যের ফ্রেম। দুটো লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 177.8
+ "duration": 186.3
 }

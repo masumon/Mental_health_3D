@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "long-illness",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "শরীরের খবর সবাই নেয়",
  "subtitle": "দর্জি হাশেমের দোকানের শাটার",
  "audience": "যিনি বহুদিনের অসুখ বা প্রতিবন্ধিতা নিয়ে বাঁচেন, আর তাঁর ঘরের মানুষ, বন্ধু, প্রতিবেশী ও খদ্দের",
@@ -103,9 +103,9 @@
     },
     {
      "id": "lg-onset-2",
-     "text": "দুই বছর আগে পায়ে ছোট একটা ঘা হয়েছিল। ডায়াবেটিসে পায়ের বোধ কম ছিল, টের পাননি।",
+     "text": "দুই বছর আগে পায়ে ছোট একটা ঘা হয়েছিল।",
      "start": 4.8,
-     "end": 13.2,
+     "end": 9.4,
      "evidence": [
       "niddk-foot"
      ],
@@ -127,20 +127,48 @@
      "audio": null
     },
     {
-     "id": "lg-onset-3",
-     "text": "সেই ঘা আর সারেনি। হাঁটুর নিচ থেকে ডান পা কেটে ফেলতে হয়।",
-     "start": 13.2,
-     "end": 19.4,
+     "id": "lg-onset-2b",
+     "text": "ডায়াবেটিসে পায়ের বোধ কম ছিল, টের পাননি।",
+     "start": 9.4,
+     "end": 14.2,
      "evidence": [
       "niddk-foot"
      ],
+     "cue": {
+      "view": "face",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "absent"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "lg-onset-3",
+     "text": "সেই ঘা আর সারেনি। হাঁটুর নিচ থেকে ডান পা কেটে ফেলতে হয়।",
+     "start": 14.2,
+     "end": 20.4,
+     "evidence": [
+      "niddk-foot"
+     ],
+     "cue": {
+      "view": "legs",
+      "ease": 5,
+      "stage": {
+       "poses": {
+        "hero": "sit"
+       }
+      }
+     },
      "audio": null
     },
     {
      "id": "lg-onset-4",
      "text": "হাশেম ভাই, পা কেমন? সুগার কত আজ?",
-     "start": 19.4,
-     "end": 23.4,
+     "start": 20.4,
+     "end": 24.4,
      "evidence": [],
      "cue": {
       "view": "pair",
@@ -163,8 +191,8 @@
     {
      "id": "lg-onset-5",
      "text": "ভালো। সব ভালো।",
-     "start": 23.4,
-     "end": 26.4,
+     "start": 24.4,
+     "end": 27.4,
      "evidence": [],
      "voice": "other",
      "who": "hero",
@@ -173,8 +201,8 @@
     {
      "id": "lg-onset-6",
      "text": "পায়ের খবর নেয়। সুগারের খবর নেয়। আর আমার?",
-     "start": 26.4,
-     "end": 31.4,
+     "start": 27.4,
+     "end": 32.4,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -190,7 +218,7 @@
         "আর আমার খবর?"
        ],
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        }
       }
      },
@@ -201,8 +229,8 @@
     {
      "id": "lg-onset-7",
      "text": "মন যত গুটিয়ে যায়, শাটার তত নামে।",
-     "start": 31.4,
-     "end": 35.6,
+     "start": 32.4,
+     "end": 36.6,
      "evidence": [],
      "cue": {
       "view": "wide",
@@ -221,7 +249,7 @@
      "audio": null
     }
    ],
-   "duration": 35.6
+   "duration": 36.6
   },
   {
    "id": "lg-foot",
@@ -1100,7 +1128,7 @@
        ],
        "stretch": 0.85,
        "poses": {
-        "hero": "absent"
+        "hero": "low"
        }
       }
      },
@@ -1240,8 +1268,100 @@
      "end": 24.9,
      "evidence": [
       "nice-cg91-public",
-      "rcpsych-physical"
+      "rcpsych-physical",
+      "nhs-depression-symptoms",
+      "moncrieff-2022"
      ],
+     "cue": {
+      "view": "reward",
+      "parts": {
+       "prefrontal": "ghost",
+       "motor-sensory": "ghost",
+       "parietal": "ghost",
+       "temporal": "ghost",
+       "occipital": "ghost",
+       "white-matter": "hidden",
+       "cingulate": "solid",
+       "insula": "solid",
+       "corpus-callosum": "solid",
+       "thalamus": "solid",
+       "hippocampus": "solid",
+       "amygdala": "solid",
+       "hypothalamus": "solid",
+       "pituitary": "solid",
+       "brainstem": "solid",
+       "cerebellum": "ghost",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "solid",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [
+       "striatum"
+      ],
+      "labels": [
+       "striatum"
+      ],
+      "paths": [],
+      "physiology": {
+       "heartRate": 66,
+       "breathRate": 12,
+       "breathDepth": 0.35,
+       "tension": 0.17
+      },
+      "cut": 0,
+      "ease": 10,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
      "audio": null
     },
     {
@@ -1668,9 +1788,9 @@
    "segments": [
     {
      "id": "lg-dialysis-1",
-     "text": "পারভীনের কিডনির কাজ করে যন্ত্র। সপ্তাহে তিন দিন, প্রতিবার প্রায় চার ঘণ্টা।",
+     "text": "পারভীনের কিডনির কাজ করে যন্ত্র।",
      "start": 0,
-     "end": 7.9,
+     "end": 3.9,
      "evidence": [
       "nhs-dialysis"
      ],
@@ -1680,10 +1800,24 @@
      "audio": null
     },
     {
+     "id": "lg-dialysis-1b",
+     "text": "সপ্তাহে তিন দিন, প্রতিবার প্রায় চার ঘণ্টা।",
+     "start": 3.9,
+     "end": 8.9,
+     "evidence": [
+      "nhs-dialysis"
+     ],
+     "cue": {
+      "view": "clock",
+      "ease": 4
+     },
+     "audio": null
+    },
+    {
      "id": "lg-dialysis-2",
      "text": "যন্ত্রের সব নম্বর সবাই দেখে।",
-     "start": 7.9,
-     "end": 11.5,
+     "start": 8.9,
+     "end": 12.5,
      "evidence": [],
      "cue": {
       "view": "screen",
@@ -1704,8 +1838,8 @@
     {
      "id": "lg-dialysis-3",
      "text": "আমার মনের নম্বরটা কোথায়?",
-     "start": 11.5,
-     "end": 14.9,
+     "start": 12.5,
+     "end": 15.9,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -1718,7 +1852,7 @@
         "আমারটা কোথায়?"
        ],
        "poses": {
-        "patient": "absent"
+        "patient": "low"
        }
       }
      },
@@ -1728,21 +1862,201 @@
     },
     {
      "id": "lg-dialysis-4",
-     "text": "ক্লান্তি আসে, মাথা ঘোরে, পায়ে টান ধরে। পানিও মেপে খেতে হয়।",
-     "start": 14.9,
-     "end": 21.5,
+     "text": "ক্লান্তি আসে, মাথা ঘোরে, পায়ে টান ধরে।",
+     "start": 15.9,
+     "end": 20.5,
+     "evidence": [
+      "nhs-dialysis",
+      "kcuk-haemodialysis",
+      "nhs-depression-symptoms",
+      "nhs-tiredness"
+     ],
+     "cue": {
+      "view": "person",
+      "parts": {
+       "prefrontal": "solid",
+       "motor-sensory": "solid",
+       "parietal": "solid",
+       "temporal": "solid",
+       "occipital": "solid",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "solid",
+       "cerebellum": "solid",
+       "skin": "ghost",
+       "skull": "hidden",
+       "spine": "ghost",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "solid",
+       "kidneys": "hidden",
+       "stomach": "ghost",
+       "lungs": "ghost",
+       "bowel": "ghost",
+       "striatum": "hidden",
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "ghost",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "ghost",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "physiology": {
+       "heartRate": 66,
+       "breathRate": 12,
+       "breathDepth": 0.35,
+       "tension": 0.17
+      },
+      "cut": 0,
+      "ease": 10,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": []
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "lg-dialysis-4b",
+     "text": "পানিও মেপে খেতে হয়।",
+     "start": 20.5,
+     "end": 23.5,
      "evidence": [
       "nhs-dialysis",
       "kcuk-haemodialysis"
      ],
      "cue": {
-      "view": "clock",
+      "view": "body",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 66,
+       "breathRate": 12,
+       "breathDepth": 0.35,
+       "tension": 0.17
+      },
       "stage": {
+       "inside": 0,
        "away": [
         "nurse"
        ],
-       "stretch": 0.7,
-       "thoughts": []
+       "stretch": 0.75,
+       "poses": {
+        "patient": "tired"
+       }
       }
      },
      "audio": null
@@ -1750,20 +2064,21 @@
     {
      "id": "lg-dialysis-5",
      "text": "রাগ, দুঃখ, আশা হারানো। এমন হতে পারে।",
-     "start": 21.5,
-     "end": 25.9,
+     "start": 23.5,
+     "end": 27.9,
      "evidence": [
       "kcuk-haemodialysis"
      ],
      "cue": {
-      "view": "body",
+      "view": "face",
+      "ease": 5,
       "stage": {
        "away": [
         "nurse"
        ],
-       "stretch": 0.8,
+       "stretch": 0.85,
        "poses": {
-        "patient": "sit"
+        "patient": "low"
        }
       }
      },
@@ -1772,8 +2087,8 @@
     {
      "id": "lg-dialysis-6",
      "text": "আপা, যন্ত্র ঠিক আছে। আপনার মনটা কেমন?",
-     "start": 25.9,
-     "end": 30.4,
+     "start": 27.9,
+     "end": 32.4,
      "evidence": [],
      "cue": {
       "view": "pair",
@@ -1793,11 +2108,17 @@
     {
      "id": "lg-dialysis-7",
      "text": "আজ ভালো না। কাউকে বলিনি।",
-     "start": 30.4,
-     "end": 33.7,
+     "start": 32.4,
+     "end": 35.7,
      "evidence": [],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "patient": "low",
+        "nurse": "standing"
+       }
+      }
      },
      "voice": "other",
      "who": "patient",
@@ -1806,8 +2127,8 @@
     {
      "id": "lg-dialysis-8",
      "text": "কিডনির ডাক্তার বা নার্সকেও মনের কথা বলা যায়।",
-     "start": 33.7,
-     "end": 38.9,
+     "start": 35.7,
+     "end": 40.9,
      "evidence": [
       "kcuk-haemodialysis",
       "rcpsych-physical"
@@ -1818,7 +2139,7 @@
      "audio": null
     }
    ],
-   "duration": 38.9
+   "duration": 40.9
   },
   {
    "id": "lg-ask",
@@ -1938,7 +2259,7 @@
         "tea"
        ],
        "poses": {
-        "hero": "toLeft",
+        "hero": "low",
         "by": "toRight"
        }
       }
@@ -2109,7 +2430,12 @@
      "end": 9.2,
      "evidence": [],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "low"
+       }
+      }
      },
      "voice": "other",
      "who": "hero",
@@ -2235,7 +2561,8 @@
       "reply": "এটা ডাক্তারকে জানানোর সময়। অসুখ আছে বলে মন খারাপ থাকবেই, তা নয়।",
       "evidence": [
        "nhs-low-mood",
-       "nice-cg91-public"
+       "nice-cg91-public",
+       "who-depression"
       ]
      },
      {
@@ -2390,9 +2717,9 @@
     },
     {
      "id": "lg-steps-4",
-     "text": "প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্রে থেরাপি, কাউন্সেলিং, ক্রাচ দেওয়ার কথা।",
+     "text": "প্রতিবন্ধী সেবা ও সাহায্য কেন্দ্রে থেরাপি, কাউন্সেলিং দেওয়ার কথা। ক্রাচের খোঁজও সেখানে নিন।",
      "start": 13.4,
-     "end": 21.1,
+     "end": 22.9,
      "evidence": [
       "crpd-bgd-2020"
      ],
@@ -2404,8 +2731,8 @@
     {
      "id": "lg-steps-5",
      "text": "পরিচয়পত্রের জন্য উপজেলা বা শহর সমাজসেবা অফিসে খোঁজ নিন।",
-     "start": 21.1,
-     "end": 27.3,
+     "start": 22.9,
+     "end": 29.1,
      "evidence": [
       "bd-disability-act"
      ],
@@ -2487,7 +2814,7 @@
     ]
    },
    "note": "সেবা কেন্দ্রের কথা সরকারের ২০২০ সালের হিসাব থেকে। যাওয়ার আগে জেনে নিন, এখন কী পাওয়া যায়।",
-   "duration": 27.3
+   "duration": 29.1
   },
   {
    "id": "lg-close",
@@ -2687,7 +3014,7 @@
   {
    "term": "ডায়াবেটিস বার্নআউট",
    "en": "Diabetes burnout",
-   "meaning": "রোজকার নিয়ম মানতে মানতে হাঁপিয়ে ওঠা, তখন নিজের যত্ন ছুটে যেতে পারে। বিষণ্নতা আর এটা এক জিনিস নয়।",
+   "meaning": "রোজকার নিয়ম মানতে মানতে হাঁপিয়ে ওঠা, তখন নিজের যত্ন ছুটে যেতে পারে। বিষণ্নতার সঙ্গে এক নয়, তবে অনেক দিন চললে বিষণ্নতাও আসতে পারে। ডাক্তারকে জানান।",
    "evidence": [
     "duk-burnout"
    ]
@@ -2795,7 +3122,12 @@
    "version": "0.1.0",
    "date": "2026-12-23",
    "note": "প্রথম খসড়া: বহুদিনের অসুখ ও প্রতিবন্ধিতা, যে মনের খবর কেউ নেয় না।"
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-24",
+   "note": "ছবি পালিশ: ডায়ালাইসিসের ক্লান্তি আর মনের নিচে নামা শরীরের ভেতরে, দুঃখ মুখে, লম্বা লাইন ভাগ। তথ্যে নতুন কিছু নেই।"
   }
  ],
- "duration": 358.8
+ "duration": 363.6
 }

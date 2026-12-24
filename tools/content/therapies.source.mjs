@@ -1,6 +1,7 @@
 // Authoring source: the main ways of treatment, one short moment each. The threads and the steps of the ghat are pictures, and the app says so.
 // People and lines are composed examples. No medicine is named, and nothing here says who should start or stop one.
 import { back, brain, all, calm, CORTEX, inner, into, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const low = { heartRate: 80, breathRate: 15, breathDepth: 0.4, tension: 0.25 };
 const aunt = { voice: 'companion', who: 'near' };
@@ -10,7 +11,7 @@ const doctor = { voice: 'other', who: 'doctor' };
 export default {
   schemaVersion: '1.1.0',
   id: 'therapies',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'কোন চিকিৎসায় কী হয়',
   subtitle: 'কথা, চর্চা আর ওষুধ',
   audience: 'যিনি চিকিৎসা নিতে যাচ্ছেন, আর তাঁর পরিবার',
@@ -23,7 +24,7 @@ export default {
       id: 'th-onset', title: 'জট', beat: 'onset', lens: 'inside', setting: 'urban',
       state: start('kotha', 'table', { stretch: 1, away: ['near'], poses: { hero: 'tired' } }, { physiology: low }),
       segments: [
-        { text: 'ভাবনা, মন, শরীর, কাজ। একটা টানলে আরেকটা শক্ত হয়।', ev: ['nhs-talking-types'] },
+        { text: 'ভাবনা, মন, শরীর, কাজ। একটা টানলে আরেকটা শক্ত হয়।', ev: ['nhs-talking-types', 'slam-cbt'] },
         { text: 'শুধু কথা বলে এই জট খুলবে?', ev: [], ...inner, cue: { view: 'face', physiology: rising, ease: 6, stage: { thoughts: ['কথায় কী হবে?'] } } },
         { text: 'কথা একটা অংশ। বাকিটা চর্চা।', ev: ['nhs-talking-types'], ...apa, cue: { view: 'apa', physiology: calm, ease: 8, stage: { thoughts: [], poses: { apa: 'explain' } } } },
         { text: 'অনেক রকম পথ আছে। একেকজনের একেকটা লাগে।', ev: ['nimh-psychotherapies'], cue: { view: 'wide' } },
@@ -35,10 +36,10 @@ export default {
       state: start('kotha', 'talk', { stretch: 1, away: ['near'], poses: { apa: 'explain' } }, { physiology: low }),
       segments: [
         { text: 'বন্ধু ফোন ধরেনি। তখন কী ভাবলেন?', ev: [], ...apa, cue: { view: 'apa' } },
-        { text: 'আমাকে আর চায় না।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['আমাকে আর চায় না'] } } },
-        { text: 'আর কোন কারণ হতে পারে?', ev: ['nhs-talking-types'], ...apa, cue: { view: 'talk' } },
-        { text: 'হয়তো ক্লাসে ছিল।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['হয়তো ক্লাসে ছিল'] } } },
-        { text: 'ভাবনাটা বদলালে মন, শরীর আর কাজও একটু বদলায়।', ev: ['nhs-talking-types'], cue: { view: 'table', stage: { thoughts: [] } } },
+        { text: 'আমাকে আর চায় না।', ev: sourcesOf('a-thought'), ...inner, cue: moment('a-thought', { physiology: rising }) },
+        { text: 'আর কোন কারণ হতে পারে?', ev: ['nhs-talking-types'], ...apa, cue: leave('talk', { poses: { hero: 'ground', apa: 'explain' } }, { body: 'alert' }) },
+        { text: 'হয়তো ক্লাসে ছিল।', ev: sourcesOf('second-look'), ...inner, cue: moment('second-look') },
+        { text: 'ভাবনাটা বদলালে মন, শরীর আর কাজও একটু বদলায়।', ev: ['nhs-talking-types', 'slam-cbt'], cue: leave('face', { stretch: 0.5, poses: { hero: 'sit', apa: 'hear' } }) },
       ],
       interaction: {
         type: 'touch', prompt: 'একটা একটা সুতা ছুঁয়ে দেখুন', done: 'একটা ঢিলা হলে বাকিগুলোও ঢিলা হয়।',
@@ -53,12 +54,12 @@ export default {
     },
     {
       id: 'th-ladder', title: 'ভয়ের সিঁড়ি', beat: 'steps', lens: 'inside', setting: 'rural',
-      state: start('pukur', 'steps', { stretch: 1 }, { physiology: rising }),
+      state: start('pukur', 'pair', { stretch: 1, mood: 0.2, poses: { hero: 'brace', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'যাকে ভয়, তাকে এড়ালে ভয় আরও বাড়ে।', ev: ['nhs-facing-fears'] },
         { text: 'তাই একবারে নয়। সবচেয়ে সহজ ধাপটা আগে।', ev: ['nhs-facing-fears'], cue: { view: 'feet' } },
-        { text: 'সেখানে থাকুন, ভয় অর্ধেক হওয়া পর্যন্ত।', ev: ['nhs-facing-fears'], cue: { view: 'lamp', physiology: low, ease: 10 } },
-        { text: 'তারপর পরের ধাপ।', ev: ['nhs-facing-fears'], cue: { view: 'steps' } },
+        { text: 'সেখানে থাকুন, ভয় অর্ধেক হওয়া পর্যন্ত।', ev: ['nhs-facing-fears', ...sourcesOf('vagus-heart')], cue: moment('vagus-heart', { ease: 10 }) },
+        { text: 'তারপর পরের ধাপ।', ev: ['nhs-facing-fears'], cue: leave('trio', { mood: 0, stretch: 0.8, poses: { hero: 'sit', near: 'toRight' } }) },
         { text: 'সত্যিকারের বিপদের বেলায় এটা নয়। বড় আঘাতের বেলায় একা নয়।', ev: ['nhs-facing-fears', 'nhs-ptsd-treatment'], cue: { view: 'wide' } },
       ],
       interaction: {
@@ -87,13 +88,14 @@ export default {
     },
     {
       id: 'th-small', title: 'ছোট কাজে ফেরা', beat: 'steps', lens: 'inside', setting: 'rural',
-      state: start('uthan', 'pair', { mood: 0.3, away: ['by'], poses: { hero: 'press', near: 'toRight' } }, { physiology: low }),
+      state: start('uthan', 'pair', { mood: 0.3, away: ['by'], poses: { hero: 'low', near: 'toRight' } }, { physiology: low }),
       segments: [
         { text: 'মন নামলে মানুষ গুটিয়ে যায়। গুটালে মন আরও নামে।', ev: ['southwark-ba'] },
-        { text: 'মন ভালো হলে কাজ করব।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['মন ভালো হলে করব'] } } },
-        { text: 'উল্টোটা করে দেখা হয়। আগে ছোট কাজ, মন আসে পরে।', ev: ['southwark-ba'], cue: { view: 'stove', stage: { thoughts: [], mood: 0.15, poses: { hero: 'stir' } } } },
-        { text: 'এক কাপ চা বানানো। উঠানে পাঁচ মিনিট।', ev: ['southwark-ba'], cue: { view: 'yard' } },
-        { text: 'না পারলে ধাপটা আরও ছোট করুন। আপনার দোষ নয়।', ev: ['southwark-ba'], cue: { view: 'pair', physiology: calm, ease: 8, stage: { mood: 0 } } },
+        { text: 'মন ভালো হলে কাজ করব।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['পরে করব'] } } },
+        { text: 'উল্টোটা করে দেখা হয়। আগে ছোট কাজ।', ev: ['southwark-ba', 'elft-ba'], cue: { view: 'stove', stage: { thoughts: [], mood: 0.15, poses: { hero: 'stir' } } } },
+        { id: 'th-small-3b', text: 'মন আসে পরে।', ev: ['southwark-ba', 'elft-ba', ...sourcesOf('pull')], cue: moment('pull', { physiology: low, labels: [] }) },
+        { text: 'এক কাপ চা বানানো। উঠানে পাঁচ মিনিট।', ev: ['southwark-ba'], cue: leave('yard', { poses: { hero: 'stir', near: 'toRight' } }, { body: 'low' }) },
+        { text: 'না পারলে ধাপটা আরও ছোট করুন। আপনার দোষ নয়।', ev: ['southwark-ba', 'elft-ba'], cue: { view: 'pair', physiology: calm, ease: 8, stage: { mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } } },
       ],
     },
     {
@@ -113,7 +115,7 @@ export default {
         { text: 'শিশু সব কথা মুখে বলতে পারে না।', ev: [] },
         { text: 'খেলনা আর ছবিতে অনেকটা বেরিয়ে আসে।', ev: [], cue: { view: 'table', stage: { glow: ['khelna', 'chobi'] } } },
         { text: 'মা-বাবাও শেখেন, কীভাবে পাশে থাকতে হয়।', ev: ['who-mhgap-child', 'nimh-children'], cue: { view: 'pair', stage: { glow: [] } } },
-        { text: 'শিশুর ওষুধ লাগলে ঠিক করেন শুধু বিশেষজ্ঞ।', ev: ['who-mhgap-child'], cue: { view: 'apa' } },
+        { text: 'শিশুর ওষুধ লাগলে ঠিক করেন শুধু বিশেষজ্ঞ।', ev: ['who-mhgap-child', 'who-child-antidepressants'], cue: { view: 'apa' } },
       ],
     },
     {
@@ -166,7 +168,7 @@ export default {
       state: start('kotha', 'table', { stretch: 0.3, away: ['near'], poses: { hero: 'sit', apa: 'explain' } }),
       segments: [
         { text: 'কথা, চর্চা, ওষুধ। কখনো একটা, কখনো একসঙ্গে।', ev: ['rcpsych-antidepressants', 'nhs-ptsd-treatment'] },
-        { text: 'বেশির ভাগ মানুষ কোনো না কোনো পথে আগের চেয়ে ভালো থাকেন।', ev: ['nhs-ptsd-treatment', 'who-mental-disorders'], cue: { view: 'wide', stage: { stretch: 0 } } },
+        { text: 'কথার চিকিৎসায় বেশির ভাগ মানুষ কিছু না কিছু উপকার পান।', ev: ['nhs-ptsd-treatment', 'who-mental-disorders', 'apa-what-psychotherapy'], cue: { view: 'wide', stage: { stretch: 0 } } },
         { text: 'আজ শুধু একটা মাথা ধরুন।', ev: [], cue: { view: 'hands' } },
       ],
     },
@@ -197,5 +199,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'ছবি পালিশ: ভাবনা বদলানো, ভয়ের ধাপ আর ছোট কাজ মানুষে ও শরীরের ভেতরে দেখা যায়। একটা লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।' }],
 };

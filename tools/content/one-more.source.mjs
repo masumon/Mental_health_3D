@@ -8,7 +8,7 @@ const teen = { age: 'teen' };
 const night = { away: ['near', 'by'] }, dawn = { away: ['near', 'bhai'] }, seen = { away: ['bhai', 'by'] }, eyes = { away: ['bhai', 'by', 'near'] };
 
 export default {
-  schemaVersion: '1.1.0', id: 'one-more', version: '0.1.0',
+  schemaVersion: '1.1.0', id: 'one-more', version: '0.2.0',
   title: 'আর একটা, তারপর ঘুমাব', subtitle: 'মোবাইল ও গেমের টান, সাকিবের চোখে',
   audience: '১০ থেকে ১৯ বছরের ছেলেমেয়ে, তাদের মা-বাবা, আর রাতে যাঁদের হাত থেকে ফোন নামে না',
   ages: ['teen', 'adult'],
@@ -29,14 +29,15 @@ export default {
     },
     {
       id: 'om-doors', title: 'দরজার পর দরজা', beat: 'urge', lens: 'inside', setting: 'urban',
-      state: start('moshari', 'doors', { ...night, stretch: 0.1, poses: { hero: 'late' } }, { physiology: rising }),
+      state: start('moshari', 'both', { ...night, stretch: 0.1, poses: { hero: 'late' } }, { physiology: rising }),
       segments: [
         { text: 'একটা দরজা খোলে। ভেতরে আরেকটা দরজা।', ev: [], cue: { ease: 5, stage: { stretch: 0.26 } } },
-        { text: 'পরেরটায় কী আছে, জানা নেই। তাই হাত থামে না।', ev: ['brevers-2013', 'berridge-robinson-2016'], ...sakib, cue: { ease: 6, stage: { stretch: 0.5 } } },
-        { text: 'কোনো কোনোটায় সত্যিই ভালো কিছু থাকে।', ev: ['brevers-2013'], cue: { ease: 5, stage: { stretch: 0.72 } } },
-        { text: 'কখন আসবে, বলা যায় না। টানটা এখানেই।', ev: ['brevers-2013', 'berridge-robinson-2016'], cue: { view: 'hands', ease: 5 } },
-        { text: 'ছোট ভিডিওতেও তাই। একটা শেষ হলে আরেকটা নিজেই আসে।', ev: ['apa-youth-social-2024'], cue: { view: 'both', ease: 6, stage: { stretch: 1 } } },
-        { text: 'এই দরজার শেষ নেই। থামার জায়গাও কেউ বানায়নি।', ev: ['apa-youth-social-2024'], cue: { view: 'doors', ease: 6 } },
+        { text: 'পরেরটায় কী আছে, জানা নেই। তাই হাত থামে না।', ev: ['brevers-2013', 'berridge-robinson-2016'], ...sakib, cue: { view: 'hands', ease: 6, stage: { stretch: 0.5 } } },
+        { text: 'কোনো কোনোটায় সত্যিই ভালো কিছু থাকে।', ev: ['brevers-2013'], cue: { view: 'both', ease: 5, stage: { stretch: 0.72 } } },
+        { text: 'কখন আসবে, বলা যায় না।', ev: ['brevers-2013', 'berridge-robinson-2016'], cue: { view: 'face', ease: 5, stage: { stretch: 0.8 } } },
+        { id: 'om-doors-4b', text: 'টানটা এখানেই।', ev: ['brevers-2013', 'berridge-robinson-2016', ...sourcesOf('pull')], cue: moment('pull', teen) },
+        { text: 'ছোট ভিডিওতেও তাই। একটা শেষ হলে আরেকটা নিজেই আসে।', ev: ['apa-youth-social-2024'], cue: leave('both', { stretch: 1, poses: { hero: 'late' } }, { ...teen, body: 'alert', ease: 6 }) },
+        { text: 'এই দরজার শেষ নেই। থামার জায়গাও কেউ বানায়নি।', ev: ['apa-youth-social-2024'], cue: { view: 'wide', ease: 6 } },
       ],
     },
     {
@@ -47,13 +48,13 @@ export default {
         { text: 'মাথার এই পথটা চাওয়ার। সে শুধু বলে, আর একবার।', ev: sourcesOf('pull'), cue: moment('pull', teen) },
         { text: 'থামতে সাহায্য করে সামনের অংশ। এই বয়সে সেটা এখনো তৈরি হচ্ছে।', ev: ['nimh-teen-brain', ...sourcesOf('second-look')], cue: moment('second-look', teen) },
         { text: 'ঘুম কম হলে নিজেকে থামানো আরও কঠিন হয়।', ev: ['nimh-teen-brain', ...sourcesOf('thinking-dims')], cue: moment('thinking-dims', teen) },
-        { text: 'আমি কি তাহলে খারাপ?', ev: [], ...sakib, cue: leave('face', { stretch: 0.5, thoughts: ['আমি দুর্বল', 'পারি না কেন'], poses: { hero: 'late' } }, { ...teen, body: 'alert', ease: 5 }) },
-        { text: 'না। টানটা জোরালো, আর ব্রেকটা এখনো তৈরি হচ্ছে।', ev: ['berridge-robinson-2016', 'nimh-teen-brain'], cue: { view: 'wide', ease: 5, stage: { thoughts: [], stretch: 0.35 } } },
+        { text: 'আমি কি তাহলে খারাপ?', ev: [], ...sakib, cue: leave('both', { stretch: 0.5, thoughts: ['পারি না কেন'], poses: { hero: 'ashamed' } }, { ...teen, body: 'alert', ease: 5 }) },
+        { text: 'না। টানটা জোরালো, আর ব্রেকটা এখনো তৈরি হচ্ছে।', ev: ['berridge-robinson-2016', 'nimh-teen-brain'], cue: { view: 'wide', ease: 5, stage: { thoughts: [], stretch: 0.35, poses: { hero: 'sit' } } } },
       ],
     },
     {
       id: 'om-body', title: 'শরীর কী বলছে', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('moshari', 'face', { ...night, stretch: 0.3, glow: ['clock'], poses: { hero: 'late' } }, { physiology: rising }),
+      state: start('moshari', 'both', { ...night, stretch: 0.3, glow: ['clock'], poses: { hero: 'wipe' } }, { physiology: rising }),
       segments: [
         { text: 'চোখ জ্বলছে। পর্দার দিকে তাকিয়ে থাকলে পলক কম পড়ে।', ev: ['cleveland-eye-strain'] },
         { text: 'মাথা ঝুঁকে আছে অনেকক্ষণ। ঘাড় আর কাঁধ শক্ত।', ev: ['cleveland-eye-strain', ...sourcesOf('head-tight')], cue: moment('head-tight', teen) },
@@ -67,7 +68,7 @@ export default {
           { text: 'চোখ জ্বলে বা ঝাপসা দেখি', cue: { view: 'face', stage: { poses: { hero: 'late' } } }, reply: 'বিশ মিনিট পরপর একটু দূরে তাকাও, বিশ সেকেন্ড। চোখের স্থায়ী ক্ষতি হয় না।', evidence: ['cleveland-eye-strain'] },
           { text: 'ঘাড় বা মাথা ব্যথা করে', cue: { view: 'both', stage: { poses: { hero: 'late' } } }, reply: 'অনেকক্ষণ একভাবে থাকলে এমন হতে পারে। বারবার হলে ডাক্তার দেখাও।', evidence: ['cleveland-eye-strain', 'nhs-wales-headache'] },
           { text: 'সকালে উঠতে পারি না', cue: { view: 'clock', stage: { poses: { hero: 'late' } } }, reply: 'তেরো থেকে আঠারো বছরে রোজ আট থেকে দশ ঘণ্টা ঘুম লাগে।', evidence: ['cdc-sleep'] },
-          { text: 'থামব ভেবেও থামতে পারি না', cue: { view: 'doors', stage: { stretch: 0.6, poses: { hero: 'late' } } }, reply: 'এটা অনেকের হয়। কী করা যায়, সামনে দেখবে। একা পারতেই হবে, এমন নয়।', evidence: ['youngminds-gaming', 'raisingchildren-gaming'] },
+          { text: 'থামব ভেবেও থামতে পারি না', cue: { view: 'both', stage: { stretch: 0.8, poses: { hero: 'late' } } }, reply: 'এটা অনেকের হয়। কী করা যায়, সামনে দেখবে। একা পারতেই হবে, এমন নয়।', evidence: ['youngminds-gaming', 'raisingchildren-gaming'] },
         ],
       },
     },
@@ -81,16 +82,16 @@ export default {
         { text: 'এবার দরজায় মা।', ev: [], cue: { view: 'morning', ease: 4, stage: { ...seen } } },
         { text: 'সারা রাত ফোন, সারা দিন ঘুম। অলস হয়ে গেছে।', ev: [], ...upset, cue: { view: 'ma', ease: 4 } },
         { text: 'মা দেখেন একটা ছেলে আর একটা ফোন। দরজাগুলো দেখেন না।', ev: [], cue: { view: 'both', ease: 6, stage: { ...eyes } } },
-        { text: 'কী হচ্ছে, আমিও তো বলতে পারি না।', ev: [], ...sakib, cue: { view: 'face', ease: 4, stage: { stretch: 0.5, thoughts: ['কীভাবে বলি'] } } },
+        { text: 'কী হচ্ছে, আমিও তো বলতে পারি না।', ev: [], ...sakib, cue: { view: 'both', ease: 4, stage: { stretch: 0.5, thoughts: ['কীভাবে বলি'], poses: { hero: 'ashamed' } } } },
       ],
     },
     {
       id: 'om-why', title: 'সে কী খুঁজছিল', beat: 'belief', lens: 'outside', setting: 'urban',
-      state: start('dupur', 'wide', { away: ['near', 'by'], stretch: 0, poses: { hero: 'phone' } }),
+      state: start('dupur', 'face', { away: ['near', 'by'], stretch: 0, poses: { hero: 'low' } }),
       segments: [
         { text: 'কলেজের ফলটা ভালো হয়নি। বন্ধুরাও দূরে চলে গেছে।', ev: [] },
-        { text: 'গেমে ঢুকলে কেউ ফলের কথা জিজ্ঞেস করে না।', ev: [], ...sakib, cue: { view: 'face', ease: 4 } },
-        { text: 'মন খারাপ, চাপ বা একা লাগা ভুলতে অনেকে গেমে ডুবে যায়।', ev: ['raisingchildren-gaming'], cue: { view: 'hands', ease: 5, stage: { stretch: 0.3 } } },
+        { text: 'গেমে ঢুকলে কেউ ফলের কথা জিজ্ঞেস করে না।', ev: [], ...sakib, cue: { view: 'wide', ease: 4, stage: { poses: { hero: 'phone' } } } },
+        { text: 'মন খারাপ, চাপ বা একঘেয়েমি ভুলতে অনেকে গেমে ডুবে যায়।', ev: ['raisingchildren-gaming'], cue: { view: 'hands', ease: 5, stage: { stretch: 0.3 } } },
         { text: 'লোকে বলে, গেম খেললেই আসক্ত।', ev: ['who-gaming'], cue: { view: 'wide', ease: 5, stage: { stretch: 0 } } },
         { text: 'তা নয়। যারা খেলে, তাদের অল্প কজনেরই এই সমস্যা হয়।', ev: ['who-gaming'], cue: { view: 'things', ease: 6 } },
         { text: 'খেলায় আনন্দ আছে, বন্ধুও হয়। খেলা দোষের নয়।', ev: ['youngminds-gaming'], cue: { view: 'face', ease: 5 } },
@@ -160,7 +161,7 @@ export default {
         { text: 'বিকেল। মাঠে পুরোনো বন্ধু ইমন।', ev: [] },
         { text: 'কত দিন পর এলি!', ev: [], ...ma, cue: { view: 'near', ease: 4 } },
         { text: 'গেমে ওর নাম রোজ দেখতাম। মুখটা দেখিনি অনেক দিন।', ev: [], ...sakib, cue: { view: 'face', ease: 4 } },
-        { text: 'রাত দশটা। ফোনটা ঘরের বাইরে, চার্জে।', ev: ['lebourgeois-2017'], cue: { view: 'charge', ease: 5, stage: { place: 'moshari', ...night, glow: ['charge'], stretch: 0, poses: { hero: 'knees', bhai: 'rested' } } } },
+        { text: 'রাত দশটা। ফোনটা ঘরের বাইরে, চার্জে।', ev: ['lebourgeois-2017'], cue: { view: 'charge', ease: 5, stage: { place: 'moshari', ...night, glow: ['charge'], stretch: 0, poses: { hero: 'knees', bhai: 'side' } } } },
         { text: 'একটা দরজা তবু ডাকে। সে দেখে, উঠে যায় না।', ev: ['berridge-robinson-2016'], cue: { view: 'both', ease: 6, stage: { stretch: 0.14 } } },
         { text: 'ভাইয়া, কাল আবার মাঠে যাবে?', ev: [], voice: 'other', who: 'bhai', cue: { view: 'sleeper', ease: 5, stage: { stretch: 0 } } },
         { text: 'যাব। এখন ঘুমা।', ev: [], ...sakib, cue: { view: 'face', ease: 4 } },
@@ -193,5 +194,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সাকিবের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'সাকিবের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'ছবি পালিশ: দরজাগুলো সামনে থেকে, টানের জায়গা মাথার ভেতরে, লজ্জা আর ক্লান্তি মুখে। তথ্যে নতুন কিছু নেই।' }],
 };

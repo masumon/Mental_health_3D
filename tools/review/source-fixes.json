@@ -89,7 +89,6 @@
 {"file": "tools/content/quiet-child.source.mjs", "find": "কথা বলতে মস্তিষ্কের কয়েকটা জায়গা একসঙ্গে কাজ করে।", "text": "কথা বলতে মস্তিষ্কের আলাদা জায়গা আছে। বাকি অংশও সঙ্গে কাজ করে।"},
 {"file": "tools/content/recovery.source.mjs", "find": "মনের অসুখ থাকা বেশির ভাগ মানুষেরই বিয়ে হয়। পাশের দেশের গবেষণা এটাই বলে।", "text": "অসুখ খুব গুরুতর না হলে, মনের অসুখ থাকা বেশির ভাগ মানুষেরই বিয়ে হয়। পাশের দেশের একটা লেখা এটাই বলে।"},
 {"file": "tools/content/storm-inside.source.mjs", "find": "তখনই গুছিয়ে ভাবা সবচেয়ে কঠিন।", "text": "তখন গুছিয়ে ভাবা কঠিন হয়।"},
-{"file": "tools/content/therapies.source.mjs", "find": "উল্টোটা করে দেখা হয়। আগে ছোট কাজ, মন আসে পরে।", "add": ["elft-ba"]},
 {"file": "tools/content/therapies.source.mjs", "find": "না পারলে ধাপটা আরও ছোট করুন। আপনার দোষ নয়।", "add": ["elft-ba"]},
 {"file": "tools/content/two-homes.source.mjs", "find": "না গেলে বা গিলতে ব্যথা হলে ডাক্তার দেখান।", "add": ["nhs-indigestion"]},
 {"file": "tools/content/two-mirrors.source.mjs", "find": "ভালো করেছিস, দোষ তোর নয়।", "add": ["childline-bullying-about"]},

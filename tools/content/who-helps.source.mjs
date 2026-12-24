@@ -1,6 +1,7 @@
 // Authoring source: what mockery does, and what a friend, a teacher, a family, an imam, a doctor and a neighbourhood can each do instead.
 // People and lines are composed examples. Harmful "cures" are named in a few words and never shown. Prayer and treatment stand side by side.
 import { calm, inner, rising, start } from './shared.mjs';
+import { leave, moment, sourcesOf } from './body.mjs';
 
 const low = { heartRate: 80, breathRate: 15, breathDepth: 0.4, tension: 0.25 };
 const near = { voice: 'companion', who: 'near' };
@@ -11,7 +12,7 @@ const doctor = { voice: 'other', who: 'doctor' };
 export default {
   schemaVersion: '1.1.0',
   id: 'who-helps',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'কে কী করতে পারেন',
   subtitle: 'বন্ধু, শিক্ষক, পরিবার, ইমাম, ডাক্তার, পাড়া',
   audience: 'যাঁর কাছের কেউ কষ্টে আছেন',
@@ -25,18 +26,18 @@ export default {
       state: start('tong', 'wide', { poses: { hero: 'tired' } }, { physiology: low }),
       segments: [
         { text: 'শুনলাম মাথার ডাক্তার দেখাস?', ev: [], ...near, cue: { view: 'from' } },
-        { text: 'সবাই হাসল।', ev: [], cue: { view: 'trio', stage: { mood: 0.3 } } },
-        { text: 'আর কোনো দিন কাউকে বলব না।', ev: [], ...inner, cue: { view: 'face', physiology: rising, ease: 5, stage: { thoughts: ['আর বলব না'], poses: { hero: 'ground' } } } },
+        { text: 'সবাই হাসল।', ev: [], cue: { view: 'trio', stage: { mood: 0.3, poses: { hero: 'ashamed', near: 'shrug' } } } },
+        { text: 'আর কোনো দিন কাউকে বলব না।', ev: [], ...inner, cue: { view: 'face', physiology: rising, ease: 5, stage: { poses: { hero: 'low' } } } },
         { text: 'একটা ঠাট্টা। আর ডাক্তারের কাছে যাওয়াটা থেমে গেল।', ev: ['who-simh-bd-2020', 'bd-services-2021'], cue: { view: 'wide' } },
       ],
     },
     {
       id: 'wh-weight', title: 'ঠাট্টার ভার', beat: 'body', lens: 'inside', setting: 'urban',
-      state: start('tong', 'face', { mood: 0.35, poses: { hero: 'ground' } }, { physiology: rising }),
+      state: start('tong', 'pair', { mood: 0.35, poses: { hero: 'low' } }, { physiology: rising }),
       segments: [
-        { text: 'অনেকের কাছে অসুখের চেয়ে অপমানটাই ভারী।', ev: ['lancet-stigma-2022'] },
-        { text: 'মানুষ তখন লুকায়। কাজ আর সাহায্য, দুটোই দূরে সরে।', ev: ['lancet-stigma-2022'], cue: { view: 'land' } },
-        { text: 'দেশে চিকিৎসা যাঁদের দরকার, তাঁদের বেশির ভাগই পান না। লজ্জা একটা বড় বাধা।', ev: ['who-simh-bd-2020'], cue: { view: 'wide' } },
+        { text: 'অনেকের কাছে অসুখের চেয়ে অপমানটাই ভারী।', ev: ['lancet-stigma-2022', ...sourcesOf('alarm-brain')], cue: moment('alarm-brain') },
+        { text: 'মানুষ তখন লুকায়। কাজ আর সাহায্য, দুটোই দূরে সরে।', ev: ['lancet-stigma-2022'], cue: leave('land', { mood: 0.3 }, { body: 'alert' }) },
+        { text: 'দেশে চিকিৎসা যাঁদের দরকার, তাঁদের বেশির ভাগই পান না। লজ্জা একটা বড় বাধা।', ev: ['who-simh-bd-2020'], cue: { view: 'pair', stage: { poses: { hero: 'low', near: 'sit' } } } },
       ],
       interaction: {
         type: 'say', prompt: 'তানভীরের জায়গায় আপনি হলে কী বলতেন?',
@@ -75,7 +76,7 @@ export default {
       segments: [
         { text: 'পরিবার ডাক্তার নয়। তবু পরিবারের কাজটা অনেক বড়।', ev: ['nice-qs80-family'] },
         { text: 'মা, রান্নাটা আজ আমি দেখি।', ev: ['nhs-helping-others'], ...near, cue: { view: 'near' } },
-        { text: 'ছোট কাজে হাত, নিয়মিত খাবার, সঙ্গে হাসপাতালে যাওয়া।', ev: ['nhs-helping-others'], cue: { view: 'pair' } },
+        { text: 'ছোট কাজে হাত, নিয়মিত খাবার, সঙ্গে হাসপাতালে যাওয়া।', ev: ['nhs-helping-others'], cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'offerRight' } } } },
         { text: 'দোষ খোঁজা নয়। জোর করাও নয়।', ev: ['nhs-helping-others'], cue: { view: 'face' } },
         { text: 'পরিবার সঙ্গে থাকলে আবার অসুস্থ হওয়া কমতে পারে।', ev: ['nice-qs80-family', 'pharoah-2010-family'], cue: { view: 'three', physiology: calm, ease: 8 } },
       ],
@@ -93,12 +94,12 @@ export default {
     },
     {
       id: 'wh-harm', title: 'যা চিকিৎসা নয়', beat: 'belief', lens: 'outside', setting: 'rural',
-      state: start('uthan', 'out', { away: ['by'], poses: { hero: 'around' } }, { physiology: low }),
+      state: start('uthan', 'pair', { mood: 0.2, away: ['by'], poses: { hero: 'low', near: 'toRight' } }, { physiology: low }),
       segments: [
         { text: 'ভালো চেয়েও ক্ষতি হতে পারে।', ev: ['hrw-chains-2020'] },
-        { text: 'বেঁধে রাখলে শরীর শুকায়, ঘা হয়, নতুন আঘাত জমে।', ev: ['hrw-chains-2020'], cue: { view: 'sky' } },
-        { text: 'মার, ছ্যাঁকা, না খাইয়ে রাখা। এগুলো চিকিৎসা নয়, নির্যাতন।', ev: ['hrw-chains-2020', 'bd-mha-2018'], cue: { view: 'three' } },
-        { text: 'পরিবার এমন করে অনেক সময় লজ্জায়, আর কাছে সেবা না পেয়ে। পথ আছে, সাহায্য নিন।', ev: ['hrw-chains-2020', 'who-simh-bd-2020'], cue: { view: 'pair' } },
+        { text: 'বেঁধে রাখলে শরীর শুকায়, সংক্রমণ হয়, মনে নতুন আঘাত জমে।', ev: ['hrw-chains-2020'], cue: { view: 'sky' } },
+        { text: 'মার, শিকল, না খাইয়ে রাখা। এগুলো চিকিৎসা নয়, নির্যাতন।', ev: ['hrw-chains-2020', 'bd-mha-2018'], cue: { view: 'face', stage: { mood: 0.3 } } },
+        { text: 'পরিবার এমন করে অনেক সময় লজ্জায়, আর কাছে সেবা না পেয়ে। পথ আছে, সাহায্য নিন।', ev: ['hrw-chains-2020', 'who-simh-bd-2020'], cue: { view: 'three', physiology: calm, ease: 8, stage: { mood: 0, poses: { hero: 'toLeft', near: 'offerRight' } } } },
       ],
       interaction: {
         type: 'recognise', prompt: 'কোন কথাটা শুনেছেন?',
@@ -125,10 +126,11 @@ export default {
       id: 'wh-carer', title: 'যিনি যত্ন নেন', beat: 'aftermath', lens: 'inside', setting: 'rural',
       state: start('pukur', 'face', { stretch: 0.7, away: ['by'], poses: { hero: 'tired' } }, { physiology: rising }),
       segments: [
-        { text: 'মাকে দেখি। ছেলেকে দেখি। আমাকে কে দেখে?', ev: [], ...inner, cue: { stage: { thoughts: ['আমাকে কে দেখে?'] } } },
-        { text: 'যিনি যত্ন নেন, তাঁরও বিরতি আর ডাক্তার দরকার।', ev: ['mind-carers'], cue: { view: 'wide', stage: { thoughts: [] } } },
-        { text: 'আজ বিকেলটা আমি থাকি। তুই একটু ঘুমা।', ev: ['mind-carers'], ...near, cue: { view: 'pair', physiology: low, ease: 8, stage: { stretch: 0.4 } } },
-        { text: 'এটা স্বার্থপরতা নয়। নিজেকে দেখলে অন্যকেও দেখা যায়।', ev: ['mind-carers'], cue: { view: 'lamp', stage: { stretch: 0.2, poses: { hero: 'sit' } } } },
+        { text: 'মাকে দেখি। ছেলেকে দেখি।', ev: [], ...inner, cue: { view: 'face' } },
+        { id: 'wh-carer-1b', text: 'আমাকে কে দেখে?', ev: sourcesOf('low-energy'), ...inner, cue: moment('low-energy') },
+        { text: 'যিনি যত্ন নেন, তাঁরও বিরতি আর ডাক্তার দরকার।', ev: ['mind-carers'], cue: leave('wide', {}, { body: 'low' }) },
+        { text: 'আজ বিকেলটা আমি থাকি। তুই একটু ঘুমা।', ev: ['mind-carers'], ...near, cue: { view: 'pair', physiology: low, ease: 8, stage: { stretch: 0.4, poses: { hero: 'toLeft', near: 'offerRight' } } } },
+        { text: 'এটা স্বার্থপরতা নয়। নিজেকে দেখলে অন্যকেও দেখা যায়।', ev: ['mind-carers'], cue: { view: 'face', physiology: calm, ease: 8, stage: { stretch: 0.2, poses: { hero: 'sit' } } } },
       ],
       note: 'পুকুরের পানি একটা উপমা।',
     },
@@ -176,5 +178,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'ছবি পালিশ: অপমানের চাপ বাইরে ও ভেতরে, যত্নকারীর ক্লান্তি, ক্ষতির দৃশ্যে পাশে মানুষ। একটা লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।' }],
 };

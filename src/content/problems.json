@@ -2678,7 +2678,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "awake",
+     "pose": "tired",
      "evidence": [
       "nhs-alcohol-2026",
       "nida-treatment"
@@ -2687,7 +2687,7 @@
     {
      "id": "worry-loop",
      "spot": "head",
-     "pose": "press",
+     "pose": "count",
      "evidence": [
       "nida-treatment"
      ]
@@ -3300,7 +3300,7 @@
    "id": "practice",
    "body": "woman",
    "place": "pukur",
-   "pose": "belly",
+   "pose": "sit",
    "brain": {
     "moment": "second-look",
     "text": "ঘটনাকে আবার ভেবে দেখলে ভয়ের জায়গার সাড়া কমে।",
@@ -3319,7 +3319,7 @@
     {
      "id": "breath",
      "spot": "chest",
-     "pose": "storm",
+     "pose": "startle",
      "evidence": [
       "nhs-breathing"
      ]
@@ -3327,7 +3327,7 @@
     {
      "id": "aches",
      "spot": "back",
-     "pose": "tired",
+     "pose": "neck",
      "evidence": [
       "nhsinform-pmr",
       "apa-stress"
@@ -3851,7 +3851,7 @@
    "id": "carer",
    "body": "woman",
    "place": "sebaghor",
-   "pose": "toLeft",
+   "pose": "toRight",
    "brain": {
     "moment": "wide-awake",
     "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
@@ -3904,7 +3904,7 @@
     {
      "id": "anger",
      "spot": "face",
-     "pose": "press",
+     "pose": "storm",
      "evidence": [
       "owh-caregiver",
       "fca-frustration"
@@ -3913,7 +3913,7 @@
     {
      "id": "twitch",
      "spot": "face",
-     "pose": "press",
+     "pose": "tired",
      "evidence": [
       "nhs-twitching"
      ]
@@ -3923,7 +3923,7 @@
   {
    "id": "long-illness",
    "place": "dorji",
-   "pose": "toLeft",
+   "pose": "sit",
    "brain": {
     "moment": "body-watched",
     "text": "পা নেই, তবু তার খবর আসে। মস্তিষ্ক সেটা সত্যিই টের পায়।",
