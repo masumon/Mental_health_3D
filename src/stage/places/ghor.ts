@@ -63,7 +63,9 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   const A = '#6f8f8c', B = '#8fa9a2';
   tin(wz0 - Z0, H, [X0, H / 2, (Z0 + wz0) / 2], [0, 90, 0], A, B); tin(Z1 - wz1, H, [X0, H / 2, (wz1 + Z1) / 2], [0, 90, 0], A, B);
   tin(wz1 - wz0, wy0, [X0, wy0 / 2, zm], [0, 90, 0], A, B); tin(wz1 - wz0, H - wy1, [X0, (H + wy1) / 2, zm], [0, 90, 0], A, B);
-  tin(X1 - X0, TOP, [(X0 + X1) / 2, TOP / 2, Z0], [0, 0, 0], A, B); tin(Z1 - Z0, H, [X1, H / 2, (Z0 + Z1) / 2], [0, -90, 0], A, B);
+  tin(X1 - X0, TOP, [(X0 + X1) / 2, TOP / 2, Z0], [0, 0, 0], A, B);
+  // By day we look in from where this wall stands, so it is left out: its ridges would cut across the picture.
+  if (!day) tin(Z1 - Z0, H, [X1, H / 2, (Z0 + Z1) / 2], [0, -90, 0], A, B);
   const d0 = 1.12, d1 = 1.84, dh = 1.78;
   tin(d0 - X0, TOP, [(X0 + d0) / 2, TOP / 2, Z1], [0, 180, 0], A, B); tin(X1 - d1, TOP, [(d1 + X1) / 2, TOP / 2, Z1], [0, 180, 0], A, B); tin(d1 - d0, TOP - dh, [(d0 + d1) / 2, (TOP + dh) / 2, Z1], [0, 180, 0], A, B);
   const half = (X1 - X0) / 2, xm = (X0 + X1) / 2, pitch = Math.atan2(TOP - H, half) * THREE.MathUtils.RAD2DEG, slope = Math.hypot(half, TOP - H);
@@ -103,7 +105,7 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   k.soft([0.23, 0.03, 0.23], 0.01, grain, { at: [FAN[0], FAN[1] - 0.015, FAN[2]] });
   for (const x of [-0.08, 0.08]) for (const z of [-0.08, 0.08]) k.rod([FAN[0] + x * 1.15, 0, FAN[2] + z * 1.15], [FAN[0] + x, FAN[1] - 0.03, FAN[2] + z], 0.014, WOOD);
   k.turned([[0, 0], [0.09, 0], [0.095, 0.02], [0.03, 0.04], [0.016, 0.05], [0.016, 0.17], [0, 0.17]], '#4f8aa0', { at: [FAN[0], FAN[1], FAN[2]] });
-  // Kitchen things on a shelf, a pitcher, clothes on a line, a net tied up over the bed.
+  // Kitchen things on a shelf, a pitcher, clothes on a line.
   for (const y of [1.12, 1.42]) k.box([0.86, 0.025, 0.22], grain, { at: [-0.38, y, Z1 - 0.13] });
   for (let i = 0; i < 4; i++) m.turned([[0, 0], [0.05, 0], [0.088 - i * 0.006, 0.06], [0.082 - i * 0.006, 0.06], [0.045, 0.008]], '#b8bfbb', { at: [-0.68 + i * 0.19, 1.435, Z1 - 0.13] });
   m.turned([[0, 0], [0.09, 0], [0.115, 0.07], [0.1, 0.13], [0.11, 0.14], [0.105, 0.14], [0, 0.135]], '#a8b0ad', { at: [-0.64, 1.135, Z1 - 0.13] }); m.turned([[0, 0], [0.075, 0], [0.095, 0.06], [0.085, 0.11], [0.092, 0.115], [0, 0.11]], '#b4bab4', { at: [-0.38, 1.135, Z1 - 0.13] });
@@ -112,9 +114,9 @@ const make = (day: boolean): PlaceMaker => ({ high, u }) => {
   shell.pipe([[0.5, 1.86, Z0 + 0.1], [1.2, 1.78, Z0 + 0.09], [X1 - 0.05, 1.86, Z0 + 0.1]], 0.004, '#d8d2c0', 12);
   const hang = (x: number, w: number, h: number, c: string, b?: string) => { const rows: P3[][] = []; for (let i = 0; i <= 8; i++) rows.push(Array.from({ length: 13 }, (_, j) => [x + (j / 12 - 0.5) * w * (1 - 0.1 * (i / 8)), 1.8 - (i / 8) * h, Z0 + 0.1 + 0.02 * Math.sin(j * 1.2 + i * 0.3)] as P3)); k.sheet(rows, (p) => (b && (Math.floor(p.y * 20) % 3 === 0 || Math.floor((p.x + 5) * 20) % 3 === 0) ? new THREE.Color(b) : new THREE.Color(c))); };
   hang(0.78, 0.34, 0.6, '#5b86a4'); hang(1.18, 0.36, 0.7, '#c9705a', '#e8d2a8'); hang(1.62, 0.44, 0.82, '#3f7a6c', '#79a58c');
-  const net: P3[][] = [];
-  for (let i = 0; i <= 8; i++) { const t = i / 8, q = 0.04 + 0.1 * Math.sin(Math.PI * Math.min(1, t * 1.1)); net.push(Array.from({ length: 15 }, (_, j) => { const a = (j / 14) * Math.PI * 2; return [-0.66 + Math.cos(a) * q * (1 + 0.2 * Math.sin(j * 2.4)), 1.98 - t * 0.6, -1.1 + Math.sin(a) * q * (1 + 0.2 * Math.cos(j * 2.4))] as P3; })); }
-  k.sheet(net, '#c3d5cf');
+  // The net is rolled along the wall at the head of the bed, away from the people under it.
+  const net: P3[][] = Array.from({ length: 27 }, (_, i) => { const e = i / 26, q = 0.05 * Math.sin(Math.PI * Math.min(1, 0.06 + e * 0.88)) ** 0.35 + 0.006 * Math.sin(i * 1.9); return Array.from({ length: 19 }, (_, j) => { const c = (j / 18) * Math.PI * 2, f = q * (1 + 0.13 * Math.sin(j * 2.1 + i * 0.35)); return [-0.8 + e * 1.12, 1.88 - 0.03 * Math.sin(Math.PI * e) + Math.sin(c) * f, Z0 + 0.09 + Math.cos(c) * f] as P3; }); });
+  k.of('cloth').sheet(net, (p) => mix('#a9c0b8', '#cfdcd4', 0.5 + 0.5 * Math.sin(p.y * 170 + p.x * 21))).of(null);
   // Two cane stools for the people who sit with him.
   const mora = (x: number, z: number) => k.turned([[0, 0], [0.17, 0], [0.175, 0.03], [0.11, 0.19], [0.12, 0.22], [0.175, 0.37], [0.18, 0.4], [0, BED]], (p) => (Math.floor(Math.atan2(p.z - z, p.x - x) * 7 + p.y * 9) % 2 ? new THREE.Color('#c29a5e') : new THREE.Color('#a67c48')), { at: [x, 0, z], of: 'straw' });
   if (!day) mora(1.0, -0.2);
