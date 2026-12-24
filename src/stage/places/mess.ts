@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Kit, board, mix, placeMaterial, smooth, type P3 } from '../kit';
 import { city } from './city';
 import { sky } from './outside';
+import { calendar, prints } from './prints';
 import type { PlaceMaker } from './types';
 
 const X0 = -1.45, X1 = 2.55, Z0 = -0.98, Z1 = 2.7, H = 2.75;
@@ -12,6 +13,8 @@ const DIAL: P3 = [0.62, 1.72, Z0 + 0.02];
 const turnOf = (level: number) => THREE.MathUtils.degToRad(-125 + 50 * level);
 const dialAt = (level: number): P3 => [DIAL[0] + Math.sin(turnOf(level)) * 0.18, DIAL[1] + Math.cos(turnOf(level)) * 0.18, DIAL[2] + 0.06];
 const SHEETS = 10;
+/** The wall fan, on the wall behind the bed; it goes with the wall when fear moves it. */
+const FAN: P3 = [0.66, 2.29, Z0 + 0.23];
 
 /**
  * A shared room in a Dhaka mess at night: two beds, a small table with a lamp, a fan that never stops.
@@ -51,8 +54,6 @@ export const mess: PlaceMaker = ({ high, u }) => {
   shell.rod([d0 + 0.14, 0.98, Z1 - 0.02], [d0 + 0.14, 1.1, Z1 - 0.02], 0.012, '#c9a45a');
   shell.add(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0).rotateX(Math.PI / 2), '#b9b7a6', { at: [(X0 + X1) / 2, H, (Z0 + Z1) / 2] });
   // On the walls: a month calendar, clothes on a line, a mosquito net tied up in the corner.
-  shell.box([0.34, 0.46, 0.006], (p) => (p.y > 1.62 ? new THREE.Color('#4f8a7c') : new THREE.Color('#efe9d6')), { at: [-0.35, 1.55, Z1 - 0.012] });
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) shell.box([0.022, 0.022, 0.003], j === 5 ? '#b9584a' : '#8a918f', { at: [-0.48 + j * 0.043, 1.55 - i * 0.043, Z1 - 0.018] });
   shell.pipe([[X1 - 0.03, 1.92, -0.7], [X1 - 0.12, 1.83, 0.6], [X1 - 0.03, 1.9, 1.9]], 0.004, '#d8d2c0', 12);
   const hang = (z: number, w: number, h: number, c: string, stripe?: string) => { const rows: P3[][] = []; for (let i = 0; i <= 8; i++) rows.push(Array.from({ length: 13 }, (_, j) => [X1 - 0.1 + 0.02 * Math.sin(j * 1.2 + i * 0.3), 1.86 - (i / 8) * h, z + (j / 12 - 0.5) * w * (1 - 0.1 * (i / 8))] as P3)); shell.sheet(rows, (p) => (stripe && Math.floor(p.y * 22) % 3 === 0 ? new THREE.Color(stripe) : new THREE.Color(c))); };
   hang(-0.1, 0.36, 0.62, '#c2504a', '#e8dcc3'); hang(0.42, 0.44, 0.58, '#6f8fae'); hang(1.15, 0.4, 0.66, '#d8c9a4');
@@ -87,7 +88,12 @@ export const mess: PlaceMaker = ({ high, u }) => {
   k.turned([[0.022, 0.06], [0.03, 0.05], [0.082, -0.03], [0.079, -0.03], [0.026, 0.045]], '#c86f4d', { at: [-0.76, 1.0, 0.4], turn: [0, 0, 18] });
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffe9b8' }));
   bulb.position.set(-0.752, 0.985, 0.4);
-  // Things on the floor.
+  // Things on the floor: beside the far wall the rice cooker, plates and an onion or two; a rucksack by the friend's bed; a plug board.
+  k.turned([[0, 0], [0.13, 0], [0.145, 0.03], [0.145, 0.17], [0.13, 0.19]], (p) => (p.y > 0.045 && p.y < 0.075 ? new THREE.Color('#c4513f') : new THREE.Color('#e6dfce')), { at: [-1.08, 0, 2.36] }).turned([[0.138, 0.188], [0.1, 0.22], [0.02, 0.235], [0.02, 0.26], [0, 0.262]], '#a9b1ad', { at: [-1.08, 0, 2.36] });
+  for (let i = 0; i < 3; i++) m.turned([[0, 0], [0.08, 0], [0.12, 0.02], [0.116, 0.022], [0.078, 0.004], [0, 0.004]], '#b4bab6', { at: [-0.68, 0.002 + i * 0.012, 2.42] });
+  for (const [x, z] of [[-0.45, 2.44], [-0.39, 2.49]] as const) k.ball(0.032, '#a5566a', { at: [x, 0.03, z] });
+  k.soft([0.3, 0.42, 0.17], 0.07, (p) => mix('#3b5870', '#2c4356', smooth(0.42, 0.05, p.y)), { at: [1.5, 0.215, 1.72], turn: [-10, -78, 0] }).soft([0.22, 0.19, 0.07], 0.03, '#47687f', { at: [1.415, 0.16, 1.735], turn: [-10, -78, 0] }).box([0.012, 0.012, 0.2], '#c9a45a', { at: [1.378, 0.235, 1.735], turn: [0, 12, 0], of: 'plain' });
+  k.soft([0.24, 0.032, 0.055], 0.008, '#ece7da', { at: [-1.24, 0.017, 0.16], turn: [0, 78, 0], of: 'plain' }).pipe([[-1.25, 0.02, 0.05], [-1.32, 0.01, -0.12], [-1.42, 0.02, -0.2], [-1.44, 0.3, -0.2]], 0.005, '#e2dccb', 12).pipe([[-1.23, 0.03, 0.24], [-1.12, 0.01, 0.34], [-1.05, 0.3, 0.36], [-0.98, 0.64, 0.34], [-0.9, 0.68, 0.35]], 0.0045, '#3a3f42', 14);
   k.turned([[0, 0], [0.1, 0], [0.13, 0.2], [0.125, 0.2], [0.095, 0.01]], '#4d86a8', { at: [1.95, 0, 2.3] });
   k.turned([[0, 0], [0.034, 0], [0.036, 0.02], [0.036, 0.13], [0.02, 0.165], [0.016, 0.17], [0.018, 0.19], [0, 0.192]], (p) => (p.y > 0.165 ? new THREE.Color('#3b7fb0') : new THREE.Color('#b8d3da')), { at: [0.36, 0, 0.3] });
   for (const [x, a] of [[0.72, 8], [0.84, -4]] as const) k.soft([0.085, 0.03, 0.24], 0.012, '#5d4032', { at: [x, 0.016, 2.34], turn: [0, a, 0] });
@@ -103,16 +109,27 @@ export const mess: PlaceMaker = ({ high, u }) => {
   gap.position.set((d0 + d1) / 2, 1, Z1 + 0.5); gap.rotation.y = Math.PI;
   const plan = board('পরীক্ষা: ২১ দিন বাকি', 0.5, 0.16, '#7d2f28', '#f0e7cf', u);
   plan.position.set(X0 + 0.02, 1.72, 0.18); plan.rotation.y = Math.PI / 2;
-  room.add(gap, plan);
+  // A month calendar by the door, and under the count of days a routine drawn by hand.
+  const routine = (g: CanvasRenderingContext2D, w: number, h: number) => {
+    g.fillStyle = '#f3ecd8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#5d6f86'; g.lineWidth = 1.5;
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { g.strokeRect(w * (0.08 + j * 0.21), h * (0.12 + i * 0.13), w * 0.21, h * 0.13); if ((i * 3 + j) % 4) { g.fillStyle = i < 3 ? '#b5533f' : '#6a7480'; g.fillRect(w * (0.115 + j * 0.21), h * (0.175 + i * 0.13), w * (0.1 + 0.04 * ((i + j) % 2)), h * 0.018); } }
+  };
+  const paperwork = prints([{ size: [0.34, 0.5], at: [-0.3, 1.55, Z1 - 0.014], turn: 180, draw: calendar }, { size: [0.21, 0.28], at: [X0 + 0.016, 1.45, 0.2], turn: 90, draw: routine }], u);
+  room.add(gap, plan, paperwork);
 
-  // Ceiling fan.
-  const fk = new Kit(high), fan = new THREE.Group();
-  fk.turned([[0, 0.05], [0.07, 0.045], [0.09, 0], [0.07, -0.045], [0, -0.05]], '#cfc7ae');
-  for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; fk.box([0.5, 0.008, 0.12], '#ddd5bd', { at: [Math.cos(a) * 0.33, 0, -Math.sin(a) * 0.33], turn: [7, i * 120, 0] }); }
-  const blades = new THREE.Mesh(fk.merge(), placeMaterial(u, { grain: 0 })); blades.frustumCulled = false; blades.castShadow = true;
-  const stem = new Kit(high).of('metal'); stem.rod([0, 0.05, 0], [0, 0.42, 0], 0.012, '#cfc7ae');
-  const rod = new THREE.Mesh(stem.merge(), placeMaterial(u, { grain: 0 })); rod.frustumCulled = false;
-  fan.position.set(0.7, H - 0.42, 0.9); fan.add(blades, rod); group.add(fan);
+  // A wall fan with a cage, tilted down at the bed: what a shared room has, and nothing that hangs from the ceiling.
+  const fan = new THREE.Group(), cage = new Kit(high).of('metal'), wing = new Kit(high), R = 0.2, wires = high ? 28 : 16;
+  cage.of('metal').turned([[0, 0], [0.055, 0], [0.06, 0.02], [0, 0.022]], '#d7d0bb', { at: [0, 0.02, -0.21], turn: [90, 0, 0] }).rod([0, 0.02, -0.2], [0, 0, -0.1], 0.014, '#cfc7ae');
+  cage.turned([[0, -0.09], [0.045, -0.085], [0.062, -0.05], [0.062, 0], [0.04, 0.02], [0, 0.022]], '#d7d0bb', { at: [0, 0, -0.03], turn: [90, 0, 0] });
+  cage.turned([[0, 0], [0.036, 0], [0.032, 0.01], [0, 0.013]], '#3f7f9c', { at: [0, 0, 0.074], turn: [90, 0, 0] });
+  const loop = (r: number, z: number, w: number) => cage.pipe(Array.from({ length: 33 }, (_, i) => { const a = (i / 32) * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r, z] as P3; }), w, '#c9ccc6', 32);
+  loop(R, 0.02, 0.005); loop(R * 0.7, 0.064, 0.0022); loop(R * 0.4, 0.074, 0.0022);
+  for (let i = 0; i < wires; i++) { const a = (i / wires) * Math.PI * 2, c = Math.cos(a), q = Math.sin(a); cage.pipe([[c * 0.03, q * 0.03, 0.077], [c * R * 0.62, q * R * 0.62, 0.068], [c * R, q * R, 0.02]], 0.0014, '#cdd0ca', 5); cage.pipe([[c * 0.05, q * 0.05, -0.045], [c * R * 0.7, q * R * 0.7, -0.03], [c * R, q * R, 0.02]], 0.0014, '#b9bcb6', 5); }
+  for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2, rows: P3[][] = []; for (let v = 0; v <= 5; v++) { const r = 0.028 + v * 0.03, w = 0.32 + 0.2 * Math.sin((v / 5) * Math.PI * 0.8); rows.push(Array.from({ length: 6 }, (_, k) => { const b = a + (k / 5 - 0.5) * 2 * w; return [Math.cos(b) * r, Math.sin(b) * r, 0.018 + (k / 5 - 0.5) * 0.045] as P3; })); } wing.sheet(rows, '#4f93b0'); }
+  const blades = new THREE.Mesh(wing.merge(), mat), guard = new THREE.Mesh(cage.merge(), metal.material);
+  for (const x of [blades, guard]) { x.frustumCulled = false; fan.add(x); }
+  blades.castShadow = true;
+  fan.rotation.x = THREE.MathUtils.degToRad(14); group.add(fan);
 
   // The regulator, larger than life so that it can be read, and the exam papers the wind picks up.
   const dial = new THREE.Group(), dk = new Kit(high), kk = new Kit(high), pk = new Kit(high);
@@ -152,7 +169,8 @@ export const mess: PlaceMaker = ({ high, u }) => {
       desk: { target: [-0.28, 0.86, 0.22], dir: [0.42, 0.2, 1], radius: 0.56, fov: 40 },
       face: { target: [0, 1.15, 0.06], dir: [0.42, 0.02, 1], radius: 0.25, fov: 34 },
       chest: { target: [0, 0.92, 0.06], dir: [0.3, 0.05, 1], radius: 0.32, fov: 36 },
-      door: { target: [0.62, 0.95, 1.5], dir: [-0.5, 0.2, -1], radius: 0.95, fov: 56 },
+      // Between the two on the bed, so that nobody stands in the way of the door.
+      door: { target: [0.62, 1.0, 1.5], dir: [-0.08, 0.27, -1], radius: 0.95, fov: 56 },
       pair: { target: [0.35, 0.92, 0.08], dir: [0.1, 0.1, 1], radius: 0.64, fov: 42 },
       mate: { target: [1.6, 1.0, 0.62], dir: [-1, 0.08, 0.28], radius: 0.4, fov: 42 },
       // The person, the regulator and the fan together; the regulator alone; and everything that can be touched.
@@ -164,7 +182,7 @@ export const mess: PlaceMaker = ({ high, u }) => {
       feet: { target: [0.05, 0.3, 0.2], dir: [0.55, 0.62, 1], radius: 0.48, fov: 40 },
       window: { target: [X0, 1.45, 1.35], dir: [1, 0.02, -0.32], radius: 0.9, fov: 48 },
     },
-    marks: { door: [0.97, 1.05, Z1 - 0.05], window: [X0 + 0.05, 1.5, 1.35], lamp: [-0.75, 0.96, 0.4], book: [-0.54, 0.72, 0.42], bottle: [0.36, 0.1, 0.3], fan: [0.7, H - 0.45, 0.9], net: [2.3, 1.9, -0.78], near: [0.7, 0.98, 0.12], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28],
+    marks: { door: [0.97, 1.05, Z1 - 0.05], window: [X0 + 0.05, 1.5, 1.35], lamp: [-0.75, 0.96, 0.4], book: [-0.54, 0.72, 0.42], bottle: [0.36, 0.1, 0.3], fan: [FAN[0], FAN[1], FAN[2] + 0.06], net: [2.3, 1.9, -0.78], near: [0.7, 0.98, 0.12], feet: [0, 0.012, 0.42], lap: [0, 0.62, 0.28],
       glass: [-0.5, 0.78, 0.62], dial: [DIAL[0], DIAL[1], DIAL[2] + 0.08], 'dial-0': dialAt(0), 'dial-1': dialAt(1), 'dial-2': dialAt(2), 'dial-3': dialAt(3), 'dial-4': dialAt(4), 'dial-5': dialAt(5) },
     warp: (s) => (dialled ? [1, 1, 1] : [1 - 0.12 * s, 1 - 0.17 * s, 1 + 0.95 * s]),
     update(t, dt, moving, stretch, s, still) {
@@ -173,7 +191,7 @@ export const mess: PlaceMaker = ({ high, u }) => {
       const goal = set ? Math.min(5, Number(set.slice(5)) + 2.2 * stretch) : 3;
       level = still || level < 0 || !set ? goal : level + (goal - level) * Math.min(1, dt * 1.4);
       if (moving) spin += dt * 2.5 * level;
-      blades.rotation.y = spin;
+      blades.rotation.z = -spin;
       if (dialled) {
         knob.rotation.z = -turnOf(level);
         // Below four the papers lie on the floor and the bed; above it the wind has them.
@@ -188,7 +206,7 @@ export const mess: PlaceMaker = ({ high, u }) => {
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
       // Fear pulls the door away and lets the walls and the ceiling come closer.
       room.scale.fromArray(this.warp!(stretch));
-      fan.position.y = (H - 0.42) * (dialled ? 1 : 1 - 0.17 * stretch);
+      fan.position.set(FAN[0] * room.scale.x, FAN[1] * room.scale.y, Z0 * room.scale.z + FAN[2] - Z0);
       gap.position.z = Z1 + 0.5;
     },
   };
