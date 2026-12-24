@@ -83,6 +83,7 @@ What is known, what is disputed and what to build next: [the body guide](body-gu
 | `src/ui/InsidePage.tsx`, `InsideList.tsx`, `frames.ts` | the two pages that show them |
 | `src/content/scenes.json` | camera views and the paths of nerves and hormones |
 | `src/content/anatomy.json` | every part: name, colour, surface, movement, source |
+| `src/engine/shape.ts` | other bodies out of one: `wear()`, `warp()` |
 | `src/engine/forms.ts` | the thyroid, and the many-times-enlarged views: inside a blood vessel, a cut slice of skin, two nerve cells and the gap |
 | `tools/assets/reference.mjs` | the organs BodyParts3D lacks (lungs, womb and ovaries), set into its chest and pelvis; the pupils; the neck arteries joined |
 | `src/engine/material.ts` | tissue and movement: 9 is the filling lung, 10 the squeezing bowel, 11 flowing blood, 12 messengers crossing the gap, 13 a swelling drop of sweat, 14 a hair that stands up, 15 a filling bladder; surface 5 is spongy lung; `wet` in `anatomy.json` is how moist a part shines |
@@ -96,6 +97,14 @@ The engine uses a mesh from the model file whenever it finds a node with the par
 - **Enlarged parts** (group `small`: blood, skin, nerve gap) sit inside the chest at a size no body has, so they are off every page but the two inside pages: `useEnlarged()` in `useInside.ts`. A page of your own that shows such a moment must call it too.
 - **Building the models:** `node tools/assets/build-assets.mjs <atlas folder> <HuBMAP folder> body`. The lungs are eased into the ribs by a smoothed wall made from the rib cage itself, so they never cut through it.
 - Each model file stays under 1 MB; a test holds that. `body.glb` has 5 KB left: give a new organ a `ratio` before you add it.
+
+## Other bodies
+
+One set of organs, six outlines. `shapes` in `body-scenes.json` holds the child, teenager, girl, woman and pregnant woman; a man is the plain model. A shape is at most eight slices, `[height, wide, deep, tall]` against the man's body, and at most two soft rises of the skin on the front. `src/engine/shape.ts` bends all of space by them, the same sum on the graphics card and in code, so skin, organs, nerve routes, labels and the camera (`viewOf(view, shape)`) move together.
+
+- **Who wears what:** in "শরীর" the age buttons and "নারী" (`useBody()` in `useInside.ts`); a sign or road may set `"body": "woman"` in `inside.json`; the page of a problem takes it from its own person, or from `body:` in its row in `problems.mjs`.
+- **Not drawn:** the womb and child of a pregnancy (the picture says so); any chest outline on a child or teenager, on purpose.
+- **Not yet:** the stories' own inside scenes. They need one call, `wear(BODY.shapes[id])`, where the scene is applied.
 
 ## Never run: look here first
 

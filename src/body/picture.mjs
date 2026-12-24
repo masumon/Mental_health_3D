@@ -32,3 +32,6 @@ export function picture(scenes, partIds, id, ageId = 'adult') {
     physiology: forAge(scenes, scenes.bodies[m.body], ageId), cut: m.cut ?? 0, ease: m.ease, narrow: m.narrow ?? 0,
   };
 }
+
+/** The outline that goes with an age. A child's is one for girls and boys. Without one, it is the model itself, a grown man. */
+export const shapeOf = (ageId = 'adult', sex = 'man') => (ageId === 'child' ? 'child' : ageId === 'teen' ? (sex === 'woman' ? 'girl' : 'teen') : sex === 'woman' ? 'woman' : undefined);

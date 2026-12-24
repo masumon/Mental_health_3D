@@ -231,7 +231,7 @@ Stories about help itself have no signs of their own:
 ### গর্ভাবস্থা (`pregnancy`)
 
 - **মস্তিষ্ক** `a-thought`: মন খারাপ বা উদ্বেগ কারও কারও এই সময়েই প্রথম আসে। (`nhs-preg-mind`)
-- **স্নায়ু ও হরমোন** `slow-hormones`: হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে। (`nhs-preg-tired`)
+- **স্নায়ু ও হরমোন** `carrying`: হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে। (`nhs-preg-tired`)
 - **শরীর দুর্বল, শক্তি নেই** `tired`: বাইরে ভঙ্গি, ভেতরে পেশি (`nhs-preg-tired`)
 - **পেট মোচড়ায়, বমি ভাব** `belly`: বাইরে ভঙ্গি, ভেতরে পেট (`nhs-preg-vomit`, `nhs-preg-tired`)
 - **ঘুম আসে না** `sleepless`: বাইরে চোখ, ভেতরে ঘুম (`nhs-preg-tired`)

@@ -66,7 +66,7 @@ export function BodyPage() {
           {body.spots.map((s) => <button key={s.id} aria-pressed={s.id === id} onClick={() => setId(s.id === id ? null : s.id)}>{s.name}</button>)}
         </div>
         {signs.length > 0
-          ? <nav className="signs" aria-label="কোনটা মেলে?">{signs.map((s) => <a key={s.id} href={`#/body/${s.id}`}>{s.name}</a>)}</nav>
+          ? <nav className="signs" aria-label="কোনটা মেলে?">{signs.map((s) => <a key={s.id} href={`#/body/${s.id}`}>{s.name}</a>)}<a href="#/feel">কোনোটাই মেলে না</a></nav>
           : <nav className="signs" aria-label="সব অনুভূতি"><a href="#/inside">কেমন লাগছে, কথা থেকে বাছি</a></nav>}
         <details><summary>এটা রোগ মাপে না</summary>
           <p>এটি শুধু শরীরের সাড়া দেখায়। কী হয়েছে, তা ডাক্তারই দেখে বলতে পারেন। কোথায় ছুঁলেন, সেটা কোথাও রাখা হয় না।</p>

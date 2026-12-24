@@ -55,7 +55,7 @@
   "head-tight": "muscle-1",
   "throat-tight": "breath-1",
   "belly-knot": "muscle-3",
-  "slow-hormones": "adrenaline-3",
+  "carrying": "adrenaline-3", "slow-hormones": "adrenaline-3",
   "cortisol": "adrenaline-3",
   "own-brake": "settle-1",
   "thinking-dims": "brain-2",
@@ -1091,7 +1091,7 @@
    "known": {"sure": "চাপ, মন খারাপ আর কিছু ওষুধে পায়খানা কষতে পারে।", "unsure": "একজনের কেন হলো, অনেক সময় একটা কারণ দিয়ে বলা যায় না।"}
   },
   {
-   "id": "period",
+   "id": "period", "body": "woman",
    "name": "মাসিক দেরি করে বা বন্ধ",
    "words": ["তারিখ পেরিয়ে গেছে", "কয়েক মাস হয়নি"],
    "group": "belly",
@@ -1169,7 +1169,7 @@
    "known": {"sure": "মাঝেমধ্যে হওয়া চাপ বা ক্লান্তি থেকে হতে পারে। চিকিৎসা আছে।", "unsure": "কারণ একেকজনের একেক রকম। শরীরের কারণও থাকে।"}
   },
   {
-   "id": "hot-flush",
+   "id": "hot-flush", "body": "woman",
    "name": "হঠাৎ গরমের ঢেউ, রাতে ঘাম",
    "words": ["গায়ে আগুন লাগে", "রাতে ভিজে উঠি"],
    "group": "chest",
@@ -1690,12 +1690,12 @@
    "age": "teen"
   },
   {
-   "id": "cycle",
+   "id": "cycle", "body": "woman",
    "name": "মাসিকের আগে মন",
    "words": ["এই কদিন সব বিরক্ত লাগে"],
    "group": "life",
    "steps": [
-    {"kind": "messenger", "text": "হরমোন ওঠে নামে। কেউ কেউ বেশি টের পান।", "moment": "slow-hormones", "evidence": ["nhs-pms"]},
+    {"kind": "messenger", "text": "হরমোন ওঠে নামে। কেউ কেউ বেশি টের পান।", "moment": "cycle-brain", "evidence": ["nhs-pms"]},
     {"kind": "feel", "text": "কান্না পায়, রাগ হয়, পেট ফাঁপে, ক্লান্ত লাগে।", "moment": "low-energy", "evidence": ["nhs-pms"]},
     {"kind": "passes", "text": "মাসিক শুরু হলে সাধারণত কমে।", "moment": "settled", "evidence": ["nhs-pmdd", "nhs-pms"]},
     {"kind": "now", "text": "দুই মাস তারিখ আর মন লিখে রাখুন।", "moment": "second-look", "evidence": ["nhs-pms"]}
@@ -1704,12 +1704,12 @@
    "doctor": {"first": "জীবন আটকে গেলে বা খুব মন ভেঙে গেলে ডাক্তার দেখান।", "alarms": ["harm"], "evidence": ["nhs-pms"]}
   },
   {
-   "id": "pregnancy",
+   "id": "pregnancy", "body": "expecting",
    "name": "পেটে সন্তান এলে",
    "words": ["কখনো খুশি, কখনো ভয়"],
    "group": "life",
    "steps": [
-    {"kind": "messenger", "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।", "moment": "slow-hormones", "evidence": ["nhs-preg-tired"]},
+    {"kind": "messenger", "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।", "moment": "carrying", "evidence": ["nhs-preg-tired"]},
     {"kind": "feel", "text": "অদ্ভুত স্বপ্ন, দুশ্চিন্তা, একা লাগা।", "moment": "dreaming", "evidence": ["nhs-preg-tired", "nhs-preg-mind"]},
     {"kind": "shows", "text": "চুপ হয়ে যান, কাঁদেন, কাউকে বলেন না।", "moment": "low-energy", "evidence": ["nhs-preg-mind"]},
     {"kind": "body", "text": "মায়ের উদ্বেগের সঙ্গে শিশুর যোগ মিলেছে, তবে ছোট।", "moment": "leaning-close", "evidence": ["rees-2018"]},
@@ -1719,7 +1719,7 @@
    "doctor": {"first": "আশাহীন লাগলে ডাক্তারকে বলুন। চলতি ওষুধ নিজে বন্ধ নয়।", "alarms": ["harm", "head", "seizure"], "evidence": ["nhs-preg-mind"]}
   },
   {
-   "id": "after-birth",
+   "id": "after-birth", "body": "woman",
    "name": "সন্তান হওয়ার পরে",
    "words": ["খুশি হওয়ার কথা, কান্না পায়"],
    "group": "life",
@@ -1738,12 +1738,12 @@
    }
   },
   {
-   "id": "menopause",
+   "id": "menopause", "body": "woman",
    "name": "মাসিক বন্ধের বয়সে",
    "words": ["হঠাৎ গরম লাগে"],
    "group": "life",
    "steps": [
-    {"kind": "messenger", "text": "ডিম্বাশয়ের হরমোন কমে, ওঠানামা করে।", "moment": "slow-hormones", "evidence": ["nhsw-menopause"]},
+    {"kind": "messenger", "text": "ডিম্বাশয়ের হরমোন কমে, ওঠানামা করে।", "moment": "cycle", "evidence": ["nhsw-menopause"]},
     {"kind": "body", "text": "হঠাৎ গরম ঢেউ, রাতে ঘাম, ধড়ফড়।", "moment": "heart-race", "evidence": ["nhs-menopause-symptoms", "nhsw-menopause"]},
     {"kind": "feel", "text": "মন খারাপ, ভুলে যাওয়া, ঘুম ভাঙা।", "moment": "wide-awake", "evidence": ["nhs-menopause-symptoms"]},
     {"kind": "passes", "text": "সাধারণত সাত থেকে নয় বছর। কারও প্রায় কিছুই হয় না।", "moment": "settled", "evidence": ["nhs-menopause-symptoms", "who-menopause"]},

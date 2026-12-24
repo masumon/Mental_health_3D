@@ -8,7 +8,8 @@
  * and the source that says so. A sign without a source for that problem goes to `todo` (a source exists, not shown yet)
  * or to `left` (no good source, or it does not belong). How it is used: docs/body-scene.md.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { shapeOf } from '../../src/body/picture.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -73,22 +74,22 @@ const P = {
   'control-at-home': { brain: 'guard', hormone: 'slow', signs: { startle: 'cleveland-hypervigilance', sleepless: 'who-vaw', 'tight-head': 'who-vaw', aches: 'cleveland-hypervigilance apa-stress', alone: 'who-vaw', period: 'cleveland-stress-period' } },
   'before-marriage': { brain: 'judged', hormone: 'judged', signs: { 'dry-mouth': 'nhs-dry-mouth openstax-ans', belly: 'nhs-stress apa-stress', 'worry-loop': 'nhs-stress nhs-gad', sleepless: 'nhs-gad' } },
   'first-year': { brain: 'judged', hormone: 'slow', signs: { appetite: 'apa-stress', aches: 'apa-stress', tired: 'nhs-stress egner-2023', 'tight-head': 'apa-stress nhs-stress', desire: 'nhs-libido' } },
-  pregnancy: { brain: ['a-thought', 'মন খারাপ বা উদ্বেগ কারও কারও এই সময়েই প্রথম আসে।', 'nhs-preg-mind'], hormone: ['slow-hormones', 'হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।', 'nhs-preg-tired'], signs: { tired: 'nhs-preg-tired', belly: 'nhs-preg-vomit nhs-preg-tired', sleepless: 'nhs-preg-tired', tears: 'nhs-preg-tired nhs-preg-mind', nightmare: 'nhs-preg-tired' } },
+  pregnancy: { body: 'expecting', brain: ['a-thought', 'মন খারাপ বা উদ্বেগ কারও কারও এই সময়েই প্রথম আসে।', 'nhs-preg-mind'], hormone: ['carrying', 'হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।', 'nhs-preg-tired'], signs: { tired: 'nhs-preg-tired', belly: 'nhs-preg-vomit nhs-preg-tired', sleepless: 'nhs-preg-tired', tears: 'nhs-preg-tired nhs-preg-mind', nightmare: 'nhs-preg-tired' } },
   postpartum: { brain: 'night', hormone: ['slow-hormones', 'প্রথম দিনেই হরমোন দ্রুত আগের মাপে নামে।', 'womenshealth-ppd'], signs: { tears: 'nhs-postnatal-depression', sleepless: 'nhs-postnatal-depression witkowska-2024', flat: 'nhs-postnatal-depression', tired: 'nhs-tiredness womenshealth-ppd', anger: 'nhs-best-start-crying', desire: 'nhs-libido', 'blocked-nose': 'cleveland-tears' } },
   childless: { brain: 'sad', hormone: 'slow', signs: { throat: 'mariecurie-grief', 'chest-tight': 'mariecurie-grief', sleepless: 'mariecurie-grief', tears: 'nhs-grief', tired: 'apa-stress mariecurie-grief', alone: 'rcpsych-depression', 'blocked-nose': 'cleveland-tears', desire: 'nhs-libido', period: 'cleveland-stress-period' } },
   'caught-between': { brain: 'dims', hormone: 'judged', signs: { 'tight-head': 'nhs-stress nimh-men', belly: 'nhs-stress nimh-men', aches: 'apa-stress', pounding: 'apa-stress nhs-stress', anger: 'nimh-men nhs-anger', sleepless: 'nimh-men' } },
   'hurt-at-home': { brain: 'guard', hormone: 'judged', signs: { startle: 'cleveland-hypervigilance', aches: 'cleveland-hypervigilance', sleepless: 'nimh-men cleveland-hypervigilance', 'tight-head': 'nhs-stress nimh-men', belly: 'nhs-stress nimh-men', alone: 'huntley-2019' } },
   'after-divorce': { brain: 'sad', hormone: 'slow', signs: { sleepless: 'healthdirect-divorce richards-2020', belly: 'apa-stress konturek-2011', tired: 'nhs-tiredness nhs-depression-symptoms', tears: 'nhs-grief', anger: 'nhs-grief', 'blocked-nose': 'cleveland-tears', period: 'cleveland-stress-period' } },
-  'two-homes': { brain: 'hurt', hormone: 'slow', signs: { pounding: 'mccorry-2007 openstax-ans', throat: 'hey-globus', sleepless: 'richards-2020 goldstein-2013', tears: 'naseer-2021', 'tight-head': 'apa-stress', belly: 'apa-stress', 'blocked-nose': 'cleveland-tears' } },
+  'two-homes': { body: 'woman', brain: 'hurt', hormone: 'slow', signs: { pounding: 'mccorry-2007 openstax-ans', throat: 'hey-globus', sleepless: 'richards-2020 goldstein-2013', tears: 'naseer-2021', 'tight-head': 'apa-stress', belly: 'apa-stress', 'blocked-nose': 'cleveland-tears' } },
   carer: { brain: 'night', hormone: ['cortisol', 'চাপ না থামলে শরীর ক্ষয় হয়। এই সাড়ায় কর্টিসলও থাকে।', 'mcewen-2019 dickerson-kemeny-2004'], signs: { tired: 'nhs-tiredness', aches: 'owh-caregiver', 'tight-head': 'owh-caregiver', sleepless: 'owh-caregiver', anger: 'owh-caregiver fca-frustration', twitch: 'nhs-twitching' } },
-  'wife-left-home': { brain: 'night', hormone: 'slow', signs: { 'tight-head': 'apa-stress', aches: 'apa-stress', sleepless: 'goldstein-2013 richards-2020', tired: 'nhs-tiredness nhs-iron-anaemia', alone: 'nhs-loneliness' } },
+  'wife-left-home': { body: 'woman', brain: 'night', hormone: 'slow', signs: { 'tight-head': 'apa-stress', aches: 'apa-stress', sleepless: 'goldstein-2013 richards-2020', tired: 'nhs-tiredness nhs-iron-anaemia', alone: 'nhs-loneliness' } },
   // --- often mistaken
   voices: { brain: ['a-thought', 'বাইরে শব্দ নেই। তবু কথা শোনার জায়গা সক্রিয় হতে দেখা গেছে।', 'jardri-voices'], hormone: 'fast', signs: { pounding: 'openstax-ans', shaking: 'openstax-ans', breath: 'openstax-ans', sleepless: 'nhs-psychosis sleep-dissociation-2015', alone: 'nimh-psychosis' } },
   ocd: { brain: ['second-look', '"বিপদ কেটে গেছে", এই সংকেত দুর্বল থাকতে পারে।', 'shephard-2021'], hormone: 'fast', signs: { 'worry-loop': 'nhs-ocd-symptoms', pounding: 'nhs-ocd-symptoms openstax-ans', 'raw-hands': 'nhs-wales-dermatitis nhs-ocd-symptoms' } },
   bipolar: { brain: ['thinking-dims', 'চিন্তা কখনো খুব দ্রুত, কখনো থেমে যাওয়া। কারণ পুরো জানা নেই।', 'nhs-bipolar'], signs: { sleepless: 'nhs-bipolar rcpsych-bipolar', anger: 'nhs-bipolar', tired: 'nhs-bipolar', flat: 'nhs-bipolar' }, left: { hormone: 'একটা হরমোন বা রাসায়নিককে কারণ বলা যায় না। সূত্রও তা বলে না।' } },
   'jinn-or-fit': { brain: ['far-away', 'মস্তিষ্কের গঠন ঠিক আছে। জায়গাগুলোর একসঙ্গে কাজের ধরন বদলায়।', 'ninds-fnd'], hormone: 'fast', signs: { shaking: 'nhsscot-fds', unreal: 'nhs-dissociative nhsscot-fds', pounding: 'nhs-anxiety-fear-panic', breath: 'nhs-anxiety-fear-panic', goosebumps: 'cleveland-goosebumps' } },
   epilepsy: { brain: ['alarm-brain', 'একদল কোষে হঠাৎ বাড়তি বিদ্যুৎ সংকেত।', 'who-epilepsy'], signs: { unreal: 'nidirect-epilepsy epilepsy-action', tired: 'epilepsy-action', foggy: 'epilepsy-action' }, left: { hormone: 'খিঁচুনি হরমোনের কাজ নয়, কোষের বিদ্যুৎ সংকেত।', heart: 'হৃৎপিণ্ডের কারণে পড়ে যাওয়া আলাদা জিনিস। ডাক্তার দেখে বলবেন।' } },
-  'storm-inside': { brain: 'judged', hormone: 'fast', signs: { anger: 'shimbo-2024 nhs-mood-swings-empty', pounding: 'statpearls-stress', aches: 'statpearls-stress apa-stress', flat: 'nhs-mood-swings-empty', tears: 'crying-review-2018' } },
+  'storm-inside': { body: 'man', brain: 'judged', hormone: 'fast', signs: { anger: 'shimbo-2024 nhs-mood-swings-empty', pounding: 'statpearls-stress', aches: 'statpearls-stress apa-stress', flat: 'nhs-mood-swings-empty', tears: 'crying-review-2018' } },
   // --- work, money, relationships
   men: { brain: 'dims', hormone: 'slow', signs: { jaw: 'apa-stress nhs-tmd', 'chest-tight': 'nhs-stress nimh-men', 'tight-head': 'nimh-men apa-stress', sleepless: 'nimh-men', appetite: 'apa-stress', anger: 'nimh-men wahid-2021', belly: 'nimh-men', desire: 'nhs-libido', twitch: 'nhs-twitching' } },
   anger: { head: [-0.06, 0.13], brain: 'dims', hormone: 'fast', signs: { anger: 'nhs-anger', pounding: 'nhs-anger', aches: 'nhs-anger openstax-ans', 'hot-head': 'nhs-anger wahid-2021', shaking: 'nhs-tremor' } },
@@ -97,7 +98,7 @@ const P = {
   breakup: { brain: 'hurt', hormone: 'slow', signs: { tears: 'ccf-breakup', appetite: 'apa-stress', sleepless: 'ccf-breakup nhs-depression-symptoms', anger: 'brook-breakup', tired: 'nhs-tiredness', alone: 'nhs-loneliness', 'blocked-nose': 'cleveland-tears' } },
   // --- the young
   'child-fear': { brain: 'fear', hormone: 'fast', signs: { belly: 'nhs-child-anxiety rch-anxiety', pounding: 'openstax-adrenal cdc-child-anxiety', tears: 'nhs-child-anxiety', anger: 'nhs-child-anger nhs-child-anxiety', nightmare: 'nhs-nightmares nhs-child-anxiety', 'tight-head': 'rch-anxiety', 'wet-bed': 'nhs-bedwetting' }, age: 'child' },
-  'two-mirrors': { place: 'bichana', brain: ['thinking-dims', 'ভেবে থামার অংশ সবার শেষে পাকে।', 'nimh-teen-brain'], hormone: ['slow-hormones', 'মস্তিষ্কের ডাকে হরমোন বের হতে শুরু করে। তাই বয়ঃসন্ধি।', 'raisingchildren-puberty'], signs: { anger: 'nhs-pms shimbo-2024', sleepless: 'raisingchildren-puberty cdc-sleep', tired: 'nhs-pms', growing: 'raisingchildren-puberty', period: 'nhs-wales-periods cleveland-stress-period' }, age: 'teen' },
+  'two-mirrors': { body: 'girl', place: 'bichana', brain: ['thinking-dims', 'ভেবে থামার অংশ সবার শেষে পাকে।', 'nimh-teen-brain'], hormone: ['slow-hormones', 'মস্তিষ্কের ডাকে হরমোন বের হতে শুরু করে। তাই বয়ঃসন্ধি।', 'raisingchildren-puberty'], signs: { anger: 'nhs-pms shimbo-2024', sleepless: 'raisingchildren-puberty cdc-sleep', tired: 'nhs-pms', growing: 'raisingchildren-puberty', period: 'nhs-wales-periods cleveland-stress-period' }, age: 'teen' },
   'exam-bullying': { brain: ['thinking-dims', 'চাপের সময় জানা জিনিসও মনে আনা কঠিন হয়।', 'shields-2017 yang-2018'], hormone: 'fast', signs: { belly: 'nhs-exam-stress', 'tight-head': 'nhs-exam-stress', sleepless: 'nhs-exam-stress', foggy: 'shields-2017', appetite: 'nhs-exam-stress', pounding: 'openstax-ans', sweat: 'mind-anxiety-symptoms', twitch: 'nhs-twitching' }, age: 'teen' },
   'online-threat': { brain: 'judged', hormone: 'fast', signs: { shaking: 'nhs-tremor openstax-ans', pounding: 'mccorry-2007', belly: 'nhs-child-anxiety', sleepless: 'apa-stress nhs-insomnia', tears: 'nhs-child-anxiety', alone: 'rahman-2023' }, age: 'teen' },
   'all-eyes': { brain: 'judged', hormone: 'judged', signs: { blush: 'nhs-social-anxiety', shaking: 'nhs-social-anxiety nhs-tremor', throat: 'hey-globus', pounding: 'nhs-social-anxiety', 'dry-mouth': 'nhs-dry-mouth openstax-ans', alone: 'nhs-social-anxiety', sweat: 'nhs-social-anxiety' } },
@@ -109,7 +110,7 @@ const P = {
   'child-away': { brain: ['alarm-brain', 'চেনা গলা নেই, চেনা গন্ধ নেই। মস্তিষ্ক সাবধান হয়।', 'aboutkidshealth-homesick kyriakoulis-2025'], hormone: 'slow', signs: { tears: 'aboutkidshealth-homesick', belly: 'aboutkidshealth-homesick', appetite: 'aboutkidshealth-homesick', sleepless: 'aboutkidshealth-homesick thi-2021', throat: 'hey-globus', 'tight-head': 'aboutkidshealth-homesick' }, age: 'child' },
   'quiet-child': { brain: ['alarm-brain', 'কথা বলার ডাক এলেই মস্তিষ্ক বিপদ ধরে। শরীর জমে যায়।', 'nhs-selective-mutism'], hormone: 'fast', signs: { throat: 'nhs-selective-mutism hey-globus', unreal: 'nhs-selective-mutism', belly: 'nhs-child-anxiety-disorders' }, age: 'child' },
   // --- phone, drugs, gambling
-  'one-more': { place: 'dupur', brain: 'pull', hormone: ['asleep', 'পর্দার আলো মেলাটোনিন কমায়। ঘুমের ডাক দেরিতে আসে।', 'lebourgeois-2017 statpearls-melatonin'], signs: { sleepless: 'lebourgeois-2017', 'tight-head': 'cleveland-eye-strain', aches: 'cleveland-eye-strain', foggy: 'yang-2018 nhs-tiredness', 'dry-eyes': 'cleveland-eye-strain', twitch: 'nhs-twitching' }, age: 'teen' },
+  'one-more': { body: 'teen', place: 'dupur', brain: 'pull', hormone: ['asleep', 'পর্দার আলো মেলাটোনিন কমায়। ঘুমের ডাক দেরিতে আসে।', 'lebourgeois-2017 statpearls-melatonin'], signs: { sleepless: 'lebourgeois-2017', 'tight-head': 'cleveland-eye-strain', aches: 'cleveland-eye-strain', foggy: 'yang-2018 nhs-tiredness', 'dry-eyes': 'cleveland-eye-strain', twitch: 'nhs-twitching' }, age: 'teen' },
   'shame-cycle': { brain: 'pull', hormone: 'judged', signs: { 'worry-loop': 'nm-pornography-2026', flat: 'nm-pornography-2026', alone: 'nm-pornography-2026' }, left: { sex: 'শরীরের ক্ষতির যেসব কথা লোকে বলে, তার ভালো সূত্র নেই।' } },
   'coming-back': { brain: 'pull', hormone: 'want', signs: { shaking: 'nhs-alcohol-2026', pounding: 'nhs-alcohol-2026', sleepless: 'nhs-alcohol-2026 nida-treatment', 'worry-loop': 'nida-treatment', flat: 'nida-treatment', sweat: 'nhs-alcohol-2026' } },
   gambling: { brain: 'pull', hormone: 'want', signs: { pounding: 'openstax-ans nhs-stress', shaking: 'openstax-ans', sleepless: 'rcpsych-gambling', appetite: 'rcpsych-gambling', 'worry-loop': 'rcpsych-gambling', alone: 'rcpsych-gambling' } },
@@ -119,7 +120,7 @@ const P = {
   grief: { brain: 'sad', hormone: 'slow', signs: { throat: 'mariecurie-grief hey-globus', 'chest-tight': 'mariecurie-grief', appetite: 'mariecurie-grief', sleepless: 'mariecurie-grief', tired: 'nhs-grief mariecurie-grief', tears: 'nhs-grief crying-review-2018', 'blocked-nose': 'cleveland-tears crying-review-2018' } },
   'children-away': { brain: ['wide-awake', 'গরম লাগা, ঘুম ভাঙা, একা ঘর। তিনটা একসঙ্গে মনকে ভারী করে।', 'nhs-loneliness nhs-menopause-symptoms'], hormone: ['slow-hormones', 'ডিম্বাশয়ের হরমোন কমে, ওঠানামা করে।', 'nhsw-menopause'], signs: { pounding: 'nhs-menopause-symptoms', sleepless: 'nhs-menopause-symptoms', foggy: 'nhs-menopause-symptoms', tears: 'nhsw-menopause', alone: 'nhs-loneliness', tired: 'nhs-tiredness', 'hot-flush': 'nhsw-menopause nhs-menopause-symptoms', desire: 'nhs-libido' } },
   'old-age': { brain: 'low', hormone: 'low', signs: { tired: 'nhs-depression-symptoms', aches: 'nia-depression', appetite: 'nia-depression', sleepless: 'nhs-depression-symptoms', foggy: 'nhs-memory', alone: 'nhs-loneliness', constipation: 'nhsw-constipation' }, age: 'older' },
-  'long-illness': { brain: ['body-watched', 'পা নেই, তবু তার খবর আসে। মস্তিষ্ক সেটা সত্যিই টের পায়।', 'cam-phantom'], signs: { tired: 'nhs-dialysis rcpsych-physical', dizzy: 'nhs-dialysis', sleepless: 'rcpsych-physical', appetite: 'rcpsych-physical', anger: 'kcuk-haemodialysis', alone: 'rcpsych-physical' }, left: { hormone: 'রোগভেদে আলাদা। এক কথায় বলার সূত্র নেই।' } },
+  'long-illness': { body: 'man', brain: ['body-watched', 'পা নেই, তবু তার খবর আসে। মস্তিষ্ক সেটা সত্যিই টের পায়।', 'cam-phantom'], signs: { tired: 'nhs-dialysis rcpsych-physical', dizzy: 'nhs-dialysis', sleepless: 'rcpsych-physical', appetite: 'rcpsych-physical', anger: 'kcuk-haemodialysis', alone: 'rcpsych-physical' }, left: { hormone: 'রোগভেদে আলাদা। এক কথায় বলার সূত্র নেই।' } },
   // --- care: what a helper sees. The signs are those of the person beside them.
   'first-minutes': { brain: 'fear', hormone: 'fast', signs: { dying: 'mind-panic-help nhs-anxiety-fear-panic', 'chest-tight': 'nhs-chest-pain', 'blood-faint': 'nhs-fainting' } },
   'when-to-go': { brain: 'low', signs: { 'chest-tight': 'nhs-chest-pain', numb: 'nhs-stroke', sleepless: 'nhs-low-mood' }, left: { hormone: 'এই গল্প কখন যেতে হবে তা নিয়ে। হরমোন এখানে কাজে লাগে না।' } },
@@ -173,6 +174,19 @@ const FEET = { pounding: 'jolt', 'chest-tight': 'jolt', startle: 'jolt', breath:
 const KEEP = ['atur'], LYING = ['asleep', 'frozen', 'side', 'rested', 'abed'], STANDING = ['standing', 'stand', 'rooted', 'heed', 'footing'];
 
 const age = (p) => p.age ?? 'adult';
+/** People drawn as women and girls (tools/people/people.mjs), and who sits where when a story does not say. */
+const WOMEN = new Set([...readFileSync(new URL('tools/people/people.mjs', root), 'utf8').matchAll(/^ {2}(\w+): \{[^\n]*?sex: 'female'/gm)].map((m) => m[1]));
+const LIVES = Object.assign({}, ...readdirSync(new URL('src/stage/places/', root)).filter((f) => f.endsWith('.ts')).map((f) => {
+  const s = readFileSync(new URL(`src/stage/places/${f}`, root), 'utf8'), who = s.match(/id: 'hero', who: '(\w+)'/)?.[1];
+  return who ? { [f.slice(0, -3)]: who } : {};
+}));
+/** The outline of the body: the person seen in this place, unless the row says it. A grown man's needs no name. */
+function bodyOf(id, p, place) {
+  if (p.body) return p.body === 'man' ? undefined : p.body;
+  const who = lessons.get(id).casting?.[place]?.hero ?? LIVES[place];
+  if (!who && place && age(p) !== 'child') throw new Error(`${id}: say in its row whose body it is (body: 'man', 'woman', 'girl' or 'teen')`);
+  return shapeOf(age(p), WOMEN.has(who) ? 'woman' : 'man');
+}
 export function build() {
   const out = [];
   for (const t of topics) {
@@ -192,7 +206,7 @@ export function build() {
     const lying = LYING.includes(usual), chair = !lying && !KEEP.includes(place) && ['sit', 'tired', 'toLeft', 'ground'].some((x) => used.has(x)), feet = STANDING.includes(usual);
     const step = (x) => { const [moment, text, ev] = typeof x === 'string' ? null : x; return { moment, text, evidence: split(ev) }; };
     out.push({
-      id: t.id, ...(age(p) !== 'adult' ? { age: age(p) } : {}), place, ...(usual ? { pose: usual } : {}), ...(p.head ? { head: p.head } : {}),
+      id: t.id, ...(age(p) !== 'adult' ? { age: age(p) } : {}), ...(bodyOf(t.id, p, place) ? { body: bodyOf(t.id, p, place) } : {}), place, ...(usual ? { pose: usual } : {}), ...(p.head ? { head: p.head } : {}),
       brain: step(typeof p.brain === 'string' ? BRAIN[p.brain] : p.brain),
       ...(p.hormone ? { hormone: step(typeof p.hormone === 'string' ? HORMONE[p.hormone] : p.hormone) } : {}),
       signs: Object.entries(p.signs).map(([id, ev]) => { if (!SIGNS[id] || !inside.signs.some((s) => s.id === id)) throw new Error(`${t.id}: unknown sign ${id}`); const pose = hold(id); return { id, spot: SIGNS[id][0], ...(pose ? { pose } : {}), evidence: split(ev) }; }),

@@ -179,6 +179,7 @@
   },
   {
    "id": "tension",
+   "body": "woman",
    "place": "uthan",
    "pose": "press",
    "brain": {
@@ -302,6 +303,7 @@
   },
   {
    "id": "unreality",
+   "body": "woman",
    "place": "campus",
    "pose": "absent",
    "brain": {
@@ -391,6 +393,7 @@
   },
   {
    "id": "nightmares",
+   "body": "woman",
    "place": "khat",
    "pose": "frozen",
    "brain": {
@@ -464,6 +467,7 @@
   },
   {
    "id": "low-mood",
+   "body": "woman",
    "place": "uthan",
    "pose": "low",
    "brain": {
@@ -656,6 +660,7 @@
   },
   {
    "id": "phobia",
+   "body": "woman",
    "place": "lift",
    "pose": "rooted",
    "brain": {
@@ -745,6 +750,7 @@
   },
   {
    "id": "control-at-home",
+   "body": "woman",
    "place": "bhara",
    "pose": "hold",
    "brain": {
@@ -816,6 +822,7 @@
   },
   {
    "id": "before-marriage",
+   "body": "woman",
    "place": "kone",
    "pose": "wipe",
    "brain": {
@@ -873,6 +880,7 @@
   },
   {
    "id": "first-year",
+   "body": "woman",
    "place": "heshel",
    "pose": "tired",
    "brain": {
@@ -937,6 +945,7 @@
   },
   {
    "id": "pregnancy",
+   "body": "expecting",
    "place": "brishti",
    "pose": "belly",
    "brain": {
@@ -947,7 +956,7 @@
     ]
    },
    "hormone": {
-    "moment": "slow-hormones",
+    "moment": "carrying",
     "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।",
     "evidence": [
      "nhs-preg-tired"
@@ -1000,6 +1009,7 @@
   },
   {
    "id": "postpartum",
+   "body": "woman",
    "place": "atur",
    "pose": "cradleAway",
    "brain": {
@@ -1080,6 +1090,7 @@
   },
   {
    "id": "childless",
+   "body": "woman",
    "place": "akika",
    "pose": "toLeft",
    "brain": {
@@ -1323,6 +1334,7 @@
   },
   {
    "id": "after-divorce",
+   "body": "woman",
    "place": "adha",
    "pose": "gaze",
    "brain": {
@@ -1515,6 +1527,7 @@
   },
   {
    "id": "memory",
+   "body": "woman",
    "place": "ranna",
    "pose": "standing",
    "brain": {
@@ -1609,6 +1622,7 @@
   },
   {
    "id": "jinn-or-fit",
+   "body": "woman",
    "place": "sondhya",
    "pose": "absent",
    "brain": {
@@ -1898,6 +1912,7 @@
   },
   {
    "id": "attraction",
+   "body": "woman",
    "place": "poth",
    "pose": "phone",
    "brain": {
@@ -1946,6 +1961,7 @@
   {
    "id": "child-fear",
    "age": "child",
+   "body": "child",
    "place": "tuni",
    "pose": "storm",
    "brain": {
@@ -2030,6 +2046,7 @@
   {
    "id": "two-mirrors",
    "age": "teen",
+   "body": "girl",
    "place": "bichana",
    "pose": "bagSit",
    "brain": {
@@ -2095,6 +2112,7 @@
   {
    "id": "exam-bullying",
    "age": "teen",
+   "body": "teen",
    "place": "porar",
    "pose": "blank",
    "brain": {
@@ -2183,6 +2201,7 @@
   {
    "id": "online-threat",
    "age": "teen",
+   "body": "girl",
    "place": "janala",
    "pose": "phone",
    "brain": {
@@ -2255,6 +2274,7 @@
   },
   {
    "id": "all-eyes",
+   "body": "woman",
    "place": "klas",
    "pose": "paper",
    "brain": {
@@ -2336,6 +2356,7 @@
   {
    "id": "autism",
    "age": "child",
+   "body": "child",
    "place": "chorki",
    "pose": "cover",
    "brain": {
@@ -2393,6 +2414,7 @@
   {
    "id": "adhd",
    "age": "child",
+   "body": "child",
    "place": "shreni",
    "pose": "gaze",
    "brain": {
@@ -2424,6 +2446,7 @@
   {
    "id": "food-and-body",
    "age": "teen",
+   "body": "girl",
    "place": "thala",
    "pose": "ground",
    "brain": {
@@ -2505,6 +2528,7 @@
   {
    "id": "one-more",
    "age": "teen",
+   "body": "teen",
    "place": "dupur",
    "pose": "phone",
    "brain": {
@@ -2758,6 +2782,7 @@
   },
   {
    "id": "after-flood",
+   "body": "woman",
    "place": "badh",
    "pose": "startle",
    "brain": {
@@ -2937,6 +2962,7 @@
   },
   {
    "id": "grief",
+   "body": "woman",
    "place": "kash",
    "pose": "toLeft",
    "brain": {
@@ -3019,6 +3045,7 @@
   },
   {
    "id": "children-away",
+   "body": "woman",
    "place": "baranda",
    "pose": "tired",
    "brain": {
@@ -3232,6 +3259,7 @@
   },
   {
    "id": "when-to-go",
+   "body": "woman",
    "place": "uthan",
    "pose": "press",
    "brain": {
@@ -3270,6 +3298,7 @@
   },
   {
    "id": "practice",
+   "body": "woman",
    "place": "pukur",
    "pose": "belly",
    "brain": {
@@ -3420,6 +3449,7 @@
   {
    "id": "slow-learning",
    "age": "child",
+   "body": "child",
    "place": "matirghor",
    "pose": "hold",
    "brain": {
@@ -3470,6 +3500,7 @@
   {
    "id": "child-bride",
    "age": "teen",
+   "body": "girl",
    "place": "chula",
    "pose": "stir",
    "brain": {
@@ -3615,6 +3646,7 @@
   {
    "id": "child-away",
    "age": "child",
+   "body": "child",
    "place": "hostel",
    "pose": "huddle",
    "brain": {
@@ -3687,6 +3719,7 @@
   },
   {
    "id": "two-homes",
+   "body": "woman",
    "place": "duighor",
    "pose": "huddle",
    "brain": {
@@ -3768,6 +3801,7 @@
   {
    "id": "quiet-child",
    "age": "child",
+   "body": "child",
    "place": "bencho",
    "pose": "sit",
    "brain": {
@@ -3815,6 +3849,7 @@
   },
   {
    "id": "carer",
+   "body": "woman",
    "place": "sebaghor",
    "pose": "toLeft",
    "brain": {
@@ -3950,6 +3985,7 @@
   },
   {
    "id": "wife-left-home",
+   "body": "woman",
    "place": "dughori",
    "pose": "notice",
    "brain": {

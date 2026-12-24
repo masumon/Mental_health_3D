@@ -1,4 +1,4 @@
-import type { AgeId } from '../body/picture.mjs';
+import type { AgeId, ShapeId } from '../body/picture.mjs';
 import type { PlaceId } from '../stage/places/ids';
 import type { PoseId } from '../stage/poses';
 
@@ -9,6 +9,8 @@ export interface Doctor { first: string; alarms: string[]; evidence: string[] }
 /** One thing a person feels (a sign), or one way through the body (a journey). */
 export interface Inside {
   id: string; name: string; words: string[]; group: string; steps: InsideStep[];
+  /** Only in this body: a woman's, or one that carries a child. */
+  body?: 'woman' | 'expecting';
   /** Read the warning signs before anything else: this can also be an illness that cannot wait. */
   check?: boolean;
   /** Whose body is drawn. Left out where the viewer may choose. */
@@ -39,7 +41,9 @@ export const loadInside = () => (kept ??= import('./inside.json').then((m) => m.
 export interface ProblemSign { id: string; spot: 'head' | 'face' | 'neck' | 'chest' | 'belly' | 'hands' | 'back' | 'whole'; pose?: PoseId; evidence: string[] }
 interface ProblemStep { moment: string; text: string; evidence: string[] }
 /** A problem and the signs that belong to it. `id` is the lesson's. Written by tools/content/problems.mjs */
-export interface Problem { id: string; age?: AgeId; place: PlaceId | null; pose?: PoseId;
+export interface Problem { id: string; age?: AgeId;
+  /** The outline of this person's body. Without one, a grown man's. */
+  body?: ShapeId; place: PlaceId | null; pose?: PoseId;
   /** Metres sideways and up, where this pose holds the head elsewhere than the room's close picture expects. */
   head?: [number, number];
   brain: ProblemStep; hormone?: ProblemStep; signs: ProblemSign[] }

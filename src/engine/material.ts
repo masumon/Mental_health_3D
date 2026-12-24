@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SHAPE_GLSL, shapeUniforms } from './shape';
 import type { PartSpec, Tier } from './types';
 
 export interface SharedUniforms {
@@ -142,14 +143,21 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     ...material.defines,
     MOTION: spec.motion ? MOTION_ID[spec.motion] : 0,
     TISSUE: tier === 'high' ? TEXTURE_ID[spec.texture ?? 'none'] : 0,
+    // What is drawn many times enlarged is no part of the person's outline.
+    ...(spec.form && spec.form !== 'thyroid' ? {} : { BENDS: 1 }),
     ...(spec.cuttable ? { CUTTABLE: 1 } : {}),
     ...(spec.id === 'skin' ? { SKIN_FADE: 1 } : {}),
   };
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, shared, uniforms);
+    Object.assign(shader.uniforms, shared, uniforms, shapeUniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute vec4 color;\nvarying float vAo;\n${DEFORM}`)
-      .replace('#include <begin_vertex>', `vec3 transformed = deform(position); vP = position; vAo = color.r;`);
+      .replace('#include <common>', `#include <common>\nattribute vec4 color;\nvarying float vAo;\n${SHAPE_GLSL}\n${DEFORM}`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+  vec3 transformed = deform(position); vP = position; vAo = color.r;
+#ifdef BENDS
+  bend(transformed, objectNormal, MOTION == 7 ? 1. : 0.);
+#endif`)
+      .replace('#include <begin_vertex>', '');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
 uniform float uGhost, uAlpha, uHi, uCut; uniform vec3 uHiColor; varying vec3 vP; varying float vAo;
@@ -208,6 +216,6 @@ ${NOISE}`)
 #endif
 #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => `tissue-${spec.motion ?? 0}-${spec.texture ?? 0}-${spec.cuttable ? 1 : 0}-${spec.id === 'skin'}-${tier}`;
+  material.customProgramCacheKey = () => `tissue-${spec.motion ?? 0}-${spec.texture ?? 0}-${spec.cuttable ? 1 : 0}-${spec.id === 'skin'}-${material.defines!.BENDS ?? 0}-${tier}`;
   return { material, uniforms };
 }

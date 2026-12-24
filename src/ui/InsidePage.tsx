@@ -11,7 +11,7 @@ import { Icon } from './icons';
 import { ProblemPage } from './ProblemPage';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
-import { useEnlarged, useInside } from './useInside';
+import { useBody, useEnlarged, useInside, useSex } from './useInside';
 
 /** "What is happening inside me, and why": one feeling, told by the moving body in a few short steps. `#/body/<id>` */
 export const InsidePage = ({ id }: { id: string }) => (id.startsWith('of-') ? <ProblemPage id={id.slice(3)} /> : <Feeling id={id} />);
@@ -38,6 +38,8 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
   /** Signs that can also be an emergency ask about that first. */
   const [asked, setAsked] = useState(!x.check);
   const [age, setAge] = useState<AgeId>(x.age ?? 'adult');
+  const [sex, setSex] = useSex();
+  const seen = useBody(age, x.body ? 'woman' : sex, x.body);
   const [at, setAt] = useState(0);
   /** Where the voice was last asked to start. A new object starts it again, even at the same step. */
   const [start, setStart] = useState({ from: 0 });
@@ -47,7 +49,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
   const frame = frames[at]!;
   const last = at === frames.length - 1;
   const shown = asked ? frame.moment : 'at-rest';
-  const state = useMemo<SceneState>(() => ({ ...moment(shown, age) }), [shown, age]);
+  const state = useMemo<SceneState>(() => { const m = moment(shown, age); return { ...m, view: seen(m.view) }; }, [shown, age, seen]);
   const alarms = (x.doctor?.alarms ?? []).filter((a) => a !== 'harm').map((a) => data.alarms[a]!.text);
   const harm = x.doctor?.alarms.includes('harm');
   const who = BODY.ages.find((a) => a.id === age)!;
@@ -99,6 +101,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
             {!x.age && at < x.steps.length && x.group !== 'life' && (
               <div className="spots ages" role="group" aria-label="কার শরীর">
                 {BODY.ages.map((a) => <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>{a.name}</button>)}
+                {!x.body && age !== 'child' && <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>নারী</button>}
               </div>
             )}
             {age !== 'adult' && at === 0 && <p className="age-note" aria-live="polite">{who.lines[0]}</p>}
