@@ -23,7 +23,7 @@ const braced = { ...person, ...all(CORTEX, 'solid'), amygdala: 'solid', hypothal
 export default {
   schemaVersion: '1.1.0',
   id: 'caught-between',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'মাঝখানে আটকে পড়া মানুষ',
   subtitle: 'আনিসের উঠান, একটা বাঁশ আর একটা শার্ট',
   audience: 'যে পুরুষ সবার মাঝখানে দাঁড়িয়ে আছেন, আর তাঁর স্ত্রী, মা, বাবা, ভাইবোন ও বন্ধু',
@@ -60,11 +60,12 @@ export default {
       id: 'aj-body', title: 'না বলা কথা শরীরে', beat: 'body', lens: 'inside', setting: 'rural',
       state: start('bansh', 'body', { ...only, stretch: 1, mood: 0.15, glow: ['hot-neck', 'hot-belly'], poses: { hero: 'neck' } }, { physiology: worn }),
       segments: [
-        { text: 'ঘাড় শক্ত। মাথা ধরা। পেটে মোচড়।', ev: ['nhs-stress', 'nimh-men'] },
-        { text: 'চাপে হৃৎপিণ্ড জোরে চলে, পেশি শক্ত হয়।', ev: ['apa-stress'], cue: { ...into('person', braced, { glow: [] }), physiology: rising, paths: ['sympathetic', 'motor'] } },
+        { text: 'ঘাড় শক্ত। মাথা ধরা।', ev: ['nhs-stress', 'nimh-men'] },
+        { id: 'aj-body-1b', text: 'পেটে মোচড়।', ev: ['nhs-stress', 'nimh-men'], cue: { stage: { poses: { hero: 'cramp' }, glow: ['hot-belly'] } } },
+        { text: 'চাপে হৃৎপিণ্ড জোরে চলে, পেশি শক্ত হয়।', ev: ['apa-stress'], cue: { ...into('person', braced, { glow: [], poses: { hero: 'sit' } }), physiology: rising, paths: ['sympathetic', 'motor'] } },
         { text: 'কিডনির ওপরের ছোট গ্রন্থি থেকে কর্টিসল আসে।', ev: ['openstax-adrenal', 'apa-stress'], cue: { view: 'torso', highlight: ['adrenals'] } },
-        { text: 'হাতে কিছু নেই, আবার সবাই বিচার করছে। পরীক্ষায় এমন চাপেই কর্টিসল বেশি বেড়েছে।', ev: ['dickerson-kemeny-2004'] },
-        { text: 'বুকে চাপ বা ব্যথা না কমলে টেনশন ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-chest-pain', 'bd-999'], cue: { ...back('face', { glow: [], poses: { hero: 'sit' } }), physiology: worn, overlay: 'emergency' } },
+        { text: 'হাতে কিছু নেই, আবার সবাই বিচার করছে। পরীক্ষায় এমন চাপেই কর্টিসল বেশি বেড়েছে।', ev: ['dickerson-kemeny-2004'], cue: { ...back('family', { ...house, glow: [], poses: { hero: 'ashamed' } }), highlight: [], paths: [], ease: 5 } },
+        { text: 'বুকে চাপ বা ব্যথা না কমলে টেনশন ভেবে বসে থাকবেন না। ৯৯৯ নম্বরে ফোন করুন।', ev: ['nhs-chest-pain', 'bd-999'], cue: { ...back('face', { ...only, glow: [], poses: { hero: 'sit' } }), physiology: worn, overlay: 'emergency' } },
       ],
     },
     {
@@ -94,13 +95,13 @@ export default {
       state: start('bansh', 'baba', { away: ['ma', 'bou', 'bon', 'near', 'beside'], stretch: 0.8, mood: 0.2 }, { physiology: worn }),
       segments: [
         { text: 'কাল জমির কাগজে সই দিবি। কথা হয়ে গেছে।', ev: [], ...baba },
-        { text: 'তাঁর জীবনের সিদ্ধান্ত। তিনি জানলেন সবার শেষে।', ev: [], cue: { view: 'face', stage: { thoughts: ['আমার মত কোথায়?'], poses: { hero: 'blank' } } } },
-        { text: 'হ্যাঁ বললে লিপি কষ্ট পায়। না বললে বাবা।', ev: [], ...inner, cue: { stage: { thoughts: ['আমার মত কোথায়?', 'কাকে বাঁচাব?'], stretch: 1 } } },
+        { text: 'তাঁর জীবনের সিদ্ধান্ত। তিনি জানলেন সবার শেষে।', ev: [], cue: { view: 'face', stage: { thoughts: ['আমার মত কোথায়?'], poses: { hero: 'ground' } } } },
+        { text: 'হ্যাঁ বললে লিপি কষ্ট পায়। না বললে বাবা।', ev: [], ...inner, cue: { view: 'rack', ease: 5, stage: { ...three, thoughts: ['কাকে বাঁচাব?'], stretch: 1, poses: { hero: 'blank' } } } },
         { text: 'ভাত দেব?', ev: [], ...bou, cue: { view: 'bou', stage: { ...wife, thoughts: [] } } },
-        { text: 'একটু শান্তিতে থাকতে দেবে না?', ev: [], ...anis, cue: { view: 'face', physiology: high, ease: 1.5, stage: { mood: 0.35, poses: { hero: 'toLeft' } } } },
-        { text: 'চাপের মাথায় ঠান্ডা হয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।', ev: ['yang-2018'], cue: { ...into('network', { ...brain, ...all(CORTEX, 'ghost') }), highlight: ['amygdala'] } },
-        { text: 'দিনের চাপের পর ঘরে ফিরে কেউ চুপ হয়ে যান, কেউ অল্পে রেগে যান।', ev: ['repetti-2017'], cue: { ...back('wide', { poses: { hero: 'ground', bou: 'wonder' } }), physiology: worn, ease: 5 } },
-        { text: 'কষ্ট রাগের কারণ বোঝায়। কাউকে আঘাত করার অনুমতি দেয় না।', ev: ['nhs-anger'], cue: { view: 'bou' } },
+        { text: 'একটু শান্তিতে থাকতে দেবে না?', ev: [], ...anis, cue: { view: 'face', physiology: high, ease: 1.5, stage: { mood: 0.35, poses: { hero: 'brace' } } } },
+        { text: 'চাপের মাথায় ঠান্ডা হয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।', ev: ['yang-2018'], cue: { ...into('network', { ...brain, ...all(CORTEX, 'ghost') }), highlight: ['amygdala'], labels: ['amygdala'] } },
+        { text: 'দিনের চাপের পর ঘরে ফিরে কেউ চুপ হয়ে যান, কেউ অল্পে রেগে যান।', ev: ['repetti-2017'], cue: { ...back('wide', { poses: { hero: 'low', bou: 'wonder' } }), labels: [], physiology: worn, ease: 5 } },
+        { text: 'কষ্ট রাগের কারণ বোঝায়। কাউকে আঘাত করার অনুমতি দেয় না।', ev: ['nhs-anger'], cue: { view: 'face', ease: 5, stage: { poses: { hero: 'ashamed' } } } },
       ],
     },
     {
@@ -129,11 +130,11 @@ export default {
       state: start('tong', 'pair', { mood: 0.1, poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
         { text: 'পুরুষ মানুষের আবার মন খারাপ কীসের!', ev: [], voice: 'other', who: 'seller', cue: { view: 'tea' } },
-        { text: 'কথাটা তাঁর বাবাও শুনেছেন। হয়তো দাদাও।', ev: [], cue: { view: 'face' } },
-        { text: 'তাই অনেক পুরুষ কষ্টের কথা বলেন না, চিকিৎসাও কম নেন।', ev: ['nimh-men', 'mayo-male-depression'] },
+        { text: 'কথাটা তাঁর বাবাও শুনেছেন। হয়তো দাদাও।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'shrug' } } } },
+        { text: 'তাই অনেক পুরুষ কষ্টের কথা বলেন না, চিকিৎসাও কম নেন।', ev: ['nimh-men', 'mayo-male-depression'], cue: { view: 'pair', ease: 5, stage: { poses: { hero: 'low' } } } },
         { text: 'ভাইয়া, টাকার কথা না। তুমি কেমন আছ?', ev: [], ...tuhin, cue: { view: 'from' } },
-        { text: 'ভালো নেই রে।', ev: [], ...anis, cue: { view: 'face', ease: 5, stage: { mood: 0, poses: { hero: 'toLeft' } } } },
-        { text: 'সাহায্য চাওয়া দুর্বলতা নয়। ওটাই শক্তি।', ev: ['mayo-male-depression'], cue: { view: 'pair' } },
+        { text: 'ভালো নেই রে।', ev: [], ...anis, cue: { view: 'face', ease: 5, stage: { mood: 0, poses: { hero: 'absent' } } } },
+        { text: 'সাহায্য চাওয়া দুর্বলতা নয়। ওটাই শক্তি।', ev: ['mayo-male-depression'], cue: { view: 'pair', stage: { poses: { hero: 'toLeft' } } } },
       ],
     },
     {
@@ -227,5 +228,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আনিসের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: aj-family-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'আনিসের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: aj-family-4b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'দুর্বল তিন দৃশ্য পালিশ: পেটের মোচড় আলাদা করে, ভেতর থেকে আবার উঠানে সবার মাঝখানে ফেরা, রাগের পর নিচু মুখ, চায়ের দোকানে হেসে উড়িয়ে দেওয়া থেকে মাথা নামা। কথা একই। বিশেষজ্ঞ দেখেননি।' }],
 };
