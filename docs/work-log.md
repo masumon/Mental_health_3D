@@ -17,6 +17,12 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 
 ---
 
+## 2026-12-24 · PC: আসল ফোনে সার্জিক্যাল অডিট, সব ৫৪ চরিত্রের মুখ, বাংলা কণ্ঠ ও ফাইনাল APK · শেষ
+
+- করা হলো: (১) Vivo V2317 (Android 15)-এ ২১টি পাতা/৩ডি দৃশ্য সার্জিক্যাল অডিট ও সব ফিক্স: মেমোরি লিক (৮৩০ MB → `__engine = null` + `forceContextLoss`), `#/plan` রঙ/প্রস্থ, বাটনে `user-select: none`, লোডিং বার পজিশন, ফোনে `pixelRatio` `1.5` ক্যাপ, এনাটমি টিস্যুর সাবসারফেস/clearcoat (`material.ts`), রাতের দৃশ্যে মুখের আলো ও ভাসমান চিন্তার স্পষ্টতা (`Stage.ts`), ও সাইকোলজিক্যাল UI/টাইপোগ্রাফি/গ্লাস-ডেপথ পলিশ (`styles.css`); (২) MakeHuman CC0 থেকে **সব ৫৪ জন চরিত্রের** ১৮টি মুখের ভাব ও ঠোঁট নড়া (`build.mjs`) বিল্ড; (৩) Libra-TTS বাংলা কণ্ঠ (`libra.py` `onnx/` + `tokenizers 1.0` ফিক্স) নামিয়ে `calm` (১৮) ও `panic-inside` (৮২) — মোট ১০০ লাইন (৩ MB) অ্যাপে প্যাক (`assets-and-licences.md`-এ মালিকের অনুমতিসহ); (৪) ৬২ গল্পের `docs/review/clinical-review.docx` (৫,৩০২ লাইন, ৬৮৯ সূত্র) তৈরি
+- চালানো হয়েছে: `npm run format:check`, `npm run typecheck`, `npm run build`, `npm test` (সব পাস), ফাইনাল APK বিল্ড ও GitHub পুশ (`feature/work` ও `main`)
+- পরের ধাপ: বাকি ৬০ গল্পের ভয়েস (`make.py make`) রাতে চালানো, Blender পেলে কাজ ৭, এবং মনোরোগ বিশেষজ্ঞের ক্লিনিক্যাল রিভিউ (কাজ ১১)
+
 ## 2026-12-24 · PC: অসম্পূর্ণ কাজ শেষ ও APK-র প্রস্তুতি · শেষ
 
 - করা হলো: (১) বাকি ৮ ফাইলের ২২টি উৎস-সংশোধন (`source-fixes.mjs all`) বসানো ও script/তালিকা মোছা; (২) `tools/stills.mjs`-এ `bs-*` আঁকার জন্য `#/body/pounding` ব্যবহার, যাতে enlarged অংশ (`skin-slice`, `blood-flow`, `nerve-gap`, `night-pool`) লোড হয়—বাকি ১৩টি `bs-*` স্থির ছবি আঁকা; (৩) `hurt-at-home`-এ `hm-small-3` ভঙ্গি `low` ও `seats.test.ts` থেকে `KNOWN` সরানো; (৪) `AnatomyEngine.ts`-এ শ্বাসের সঙ্গে `heartPhase` ওঠানামা; (৫) নিরাপত্তা ফ্রেম: `lo-close-3` রেলিং থেকে সরিয়ে `lit`, `af-brain-4` ও `af-close-5` `river` থেকে `yard`; (৬) কাজ ৮: `evidence.json` আলাদা lazy chunk-এ (`src/content/sources.ts`, `src/ui/sources.tsx`), প্রথম script `1105 KB` → `550 KB` (`287 KB` → `158 KB` gzip); (৭) কাজ ১০: `first-visit`-এ `fv-outdoor` (সরকারি হাসপাতালের আউটডোর), `PracticePage`-এ `navigator.vibrate`, `LessonPage` শেষে "পাশে থাকলে কী বলবেন", ছাপানোর নিজের নোটের পাতা `#/plan` (`PlanPage.tsx`), `tension`-এ `bd-smokeless-2016`; (৮) কাজ ৯খ: `tools/voice/say_as.json`-এ বাকি ২৪টি সংখ্যা/শব্দ যোগ (`make.py list` ০ বাকি); (৯) কাজ ১গ: `npm run format` দিয়ে পুরো প্রজেক্ট এক নিয়মে সাজানো

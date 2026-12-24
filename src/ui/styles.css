@@ -1785,10 +1785,11 @@ i {
   position: absolute;
   inset: 0;
   display: grid;
-  place-content: center;
+  align-content: start;
+  justify-content: center;
   justify-items: center;
   gap: 14px;
-  padding: 24px;
+  padding: max(5.4rem, 13dvh) 24px 24px;
   text-align: center;
   background: #3b4e49;
 }
@@ -2375,5 +2376,96 @@ dd {
   }
   .poster {
     font-size: 15pt;
+  }
+}
+
+/* Prevent Android WebView text-selection popup ("Copy / Select all") on buttons and nav controls. */
+button,
+.btn,
+.tile,
+.doors a,
+.tabs-bar a,
+.icon,
+.sos {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Crisp Bengali text rendering and subtle tactile press feedback on mobile. */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.btn,
+.tile,
+.doors a,
+.icon,
+.sos {
+  transition:
+    transform 120ms ease,
+    opacity 120ms ease;
+}
+.btn:active,
+.tile:active,
+.doors a:active,
+.icon:active,
+.sos:active {
+  transform: scale(0.975);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .tile:active,
+  .doors a:active,
+  .icon:active,
+  .sos:active {
+    transform: none;
+  }
+}
+
+/* Calm psychological depth: soft glass surfaces, gentle shadows, and unhurried page entrance. */
+@keyframes gentleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page,
+.help {
+  animation: gentleIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile,
+.doors a {
+  box-shadow:
+    0 6px 20px rgb(0 0 0 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.btn {
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
+}
+.btn.quiet,
+.btn.glass {
+  box-shadow:
+    0 2px 10px rgb(0 0 0 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.tabs-bar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 -4px 18px rgb(0 0 0 / 0.12);
+}
+.over .caption {
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .help {
+    animation: none;
   }
 }

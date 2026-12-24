@@ -172,10 +172,12 @@ describe('a face that feels', () => {
     expect(move(1.5).browInL).toBeGreaterThan(0.55);
   });
 
-  it('leaves the old face to those whose turn has not come', () => {
+  it('gives other characters the 18 feeling units too', () => {
     const own = new Figure(tanvir, {}, 2, true, 'storm', blank);
     own.setPose('storm', true);
     own.update(0, still);
-    expect(reads(own)).toMatchObject({ worry: 1, ease: 0, breath: 0.4 });
+    const m = reads(own);
+    expect(m.wide).toBeGreaterThan(0.8);
+    expect(m.browInL).toBeGreaterThan(0.8);
   });
 });

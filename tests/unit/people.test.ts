@@ -53,7 +53,7 @@ describe('children have bodies of their own', () => {
     expect(ends!.crown![1]).toBeGreaterThan(least);
     expect(ends!.crown![1]).toBeLessThan(most);
     const shapes = g.meshes.flatMap((m) => m.extras?.targetNames ?? []);
-    for (const s of ['sit', 'blink', 'worry', 'ease']) expect(shapes).toContain(s);
+    for (const s of ['sit', 'blink', 'wide', 'browInL', 'browInR', 'smileL', 'smileR', 'jaw']) expect(shapes).toContain(s);
   });
   it('everyone who borrows a figure borrows one that is there', () => {
     for (const b of Object.values(BORROWED)) {

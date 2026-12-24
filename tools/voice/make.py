@@ -137,7 +137,7 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
     import polish
     from child import shape
     from libra import Libra
-    if not (MODEL / "talker.onnx").exists():
+    if not (MODEL / "onnx" / "talker.onnx").exists() and not (MODEL / "talker.onnx").exists():
         sys.exit("The model is not here yet: python tools/voice/make.py get")
     tts, log = Libra(MODEL), out / "lines.json"
     done = read(log) if log.exists() else {}

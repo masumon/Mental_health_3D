@@ -33,4 +33,50 @@
   .poster small {
     font-size: 12pt;
   }
+  .plan .poster-actions {
+    display: none;
+  }
+  .plan-card {
+    background: #fff;
+    border: 1px solid #333;
+  }
+  .plan-field b,
+  .plan-field textarea {
+    color: #000;
+    background: #fff;
+    border-color: #666;
+  }
+}
+
+.plan-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+.plan-field {
+  display: grid;
+  gap: 0.45rem;
+}
+.plan-field b {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+.plan-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.plan-field textarea::placeholder {
+  color: var(--dim);
 }

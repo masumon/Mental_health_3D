@@ -10,20 +10,22 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-FILES = ("config.json", "tokenizer.json", "talker.onnx", "predictor.onnx", "decoder.onnx", "LICENSE")
+FILES = ("config.json", "tokenizer.json", "onnx/talker.onnx", "onnx/predictor.onnx", "onnx/decoder.onnx", "LICENSE")
 
 
 class Libra:
     def __init__(self, folder, threads=0):
         folder = Path(folder)
         self.c = json.loads((folder / "config.json").read_text(encoding="utf-8"))
-        self.tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
+        raw_tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
+        self.tok = raw_tok.compile() if hasattr(raw_tok, "compile") else raw_tok
         so = ort.SessionOptions()
         so.intra_op_num_threads = threads
         so.add_session_config_entry("session.intra_op.allow_spinning", "0")
         want = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider") if p in ort.get_available_providers()]
+        onnx_dir = folder / "onnx" if (folder / "onnx" / "talker.onnx").exists() else folder
         self.talker, self.predictor, self.decoder = (
-            ort.InferenceSession(str(folder / f"{n}.onnx"), so, providers=want) for n in ("talker", "predictor", "decoder"))
+            ort.InferenceSession(str(onnx_dir / f"{n}.onnx"), so, providers=want) for n in ("talker", "predictor", "decoder"))
         self.voices = {v["name"]: v["id"] for v in self.c["voices"]}
         self.rate = self.c["sample_rate"]
 

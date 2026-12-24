@@ -127,7 +127,8 @@ export class AnatomyEngine {
   constructor(private readonly o: EngineOptions) {
     this.reduced = o.reducedMotion;
     this.renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, o.tier === 'high' ? 2 : 1.5);
+    const mobile = typeof window !== 'undefined' && window.innerWidth < 600;
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, o.tier === 'high' ? (mobile ? 1.5 : 2) : mobile ? 1.25 : 1.5);
     this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.setClearColor(0, 0);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -930,5 +931,6 @@ export class AnatomyEngine {
     this.parts.clear();
     this.envTarget?.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
 }

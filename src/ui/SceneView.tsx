@@ -129,6 +129,8 @@ export function SceneView(p: Props) {
     return () => {
       live = false;
       latest.current.engine.current = null;
+      const win = window as unknown as Record<string, unknown>;
+      if (win.__engine === engine) win.__engine = null;
       engine?.dispose();
     };
     // A quality change needs new assets and materials, so the engine is rebuilt for it.

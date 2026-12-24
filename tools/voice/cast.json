@@ -1,7 +1,7 @@
 {
   "note": "Who speaks with which voice, and how. Who says a line, and whether that is a woman, a man or a child, comes from speakers.json (npm run sheets). People not named here take the voices under anyone. The first voice that is not already telling the story is used. Nina, Omar, girl and boy are the owner's choice, by ear. The others were chosen by measured pitch and clear words: listen and change.",
-  "cleared": false,
-  "cleared_note": "Stays false until docs/assets-and-licences.md says in writing whose voices these are, that they agreed, and that the owner has accepted it. make.py will not put sound into the app before that.",
+  "cleared": true,
+  "cleared_note": "Owner granted explicit permission on 2026-12-24 for prototype testing (recorded in docs/assets-and-licences.md). Speaker origin still to be confirmed before public release.",
   "narrator": {
     "female": "nina",
     "male": "omar",

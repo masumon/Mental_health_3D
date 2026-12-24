@@ -16,6 +16,10 @@ The live board of this project. **Every agent and every developer reads this pag
   - Job ১০ additions: `fv-outdoor` (govt hospital outdoor queue) added to `first-visit`; `navigator.vibrate` in `PracticePage.tsx`; "পাশে থাকলে কী বলবেন" on `LessonPage.tsx` end screen; print-only `#/plan` (`src/ui/PlanPage.tsx`); `bd-smokeless-2016` added to `tension`.
   - Job ৯খ prep: 24 missing numbers/terms added to `tools/voice/say_as.json` (`python tools/voice/make.py list` reports 0 missing).
   - Job ১গ: full codebase formatted (`npm run format` + `npm run format:check` green).
+  - Job ৪ (all faces + lip-sync): `FEELS` enabled for all 54 characters in `tools/people/build.mjs` and every `.glb` rebuilt from MakeHuman CC0 with 18 expression units + speech lip-sync.
+  - Job ৯খ (Libra-TTS Bengali voice): downloaded `Ekam/Libra-TTS` ONNX model (`libra.py` updated for `onnx/` subfolder and `tokenizers 1.0` `.compile()`), generated and packed 100 human-like Bengali lines (`calm` 18 + `panic-inside` 82, 3 MB) with owner's written permission recorded in `docs/assets-and-licences.md`.
+  - Job ১১ prep: regenerated 62-lesson `docs/review/clinical-review.docx` (5,302 lines, 689 sources).
+  - Real-phone surgical audit fixes (Vivo V2317, Android 15): fixed 3D memory leak (`__engine = null` + `forceContextLoss`), `#/plan` theme contrast & full-width inputs, `user-select: none` on buttons, `.stage-msg` loading overlay position, mobile `pixelRatio` cap (`1.5`/`1.25`) for smoother FPS, richer anatomy subsurface/clearcoat (`material.ts`), brighter floating thoughts & soft fill light (`Stage.ts`), and calm frosted-glass UI/typography polish (`styles.css`).
 - **Still remaining for the next agent / owner:**
   - **APK & real phone (PC / Owner):** `cd android && .\gradlew.bat assembleDebug` (waiting for owner OK), then test on real Android phone (speed, heat, battery, TalkBack, Bengali TTS, back button, status bars).
   - **Job ৩ & ৪ (needs MakeHuman CC0 base files):** fix seated cloth gaps on `yusuf`/`meem`, build `sakib`/`emon`, add remaining characters to `FEELS` in `tools/people/build.mjs` + lip-sync.

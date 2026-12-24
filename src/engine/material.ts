@@ -159,7 +159,7 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
   if (material instanceof THREE.MeshPhysicalMaterial && spec.texture !== 'bone' && spec.id !== 'skin' && spec.wet !== 0) {
     // Living tissue is wet: a thin clear film over a soft, slightly uneven surface.
     material.clearcoat = spec.wet ?? 0.55;
-    material.clearcoatRoughness = 0.3;
+    material.clearcoatRoughness = 0.24;
   }
   material.transparent = true;
   material.forceSinglePass = true;
@@ -238,14 +238,14 @@ ${NOISE}`,
   float rim = pow(max(1. - ndv, 0.), 2.4);
 #if TISSUE > 0 && TISSUE != 4
   // Light that has passed a little way through living tissue comes back red at the edge.
-  outgoingLight += diffuseColor.rgb * vec3(.34,.075,.055) * pow(max(1. - ndv, 0.), 1.4) * (1. - uGhost);
+  outgoingLight += diffuseColor.rgb * vec3(.42,.11,.085) * pow(max(1. - ndv, 0.), 1.3) * (1. - uGhost);
 #endif
   // Lit along its edge, so that the part keeps its own colour and surface.
   outgoingLight += uHiColor * uHi * (.02 + .95 * rim);
 #ifdef CUTTABLE
   if (!gl_FrontFacing) outgoingLight *= vec3(.62,.50,.50);
 #endif
-  float ghostA = .035 + .50 * rim + uHi * .22;
+  float ghostA = .04 + .54 * rim + uHi * .22;
   vec3 ghostC = diffuseColor.rgb * .55 + vec3(.62,.80,.88) * (.10 + .55 * rim) + uHiColor * uHi * (.35 + .6 * rim);
   outgoingLight = mix(outgoingLight, ghostC, uGhost);
   diffuseColor.a = uAlpha * mix(1., ghostA, uGhost);

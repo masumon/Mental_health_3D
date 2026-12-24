@@ -1,7 +1,408 @@
 {
-  "id": "device",
-  "label": "ফোনের নিজের কণ্ঠ",
-  "licence": "",
-  "source": "",
-  "files": {}
+  "id": "libra",
+  "label": "কম্পিউটারে তৈরি কণ্ঠ",
+  "licence": "Apache-2.0",
+  "source": "https://huggingface.co/Ekam/Libra-TTS",
+  "files": {
+    "calm-1-a": {
+      "src": "voice/calm/calm-1-a.mp3",
+      "seconds": 2.87
+    },
+    "calm-1-b": {
+      "src": "voice/calm/calm-1-b.mp3",
+      "seconds": 3.74
+    },
+    "calm-2-a": {
+      "src": "voice/calm/calm-2-a.mp3",
+      "seconds": 3.44
+    },
+    "calm-2-b": {
+      "src": "voice/calm/calm-2-b.mp3",
+      "seconds": 5.83
+    },
+    "calm-3-a": {
+      "src": "voice/calm/calm-3-a.mp3",
+      "seconds": 3.3
+    },
+    "calm-3-b": {
+      "src": "voice/calm/calm-3-b.mp3",
+      "seconds": 3.99
+    },
+    "calm-4-a": {
+      "src": "voice/calm/calm-4-a.mp3",
+      "seconds": 2.71
+    },
+    "calm-4-b": {
+      "src": "voice/calm/calm-4-b.mp3",
+      "seconds": 4.48
+    },
+    "calm-5-a": {
+      "src": "voice/calm/calm-5-a.mp3",
+      "seconds": 3.21
+    },
+    "calm-5-b": {
+      "src": "voice/calm/calm-5-b.mp3",
+      "seconds": 4.84
+    },
+    "calm-6-a": {
+      "src": "voice/calm/calm-6-a.mp3",
+      "seconds": 3.22
+    },
+    "calm-6-b": {
+      "src": "voice/calm/calm-6-b.mp3",
+      "seconds": 6.21
+    },
+    "calm-7-a": {
+      "src": "voice/calm/calm-7-a.mp3",
+      "seconds": 3.04
+    },
+    "calm-7-b": {
+      "src": "voice/calm/calm-7-b.mp3",
+      "seconds": 5.06
+    },
+    "calm-8-a": {
+      "src": "voice/calm/calm-8-a.mp3",
+      "seconds": 2.72
+    },
+    "calm-8-b": {
+      "src": "voice/calm/calm-8-b.mp3",
+      "seconds": 6.54
+    },
+    "breath-in": {
+      "src": "voice/calm/breath-in.mp3",
+      "seconds": 2.5
+    },
+    "breath-out": {
+      "src": "voice/calm/breath-out.mp3",
+      "seconds": 2.27
+    },
+    "in-onset-1": {
+      "src": "voice/panic-inside/in-onset-1.mp3",
+      "seconds": 5.9
+    },
+    "in-onset-2": {
+      "src": "voice/panic-inside/in-onset-2.mp3",
+      "seconds": 4.36
+    },
+    "in-onset-3": {
+      "src": "voice/panic-inside/in-onset-3.mp3",
+      "seconds": 1.83
+    },
+    "in-onset-4": {
+      "src": "voice/panic-inside/in-onset-4.mp3",
+      "seconds": 2.19
+    },
+    "in-onset-4b": {
+      "src": "voice/panic-inside/in-onset-4b.mp3",
+      "seconds": 3.01
+    },
+    "in-onset-5": {
+      "src": "voice/panic-inside/in-onset-5.mp3",
+      "seconds": 3.91
+    },
+    "in-onset-6": {
+      "src": "voice/panic-inside/in-onset-6.mp3",
+      "seconds": 3.64
+    },
+    "in-onset-7": {
+      "src": "voice/panic-inside/in-onset-7.mp3",
+      "seconds": 11.51
+    },
+    "in-body-1": {
+      "src": "voice/panic-inside/in-body-1.mp3",
+      "seconds": 3.47
+    },
+    "in-body-2": {
+      "src": "voice/panic-inside/in-body-2.mp3",
+      "seconds": 5.25
+    },
+    "in-body-3": {
+      "src": "voice/panic-inside/in-body-3.mp3",
+      "seconds": 6.08
+    },
+    "in-body-4": {
+      "src": "voice/panic-inside/in-body-4.mp3",
+      "seconds": 6.87
+    },
+    "in-body-5": {
+      "src": "voice/panic-inside/in-body-5.mp3",
+      "seconds": 4.77
+    },
+    "in-thoughts-1": {
+      "src": "voice/panic-inside/in-thoughts-1.mp3",
+      "seconds": 1.71
+    },
+    "in-thoughts-2": {
+      "src": "voice/panic-inside/in-thoughts-2.mp3",
+      "seconds": 2.36
+    },
+    "in-thoughts-3": {
+      "src": "voice/panic-inside/in-thoughts-3.mp3",
+      "seconds": 2.38
+    },
+    "in-thoughts-3b": {
+      "src": "voice/panic-inside/in-thoughts-3b.mp3",
+      "seconds": 3.5
+    },
+    "in-thoughts-4": {
+      "src": "voice/panic-inside/in-thoughts-4.mp3",
+      "seconds": 2.52
+    },
+    "in-thoughts-4b": {
+      "src": "voice/panic-inside/in-thoughts-4b.mp3",
+      "seconds": 4.48
+    },
+    "in-thoughts-5": {
+      "src": "voice/panic-inside/in-thoughts-5.mp3",
+      "seconds": 5.88
+    },
+    "in-thoughts-6": {
+      "src": "voice/panic-inside/in-thoughts-6.mp3",
+      "seconds": 3.59
+    },
+    "in-thoughts-ask": {
+      "src": "voice/panic-inside/in-thoughts-ask.mp3",
+      "seconds": 1.8
+    },
+    "in-thoughts-opt-1": {
+      "src": "voice/panic-inside/in-thoughts-opt-1.mp3",
+      "seconds": 2.44
+    },
+    "in-thoughts-reply-1": {
+      "src": "voice/panic-inside/in-thoughts-reply-1.mp3",
+      "seconds": 9.75
+    },
+    "in-thoughts-opt-2": {
+      "src": "voice/panic-inside/in-thoughts-opt-2.mp3",
+      "seconds": 2.14
+    },
+    "in-thoughts-reply-2": {
+      "src": "voice/panic-inside/in-thoughts-reply-2.mp3",
+      "seconds": 7.14
+    },
+    "in-thoughts-opt-3": {
+      "src": "voice/panic-inside/in-thoughts-opt-3.mp3",
+      "seconds": 3.24
+    },
+    "in-thoughts-reply-3": {
+      "src": "voice/panic-inside/in-thoughts-reply-3.mp3",
+      "seconds": 6.77
+    },
+    "in-thoughts-opt-4": {
+      "src": "voice/panic-inside/in-thoughts-opt-4.mp3",
+      "seconds": 2.53
+    },
+    "in-thoughts-reply-4": {
+      "src": "voice/panic-inside/in-thoughts-reply-4.mp3",
+      "seconds": 9.97
+    },
+    "in-thinking-1": {
+      "src": "voice/panic-inside/in-thinking-1.mp3",
+      "seconds": 2.23
+    },
+    "in-thinking-2": {
+      "src": "voice/panic-inside/in-thinking-2.mp3",
+      "seconds": 5.34
+    },
+    "in-thinking-3": {
+      "src": "voice/panic-inside/in-thinking-3.mp3",
+      "seconds": 6.14
+    },
+    "in-thinking-4": {
+      "src": "voice/panic-inside/in-thinking-4.mp3",
+      "seconds": 7.6
+    },
+    "in-companion-1": {
+      "src": "voice/panic-inside/in-companion-1.mp3",
+      "seconds": 2.2
+    },
+    "in-companion-2": {
+      "src": "voice/panic-inside/in-companion-2.mp3",
+      "seconds": 5.12
+    },
+    "in-companion-3": {
+      "src": "voice/panic-inside/in-companion-3.mp3",
+      "seconds": 5.08
+    },
+    "in-companion-4": {
+      "src": "voice/panic-inside/in-companion-4.mp3",
+      "seconds": 3.02
+    },
+    "in-companion-5": {
+      "src": "voice/panic-inside/in-companion-5.mp3",
+      "seconds": 4.12
+    },
+    "in-companion-6": {
+      "src": "voice/panic-inside/in-companion-6.mp3",
+      "seconds": 5.87
+    },
+    "in-companion-7": {
+      "src": "voice/panic-inside/in-companion-7.mp3",
+      "seconds": 7.89
+    },
+    "in-companion-ask": {
+      "src": "voice/panic-inside/in-companion-ask.mp3",
+      "seconds": 2.27
+    },
+    "in-companion-opt-1": {
+      "src": "voice/panic-inside/in-companion-opt-1.mp3",
+      "seconds": 1.58
+    },
+    "in-companion-reply-1": {
+      "src": "voice/panic-inside/in-companion-reply-1.mp3",
+      "seconds": 3.81
+    },
+    "in-companion-opt-2": {
+      "src": "voice/panic-inside/in-companion-opt-2.mp3",
+      "seconds": 2.35
+    },
+    "in-companion-reply-2": {
+      "src": "voice/panic-inside/in-companion-reply-2.mp3",
+      "seconds": 3.81
+    },
+    "in-companion-opt-3": {
+      "src": "voice/panic-inside/in-companion-opt-3.mp3",
+      "seconds": 2.85
+    },
+    "in-companion-reply-3": {
+      "src": "voice/panic-inside/in-companion-reply-3.mp3",
+      "seconds": 4.38
+    },
+    "in-companion-opt-4": {
+      "src": "voice/panic-inside/in-companion-opt-4.mp3",
+      "seconds": 4.52
+    },
+    "in-companion-reply-4": {
+      "src": "voice/panic-inside/in-companion-reply-4.mp3",
+      "seconds": 4.62
+    },
+    "in-steps-1": {
+      "src": "voice/panic-inside/in-steps-1.mp3",
+      "seconds": 3.74
+    },
+    "in-steps-2": {
+      "src": "voice/panic-inside/in-steps-2.mp3",
+      "seconds": 3.01
+    },
+    "in-steps-3": {
+      "src": "voice/panic-inside/in-steps-3.mp3",
+      "seconds": 5.27
+    },
+    "in-steps-4": {
+      "src": "voice/panic-inside/in-steps-4.mp3",
+      "seconds": 5.65
+    },
+    "in-steps-5": {
+      "src": "voice/panic-inside/in-steps-5.mp3",
+      "seconds": 5.71
+    },
+    "in-steps-6": {
+      "src": "voice/panic-inside/in-steps-6.mp3",
+      "seconds": 10.69
+    },
+    "in-steps-7": {
+      "src": "voice/panic-inside/in-steps-7.mp3",
+      "seconds": 2.59
+    },
+    "in-steps-ask": {
+      "src": "voice/panic-inside/in-steps-ask.mp3",
+      "seconds": 4.93
+    },
+    "in-steps-done": {
+      "src": "voice/panic-inside/in-steps-done.mp3",
+      "seconds": 5.93
+    },
+    "in-belief-1": {
+      "src": "voice/panic-inside/in-belief-1.mp3",
+      "seconds": 5.05
+    },
+    "in-belief-2": {
+      "src": "voice/panic-inside/in-belief-2.mp3",
+      "seconds": 4.08
+    },
+    "in-belief-3": {
+      "src": "voice/panic-inside/in-belief-3.mp3",
+      "seconds": 3.36
+    },
+    "in-belief-4": {
+      "src": "voice/panic-inside/in-belief-4.mp3",
+      "seconds": 5.9
+    },
+    "in-belief-5": {
+      "src": "voice/panic-inside/in-belief-5.mp3",
+      "seconds": 2.41
+    },
+    "in-belief-6": {
+      "src": "voice/panic-inside/in-belief-6.mp3",
+      "seconds": 4.75
+    },
+    "in-belief-7": {
+      "src": "voice/panic-inside/in-belief-7.mp3",
+      "seconds": 7.47
+    },
+    "in-avoid-1": {
+      "src": "voice/panic-inside/in-avoid-1.mp3",
+      "seconds": 3.19
+    },
+    "in-avoid-2": {
+      "src": "voice/panic-inside/in-avoid-2.mp3",
+      "seconds": 2.93
+    },
+    "in-avoid-3": {
+      "src": "voice/panic-inside/in-avoid-3.mp3",
+      "seconds": 2.98
+    },
+    "in-avoid-4": {
+      "src": "voice/panic-inside/in-avoid-4.mp3",
+      "seconds": 7.19
+    },
+    "in-avoid-5": {
+      "src": "voice/panic-inside/in-avoid-5.mp3",
+      "seconds": 6.95
+    },
+    "in-help-2": {
+      "src": "voice/panic-inside/in-help-2.mp3",
+      "seconds": 7.77
+    },
+    "in-help-3": {
+      "src": "voice/panic-inside/in-help-3.mp3",
+      "seconds": 4.14
+    },
+    "in-help-3c": {
+      "src": "voice/panic-inside/in-help-3c.mp3",
+      "seconds": 7.32
+    },
+    "in-help-3b": {
+      "src": "voice/panic-inside/in-help-3b.mp3",
+      "seconds": 9.82
+    },
+    "in-help-4": {
+      "src": "voice/panic-inside/in-help-4.mp3",
+      "seconds": 5.97
+    },
+    "in-help-4c": {
+      "src": "voice/panic-inside/in-help-4c.mp3",
+      "seconds": 5.87
+    },
+    "in-help-4b": {
+      "src": "voice/panic-inside/in-help-4b.mp3",
+      "seconds": 6.93
+    },
+    "in-help-5": {
+      "src": "voice/panic-inside/in-help-5.mp3",
+      "seconds": 9.01
+    },
+    "in-help-6": {
+      "src": "voice/panic-inside/in-help-6.mp3",
+      "seconds": 5.88
+    },
+    "in-close-1": {
+      "src": "voice/panic-inside/in-close-1.mp3",
+      "seconds": 5.0
+    },
+    "in-close-2": {
+      "src": "voice/panic-inside/in-close-2.mp3",
+      "seconds": 3.91
+    }
+  }
 }

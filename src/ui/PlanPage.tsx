@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from './icons';
+import './poster.css';
 
 /** A plain sheet someone can fill in and print for themselves. Nothing typed here is ever saved or sent anywhere. */
 export function PlanPage() {
@@ -7,7 +8,7 @@ export function PlanPage() {
   const [helps, setHelps] = useState('');
   const [who, setWho] = useState('');
   return (
-    <main className="page poster" tabIndex={-1}>
+    <main className="page plan" tabIndex={-1}>
       <h1>আমার নিজের নোট</h1>
       <p className="lead">নিজের জন্য লিখে ছাপিয়ে রাখুন। এখানে যা লিখবেন তা ফোনে বা কোথাও জমা থাকে না—পাতা ছাড়লেই মুছে যাবে।</p>
       <div className="poster-actions">
@@ -19,8 +20,8 @@ export function PlanPage() {
           চর্চার পাতায় ফিরি
         </a>
       </div>
-      <section className="card">
-        <label className="field">
+      <section className="plan-card">
+        <label className="plan-field">
           <b>কী দেখলে বুঝি চাপ বাড়ছে (আমার চিহ্ন)</b>
           <textarea
             rows={3}
@@ -29,7 +30,7 @@ export function PlanPage() {
             placeholder="যেমন: ঘুম কমে যাওয়া, বুক ধড়ফড়, কথা বলতে ইচ্ছে না করা"
           />
         </label>
-        <label className="field">
+        <label className="plan-field">
           <b>আগে কোনটা একটু সাহায্য করেছিল</b>
           <textarea
             rows={3}
@@ -38,7 +39,7 @@ export function PlanPage() {
             placeholder="যেমন: ধীর শ্বাস, ঠান্ডা পানি, হাঁটা, কাছের কারও সঙ্গে কথা"
           />
         </label>
-        <label className="field">
+        <label className="plan-field">
           <b>কষ্ট বাড়লে কাকে ফোন করব বা কার কাছে যাব</b>
           <textarea
             rows={3}
