@@ -6,9 +6,21 @@ const story = lessonSchema.parse(raw);
 
 type Pick = { text: string; reply: string; fits?: boolean };
 type Ask = { interaction?: { options?: Pick[]; spots?: { name: string; reply: string }[] } };
-const lines = story.scenes.flatMap((s) => s.segments), said = lines.map((g) => g.text).join(' ');
-const asks = story.scenes.map((s) => (s as Ask).interaction), answers = asks.flatMap((a) => a?.options ?? []), spots = asks.flatMap((a) => a?.spots ?? []);
-const shown = JSON.stringify([story.title, story.subtitle, story.audience, story.contentNote, story.scenes, story.keyTerms, story.checks, story.summary]);
+const lines = story.scenes.flatMap((s) => s.segments),
+  said = lines.map((g) => g.text).join(' ');
+const asks = story.scenes.map((s) => (s as Ask).interaction),
+  answers = asks.flatMap((a) => a?.options ?? []),
+  spots = asks.flatMap((a) => a?.spots ?? []);
+const shown = JSON.stringify([
+  story.title,
+  story.subtitle,
+  story.audience,
+  story.contentNote,
+  story.scenes,
+  story.keyTerms,
+  story.checks,
+  story.summary,
+]);
 
 describe('the storm in Sabbir', () => {
   it('names no disorder and tells nobody that they have one', () => {
@@ -37,6 +49,10 @@ describe('the storm in Sabbir', () => {
   });
   it('sends danger to hospital, and opens the way for someone who does not want to live', () => {
     expect(lines.find((g) => g.text.includes('৯৯৯'))!.cue).toMatchObject({ overlay: 'emergency' });
-    expect(lines.find((g) => g.text.includes('বাঁচতে ইচ্ছে'))).toMatchObject({ text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', cue: { overlay: 'alone' }, evidence: ['nhs-suicidal-thoughts'] });
+    expect(lines.find((g) => g.text.includes('বাঁচতে ইচ্ছে'))).toMatchObject({
+      text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',
+      cue: { overlay: 'alone' },
+      evidence: ['nhs-suicidal-thoughts'],
+    });
   });
 });

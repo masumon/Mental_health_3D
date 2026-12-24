@@ -1,12 +1,36 @@
 /* The wall page on paper: A4, black on white, read from two steps away. */
-@page { size: A4; margin: 18mm; }
+@page {
+  size: A4;
+  margin: 18mm;
+}
 @media print {
-  .poster { font-size: 21pt; line-height: 1.6; }
-  .poster h1 { font-size: 34pt; margin-bottom: 10mm; }
-  .poster ol { display: grid; gap: 9mm; }
-  .poster li { font-size: 25pt; }
-  .poster .numbers b { font-size: 28pt; }
-  .poster li svg { width: 17mm; height: 17mm; }
-  .poster .last, .poster .numbers { margin-top: 10mm; }
-  .poster small { font-size: 12pt; }
+  .poster {
+    font-size: 21pt;
+    line-height: 1.6;
+  }
+  .poster h1 {
+    font-size: 34pt;
+    margin-bottom: 10mm;
+  }
+  .poster ol {
+    display: grid;
+    gap: 9mm;
+  }
+  .poster li {
+    font-size: 25pt;
+  }
+  .poster .numbers b {
+    font-size: 28pt;
+  }
+  .poster li svg {
+    width: 17mm;
+    height: 17mm;
+  }
+  .poster .last,
+  .poster .numbers {
+    margin-top: 10mm;
+  }
+  .poster small {
+    font-size: 12pt;
+  }
 }

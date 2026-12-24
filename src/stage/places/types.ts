@@ -9,23 +9,36 @@ export type { Who } from './ids';
 /** Who plays each part of a place in one lesson; null leaves the seat empty. */
 export type Casting = Record<string, Who | null>;
 export interface CastMember {
-  id: string; who: Who;
+  id: string;
+  who: Who;
   /** Floor point under the hips, and which way the person faces in degrees (0 = +z). */
-  at: P3; turn: number; pose: PoseId; look?: FigureLook;
+  at: P3;
+  turn: number;
+  pose: PoseId;
+  look?: FigureLook;
   /** Left out on weak phones. */
   extra?: boolean;
 }
 export interface Shot {
   /** Same meaning as a view of the anatomy, but in the place's own metres. */
-  target: P3; dir: P3; radius: number;
+  target: P3;
+  dir: P3;
+  radius: number;
   /** Where to look on a tall screen, when a wide aim would leave the person at the edge. */
   tall?: P3;
   /** Lens in degrees. */
   fov?: number;
 }
-export interface PlaceLight { sun: string; sunAt: P3; sunPower: number; sky: string; ground: string; fill: number;
+export interface PlaceLight {
+  sun: string;
+  sunAt: P3;
+  sunPower: number;
+  sky: string;
+  ground: string;
+  fill: number;
   /** How much of the studio light stays, 1 unless it is night outside. */
-  air?: number; }
+  air?: number;
+}
 export interface Place {
   group: THREE.Group;
   cast: CastMember[];

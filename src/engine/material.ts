@@ -29,10 +29,29 @@ export interface PartUniforms {
 }
 
 const MOTION_ID: Record<NonNullable<PartSpec['motion']>, number> = {
-  ventricle: 1, atrium: 2, vessel: 3, ribs: 4, diaphragm: 5, airway: 6, skin: 7, muscle: 8, lung: 9, gut: 10, flow: 11, cross: 12, drop: 13, hair: 14, fill: 15,
+  ventricle: 1,
+  atrium: 2,
+  vessel: 3,
+  ribs: 4,
+  diaphragm: 5,
+  airway: 6,
+  skin: 7,
+  muscle: 8,
+  lung: 9,
+  gut: 10,
+  flow: 11,
+  cross: 12,
+  drop: 13,
+  hair: 14,
+  fill: 15,
 };
 const TEXTURE_ID: Record<NonNullable<PartSpec['texture']>, number> = {
-  none: 0, cortex: 1, muscle: 2, organ: 3, bone: 4, lung: 5,
+  none: 0,
+  cortex: 1,
+  muscle: 2,
+  organ: 3,
+  bone: 4,
+  lung: 5,
 };
 
 const DEFORM = /* glsl */ `
@@ -131,7 +150,12 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     uCut: { value: 0 },
   };
   const Base = tier === 'high' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
-  const material = new Base({ color: spec.color, roughness: spec.roughness, metalness: 0, side: spec.cuttable ? THREE.DoubleSide : THREE.FrontSide });
+  const material = new Base({
+    color: spec.color,
+    roughness: spec.roughness,
+    metalness: 0,
+    side: spec.cuttable ? THREE.DoubleSide : THREE.FrontSide,
+  });
   if (material instanceof THREE.MeshPhysicalMaterial && spec.texture !== 'bone' && spec.id !== 'skin' && spec.wet !== 0) {
     // Living tissue is wet: a thin clear film over a soft, slightly uneven surface.
     material.clearcoat = spec.wet ?? 0.55;
@@ -152,17 +176,25 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     Object.assign(shader.uniforms, shared, uniforms, shapeUniforms);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\nattribute vec4 color;\nvarying float vAo;\n${SHAPE_GLSL}\n${DEFORM}`)
-      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      .replace(
+        '#include <beginnormal_vertex>',
+        `#include <beginnormal_vertex>
   vec3 transformed = deform(position); vP = position; vAo = color.r;
 #ifdef BENDS
   bend(transformed, objectNormal, MOTION == 7 ? 1. : 0.);
-#endif`)
+#endif`,
+      )
       .replace('#include <begin_vertex>', '');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>
+      .replace(
+        '#include <common>',
+        `#include <common>
 uniform float uGhost, uAlpha, uHi, uCut; uniform vec3 uHiColor; varying vec3 vP; varying float vAo;
-${NOISE}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
+${NOISE}`,
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
 #ifdef CUTTABLE
   if (vP.x > mix(0.085, 0.0015, uCut)) discard;
 #endif
@@ -185,8 +217,11 @@ ${NOISE}`)
 #endif
   float ao = mix(.28, 1., vAo);
   diffuseColor.rgb *= mix(ao, 1., uGhost);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uHiColor * (.45 + .55 * ao), uHi * .055);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+  diffuseColor.rgb = mix(diffuseColor.rgb, uHiColor * (.45 + .55 * ao), uHi * .055);`,
+      )
+      .replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
 #if TISSUE > 0 && TISSUE != 4
   // Uneven by a hair's breadth, so that the wet film breaks the light into small points.
   float hill = vn(vP * 420.) + .5 * vn(vP * 1100.);
@@ -194,8 +229,11 @@ ${NOISE}`)
   float det = dot(sx, r1); det = abs(det) < 1e-12 ? 1e-12 : det;
   vec3 slope = (dFdx(hill) * r1 + dFdy(hill) * r2) / det * .00022;
   normal = normalize(normal - clamp(slope, -.35, .35) * (1. - uGhost));
-#endif`)
-      .replace('#include <opaque_fragment>', `
+#endif`,
+      )
+      .replace(
+        '#include <opaque_fragment>',
+        `
   float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
   float rim = pow(max(1. - ndv, 0.), 2.4);
 #if TISSUE > 0 && TISSUE != 4
@@ -214,8 +252,10 @@ ${NOISE}`)
 #ifdef SKIN_FADE
   diffuseColor.a *= smoothstep(.87, 1.06, vP.y);
 #endif
-#include <opaque_fragment>`);
+#include <opaque_fragment>`,
+      );
   };
-  material.customProgramCacheKey = () => `tissue-${spec.motion ?? 0}-${spec.texture ?? 0}-${spec.cuttable ? 1 : 0}-${spec.id === 'skin'}-${material.defines!.BENDS ?? 0}-${tier}`;
+  material.customProgramCacheKey = () =>
+    `tissue-${spec.motion ?? 0}-${spec.texture ?? 0}-${spec.cuttable ? 1 : 0}-${spec.id === 'skin'}-${material.defines!.BENDS ?? 0}-${tier}`;
   return { material, uniforms };
 }

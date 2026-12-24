@@ -10,10 +10,23 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   for (const [at_, ask, pick, reply, next] of [
-    [9, '"এখন তো ভালো আছি, ওষুধটা আর খাব না।" কী বলবেন?', 'ভালো আছ, খুব ভালো কথা। চলো, ডাক্তারকে জিজ্ঞেস করে নিই।', 'ঠিক। কখন, কীভাবে থামবে, সেটা ডাক্তারের সঙ্গে ঠিক হয়।', 'th-fit'],
+    [
+      9,
+      '"এখন তো ভালো আছি, ওষুধটা আর খাব না।" কী বলবেন?',
+      'ভালো আছ, খুব ভালো কথা। চলো, ডাক্তারকে জিজ্ঞেস করে নিই।',
+      'ঠিক। কখন, কীভাবে থামবে, সেটা ডাক্তারের সঙ্গে ঠিক হয়।',
+      'th-fit',
+    ],
     [10, 'কীভাবে বলবেন?', 'আপা, মনে হচ্ছে এই পথটা আমার কাজে আসছে না।', 'তিনি পথ বদলাতে পারেন, বা অন্য কারও কাছে পাঠাতে পারেন।', 'th-close'],
   ]) {
     await step(p, at_);
@@ -27,9 +40,13 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await p.getByText('একটা একটা সুতা ছুঁয়ে দেখুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   for (const [mark, name] of Object.entries({ 'shuta-chinta': 'ভাবনা', 'shuta-kaj': 'কাজ', 'shuta-shorir': 'শরীর', 'shuta-mon': 'মন' })) {
-    const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+    const canvas = await p.locator('.stage canvas').boundingBox(),
+      panel = await p.locator('.ask').boundingBox();
     const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+    assert.ok(
+      at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`,
+    );
     await btn(p, name).click();
     await p.waitForTimeout(150);
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
@@ -41,10 +58,20 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await step(p, 3);
   await p.getByText('দোকানে যাওয়ার ভয়। একটা একটা ধাপ ছুঁয়ে নামুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  for (const [mark, name] of Object.entries({ 'dhap-ek': 'দরজায় দাঁড়ানো', 'dhap-dui': 'গলি পর্যন্ত', 'dhap-tin': 'দোকান দেখা', 'dhap-char': 'কারও সঙ্গে ঢোকা', 'dhap-pach': 'একা একটা কিছু কেনা' })) {
-    const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+  for (const [mark, name] of Object.entries({
+    'dhap-ek': 'দরজায় দাঁড়ানো',
+    'dhap-dui': 'গলি পর্যন্ত',
+    'dhap-tin': 'দোকান দেখা',
+    'dhap-char': 'কারও সঙ্গে ঢোকা',
+    'dhap-pach': 'একা একটা কিছু কেনা',
+  })) {
+    const canvas = await p.locator('.stage canvas').boundingBox(),
+      panel = await p.locator('.ask').boundingBox();
     const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+    assert.ok(
+      at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`,
+    );
     await btn(p, name).click();
     await p.waitForTimeout(150);
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);

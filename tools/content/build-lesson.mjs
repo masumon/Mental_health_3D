@@ -13,14 +13,25 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
   const lesson = {
     ...src,
     scenes: src.scenes.map((scene) => {
-      let t = 0, extra = 0;
+      let t = 0,
+        extra = 0;
       const segments = scene.segments.flatMap((line, i) => {
         if (!line) return [];
         const { text, ev, cue, voice, who, id = `${scene.id}-${i + 1 - extra}` } = line;
         if (line.id) extra++;
         const start = t;
         t = round(t + Math.max(3, [...text].length / 11 + 1.1));
-        return { id, text, start, end: t, evidence: ev, ...(cue ? { cue } : {}), ...(voice ? { voice } : {}), ...(who ? { who } : {}), audio: null };
+        return {
+          id,
+          text,
+          start,
+          end: t,
+          evidence: ev,
+          ...(cue ? { cue } : {}),
+          ...(voice ? { voice } : {}),
+          ...(who ? { who } : {}),
+          audio: null,
+        };
       });
       return { ...scene, segments, duration: t };
     }),

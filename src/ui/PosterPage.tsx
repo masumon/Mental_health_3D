@@ -18,16 +18,50 @@ export function PosterPage() {
       <Listen lines={lines} onLine={setNow} />
       <section className="poster" aria-labelledby="poster">
         <h1 id="poster">{p.title}</h1>
-        <ol>{p.steps.map((s, i) => <li key={s.text} data-now={now === i + 1}><Icon name={s.icon} /><b>{s.text}</b></li>)}</ol>
+        <ol>
+          {p.steps.map((s, i) => (
+            <li key={s.text} data-now={now === i + 1}>
+              <Icon name={s.icon} />
+              <b>{s.text}</b>
+            </li>
+          ))}
+        </ol>
         <p className="last">{p.danger}</p>
-        <p className="numbers"><span><b>{emergency.emergency.number}</b> {emergency.emergency.name}</span>{talk.map((h) => <span key={h.dial}><b>{h.number}</b> {h.name}. {h.detail}</span>)}</p>
-        <small>নম্বর মিলিয়ে দেখা: {new Date(emergency.verified).toLocaleDateString('bn-BD', { dateStyle: 'long' })}। কোনো বিশেষজ্ঞ এখনো এই পাতা দেখে দেননি।</small>
+        <p className="numbers">
+          <span>
+            <b>{emergency.emergency.number}</b> {emergency.emergency.name}
+          </span>
+          {talk.map((h) => (
+            <span key={h.dial}>
+              <b>{h.number}</b> {h.name}. {h.detail}
+            </span>
+          ))}
+        </p>
+        <small>
+          নম্বর মিলিয়ে দেখা: {new Date(emergency.verified).toLocaleDateString('bn-BD', { dateStyle: 'long' })}। কোনো বিশেষজ্ঞ এখনো এই পাতা
+          দেখে দেননি।
+        </small>
       </section>
-      {window.MindVoice
-        ? <p className="note">ছাপতে চাইলে এই পাতাটি কম্পিউটারে বা ফোনের ব্রাউজারে ওয়েবসাইট থেকে খুলুন।</p>
-        : <button className="btn" onClick={() => window.print()}><Icon name="print" />ছাপুন</button>}
+      {window.MindVoice ? (
+        <p className="note">ছাপতে চাইলে এই পাতাটি কম্পিউটারে বা ফোনের ব্রাউজারে ওয়েবসাইট থেকে খুলুন।</p>
+      ) : (
+        <button className="btn" onClick={() => window.print()}>
+          <Icon name="print" />
+          ছাপুন
+        </button>
+      )}
       <p className="fine">দেয়ালে লাগানোর আগে একজন মানসিক স্বাস্থ্য পেশাজীবীকে দেখিয়ে নিন, আর নম্বরগুলো নিজে একবার মিলিয়ে নিন।</p>
-      <details><summary>সূত্র</summary><SourceList ids={[...family.asks.flatMap((a) => a.evidence), ...family.danger.evidence, emergency.emergency.evidence, ...talk.map((h) => h.evidence)]} /></details>
+      <details>
+        <summary>সূত্র</summary>
+        <SourceList
+          ids={[
+            ...family.asks.flatMap((a) => a.evidence),
+            ...family.danger.evidence,
+            emergency.emergency.evidence,
+            ...talk.map((h) => h.evidence),
+          ]}
+        />
+      </details>
     </main>
   );
 }

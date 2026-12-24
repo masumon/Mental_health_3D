@@ -10,7 +10,14 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   for (const [at_, ask, pick, reply, next] of [
     [2, 'তানভীরের জায়গায় আপনি হলে কী বলতেন?', 'শুনলাম ডাক্তার দেখাচ্ছিস। ভালো করেছিস।', 'এক লাইনেই দরজাটা খোলা থাকল।', 'wh-friend'],

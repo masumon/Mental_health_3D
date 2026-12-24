@@ -252,7 +252,7 @@ Stories about help itself have no signs of their own:
 
 ### সন্তান না হওয়া, বা হারানো (`childless`)
 
-- **মস্তিষ্ক** `memory-rings`: কষ্টের স্মৃতি আগে মনে আসে। (`kohler-2015`)
+- **মস্তিষ্ক** `memory-rings`: মন খুব ভার হলে কষ্টের স্মৃতি আগে মনে আসতে পারে। (`kohler-2015`)
 - **স্নায়ু ও হরমোন** `slow-hormones`: চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে। (`dickerson-kemeny-2004`, `apa-stress`)
 - **গলায় কিছু আটকে আছে** `throat`: বাইরে মুখ, ভেতরে গলা (`mariecurie-grief`)
 - **বুকে চাপ, ভারী** `chest-tight`: বাইরে হাত, ভেতরে ফুসফুস (`mariecurie-grief`)
@@ -288,7 +288,7 @@ Stories about help itself have no signs of their own:
 
 ### তালাক বা আলাদা হওয়ার পর (`after-divorce`)
 
-- **মস্তিষ্ক** `memory-rings`: কষ্টের স্মৃতি আগে মনে আসে। (`kohler-2015`)
+- **মস্তিষ্ক** `memory-rings`: মন খুব ভার হলে কষ্টের স্মৃতি আগে মনে আসতে পারে। (`kohler-2015`)
 - **স্নায়ু ও হরমোন** `slow-hormones`: চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে। (`dickerson-kemeny-2004`, `apa-stress`)
 - **ঘুম আসে না** `sleepless`: বাইরে চোখ, ভেতরে ঘুম (`healthdirect-divorce`, `richards-2020`)
 - **পেট মোচড়ায়, বমি ভাব** `belly`: বাইরে ভঙ্গি, ভেতরে পেট (`apa-stress`, `konturek-2011`)
@@ -399,7 +399,7 @@ Stories about help itself have no signs of their own:
 
 ### কৈশোর: শরীর ও মন (`two-mirrors`)
 
-- **মস্তিষ্ক** `thinking-dims`: ভেবে থামার অংশ সবার শেষে পাকে। (`nimh-teen-brain`)
+- **মস্তিষ্ক** `thinking-dims`: ভেবে থামার অংশ পাকে শেষের দিকে। (`nimh-teen-brain`)
 - **স্নায়ু ও হরমোন** `slow-hormones`: মস্তিষ্কের ডাকে হরমোন বের হতে শুরু করে। তাই বয়ঃসন্ধি। (`raisingchildren-puberty`)
 - **হঠাৎ রাগ, সহ্য হয় না** `anger`: বাইরে মুখ, ভেতরে হৃৎপিণ্ড (`nhs-pms`, `shimbo-2024`)
 - **ঘুম আসে না** `sleepless`: বাইরে চোখ, ভেতরে ঘুম (`raisingchildren-puberty`, `cdc-sleep`)
@@ -543,7 +543,7 @@ Stories about help itself have no signs of their own:
 
 ### প্রিয়জন হারানো (`grief`)
 
-- **মস্তিষ্ক** `memory-rings`: কষ্টের স্মৃতি আগে মনে আসে। (`kohler-2015`)
+- **মস্তিষ্ক** `memory-rings`: মন খুব ভার হলে কষ্টের স্মৃতি আগে মনে আসতে পারে। (`kohler-2015`)
 - **স্নায়ু ও হরমোন** `slow-hormones`: চাপ চলতে থাকলে কর্টিসলও বাড়ে। ওঠে ধীরে, নামেও ধীরে। (`dickerson-kemeny-2004`, `apa-stress`)
 - **গলায় কিছু আটকে আছে** `throat`: বাইরে মুখ, ভেতরে গলা (`mariecurie-grief`, `hey-globus`)
 - **বুকে চাপ, ভারী** `chest-tight`: বাইরে হাত, ভেতরে ফুসফুস (`mariecurie-grief`)

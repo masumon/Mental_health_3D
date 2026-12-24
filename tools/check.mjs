@@ -17,26 +17,38 @@ const STEPS = [
 ];
 mkdirSync(new URL('../test-results', import.meta.url), { recursive: true });
 const log = createWriteStream(new URL('../test-results/check.txt', import.meta.url));
-const say = (t) => { process.stdout.write(t); log.write(t); };
-const run = (command) => new Promise((done) => {
-  const child = spawn(command, { cwd: root, shell: true, env: { ...process.env, FORCE_COLOR: '0' } });
-  child.stdout.on('data', (d) => say(d.toString()));
-  child.stderr.on('data', (d) => say(d.toString()));
-  child.on('error', (e) => { say(`${e.message}\n`); done(1); });
-  child.on('close', (code) => done(code ?? 1));
-});
+const say = (t) => {
+  process.stdout.write(t);
+  log.write(t);
+};
+const run = (command) =>
+  new Promise((done) => {
+    const child = spawn(command, { cwd: root, shell: true, env: { ...process.env, FORCE_COLOR: '0' } });
+    child.stdout.on('data', (d) => say(d.toString()));
+    child.stderr.on('data', (d) => say(d.toString()));
+    child.on('error', (e) => {
+      say(`${e.message}\n`);
+      done(1);
+    });
+    child.on('close', (code) => done(code ?? 1));
+  });
 
 say(`${new Date().toISOString()}  ${process.platform} ${process.arch}  node ${process.version}\n`);
 await run('git log --oneline -1');
 const results = [];
 for (const [step, what] of STEPS) {
   say(`\n===== npm run ${step}   (${what})\n`);
-  const from = Date.now(), code = await run(`npm run ${step}`);
+  const from = Date.now(),
+    code = await run(`npm run ${step}`);
   results.push(`${code === 0 ? 'ok    ' : 'FAILED'}  npm run ${step}  ${Math.round((Date.now() - from) / 1000)} s`);
 }
 say(`\n===== Result\n${results.join('\n')}\n`);
 const failed = results.some((r) => r.startsWith('FAILED'));
 log.end(() => {
-  console.log(failed ? '\nSomething failed. Give test-results/check.txt to your coding agent and say: "Read AGENTS.md and docs/not-tested.md, then fix what this file shows."' : '\nAll passed. Look at the new pictures in public/fallback, then commit them.');
+  console.log(
+    failed
+      ? '\nSomething failed. Give test-results/check.txt to your coding agent and say: "Read AGENTS.md and docs/not-tested.md, then fix what this file shows."'
+      : '\nAll passed. Look at the new pictures in public/fallback, then commit them.',
+  );
   process.exitCode = failed ? 1 : 0;
 });

@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import emergency from '../../src/config/emergency.json';
 import { DEVELOPER } from '../../src/config/developer';
-import { BODY, LAYERS, PART, PARTS, PATHS, SOURCE, SOURCES, TOPICS, VIEWS, moment } from '../../src/content';
+import { BODY, LAYERS, PART, PARTS, PATHS, TOPICS, VIEWS, moment } from '../../src/content';
+import { SOURCE, SOURCES } from '../../src/content/sources';
 import inside from '../../src/content/lessons/panic-inside.json';
 import { lessonSchema } from '../../src/lesson/schema';
 import { askState, placesOf, resolveState } from '../../src/lesson/resolve';
@@ -17,28 +18,48 @@ import { framesOf } from '../../src/ui/frames';
 import practice from '../../src/content/practice.json';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
 
-
 /** Source text with every indented line joined to the one before, so that a search does not depend on where the formatter breaks a line. */
 const source = (path: string) => readFileSync(path, 'utf8').replace(/\n[ \t]+/g, ' ');
 /** The file each place is made in, read from the list of imports: some files make two. */
-const ALIAS = Object.fromEntries([...source('src/stage/places/index.ts').matchAll(/import \{ (.+?) \} from '\.\/(\w+)'/g)].flatMap((m) => m[1]!.split(', ').map((id) => [id, m[2]!])));
+const ALIAS = Object.fromEntries(
+  [...source('src/stage/places/index.ts').matchAll(/import \{ (.+?) \} from '\.\/(\w+)'/g)].flatMap((m) =>
+    m[1]!.split(', ').map((id) => [id, m[2]!]),
+  ),
+);
 /** The camera places of each room, read from its source so that no 3D code runs here. */
-const shots = Object.fromEntries(PLACE_IDS.map((id) => {
-  const text = source(`src/stage/places/${ALIAS[id as string] ?? id}.ts`);
-  // The room by night and by day keeps two lists above its code.
-  const list = { ghor: 'const NIGHT', bela: 'const DAY', khat: 'const NIGHT', khata: 'const DAY', brishti: 'const NIGHT', sokal: 'const DAY' }[id as string];
-  // A file that makes two rooms holds two lists: begin at this room's own maker, where it has one.
-  const own = text.search(new RegExp(`export const ${id}: PlaceMaker = \\(`)), from = list ? text.indexOf(list) : text.indexOf('shots: {', Math.max(own, 0));
-  const block = text.slice(from, list ? text.indexOf('\n};', from) : text.indexOf('marks: {', from));
-  return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
-}));
+const shots = Object.fromEntries(
+  PLACE_IDS.map((id) => {
+    const text = source(`src/stage/places/${ALIAS[id as string] ?? id}.ts`);
+    // The room by night and by day keeps two lists above its code.
+    const list = {
+      ghor: 'const NIGHT',
+      bela: 'const DAY',
+      khat: 'const NIGHT',
+      khata: 'const DAY',
+      brishti: 'const NIGHT',
+      sokal: 'const DAY',
+    }[id as string];
+    // A file that makes two rooms holds two lists: begin at this room's own maker, where it has one.
+    const own = text.search(new RegExp(`export const ${id}: PlaceMaker = \\(`)),
+      from = list ? text.indexOf(list) : text.indexOf('shots: {', Math.max(own, 0));
+    const block = text.slice(from, list ? text.indexOf('\n};', from) : text.indexOf('marks: {', from));
+    return [id, new Set([...block.matchAll(/(\w+): \{ target/g)].map((m) => m[1]!))];
+  }),
+);
 /** The spots of each room that can light up or be touched. A room built in a loop has names this cannot see. */
-const spots = (place: string) => { const text = source(`src/stage/places/${ALIAS[place] ?? place}.ts`); return (name: string) => name === 'together' || text.includes(name.replace(/^(hot|thread)-.*/, '$1')); };
+const spots = (place: string) => {
+  const text = source(`src/stage/places/${ALIAS[place] ?? place}.ts`);
+  return (name: string) => name === 'together' || text.includes(name.replace(/^(hot|thread)-.*/, '$1'));
+};
 /** The people of each room who stay home on a weak phone, read from its source. */
-const extras = (place: string) => [...source(`src/stage/places/${ALIAS[place] ?? place}.ts`).matchAll(/\{ id: '([\w-]+)'[^}]*?extra: true/g)].map((m) => m[1]!);
+const extras = (place: string) =>
+  [...source(`src/stage/places/${ALIAS[place] ?? place}.ts`).matchAll(/\{ id: '([\w-]+)'[^}]*?extra: true/g)].map((m) => m[1]!);
 /** What only the tests and the review file need to know about a story: its people's names, and the lines that state no fact. */
-const meta = (id: string) => JSON.parse(readFileSync(`tools/content/${id}.meta.json`, 'utf8')) as { names: Record<string, string>; noFact: string[] };
-const LESSONS = readdirSync('src/content/lessons').map((f) => JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as typeof inside);
+const meta = (id: string) =>
+  JSON.parse(readFileSync(`tools/content/${id}.meta.json`, 'utf8')) as { names: Record<string, string>; noFact: string[] };
+const LESSONS = readdirSync('src/content/lessons').map(
+  (f) => JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as typeof inside,
+);
 const HARD = ['রাসায়নিক ভারসাম্য', 'আপনি রোগী', 'নিশ্চিত প্যানিক', 'সেরে যাবে', 'মানিয়ে নিন'];
 
 it('reads a list of camera places for every room', () => {
@@ -50,16 +71,27 @@ describe.each(LESSONS)('lesson $id', (raw) => {
   const lesson = lessonSchema.parse(raw);
   const segments = lesson.scenes.flatMap((s) => s.segments);
   const paths = new Set(PATHS.map((p) => p.id));
-  const picks = (scene: (typeof lesson.scenes)[number]) => { const x = scene.interaction; return x?.type === 'touch' ? x.spots.map((o) => ({ ...o.cue, stage: { ...o.cue?.stage, touch: x.spots.map((s) => s.mark) } })) : x && 'options' in x ? x.options.map((o) => ('cue' in o ? o.cue : undefined)) : []; };
+  const picks = (scene: (typeof lesson.scenes)[number]) => {
+    const x = scene.interaction;
+    return x?.type === 'touch'
+      ? x.spots.map((o) => ({ ...o.cue, stage: { ...o.cue?.stage, touch: x.spots.map((s) => s.mark) } }))
+      : x && 'options' in x
+        ? x.options.map((o) => ('cue' in o ? o.cue : undefined))
+        : [];
+  };
 
   it('uses only parts, views, places and paths that exist, at every step', () => {
     for (const scene of lesson.scenes) {
-      const states = [...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const), ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const)];
+      const states = [
+        ...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const),
+        ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const),
+      ];
       for (const [id, s] of states) {
         const known = s.stage ? shots[s.stage.place]!.has(s.view) || s.view in VIEWS : s.view in VIEWS;
         expect(known, `${id} view ${s.view}`).toBe(true);
         for (const p of [...Object.keys(s.parts), ...s.highlight, ...s.labels]) expect(PART.has(p), `${id} part ${p}`).toBe(true);
-        for (const m of [...(s.stage?.glow ?? []), ...(s.stage?.touch ?? [])]) expect(spots(s.stage!.place)(m), `${id} spot ${m}`).toBe(true);
+        for (const m of [...(s.stage?.glow ?? []), ...(s.stage?.touch ?? [])])
+          expect(spots(s.stage!.place)(m), `${id} spot ${m}`).toBe(true);
         for (const p of s.paths) expect(paths.has(p), `${id} path ${p}`).toBe(true);
         // A label or highlight on something hidden would explain nothing.
         for (const p of [...s.highlight, ...s.labels]) expect(s.parts[p] ?? 'hidden', `${id} shows ${p}`).not.toBe('hidden');
@@ -67,34 +99,40 @@ describe.each(LESSONS)('lesson $id', (raw) => {
     }
   });
   it('hands back all that was taken when the last thing is touched, and answers each touch', () => {
-    for (const { interaction: x } of lesson.scenes) if (x?.type === 'touch') {
-      expect(Object.values(x.from).some((v) => v > 0)).toBe(true);
-      expect(new Set(x.spots.map((s) => s.mark)).size).toBe(x.spots.length);
-      for (const s of x.spots) expect(s.evidence.every((e) => SOURCE.has(e)) && s.reply.length > 0, s.mark).toBe(true);
-    }
+    for (const { interaction: x } of lesson.scenes)
+      if (x?.type === 'touch') {
+        expect(Object.values(x.from).some((v) => v > 0)).toBe(true);
+        expect(new Set(x.spots.map((s) => s.mark)).size).toBe(x.spots.length);
+        for (const s of x.spots) expect(s.evidence.every((e) => SOURCE.has(e)) && s.reply.length > 0, s.mark).toBe(true);
+      }
   });
   it('loads every place it shows, the ones it moves to in the middle of a scene too', () => {
     const loaded = new Set(placesOf(lesson));
     for (const scene of lesson.scenes) {
-      const states = [...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const), ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const)];
+      const states = [
+        ...scene.segments.map((g, i) => [g.id, resolveState(scene, i)] as const),
+        ...[undefined, ...picks(scene)].map((c, i) => [`${scene.id} ask ${i}`, askState(scene, c)] as const),
+      ];
       for (const [id, s] of states) if (s.stage) expect(loaded.has(s.stage.place), `${id} shows ${s.stage.place}`).toBe(true);
     }
   });
   it('keeps on a weak phone everyone who speaks or lights up', () => {
     // A camera place may share a name with a person and still frame others, so views are not asked about here.
-    for (const scene of lesson.scenes) scene.segments.forEach((g, i) => {
-      const s = resolveState(scene, i);
-      if (!s.stage) return;
-      const gone = extras(s.stage.place);
-      for (const id of [g.who, ...s.stage.glow]) if (id) expect(gone, `${g.id}: ${id} in ${s.stage.place}`).not.toContain(id);
-    });
+    for (const scene of lesson.scenes)
+      scene.segments.forEach((g, i) => {
+        const s = resolveState(scene, i);
+        if (!s.stage) return;
+        const gone = extras(s.stage.place);
+        for (const id of [g.who, ...s.stage.glow]) if (id) expect(gone, `${g.id}: ${id} in ${s.stage.place}`).not.toContain(id);
+      });
   });
   it('never turns the camera or a light to a fan, water, a rope, a rail or medicine while the mood is very low', () => {
     // AGENTS.md, "Never": the camera goes to a window, a table or a hand instead.
     const RISK = /^(fan|river|water|pond|ghat|well|medicine|pills?|rope|rail|track|bridge|roof|blade|knife)$/;
     const look = (id: string, s: ReturnType<typeof resolveState>) => {
       if (!s.stage || (s.stage.mood ?? 0) < 0.5) return;
-      for (const name of [s.view, ...s.stage.glow, ...s.stage.touch]) expect(RISK.test(name), `${id}: ${name} with mood ${s.stage.mood}`).toBe(false);
+      for (const name of [s.view, ...s.stage.glow, ...s.stage.touch])
+        expect(RISK.test(name), `${id}: ${name} with mood ${s.stage.mood}`).toBe(false);
     };
     for (const scene of lesson.scenes) {
       scene.segments.forEach((g, i) => look(g.id, resolveState(scene, i)));
@@ -105,22 +143,28 @@ describe.each(LESSONS)('lesson $id', (raw) => {
   it('gives the same state for a step however it is reached', () => {
     for (const scene of lesson.scenes) {
       const once = scene.segments.map((_, i) => JSON.stringify(resolveState(scene, i)));
-      const again = [...scene.segments.keys()].reverse().map((i) => JSON.stringify(resolveState(scene, i))).reverse();
+      const again = [...scene.segments.keys()]
+        .reverse()
+        .map((i) => JSON.stringify(resolveState(scene, i)))
+        .reverse();
       expect(again).toEqual(once);
     }
   });
   it('backs every sentence, term and answer with a listed source', () => {
     const silent = segments.filter((g) => g.evidence.length === 0).map((g) => g.id);
     expect(silent.sort(), 'only sentences that state no fact may go without a source').toEqual([...meta(raw.id).noFact].sort());
-    for (const id of [...segments, ...lesson.keyTerms, ...lesson.checks, ...PARTS].flatMap((x) => x.evidence)) expect(SOURCE.has(id), id).toBe(true);
+    for (const id of [...segments, ...lesson.keyTerms, ...lesson.checks, ...PARTS].flatMap((x) => x.evidence))
+      expect(SOURCE.has(id), id).toBe(true);
   });
   it('has a still picture for every step and every closing card', () => {
-    for (const id of [...segments.map((g) => g.id), ...lesson.summary.map((s) => s.still)]) expect(existsSync(`public/fallback/${id}.webp`), id).toBe(true);
+    for (const id of [...segments.map((g) => g.id), ...lesson.summary.map((s) => s.still)])
+      expect(existsSync(`public/fallback/${id}.webp`), id).toBe(true);
   });
   it('is not called reviewed or published before a named clinician has reviewed it', () => {
     expect(lesson.review.clinical).toBe('REVIEW REQUIRED');
     expect(lesson.publishStatus).toBe('PROTOTYPE');
-    for (const bad of [{ publishStatus: 'PUBLISHED' }, { review: { ...raw.review, clinical: 'PASSED' } }]) expect(lessonSchema.safeParse({ ...raw, ...bad }).success).toBe(false);
+    for (const bad of [{ publishStatus: 'PUBLISHED' }, { review: { ...raw.review, clinical: 'PASSED' } }])
+      expect(lessonSchema.safeParse({ ...raw, ...bad }).success).toBe(false);
   });
   it('avoids diagnosis, blame and the "chemical imbalance" explanation', () => {
     const text = JSON.stringify(raw);
@@ -136,7 +180,8 @@ describe.each(LESSONS)('lesson $id', (raw) => {
 });
 
 describe('a voice pack', () => {
-  const lesson = lessonSchema.parse(inside), [first, second] = lesson.scenes[0]!.segments;
+  const lesson = lessonSchema.parse(inside),
+    [first, second] = lesson.scenes[0]!.segments;
   const pack: VoicePack = { id: 't', label: '', licence: '', source: '', files: { [first!.id]: { src: 'voice/a.mp3', seconds: 9 } } };
   it('is laid under the lines without touching the words', () => {
     const with_ = applyPack(lesson, pack);
@@ -146,7 +191,9 @@ describe('a voice pack', () => {
     expect(with_.scenes[0]!.segments[1]!.audio).toBe(second!.audio);
     expect(lessonSchema.safeParse(with_).success).toBe(true);
   });
-  it('changes nothing when it is empty', () => { expect(applyPack(lesson, { ...pack, files: {} })).toBe(lesson); });
+  it('changes nothing when it is empty', () => {
+    expect(applyPack(lesson, { ...pack, files: {} })).toBe(lesson);
+  });
 });
 
 describe('help and calm', () => {
@@ -169,15 +216,24 @@ describe('help and calm', () => {
       expect(s.urgent, s.id).toBe(text.includes('৯৯৯'));
       expect(VIEWS[s.view], s.id).toBeTruthy();
       expect(existsSync(`public/fallback/${s.still}.webp`), s.id).toBe(true);
-      expect(LESSONS.find((l) => l.id === ((s as { story?: string }).story ?? 'panic-inside'))!.scenes.some((x) => x.id === s.scene), s.id).toBe(true);
-      expect(s.lines.every((l) => l.length <= 90), s.id).toBe(true);
+      expect(
+        LESSONS.find((l) => l.id === ((s as { story?: string }).story ?? 'panic-inside'))!.scenes.some((x) => x.id === s.scene),
+        s.id,
+      ).toBe(true);
+      expect(
+        s.lines.every((l) => l.length <= 90),
+        s.id,
+      ).toBe(true);
     }
   });
   it('rests every practice on known sources, and ends each softly', () => {
     for (const s of practice.sets) {
       expect(s.steps.at(-1)!.kind, s.id).toBe('after');
       for (const x of s.steps) {
-        expect(x.evidence.every((e) => SOURCE.has(e)), x.id).toBe(true);
+        expect(
+          x.evidence.every((e) => SOURCE.has(e)),
+          x.id,
+        ).toBe(true);
         if (x.kind === 'squeeze') expect([(x as { hold?: number }).hold, (x as { let?: number }).let], x.id).toEqual([5, 10]);
       }
     }
@@ -212,7 +268,10 @@ describe('the living body', () => {
     for (const x of BODY.messengers) {
       expect(x.not.length, x.id).toBeGreaterThan(5);
       expect(x.moment in BODY.moments, x.id).toBe(true);
-      expect(x.evidence.every((e) => SOURCE.has(e)), x.id).toBe(true);
+      expect(
+        x.evidence.every((e) => SOURCE.has(e)),
+        x.id,
+      ).toBe(true);
     }
     for (const w of ['পাগল', '—', ...HARD]) expect(JSON.stringify(BODY)).not.toContain(w);
   });
@@ -225,7 +284,11 @@ describe('what is happening inside', () => {
     expect(new Set(every.map((x) => x.id)).size).toBe(every.length);
     const places = new Set([...data.groups, ...data.paths].map((g) => g.id));
     for (const x of every) expect(places.has(x.group), `${x.id} ${x.group}`).toBe(true);
-    for (const g of data.groups) expect(data.signs.some((s) => s.group === g.id), g.id).toBe(true);
+    for (const g of data.groups)
+      expect(
+        data.signs.some((s) => s.group === g.id),
+        g.id,
+      ).toBe(true);
   });
   it.each(every.map((x) => [x.id, x] as const))('%s: every step has a picture, a source and few words', (_, x) => {
     for (const s of x.steps) {
@@ -237,20 +300,31 @@ describe('what is happening inside', () => {
     expect(x.known.sure.length && x.known.unsure.length, 'says what is not known').toBeTruthy();
     for (const f of framesOf(x, data)) expect(f.moment in BODY.moments && f.lines.length, f.key).toBeTruthy();
   });
-  it.each(data.signs.map((s) => [s.id, s] as const))('%s: a doctor comes before the calming sentence, and the sentence promises nothing', (_, s) => {
-    expect(s.steps.map((x) => x.kind)).toEqual(['off', 'brain', 'messenger', 'organ', 'feel', 'shows', 'passes', 'now']);
-    expect(s.doctor!.evidence.length && s.doctor!.evidence.every((e) => SOURCE.has(e)), 'source for when to see a doctor').toBeTruthy();
-    for (const a of s.doctor!.alarms) expect(data.alarms[a]!.evidence.every((e) => SOURCE.has(e)), a).toBe(true);
-    if (s.check) expect(s.doctor!.alarms.filter((a) => a !== 'harm').length, 'something to check first').toBeGreaterThan(0);
-    const keys = framesOf(s, data).map((f) => f.key);
-    expect(keys.indexOf('doctor')).toBeLessThan(keys.indexOf('say'));
-    expect(s.say).not.toMatch(/কিছু হবে না|কোনো সমস্যা হবে না|ভয় নেই|নিরাপদ/);
-    expect(s.family!.sees && s.family!.says && s.family!.better).toBeTruthy();
-  });
+  it.each(data.signs.map((s) => [s.id, s] as const))(
+    '%s: a doctor comes before the calming sentence, and the sentence promises nothing',
+    (_, s) => {
+      expect(s.steps.map((x) => x.kind)).toEqual(['off', 'brain', 'messenger', 'organ', 'feel', 'shows', 'passes', 'now']);
+      expect(s.doctor!.evidence.length && s.doctor!.evidence.every((e) => SOURCE.has(e)), 'source for when to see a doctor').toBeTruthy();
+      for (const a of s.doctor!.alarms)
+        expect(
+          data.alarms[a]!.evidence.every((e) => SOURCE.has(e)),
+          a,
+        ).toBe(true);
+      if (s.check) expect(s.doctor!.alarms.filter((a) => a !== 'harm').length, 'something to check first').toBeGreaterThan(0);
+      const keys = framesOf(s, data).map((f) => f.key);
+      expect(keys.indexOf('doctor')).toBeLessThan(keys.indexOf('say'));
+      expect(s.say).not.toMatch(/কিছু হবে না|কোনো সমস্যা হবে না|ভয় নেই|নিরাপদ/);
+      expect(s.family!.sees && s.family!.says && s.family!.better).toBeTruthy();
+    },
+  );
   it('names bodily causes with a source, and links them to feelings that exist', () => {
     for (const c of data.causes) {
       expect(c.evidence.length && c.evidence.every((e) => SOURCE.has(e)), c.id).toBeTruthy();
-      for (const s of c.signs) expect(data.signs.some((x) => x.id === s), `${c.id} ${s}`).toBe(true);
+      for (const s of c.signs)
+        expect(
+          data.signs.some((x) => x.id === s),
+          `${c.id} ${s}`,
+        ).toBe(true);
       expect(c.moment in BODY.moments, c.id).toBe(true);
     }
   });
@@ -265,7 +339,11 @@ describe('what is happening inside', () => {
 describe('catalogue', () => {
   it('gives every scene in the whole app its own name, since pictures and recorded lines are filed by it', () => {
     const seen = new Map<string, string>();
-    for (const l of LESSONS) for (const { id } of l.scenes) { expect(seen.get(id), `${id} is in ${l.id} too`).toBeUndefined(); seen.set(id, l.id); }
+    for (const l of LESSONS)
+      for (const { id } of l.scenes) {
+        expect(seen.get(id), `${id} is in ${l.id} too`).toBeUndefined();
+        seen.set(id, l.id);
+      }
   });
   it('has unique ids and complete sources', () => {
     for (const list of [PARTS, PATHS, SOURCES, LAYERS] as { id: string }[][]) expect(new Set(list.map((x) => x.id)).size).toBe(list.length);
@@ -278,14 +356,15 @@ describe('catalogue', () => {
     expect(TOPICS.filter((t) => t.adultOnly)).toHaveLength(2);
   });
   it('contains every anatomy part in all model files', () => {
-    for (const tier of ['', '.lite']) for (const asset of ['brain', 'body']) {
-      const b = readFileSync(`public/models/${asset}${tier}.glb`);
-      const json = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
-      const names = new Set(json.nodes.map((n: { name: string }) => n.name));
-      // A part with a form is drawn in code until a model file holds it.
-      for (const p of PARTS.filter((x) => x.asset === asset && !x.form)) expect(names.has(p.id), `${asset}${tier} ${p.id}`).toBe(true);
-      expect(b.length).toBeLessThan(1_000_000);
-    }
+    for (const tier of ['', '.lite'])
+      for (const asset of ['brain', 'body']) {
+        const b = readFileSync(`public/models/${asset}${tier}.glb`);
+        const json = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
+        const names = new Set(json.nodes.map((n: { name: string }) => n.name));
+        // A part with a form is drawn in code until a model file holds it.
+        for (const p of PARTS.filter((x) => x.asset === asset && !x.form)) expect(names.has(p.id), `${asset}${tier} ${p.id}`).toBe(true);
+        expect(b.length).toBeLessThan(1_000_000);
+      }
   });
 });
 

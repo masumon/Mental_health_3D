@@ -2834,20 +2834,23 @@
      "end": 12.5,
      "evidence": [],
      "cue": {
-      "view": "call",
+      "view": "lit",
       "ease": 5,
       "stage": {
        "place": "rodela",
        "away": [
         "hero",
         "near",
-        "sun"
+        "out"
        ],
        "stretch": 0,
        "glow": [
         "clean"
        ],
-       "mood": 0.08
+       "mood": 0.08,
+       "poses": {
+        "sun": "call"
+       }
       }
      },
      "audio": null

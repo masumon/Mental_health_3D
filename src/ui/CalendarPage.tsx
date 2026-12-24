@@ -11,21 +11,58 @@ export function CalendarPage() {
   const [at, setAt] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const last = useRef(0);
   const main = useRef<HTMLElement>(null);
-  useEffect(() => { main.current?.focus(); window.scrollTo(0, 0); }, []);
-  const b = banglaDate(now), lead = new Date(at.y, at.m, 1).getDay(), n = new Date(at.y, at.m + 1, 0).getDate();
-  const move = (by: number) => { const d = new Date(at.y, at.m + by, 1); setAt({ y: d.getFullYear(), m: d.getMonth() }); };
-  const twice = () => { const t = performance.now(); if (t - last.current < 700) show(); last.current = t; };
+  useEffect(() => {
+    main.current?.focus();
+    window.scrollTo(0, 0);
+  }, []);
+  const b = banglaDate(now),
+    lead = new Date(at.y, at.m, 1).getDay(),
+    n = new Date(at.y, at.m + 1, 0).getDate();
+  const move = (by: number) => {
+    const d = new Date(at.y, at.m + by, 1);
+    setAt({ y: d.getFullYear(), m: d.getMonth() });
+  };
+  const twice = () => {
+    const t = performance.now();
+    if (t - last.current < 700) show();
+    last.current = t;
+  };
   const this_ = at.y === now.getFullYear() && at.m === now.getMonth();
   return (
     <main className="calendar" tabIndex={-1} ref={main}>
-      <h1>{bn(now.getDate())} {MONTHS[now.getMonth()]}</h1>
-      <p>{bn(b.day)} {b.month} {bn(b.year)}, {b.season}কাল</p>
-      <div className="cal-head"><button onClick={() => move(-1)} aria-label="আগের মাস">‹</button><h2>{MONTHS[at.m]} {bn(at.y)}</h2><button onClick={() => move(1)} aria-label="পরের মাস">›</button></div>
+      <h1>
+        {bn(now.getDate())} {MONTHS[now.getMonth()]}
+      </h1>
+      <p>
+        {bn(b.day)} {b.month} {bn(b.year)}, {b.season}কাল
+      </p>
+      <div className="cal-head">
+        <button onClick={() => move(-1)} aria-label="আগের মাস">
+          ‹
+        </button>
+        <h2>
+          {MONTHS[at.m]} {bn(at.y)}
+        </h2>
+        <button onClick={() => move(1)} aria-label="পরের মাস">
+          ›
+        </button>
+      </div>
       <div className="cal-grid">
-        {DAYS.map((d) => <b key={d}>{d}</b>)}
-        {Array.from({ length: lead }, (_, i) => <i key={i} />)}
-        {Array.from({ length: n }, (_, i) => (this_ && i + 1 === now.getDate()
-          ? <button key={i} aria-current="date" onClick={twice}>{bn(i + 1)}</button> : <span key={i}>{bn(i + 1)}</span>))}
+        {DAYS.map((d) => (
+          <b key={d}>{d}</b>
+        ))}
+        {Array.from({ length: lead }, (_, i) => (
+          <i key={i} />
+        ))}
+        {Array.from({ length: n }, (_, i) =>
+          this_ && i + 1 === now.getDate() ? (
+            <button key={i} aria-current="date" onClick={twice}>
+              {bn(i + 1)}
+            </button>
+          ) : (
+            <span key={i}>{bn(i + 1)}</span>
+          ),
+        )}
       </div>
     </main>
   );

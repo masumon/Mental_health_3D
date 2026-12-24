@@ -25,26 +25,48 @@ async function open(hash, { settings = LITE, device = PHONE, context = {}, init,
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && page.errors.push(m.text()));
-  await page.addInitScript((s) => { if (!localStorage.getItem('mind3d.settings.v2')) localStorage.setItem('mind3d.settings.v2', JSON.stringify(s)); }, settings);
+  await page.addInitScript((s) => {
+    if (!localStorage.getItem('mind3d.settings.v2')) localStorage.setItem('mind3d.settings.v2', JSON.stringify(s));
+  }, settings);
   if (init) await page.addInitScript(init);
   if (routes) await routes(page);
   await page.goto(site.url + hash);
   return page;
 }
 const START = /শুরু করি|এখান থেকে দেখি/;
-const lesson = async (o = {}) => { const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o); if (o.adult) await btn(p, '১৮ বা তার বেশি').click(); await p.getByRole('button', { name: START }).click(); return p; };
-const more = async (p) => { await btn(p, 'আরও').click(); return p.locator('dialog'); };
+const lesson = async (o = {}) => {
+  const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o);
+  if (o.adult) await btn(p, '১৮ বা তার বেশি').click();
+  await p.getByRole('button', { name: START }).click();
+  return p;
+};
+const more = async (p) => {
+  await btn(p, 'আরও').click();
+  return p.locator('dialog');
+};
 const shut = (p) => p.keyboard.press('Escape');
-const at = (p) => p.locator('main.lesson').evaluate((m) => ({ scene: m.dataset.scene, segment: m.dataset.segment, status: m.dataset.status }));
+const at = (p) =>
+  p.locator('main.lesson').evaluate((m) => ({ scene: m.dataset.scene, segment: m.dataset.segment, status: m.dataset.status }));
 const btn = (p, name) => p.getByRole('button', { name, exact: typeof name === 'string' });
 const engine = (p, fn, arg) => p.evaluate(`(${fn})(window.__engine, ${JSON.stringify(arg)})`);
 const until = async (p, fn, arg) => {
   // Polled from here, because the page's own policy forbids evaluating code inside it.
   // A camera move is at least 24 drawn pictures, because one picture never counts for more than 0.1 s. Drawn without a graphics card that is over 20 s.
-  for (const end = Date.now() + 90000; !(await engine(p, fn, arg));) { assert.ok(Date.now() < end, `waited for ${fn}`); await p.waitForTimeout(100); }
+  for (const end = Date.now() + 90000; !(await engine(p, fn, arg));) {
+    assert.ok(Date.now() < end, `waited for ${fn}`);
+    await p.waitForTimeout(100);
+  }
 };
-const step = (p, n) => p.locator('.steps button').nth(n - 1).click();
-const clean = (p, allow = []) => assert.deepEqual(p.errors.filter((e) => !allow.some((a) => e.includes(a))), []);
+const step = (p, n) =>
+  p
+    .locator('.steps button')
+    .nth(n - 1)
+    .click();
+const clean = (p, allow = []) =>
+  assert.deepEqual(
+    p.errors.filter((e) => !allow.some((a) => e.includes(a))),
+    [],
+  );
 
 const suites = {
   async lesson() {
@@ -73,7 +95,7 @@ const suites = {
     await d.getByLabel('কণ্ঠের জোর').fill('0.5');
     assert.equal(await d.getByRole('button', { name: /কণ্ঠ চালু/ }).count(), 1, 'moving the slider brings the voice back');
     await d.getByRole('button', { name: 'এই ধাপের সূত্র' }).click();
-    assert.ok(await p.locator('dialog .sources li').count() >= 1);
+    assert.ok((await p.locator('dialog .sources li').count()) >= 1);
     await shut(p);
     assert.equal(await p.locator('dialog').count(), 0);
     await btn(p, 'পরের ধাপ').click();
@@ -93,7 +115,10 @@ const suites = {
     const cam = () => engine(p, (e) => e.cameraState());
     const dist = (c) => Math.hypot(...c.position.map((v, i) => v - c.target[i]));
     const start = await cam();
-    await p.mouse.move(120, 260); await p.mouse.down(); await p.mouse.move(240, 250, { steps: 4 }); await p.mouse.up();
+    await p.mouse.move(120, 260);
+    await p.mouse.down();
+    await p.mouse.move(240, 250, { steps: 4 });
+    await p.mouse.up();
     await p.waitForTimeout(400);
     const turned = await cam();
     assert.ok(Math.abs(turned.position[0] - start.position[0]) > 0.05, 'dragging turns the model');
@@ -109,7 +134,9 @@ const suites = {
     await p.mouse.click(spot.x, spot.y);
     await p.locator('.part').waitFor();
     assert.match(await p.locator('.part').innerText(), /নিলয়|হৃৎপিণ্ডের নিজস্ব ধমনি/);
-    await btn(p, /শুধু|আলাদা/).first().click();
+    await btn(p, /শুধু|আলাদা/)
+      .first()
+      .click();
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'hidden', 'isolate hides the rest');
     await p.locator('.part .icon').last().click();
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'solid', 'closing brings the rest back');
@@ -130,7 +157,16 @@ const suites = {
     // Stands in for the Android bridge: speech ends only when the test says so.
     const init = () => {
       window.said = [];
-      window.MindVoice = { hasBengali: () => true, stop() { window.said.push('STOP'); }, speak(id, text, rate, volume, pitch) { window.said.push({ id, text, rate, volume, pitch }); setTimeout(() => window.__mindVoiceEvent?.(id, 'start'), 20); } };
+      window.MindVoice = {
+        hasBengali: () => true,
+        stop() {
+          window.said.push('STOP');
+        },
+        speak(id, text, rate, volume, pitch) {
+          window.said.push({ id, text, rate, volume, pitch });
+          setTimeout(() => window.__mindVoiceEvent?.(id, 'start'), 20);
+        },
+      };
     };
     const p = await lesson({ init, settings: { ...LITE, quality: 'off', captions: 'auto' } });
     await p.waitForFunction(() => window.said.length > 0);
@@ -148,22 +184,29 @@ const suites = {
       await p.waitForFunction((k) => window.said.filter((x) => x.text).length > k, n);
     }
     assert.equal((await at(p)).segment, 'what-2', 'the next line follows when the last sentence is done');
-    await p.evaluate(() => { const s = window.said.filter((x) => x.text).at(-1); window.__mindVoiceEvent(s.id, 'error'); });
+    await p.evaluate(() => {
+      const s = window.said.filter((x) => x.text).at(-1);
+      window.__mindVoiceEvent(s.id, 'error');
+    });
     await p.locator('.caption').waitFor();
     await p.waitForFunction(() => document.querySelector('main.lesson').dataset.segment === 'what-3', null, { timeout: 15000 });
     await btn(p, 'থামান').click();
     clean(p);
     // A quick finger: the button is pressed at the very moment it appears, before the picture has reported itself.
     for (const wait of [-1, 0, 1, 3, 6]) {
-      const q = await open('#/lesson/panic-attack', { settings: { ...LITE, quality: 'off', captions: 'auto' }, init: `(${init})(); (${(ms) => {
-        const watch = new MutationObserver(() => {
-          const b = [...document.querySelectorAll('.intro button')][0];
-          if (!b) return;
-          watch.disconnect();
-          if (ms < 0) requestAnimationFrame(() => b.click()); else setTimeout(() => b.click(), ms);
-        });
-        watch.observe(document, { childList: true, subtree: true });
-      }})(${wait})` });
+      const q = await open('#/lesson/panic-attack', {
+        settings: { ...LITE, quality: 'off', captions: 'auto' },
+        init: `(${init})(); (${(ms) => {
+          const watch = new MutationObserver(() => {
+            const b = [...document.querySelectorAll('.intro button')][0];
+            if (!b) return;
+            watch.disconnect();
+            if (ms < 0) requestAnimationFrame(() => b.click());
+            else setTimeout(() => b.click(), ms);
+          });
+          watch.observe(document, { childList: true, subtree: true });
+        }})(${wait})`,
+      });
       await q.waitForFunction(() => window.said.length > 0);
       assert.equal((await at(q)).status, 'playing', `the story starts when pressed after ${wait}`);
       await q.context().close();
@@ -201,7 +244,9 @@ const suites = {
     await p.locator('main.calendar').waitFor();
     assert.equal(await p.title(), 'ক্যালেন্ডার');
     assert.doesNotMatch(await p.locator('body').innerText(), /মন ও|সাহায্য|REVIEW|প্যানিক/, 'nothing gives the app away');
-    await p.evaluate(() => { location.hash = '#/help/talk'; });
+    await p.evaluate(() => {
+      location.hash = '#/help/talk';
+    });
     await p.waitForTimeout(300);
     assert.equal(await p.locator('main.calendar').count(), 1, 'an address typed or gone back to stays hidden');
     await p.locator('[aria-current="date"]').dblclick();
@@ -237,7 +282,12 @@ const suites = {
   },
   async ways() {
     // The first visit: three steps, each can be passed over, and the choice of silence is kept.
-    const init = () => { if (!sessionStorage.getItem('fresh')) { sessionStorage.setItem('fresh', '1'); localStorage.clear(); } };
+    const init = () => {
+      if (!sessionStorage.getItem('fresh')) {
+        sessionStorage.setItem('fresh', '1');
+        localStorage.clear();
+      }
+    };
     const p = await open('#/', { init });
     await btn(p, 'চুপচাপ দেখি').click();
     await btn(p, 'বড় ও সহজ').click();
@@ -282,7 +332,16 @@ const suites = {
   },
   async sound() {
     // Nothing plays before a touch. The headphone tone never starts by itself and stops in a lesson.
-    const init = () => { window.ctxs = []; const A = window.AudioContext; window.AudioContext = class extends A { constructor(...a) { super(...a); window.ctxs.push(this); } }; };
+    const init = () => {
+      window.ctxs = [];
+      const A = window.AudioContext;
+      window.AudioContext = class extends A {
+        constructor(...a) {
+          super(...a);
+          window.ctxs.push(this);
+        }
+      };
+    };
     const p = await open('#/', { init, settings: { ...LITE, sound: true, nature: 'river', music: true } });
     await p.locator('main').waitFor();
     await p.waitForTimeout(600);
@@ -295,7 +354,13 @@ const suites = {
   async body() {
     const p = await open('#/body', { settings: { ...LITE, muted: true } });
     await ready(p);
-    for (const [name, sees] of [['মাথা', /৯৯৯/], ['শ্বাস', /আস্তে ছাড়ুন/], ['বুক', /বুকে চাপ/], ['পেট', /হজম/], ['কাঁধ, হাত', /কাঁধ দুটো/]]) {
+    for (const [name, sees] of [
+      ['মাথা', /৯৯৯/],
+      ['শ্বাস', /আস্তে ছাড়ুন/],
+      ['বুক', /বুকে চাপ/],
+      ['পেট', /হজম/],
+      ['কাঁধ, হাত', /কাঁধ দুটো/],
+    ]) {
       await btn(p, name).click();
       await p.locator('.heard').getByText(sees).first().waitFor();
       // Every spot names a danger sign now, the belly too (sudden severe pain: 999 first), since the content review of 35662ee6.
@@ -306,7 +371,12 @@ const suites = {
     await until(p, (e) => !e.cameraState().moving);
     const box = await p.locator('.stage canvas').boundingBox();
     const tried = [];
-    for (const y of [0.17, 0.2, 0.36, 0.38]) { await p.mouse.click(box.width / 2, box.height * y); await p.waitForTimeout(200); tried.push(await p.locator('main').getAttribute('data-spot')); if (tried.at(-1)) break; }
+    for (const y of [0.17, 0.2, 0.36, 0.38]) {
+      await p.mouse.click(box.width / 2, box.height * y);
+      await p.waitForTimeout(200);
+      tried.push(await p.locator('main').getAttribute('data-spot'));
+      if (tried.at(-1)) break;
+    }
     assert.ok(tried.at(-1), `touching the model picks a place: ${tried}`);
     await p.locator('.then a[href^="#/lesson/"]').click();
     await p.locator('.intro').or(p.locator('.dock')).first().waitFor();
@@ -333,7 +403,10 @@ const suites = {
   },
   async failure() {
     let block = true;
-    const p = await lesson({ routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())), context: { serviceWorkers: 'block' } });
+    const p = await lesson({
+      routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())),
+      context: { serviceWorkers: 'block' },
+    });
     await p.getByText('3D দৃশ্য আনা যায়নি').waitFor();
     await btn(p, 'ছবি দিয়ে দেখুন').click();
     await p.waitForFunction(() => document.querySelector('.still img')?.naturalWidth > 0);
@@ -344,28 +417,48 @@ const suites = {
     await p.context().close();
 
     // A slow line, and a jump to a chapter whose place has not come yet: when it comes, the camera must look where that place wants it.
-    let hold = true; const held = [];
-    const s = await lesson({ id: 'low-mood', context: { serviceWorkers: 'block' }, routes: (page) => page.route(/people\/(?!jamila|moyna|dadi)[^/]*\.glb/, (r) => (hold ? void held.push(r) : r.continue())) });
+    let hold = true;
+    const held = [];
+    const s = await lesson({
+      id: 'low-mood',
+      context: { serviceWorkers: 'block' },
+      routes: (page) => page.route(/people\/(?!jamila|moyna|dadi)[^/]*\.glb/, (r) => (hold ? void held.push(r) : r.continue())),
+    });
     await ready(s);
     await btn(s, 'থামান').click();
     await step(s, 7);
-    const spot = () => engine(s, (e) => { const { x, y, z } = e.camera.position; return [x, y, z].map((v) => Math.round(v * 100) / 100); });
+    const spot = () =>
+      engine(s, (e) => {
+        const { x, y, z } = e.camera.position;
+        return [x, y, z].map((v) => Math.round(v * 100) / 100);
+      });
     assert.equal(await engine(s, (e) => e.stage.has(e.state.stage.place)), false, 'the place is still on its way');
     hold = false;
     await Promise.all(held.map((r) => r.continue()));
     await until(s, (e) => e.stage.has(e.state.stage.place) && e.placeId === e.state.stage.place && !e.cameraState().moving);
     const came = await spot();
-    await engine(s, (e) => { e.placeId = ''; e.applyState(e.state, true); });
+    await engine(s, (e) => {
+      e.placeId = '';
+      e.applyState(e.state, true);
+    });
     assert.deepEqual(came, await spot(), 'the camera was set for the place when it came');
     clean(s);
     await s.context().close();
 
-    const noGl = () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; };
+    const noGl = () => {
+      const g = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (t, ...a) {
+        return /webgl/.test(t) ? null : g.call(this, t, ...a);
+      };
+    };
     const q = await lesson({ init: noGl });
     await q.getByText('এই যন্ত্রে 3D চলছে না').waitFor();
     for (const n of [1, 5, 11]) {
       await step(q, n);
-      await q.waitForFunction(() => { const i = document.querySelector('.still img'); return i?.complete && i.naturalWidth > 0; });
+      await q.waitForFunction(() => {
+        const i = document.querySelector('.still img');
+        return i?.complete && i.naturalWidth > 0;
+      });
     }
     await q.waitForFunction(() => document.querySelector('main.lesson').dataset.segment === 'help-2', null, { timeout: 25000 });
     clean(q);
@@ -394,7 +487,10 @@ const suites = {
     const a = await p.screenshot({ clip: { x: 0, y: 60, width: 390, height: 300 } });
     await p.waitForTimeout(700);
     const b = await p.screenshot({ clip: { x: 0, y: 60, width: 390, height: 300 } });
-    if (!a.equals(b)) { await writeFile(join(out, 'reduced-a.png'), a); await writeFile(join(out, 'reduced-b.png'), b); }
+    if (!a.equals(b)) {
+      await writeFile(join(out, 'reduced-a.png'), a);
+      await writeFile(join(out, 'reduced-b.png'), b);
+    }
     assert.ok(a.equals(b), 'nothing moves inside a sentence');
     clean(p);
   },
@@ -403,27 +499,76 @@ const suites = {
   accessWorlds: () => access('worlds'),
 };
 async function access(which) {
-    const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
-    const problems = [];
-    const check = async (p, name) => {
-      await p.addScriptTag({ path: axe }).catch(async () => p.evaluate(await (await import('node:fs/promises')).readFile(axe, 'utf8')));
-      const found = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }).then((r) => (r.passes.length < 5 ? [{ id: 'axe did not run', nodes: [] }] : r.violations).map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${v.id === 'color-contrast' ? n.any[0]?.message.slice(30, 150) : ''}`).slice(0, 3).join(', ')}`)));
-      problems.push(...found.map((f) => `${name} ${f}`));
-      const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      if (wide > 0) problems.push(`${name} scrolls sideways by ${wide}px`);
-      const small = await p.evaluate(() => [...document.querySelectorAll('button, .btn, input[type=range], summary, .seg label')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.steps, .label3d, .sr') && !e.matches('.label3d') && r.height < 44; }).map((e) => `${e.className || e.tagName} ${Math.round(e.getBoundingClientRect().height)}px`));
-      problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
-    };
-    const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-    if (which === 'pages') for (const hash of ['#/', '#/calm', '#/practice', '#/practice/muscle', '#/topics/care', '#/body', '#/help', '#/help/danger', '#/help/talk', '#/help/doctor', '#/help/alone', '#/calendar', '#/feel', '#/near', '#/topics', '#/adults', '#/family', '#/poster', '#/sources', '#/about', '#/nowhere', ...STORIES.map((id) => `#/lesson/${id}`)]) {
+  const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+  const problems = [];
+  const check = async (p, name) => {
+    await p.addScriptTag({ path: axe }).catch(async () => p.evaluate(await (await import('node:fs/promises')).readFile(axe, 'utf8')));
+    const found = await p.evaluate(() =>
+      window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }).then((r) =>
+        (r.passes.length < 5 ? [{ id: 'axe did not run', nodes: [] }] : r.violations).map(
+          (v) =>
+            `${v.id}: ${v.nodes
+              .map((n) => `${n.target.join(' ')} ${v.id === 'color-contrast' ? n.any[0]?.message.slice(30, 150) : ''}`)
+              .slice(0, 3)
+              .join(', ')}`,
+        ),
+      ),
+    );
+    problems.push(...found.map((f) => `${name} ${f}`));
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (wide > 0) problems.push(`${name} scrolls sideways by ${wide}px`);
+    const small = await p.evaluate(() =>
+      [...document.querySelectorAll('button, .btn, input[type=range], summary, .seg label')]
+        .filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width && !e.closest('.steps, .label3d, .sr') && !e.matches('.label3d') && r.height < 44;
+        })
+        .map((e) => `${e.className || e.tagName} ${Math.round(e.getBoundingClientRect().height)}px`),
+    );
+    problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
+  };
+  const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
+  if (which === 'pages')
+    for (const hash of [
+      '#/',
+      '#/calm',
+      '#/practice',
+      '#/practice/muscle',
+      '#/topics/care',
+      '#/body',
+      '#/help',
+      '#/help/danger',
+      '#/help/talk',
+      '#/help/doctor',
+      '#/help/alone',
+      '#/calendar',
+      '#/feel',
+      '#/near',
+      '#/topics',
+      '#/adults',
+      '#/family',
+      '#/poster',
+      '#/sources',
+      '#/about',
+      '#/nowhere',
+      ...STORIES.map((id) => `#/lesson/${id}`),
+    ]) {
       const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
-      await p.locator('main').waitFor().catch(() => { throw new Error(`${hash} has no page: ${p.errors}`); });
+      await p
+        .locator('main')
+        .waitFor()
+        .catch(() => {
+          throw new Error(`${hash} has no page: ${p.errors}`);
+        });
       await check(p, hash);
-      if (hash === '#/') { await p.keyboard.press('Tab'); assert.match(await p.evaluate(() => document.activeElement.textContent), /মূল অংশে যান/); }
+      if (hash === '#/') {
+        await p.keyboard.press('Tab');
+        assert.match(await p.evaluate(() => document.activeElement.textContent), /মূল অংশে যান/);
+      }
       clean(p, hash === '#/nowhere' ? [] : []);
       await p.context().close();
     }
-    if (which === 'lesson') {
+  if (which === 'lesson') {
     const l = await lesson({ context: { bypassCSP: true }, settings: { ...LITE, quality: 'off', textScale: 1.3 } });
     await check(l, 'player');
     await more(l);
@@ -436,14 +581,16 @@ async function access(which) {
     await check(e, 'explore');
     await btn(e, 'স্তর বাছাই').click();
     await check(e, 'layers');
-    }
-    if (which === 'worlds') for (const world of ['dusk', 'night']) for (const hash of ['#/', '#/feel', '#/calm', '#/help/talk']) {
-      const w = await open(hash, { context: { bypassCSP: true }, settings: { ...LITE, world } });
-      await w.locator('main').waitFor();
-      await check(w, `${world} ${hash}`);
-      await w.context().close();
-    }
-    assert.deepEqual(problems, []);
+  }
+  if (which === 'worlds')
+    for (const world of ['dusk', 'night'])
+      for (const hash of ['#/', '#/feel', '#/calm', '#/help/talk']) {
+        const w = await open(hash, { context: { bypassCSP: true }, settings: { ...LITE, world } });
+        await w.locator('main').waitFor();
+        await check(w, `${world} ${hash}`);
+        await w.context().close();
+      }
+  assert.deepEqual(problems, []);
 }
 
 // Every story has its own suite, stories/<lesson id>.mjs, and is run by that name.
@@ -466,7 +613,10 @@ for (const [name, fn] of queue) {
     failed++;
     console.log(`FAIL ${name}: ${e.message.slice(0, 1800)}\n${(e.stack.match(/[\w-]+\.mjs:\d+/g) ?? []).slice(0, 3).join(' ')}`);
     const pages = browser.contexts().flatMap((c) => c.pages());
-    await pages.at(-1)?.screenshot({ path: join(out, `${name}.png`), timeout: 5000 }).catch(() => {});
+    await pages
+      .at(-1)
+      ?.screenshot({ path: join(out, `${name}.png`), timeout: 5000 })
+      .catch(() => {});
   }
   await Promise.all(browser.contexts().map((c) => c.close()));
 }

@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 export default async ({ site, START, lesson, at, btn, engine, until, step, clean, ready, LITE }) => {
   // Salma's room: three signs are touched and named. Nothing of the visit stays on the phone, and another story's place is left alone.
   const kept = JSON.stringify({ lesson: 'tension', scene: 'te-knot' });
-  const p = await lesson({ id: 'control-at-home', settings: { ...LITE, muted: true, speed: 1.5 }, init: `if (!sessionStorage.t) { sessionStorage.t = '1'; localStorage.setItem('mind3d.place.v1', ${JSON.stringify(kept)}); }` });
+  const p = await lesson({
+    id: 'control-at-home',
+    settings: { ...LITE, muted: true, speed: 1.5 },
+    init: `if (!sessionStorage.t) { sessionStorage.t = '1'; localStorage.setItem('mind3d.place.v1', ${JSON.stringify(kept)}); }`,
+  });
   const trace = async (when) => {
     const store = await p.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie);
     assert.doesNotMatch(store, /control-at-home|co-/, `${when}: nothing about this story is stored`);
@@ -17,11 +21,17 @@ export default async ({ site, START, lesson, at, btn, engine, until, step, clean
   await step(p, 3);
   await p.getByText('ঘরের তিনটা চিহ্ন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+  const canvas = await p.locator('.stage canvas').boundingBox(),
+    panel = await p.locator('.ask').boundingBox();
   for (const [mark, name] of Object.entries({ door: 'ছিটকিনি', tin: 'টাকার কৌটা', empty: 'ফোনের জায়গা' })) {
     const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
-    if (mark === 'door') assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
-    if (mark === 'door') await p.mouse.click(at_.x, at_.y); else await btn(p, name).click();
+    if (mark === 'door')
+      assert.ok(
+        at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y,
+        `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`,
+      );
+    if (mark === 'door') await p.mouse.click(at_.x, at_.y);
+    else await btn(p, name).click();
     await p.waitForTimeout(150);
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
     await until(p, (e) => !e.cameraState().moving);
@@ -39,7 +49,7 @@ export default async ({ site, START, lesson, at, btn, engine, until, step, clean
   // One tap and it is only a calendar.
   await btn(p, 'পাতা লুকান').click();
   await p.locator('main.calendar').waitFor();
-  assert.doesNotMatch(await p.title() + p.url() + await p.locator('body').innerText(), /নির্যাতন|সালমা|control/);
+  assert.doesNotMatch((await p.title()) + p.url() + (await p.locator('body').innerText()), /নির্যাতন|সালমা|control/);
   // And the last page, reached to the end, does not write or clear anything either.
   await p.goto(`${site.url}#/lesson/control-at-home/co-close`);
   await p.reload();
@@ -49,6 +59,7 @@ export default async ({ site, START, lesson, at, btn, engine, until, step, clean
   await p.goto(`${site.url}#/`);
   assert.equal(await p.getByRole('link', { name: 'যেখানে থেমেছিলেন' }).getAttribute('href'), '#/lesson/tension/te-knot');
   await p.goto(`${site.url}#/help/danger`);
-  for (const n of ['999', '109', '16699']) assert.ok(await p.locator(`a[href="tel:${n}"]`).count(), `${n} can be called from the danger page`);
+  for (const n of ['999', '109', '16699'])
+    assert.ok(await p.locator(`a[href="tel:${n}"]`).count(), `${n} can be called from the danger page`);
   clean(p);
 };

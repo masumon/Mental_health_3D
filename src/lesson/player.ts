@@ -42,7 +42,11 @@ export class LessonPlayer {
   private turn = 0;
   private failed = new Set<string>();
 
-  constructor(readonly lesson: Lesson, private readonly voices: VoiceProvider[], opts: { speed: number; muted: boolean; volume: number }) {
+  constructor(
+    readonly lesson: Lesson,
+    private readonly voices: VoiceProvider[],
+    opts: { speed: number; muted: boolean; volume: number },
+  ) {
     this.snap = { scene: 0, segment: 0, status: 'paused', progress: 0, voice: null, ...opts };
   }
 
@@ -159,11 +163,21 @@ export class LessonPlayer {
     this.speakAt = performance.now();
     this.set({ voice: voice.id });
     const turn = this.turn;
-    const mine = (fn: () => void) => () => { if (turn === this.turn) fn(); };
+    const mine = (fn: () => void) => () => {
+      if (turn === this.turn) fn();
+    };
     voice.speak({
-      text: seg.text, audio: seg.audio, ...tone(seg.voice, seg.who, this.snap.speed), ...(seg.audio ? { rate: this.snap.speed } : {}), volume: this.snap.volume,
-      onStart: mine(() => { this.started = true; }),
-      onEnd: mine(() => { this.spoken = true; }),
+      text: seg.text,
+      audio: seg.audio,
+      ...tone(seg.voice, seg.who, this.snap.speed),
+      ...(seg.audio ? { rate: this.snap.speed } : {}),
+      volume: this.snap.volume,
+      onStart: mine(() => {
+        this.started = true;
+      }),
+      onEnd: mine(() => {
+        this.spoken = true;
+      }),
       onError: mine(() => this.voiceFailed(voice)),
     });
   }

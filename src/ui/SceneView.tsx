@@ -58,7 +58,12 @@ export function SceneView(p: Props) {
   const off = settings.quality === 'off';
   // The body belongs to the person in the picture. Another person comes with another place, which is a cut, so this is at once.
   const worn = useRef<ShapeId | undefined>(undefined);
-  useEffect(() => () => { if (latest.current.outline) wear(undefined, true); }, []);
+  useEffect(
+    () => () => {
+      if (latest.current.outline) wear(undefined, true);
+    },
+    [],
+  );
 
   /** The camera's list of views, each one where this body holds the thing. A shot of the place itself is asked for first and is never bent. */
   const views = useRef(new Proxy(VIEWS, { get: (all, id: string) => all[viewOf(id, worn.current)] }));
@@ -77,8 +82,15 @@ export function SceneView(p: Props) {
         const { AnatomyEngine } = await import('../engine/AnatomyEngine');
         if (!live || !canvas.current || !labels.current) return;
         engine = new AnatomyEngine({
-          canvas: canvas.current, labelRoot: labels.current, assetBase: import.meta.env.BASE_URL, tier, reducedMotion: reduced,
-          parts: PARTS, paths: PATHS, views: views.current, labelText: partName,
+          canvas: canvas.current,
+          labelRoot: labels.current,
+          assetBase: import.meta.env.BASE_URL,
+          tier,
+          reducedMotion: reduced,
+          parts: PARTS,
+          paths: PATHS,
+          views: views.current,
+          labelText: partName,
           onSelect: (id) => latest.current.onSelect(id),
           onTouch: (mark) => latest.current.onTouch?.(mark),
           onProgress: (f) => live && setProgress(f),
@@ -90,7 +102,9 @@ export function SceneView(p: Props) {
             if (shape !== worn.current) wear(shape && BODY.shapes[shape], true);
             worn.current = shape;
           },
-          onBeat: (s, inside) => { if (latest.current.beats && latest.current.motion) heartBeat(s, inside); },
+          onBeat: (s, inside) => {
+            if (latest.current.beats && latest.current.motion) heartBeat(s, inside);
+          },
         });
         engine.applyState(latest.current.state, true);
         engine.setInset(latest.current.inset ?? 0);
@@ -120,7 +134,9 @@ export function SceneView(p: Props) {
     // A quality change needs new assets and materials, so the engine is rebuilt for it.
   }, [tier, off, lost, skipped, attempt]);
 
-  useEffect(() => { if (phase === 'ready' || phase === 'fallback') latest.current.onReady?.(); }, [phase]);
+  useEffect(() => {
+    if (phase === 'ready' || phase === 'fallback') latest.current.onReady?.();
+  }, [phase]);
 
   // Nobody has to wait for a slow phone or a weak line: the story is complete with pictures too.
   useEffect(() => {
@@ -132,58 +148,117 @@ export function SceneView(p: Props) {
 
   const ready = phase === 'ready';
   const e = p.engine;
-  useEffect(() => { if (ready) e.current?.applyState(p.state); }, [ready, p.state, e]);
-  useEffect(() => { if (ready) e.current?.setMotion(p.motion); }, [ready, p.motion, e]);
-  useEffect(() => { if (ready) e.current?.setSpeed(p.speed); }, [ready, p.speed, e]);
-  useEffect(() => { if (ready) e.current?.select(p.selected); }, [ready, p.selected, e]);
-  useEffect(() => { if (ready) e.current?.isolate(p.isolated); }, [ready, p.isolated, e]);
-  useEffect(() => { if (ready) e.current?.setLayerOverrides(p.overrides); }, [ready, p.overrides, e]);
-  useEffect(() => { if (ready) e.current?.setCutOverride(p.cut); }, [ready, p.cut, e]);
-  useEffect(() => { if (ready) e.current?.setReducedMotion(reduced); }, [ready, reduced, e]);
+  useEffect(() => {
+    if (ready) e.current?.applyState(p.state);
+  }, [ready, p.state, e]);
+  useEffect(() => {
+    if (ready) e.current?.setMotion(p.motion);
+  }, [ready, p.motion, e]);
+  useEffect(() => {
+    if (ready) e.current?.setSpeed(p.speed);
+  }, [ready, p.speed, e]);
+  useEffect(() => {
+    if (ready) e.current?.select(p.selected);
+  }, [ready, p.selected, e]);
+  useEffect(() => {
+    if (ready) e.current?.isolate(p.isolated);
+  }, [ready, p.isolated, e]);
+  useEffect(() => {
+    if (ready) e.current?.setLayerOverrides(p.overrides);
+  }, [ready, p.overrides, e]);
+  useEffect(() => {
+    if (ready) e.current?.setCutOverride(p.cut);
+  }, [ready, p.cut, e]);
+  useEffect(() => {
+    if (ready) e.current?.setReducedMotion(reduced);
+  }, [ready, reduced, e]);
 
-  useEffect(() => { if (ready) e.current?.setInset(p.inset ?? 0); }, [ready, p.inset, e]);
+  useEffect(() => {
+    if (ready) e.current?.setInset(p.inset ?? 0);
+  }, [ready, p.inset, e]);
 
-  const retry = useCallback(() => { setLost(false); setSkipped(false); setAttempt((n) => n + 1); }, []);
+  const retry = useCallback(() => {
+    setLost(false);
+    setSkipped(false);
+    setAttempt((n) => n + 1);
+  }, []);
   const seen = p.state.labels.map(partName).join(', ');
 
   return (
     <div className="stage" data-phase={phase}>
       {/* A canvas that once lost or failed its context cannot be reused, hence the key. */}
-      <canvas key={`${tier}-${attempt}-${off}-${lost}-${skipped}`} ref={canvas} tabIndex={ready ? 0 : -1} role="application" hidden={phase === 'fallback'}
-        aria-label={`3D মডেল।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান, যোগ ও বিয়োগ দিয়ে কাছে বা দূরে আনুন, শূন্য দিয়ে আগের জায়গায় ফিরুন।`} />
+      <canvas
+        key={`${tier}-${attempt}-${off}-${lost}-${skipped}`}
+        ref={canvas}
+        tabIndex={ready ? 0 : -1}
+        role="application"
+        hidden={phase === 'fallback'}
+        aria-label={`3D মডেল।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান, যোগ ও বিয়োগ দিয়ে কাছে বা দূরে আনুন, শূন্য দিয়ে আগের জায়গায় ফিরুন।`}
+      />
       <div ref={labels} className="labels" hidden={!ready} />
       {phase === 'loading' && (
         <div className="stage-msg" role="status">
           <img className="soon-seen" src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`} alt="" />
-          <div className="bar"><i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} /></div>
+          <div className="bar">
+            <i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
+          </div>
           <p>দৃশ্য আসছে</p>
-          {slow && <button className="btn quiet" onClick={() => setSkipped(true)}>ছবি দিয়ে দেখুন</button>}
+          {slow && (
+            <button className="btn quiet" onClick={() => setSkipped(true)}>
+              ছবি দিয়ে দেখুন
+            </button>
+          )}
         </div>
       )}
       {phase === 'error' && (
         <div className="stage-msg" role="alert">
           <p>3D দৃশ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
           <div className="row">
-            <button className="btn" onClick={retry}>আবার চেষ্টা</button>
-            <button className="btn quiet" onClick={() => setPhase('fallback')}>ছবি দিয়ে দেখুন</button>
+            <button className="btn" onClick={retry}>
+              আবার চেষ্টা
+            </button>
+            <button className="btn quiet" onClick={() => setPhase('fallback')}>
+              ছবি দিয়ে দেখুন
+            </button>
           </div>
         </div>
       )}
       {phase === 'fallback' && (
         <figure className="still">
-          <img src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`} alt={seen ? `স্থির ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের স্থির ছবি'} />
+          <img
+            src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`}
+            alt={seen ? `স্থির ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের স্থির ছবি'}
+          />
           <figcaption>
-            {off ? 'আপনি 3D বন্ধ রেখেছেন, তাই স্থির ছবি দেখানো হচ্ছে।' : skipped ? 'ছবি দিয়ে চলছে।' : 'এই যন্ত্রে 3D চলছে না, তাই স্থির ছবি দেখানো হচ্ছে।'}
-            {!off && <button className="link" onClick={retry}>আবার 3D চেষ্টা</button>}
+            {off
+              ? 'আপনি 3D বন্ধ রেখেছেন, তাই স্থির ছবি দেখানো হচ্ছে।'
+              : skipped
+                ? 'ছবি দিয়ে চলছে।'
+                : 'এই যন্ত্রে 3D চলছে না, তাই স্থির ছবি দেখানো হচ্ছে।'}
+            {!off && (
+              <button className="link" onClick={retry}>
+                আবার 3D চেষ্টা
+              </button>
+            )}
           </figcaption>
         </figure>
       )}
       {ready && p.tools !== false && (
         <div className="tools" role="group" aria-label="3D নিয়ন্ত্রণ">
-          <button onClick={() => e.current?.zoomBy(0.8)} aria-label="কাছে আনুন"><Icon name="plus" /></button>
-          <button onClick={() => e.current?.zoomBy(1.25)} aria-label="দূরে নিন"><Icon name="minus" /></button>
-          <button onClick={() => e.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন"><Icon name="reset" /></button>
-          {p.onLayers && <button onClick={p.onLayers} aria-label="স্তর বাছাই"><Icon name="layers" /></button>}
+          <button onClick={() => e.current?.zoomBy(0.8)} aria-label="কাছে আনুন">
+            <Icon name="plus" />
+          </button>
+          <button onClick={() => e.current?.zoomBy(1.25)} aria-label="দূরে নিন">
+            <Icon name="minus" />
+          </button>
+          <button onClick={() => e.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন">
+            <Icon name="reset" />
+          </button>
+          {p.onLayers && (
+            <button onClick={p.onLayers} aria-label="স্তর বাছাই">
+              <Icon name="layers" />
+            </button>
+          )}
         </div>
       )}
     </div>

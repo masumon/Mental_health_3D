@@ -12,10 +12,61 @@ const calm = { heartRate: 70, breathRate: 14, breathDepth: 0.45, tension: 0 };
 const alarm = { heartRate: 124, breathRate: 27, breathDepth: 0.75, tension: 0.8 };
 
 const PRESETS: { id: string; name: string; still: string; state: Omit<SceneState, 'physiology'> }[] = [
-  { id: 'body', name: 'পুরো শরীর', still: 'what-1', state: { view: 'person', highlight: [], labels: ['heart-ventricles', 'diaphragm', 'adrenals'], paths: [], cut: 0, parts: { ...all('ghost', ['skin', 'ribcage']), ...all('solid', [...layer('heart'), ...layer('breath'), ...layer('stress'), ...layer('cortex'), ...layer('deep'), 'spine']) } } },
-  { id: 'brain', name: 'মস্তিষ্ক', still: 'brain-3', state: { view: 'brain', highlight: [], labels: ['amygdala', 'insula', 'thalamus', 'brainstem'], paths: [], cut: 1, parts: all('solid', [...layer('cortex'), ...layer('deep')]) } },
-  { id: 'heart', name: 'হৃৎপিণ্ড', still: 'heart-1', state: { view: 'heart', highlight: [], labels: ['heart-ventricles', 'heart-atria', 'coronary-arteries'], paths: [], cut: 0, parts: all('solid', layer('heart')) } },
-  { id: 'breath', name: 'শ্বাস', still: 'breath-1', state: { view: 'breathing', highlight: [], labels: ['airways', 'diaphragm'], paths: [], cut: 0, parts: { ...all('ghost', ['skin', 'ribcage']), ...all('solid', layer('breath')) } } },
+  {
+    id: 'body',
+    name: 'পুরো শরীর',
+    still: 'what-1',
+    state: {
+      view: 'person',
+      highlight: [],
+      labels: ['heart-ventricles', 'diaphragm', 'adrenals'],
+      paths: [],
+      cut: 0,
+      parts: {
+        ...all('ghost', ['skin', 'ribcage']),
+        ...all('solid', [...layer('heart'), ...layer('breath'), ...layer('stress'), ...layer('cortex'), ...layer('deep'), 'spine']),
+      },
+    },
+  },
+  {
+    id: 'brain',
+    name: 'মস্তিষ্ক',
+    still: 'brain-3',
+    state: {
+      view: 'brain',
+      highlight: [],
+      labels: ['amygdala', 'insula', 'thalamus', 'brainstem'],
+      paths: [],
+      cut: 1,
+      parts: all('solid', [...layer('cortex'), ...layer('deep')]),
+    },
+  },
+  {
+    id: 'heart',
+    name: 'হৃৎপিণ্ড',
+    still: 'heart-1',
+    state: {
+      view: 'heart',
+      highlight: [],
+      labels: ['heart-ventricles', 'heart-atria', 'coronary-arteries'],
+      paths: [],
+      cut: 0,
+      parts: all('solid', layer('heart')),
+    },
+  },
+  {
+    id: 'breath',
+    name: 'শ্বাস',
+    still: 'breath-1',
+    state: {
+      view: 'breathing',
+      highlight: [],
+      labels: ['airways', 'diaphragm'],
+      paths: [],
+      cut: 0,
+      parts: { ...all('ghost', ['skin', 'ribcage']), ...all('solid', layer('breath')) },
+    },
+  },
 ];
 
 export function ExplorePage() {
@@ -28,7 +79,10 @@ export function ExplorePage() {
   const [overrides, setOverrides] = useState<Record<string, PartMode>>({});
   const [cut, setCut] = useState<number | null>(null);
   const [sheet, setSheet] = useState<'layers' | 'settings' | null>(null);
-  const state = useMemo<SceneState>(() => ({ ...preset.state, physiology: excited ? alarm : calm, paths: excited && preset.id === 'body' ? ['sympathetic'] : [] }), [preset, excited]);
+  const state = useMemo<SceneState>(
+    () => ({ ...preset.state, physiology: excited ? alarm : calm, paths: excited && preset.id === 'body' ? ['sympathetic'] : [] }),
+    [preset, excited],
+  );
   const part = selected ? PART.get(selected) : undefined;
   const select = (id: string | null) => {
     setSelected(id);
@@ -39,24 +93,89 @@ export function ExplorePage() {
   return (
     <main className="lab" tabIndex={-1} data-scene="explore">
       <h1 className="sr">3D মডেল নিজে ঘুরে দেখুন</h1>
-      <SceneView state={state} motion={moving} speed={1} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={preset.still} onSelect={select} onLayers={() => setSheet('layers')} engine={engine} beats />
+      <SceneView
+        state={state}
+        motion={moving}
+        speed={1}
+        selected={selected}
+        isolated={isolated}
+        overrides={overrides}
+        cut={cut}
+        still={preset.still}
+        onSelect={select}
+        onLayers={() => setSheet('layers')}
+        engine={engine}
+        beats
+      />
       <div className="panel">
         <div className="tabs" role="group" aria-label="কোন অংশ দেখবেন">
-          {PRESETS.map((p) => <button key={p.id} aria-pressed={p === preset} onClick={() => { setPreset(p); setOverrides({}); setCut(null); setSelected(null); setIsolated(null); }}>{p.name}</button>)}
+          {PRESETS.map((p) => (
+            <button
+              key={p.id}
+              aria-pressed={p === preset}
+              onClick={() => {
+                setPreset(p);
+                setOverrides({});
+                setCut(null);
+                setSelected(null);
+                setIsolated(null);
+              }}
+            >
+              {p.name}
+            </button>
+          ))}
         </div>
-        {part ? <PartCard part={part} isolated={isolated !== null} onIsolate={() => setIsolated(isolated ? null : part.id)} onClose={() => select(null)} onSpeak={null} />
-          : <p className="caption">আঙুল দিয়ে ঘোরান, দুই আঙুলে কাছে আনুন। যেকোনো অংশ স্পর্শ করলে তার পরিচয় পাবেন।</p>}
+        {part ? (
+          <PartCard
+            part={part}
+            isolated={isolated !== null}
+            onIsolate={() => setIsolated(isolated ? null : part.id)}
+            onClose={() => select(null)}
+            onSpeak={null}
+          />
+        ) : (
+          <p className="caption">আঙুল দিয়ে ঘোরান, দুই আঙুলে কাছে আনুন। যেকোনো অংশ স্পর্শ করলে তার পরিচয় পাবেন।</p>
+        )}
         <div className="row">
-          <button className="btn quiet" aria-pressed={excited} onClick={() => setExcited(!excited)}>{excited ? 'সতর্ক অবস্থা' : 'শান্ত অবস্থা'}</button>
-          <button className="btn quiet" onClick={() => setMoving(!moving)}><Icon name={moving ? 'pause' : 'play'} />{moving ? 'নড়াচড়া থামান' : 'নড়াচড়া চালান'}</button>
-          <button className="icon" onClick={() => setSheet('settings')} aria-label="সেটিংস"><Icon name="settings" /></button>
+          <button className="btn quiet" aria-pressed={excited} onClick={() => setExcited(!excited)}>
+            {excited ? 'সতর্ক অবস্থা' : 'শান্ত অবস্থা'}
+          </button>
+          <button className="btn quiet" onClick={() => setMoving(!moving)}>
+            <Icon name={moving ? 'pause' : 'play'} />
+            {moving ? 'নড়াচড়া থামান' : 'নড়াচড়া চালান'}
+          </button>
+          <button className="icon" onClick={() => setSheet('settings')} aria-label="সেটিংস">
+            <Icon name="settings" />
+          </button>
         </div>
-        <details className="parts"><summary>সব অংশের তালিকা</summary>
-          <ul>{PARTS.map((p) => <li key={p.id}><button className="link" onClick={() => select(p.id)}>{p.name}</button></li>)}</ul>
+        <details className="parts">
+          <summary>সব অংশের তালিকা</summary>
+          <ul>
+            {PARTS.map((p) => (
+              <li key={p.id}>
+                <button className="link" onClick={() => select(p.id)}>
+                  {p.name}
+                </button>
+              </li>
+            ))}
+          </ul>
         </details>
         <p className="fine">আসল মানব শরীরের তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও স্ক্যান নয়, এবং মানুষভেদে গঠন আলাদা হয়।</p>
       </div>
-      {sheet === 'layers' && <LayerSheet parts={state.parts} overrides={overrides} cut={cut ?? state.cut} onChange={setOverrides} onCut={setCut} onReset={() => { setOverrides({}); setCut(null); }} onClose={() => setSheet(null)} />}
+      {sheet === 'layers' && (
+        <LayerSheet
+          parts={state.parts}
+          overrides={overrides}
+          cut={cut ?? state.cut}
+          onChange={setOverrides}
+          onCut={setCut}
+          onReset={() => {
+            setOverrides({});
+            setCut(null);
+          }}
+          onClose={() => setSheet(null)}
+        />
+      )}
       {sheet === 'settings' && <SettingsSheet onClose={() => setSheet(null)} />}
     </main>
   );

@@ -10,11 +10,24 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   for (const [at_, ask, pick, reply, next] of [
     [2, 'এখন কোনটা আপনার কাছাকাছি?', 'শরীরেও কষ্ট', 'আগে সাধারণ ডাক্তার। শরীরের কারণ আছে কি না, দেখে নেওয়া দরকার।', 'fv-room'],
-    [6, 'হাতে দুই মিনিট। শুরুতে কী বলবেন?', 'তিন মাস ঘুম নেই, পড়তে পারছি না।', 'কী কষ্ট, কবে থেকে, কী আটকে গেছে। এই তিনটাতেই অনেকটা বলা হয়।', 'fv-child'],
+    [
+      6,
+      'হাতে দুই মিনিট। শুরুতে কী বলবেন?',
+      'তিন মাস ঘুম নেই, পড়তে পারছি না।',
+      'কী কষ্ট, কবে থেকে, কী আটকে গেছে। এই তিনটাতেই অনেকটা বলা হয়।',
+      'fv-child',
+    ],
   ]) {
     await step(p, at_);
     await p.getByText(ask).waitFor({ timeout: 240000 });

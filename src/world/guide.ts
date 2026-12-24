@@ -2,5 +2,14 @@
 type Guide = { to: number; seconds: number } | null;
 let now: Guide = null;
 const heard = new Set<(g: Guide) => void>();
-export const setGuide = (g: Guide) => { now = g; for (const fn of heard) fn(g); };
-export const onGuide = (fn: (g: Guide) => void) => { heard.add(fn); fn(now); return () => { heard.delete(fn); }; };
+export const setGuide = (g: Guide) => {
+  now = g;
+  for (const fn of heard) fn(g);
+};
+export const onGuide = (fn: (g: Guide) => void) => {
+  heard.add(fn);
+  fn(now);
+  return () => {
+    heard.delete(fn);
+  };
+};

@@ -1,12 +1,28 @@
 import * as THREE from 'three';
 import { PLACE_TONE, type PlaceUniforms } from '../kit';
 
-export interface SkyLook { top: string; low: string; glow: string; sun: THREE.Vector3; cloud: number; }
+export interface SkyLook {
+  top: string;
+  low: string;
+  glow: string;
+  sun: THREE.Vector3;
+  cloud: number;
+}
 /** Sky with a low sun and thin cloud. Drawn once behind everything. */
 export function sky(u: PlaceUniforms, look: SkyLook) {
   const m = new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { ...u, uTop: { value: new THREE.Color(look.top) }, uLow: { value: new THREE.Color(look.low) }, uGlow: { value: new THREE.Color(look.glow) }, uSun: { value: look.sun.clone().normalize() }, uCloud: { value: look.cloud }, uT: { value: 0 } },
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      ...u,
+      uTop: { value: new THREE.Color(look.top) },
+      uLow: { value: new THREE.Color(look.low) },
+      uGlow: { value: new THREE.Color(look.glow) },
+      uSun: { value: look.sun.clone().normalize() },
+      uCloud: { value: look.cloud },
+      uT: { value: 0 },
+    },
     vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform vec3 uTop, uLow, uGlow, uSun, uGrey; uniform float uCloud, uT, uDim, uMood, uPale; varying vec3 vD;
       float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
@@ -37,8 +53,16 @@ export function fields(u: PlaceUniforms, o: { from: number; to: number; y: numbe
   const g = new THREE.PlaneGeometry(o.to - o.from, 130, 1, 1);
   g.rotateX(-Math.PI / 2);
   const m = new THREE.ShaderMaterial({
-    uniforms: { ...u, uNear: { value: new THREE.Color(o.near) }, uFar: { value: new THREE.Color(o.far) }, uWet: { value: new THREE.Color(o.wet) }, uHaze: { value: new THREE.Color(o.haze) }, uSlide: { value: 0 } },
-    vertexShader: 'varying vec3 vP; varying float vD; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = position; vec4 e = viewMatrix * w; vD = -e.z; gl_Position = projectionMatrix * e; }',
+    uniforms: {
+      ...u,
+      uNear: { value: new THREE.Color(o.near) },
+      uFar: { value: new THREE.Color(o.far) },
+      uWet: { value: new THREE.Color(o.wet) },
+      uHaze: { value: new THREE.Color(o.haze) },
+      uSlide: { value: 0 },
+    },
+    vertexShader:
+      'varying vec3 vP; varying float vD; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = position; vec4 e = viewMatrix * w; vD = -e.z; gl_Position = projectionMatrix * e; }',
     fragmentShader: `uniform vec3 uNear, uFar, uWet, uHaze, uGrey; uniform float uSlide, uDim, uMood, uPale; varying vec3 vP; varying float vD;
       float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }

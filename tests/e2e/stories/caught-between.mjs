@@ -10,7 +10,14 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   for (const [at_, ask, pick, reply, next] of [
     [6, 'চেনা কারও মধ্যে কোনটা দেখেছেন?', 'অল্পেই রেগে যান', /ভয় লাগলে আগে নিজে নিরাপদ/, 'aj-belief'],
@@ -27,10 +34,20 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await step(p, 4);
   await p.getByText('উঠানের জিনিসগুলো ছুঁয়ে দেখুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
-  for (const [mark, name] of Object.entries({ gitma: 'মায়ের শাড়ি', gitbou: 'লিপির শাড়ি', mora: 'বাবার মোড়া', bag: 'কলেজের ব্যাগ', shirt: 'আনিসের শার্ট' })) {
+  const canvas = await p.locator('.stage canvas').boundingBox(),
+    panel = await p.locator('.ask').boundingBox();
+  for (const [mark, name] of Object.entries({
+    gitma: 'মায়ের শাড়ি',
+    gitbou: 'লিপির শাড়ি',
+    mora: 'বাবার মোড়া',
+    bag: 'কলেজের ব্যাগ',
+    shirt: 'আনিসের শার্ট',
+  })) {
     const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+    assert.ok(
+      at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`,
+    );
     await btn(p, name).click();
     await p.waitForTimeout(150);
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);

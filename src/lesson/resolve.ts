@@ -15,7 +15,10 @@ export function withCue(state: ResolvedState, cue: Cue | undefined): ResolvedSta
   const { parts, loop, overlay, stage, ...rest } = cue;
   const out: ResolvedState = { ...state, ...rest, parts: { ...state.parts, ...parts }, loop: loop ?? state.loop, overlay: overlay ?? null };
   if (state.stage && stage) {
-    const from = stage.place && stage.place !== state.stage.place ? { ...EMPTY_STAGE, stretch: state.stage.stretch, mood: state.stage.mood } : state.stage;
+    const from =
+      stage.place && stage.place !== state.stage.place
+        ? { ...EMPTY_STAGE, stretch: state.stage.stretch, mood: state.stage.mood }
+        : state.stage;
     out.stage = { ...from, inTurn: false, ...stage, place: stage.place ?? state.stage.place, poses: { ...from.poses, ...stage.poses } };
   }
   return out;
@@ -42,7 +45,9 @@ export function placesOf(lesson: Lesson, first?: PlaceId): PlaceId[] {
   const moved = (c: Cue | undefined) => c?.stage?.place ?? [];
   const all = lesson.scenes.flatMap((s) => {
     const x = s.interaction;
-    const asks = !x ? [] : [x.cue, ...('options' in x ? x.options.map((o) => o.cue) : []), ...(x.type === 'touch' ? x.spots.map((o) => o.cue) : [])];
+    const asks = !x
+      ? []
+      : [x.cue, ...('options' in x ? x.options.map((o) => o.cue) : []), ...(x.type === 'touch' ? x.spots.map((o) => o.cue) : [])];
     return [...(s.state.stage ? [s.state.stage.place] : []), ...s.segments.flatMap((g) => moved(g.cue)), ...asks.flatMap(moved)];
   });
   return [...new Set(first ? [first, ...all] : all)];

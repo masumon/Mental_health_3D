@@ -10,21 +10,39 @@ export interface Shape {
   rises?: [number, number, number, number, number][];
 }
 
-const KNOTS = 8, RISES = 2, DEEP = -0.02;
+const KNOTS = 8,
+  RISES = 2,
+  DEEP = -0.02;
 /** The height that stays where it is: under the chin. */
 const STILL = 1.5;
-const PLAIN: Shape = { knots: [[0, 1, 1, 1], [1.8, 1, 1, 1]] };
+const PLAIN: Shape = {
+  knots: [
+    [0, 1, 1, 1],
+    [1.8, 1, 1, 1],
+  ],
+};
 
 /** The numbers a shape comes down to. The same ones go to the graphics card. */
-export interface Bend { knots: number[]; heights: number[]; rises: number[]; out: number[] }
+export interface Bend {
+  knots: number[];
+  heights: number[];
+  rises: number[];
+  out: number[];
+}
 export function bendOf(shape: Shape): Bend {
-  const k = [...shape.knots], r = shape.rises ?? [];
-  while (k.length < KNOTS) { const [y, ...rest] = k.at(-1)!; k.push([y + 0.2, ...rest]); }
+  const k = [...shape.knots],
+    r = shape.rises ?? [];
+  while (k.length < KNOTS) {
+    const [y, ...rest] = k.at(-1)!;
+    k.push([y + 0.2, ...rest]);
+  }
   const heights = [0];
-  for (let i = 1; i < KNOTS; i++) heights.push(heights[i - 1]! + (k[i]![0] - k[i - 1]![0]) * (k[i]![3] + k[i - 1]![3]) / 2);
+  for (let i = 1; i < KNOTS; i++) heights.push(heights[i - 1]! + ((k[i]![0] - k[i - 1]![0]) * (k[i]![3] + k[i - 1]![3])) / 2);
   const bend: Bend = {
-    knots: k.flat(), heights,
-    rises: Array.from({ length: RISES }, (_, i) => r[i]?.slice(0, 4) ?? [0, 1, 0.1, 0.1]).flat(), out: Array.from({ length: RISES }, (_, i) => r[i]?.[4] ?? 0),
+    knots: k.flat(),
+    heights,
+    rises: Array.from({ length: RISES }, (_, i) => r[i]?.slice(0, 4) ?? [0, 1, 0.1, 0.1]).flat(),
+    out: Array.from({ length: RISES }, (_, i) => r[i]?.[4] ?? 0),
   };
   const shift = STILL - warp([0, STILL, 0], bend)[1];
   bend.heights = heights.map((h) => h + shift);
@@ -32,13 +50,20 @@ export function bendOf(shape: Shape): Bend {
 }
 
 /** Where a point of the man's body lies in this one, and how wide, deep and tall things are drawn there. */
-export function warp([x, y, z]: readonly [number, number, number], { knots: k, heights: h }: Bend): [number, number, number, number, number, number] {
+export function warp(
+  [x, y, z]: readonly [number, number, number],
+  { knots: k, heights: h }: Bend,
+): [number, number, number, number, number, number] {
   let i = 0;
   while (i < KNOTS - 2 && y > k[(i + 1) * 4]!) i++;
   const at = (j: number) => k[i * 4 + j]! + (k[i * 4 + 4 + j]! - k[i * 4 + j]!) * t;
-  const full = k[i * 4 + 4]! - k[i * 4]!, t = (y - k[i * 4]!) / full;
-  const sx = at(1), sz = at(2), low = k[i * 4 + 3]!, sy = at(3);
-  return [x * sx, h[i]! + (y - k[i * 4]!) * (low + sy) / 2, DEEP + (z - DEEP) * sz, sx, sz, sy];
+  const full = k[i * 4 + 4]! - k[i * 4]!,
+    t = (y - k[i * 4]!) / full;
+  const sx = at(1),
+    sz = at(2),
+    low = k[i * 4 + 3]!,
+    sy = at(3);
+  return [x * sx, h[i]! + ((y - k[i * 4]!) * (low + sy)) / 2, DEEP + (z - DEEP) * sz, sx, sz, sy];
 }
 
 export const SHAPE_GLSL = /* glsl */ `
@@ -61,19 +86,38 @@ void bend(inout vec3 p, inout vec3 n, float skin) {
 
 const now = bendOf(PLAIN);
 /** Shared by every material that follows the body. The arrays are changed in place. */
-export const shapeUniforms = { uKnot: { value: now.knots }, uHeight: { value: now.heights }, uRise: { value: now.rises }, uOut: { value: now.out } };
+export const shapeUniforms = {
+  uKnot: { value: now.knots },
+  uHeight: { value: now.heights },
+  uRise: { value: now.rises },
+  uOut: { value: now.out },
+};
 /** Where a point lies in the body worn just now. */
 export const worn = (p: readonly [number, number, number]) => warp(p, now);
 
-let from = bendOf(PLAIN), to = from, start = 0, frame = 0;
+let from = bendOf(PLAIN),
+  to = from,
+  start = 0,
+  frame = 0;
 const LISTS = ['knots', 'heights', 'rises', 'out'] as const;
-const put = (t: number) => { for (const l of LISTS) to[l].forEach((v, i) => { now[l][i] = from[l][i]! + (v - from[l][i]!) * t; }); };
+const put = (t: number) => {
+  for (const l of LISTS)
+    to[l].forEach((v, i) => {
+      now[l][i] = from[l][i]! + (v - from[l][i]!) * t;
+    });
+};
 /** Puts on another body, in under a second, or at once. */
 export function wear(shape: Shape | undefined, instant = false) {
   if (frame) cancelAnimationFrame(frame);
-  frame = 0; from = structuredClone(now); to = bendOf(shape ?? PLAIN);
+  frame = 0;
+  from = structuredClone(now);
+  to = bendOf(shape ?? PLAIN);
   if (instant) return put(1);
   start = performance.now();
-  const step = () => { const t = Math.min(1, (performance.now() - start) / 800); put(t * t * (3 - 2 * t)); if (t < 1) frame = requestAnimationFrame(step); };
+  const step = () => {
+    const t = Math.min(1, (performance.now() - start) / 800);
+    put(t * t * (3 - 2 * t));
+    if (t < 1) frame = requestAnimationFrame(step);
+  };
   step();
 }

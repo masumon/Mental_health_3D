@@ -12,10 +12,38 @@ const E = emergency.emergency;
 const helpline = (door: string) => emergency.helplines.filter((h) => h.door === door);
 const DOORS = help.doors;
 
-const Call = ({ name, number, dial, detail, note, main, open, now }: { now?: boolean; name: string; number: string; dial: string; detail: string; note?: string; main?: boolean; open?: boolean }) => (
+const Call = ({
+  name,
+  number,
+  dial,
+  detail,
+  note,
+  main,
+  open,
+  now,
+}: {
+  now?: boolean;
+  name: string;
+  number: string;
+  dial: string;
+  detail: string;
+  note?: string;
+  main?: boolean;
+  open?: boolean;
+}) => (
   <li data-now={now}>
-    <a className={main ? 'call-card main' : 'call-card'} href={`tel:${dial}`}><Icon name="phone" /><span><b>{number}</b><span>{name}</span></span></a>
-    <p>{detail}{open !== undefined && <b className="open"> {open ? 'এখন খোলা।' : 'এখন বন্ধ, বেলা ৩টায় খুলবে।'}</b>}{note && <small>{note}</small>}</p>
+    <a className={main ? 'call-card main' : 'call-card'} href={`tel:${dial}`}>
+      <Icon name="phone" />
+      <span>
+        <b>{number}</b>
+        <span>{name}</span>
+      </span>
+    </a>
+    <p>
+      {detail}
+      {open !== undefined && <b className="open"> {open ? 'এখন খোলা।' : 'এখন বন্ধ, বেলা ৩টায় খুলবে।'}</b>}
+      {note && <small>{note}</small>}
+    </p>
   </li>
 );
 
@@ -34,42 +62,136 @@ export function HelpPage({ door }: { door?: string }) {
   const texts = at ? DOORS[at].lines : [help.ask.text, ...ASKS.map((a) => a.text)];
   const own = at === 'talk' || at === 'doctor' ? helpline(at) : [];
   // Whoever cannot read hears which number is which, and sees it lit while it is named.
-  const lines = [...texts.map((text, i) => ({ id: `help-${at ?? 'all'}-${i + 1}`, text })), ...own.map((h) => ({ id: `ui-help-${h.dial}`, text: `${h.name}। ${h.detail}` }))];
+  const lines = [
+    ...texts.map((text, i) => ({ id: `help-${at ?? 'all'}-${i + 1}`, text })),
+    ...own.map((h) => ({ id: `ui-help-${h.dial}`, text: `${h.name}। ${h.detail}` })),
+  ];
   const lit = (dial: string) => line >= 0 && lines[line]?.id === `ui-help-${dial}`;
-  useEffect(() => { setLine(-1); say(lines, { line: setLine, done: () => setLine(-1) }, 'calm'); return hush; }, [at]);
-  const ids = useMemo(() => [...emergency.dangerSigns.evidence, E.evidence, ...emergency.helplines.map((h) => h.evidence), ...emergency.places.flatMap((p) => p.evidence), ...DOORS.alone.evidence], []);
-
-  if (!at) return (
-    <main className="help" tabIndex={-1}>
-      <h1>{help.ask.text}</h1>
-      <Again lines={lines} onLine={setLine} />
-      <nav className="doors" aria-label="কোন সাহায্য">
-        {ASKS.map((a, i) => <a key={a.href} href={a.href} data-now={line === i + 1}><Icon name={a.icon} /><b>{a.text}</b></a>)}
-      </nav>
-    </main>
+  useEffect(() => {
+    setLine(-1);
+    say(lines, { line: setLine, done: () => setLine(-1) }, 'calm');
+    return hush;
+  }, [at]);
+  const ids = useMemo(
+    () => [
+      ...emergency.dangerSigns.evidence,
+      E.evidence,
+      ...emergency.helplines.map((h) => h.evidence),
+      ...emergency.places.flatMap((p) => p.evidence),
+      ...DOORS.alone.evidence,
+    ],
+    [],
   );
+
+  if (!at)
+    return (
+      <main className="help" tabIndex={-1}>
+        <h1>{help.ask.text}</h1>
+        <Again lines={lines} onLine={setLine} />
+        <nav className="doors" aria-label="কোন সাহায্য">
+          {ASKS.map((a, i) => (
+            <a key={a.href} href={a.href} data-now={line === i + 1}>
+              <Icon name={a.icon} />
+              <b>{a.text}</b>
+            </a>
+          ))}
+        </nav>
+      </main>
+    );
   return (
     <main className="help" tabIndex={-1} data-door={at}>
       <h1>{DOORS[at].title}</h1>
       <Again lines={lines} onLine={setLine} />
-      {at === 'alone' && <p className="lead">{texts.slice(1).map((t, i) => <span key={t} data-now={line === i + 1}>{t}</span>)}</p>}
+      {at === 'alone' && (
+        <p className="lead">
+          {texts.slice(1).map((t, i) => (
+            <span key={t} data-now={line === i + 1}>
+              {t}
+            </span>
+          ))}
+        </p>
+      )}
       <ul className="calls">
         {(at === 'danger' || at === 'alone') && <Call {...E} main />}
         {at === 'danger' && helpline('danger').map((h) => <Call key={h.dial} {...h} />)}
-        {(at === 'talk' || at === 'alone') && helpline('talk').map((h) => <Call key={h.dial} {...h} open={talkOpen()} now={lit(h.dial)} main={at === 'talk'} />)}
+        {(at === 'talk' || at === 'alone') &&
+          helpline('talk').map((h) => <Call key={h.dial} {...h} open={talkOpen()} now={lit(h.dial)} main={at === 'talk'} />)}
         {at === 'doctor' && helpline('doctor').map((h) => <Call key={h.dial} {...h} now={lit(h.dial)} main />)}
-        {at === 'doctor' && emergency.places.map((p) => <li key={p.name} className="spot"><Icon name="doctor" /><p><b>{p.name}</b><span>{p.detail}</span></p></li>)}
-        {at === 'alone' && helpline('danger').filter((h) => h.dial === '1098').map((h) => <Call key={h.dial} {...h} detail={DOORS.alone.child} />)}
-        {at === 'alone' && <li className="spot"><Icon name="doctor" /><p><b>{DOORS.alone.place.name}</b><span>{DOORS.alone.place.detail}</span></p></li>}
+        {at === 'doctor' &&
+          emergency.places.map((p) => (
+            <li key={p.name} className="spot">
+              <Icon name="doctor" />
+              <p>
+                <b>{p.name}</b>
+                <span>{p.detail}</span>
+              </p>
+            </li>
+          ))}
+        {at === 'alone' &&
+          helpline('danger')
+            .filter((h) => h.dial === '1098')
+            .map((h) => <Call key={h.dial} {...h} detail={DOORS.alone.child} />)}
+        {at === 'alone' && (
+          <li className="spot">
+            <Icon name="doctor" />
+            <p>
+              <b>{DOORS.alone.place.name}</b>
+              <span>{DOORS.alone.place.detail}</span>
+            </p>
+          </li>
+        )}
       </ul>
-      {at === 'danger' && <details open><summary>{DOORS.danger.list.title}</summary><ul>{emergency.dangerSigns.items.map((s) => <li key={s}>{s}</li>)}</ul><p>{DOORS.danger.list.end}</p></details>}
-      {at === 'alone' && <details><summary>{DOORS.alone.list.title}</summary><ul>{DOORS.alone.list.items.map((t) => <li key={t}>{t}</li>)}</ul></details>}
-      {at === 'doctor' && <details><summary>{DOORS.doctor.list.title}</summary><ul>{DOORS.doctor.list.items.map((t) => <li key={t}>{t}</li>)}</ul></details>}
-      {at === 'danger' && <a className="btn glass" href="#/lesson/first-minutes">পাশের মানুষ কী করবেন, দেখি</a>}
-      {at === 'doctor' && <a className="btn glass" href="#/lesson/first-visit">প্রথম দিন কী হয়, দেখি</a>}
-      {at === 'talk' && <a className="btn glass" href="#/help/alone">{DOORS.alone.ask}</a>}
-      <details className="tiny"><summary>নম্বরগুলো কোথা থেকে</summary>
-        <p>প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই অ্যাপ কাউকে খবর পাঠায় না।</p>
+      {at === 'danger' && (
+        <details open>
+          <summary>{DOORS.danger.list.title}</summary>
+          <ul>
+            {emergency.dangerSigns.items.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <p>{DOORS.danger.list.end}</p>
+        </details>
+      )}
+      {at === 'alone' && (
+        <details>
+          <summary>{DOORS.alone.list.title}</summary>
+          <ul>
+            {DOORS.alone.list.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {at === 'doctor' && (
+        <details>
+          <summary>{DOORS.doctor.list.title}</summary>
+          <ul>
+            {DOORS.doctor.list.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {at === 'danger' && (
+        <a className="btn glass" href="#/lesson/first-minutes">
+          পাশের মানুষ কী করবেন, দেখি
+        </a>
+      )}
+      {at === 'doctor' && (
+        <a className="btn glass" href="#/lesson/first-visit">
+          প্রথম দিন কী হয়, দেখি
+        </a>
+      )}
+      {at === 'talk' && (
+        <a className="btn glass" href="#/help/alone">
+          {DOORS.alone.ask}
+        </a>
+      )}
+      <details className="tiny">
+        <summary>নম্বরগুলো কোথা থেকে</summary>
+        <p>
+          প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই অ্যাপ কাউকে খবর পাঠায় না।
+        </p>
         <SourceList ids={ids} />
       </details>
     </main>

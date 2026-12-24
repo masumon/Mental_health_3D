@@ -1,4 +1,31 @@
 {
-  "names": {"hero": "জোহরা / আনোয়ারা", "near": "শিউলি / জোহরা", "by": "আত্মীয় / পথের মানুষ", "child": "মিনু", "lane": "পথের মানুষ", "doctor": "ডাক্তার"},
-  "noFact": ["gr-onset-1", "gr-onset-2", "gr-onset-3", "gr-onset-4", "gr-onset-5", "gr-search-2", "gr-search-3", "gr-child-1", "gr-people-1", "gr-people-2", "gr-people-3", "gr-belief-1", "gr-belief-2", "gr-story-1", "gr-story-3", "gr-silence-2", "gr-close-1", "gr-close-4", "gr-close-6"]
+  "names": {
+    "hero": "জোহরা / আনোয়ারা",
+    "near": "শিউলি / জোহরা",
+    "by": "আত্মীয় / পথের মানুষ",
+    "child": "মিনু",
+    "lane": "পথের মানুষ",
+    "doctor": "ডাক্তার"
+  },
+  "noFact": [
+    "gr-onset-1",
+    "gr-onset-2",
+    "gr-onset-3",
+    "gr-onset-4",
+    "gr-onset-5",
+    "gr-search-2",
+    "gr-search-3",
+    "gr-child-1",
+    "gr-people-1",
+    "gr-people-2",
+    "gr-people-3",
+    "gr-belief-1",
+    "gr-belief-2",
+    "gr-story-1",
+    "gr-story-3",
+    "gr-silence-2",
+    "gr-close-1",
+    "gr-close-4",
+    "gr-close-6"
+  ]
 }

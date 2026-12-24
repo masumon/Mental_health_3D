@@ -13,11 +13,16 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await step(p, 5);
   await p.getByText('এবার স্বপ্নটা বদলান').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+  const canvas = await p.locator('.stage canvas').boundingBox(),
+    panel = await p.locator('.ask').boundingBox();
   for (const [mark, name] of Object.entries({ door: 'দরজা', lamp: 'হারিকেন', papers: 'পরীক্ষার খাতা', pond: 'পানি' })) {
     const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
-    if (mark === 'pond') await btn(p, name).click(); else await p.mouse.click(at_.x, at_.y);
+    assert.ok(
+      at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`,
+    );
+    if (mark === 'pond') await btn(p, name).click();
+    else await p.mouse.click(at_.x, at_.y);
     await p.waitForTimeout(150);
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);
     await until(p, (e) => !e.cameraState().moving);

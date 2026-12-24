@@ -30,7 +30,27 @@ export interface Settings {
   keep: boolean;
 }
 const KEY = 'mind3d.settings.v2';
-const defaults: Settings = { world: 'auto', light: 1, sound: true, nature: 'auto', natureLevel: 0.5, music: true, musicLevel: 0.4, heart: true, pace: 4, quality: 'auto', motion: 'auto', textScale: 1, captions: 'auto', speed: 1, volume: 1, muted: false, easy: false, buzz: false, keep: true };
+const defaults: Settings = {
+  world: 'auto',
+  light: 1,
+  sound: true,
+  nature: 'auto',
+  natureLevel: 0.5,
+  music: true,
+  musicLevel: 0.4,
+  heart: true,
+  pace: 4,
+  quality: 'auto',
+  motion: 'auto',
+  textScale: 1,
+  captions: 'auto',
+  speed: 1,
+  volume: 1,
+  muted: false,
+  easy: false,
+  buzz: false,
+  keep: true,
+};
 
 const read = (): Settings => {
   try {
@@ -47,7 +67,9 @@ export function updateSettings(patch: Partial<Settings>) {
   current = { ...current, ...patch };
   try {
     localStorage.setItem(KEY, JSON.stringify(current));
-  } catch { /* private mode: settings last for this visit */ }
+  } catch {
+    /* private mode: settings last for this visit */
+  }
   applyToDocument();
   for (const fn of listeners) fn();
 }
@@ -68,7 +90,13 @@ export function pickWorld(s: Settings, hour = new Date().getHours()): WorldName 
 export function soundWish(s = current): SoundWish {
   const world = pickWorld(s);
   const own: Nature = s.nature !== 'auto' ? s.nature : world === 'night' ? 'night' : world === 'dusk' ? 'river' : 'morning';
-  return { nature: s.sound ? own : 'off', music: s.sound && s.music, natureLevel: s.natureLevel, musicLevel: s.musicLevel, heart: s.sound && s.heart };
+  return {
+    nature: s.sound ? own : 'off',
+    music: s.sound && s.music,
+    natureLevel: s.natureLevel,
+    musicLevel: s.musicLevel,
+    heart: s.sound && s.heart,
+  };
 }
 declare global {
   interface Window {
@@ -90,11 +118,19 @@ export function applyToDocument() {
 }
 const query = () => window.matchMedia('(prefers-reduced-motion: reduce)');
 export const isReduced = (s: Settings) => s.motion === 'reduced' || (s.motion === 'auto' && query().matches);
-query().addEventListener('change', () => { applyToDocument(); for (const fn of listeners) fn(); });
+query().addEventListener('change', () => {
+  applyToDocument();
+  for (const fn of listeners) fn();
+});
 
-export const onSettings = (fn: () => void) => { listeners.add(fn); };
+export const onSettings = (fn: () => void) => {
+  listeners.add(fn);
+};
 export const useSettings = () =>
-  useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn); }, getSettings);
+  useSyncExternalStore((fn) => {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  }, getSettings);
 
 export function pickTier(s: Settings): 'high' | 'lite' {
   if (s.quality === 'high' || s.quality === 'lite') return s.quality;

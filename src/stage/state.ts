@@ -28,4 +28,17 @@ export interface StageState {
   /** People who are left out of this scene. */
   away: string[];
 }
-export const EMPTY_STAGE: Omit<StageState, 'place'> = { inside: 0, poses: {}, stare: 0, stretch: 0, mood: 0, pale: 0, glow: [], touch: [], inTurn: false, talk: null, thoughts: [], away: [] };
+export const EMPTY_STAGE: Omit<StageState, 'place'> = {
+  inside: 0,
+  poses: {},
+  stare: 0,
+  stretch: 0,
+  mood: 0,
+  pale: 0,
+  glow: [],
+  touch: [],
+  inTurn: false,
+  talk: null,
+  thoughts: [],
+  away: [],
+};

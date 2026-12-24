@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 
-const N = 32, fract = (x: number) => x - Math.floor(x);
+const N = 32,
+  fract = (x: number) => x - Math.floor(x);
 let made: THREE.Data3DTexture | null = null;
 /**
  * Random numbers on a lattice, looked up instead of worked out. Each texel holds four neighbours, so smooth noise takes
@@ -8,11 +9,26 @@ let made: THREE.Data3DTexture | null = null;
  */
 export function noiseTexture(): THREE.Data3DTexture {
   if (made) return made;
-  const h = (x: number, y: number, z: number) => { const a = fract((x % N) * 0.3183099 + 0.1) * 17, b = fract((y % N) * 0.3183099 + 0.1) * 17, c = fract((z % N) * 0.3183099 + 0.1) * 17; return fract(a * b * c * (a + b + c)) * 255; };
+  const h = (x: number, y: number, z: number) => {
+    const a = fract((x % N) * 0.3183099 + 0.1) * 17,
+      b = fract((y % N) * 0.3183099 + 0.1) * 17,
+      c = fract((z % N) * 0.3183099 + 0.1) * 17;
+    return fract(a * b * c * (a + b + c)) * 255;
+  };
   const d = new Uint8Array(N * N * N * 4);
-  for (let z = 0, i = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { d[i++] = h(x, y, z); d[i++] = h(x + 1, y, z); d[i++] = h(x, y + 1, z); d[i++] = h(x + 1, y + 1, z); }
+  for (let z = 0, i = 0; z < N; z++)
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++) {
+        d[i++] = h(x, y, z);
+        d[i++] = h(x + 1, y, z);
+        d[i++] = h(x, y + 1, z);
+        d[i++] = h(x + 1, y + 1, z);
+      }
   made = new THREE.Data3DTexture(d, N, N, N);
-  made.format = THREE.RGBAFormat; made.minFilter = made.magFilter = THREE.NearestFilter; made.wrapS = made.wrapT = made.wrapR = THREE.RepeatWrapping; made.needsUpdate = true;
+  made.format = THREE.RGBAFormat;
+  made.minFilter = made.magFilter = THREE.NearestFilter;
+  made.wrapS = made.wrapT = made.wrapR = THREE.RepeatWrapping;
+  made.needsUpdate = true;
   return made;
 }
 /** `n31`: smooth noise in space. `vn`: the same on a flat cloth. */

@@ -10,14 +10,27 @@ class FakeVoice implements VoiceProvider {
   said: SpeakOptions[] = [];
   stops = 0;
   canSpeak = () => true;
-  speak(o: SpeakOptions) { this.said.push(o); }
-  stop() { this.stops++; }
+  speak(o: SpeakOptions) {
+    this.said.push(o);
+  }
+  stop() {
+    this.stops++;
+  }
 }
 const make = (voices: VoiceProvider[] = [], o = {}) => new LessonPlayer(lesson, voices, { speed: 1, muted: false, volume: 1, ...o });
-const run = (p: LessonPlayer, seconds: number) => { for (let i = 0; i < seconds * 20; i++) { vi.advanceTimersByTime(50); p.tick(0.05); } };
+const run = (p: LessonPlayer, seconds: number) => {
+  for (let i = 0; i < seconds * 20; i++) {
+    vi.advanceTimersByTime(50);
+    p.tick(0.05);
+  }
+};
 
-beforeEach(() => { vi.useFakeTimers({ toFake: ['performance'] }); });
-afterEach(() => { vi.useRealTimers(); });
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['performance'] });
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('lesson player', () => {
   it('runs on the silent clock without a voice and stops at an interaction', () => {
@@ -44,7 +57,11 @@ describe('lesson player', () => {
     const p = make();
     let t = 0;
     p.play();
-    while (p.getSnapshot().status !== 'ended' && t < 900) { run(p, 1); t++; if (p.getSnapshot().status === 'interaction') p.next(); }
+    while (p.getSnapshot().status !== 'ended' && t < 900) {
+      run(p, 1);
+      t++;
+      if (p.getSnapshot().status === 'interaction') p.next();
+    }
     expect(p.getSnapshot().status).toBe('ended');
     expect(Math.abs(t - lesson.duration)).toBeLessThan(12);
   });
@@ -65,14 +82,19 @@ describe('lesson player', () => {
   it('moves on early when a fast voice is done', () => {
     const v = new FakeVoice();
     const p = make([v]);
-    p.play(); v.said[0]!.onStart(); run(p, 1); v.said[0]!.onEnd(); run(p, 0.1);
+    p.play();
+    v.said[0]!.onStart();
+    run(p, 1);
+    v.said[0]!.onEnd();
+    run(p, 0.1);
     expect(p.getSnapshot().segment).toBe(1);
   });
   it('keeps going silently when the voice never starts or reports an error', () => {
     for (const fail of [(p: LessonPlayer) => run(p, 4), (_: LessonPlayer, v: FakeVoice) => v.said[0]!.onError()]) {
       const v = new FakeVoice();
       const p = make([v]);
-      p.play(); fail(p, v);
+      p.play();
+      fail(p, v);
       expect(p.getSnapshot().voice).toBeNull();
       expect(p.hasVoice()).toBe(false);
       run(p, 30);
@@ -92,23 +114,32 @@ describe('lesson player', () => {
   it('stops the voice on pause and on moving to another step', () => {
     const v = new FakeVoice();
     const p = make([v]);
-    p.play(); p.pause();
+    p.play();
+    p.pause();
     expect(v.stops).toBe(1);
-    p.play(); p.goTo(3);
+    p.play();
+    p.goTo(3);
     expect(v.stops).toBe(2);
     expect(p.getSnapshot()).toMatchObject({ scene: 3, segment: 0, status: 'playing' });
   });
   it('ignores a late callback from a voice that was stopped', () => {
     const v = new FakeVoice();
     const p = make([v]);
-    p.play(); p.goTo(2); v.said[0]!.onError();
+    p.play();
+    p.goTo(2);
+    v.said[0]!.onError();
     expect(p.getSnapshot().voice).toBe('browser');
-    v.said[0]!.onEnd(); run(p, 0.1);
+    v.said[0]!.onEnd();
+    run(p, 0.1);
     expect(p.getSnapshot()).toMatchObject({ scene: 2, segment: 0 });
   });
   it('changes pace with speed', () => {
-    const a = make(); const b = make([], { speed: 1.5 });
-    a.play(); b.play(); run(a, 4); run(b, 4);
+    const a = make();
+    const b = make([], { speed: 1.5 });
+    a.play();
+    b.play();
+    run(a, 4);
+    run(b, 4);
     expect(b.time).toBeCloseTo(a.time * 1.5, 1);
   });
 });

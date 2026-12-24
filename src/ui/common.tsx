@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { LAYERS, SOURCE, type AnatomyPart } from '../content';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { LAYERS, type AnatomyPart } from '../content';
 import type { PartMode } from '../engine/types';
 import { onTone, setTone } from '../world/ambient';
 import { holdBack } from './back';
@@ -17,12 +17,31 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     d.showModal();
     // The phone's back button closes the sheet, not the page under it.
     const release = holdBack(() => leave.current());
-    return () => { release(); d.close(); };
+    return () => {
+      release();
+      d.close();
+    };
   }, []);
   return (
-    <dialog ref={ref} className="sheet" aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+    <dialog
+      ref={ref}
+      className="sheet"
+      aria-label={title}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose();
+      }}
+    >
       <div className="sheet-in">
-        <header><h2>{title}</h2><button className="icon" onClick={onClose} aria-label="বন্ধ করুন"><Icon name="close" /></button></header>
+        <header>
+          <h2>{title}</h2>
+          <button className="icon" onClick={onClose} aria-label="বন্ধ করুন">
+            <Icon name="close" />
+          </button>
+        </header>
         {children}
       </div>
     </dialog>
@@ -34,37 +53,81 @@ export const ReviewNote = () => (
   <p className="review">কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এই অ্যাপ দেখে দেননি। শেখার জন্য দেখুন, চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে নিন।</p>
 );
 
+const LazySourceList = lazy(() => import('./sources').then((m) => ({ default: m.SourceList })));
+
 export const SourceList = ({ ids }: { ids: string[] }) => (
-  <ul className="sources">
-    {[...new Set(ids)].map((id) => {
-      const s = SOURCE.get(id)!;
-      return <li key={id}><a href={s.url} target="_blank" rel="noreferrer noopener">{s.org}: {s.title}{s.year && ` (${s.year})`}</a>{s.limits && <span>সীমাবদ্ধতা: {s.limits}</span>}</li>;
-    })}
-  </ul>
+  <Suspense fallback={<p className="note">সূত্র আসছে…</p>}>
+    <LazySourceList ids={ids} />
+  </Suspense>
 );
 
-export function PartCard({ part, isolated, onIsolate, onClose, onSpeak }: { part: AnatomyPart; isolated: boolean; onIsolate: () => void; onClose: () => void; onSpeak: (() => void) | null }) {
+export function PartCard({
+  part,
+  isolated,
+  onIsolate,
+  onClose,
+  onSpeak,
+}: {
+  part: AnatomyPart;
+  isolated: boolean;
+  onIsolate: () => void;
+  onClose: () => void;
+  onSpeak: (() => void) | null;
+}) {
   return (
     <section className="part" aria-live="polite" aria-label={part.name}>
       <header>
-        <div><h2>{part.name}</h2><span lang="en">{part.term}</span></div>
-        <button className="icon" onClick={onClose} aria-label="তথ্য বন্ধ করুন"><Icon name="close" /></button>
+        <div>
+          <h2>{part.name}</h2>
+          <span lang="en">{part.term}</span>
+        </div>
+        <button className="icon" onClick={onClose} aria-label="তথ্য বন্ধ করুন">
+          <Icon name="close" />
+        </button>
       </header>
       <p>{part.info}</p>
       <div className="row">
-        <button className="btn quiet" aria-pressed={isolated} onClick={onIsolate}><Icon name="eye" />{isolated ? 'সব দেখান' : 'শুধু এটি দেখুন'}</button>
-        {onSpeak && <button className="btn quiet" onClick={onSpeak}><Icon name="volume" />শুনুন</button>}
+        <button className="btn quiet" aria-pressed={isolated} onClick={onIsolate}>
+          <Icon name="eye" />
+          {isolated ? 'সব দেখান' : 'শুধু এটি দেখুন'}
+        </button>
+        {onSpeak && (
+          <button className="btn quiet" onClick={onSpeak}>
+            <Icon name="volume" />
+            শুনুন
+          </button>
+        )}
       </div>
-      <details><summary>সূত্র</summary><SourceList ids={part.evidence} /></details>
+      <details>
+        <summary>সূত্র</summary>
+        <SourceList ids={part.evidence} />
+      </details>
     </section>
   );
 }
 
-const MODES: { value: PartMode; label: string }[] = [{ value: 'solid', label: 'পুরো' }, { value: 'ghost', label: 'স্বচ্ছ' }, { value: 'hidden', label: 'লুকানো' }];
+const MODES: { value: PartMode; label: string }[] = [
+  { value: 'solid', label: 'পুরো' },
+  { value: 'ghost', label: 'স্বচ্ছ' },
+  { value: 'hidden', label: 'লুকানো' },
+];
 
-export function LayerSheet({ parts, overrides, cut, onChange, onCut, onReset, onClose }: {
-  parts: Record<string, PartMode>; overrides: Record<string, PartMode>; cut: number;
-  onChange: (o: Record<string, PartMode>) => void; onCut: (v: number) => void; onReset: () => void; onClose: () => void;
+export function LayerSheet({
+  parts,
+  overrides,
+  cut,
+  onChange,
+  onCut,
+  onReset,
+  onClose,
+}: {
+  parts: Record<string, PartMode>;
+  overrides: Record<string, PartMode>;
+  cut: number;
+  onChange: (o: Record<string, PartMode>) => void;
+  onCut: (v: number) => void;
+  onReset: () => void;
+  onClose: () => void;
 }) {
   return (
     <Sheet title="স্তর" onClose={onClose}>
@@ -75,23 +138,38 @@ export function LayerSheet({ parts, overrides, cut, onChange, onCut, onReset, on
             <legend>{l.name}</legend>
             {MODES.map((m) => (
               <label key={m.value}>
-                <input type="radio" name={`layer-${l.id}`} checked={modes.size === 1 && modes.has(m.value)}
-                  onChange={() => onChange({ ...overrides, ...Object.fromEntries(l.parts.map((id) => [id, m.value])) })} />
+                <input
+                  type="radio"
+                  name={`layer-${l.id}`}
+                  checked={modes.size === 1 && modes.has(m.value)}
+                  onChange={() => onChange({ ...overrides, ...Object.fromEntries(l.parts.map((id) => [id, m.value])) })}
+                />
                 <span>{m.label}</span>
               </label>
             ))}
           </fieldset>
         );
       })}
-      <label className="range">মস্তিষ্কের এক পাশ সরিয়ে ভেতর দেখুন
+      <label className="range">
+        মস্তিষ্কের এক পাশ সরিয়ে ভেতর দেখুন
         <input type="range" min={0} max={1} step={0.05} value={cut} onChange={(e) => onCut(Number(e.target.value))} />
       </label>
-      <button className="btn quiet" onClick={onReset}>পাঠের সাজে ফিরুন</button>
+      <button className="btn quiet" onClick={onReset}>
+        পাঠের সাজে ফিরুন
+      </button>
     </Sheet>
   );
 }
 
-export function Choice<K extends keyof Settings>({ name, legend, options }: { name: K; legend: string; options: { value: Settings[K]; label: string }[] }) {
+export function Choice<K extends keyof Settings>({
+  name,
+  legend,
+  options,
+}: {
+  name: K;
+  legend: string;
+  options: { value: Settings[K]; label: string }[];
+}) {
   const s = useSettings();
   return (
     <fieldset className="seg">
@@ -108,11 +186,28 @@ export function Choice<K extends keyof Settings>({ name, legend, options }: { na
 
 const Level = ({ name, label }: { name: 'volume' | 'natureLevel' | 'musicLevel'; label: string }) => {
   const s = useSettings();
-  return <label className="range">{label}<input type="range" min={0} max={1} step={0.05} value={s[name]} onChange={(e) => updateSettings({ [name]: Number(e.target.value) })} /></label>;
+  return (
+    <label className="range">
+      {label}
+      <input
+        type="range"
+        min={0}
+        max={1}
+        step={0.05}
+        value={s[name]}
+        onChange={(e) => updateSettings({ [name]: Number(e.target.value) })}
+      />
+    </label>
+  );
 };
 const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart' | 'easy' | 'buzz' | 'keep'; label: string }) => {
   const s = useSettings();
-  return <label className="toggle"><input type="checkbox" role="switch" checked={s[name]} onChange={(e) => updateSettings({ [name]: e.target.checked })} /><span>{label}</span></label>;
+  return (
+    <label className="toggle">
+      <input type="checkbox" role="switch" checked={s[name]} onChange={(e) => updateSettings({ [name]: e.target.checked })} />
+      <span>{label}</span>
+    </label>
+  );
 };
 
 export function SoundChoices({ tone }: { tone?: boolean }) {
@@ -120,13 +215,26 @@ export function SoundChoices({ tone }: { tone?: boolean }) {
   return (
     <>
       <Toggle name="sound" label="পেছনের শব্দ" />
-      {s.sound && <>
-        <Choice name="nature" legend="কোন জায়গার শব্দ" options={[{ value: 'auto', label: 'আলোর সঙ্গে' }, { value: 'morning', label: 'ভোরের পাখি' }, { value: 'river', label: 'নদী' }, { value: 'rain', label: 'টিনের চালে বৃষ্টি' }, { value: 'night', label: 'রাতের ঝিঁঝিঁ' }, { value: 'off', label: 'শুধু সুর' }]} />
-        <Level name="natureLevel" label="প্রকৃতির শব্দ" />
-        <Toggle name="music" label="শান্ত সুর" />
-        {s.music && <Level name="musicLevel" label="সুরের জোর" />}
-        <Toggle name="heart" label="ছবির হৃৎপিণ্ডের শব্দ" />
-      </>}
+      {s.sound && (
+        <>
+          <Choice
+            name="nature"
+            legend="কোন জায়গার শব্দ"
+            options={[
+              { value: 'auto', label: 'আলোর সঙ্গে' },
+              { value: 'morning', label: 'ভোরের পাখি' },
+              { value: 'river', label: 'নদী' },
+              { value: 'rain', label: 'টিনের চালে বৃষ্টি' },
+              { value: 'night', label: 'রাতের ঝিঁঝিঁ' },
+              { value: 'off', label: 'শুধু সুর' },
+            ]}
+          />
+          <Level name="natureLevel" label="প্রকৃতির শব্দ" />
+          <Toggle name="music" label="শান্ত সুর" />
+          {s.music && <Level name="musicLevel" label="সুরের জোর" />}
+          <Toggle name="heart" label="ছবির হৃৎপিণ্ডের শব্দ" />
+        </>
+      )}
       {tone && <Tones />}
     </>
   );
@@ -135,19 +243,34 @@ export function SoundChoices({ tone }: { tone?: boolean }) {
 /** Off every time the app opens. It makes no promise, and says who should leave it alone. */
 function Tones() {
   const [on, setOn] = useState(false);
-  useEffect(() => { onTone(setOn); return () => onTone(null); }, []);
+  useEffect(() => {
+    onTone(setOn);
+    return () => onTone(null);
+  }, []);
   return (
     <details className="tone">
       <summary>হেডফোনে দুই কানে দুই সুর (পরীক্ষামূলক)</summary>
       <p>দুই কানে সামান্য আলাদা দুটো সুর বাজে। কারও শুনতে আরাম লাগে, কারও লাগে না। মন বা মস্তিষ্ক বদলে দেয়, এমন প্রমাণ পাকা নয়।</p>
-      <p>আওয়াজ কম রাখুন। গাড়ি চালানো বা রাস্তা পার হওয়ার সময় শুনবেন না। খিঁচুনি, কানে ভোঁ ভোঁ বা শব্দে কষ্ট থাকলে আগে ডাক্তারকে জিজ্ঞেস করুন। খারাপ লাগলে থামান।</p>
-      <div className="row"><button className="btn quiet" aria-pressed={on} onClick={() => setTone(on ? null : 6)}>{on ? 'থামান' : 'হেডফোন পরে শুনুন'}</button></div>
+      <p>
+        আওয়াজ কম রাখুন। গাড়ি চালানো বা রাস্তা পার হওয়ার সময় শুনবেন না। খিঁচুনি, কানে ভোঁ ভোঁ বা শব্দে কষ্ট থাকলে আগে ডাক্তারকে জিজ্ঞেস করুন। খারাপ লাগলে
+        থামান।
+      </p>
+      <div className="row">
+        <button className="btn quiet" aria-pressed={on} onClick={() => setTone(on ? null : 6)}>
+          {on ? 'থামান' : 'হেডফোন পরে শুনুন'}
+        </button>
+      </div>
       <p className="fine">১০ মিনিট পর নিজেই থামে। পাঠ শুরু হলেও থামে।</p>
     </details>
   );
 }
 
-const TABS = [{ id: 'see', name: 'দেখা', icon: 'eye' }, { id: 'hear', name: 'শোনা', icon: 'volume' }, { id: 'own', name: 'গোপনীয়তা', icon: 'calendar' }, { id: 'phone', name: 'ফোন', icon: 'mobile' }] as const;
+const TABS = [
+  { id: 'see', name: 'দেখা', icon: 'eye' },
+  { id: 'hear', name: 'শোনা', icon: 'volume' },
+  { id: 'own', name: 'গোপনীয়তা', icon: 'calendar' },
+  { id: 'phone', name: 'ফোন', icon: 'mobile' },
+] as const;
 
 /** Four short pages instead of one long one. Every change shows at once behind the sheet, so there is nothing to save. */
 export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?: boolean }) {
@@ -157,29 +280,104 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
   return (
     <Sheet title="আরামের সেটিংস" onClose={onClose}>
       <div className="tabs" role="group" aria-label="কোন সেটিংস">
-        {TABS.map((t) => <button key={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}><Icon name={t.icon} />{t.name}</button>)}
+        {TABS.map((t) => (
+          <button key={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
+            <Icon name={t.icon} />
+            {t.name}
+          </button>
+        ))}
       </div>
-      {tab === 'see' && <>
-        <Toggle name="easy" label="বড় ও সহজ: বড় লেখা, বড় বোতাম, পাতা নিজে পড়ে শোনায়" />
-        <Choice name="world" legend="রং ও আলো" options={[{ value: 'auto', label: 'সময়ের সঙ্গে' }, { value: 'dawn', label: 'ভোর' }, { value: 'dusk', label: 'গোধূলি' }, { value: 'night', label: 'রাত' }]} />
-        <Choice name="light" legend="পর্দার উজ্জ্বলতা" options={[{ value: 1, label: 'পুরো' }, { value: 0.85, label: 'একটু কম' }, { value: 0.7, label: 'মৃদু' }, { value: 0.55, label: 'খুব মৃদু' }]} />
-        <Choice name="textScale" legend={easy ? 'লেখার আকার (বড় ও সহজে অন্তত আরও বড়)' : 'লেখার আকার'} options={[{ value: 1, label: 'সাধারণ' }, { value: 1.15, label: 'বড়' }, { value: 1.3, label: 'আরও বড়' }, { value: 1.5, label: 'সবচেয়ে বড়' }]} />
-        <Choice name="motion" legend="নড়াচড়া" options={[{ value: 'auto', label: 'ফোনের মতো' }, { value: 'full', label: 'চালু' }, { value: 'reduced', label: 'কম' }]} />
-      </>}
-      {tab === 'hear' && <>
-        {voice === false && <VoiceHelp />}
-        <Choice name="muted" legend="কণ্ঠ" options={[{ value: false, label: 'চালু' }, { value: true, label: 'চুপচাপ' }]} />
-        <Choice name="captions" legend="কথার লেখা" options={[{ value: 'auto', label: 'কণ্ঠ না থাকলে' }, { value: 'on', label: 'সব সময়' }, { value: 'off', label: 'বন্ধ' }]} />
-        <SoundChoices tone />
-        {canBuzz && <Toggle name="buzz" label="শ্বাসের ছন্দে ফোন আলতো কাঁপবে" />}
-        {voice !== false && <details><summary>কণ্ঠ শোনা না গেলে</summary><VoiceHelp /></details>}
-      </>}
+      {tab === 'see' && (
+        <>
+          <Toggle name="easy" label="বড় ও সহজ: বড় লেখা, বড় বোতাম, পাতা নিজে পড়ে শোনায়" />
+          <Choice
+            name="world"
+            legend="রং ও আলো"
+            options={[
+              { value: 'auto', label: 'সময়ের সঙ্গে' },
+              { value: 'dawn', label: 'ভোর' },
+              { value: 'dusk', label: 'গোধূলি' },
+              { value: 'night', label: 'রাত' },
+            ]}
+          />
+          <Choice
+            name="light"
+            legend="পর্দার উজ্জ্বলতা"
+            options={[
+              { value: 1, label: 'পুরো' },
+              { value: 0.85, label: 'একটু কম' },
+              { value: 0.7, label: 'মৃদু' },
+              { value: 0.55, label: 'খুব মৃদু' },
+            ]}
+          />
+          <Choice
+            name="textScale"
+            legend={easy ? 'লেখার আকার (বড় ও সহজে অন্তত আরও বড়)' : 'লেখার আকার'}
+            options={[
+              { value: 1, label: 'সাধারণ' },
+              { value: 1.15, label: 'বড়' },
+              { value: 1.3, label: 'আরও বড়' },
+              { value: 1.5, label: 'সবচেয়ে বড়' },
+            ]}
+          />
+          <Choice
+            name="motion"
+            legend="নড়াচড়া"
+            options={[
+              { value: 'auto', label: 'ফোনের মতো' },
+              { value: 'full', label: 'চালু' },
+              { value: 'reduced', label: 'কম' },
+            ]}
+          />
+        </>
+      )}
+      {tab === 'hear' && (
+        <>
+          {voice === false && <VoiceHelp />}
+          <Choice
+            name="muted"
+            legend="কণ্ঠ"
+            options={[
+              { value: false, label: 'চালু' },
+              { value: true, label: 'চুপচাপ' },
+            ]}
+          />
+          <Choice
+            name="captions"
+            legend="কথার লেখা"
+            options={[
+              { value: 'auto', label: 'কণ্ঠ না থাকলে' },
+              { value: 'on', label: 'সব সময়' },
+              { value: 'off', label: 'বন্ধ' },
+            ]}
+          />
+          <SoundChoices tone />
+          {canBuzz && <Toggle name="buzz" label="শ্বাসের ছন্দে ফোন আলতো কাঁপবে" />}
+          {voice !== false && (
+            <details>
+              <summary>কণ্ঠ শোনা না গেলে</summary>
+              <VoiceHelp />
+            </details>
+          )}
+        </>
+      )}
       {tab === 'own' && <Own />}
-      {tab === 'phone' && <>
-        <Choice name="quality" legend="3D মান" options={[{ value: 'auto', label: 'নিজে বাছবে' }, { value: 'high', label: 'উঁচু' }, { value: 'lite', label: 'হালকা' }, { value: 'off', label: '3D ছাড়া' }]} />
-        <p>পুরোনো ফোন, কম চার্জ বা ধীর ইন্টারনেটে "হালকা" বা "3D ছাড়া" বাছুন। তখন গল্প ছবি আর কণ্ঠ দিয়ে চলে, কিছু বাদ যায় না।</p>
-        <p>একবার খোলা অংশ পরে ইন্টারনেট ছাড়াও চলে।</p>
-      </>}
+      {tab === 'phone' && (
+        <>
+          <Choice
+            name="quality"
+            legend="3D মান"
+            options={[
+              { value: 'auto', label: 'নিজে বাছবে' },
+              { value: 'high', label: 'উঁচু' },
+              { value: 'lite', label: 'হালকা' },
+              { value: 'off', label: '3D ছাড়া' },
+            ]}
+          />
+          <p>পুরোনো ফোন, কম চার্জ বা ধীর ইন্টারনেটে "হালকা" বা "3D ছাড়া" বাছুন। তখন গল্প ছবি আর কণ্ঠ দিয়ে চলে, কিছু বাদ যায় না।</p>
+          <p>একবার খোলা অংশ পরে ইন্টারনেট ছাড়াও চলে।</p>
+        </>
+      )}
     </Sheet>
   );
 }
@@ -189,18 +387,37 @@ function Own() {
   const [state, setState] = useState<'no' | 'sure' | 'done'>('no');
   const asked = useRef(0);
   const press = () => {
-    if (state !== 'sure') { asked.current = Date.now(); setState('sure'); return; }
+    if (state !== 'sure') {
+      asked.current = Date.now();
+      setState('sure');
+      return;
+    }
     // The second touch of a trembling double tap is not an answer.
     if (Date.now() - asked.current < 400) return;
     void clearTraces().then(() => setState('done'));
   };
   return (
     <>
-      <p className="note"><span><b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার চাপুন।</span></p>
+      <p className="note">
+        <span>
+          <b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার চাপুন।
+        </span>
+      </p>
       <Toggle name="keep" label="কোথায় থেমেছিলাম, মনে রাখুক" />
-      <p>এই ফোনে থাকে শুধু এই পছন্দগুলো, শেষ কোথায় থেমেছিলেন, আর ইন্টারনেট ছাড়া চলার ফাইল। কী দেখলেন তার কোনো তালিকা রাখা হয় না। কোথাও কিছু পাঠানো হয় না।</p>
-      <button className="btn quiet" onClick={press}>{state === 'sure' ? 'হ্যাঁ, সব মুছুন' : 'ছাপ মুছুন'}</button>
-      <p className="fine" role="status">{state === 'done' ? 'মোছা হয়েছে। এরপর ইন্টারনেট ছাড়া চালাতে হলে একবার ইন্টারনেটসহ খুলতে হবে।' : state === 'sure' ? 'পছন্দ আর থামার জায়গা মুছে যাবে।' : ''}</p>
+      <p>
+        এই ফোনে থাকে শুধু এই পছন্দগুলো, শেষ কোথায় থেমেছিলেন, আর ইন্টারনেট ছাড়া চলার ফাইল। কী দেখলেন তার কোনো তালিকা রাখা হয় না। কোথাও কিছু পাঠানো
+        হয় না।
+      </p>
+      <button className="btn quiet" onClick={press}>
+        {state === 'sure' ? 'হ্যাঁ, সব মুছুন' : 'ছাপ মুছুন'}
+      </button>
+      <p className="fine" role="status">
+        {state === 'done'
+          ? 'মোছা হয়েছে। এরপর ইন্টারনেট ছাড়া চালাতে হলে একবার ইন্টারনেটসহ খুলতে হবে।'
+          : state === 'sure'
+            ? 'পছন্দ আর থামার জায়গা মুছে যাবে।'
+            : ''}
+      </p>
       <p className="fine">ব্রাউজারের নিজের ইতিহাস এখান থেকে মোছা যায় না। সেটা ব্রাউজারের সেটিংস থেকে মুছুন।</p>
     </>
   );
@@ -208,7 +425,12 @@ function Own() {
 
 export const VoiceHelp = () => (
   <div className="note">
-    <p><b>এই যন্ত্রে বাংলা কণ্ঠ পাওয়া যায়নি।</b> পাঠটি সাবটাইটেলসহ ঠিকমতো চলবে।</p>
-    <p>Android ফোনে কণ্ঠ যোগ করতে: Settings, তারপর Text-to-speech output, Google-এর engine-এর পাশে সেটিংস, Install voice data, শেষে বাংলা বাছুন। ফোনভেদে নামগুলো একটু আলাদা হতে পারে।</p>
+    <p>
+      <b>এই যন্ত্রে বাংলা কণ্ঠ পাওয়া যায়নি।</b> পাঠটি সাবটাইটেলসহ ঠিকমতো চলবে।
+    </p>
+    <p>
+      Android ফোনে কণ্ঠ যোগ করতে: Settings, তারপর Text-to-speech output, Google-এর engine-এর পাশে সেটিংস, Install voice data, শেষে বাংলা
+      বাছুন। ফোনভেদে নামগুলো একটু আলাদা হতে পারে।
+    </p>
   </div>
 );

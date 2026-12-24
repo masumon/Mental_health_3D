@@ -94,6 +94,12 @@ Types 0 errors, unit tests pass, build passes, browser suite `quiet-child` PASS 
 
 ## PC results
 
+### 2026-12-24 · Windows 11, Node 24.18, Chrome · `feature/work` (PC wrap-up before APK)
+
+- **Passed:** `npm run format:check`, `npm run content`, `npm run typecheck` (0 errors), `npm run build` (`index.js` 1105 KB → 550 KB after lazy `sources` chunk), `npm run stills -- --missing` (all 13 missing `bs-*` + 4 `fv-outdoor-*` + 4 fixed scenes drawn), `npm test` (43 files, 1,191 tests passed).
+- **Done on PC:** all open source-fixes applied and script removed; `tools/stills.mjs` fixed to use `#/body/pounding` for `bs-*` enlarged views; `hm-small-3` pose fixed (`seats.test.ts` `KNOWN` cleared); `heartPhase` breath variation; safety framing (`lo-close-3`, `af-brain-4`, `af-close-5`); lazy `evidence.json` chunk; `fv-outdoor` scene; `PracticePage` vibrate; end-page companion tips; `#/plan` print note; `bd-smokeless-2016` citation; `tools/voice/say_as.json` completed (`make.py list` 0 missing); full Prettier format.
+- **Waiting for owner OK:** `cd android`, `.\gradlew.bat assembleDebug` (final APK build).
+
 ### 2026-12-24 · Windows 11, Chrome 158 · `feature/work` at 6b3ca8ab
 
 How: one suite at a time, `sh tools/e2e-each.sh <names>`; each log in `test-results/e2e/<name>.txt` (not committed).

@@ -14,7 +14,8 @@ describe('colours', () => {
   for (const world of ['dawn', 'dusk', 'night']) {
     it(`${world}: words can be read by weak eyes, and signs can be told from the ground`, () => {
       const t = tokens(css, world);
-      for (const ground of ['--bg', '--surface', '--surface-2']) for (const ink of ['--text', '--dim']) expect(contrast(t[ink]!, t[ground]!), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+      for (const ground of ['--bg', '--surface', '--surface-2'])
+        for (const ink of ['--text', '--dim']) expect(contrast(t[ink]!, t[ground]!), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
       expect(contrast(t['--link']!, t['--bg']!), 'links').toBeGreaterThanOrEqual(4.5);
       expect(contrast(t['--on-accent']!, t['--accent']!), 'main button').toBeGreaterThanOrEqual(4.5);
       expect(contrast(t['--help']!, t['--help-bg']!), 'help').toBeGreaterThanOrEqual(4.5);
@@ -33,7 +34,10 @@ describe('ways into a story', () => {
   });
   it('offers by feeling only what can be opened, and each has a picture', () => {
     expect(FEEL.length).toBeGreaterThan(0);
-    for (const t of FEEL) { expect(isOpen(t)).toBe(true); expect(t.still, t.id).toBeTruthy(); }
+    for (const t of FEEL) {
+      expect(isOpen(t)).toBe(true);
+      expect(t.still, t.id).toBeTruthy();
+    }
   });
   it('finds what people type, also with other letters for the same sound', () => {
     for (const id of Object.keys(words.words)) expect(ids, id).toContain(id);
@@ -69,7 +73,19 @@ const ids = () => TOPICS.map((t) => t.id);
 /** Behaves like the browser's own list of pages, except that going back answers at once. */
 function fake(): Stack & { all: unknown[] } {
   const all: unknown[] = [null];
-  const s = { all, get state() { return all[all.length - 1]; }, pushState(d: unknown) { all.push(d); }, back() { all.pop(); onPop(s); } };
+  const s = {
+    all,
+    get state() {
+      return all[all.length - 1];
+    },
+    pushState(d: unknown) {
+      all.push(d);
+    },
+    back() {
+      all.pop();
+      onPop(s);
+    },
+  };
   return s;
 }
 const later = () => new Promise((r) => setTimeout(r, 5));
@@ -78,7 +94,9 @@ describe('the back button of the phone', () => {
   it('closes an open sheet first', async () => {
     const s = fake();
     let open = true;
-    const release = holdBack(() => { open = false; }, s);
+    const release = holdBack(() => {
+      open = false;
+    }, s);
     expect(s.all.length).toBe(2);
     s.back();
     release();

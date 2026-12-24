@@ -11,16 +11,25 @@ export class FlowPath {
 
   constructor(readonly spec: PathSpec) {
     for (const branch of spec.branches) {
-      const curve = new THREE.CatmullRomCurve3(branch.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
+      const curve = new THREE.CatmullRomCurve3(
+        branch.map((p) => new THREE.Vector3(...p)),
+        false,
+        'centripetal',
+      );
       const length = curve.getLength();
       const geometry = new THREE.TubeGeometry(curve, Math.max(24, Math.round(length * 220), branch.length * 4), spec.width, 7);
       for (const through of [true, false]) {
         const material = new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, depthTest: !through,
+          transparent: true,
+          depthWrite: false,
+          depthTest: !through,
           uniforms: {
             ...shapeUniforms,
-            uColor: { value: new THREE.Color(spec.color) }, uShift: { value: 0 }, uLevel: { value: 0 },
-            uRepeat: { value: Math.max(1, length * spec.density) }, uThrough: { value: through ? 0.6 : 1 },
+            uColor: { value: new THREE.Color(spec.color) },
+            uShift: { value: 0 },
+            uLevel: { value: 0 },
+            uRepeat: { value: Math.max(1, length * spec.density) },
+            uThrough: { value: through ? 0.6 : 1 },
           },
           vertexShader: `${SHAPE_GLSL}
             varying float vU; varying vec3 vN, vV;
@@ -45,7 +54,13 @@ export class FlowPath {
   /** @returns true while something still changes. */
   update(dt: number, motion: boolean, instant: boolean): boolean {
     const before = this.level;
-    this.level = instant ? this.target : THREE.MathUtils.clamp(this.level + Math.sign(this.target - this.level) * dt * 0.9, Math.min(this.level, this.target), Math.max(this.level, this.target));
+    this.level = instant
+      ? this.target
+      : THREE.MathUtils.clamp(
+          this.level + Math.sign(this.target - this.level) * dt * 0.9,
+          Math.min(this.level, this.target),
+          Math.max(this.level, this.target),
+        );
     this.group.visible = this.level > 0.001;
     for (const m of this.mats) {
       m.uniforms.uLevel!.value = this.level;

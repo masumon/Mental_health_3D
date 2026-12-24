@@ -54,13 +54,7 @@
     }
   ],
   "dangerSigns": {
-    "evidence": [
-      "nhs-heart-attack",
-      "nhs-chest-pain",
-      "nhs-stroke",
-      "nhs-wales-headache",
-      "nhs-seizure"
-    ],
+    "evidence": ["nhs-heart-attack", "nhs-chest-pain", "nhs-stroke", "nhs-wales-headache", "nhs-seizure"],
     "items": [
       "বুকে চাপ বা চেপে ধরার মতো ব্যথা",
       "হঠাৎ বুকব্যথা, যা কমছে না",

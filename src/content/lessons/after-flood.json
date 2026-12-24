@@ -912,7 +912,7 @@
      "end": 19.8,
      "evidence": [],
      "cue": {
-      "view": "river",
+      "view": "yard",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -2064,7 +2064,7 @@
      "end": 20.4,
      "evidence": [],
      "cue": {
-      "view": "river",
+      "view": "yard",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",

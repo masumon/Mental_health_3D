@@ -63,7 +63,8 @@ const PLAIN = /* glsl */ `uniform sampler2D tMap; varying vec2 vUv;
     #include <colorspace_fragment>
     gl_FragColor = vec4(gl_FragColor.rgb * c.a, c.a); }`;
 
-const target = (type: THREE.TextureDataType, more: THREE.RenderTargetOptions = {}) => new THREE.WebGLRenderTarget(4, 4, { type, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...more });
+const target = (type: THREE.TextureDataType, more: THREE.RenderTargetOptions = {}) =>
+  new THREE.WebGLRenderTarget(4, 4, { type, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...more });
 
 /**
  * Looks at the scene the way a camera does: corners and folds darken where little light reaches them, the background falls
@@ -76,7 +77,13 @@ export class Lens {
   private readonly shade = target(THREE.UnsignedByteType);
   private readonly calm = target(THREE.UnsignedByteType);
   private readonly soft = target(THREE.HalfFloatType, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-  private readonly shared = { tDepth: { value: null as THREE.Texture | null }, uCam: { value: new THREE.Vector4() }, uTan: { value: new THREE.Vector2() }, uMid: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector3(1, 0, 0) } };
+  private readonly shared = {
+    tDepth: { value: null as THREE.Texture | null },
+    uCam: { value: new THREE.Vector4() },
+    uTan: { value: new THREE.Vector2() },
+    uMid: { value: new THREE.Vector2() },
+    uFocus: { value: new THREE.Vector3(1, 0, 0) },
+  };
   private readonly passes: { shade: Quad; calm: Quad; soft: Quad; last: Quad; plain: Quad };
   /** Leaves out everything but the picture itself. */
   light = false;
@@ -88,11 +95,35 @@ export class Lens {
 
   constructor(private readonly r: THREE.WebGLRenderer) {
     const depth = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
-    this.canvas.depthTexture = depth; this.shared.tDepth.value = depth;
-    const quad = (fragmentShader: string, uniforms: Record<string, { value: unknown }>, toneMapped = false): Quad => new FullScreenQuad(new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader, uniforms: { ...this.shared, uPix: { value: new THREE.Vector2() }, ...uniforms }, depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped })) as Quad;
+    this.canvas.depthTexture = depth;
+    this.shared.tDepth.value = depth;
+    const quad = (fragmentShader: string, uniforms: Record<string, { value: unknown }>, toneMapped = false): Quad =>
+      new FullScreenQuad(
+        new THREE.ShaderMaterial({
+          vertexShader: VERT,
+          fragmentShader,
+          uniforms: { ...this.shared, uPix: { value: new THREE.Vector2() }, ...uniforms },
+          depthTest: false,
+          depthWrite: false,
+          blending: THREE.NoBlending,
+          toneMapped,
+        }),
+      ) as Quad;
     this.passes = {
-      shade: quad(SHADE, {}), calm: quad(CALM, { tMap: { value: this.shade.texture } }), soft: quad(SOFT, { tMap: { value: this.canvas.texture } }),
-      last: quad(LAST, { tMap: { value: this.canvas.texture }, tShade: { value: this.calm.texture }, tSoft: { value: this.soft.texture }, uHow: { value: this.how }, uTime: { value: 0 } }, true),
+      shade: quad(SHADE, {}),
+      calm: quad(CALM, { tMap: { value: this.shade.texture } }),
+      soft: quad(SOFT, { tMap: { value: this.canvas.texture } }),
+      last: quad(
+        LAST,
+        {
+          tMap: { value: this.canvas.texture },
+          tShade: { value: this.calm.texture },
+          tSoft: { value: this.soft.texture },
+          uHow: { value: this.how },
+          uTime: { value: 0 },
+        },
+        true,
+      ),
       plain: quad(PLAIN, { tMap: { value: this.canvas.texture } }, true),
     };
   }
@@ -101,7 +132,8 @@ export class Lens {
     const { x, y } = this.r.getDrawingBufferSize(new THREE.Vector2());
     if (x === this.size.x && y === this.size.y) return;
     this.size.set(x, y);
-    const w = Math.max(1, x >> 1), h = Math.max(1, y >> 1);
+    const w = Math.max(1, x >> 1),
+      h = Math.max(1, y >> 1);
     this.canvas.setSize(x, y);
     for (const t of [this.shade, this.calm, this.soft]) t.setSize(w, h);
     for (const p of Object.values(this.passes)) (p.material.uniforms.uPix!.value as THREE.Vector2).set(1 / w, 1 / h);
@@ -109,26 +141,51 @@ export class Lens {
 
   render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, time: number) {
     this.fit();
-    const { r } = this, e = camera.projectionMatrix.elements, mask = camera.layers.mask, auto = r.autoClear, shadows = r.shadowMap.autoUpdate;
+    const { r } = this,
+      e = camera.projectionMatrix.elements,
+      mask = camera.layers.mask,
+      auto = r.autoClear,
+      shadows = r.shadowMap.autoUpdate;
     camera.layers.disable(OVERLAY);
-    r.setRenderTarget(this.canvas); r.clear(); r.render(scene, camera);
+    r.setRenderTarget(this.canvas);
+    r.clear();
+    r.render(scene, camera);
     this.shared.uCam.value.set(camera.near, camera.far, 0, 0);
-    this.shared.uTan.value.set(1 / e[0]!, 1 / e[5]!); this.shared.uMid.value.set(e[8]! / e[0]!, e[9]! / e[5]!);
+    this.shared.uTan.value.set(1 / e[0]!, 1 / e[5]!);
+    this.shared.uMid.value.set(e[8]! / e[0]!, e[9]! / e[5]!);
     const open = this.how.y > 0.01 ? 0.12 + 1.15 * (1 - THREE.MathUtils.smoothstep(camera.fov, 32, 62)) : 0;
     this.shared.uFocus.value.set(this.focus, open, 0.1);
     this.passes.last.material.uniforms.uTime!.value = time;
-    const draw = (q: Quad, to: THREE.WebGLRenderTarget | null) => { r.setRenderTarget(to); q.render(r); };
+    const draw = (q: Quad, to: THREE.WebGLRenderTarget | null) => {
+      r.setRenderTarget(to);
+      q.render(r);
+    };
     if (this.light) draw(this.passes.plain, null);
-    else { draw(this.passes.shade, this.shade); draw(this.passes.calm, this.calm); draw(this.passes.soft, this.soft); draw(this.passes.last, null); }
-    if (!this.tried) { this.tried = true; draw(this.passes.plain, this.shade); }
-    r.autoClear = false; r.shadowMap.autoUpdate = r.shadowMap.needsUpdate = false;
-    camera.layers.set(OVERLAY); r.render(scene, camera);
-    camera.layers.mask = mask; r.autoClear = auto; r.shadowMap.autoUpdate = shadows;
+    else {
+      draw(this.passes.shade, this.shade);
+      draw(this.passes.calm, this.calm);
+      draw(this.passes.soft, this.soft);
+      draw(this.passes.last, null);
+    }
+    if (!this.tried) {
+      this.tried = true;
+      draw(this.passes.plain, this.shade);
+    }
+    r.autoClear = false;
+    r.shadowMap.autoUpdate = r.shadowMap.needsUpdate = false;
+    camera.layers.set(OVERLAY);
+    r.render(scene, camera);
+    camera.layers.mask = mask;
+    r.autoClear = auto;
+    r.shadowMap.autoUpdate = shadows;
   }
 
   dispose() {
     for (const t of [this.canvas, this.shade, this.calm, this.soft]) t.dispose();
-    for (const p of Object.values(this.passes)) { p.material.dispose(); p.dispose(); }
+    for (const p of Object.values(this.passes)) {
+      p.material.dispose();
+      p.dispose();
+    }
   }
 }
 type Quad = Omit<FullScreenQuad, 'material'> & { material: THREE.ShaderMaterial };

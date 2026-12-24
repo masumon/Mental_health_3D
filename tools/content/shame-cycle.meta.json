@@ -1,4 +1,29 @@
 {
-  "names": {"hero": "আদনান", "friend": "তানিম, বন্ধু", "doctor": "ডাক্তার", "mate": "মেসের এক ছেলে"},
-  "noFact": ["sc-onset-1", "sc-onset-2", "sc-onset-3", "sc-onset-6", "sc-body-1", "sc-body-2", "sc-body-3", "sc-outside-1", "sc-outside-2", "sc-outside-3", "sc-outside-4", "sc-outside-7", "sc-belief-1", "sc-belief-5", "sc-talk-1", "sc-talk-2", "sc-talk-3", "sc-talk-5", "sc-steps-1", "sc-close-1", "sc-close-2", "sc-close-3", "sc-close-4", "sc-close-5"]
+  "names": { "hero": "আদনান", "friend": "তানিম, বন্ধু", "doctor": "ডাক্তার", "mate": "মেসের এক ছেলে" },
+  "noFact": [
+    "sc-onset-1",
+    "sc-onset-2",
+    "sc-onset-3",
+    "sc-onset-6",
+    "sc-body-1",
+    "sc-body-2",
+    "sc-body-3",
+    "sc-outside-1",
+    "sc-outside-2",
+    "sc-outside-3",
+    "sc-outside-4",
+    "sc-outside-7",
+    "sc-belief-1",
+    "sc-belief-5",
+    "sc-talk-1",
+    "sc-talk-2",
+    "sc-talk-3",
+    "sc-talk-5",
+    "sc-steps-1",
+    "sc-close-1",
+    "sc-close-2",
+    "sc-close-3",
+    "sc-close-4",
+    "sc-close-5"
+  ]
 }

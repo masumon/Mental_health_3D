@@ -1555,7 +1555,8 @@
      "evidence": [
       "nhs-smoking-stress",
       "cdc-smokeless",
-      "medline-nicotine"
+      "medline-nicotine",
+      "bd-smokeless-2016"
      ],
      "cue": {
       "view": "by",
@@ -1573,7 +1574,8 @@
      "evidence": [
       "nhs-smoking-stress",
       "cdc-smokeless",
-      "medline-nicotine"
+      "medline-nicotine",
+      "bd-smokeless-2016"
      ],
      "cue": {
       "view": "reward",

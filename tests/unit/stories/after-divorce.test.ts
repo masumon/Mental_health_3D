@@ -6,8 +6,11 @@ const story = lessonSchema.parse(raw);
 
 type Pick = { text: string; reply: string; fits?: boolean };
 type Ask = { interaction?: { options?: Pick[]; spots?: { name: string; reply: string }[] } };
-const lines = story.scenes.flatMap((s) => s.segments), said = lines.map((g) => g.text).join(' ');
-const asks = story.scenes.map((s) => (s as Ask).interaction), answers = asks.flatMap((a) => a?.options ?? []), spots = asks.flatMap((a) => a?.spots ?? []);
+const lines = story.scenes.flatMap((s) => s.segments),
+  said = lines.map((g) => g.text).join(' ');
+const asks = story.scenes.map((s) => (s as Ask).interaction),
+  answers = asks.flatMap((a) => a?.options ?? []),
+  spots = asks.flatMap((a) => a?.spots ?? []);
 const line = (part: string) => lines.find((g) => g.text.includes(part));
 
 describe('the room with half its things gone', () => {
@@ -36,6 +39,10 @@ describe('the room with half its things gone', () => {
   it('opens every door for help', () => {
     for (const n of ['১৬২৬৩', '১৬৬৯৯', '১০৯', '০৯৬১২-১১৯৯১১']) expect(said).toContain(n);
     expect(line('৯৯৯')!.cue).toMatchObject({ overlay: 'emergency' });
-    expect(line('বাঁচতে ইচ্ছে')).toMatchObject({ text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', cue: { overlay: 'alone' }, evidence: ['nhs-suicidal-thoughts'] });
+    expect(line('বাঁচতে ইচ্ছে')).toMatchObject({
+      text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',
+      cue: { overlay: 'alone' },
+      evidence: ['nhs-suicidal-thoughts'],
+    });
   });
 });

@@ -1,4 +1,30 @@
 {
-  "names": {"hero": "সাব্বির", "near": "রুমা", "by": "কবির", "friend": "কবির", "doctor": "ডাক্তার"},
-  "noFact": ["ji-wait-1", "ji-wait-2", "ji-wait-3", "ji-thoughts-1", "ji-thoughts-2", "ji-thoughts-4", "ji-burst-1", "ji-burst-2", "ji-burst-3", "ji-burst-4", "ji-burst-5", "ji-hollow-2", "ji-hollow-3", "ji-hands-1", "ji-hands-2", "ji-stay-1", "ji-stay-2", "ji-stay-3", "ji-plan-3", "ji-again-1", "ji-again-2", "ji-again-3", "ji-again-4", "ji-again-5", "ji-again-6"]
+  "names": { "hero": "সাব্বির", "near": "রুমা", "by": "কবির", "friend": "কবির", "doctor": "ডাক্তার" },
+  "noFact": [
+    "ji-wait-1",
+    "ji-wait-2",
+    "ji-wait-3",
+    "ji-thoughts-1",
+    "ji-thoughts-2",
+    "ji-thoughts-4",
+    "ji-burst-1",
+    "ji-burst-2",
+    "ji-burst-3",
+    "ji-burst-4",
+    "ji-burst-5",
+    "ji-hollow-2",
+    "ji-hollow-3",
+    "ji-hands-1",
+    "ji-hands-2",
+    "ji-stay-1",
+    "ji-stay-2",
+    "ji-stay-3",
+    "ji-plan-3",
+    "ji-again-1",
+    "ji-again-2",
+    "ji-again-3",
+    "ji-again-4",
+    "ji-again-5",
+    "ji-again-6"
+  ]
 }

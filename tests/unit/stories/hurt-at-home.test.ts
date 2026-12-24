@@ -17,7 +17,8 @@ describe('a man who is hurt at home', () => {
     for (const n of said.match(/[০-৯]{3,}/g)!) expect(['৯৯৯', '১০৯', '১৬৬৯৯', '১০০'], n).toContain(n);
   });
   it('tells him neither to bear it, nor to settle it together, nor to go', () => {
-    for (const w of ['ধৈর্য', 'মিটমাট', 'মীমাংসা', 'সহ্য', 'মেনে নিন', 'ঘর ছাড়ুন', 'চলে যান', 'বেরিয়ে যান', 'তালাক']) expect(lines.join(' ')).not.toContain(w);
+    for (const w of ['ধৈর্য', 'মিটমাট', 'মীমাংসা', 'সহ্য', 'মেনে নিন', 'ঘর ছাড়ুন', 'চলে যান', 'বেরিয়ে যান', 'তালাক'])
+      expect(lines.join(' ')).not.toContain(w);
   });
   it('does not weigh his pain against hers, or let it excuse hurting anyone', () => {
     expect(lines.join(' ')).toContain('নারীর ওপর নির্যাতন অনেক বেশি হয়');

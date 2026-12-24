@@ -19,7 +19,10 @@ export class LabelLayer {
   private readonly items = new Map<string, LabelItem>();
   private readonly v = new THREE.Vector3();
 
-  constructor(private readonly root: HTMLElement, private readonly onPick: (id: string) => void) {
+  constructor(
+    private readonly root: HTMLElement,
+    private readonly onPick: (id: string) => void,
+  ) {
     this.svg.setAttribute('aria-hidden', 'true');
     this.svg.classList.add('label-lines');
     root.append(this.svg);
@@ -76,7 +79,12 @@ export class LabelLayer {
     this.column(rows.slice(half), 'right', width, height);
   }
 
-  private column(rows: { item: LabelItem; x: number; y: number; w: number; h: number }[], side: 'left' | 'right', width: number, height: number) {
+  private column(
+    rows: { item: LabelItem; x: number; y: number; w: number; h: number }[],
+    side: 'left' | 'right',
+    width: number,
+    height: number,
+  ) {
     const gap = 6;
     const top = 40;
     // Leaves room for the 3D buttons in the lower right corner.

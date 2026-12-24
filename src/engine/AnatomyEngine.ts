@@ -52,7 +52,8 @@ const HILITE = new THREE.Color('#f3c88a');
 const SELECT = new THREE.Color('#a9d3c0');
 
 /** How far a drag may take the camera, and how far it may step back to show every thing to touch. */
-const FAR = 4.2, FAR_FOR_TOUCH = 9;
+const FAR = 4.2,
+  FAR_FOR_TOUCH = 9;
 
 export class AnatomyEngine {
   private readonly renderer: THREE.WebGLRenderer;
@@ -73,7 +74,10 @@ export class AnatomyEngine {
   /** Corner shadows, focus and glow; only on devices that keep up. */
   private lens: Lens | null = null;
   /** Someone in bed sinks into the mattress; this lets the anatomy be drawn over the bed once we look inside. */
-  private overBed = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }));
+  private overBed = new THREE.Mesh(
+    new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)),
+    new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }),
+  );
   /** The anatomy itself. It lies down when the person of the story does. */
   private readonly body = new THREE.Group();
 
@@ -89,7 +93,15 @@ export class AnatomyEngine {
   private placeId = '';
   private touchKey = '';
   private inset = 0;
-  private tween: { fromT: THREE.Vector3; fromO: THREE.Spherical; toT: THREE.Vector3; toO: THREE.Spherical; fromF: number; toF: number; t: number } | null = null;
+  private tween: {
+    fromT: THREE.Vector3;
+    fromO: THREE.Spherical;
+    toT: THREE.Vector3;
+    toO: THREE.Spherical;
+    fromF: number;
+    toF: number;
+    t: number;
+  } | null = null;
   private heartPhase = 0;
   private breathPhase = 0;
   private hr = 70;
@@ -126,7 +138,19 @@ export class AnatomyEngine {
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
     // The studio is only a soft glow from its lamps; plain matt walls give the same light from a far shorter shader.
-    room.traverse((o) => { const m = o as THREE.Mesh, was = m.material as THREE.MeshStandardMaterial | undefined; if (was?.isMeshStandardMaterial) { m.material = new THREE.MeshLambertMaterial({ color: was.color, side: was.side, emissive: was.emissive, emissiveIntensity: was.emissiveIntensity }); was.dispose(); } });
+    room.traverse((o) => {
+      const m = o as THREE.Mesh,
+        was = m.material as THREE.MeshStandardMaterial | undefined;
+      if (was?.isMeshStandardMaterial) {
+        m.material = new THREE.MeshLambertMaterial({
+          color: was.color,
+          side: was.side,
+          emissive: was.emissive,
+          emissiveIntensity: was.emissiveIntensity,
+        });
+        was.dispose();
+      }
+    });
     this.envTarget = pmrem.fromScene(room, 0.04);
     this.scene.environment = this.envTarget.texture;
     this.scene.environmentIntensity = 0.55;
@@ -136,13 +160,16 @@ export class AnatomyEngine {
     key.position.set(0.8, 1.2, 1.6);
     rim.position.set(-1.4, 0.6, -1.2);
     // Words are drawn apart from the scene; lights count there too, or half the shaders would exist twice.
-    key.layers.enable(OVERLAY); rim.layers.enable(OVERLAY);
+    key.layers.enable(OVERLAY);
+    rim.layers.enable(OVERLAY);
     // Lights ride with the camera so the lit side always faces the learner.
     this.camera.add(key, rim, key.target, rim.target);
     key.target.position.set(0, 0, -1);
     rim.target.position.set(0, 0, -1);
     this.scene.add(this.camera, this.body, this.overBed);
-    this.overBed.visible = false; this.overBed.frustumCulled = false; this.overBed.renderOrder = -1;
+    this.overBed.visible = false;
+    this.overBed.frustumCulled = false;
+    this.overBed.renderOrder = -1;
     this.overBed.onBeforeRender = (r) => r.clearDepth();
 
     this.controls = new OrbitControls(this.camera, o.canvas);
@@ -151,8 +178,12 @@ export class AnatomyEngine {
     this.controls.minDistance = 0.09;
     this.controls.maxDistance = FAR;
     this.controls.zoomSpeed = 0.8;
-    this.controls.addEventListener('change', () => { this.dirty = true; });
-    this.controls.addEventListener('start', () => { this.tween = null; });
+    this.controls.addEventListener('change', () => {
+      this.dirty = true;
+    });
+    this.controls.addEventListener('start', () => {
+      this.tween = null;
+    });
 
     this.labels = new LabelLayer(o.labelRoot, (id) => this.pick(id));
     for (const p of o.paths) {
@@ -176,33 +207,51 @@ export class AnatomyEngine {
     const done = assets.map(() => 0);
     let people = 0;
     const steps = assets.length + (places.length ? 2 : 0);
-    const report = () => this.o.onProgress?.(Math.min(1, (done.reduce((a, b) => a + b, 0) + Math.min(places.length ? 2 : 0, people * 0.6)) / steps));
+    const report = () =>
+      this.o.onProgress?.(Math.min(1, (done.reduce((a, b) => a + b, 0) + Math.min(places.length ? 2 : 0, people * 0.6)) / steps));
     if (places.length) {
-      if (this.o.tier === 'high') { this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap; }
+      if (this.o.tier === 'high') {
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFShadowMap;
+      }
       this.stage = new Stage({ loader, assetBase: this.o.assetBase, high: this.o.tier === 'high', renderer: this.renderer });
       this.scene.add(this.stage.group);
     }
-    await Promise.all([this.stage?.load(places.slice(0, 1), casting, () => { people++; report(); }), ...assets.map(async (asset, i) => {
-      const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
-      const gltf = await loader.loadAsync(file, (e) => {
-        done[i] = e.total ? (e.loaded / e.total) * 0.9 : 0.4;
+    await Promise.all([
+      this.stage?.load(places.slice(0, 1), casting, () => {
+        people++;
         report();
-      });
-      if (this.disposed) return;
-      for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
-        const node = gltf.scene.getObjectByName(spec.id);
-        const found = node && ((node as THREE.Mesh).isMesh ? (node as THREE.Mesh) : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
-        // A real mesh always wins over one drawn in code.
-        const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
-        if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
-        this.addPart(spec, source);
-      }
-      done[i] = 1;
-      report();
-    })]);
+      }),
+      ...assets.map(async (asset, i) => {
+        const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
+        const gltf = await loader.loadAsync(file, (e) => {
+          done[i] = e.total ? (e.loaded / e.total) * 0.9 : 0.4;
+          report();
+        });
+        if (this.disposed) return;
+        for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
+          const node = gltf.scene.getObjectByName(spec.id);
+          const found =
+            node &&
+            ((node as THREE.Mesh).isMesh
+              ? (node as THREE.Mesh)
+              : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
+          // A real mesh always wins over one drawn in code.
+          const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
+          if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
+          this.addPart(spec, source);
+        }
+        done[i] = 1;
+        report();
+      }),
+    ]);
     if (this.disposed) return;
     this.busy = true;
-    try { await this.warm(places[0]); } finally { this.busy = false; }
+    try {
+      await this.warm(places[0]);
+    } finally {
+      this.busy = false;
+    }
     if (this.disposed) return;
     if (this.state) this.applyState(this.state, true);
     this.dirty = true;
@@ -225,33 +274,54 @@ export class AnatomyEngine {
    */
   private async warm(place?: PlaceId) {
     const { renderer: r, stage, scene, camera } = this;
-    const quietly = (run: () => void) => { const was = r.getRenderTarget(); if (this.lens) r.setRenderTarget(this.lens.canvas); run(); r.setRenderTarget(was); };
+    const quietly = (run: () => void) => {
+      const was = r.getRenderTarget();
+      if (this.lens) r.setRenderTarget(this.lens.canvas);
+      run();
+      r.setRenderTarget(was);
+    };
     if (place) stage?.prepare(place);
     const ready: Promise<unknown>[] = [];
-    for (const inside of place ? [false, true] : [false]) quietly(() => { const undo = place && stage ? stage.showAll(place, inside) : null; ready.push(r.compileAsync(scene, camera)); undo?.(); });
+    for (const inside of place ? [false, true] : [false])
+      quietly(() => {
+        const undo = place && stage ? stage.showAll(place, inside) : null;
+        ready.push(r.compileAsync(scene, camera));
+        undo?.();
+      });
     // A tab in the background may never hear that it is done; the story does not wait for that.
     await Promise.race([Promise.all(ready), new Promise((ok) => setTimeout(ok, 20000))]);
     if (this.disposed) return;
-    for (const inside of place ? [false, true] : [false]) quietly(() => {
-      const undo = place && stage ? stage.showAll(place, inside) : null, hidden = [...this.parts.values()].map((p) => p.mesh).filter((m) => !m.visible);
-      if (!inside) for (const m of hidden) m.visible = true;
-      const all = r.getViewport(new THREE.Vector4()), mask = camera.layers.mask;
-      if (this.lens) this.lens.canvas.viewport.set(0, 0, 8, 8); else r.setViewport(0, 0, 8, 8);
-      if (this.lens) r.setRenderTarget(this.lens.canvas);
-      r.shadowMap.needsUpdate = true; r.render(scene, camera);
-      if (this.lens) this.lens.canvas.viewport.set(0, 0, this.lens.canvas.width, this.lens.canvas.height); else r.setViewport(all);
-      camera.layers.mask = mask;
-      for (const m of hidden) m.visible = false;
-      undo?.();
-    });
+    for (const inside of place ? [false, true] : [false])
+      quietly(() => {
+        const undo = place && stage ? stage.showAll(place, inside) : null,
+          hidden = [...this.parts.values()].map((p) => p.mesh).filter((m) => !m.visible);
+        if (!inside) for (const m of hidden) m.visible = true;
+        const all = r.getViewport(new THREE.Vector4()),
+          mask = camera.layers.mask;
+        if (this.lens) this.lens.canvas.viewport.set(0, 0, 8, 8);
+        else r.setViewport(0, 0, 8, 8);
+        if (this.lens) r.setRenderTarget(this.lens.canvas);
+        r.shadowMap.needsUpdate = true;
+        r.render(scene, camera);
+        if (this.lens) this.lens.canvas.viewport.set(0, 0, this.lens.canvas.width, this.lens.canvas.height);
+        else r.setViewport(all);
+        camera.layers.mask = mask;
+        for (const m of hidden) m.visible = false;
+        undo?.();
+      });
     if (this.lens) this.lens.render(scene, camera, 0);
     // Everything has been asked for; the loading picture stays until the chip has really done it.
-    const gl = r.getContext() as WebGL2RenderingContext, sign = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), since = performance.now();
+    const gl = r.getContext() as WebGL2RenderingContext,
+      sign = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0),
+      since = performance.now();
     gl.flush();
-    while (sign && !this.disposed && performance.now() - since < 30000 && gl.clientWaitSync(sign, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((ok) => setTimeout(ok, 16));
+    while (sign && !this.disposed && performance.now() - since < 30000 && gl.clientWaitSync(sign, 0, 0) === gl.TIMEOUT_EXPIRED)
+      await new Promise((ok) => setTimeout(ok, 16));
     if (sign) gl.deleteSync(sign);
     // Time spent on getting ready says nothing about how fast the phone draws.
-    this.frames = 0; this.slowSince = 0; this.fpsAt = performance.now();
+    this.frames = 0;
+    this.slowSince = 0;
+    this.fpsAt = performance.now();
     this.dirty = true;
   }
 
@@ -261,7 +331,10 @@ export class AnatomyEngine {
     const pos = src.getAttribute('position');
     const world = new Float32Array(pos.count * 3);
     const v = new THREE.Vector3();
-    for (let i = 0; i < pos.count; i++) v.fromBufferAttribute(pos, i).applyMatrix4(source.matrixWorld).toArray(world, i * 3);
+    for (let i = 0; i < pos.count; i++)
+      v.fromBufferAttribute(pos, i)
+        .applyMatrix4(source.matrixWorld)
+        .toArray(world, i * 3);
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(world, 3));
     geometry.setAttribute('normal', src.getAttribute('normal'));
@@ -283,7 +356,12 @@ export class AnatomyEngine {
       const [x, y, z] = a;
       for (let i = 0; i < world.length; i += 3) {
         const d = (world[i]! - x) ** 2 + (world[i + 1]! - y) ** 2 + (world[i + 2]! - z) ** 2;
-        if (d < best) { best = d; a[0] = world[i]!; a[1] = world[i + 1]!; a[2] = world[i + 2]!; }
+        if (d < best) {
+          best = d;
+          a[0] = world[i]!;
+          a[1] = world[i + 1]!;
+          a[2] = world[i + 2]!;
+        }
       }
     }
     this.labels.set(spec.id, this.o.labelText(spec.id), spec.anchors);
@@ -298,12 +376,13 @@ export class AnatomyEngine {
     if (this.selected && !labels.includes(this.selected) && this.modeOf(this.selected) !== 'hidden') labels.push(this.selected);
     this.labels.show(labels, this.selected);
     const before = this.stage?.presence ?? 0;
-    this.stage?.apply(this.isolated ? null : state.stage ?? null, instant || (before < 0.01 && !!state.stage));
+    this.stage?.apply(this.isolated ? null : (state.stage ?? null), instant || (before < 0.01 && !!state.stage));
     // The same name in another place is another view. A place still on its way counts as none, so its camera is set when it comes.
     const place = state.stage && this.stage?.has(state.stage.place) ? state.stage.place : '';
     const moved = place !== this.placeId;
     this.placeId = place;
-    if (this.stage?.laid()) this.body.quaternion.copy(LAID); else this.body.quaternion.identity();
+    if (this.stage?.laid()) this.body.quaternion.copy(LAID);
+    else this.body.quaternion.identity();
     this.body.updateMatrixWorld();
     // When the things to touch light up, the view widens until every one of them can be reached.
     const touchKey = state.stage?.touch?.join() ?? '';
@@ -408,7 +487,9 @@ export class AnatomyEngine {
    * The lens widens first, and only then does the camera move, by a little.
    */
   private fitShot(radius: number, fov: number) {
-    const near = radius / Math.sin(THREE.MathUtils.degToRad(fov / 2)), want = radius * 0.8, a = this.camera.aspect;
+    const near = radius / Math.sin(THREE.MathUtils.degToRad(fov / 2)),
+      want = radius * 0.8,
+      a = this.camera.aspect;
     if (a >= 1) return { fov, distance: near };
     const half = Math.min(Math.atan(Math.tan(Math.asin(want / near)) / a), THREE.MathUtils.degToRad(Math.max(fov, 74) / 2));
     const seen = Math.atan(Math.tan(half) * a);
@@ -426,7 +507,16 @@ export class AnatomyEngine {
     const h = (this.o.canvas.parentElement ?? this.o.canvas).clientHeight || 1;
     // The words cover `inset` pixels at the bottom; the view offset already lifts the picture by half of that.
     const words = h > this.inset ? Math.min(0.8, this.inset / h) : 0;
-    return frameMarks(target, dir, at, fov, this.camera.aspect, { side: 0.86, low: -0.92 + words, top: 0.9 - words }, distance, FAR_FOR_TOUCH);
+    return frameMarks(
+      target,
+      dir,
+      at,
+      fov,
+      this.camera.aspect,
+      { side: 0.86, low: -0.92 + words, top: 0.9 - words },
+      distance,
+      FAR_FOR_TOUCH,
+    );
   }
 
   private setView(id: string, instant: boolean) {
@@ -442,7 +532,8 @@ export class AnatomyEngine {
       return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, d);
     }
     if (!view) return;
-    const target = new THREE.Vector3(...view.target).applyQuaternion(this.body.quaternion), dir = new THREE.Vector3(...view.dir).applyQuaternion(this.body.quaternion);
+    const target = new THREE.Vector3(...view.target).applyQuaternion(this.body.quaternion),
+      dir = new THREE.Vector3(...view.dir).applyQuaternion(this.body.quaternion);
     // From straight above, the head of a lying person belongs at the top of the picture.
     if (this.stage?.laid()) dir.z = Math.max(dir.z, 0.12 * Math.abs(dir.y));
     this.moveTo(target, dir, view.radius, instant);
@@ -450,10 +541,23 @@ export class AnatomyEngine {
 
   private frameBounds(id: string) {
     const sphere = this.parts.get(id)?.mesh.geometry.boundingSphere;
-    if (sphere) this.moveTo(new THREE.Vector3().fromArray(worn([sphere.center.x, sphere.center.y, sphere.center.z])).applyQuaternion(this.body.quaternion), this.camera.position.clone().sub(this.controls.target), sphere.radius * 1.12, false);
+    if (sphere)
+      this.moveTo(
+        new THREE.Vector3().fromArray(worn([sphere.center.x, sphere.center.y, sphere.center.z])).applyQuaternion(this.body.quaternion),
+        this.camera.position.clone().sub(this.controls.target),
+        sphere.radius * 1.12,
+        false,
+      );
   }
 
-  private moveTo(target: THREE.Vector3, dir: THREE.Vector3, radius: number, instant: boolean, fov = 30, distance = this.fitDistance(radius, fov)) {
+  private moveTo(
+    target: THREE.Vector3,
+    dir: THREE.Vector3,
+    radius: number,
+    instant: boolean,
+    fov = 30,
+    distance = this.fitDistance(radius, fov),
+  ) {
     // Spend whatever spin is left from the last drag, or it would push the view off its mark.
     this.controls.enableDamping = false;
     this.controls.update();
@@ -486,7 +590,10 @@ export class AnatomyEngine {
     for (const path of this.paths.values()) path.update(0, false, true);
     const p = this.state?.physiology;
     if (p) {
-      this.hr = p.heartRate; this.br = p.breathRate; this.depth = p.breathDepth; this.tension = p.tension;
+      this.hr = p.heartRate;
+      this.br = p.breathRate;
+      this.depth = p.breathDepth;
+      this.tension = p.tension;
     }
     this.cut = this.cutOverride ?? this.state?.cut ?? 0;
   }
@@ -551,13 +658,15 @@ export class AnatomyEngine {
     }
     if (animate) {
       const was = this.heartPhase;
-      this.heartPhase = (was + (mdt * this.hr) / 60) % 1;
-      if (was < 0.17 && this.heartPhase >= 0.17) this.o.onBeat?.(60 / this.hr / this.speed, this.state?.stage ? this.state.stage.inside : 1);
+      const hr = this.hr * (1 + 0.05 * Math.sin(this.breathPhase * Math.PI * 2));
+      this.heartPhase = (was + (mdt * hr) / 60) % 1;
+      if (was < 0.17 && this.heartPhase >= 0.17) this.o.onBeat?.(60 / hr / this.speed, this.state?.stage ? this.state.stage.inside : 1);
       this.breathPhase = (this.breathPhase + (mdt * this.br) / 60) % 1;
       this.shared.uTime.value += mdt;
       active = true;
     }
-    const bump = (x: number, a: number, b: number) => THREE.MathUtils.smoothstep(x, a, a + 0.09) * (1 - THREE.MathUtils.smoothstep(x, b - 0.16, b));
+    const bump = (x: number, a: number, b: number) =>
+      THREE.MathUtils.smoothstep(x, a, a + 0.09) * (1 - THREE.MathUtils.smoothstep(x, b - 0.16, b));
     // Atria contract first, ventricles a moment later.
     this.shared.uBeatA.value = this.reduced ? 0 : bump(this.heartPhase, 0.02, 0.26);
     this.shared.uBeatV.value = this.reduced ? 0 : bump(this.heartPhase, 0.17, 0.55);
@@ -566,7 +675,12 @@ export class AnatomyEngine {
     this.shared.uTremor.value = animate ? this.tension : 0;
     for (const part of this.parts.values()) part.u.uCut.value = this.cut;
     if (this.stage) {
-      const on = this.stage.update(dt, { breath: this.shared.uBreath.value, beat: this.shared.uBeatV.value, tremor: this.shared.uTremor.value, camera: this.camera }, animate, this.reduced);
+      const on = this.stage.update(
+        dt,
+        { breath: this.shared.uBreath.value, beat: this.shared.uBeatV.value, tremor: this.shared.uTremor.value, camera: this.camera },
+        animate,
+        this.reduced,
+      );
       // A place brings its own light; the studio light of the anatomy steps back for it.
       const away = this.stage.presence * (1 - (this.state?.stage?.inside ?? 0) * 0.6);
       const air = 1 - (1 - this.stage.air) * away;
@@ -600,9 +714,11 @@ export class AnatomyEngine {
     // People move slowly; their shadows may follow at every second picture, which halves that work.
     const shadow = this.renderer.shadowMap;
     this.odd = !this.odd;
-    shadow.autoUpdate = false; shadow.needsUpdate = this.still || this.odd;
+    shadow.autoUpdate = false;
+    shadow.needsUpdate = this.still || this.odd;
     if (this.lens) {
-      const there = this.stage?.presence ?? 0, inside = this.state?.stage?.inside ?? 0;
+      const there = this.stage?.presence ?? 0,
+        inside = this.state?.stage?.inside ?? 0;
       this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
       this.lens.focus = this.camera.position.distanceTo(this.controls.target);
       this.lens.render(this.scene, this.camera, this.shared.uTime.value);
@@ -672,7 +788,8 @@ export class AnatomyEngine {
       const g = part.mesh.geometry as THREE.BufferGeometry & { boundsTree?: MeshBVH };
       g.boundsTree ??= new MeshBVH(g, { indirect: true });
       // The graphics card draws the part where this body holds it, so the finger looks for it there too.
-      const c = (g.boundingSphere ?? (g.computeBoundingSphere(), g.boundingSphere!)).center, [x, y, z, sx, sz, sy] = worn([c.x, c.y, c.z]);
+      const c = (g.boundingSphere ?? (g.computeBoundingSphere(), g.boundingSphere!)).center,
+        [x, y, z, sx, sz, sy] = worn([c.x, c.y, c.z]);
       part.mesh.updateWorldMatrix(true, false);
       part.mesh.matrixWorld.multiply(new THREE.Matrix4().makeScale(sx, sy, sz).setPosition(x - c.x * sx, y - c.y * sy, z - c.z * sz));
       targets.push(part.mesh);
@@ -690,7 +807,15 @@ export class AnatomyEngine {
   /** A finger is wide, so the nearest spot within about a thumb's width counts. */
   private touched(clientX: number, clientY: number): string | null {
     const r = this.o.canvas.getBoundingClientRect();
-    return this.stage?.touched(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1, this.camera, r.width / r.height, 84 / r.height) ?? null;
+    return (
+      this.stage?.touched(
+        ((clientX - r.left) / r.width) * 2 - 1,
+        -((clientY - r.top) / r.height) * 2 + 1,
+        this.camera,
+        r.width / r.height,
+        84 / r.height,
+      ) ?? null
+    );
   }
 
   private readonly onDown = (e: PointerEvent) => {
@@ -702,7 +827,14 @@ export class AnatomyEngine {
     this.pointers.delete(e.pointerId);
     const d = this.down;
     this.down = null;
-    if (e.type !== 'pointerup' || !d || d.id !== e.pointerId || performance.now() - d.t > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 9) return;
+    if (
+      e.type !== 'pointerup' ||
+      !d ||
+      d.id !== e.pointerId ||
+      performance.now() - d.t > 500 ||
+      Math.hypot(e.clientX - d.x, e.clientY - d.y) > 9
+    )
+      return;
     const mark = this.touched(e.clientX, e.clientY);
     if (mark) this.o.onTouch?.(mark);
     else this.pick(this.hit(e.clientX, e.clientY));
@@ -711,10 +843,16 @@ export class AnatomyEngine {
   private readonly onKey = (e: KeyboardEvent) => {
     const r = 0.16;
     const act: Record<string, () => void> = {
-      ArrowLeft: () => this.rotateBy(-r, 0), ArrowRight: () => this.rotateBy(r, 0),
-      ArrowUp: () => this.rotateBy(0, -r), ArrowDown: () => this.rotateBy(0, r),
-      '+': () => this.zoomBy(0.86), '=': () => this.zoomBy(0.86), '-': () => this.zoomBy(1.16),
-      '0': () => this.resetView(), Home: () => this.resetView(), Escape: () => this.pick(null),
+      ArrowLeft: () => this.rotateBy(-r, 0),
+      ArrowRight: () => this.rotateBy(r, 0),
+      ArrowUp: () => this.rotateBy(0, -r),
+      ArrowDown: () => this.rotateBy(0, r),
+      '+': () => this.zoomBy(0.86),
+      '=': () => this.zoomBy(0.86),
+      '-': () => this.zoomBy(1.16),
+      '0': () => this.resetView(),
+      Home: () => this.resetView(),
+      Escape: () => this.pick(null),
     };
     const fn = act[e.key];
     if (!fn) return;
@@ -739,7 +877,8 @@ export class AnatomyEngine {
 
   /** Where a part's label anchor, or a spot in the place, is on screen; used by automated tests to touch the real thing. */
   screenPoint(id: string): { x: number; y: number } | null {
-    const part = this.parts.get(id), v = part ? new THREE.Vector3(...part.spec.anchors[0]!).applyQuaternion(this.body.quaternion) : this.stage?.spot(id);
+    const part = this.parts.get(id),
+      v = part ? new THREE.Vector3(...part.spec.anchors[0]!).applyQuaternion(this.body.quaternion) : this.stage?.spot(id);
     if (!v) return null;
     const r = this.o.canvas.getBoundingClientRect();
     v.project(this.camera);
@@ -757,7 +896,15 @@ export class AnatomyEngine {
 
   stats(): EngineStats {
     const i = this.renderer.info;
-    return { tier: this.o.tier, triangles: this.triangles + (this.stage?.triangles() ?? 0), calls: i.render.calls, geometries: i.memory.geometries, textures: i.memory.textures, fps: Math.round(this.fps), pixelRatio: this.pixelRatio };
+    return {
+      tier: this.o.tier,
+      triangles: this.triangles + (this.stage?.triangles() ?? 0),
+      calls: i.render.calls,
+      geometries: i.memory.geometries,
+      textures: i.memory.textures,
+      fps: Math.round(this.fps),
+      pixelRatio: this.pixelRatio,
+    };
   }
 
   dispose() {
