@@ -234,9 +234,9 @@
    "segments": [
     {
      "id": "wg-signs-1",
-     "text": "মন খারাপ সবারই হয়, কয়েক দিনে হালকাও হয়।",
+     "text": "মন খারাপ সবারই হয়। অনেক সময় কয়েক দিন বা সপ্তাহে হালকা হয়।",
      "start": 0,
-     "end": 4.9,
+     "end": 6.6,
      "evidence": [
       "nhs-low-mood"
      ],
@@ -245,8 +245,8 @@
     {
      "id": "wg-signs-2",
      "text": "প্রায় রোজ, দুই সপ্তাহ বা তার বেশি হলে ডাক্তার দেখান।",
-     "start": 4.9,
-     "end": 10.8,
+     "start": 6.6,
+     "end": 12.5,
      "evidence": [
       "nhs-low-mood",
       "who-depression"
@@ -259,8 +259,8 @@
     {
      "id": "wg-signs-3",
      "text": "কাজ, পড়া, ঘর, সম্পর্ক আটকে গেলেও।",
-     "start": 10.8,
-     "end": 15,
+     "start": 12.5,
+     "end": 16.7,
      "evidence": [
       "nimh-children",
       "who-depression"
@@ -278,8 +278,8 @@
     {
      "id": "wg-signs-4",
      "text": "লজ্জা নেই। জ্বর হলে যেমন যাই, তেমনই।",
-     "start": 15,
-     "end": 19.4,
+     "start": 16.7,
+     "end": 21.1,
      "evidence": [],
      "cue": {
       "view": "near"
@@ -342,7 +342,7 @@
      }
     ]
    },
-   "duration": 19.4
+   "duration": 21.1
   },
   {
    "id": "wg-body",
@@ -1502,10 +1502,11 @@
   {
    "term": "হঠাৎ বিভ্রান্তি",
    "en": "Sudden confusion",
-   "meaning": "কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে।",
+   "meaning": "কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।",
    "evidence": [
     "nhs-confusion",
-    "nhs-wales-confusion"
+    "nhs-wales-confusion",
+    "healthdirect-delirium"
    ]
   }
  ],
@@ -1581,5 +1582,5 @@
    "note": "প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 215.8
+ "duration": 217.5
 }

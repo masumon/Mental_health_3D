@@ -69,7 +69,7 @@ export default {
         { text: 'কয়টা বাজে, দেখেছিস? স্কুলে যাবি না?', ev: [], ...ma },
         { text: 'সব সময় শুধু বকো! আমাকে একা থাকতে দাও!', ev: [], ...child, cue: { view: 'face', ease: 3, stage: { stretch: 0.9 } } },
         { text: 'রাগটা উঠল ঢেউয়ের মতো। কথাটা বেরিয়ে গেল তার আগেই।', ev: sourcesOf('anger-rises'), cue: moment('anger-rises', teen) },
-        { text: 'থামতে সাহায্য করে কপালের পেছনের এই অংশ। এটা তৈরি হয় সবার শেষে।', ev: ['nimh-teen-brain', ...sourcesOf('second-look')], cue: moment('second-look', teen) },
+        { text: 'থামতে সাহায্য করে কপালের পেছনের এই অংশ। এটা তৈরি হয় শেষের দিকে।', ev: ['nimh-teen-brain', ...sourcesOf('second-look')], cue: moment('second-look', teen) },
         { text: 'তাই এই বয়সে একটু সময় লাগে। এক মিনিট, একটা লম্বা শ্বাস।', ev: ['nimh-teen-brain', ...sourcesOf('slow-breath')], cue: moment('slow-breath', teen) },
         { text: 'তুমি খারাপ হয়ে যাওনি। ভেতরের ব্রেকটা এখনো তৈরি হচ্ছে।', ev: ['nimh-teen-brain'], cue: leave('glass', { stretch: 0.6, poses: { hero: 'stand', by: 'stand' } }, { ...teen, ease: 6 }) },
       ],
@@ -134,7 +134,7 @@ export default {
       id: 'kb-steps', title: 'নিজের যত্ন', beat: 'steps', lens: 'outside', setting: 'any',
       state: start('bichana', 'wide', { ...talk, stretch: 0.45, poses: { hero: 'sit', near: 'toRight' } }, { physiology: calm }),
       segments: [
-        { text: 'এই বয়সে রোজ আট থেকে দশ ঘণ্টা ঘুম লাগে।', ev: ['cdc-sleep'] },
+        { text: 'তেরো থেকে আঠারো বছরে রোজ আট থেকে দশ ঘণ্টা ঘুম লাগে।', ev: ['cdc-sleep'] },
         { text: 'মাসিকের কদিন আগে মন খারাপ বা রাগ হয়? দুই মাস তারিখ লিখে দেখো।', ev: ['nhs-pms', 'nhsinform-pms', 'nhs-pmdd'], cue: { view: 'diary', ease: 5, stage: { glow: ['diary'] } } },
         { text: 'মাসিক শুরু হলে অনেকের মন আবার হালকা হয়।', ev: ['nhsinform-pms'], cue: { view: 'things', ease: 6, stage: { glow: [] } } },
       ],
@@ -186,7 +186,7 @@ export default {
     { term: 'মাসিকের আগের মন খারাপ', en: 'Premenstrual syndrome', meaning: 'মাসিকের আগে মেজাজ, ঘুম বা শরীরে বদল, যা মাসিক শুরু হলে সাধারণত কমে। খুব বেশি কষ্ট হলে ডাক্তার দেখানো দরকার।', evidence: ['nhs-pms', 'nhsinform-pms', 'nhs-pmdd'] },
   ],
   checks: [
-    { id: 'q1', question: 'এই বয়সে রাগের মাথায় কথা আগে বেরিয়ে যায় কেন?', options: ['ছেলেমেয়েরা বেয়াদব বলে', 'থামতে সাহায্য করা অংশটা এখনো তৈরি হচ্ছে বলে', 'মাথায় সমস্যা আছে বলে'], answer: 1, explain: 'কপালের পেছনের অংশ তৈরি হয় সবার শেষে। এক মিনিট থামলে সে একটু সময় পায়।', scene: 'kb-brain', evidence: ['nimh-teen-brain'] },
+    { id: 'q1', question: 'এই বয়সে রাগের মাথায় কথা আগে বেরিয়ে যায় কেন?', options: ['ছেলেমেয়েরা বেয়াদব বলে', 'থামতে সাহায্য করা অংশটা এখনো তৈরি হচ্ছে বলে', 'মাথায় সমস্যা আছে বলে'], answer: 1, explain: 'কপালের পেছনের অংশ তৈরি হয় শেষের দিকে। তাই একটু থেমে নেওয়া ভালো।', scene: 'kb-brain', evidence: ['nimh-teen-brain'] },
     { id: 'q2', question: 'বাসে কেউ খারাপ কথা বললে দোষ কার?', options: ['যে বাসে উঠেছে, তার', 'যে বলেছে, তার', 'পোশাকের'], answer: 1, explain: 'দোষ যে করে, তার। সরে বসা, কাউকে ডাকা আর পরে বিশ্বাসের একজনকে বলা, এগুলো সাহায্য করে।', scene: 'kb-road', evidence: ['stopbullying-kids'] },
   ],
   summary: [

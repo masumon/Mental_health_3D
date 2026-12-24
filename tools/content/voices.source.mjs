@@ -99,7 +99,7 @@ export default {
         options: [
           { text: 'যা নেই, তার উত্তর দেয়', cue: { view: 'ear', stage: { glow: ['whisper'], poses: { hero: 'listen' } } }, reply: 'দেরি নয়। শান্তভাবে, সঙ্গে নিয়ে ডাক্তারের কাছে যান।', evidence: ['nhs-psychosis'] },
           { text: 'সবাই ক্ষতি করবে ভাবে', cue: { view: 'eyes', stage: { stretch: 1 } }, reply: 'এমন বিশ্বাস কিছুতেই না নড়লে ডাক্তার দেখান। তর্ক করে লাভ হয় না।', evidence: ['nhs-psychosis', 'mhfa-psychosis'] },
-          { text: 'কথা এলোমেলো', cue: { view: 'face', stage: { mood: 0.3 } }, reply: 'কথা হঠাৎ জড়িয়ে গেলে, মুখ বেঁকে গেলে বা জ্বর থাকলে এখনই হাসপাতাল।', evidence: ['nhs-stroke', 'nhs-wales-confusion'] },
+          { text: 'কথা এলোমেলো', cue: { view: 'face', stage: { mood: 0.3 } }, reply: 'কথা হঠাৎ এলোমেলো হলে বা জড়িয়ে গেলে, মুখ বেঁকে গেলে বা জ্বর থাকলে এখনই হাসপাতাল।', evidence: ['nhs-stroke', 'nhs-wales-confusion'] },
           { text: 'ঘুম নেই, ঘর ছাড়ে না', cue: { view: 'hero', stage: { poses: { hero: 'tired' } } }, reply: 'শুধু এটুকুতে কিছু ধরা যায় না। তবে নতুন বদল হলে ডাক্তারকে বলুন।', evidence: ['nimh-psychosis'] },
         ],
       },

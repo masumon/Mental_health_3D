@@ -324,7 +324,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "prefrontal",
@@ -426,7 +429,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -526,7 +532,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "prefrontal",
@@ -631,7 +640,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -873,7 +885,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "heart-atria"
@@ -975,7 +990,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -1517,7 +1535,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [
        "striatum",
@@ -1618,7 +1639,10 @@
        "nerve-pockets": "hidden",
        "nerve-messengers": "hidden",
        "nerve-doors": "hidden",
-       "nerve-next": "hidden"
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
       },
       "highlight": [],
       "labels": [],
@@ -2053,12 +2077,13 @@
     },
     {
      "id": "th-medicine-6",
-     "text": "শুরুর পরে মরে যাওয়ার ভাবনা এলে সেদিনই ডাক্তারকে বলুন। একা থাকবেন না।",
+     "text": "শুরুর পরে মরে যাওয়ার ভাবনা এলে তখনই ডাক্তারকে বলুন। একা থাকবেন না। বিপদ মনে হলে ৯৯৯।",
      "start": 27.8,
-     "end": 35.2,
+     "end": 36.6,
      "evidence": [
       "rcpsych-antidepressants",
-      "nhs-suicidal-thoughts"
+      "nhs-suicidal-thoughts",
+      "bd-999"
      ],
      "cue": {
       "view": "talk",
@@ -2067,7 +2092,7 @@
      "audio": null
     }
    ],
-   "duration": 35.2
+   "duration": 36.6
   },
   {
    "id": "th-never",
@@ -2630,5 +2655,5 @@
    "note": "ছবি পালিশ: ভাবনা বদলানো, ভয়ের ধাপ আর ছোট কাজ মানুষে ও শরীরের ভেতরে দেখা যায়। একটা লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 234
+ "duration": 235.4
 }

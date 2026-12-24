@@ -157,7 +157,7 @@ export default {
         { text: 'নারীর বয়স ৩৫ পেরোলে, বা আগে থেকে সমস্যা জানা থাকলে আরও আগে।', ev: ['nhs-infertility'], cue: { view: 'pair' } },
         { text: 'পরীক্ষা দুজনেরই। একজনের রক্ত, আরেকজনের বীর্য পরীক্ষা দিয়ে শুরু হতে পারে।', ev: ['nhs-infertility-tests'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কখনো কারণ খুঁজে পাওয়া যায় না। চিকিৎসাও সব সময় সফল হয় না।', ev: ['nhs-infertility'], ...doctor, cue: { view: 'talk' } },
-        { text: 'গর্ভের সন্তান হারানোর পর বেশি রক্ত, তীব্র ব্যথা বা জ্বর হলে এখনই হাসপাতাল। দরকারে ৯৯৯।', ev: ['hse-miscarriage', 'govscot-miscarriage', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
+        { text: 'গর্ভের সন্তান হারানোর পর বেশি রক্ত, তীব্র ব্যথা, জ্বর বা দুর্গন্ধ স্রাব হলে এখনই হাসপাতাল। দরকারে ৯৯৯।', ev: ['hse-miscarriage', 'govscot-miscarriage', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
         { text: 'মন দুই সপ্তাহের বেশি ভার থাকলে মনের ডাক্তারও। কাউন্সেলিং কারও কারও কাজে লেগেছে।', ev: ['nhs-grief', 'hexi-counselling'], cue: { view: 'pair', stage: { glow: [], poses: { near: 'offerRight', hero: 'toLeft' } } } },
         { id: 'ch-help-6b', text: 'মন ভার চেপে রাখলে দুজনের সম্পর্কেও টান পড়তে পারে।', ev: ['who-depression'], cue: { view: 'face', stage: { poses: { hero: 'absent' } } } },
         { text: 'কোথায় যাবেন বুঝতে না পারলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'], cue: { view: 'door' } },

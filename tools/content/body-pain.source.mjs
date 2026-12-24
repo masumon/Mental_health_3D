@@ -134,7 +134,7 @@ export default {
         options: [
           { text: 'কিছু হয় নাই তোমার, বাদ দাও।', fits: false, cue: { view: 'face', stage: { ...two, poses: { hero: 'blank', near: 'shrug' } } }, reply: 'এতে মনে হয়, কেউ বিশ্বাস করছে না। কষ্টটা একা হয়ে যায়।', evidence: ['nhs-mus', 'lowe-2024'] },
           { text: 'কষ্টটা সত্যি। চলো, একজন ডাক্তারকেই সবটা বলি।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বিশ্বাসও হলো, পথও হলো। এক জায়গায় সব জানা থাকলে কিছু বাদ পড়ে কম।', evidence: ['lowe-2024', 'nhs-mus'] },
-          { text: 'চলো, আরেকটা নতুন ডাক্তার আর নতুন টেস্ট।', fits: false, cue: { view: 'file', stage: { ...two, glow: ['file'], poses: { hero: 'count', near: 'toRight' } } }, reply: 'দরকার ছাড়া পরীক্ষা চিন্তা কমায় না, কখনো বাড়ায়। কোনটা দরকার, এক ডাক্তারই বলুন।', evidence: ['rcpsych-mus'] },
+          { text: 'চলো, আরেকটা নতুন ডাক্তার আর নতুন টেস্ট।', fits: false, cue: { view: 'file', stage: { ...two, glow: ['file'], poses: { hero: 'count', near: 'toRight' } } }, reply: 'দরকার ছাড়া পরীক্ষায় চিন্তা প্রায়ই কমে না, কখনো বাড়ে। কোনটা দরকার, ডাক্তারকে জিজ্ঞেস করুন।', evidence: ['rcpsych-mus'] },
           { text: 'ভয় লাগছে বুঝি? একটু হাঁটি চলো, শুনতে শুনতে।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'রোগের উত্তর নয়, ভয়টার পাশে থাকা। বারবার আশ্বাসের স্বস্তি বেশিক্ষণ টেকে না।', evidence: ['nhs-health-anxiety', 'cntw-health-anxiety'] },
         ],
       },

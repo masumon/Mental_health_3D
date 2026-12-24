@@ -139,7 +139,7 @@ export default {
         { text: 'কোন আশ্রয়কেন্দ্রে যাব, গরু কোথায় থাকবে, আজই ঠিক।', ev: ['unb-cyclone-2021'], cue: { view: 'shelter', stage: { glow: ['shelter'] } } },
         { text: 'বাকি দিন রোজকার কাজ, খাওয়া, ঘুম। সারাক্ষণ খবর নয়।', ev: ['who-ptsd', 'cdc-coping'], cue: { view: 'three', stage: { glow: ['packed'], poses: { hero: 'call', near: 'toRight', by: 'stand' } } } },
         { text: 'কথা বললে মন হালকা হয়। একা লাগলে পাশের বাড়ি যান।', ev: ['cdc-coping', 'who-emergencies'], cue: { view: 'yard' } },
-        { text: 'ঘুমের ওষুধ বা নেশা দিয়ে ভয় চাপা দেবেন না।', ev: ['cdc-coping', 'nhs-diazepam'], cue: { view: 'pair' } },
+        { text: 'নিজে নিজে ঘুমের ওষুধ বা নেশা নয়। ডাক্তারের দেওয়া ওষুধ হঠাৎ বন্ধও নয়।', ev: ['cdc-coping', 'nhs-diazepam'], cue: { view: 'pair' } },
       ],
     },
     {
@@ -172,7 +172,7 @@ export default {
     { term: 'অ্যাড্রিনালিন', en: 'Adrenaline', meaning: 'কিডনির ওপরের গ্রন্থি থেকে আসা হরমোন। বিপদে হৃৎপিণ্ড দ্রুত করে, শ্বাসনালি খুলে দেয়।', evidence: ['openstax-adrenal'] },
   ],
   checks: [
-    { id: 'q1', question: 'মেঘ দেখে মা ভয় পেলে ছেলে কী করবে?', options: ['বলবে, ভুলে যাও', 'পাশে বসে আবহাওয়ার খবর শুনবে', 'সেদিনের সব কথা বলাবে'], answer: 1, explain: 'পাশে থাকা আর ঠিক খবর জানা ভয়কে একটু ছোট করে। জোর করে বলানো নয়।', scene: 'af-son', evidence: ['mind-ptsd-friends', 'unb-cyclone-2021'] },
+    { id: 'q1', question: 'মেঘ দেখে মা ভয় পেলে ছেলে কী করবে?', options: ['বলবে, ভুলে যাও', 'পাশে বসে আবহাওয়ার খবর শুনবে', 'সেদিনের সব কথা বলাবে'], answer: 1, explain: 'পাশে থাকা আর শান্ত হয়ে ঠিক খবর শোনা কাজে লাগে। জোর করে বলানো নয়।', scene: 'af-son', evidence: ['mind-ptsd-friends', 'unb-cyclone-2021'] },
     { id: 'q2', question: 'কখন ডাক্তার দেখানো দরকার?', options: ['এক মাস পরও ভয়, দুঃস্বপ্ন বা কাজে বাধা থাকলে', 'কখনোই না, এটা ভাগ্য', 'শুধু পরের ঝড়ের আগে'], answer: 0, explain: 'অনেকে বহু বছর একা কষ্ট করেন। দেরি হয়ে গেলেও চিকিৎসায় উপকার হতে পারে।', scene: 'af-help', evidence: ['nhs111w-ptsd', 'koyra-2020'] },
   ],
   summary: [

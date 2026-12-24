@@ -127,7 +127,7 @@ export default {
         { text: 'মন খারাপের ওষুধ আজ খেলে কাল কাজ করে না। কয়েক সপ্তাহ লাগে।', ev: ['rcpsych-antidepressants'], cue: { view: 'talk' } },
         { text: 'শুরুতে কিছু অসুবিধা হতে পারে। অনেক সময় কমে আসে।', ev: ['rcpsych-antidepressants'], cue: { view: 'pair' } },
         { text: 'অন্য কী ওষুধ খান, গর্ভে সন্তান আছে কি না, ডাক্তারকে বলুন।', ev: ['hpra-medicines', 'mind-before-medicine'], cue: { view: 'doctor' } },
-        { text: 'শুরুর পরে মরে যাওয়ার ভাবনা এলে সেদিনই ডাক্তারকে বলুন। একা থাকবেন না।', ev: ['rcpsych-antidepressants', 'nhs-suicidal-thoughts'], cue: { view: 'talk', overlay: 'alone' } },
+        { text: 'শুরুর পরে মরে যাওয়ার ভাবনা এলে তখনই ডাক্তারকে বলুন। একা থাকবেন না। বিপদ মনে হলে ৯৯৯।', ev: ['rcpsych-antidepressants', 'nhs-suicidal-thoughts', 'bd-999'], cue: { view: 'talk', overlay: 'alone' } },
       ],
     },
     {

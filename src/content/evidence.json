@@ -3065,7 +3065,7 @@
    "year": "",
    "kind": "public health guidance",
    "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
-   "supports": "মস্তিষ্কের সামনের অংশ সবার শেষে পরিণত হয়; কৈশোরে চাপের সাড়া বড়দের থেকে আলাদা হতে পারে; ঘুম কম হলে মন দেওয়া ও নিজেকে থামানো কঠিন; বেশির ভাগই সুস্থ বড় মানুষ হয়",
+   "supports": "মস্তিষ্কের সামনের অংশ শেষের দিকে পরিণত হয়; কৈশোরে চাপের সাড়া বড়দের থেকে আলাদা হতে পারে; ঘুম কম হলে মন দেওয়া ও নিজেকে থামানো কঠিন; বেশির ভাগই সুস্থ বড় মানুষ হয়",
    "limits": "দলের কথা; একজন কিশোরের দোষ বা ক্ষমতা মাপে না"
   },
   {
@@ -7920,6 +7920,68 @@
    "reviewed": "2026-12-24",
    "supports": "লোকের সামনে মুখ লাল, ঘাম, কাঁপুনি, শক্ত ভঙ্গি, খুব আস্তে কথা, চোখে চোখ রাখতে কষ্ট, মাথা ফাঁকা হয়ে যাওয়া",
    "limits": "যুক্তরাষ্ট্রের সাধারণ মানুষের জন্য লেখা"
+  },
+  {
+   "id": "nhs-depression-causes",
+   "org": "NHS",
+   "title": "Causes: Depression in adults",
+   "year": "2023",
+   "kind": "guideline",
+   "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/causes/",
+   "reviewed": "2023-07-05",
+   "supports": "কষ্টের ঘটনা, একাকিত্ব আর একা সামলানোর চেষ্টায় বিষণ্নতার ঝুঁকি বাড়ে",
+   "limits": "যুক্তরাজ্যের তথ্যপাতা; কারণ সবার এক নয়"
+  },
+  {
+   "id": "healthdirect-delirium",
+   "org": "healthdirect Australia",
+   "title": "Delirium: symptoms, diagnosis and treatment",
+   "year": "2024",
+   "kind": "guideline",
+   "url": "https://www.healthdirect.gov.au/conditions/brain-diseases/delirium",
+   "supports": "কয়েক ঘণ্টা বা দিনে হঠাৎ শুরু; জরুরি অবস্থা",
+   "limits": "অস্ট্রেলিয়ার তথ্যপাতা"
+  },
+  {
+   "id": "alzsoc-gp-check",
+   "org": "Alzheimer's Society",
+   "title": "Dementia assessment with your GP",
+   "year": "তারিখ টোকা হয়নি",
+   "kind": "guideline",
+   "url": "https://www.alzheimers.org.uk/about-dementia/symptoms-and-diagnosis/dementia-diagnosis/how-to-get-dementia-diagnosis/dementia-assessment-with-gp",
+   "supports": "ভুলে যাওয়ার কারণ খুঁজতে রক্ত পরীক্ষা, কান ও চোখ দেখা",
+   "limits": "দাতব্য সংস্থার লেখা; যুক্তরাজ্যের"
+  },
+  {
+   "id": "bd-children-act-2013",
+   "org": "বাংলাদেশ সরকার",
+   "title": "শিশু আইন, ২০১৩",
+   "year": "2013",
+   "kind": "law",
+   "url": "https://bdlaws.minlaw.gov.bd/act-1119/act-chapter-print-1768.html",
+   "supports": "ধারা ৪: ১৮ বছর পর্যন্ত সবাই শিশু",
+   "limits": "আইনের লেখা; আইনজীবীর দেখা দরকার"
+  },
+  {
+   "id": "rcn-nightmares",
+   "org": "Raising Children Network",
+   "title": "Nightmares in children: how to handle them",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://raisingchildren.net.au/pre-teens/healthy-lifestyle/sleep/nightmares",
+   "reviewed": "2026-04-22",
+   "supports": "বারবার আসা স্বপ্ন বদলে ভাবা, দিনের বেলা মনে মনে চর্চা",
+   "limits": "শিশুদের নিয়ে লেখা; অস্ট্রেলিয়ার"
+  },
+  {
+   "id": "rbft-grounding",
+   "org": "Royal Berkshire NHS Foundation Trust",
+   "title": "Grounding techniques to help with anxiety",
+   "year": "2026",
+   "kind": "guideline",
+   "url": "https://www.royalberkshire.nhs.uk/media/0ptda3ym/grounding-techniques-to-help-with-anxiety_apr26.pdf",
+   "supports": "পা দিয়ে মাটিতে চাপ দিয়ে মাটিটা টের পাওয়া",
+   "limits": "হাসপাতালের পাতা; নিজে করার কৌশল"
   }
  ]
 }

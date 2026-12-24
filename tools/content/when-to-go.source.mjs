@@ -32,7 +32,7 @@ export default {
       id: 'wg-signs', title: 'প্রথম দরজা: ডাক্তার', beat: 'body', lens: 'inside', setting: 'rural',
       state: start('uthan', 'face', { mood: 0.2, away: ['by'], poses: { hero: 'press', near: 'toRight' } }, { physiology: low }),
       segments: [
-        { text: 'মন খারাপ সবারই হয়, কয়েক দিনে হালকাও হয়।', ev: ['nhs-low-mood'] },
+        { text: 'মন খারাপ সবারই হয়। অনেক সময় কয়েক দিন বা সপ্তাহে হালকা হয়।', ev: ['nhs-low-mood'] },
         { text: 'প্রায় রোজ, দুই সপ্তাহ বা তার বেশি হলে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'who-depression'], cue: { view: 'pair' } },
         { text: 'কাজ, পড়া, ঘর, সম্পর্ক আটকে গেলেও।', ev: ['nimh-children', 'who-depression'], cue: { view: 'stove', stage: { poses: { hero: 'stir' } } } },
         { text: 'লজ্জা নেই। জ্বর হলে যেমন যাই, তেমনই।', ev: [], ...near, cue: { view: 'near' } },
@@ -136,7 +136,7 @@ export default {
   casting: { uthan: { near: 'jamila' }, chamber: { hero: 'rahima', near: 'jamila' }, aal: { hero: 'rahima', near: 'jamila' } },
   keyTerms: [
     { term: 'প্রসবের পরের সাইকোসিস', en: 'Postpartum psychosis', meaning: 'সন্তান হওয়ার পর হঠাৎ শুরু হওয়া গুরুতর অসুখ। একই দিনে হাসপাতাল।', evidence: ['nhs-postpartum-psychosis'] },
-    { term: 'হঠাৎ বিভ্রান্তি', en: 'Sudden confusion', meaning: 'কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে।', evidence: ['nhs-confusion', 'nhs-wales-confusion'] },
+    { term: 'হঠাৎ বিভ্রান্তি', en: 'Sudden confusion', meaning: 'কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।', evidence: ['nhs-confusion', 'nhs-wales-confusion', 'healthdirect-delirium'] },
   ],
   checks: [
     { id: 'q1', question: 'নতুন মা হঠাৎ এলোমেলো, ঘুমান না। কী করবেন?', options: ['এক সপ্তাহ দেখব', 'আজই হাসপাতাল', 'একা বিশ্রামে রাখব'], answer: 1, explain: 'এই অসুখ দ্রুত বাড়ে, আর চিকিৎসা আছে।', scene: 'wg-mother', evidence: ['nhs-postpartum-psychosis'] },

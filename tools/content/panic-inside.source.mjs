@@ -156,7 +156,7 @@ export default {
         { id: 'in-help-4c', text: 'চিকিৎসার লক্ষ্য দুটো। অ্যাটাক কমানো, আর কষ্টটা হালকা করা।', ev: ['nhs-wales-panic'], cue: { view: 'talk' } },
         { id: 'in-help-4b', text: 'ঘুমের ওষুধ নিজে নিজে শুরু করবেন না। রোজ খেলে হঠাৎ বন্ধও করবেন না।', ev: ['who-anxiety', 'nhs-diazepam'], cue: { view: 'doctor' } },
         { text: 'বারবার হলে, বা ভয়ে চলাফেরা কমে গেলে দেরি করবেন না। মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী দেখান।', ev: ['nhs-wales-panic', 'nhs-panic-disorder'], cue: { view: 'face', stage: { poses: { hero: 'toLeft' } } } },
-        { text: 'আর বুকে চাপ, নতুন শ্বাসকষ্ট বা জ্ঞান হারালে আগে হাসপাতাল।', ev: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
+        { text: 'আর বুকে চাপ, নতুন শ্বাসকষ্ট বা জ্ঞান হারালে এখনই ৯৯৯।', ev: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'], cue: { view: 'door', overlay: 'emergency', stage: { glow: ['door'] } } },
       ],
     },
     {
