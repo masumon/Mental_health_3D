@@ -88,7 +88,7 @@ export default {
       state: at('radio', { ...alone, stretch: 0.35, poses: { hero: 'listen' } }, { physiology: calm }),
       segments: [
         { text: 'শরীরে রোগ না পাওয়া গেলে? উঠানের রেডিওটা দেখুন।', ev: [] },
-        { text: 'ভেতরের তার সব ঠিক। শুধু আওয়াজের চাবিটা ওপরে আটকে গেছে।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { view: 'radio', ease: 6, physiology: sore, stage: { stretch: 1 } } },
+        { text: 'পরীক্ষায় বড় কিছু মেলেনি। আওয়াজের চাবিটা যেন ওপরে আটকে গেছে।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { view: 'radio', ease: 6, physiology: sore, stage: { stretch: 1 } } },
         { text: 'পেট, বুক, পেশি সারাক্ষণ মস্তিষ্কে খবর পাঠায়।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { ...into('person', gut, { ...alone }), paths: ['body-to-brain'], highlight: ['stomach'], ease: 4 } },
         { text: 'মস্তিষ্ক সেই খবর নিজের আন্দাজের সঙ্গে মেলায়।', ev: ['lowe-2024', 'khalsa-2018'], cue: { ...into('brain', { ...through }, { ...alone }), paths: [], highlight: ['insula'], labels: ['insula'] } },
         { text: 'চাপ, ভয়, কম ঘুমে আওয়াজ বাড়ে। ছোট খবরও তখন চিৎকার লাগে।', ev: ['rcpsych-mus', 'lowe-2024'], cue: { ...into('person', gut, { ...alone }), highlight: ['stomach'], labels: [], paths: ['body-to-brain', 'sympathetic'], physiology: rising } },
@@ -134,7 +134,7 @@ export default {
           { text: 'কিছু হয় নাই তোমার, বাদ দাও।', fits: false, cue: { view: 'face', stage: { ...two, poses: { hero: 'blank', near: 'shrug' } } }, reply: 'এতে মনে হয়, কেউ বিশ্বাস করছে না। কষ্টটা একা হয়ে যায়।', evidence: ['nhs-mus', 'lowe-2024'] },
           { text: 'কষ্টটা সত্যি। চলো, একজন ডাক্তারকেই সবটা বলি।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'offerRight' } } }, reply: 'বিশ্বাসও হলো, পথও হলো। এক জায়গায় সব জানা থাকলে কিছু বাদ পড়ে কম।', evidence: ['lowe-2024', 'nhs-mus'] },
           { text: 'চলো, আরেকটা নতুন ডাক্তার আর নতুন টেস্ট।', fits: false, cue: { view: 'file', stage: { ...two, glow: ['file'], poses: { hero: 'count', near: 'toRight' } } }, reply: 'দরকার ছাড়া পরীক্ষা চিন্তা কমায় না, কখনো বাড়ায়। কোনটা দরকার, এক ডাক্তারই বলুন।', evidence: ['rcpsych-mus'] },
-          { text: 'ভয় লাগছে বুঝি? একটু হাঁটি চলো, শুনতে শুনতে।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'রোগের উত্তর নয়, ভয়টার পাশে থাকা। বারবার আশ্বাসের চেয়ে এটা টেকে বেশি।', evidence: ['nhs-health-anxiety', 'cntw-health-anxiety'] },
+          { text: 'ভয় লাগছে বুঝি? একটু হাঁটি চলো, শুনতে শুনতে।', fits: true, cue: { view: 'pair', stage: { ...two, stretch: 0.6, poses: { hero: 'toLeft', near: 'toRight' } } }, reply: 'রোগের উত্তর নয়, ভয়টার পাশে থাকা। বারবার আশ্বাসের স্বস্তি বেশিক্ষণ টেকে না।', evidence: ['nhs-health-anxiety', 'cntw-health-anxiety'] },
         ],
       },
     },

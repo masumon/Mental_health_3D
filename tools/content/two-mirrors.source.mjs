@@ -117,7 +117,7 @@ export default {
         { text: 'আমারও এমন হয়েছিল। জিজ্ঞেস করো, লজ্জা নেই।', ev: [], ...ma, cue: { view: 'ma', ease: 5, stage: { stretch: 0.25 } } },
         { text: 'মাসিক শরীরের স্বাভাবিক কাজ। এতে লজ্জার কিছু নেই।', ev: ['unicef-bd-periods-2022'], cue: { view: 'pair', ease: 5, physiology: calm } },
         { text: 'নামাজ-রোজার নিয়ম যার যার ধর্মে আছে। তাতে মেয়েটা ছোট হয় না।', ev: [], cue: { view: 'glass', ease: 6 } },
-        { text: 'বাসের কথাটাও সে বলল। ভালো করেছিস, দোষ তোর নয়।', ev: ['stopbullying-kids'], ...ma, cue: { view: 'pair', ease: 5, stage: { stretch: 0.12 } } },
+        { text: 'বাসের কথাটাও সে বলল। ভালো করেছিস, দোষ তোর নয়।', ev: ['stopbullying-kids', 'childline-bullying-about'], ...ma, cue: { view: 'pair', ease: 5, stage: { stretch: 0.12 } } },
         { text: 'আমার গলাও ভেঙেছিল, রাজু। আয়, তুইও বস।', ev: [], ...father, cue: { view: 'all', ease: 6, stage: { away: [], stretch: 0.06, poses: { hero: 'toRight', near: 'sit', by: 'stand', baba: 'stand' } } } },
       ],
       interaction: {
@@ -161,7 +161,7 @@ export default {
         { text: 'প্রায় কিছুই খাচ্ছ না, বা মন খারাপ দুই সপ্তাহের বেশি? দেরি না করে বলো।', ev: ['nhs-eating', 'nhs-low-mood', 'nhs-child-depression'], cue: { view: 'face' } },
         { id: 'kb-help-3b', text: 'এ বয়সের মনের কষ্ট ফেলে রাখলে বড় হয়েও তার ছাপ থাকতে পারে।', ev: ['who-adolescent-2025'], cue: { view: 'pair' } },
         { text: 'মনোবিজ্ঞানী, কাছের হাসপাতালের ডাক্তার বা কৈশোরবান্ধব কর্নার দিয়ে শুরু করা যায়।', ev: ['unicef-bd-afhs-2021', 'nhs-child-depression'], cue: { view: 'pair' } },
-        { text: 'কারও ছোঁয়া বা কথায় খারাপ লাগলে, সেটা তোমার দোষ নয়। বিশ্বাসের একজনকে বলো।', ev: ['bd-1098', 'stopbullying-kids'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'কারও ছোঁয়া বা কথায় খারাপ লাগলে, সেটা তোমার দোষ নয়। বিশ্বাসের একজনকে বলো।', ev: ['bd-1098', 'stopbullying-kids', 'childline-sexual-abuse'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'বিয়ের চাপ এলেও ফোন করা যায়। ১০৯৮, শিশুদের জন্য, দিনরাত, বিনা খরচে।', ev: ['bd-1098', 'bd-child-marriage-2017'], cue: { ease: 4 } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
         { text: 'এখনই বিপদ হলে পাশের মানুষকে ডাকো, আর ফোন করো ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { overlay: 'emergency' } },

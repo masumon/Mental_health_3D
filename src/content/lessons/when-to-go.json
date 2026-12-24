@@ -709,7 +709,8 @@
      "start": 21,
      "end": 25.8,
      "evidence": [
-      "app-pp-partners"
+      "app-pp-partners",
+      "gmmh-perinatal-emergency"
      ],
      "cue": {
       "view": "near",
@@ -1073,11 +1074,12 @@
     },
     {
      "id": "wg-now-5",
-     "text": "৯৯৯, দিনে রাতে, বিনা খরচে। গাড়ি আগে পেলে তাতেই যান।",
+     "text": "৯৯৯, দিনে রাতে, বিনা খরচে। গাড়ি আগে পেলে কাউকে সঙ্গে নিয়ে তাতেই যান। নিজে চালাবেন না।",
      "start": 18.8,
-     "end": 24.6,
+     "end": 27.8,
      "evidence": [
-      "bd-999"
+      "bd-999",
+      "nhs-heart-attack"
      ],
      "cue": {
       "view": "street",
@@ -1086,7 +1088,7 @@
      "audio": null
     }
    ],
-   "duration": 24.6
+   "duration": 27.8
   },
   {
    "id": "wg-life",
@@ -1579,5 +1581,5 @@
    "note": "প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 212.6
+ "duration": 215.8
 }

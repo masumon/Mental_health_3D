@@ -186,7 +186,7 @@ export default {
   ],
   casting: { chamber: { hero: 'khala', near: 'shiuli' } },
   keyTerms: [
-    { term: 'শোক', en: 'Grief', meaning: 'কাউকে বা কিছু হারানোর পর মন ও শরীরের সাড়া। দুঃখ, রাগ, অসাড় লাগা, হাসি, সবই এর মধ্যে পড়ে। এটা রোগ নয়।', evidence: ['nhs-grief'] },
+    { term: 'শোক', en: 'Grief', meaning: 'কাউকে বা কিছু হারানোর পর মন ও শরীরের সাড়া। দুঃখ, রাগ, অসাড় লাগা, ক্লান্তি, সবই এর মধ্যে পড়ে। এটা রোগ নয়।', evidence: ['nhs-grief'] },
     { term: 'দীর্ঘ শোক', en: 'Prolonged grief disorder', meaning: 'ছয় মাসের অনেক পরেও শোক প্রায় একই তীব্রতায় থাকা আর জীবন আটকে যাওয়া। তুলনায় কম মানুষের হয়, চিকিৎসা আছে।', evidence: ['eisma-2023', 'komischke-2024'] },
   ],
   checks: [

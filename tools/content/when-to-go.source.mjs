@@ -67,7 +67,7 @@ export default {
         { text: 'কেউ বলেন, আছর লেগেছে।', ev: ['who-simh-bd-2020'], cue: { view: 'by' } },
         { text: 'এটা একটা অসুখ। খুব দ্রুত বাড়ে।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'], cue: { view: 'pair' } },
         { text: 'আজই হাসপাতাল। মা নিজে না-ও বুঝতে পারেন।', ev: ['nhs-postpartum-psychosis'], cue: { view: 'three', overlay: 'emergency' } },
-        { text: 'মা আর বাচ্চার সঙ্গে একজন থাকুন, সারাক্ষণ।', ev: ['app-pp-partners'], cue: { view: 'near', stage: { stretch: 0, poses: { near: 'offerRight' } } } },
+        { text: 'মা আর বাচ্চার সঙ্গে একজন থাকুন, সারাক্ষণ।', ev: ['app-pp-partners', 'gmmh-perinatal-emergency'], cue: { view: 'near', stage: { stretch: 0, poses: { near: 'offerRight' } } } },
         { text: 'চিকিৎসায় বেশির ভাগ মা ভালো হয়ে ওঠেন।', ev: ['nhs-postpartum-psychosis'], cue: { view: 'lamp', physiology: calm, ease: 8 } },
       ],
       interaction: {
@@ -98,7 +98,7 @@ export default {
         { text: 'ডেকে জাগানো যায় না। শ্বাস ঠিক নেই।', ev: ['nhs-alcohol-poisoning', 'nhs-fainting'], cue: { view: 'pair' } },
         { text: 'খিঁচুনি পাঁচ মিনিটের বেশি, বা জীবনে প্রথমবার।', ev: ['nhs-seizure', 'cdc-seizure-aid'], cue: { view: 'clock' } },
         { text: 'হঠাৎ এলোমেলো, হঠাৎ অবশ, বুকে চাপ।', ev: ['nhs-confusion', 'nhs-stroke', 'nhs-heart-attack'], cue: { view: 'near' } },
-        { text: '৯৯৯, দিনে রাতে, বিনা খরচে। গাড়ি আগে পেলে তাতেই যান।', ev: ['bd-999'], cue: { view: 'street', overlay: 'emergency' } },
+        { text: '৯৯৯, দিনে রাতে, বিনা খরচে। গাড়ি আগে পেলে কাউকে সঙ্গে নিয়ে তাতেই যান। নিজে চালাবেন না।', ev: ['bd-999', 'nhs-heart-attack'], cue: { view: 'street', overlay: 'emergency' } },
       ],
     },
     {

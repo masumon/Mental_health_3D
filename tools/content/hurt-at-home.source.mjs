@@ -117,7 +117,7 @@ export default {
           { text: 'ফোন এলেই চমকে ওঠেন', cue: { view: 'face', stage: { poses: { hero: 'startle' } } }, reply: 'একা পেলে আস্তে বলুন, "বাসায় সব ঠিক আছে তো?" ফোনে লিখবেন না, অন্য কেউ পড়তে পারে।', evidence: ['govuk-abuse', 'nhs-abuse', 'who-lives-2014'] },
           { text: 'আড্ডায় আর আসেন না', cue: { view: 'pair', stage: { poses: { hero: 'absent' } } }, reply: 'দেমাগ ভাববেন না। আবার ডাকুন, একা দেখা করুন।', evidence: ['govuk-abuse', 'nhs-helping-others'] },
           { text: 'নিজের টাকাও হাতে নেই', cue: { view: 'face', stage: { poses: { hero: 'ground' } } }, reply: 'এটা ঠাট্টার কথা নয়। টাকা আটকে রাখাও নির্যাতন।', evidence: ['mayo-men-abuse', 'nhs-abuse'] },
-          { text: 'সবার সামনে ছোট করা হয়', cue: { view: 'trio', stage: { poses: { hero: 'tired' } } }, reply: 'হাসিতে যোগ দেবেন না। পরে একা বলুন, "ওটা ঠিক হয়নি।"', evidence: ['mayo-men-abuse', 'refuge-supporter'] },
+          { text: 'সবার সামনে ছোট করা হয়', cue: { view: 'trio', stage: { poses: { hero: 'tired' } } }, reply: 'এটা ঠাট্টা নয়, নির্যাতনের চিহ্ন হতে পারে। পরে একা পেলে বলুন, "আপনার দোষ নয়। আমি শুনছি।"', evidence: ['mayo-men-abuse', 'refuge-supporter'] },
         ],
       },
     },

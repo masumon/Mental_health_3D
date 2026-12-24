@@ -62,7 +62,7 @@ export default {
         { text: 'চোখ শুধু এদিক ওদিক। কে আসছে?', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'startle' }, thoughts: ['কে আসছে?'] } } },
         { text: 'শরীর ধরে নেয়, সামনে বিপদ। মেরুদণ্ড বেয়ে সংকেত নামে।', ev: ['openstax-ans'], cue: { ...into('person', { ...person, spine: 'solid' }), paths: ['sympathetic'], highlight: ['spine'], labels: ['spine'], physiology: high, ease: 5 } },
         { text: 'বুক ধড়ফড় করে। শ্বাস ছোট হয়। হাত ঘামে।', ev: ['openstax-ans'], cue: { ...into('torso', person), highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
-        { text: 'ঘুম কম হলে মস্তিষ্ক খারাপটাই আগে আঁচ করে।', ev: ['goldstein-2013'], cue: { ...into('network', brain), cut: 1, paths: ['threat-network'], highlight: ['amygdala', 'insula'], labels: ['amygdala'], ease: 5 } },
+        { text: 'ঘুম কম হলে মস্তিষ্কের ভয়ের জায়গা বেশি সাড়া দেয়।', ev: ['goldstein-2013', 'motomura-2013'], cue: { ...into('network', brain), cut: 1, paths: ['threat-network'], highlight: ['amygdala', 'insula'], labels: ['amygdala'], ease: 5 } },
         { text: 'টানা না ঘুমালে চেনা জায়গাও অচেনা লাগতে পারে।', ev: ['sleep-dissociation-2015'], cue: { ...back('sky', { poses: { hero: 'awake' } }), labels: [], physiology: rising } },
       ],
     },

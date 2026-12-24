@@ -33,15 +33,15 @@ Done 2026-12-24. Every one of the first 343 records of [`src/content/evidence.js
 
 ## To fix
 
-139 corrections, each a few words or a better source, wait in `tools/review/source-fixes.json`. **Whoever holds a file puts them in with one command:**
+139 corrections, each a few words or a better source, are listed in `tools/review/source-fixes.json`. Already in, 2026-12-24: `after-flood`, `body-pain`, `gambling`, `grief`, `hurt-at-home`, `online-threat`, `storm-inside`, `two-mirrors`, `voices`, `when-to-go`, `wife-left-home`, `practice.json`. **Whoever holds a file puts them in with one command:**
 
 ```sh
 node tools/review/source-fixes.mjs                 # what is still open
 node tools/review/source-fixes.mjs ocd grief       # these stories; also inside.json, anatomy.json, body-scenes.json, problems.mjs
-npm run content && npm run sheets && npm run register && node tools/content/problems.mjs
+npm run content && npm run specs && npm run sheets && npm run register && node tools/content/problems.mjs
 ```
 
-It changes words and source ids, never a cue, and is safe to run twice. A line reworded since is printed, not touched: correct it by hand from the table. The whole set was tried at once on a copy of `c0dac5f`: typecheck, 1094 tests and build green. When nothing is open, delete the script and its list.
+It changes words and source ids, never a cue, and is safe to run twice. A line reworded since is printed, not touched: correct it by hand from the table. The whole set was tried at once on a copy of `89ff853`: typecheck, 1097 tests and build green. When nothing is open, delete the script and its list.
 
 "+" is a source added; where no new wording is given the words stay.
 

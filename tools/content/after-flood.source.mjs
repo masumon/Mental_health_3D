@@ -58,7 +58,7 @@ export default {
         type: 'recognise', prompt: 'দুর্যোগের পর আপনার বা কারও কি এমন হয়?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
-          { text: 'মেঘ বা মাইকের শব্দে বুক কাঁপে', cue: { view: 'bell', stage: { ...old } }, reply: 'উপকূলের অনেকে এমন বলেছেন, বহু বছর পরেও। আপনি একা নন।', evidence: ['koyra-2020'] },
+          { text: 'মেঘ বা মাইকের শব্দে বুক কাঁপে', cue: { view: 'bell', stage: { ...old } }, reply: 'উপকূলের কেউ কেউ এমন বলেছেন, বহু বছর পরেও। আপনি একা নন।', evidence: ['koyra-2020'] },
           { text: 'রাতে ঘুম হয় না, দুঃস্বপ্ন আসে', cue: { view: 'face', stage: { ...old, mood: 0.6, poses: { hero: 'tired' } } }, reply: 'এক মাসের বেশি চললে ডাক্তারকে বলুন। এটা বলার মতো কষ্ট।', evidence: ['nhs-ptsd', 'nhs111w-ptsd'] },
           { text: 'আমি বাঁচলাম, ওরা কেন বাঁচল না?', cue: { view: 'face', stage: { pale: 0.4, mood: 0.7, poses: { hero: 'dust' } } }, reply: 'বেঁচে থাকার জন্য অপরাধবোধ হয় অনেকের। বেঁচে থাকা কারও দোষ নয়।', evidence: ['koyra-2020'] },
           { text: 'আমার এমন হয় না', cue: { view: 'pair', stage: { ...quiet, poses: { hero: 'sit', near: 'toRight' } } }, reply: 'তাহলে পাশের মানুষটার দিকে খেয়াল রাখুন। হয়তো তিনি বলছেন না।', evidence: ['koyra-2020'] },
@@ -103,7 +103,7 @@ export default {
         { text: 'আল্লাহর গজব। আমাদেরই দোষ?', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['আমাদেরই দোষ?'] } } },
         { text: 'বিশ্বাস থেকে শক্তি নিন। দোয়া করুন।', ev: [], cue: { view: 'hero', stage: { thoughts: [], mood: 0.4 } } },
         { text: 'দুর্যোগে পড়া কারও অপরাধ নয়।', ev: [], cue: { view: 'bank', stage: { mood: 0.2, pale: 0.1 } } },
-        { text: 'লজ্জায় অনেকে কষ্টের কথা বলেন না। চিকিৎসা আছে, সেটাও জানেন না।', ev: ['koyra-2020'], cue: { view: 'pair' } },
+        { text: 'লজ্জায় কেউ কেউ কষ্টের কথা বলেন না। চিকিৎসা আছে, সেটাও জানেন না।', ev: ['koyra-2020'], cue: { view: 'pair' } },
         { text: 'দুর্যোগের পর প্রায় সবারই মন খারাপ হয়। বেশির ভাগের ধীরে কমে।', ev: ['who-emergencies'], cue: { view: 'yard', stage: { mood: 0, pale: 0, poses: { hero: 'notice', near: 'toRight' } } } },
       ],
     },
@@ -112,7 +112,7 @@ export default {
       state: start('badh', 'pair', { stretch: 0.35, pale: 0.3, away: ['by'], poses: { hero: 'dust', near: 'toRight' } }, { physiology: rising }),
       segments: [
         { text: 'মা, ব্যাগটা আগেই গুছিয়ে রাখি?', ev: ['unb-cyclone-2021'], ...son },
-        { text: 'আগে একটা ধীর শ্বাস। ছাড়ুন লম্বা করে।', ev: ['nhs-breathing'], cue: { view: 'hero', ease: 6, stage: { stretch: 0.2, poses: { hero: 'belly', near: 'toRight' } } } },
+        { text: 'আগে একটা ধীর শ্বাস। ছাড়ুন লম্বা করে।', ev: ['nhs-breathing', 'cntw-panic-2020'], cue: { view: 'hero', ease: 6, stage: { stretch: 0.2, poses: { hero: 'belly', near: 'toRight' } } } },
         { text: 'তারপর হাতে একটা কাজ। ভয় তখন জায়গা পায়।', ev: ['unb-cyclone-2021', 'who-emergencies'], cue: { view: 'kit', stage: { stretch: 0.2, glow: ['kit'] } } },
       ],
       interaction: {
@@ -148,7 +148,7 @@ export default {
       segments: [
         { text: 'এক মাস পরও দুঃস্বপ্ন, চমকে ওঠা বা কাজ করতে না পারা থাকলে আসুন।', ev: ['nhs111w-ptsd', 'nhs-ptsd'], ...doctor, cue: { view: 'talk' } },
         { text: 'কথার চিকিৎসা আছে। দরকার হলে ওষুধও, শুধু ডাক্তারের কথায়।', ev: ['who-ptsd', 'nhs-ptsd'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'দশ বছর আগের ভয় হলেও দেখানো যায়। না দেখালে বছরের পর বছর থাকে।', ev: ['nhs111w-ptsd', 'koyra-2020'], cue: { view: 'face' } },
+        { text: 'দশ বছর আগের ভয় হলেও দেখানো যায়। না দেখালে বছরের পর বছর থাকতে পারে।', ev: ['nhs111w-ptsd', 'koyra-2020'], cue: { view: 'face' } },
         { text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-ptsd', 'who-emergencies'], cue: { view: 'door', stage: { glow: ['door'] } } },
         { text: 'বুকে চাপ, শ্বাসকষ্ট বা অজ্ঞান হলে দেরি নয়। ৯৯৯।', ev: ['bd-999', 'nhs-chest-pain'], cue: { view: 'pair', overlay: 'emergency', stage: { glow: [] } } },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone' } },
@@ -169,7 +169,7 @@ export default {
   casting: { chamber: { hero: 'rahima', near: 'arif' } },
   keyTerms: [
     { term: 'আঘাত-পরবর্তী মানসিক চাপ', en: 'Post-traumatic stress disorder, PTSD', meaning: 'ভীষণ ভয়ের ঘটনার পর স্মৃতি, দুঃস্বপ্ন, চমকে ওঠা আর এড়িয়ে চলা যখন থেকে যায় এবং জীবন আটকে দেয়। আছে কি না, তা শুধু চিকিৎসক বলতে পারেন।', evidence: ['nhs-ptsd', 'who-ptsd'] },
-    { term: 'অ্যাড্রিনালিন', en: 'Adrenaline', meaning: 'কিডনির ওপরের গ্রন্থি থেকে আসা হরমোন। বিপদে হৃৎপিণ্ড ও শ্বাস দ্রুত করে।', evidence: ['openstax-adrenal'] },
+    { term: 'অ্যাড্রিনালিন', en: 'Adrenaline', meaning: 'কিডনির ওপরের গ্রন্থি থেকে আসা হরমোন। বিপদে হৃৎপিণ্ড দ্রুত করে, শ্বাসনালি খুলে দেয়।', evidence: ['openstax-adrenal'] },
   ],
   checks: [
     { id: 'q1', question: 'মেঘ দেখে মা ভয় পেলে ছেলে কী করবে?', options: ['বলবে, ভুলে যাও', 'পাশে বসে আবহাওয়ার খবর শুনবে', 'সেদিনের সব কথা বলাবে'], answer: 1, explain: 'পাশে থাকা আর ঠিক খবর জানা ভয়কে একটু ছোট করে। জোর করে বলানো নয়।', scene: 'af-son', evidence: ['mind-ptsd-friends', 'unb-cyclone-2021'] },

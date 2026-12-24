@@ -1737,7 +1737,8 @@
      "start": 26.5,
      "end": 31.8,
      "evidence": [
-      "stopbullying-kids"
+      "stopbullying-kids",
+      "childline-bullying-about"
      ],
      "cue": {
       "view": "pair",
@@ -2201,7 +2202,8 @@
      "end": 45.1,
      "evidence": [
       "bd-1098",
-      "stopbullying-kids"
+      "stopbullying-kids",
+      "childline-sexual-abuse"
      ],
      "cue": {
       "view": "door",

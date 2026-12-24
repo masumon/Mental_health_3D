@@ -42,7 +42,7 @@ export default {
         { text: 'কারও অনুভূতি ধীরে বাড়ে। কারও কয়েক সেকেন্ডে শূন্য থেকে একশো।', ev: ['camhs-regulation'] },
         { text: 'মস্তিষ্ক ধরে নেয়, সামনে বিপদ।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', { ...adult }) },
         { text: 'বুক জোরে চলে, পেশি শক্ত হয়। শরীর লড়াইয়ের জন্য তৈরি।', ev: sourcesOf('anger-rises'), cue: moment('anger-rises', { ...adult }) },
-        { text: 'তখনই গুছিয়ে ভাবা সবচেয়ে কঠিন।', ev: sourcesOf('thinking-dims'), cue: moment('thinking-dims', { ...adult }) },
+        { text: 'তখন গুছিয়ে ভাবা কঠিন হয়।', ev: sourcesOf('thinking-dims'), cue: moment('thinking-dims', { ...adult }) },
         { text: 'ঝড়টা কেউ ইচ্ছে করে আনে না। তবে ঝড়ে কী করছি, সেটা শেখা যায়।', ev: ['camhs-regulation', 'mind-managing-anger'], cue: moment('second-look', { ...adult }) },
       ],
     },

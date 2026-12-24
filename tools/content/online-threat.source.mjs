@@ -112,7 +112,7 @@ export default {
         { text: 'লোকেও বলে, "ছবি দিয়েছে কেন? দোষ তো মেয়েরই।"', ev: [], cue: { view: 'window', stage: { glow: ['hush', 'pay'], mood: 0.4 } } },
         { text: 'না। ভয় দেখানোটা অপরাধ, আর সেটা করেছে অন্য একজন।', ev: ['cyber-act-2026-25', 'ceop-blackmail'], cue: { view: 'wide', ease: 6, stage: { glow: ['lamp'], mood: 0.1, poses: { hero: 'absent', by: 'standing' } } } },
         { text: 'ছেলেদেরও হয়। লজ্জায় তারাও বলে না।', ev: ['nca-sextortion'], cue: { view: 'mother' } },
-        { text: 'ছোটরা অনেক সময় মুখে বলে না। পেটব্যথা, রাগ, কান্না দিয়ে বোঝায়।', ev: ['nhs-child-anxiety'], cue: { view: 'chest', stage: { poses: { hero: 'belly' } } } },
+        { text: 'ছোটরা অনেক সময় মুখে বলে না। পেটব্যথা, রাগ, কান্না দিয়ে বোঝায়।', ev: ['nhs-child-anxiety', 'nhs-child-anxiety-disorders'], cue: { view: 'chest', stage: { poses: { hero: 'belly' } } } },
       ],
     },
     {
@@ -153,7 +153,7 @@ export default {
       id: 'ot-help', title: 'মনের জন্যও সাহায্য', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide', { poses: { hero: 'sit', near: 'toRight', doctor: 'listen' } }),
       segments: [
-        { text: 'বিপদ কমলেও ভয়টা শরীরে কিছুদিন থেকে যেতে পারে। ঘুম ভাঙে, বুক ধড়ফড় করে।', ev: ['apa-stress'] },
+        { text: 'বিপদ কমলেও ভয়টা শরীরে কিছুদিন থেকে যেতে পারে। ঘুম ভাঙে, বুক ধড়ফড় করে।', ev: ['apa-stress', 'nimh-ptsd'] },
         { text: 'দুই সপ্তাহের বেশি মন ভার, বা পড়া, খাওয়া, ঘুম থেমে গেলে দেখান। আগে এলেও ক্ষতি নেই।', ev: ['nhs-low-mood', 'nhs-depression-symptoms'], ...doctor, cue: { view: 'doctor' } },
         { text: 'কী হয়েছিল, সবটা বলতে হবে না। যতটুকু পারো।', ev: [], ...doctor, cue: { view: 'talk', stage: { poses: { hero: 'toLeft', near: 'offerRight' } } } },
         { text: 'চেপে রাখলে ভয়, ঘুমহীনতা, মন খারাপ জমতে থাকে। তাই দেরি নয়।', ev: ['rahman-2023', 'nhs-low-mood'], cue: { view: 'pair' } },
