@@ -103,6 +103,7 @@ export const PLACE_IDS = [
   'nouka',
   'dughori',
   'nirjhum',
+  'outdoor',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
 

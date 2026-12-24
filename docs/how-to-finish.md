@@ -97,7 +97,7 @@ Written: the group `care`, seven lessons (`first-visit`, `first-minutes`, `when-
 |---|---|---|
 | 1 | A counsellor who is only a counsellor | `apa` plays her and also the teacher. Make a person with [making-a-story](making-a-story.md), step 3, and cast her in `kotha` |
 | 2 | An imam of his own | `chacha` plays him in `wh-imam`. T37 may have one by then: use the same person |
-| 3 | The outdoor of a government hospital: ticket window, bench, crowd, a volunteer | A new place `outdoor`; then a scene between `fv-where` and `fv-close` in `first-visit`. The real first visit is a queue |
+| 3 | The outdoor of a government hospital: ticket window, bench, crowd, a volunteer | The place `outdoor` is built (24 December 2026). Left: a scene in it between `fv-where` and `fv-close` in `first-visit`. The real first visit is a queue |
 | 4 | "কী বলবেন, কী বলবেন না" on the end page of every story | One small list per story in `src/content/say.json`, taken from its `beside` scene, shown by `LessonPage.tsx` |
 | 5 | Practices that keep time in the pocket | `navigator.vibrate` at hold and let go in `PracticePage.tsx`, behind the same `buzz` setting as the breath |
 | 6 | Practice for children | A set "ছোটদের জন্য" in `src/content/practice.json`: blow the flower, float like a leaf. Needs a source for children and a child psychologist |
