@@ -13,7 +13,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | empty | Not a known part of this problem. Nothing is made up to fill the row |
 | ⁺ | Column added by us. The owner named the brain, hormones, heart, lungs, nose and the outside |
 
-"Shown in the story" is worked out from the parts the story lights up and the way its person sits or stands, so it says that the part is there, not how good it looks. Now: ● 269, ◐ 257, ○ 1, ✕ 9.
+"Shown in the story" is worked out from the parts the story lights up and the way its person sits or stands, so it says that the part is there, not how good it looks. Now: ● 273, ◐ 253, ○ 1, ✕ 9.
 
 | সমস্যা | মুখ | চোখ ⁺ | নাক | ত্বক, ঘাম ⁺ | হাত | ভঙ্গি | মস্তিষ্ক | হরমোন | হৃৎপিণ্ড | ফুসফুস | গলা ⁺ | পেট ⁺ | পেশি ⁺ | স্নায়ু ⁺ | মূত্রথলি ⁺ | ঘুম ⁺ | খিদে ⁺ | যৌন, মাসিক ⁺ |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -37,7 +37,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | তালাক বা আলাদা হওয়ার পর | ● | ● | ◐ |  |  | ● | ● | ● | ● |  | ◐ | ● | ◐ |  |  | ◐ |  | ◐ |
 | কেউ নেই, অথচ কথা শোনা যায় | ● | ● |  |  | ● | ● | ● | ◐ | ● | ◐ |  |  | ◐ |  |  | ◐ |  |  |
 | খচখচে চিন্তা ও বারবার করা (OCD) |  |  |  |  | ● | ● | ● | ◐ | ◐ |  |  |  |  |  |  |  |  |  |
-| ভুলে যাওয়া ও স্মৃতি |  | ◐ |  |  |  | ● | ● | ● |  |  |  |  | ◐ |  |  | ◐ |  |  |
+| ভুলে যাওয়া ও স্মৃতি |  | ◐ |  |  |  | ● | ● | ● |  |  |  |  | ● |  |  | ◐ |  |  |
 | খুব উঁচু, খুব নিচু মন (বাইপোলার) | ● | ● |  |  |  | ● | ● | ✕ | ◐ |  |  |  | ◐ |  |  | ◐ |  |  |
 | "ভর করা" ও খিঁচুনির মতো কাঁপা | ◐ | ● |  | ◐ | ● |  | ● | ◐ | ◐ | ◐ |  |  | ◐ | ◐ |  |  |  |  |
 | পুরুষের চাপ | ◐ | ● |  |  | ● | ● | ● | ● | ◐ | ◐ |  | ◐ | ● | ◐ |  | ◐ | ◐ | ◐ |
@@ -54,7 +54,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | খাওয়া আর শরীর নিয়ে কষ্ট |  |  |  | ◐ |  | ● | ● | ● | ● | ◐ |  | ● | ◐ |  |  |  | ◐ | ◐ |
 | মোবাইল ও গেম | ◐ | ● |  |  |  | ◐ | ● | ● |  |  |  |  | ● | ◐ |  | ◐ |  |  |
 | পর্নোগ্রাফি নিয়ে লজ্জা ও চক্র (১৮+) | ◐ |  |  |  |  | ◐ | ● | ● |  |  |  |  |  |  |  |  |  | ✕ |
-| মাদক থেকে ফেরা | ● | ● |  | ◐ | ● | ● | ● | ◐ | ● |  |  |  | ◐ | ◐ |  | ◐ |  |  |
+| মাদক থেকে ফেরা | ● | ● |  | ◐ | ● | ● | ● | ● | ● |  |  |  | ◐ | ◐ |  | ◐ |  |  |
 | অনলাইন জুয়া |  | ● |  |  | ● | ● | ● | ◐ | ● |  |  |  | ◐ |  |  | ◐ | ◐ |  |
 | বন্যা ও ঘূর্ণিঝড়ের পর | ● | ◐ |  | ◐ | ● | ● | ● | ● | ◐ | ◐ |  | ◐ |  | ◐ |  | ◐ |  |  |
 | ট্রমার পর | ◐ | ◐ | ◐ | ◐ | ◐ | ● | ● | ◐ | ◐ |  |  |  | ◐ | ◐ |  | ◐ |  |  |
@@ -65,7 +65,7 @@ For whoever polishes a story: find its row, then its lines under [One by one](#o
 | প্রথম কয়েক মিনিট | ● |  |  |  | ● | ● | ◐ | ◐ | ● | ◐ |  |  |  |  |  |  |  |  |
 | কখন আর দেরি নয় |  | ◐ |  |  | ● |  | ◐ | ✕ |  | ◐ |  |  |  | ◐ |  | ◐ |  |  |
 | কোন চিকিৎসায় কী হয় |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| নিজে করার চর্চা | ◐ | ● | ○ |  |  | ● | ◐ | ◐ |  | ◐ |  |  | ◐ |  |  | ◐ |  |  |
+| নিজে করার চর্চা | ● | ● | ○ |  |  | ● | ◐ | ◐ |  | ◐ |  |  | ● |  |  | ◐ |  |  |
 | কে কী করতে পারেন |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | সেরে ওঠা আসলে কেমন |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | মৃগী ও খিঁচুনি |  | ● |  |  |  | ● | ● | ✕ | ✕ |  |  |  | ◐ |  |  |  |  |  |

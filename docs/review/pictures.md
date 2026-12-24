@@ -43,8 +43,6 @@ Looked at on 2026-12-24 by the cloud test agent, on contact sheets of the stills
 | `men` | `mn-doctor-2` | one eye looks wrong |
 | `old-age` | `oa-belief-3`, `oa-body-1/6`, `oa-close-1`, `oa-day-2` | cloth pokes through the kurta |
 | `old-age` | `oa-windows-7` | out of focus |
-| `one-more` | `om-close-6`, `om-night-2` | the boy's legs go through the blanket |
-| `one-more` | `om-doors-1/2/3/6` | the same blurred back of a head four times |
 | `postpartum` | `pp-lamp-3` | the father's face out of focus while he is the one to see |
 | `pregnancy` | `pr-belief-4`, `pr-danger-5` | the camera is inside a head |
 | `pregnancy` | `pr-onset-2` | the sari pokes through the quilt |
