@@ -12,6 +12,8 @@
 
 Browser suites run one at a time, because 3D without a graphics card needs the whole machine. Two halves can run side by side: `npm run e2e -- lesson panic-inside model` in one terminal and the rest in another.
 
+No graphics card (the cloud): put `E2E_SCALE=0.3` in front, for example `E2E_SCALE=0.3 node tests/e2e/run.mjs child-bride`. It draws fewer dots and changes no check, place or wait; the result line then ends with `(drawn at 0.3)`. `child-bride` went from about 200 s to 84 s, and three can run side by side on four cores. Run `reduced` without it, because it compares two pictures.
+
 | Suite | Proves |
 |---|---|
 | `lesson` | play, pause, seek, speed, resume, quiz and end |

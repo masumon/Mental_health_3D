@@ -13,10 +13,13 @@ const browser = await launch();
 const out = join(root, 'test-results');
 await mkdir(out, { recursive: true });
 const LITE = { quality: 'lite' };
+// E2E_SCALE=0.3 draws every page at 0.3 of its size, for a machine with no graphics card. Places on the screen, the checks and the waits stay the same;
+// only the number of dots drawn changes. The result line says so. Leave it off where a suite looks at the picture itself (`reduced`), and where there is a card.
+const SCALE = Number(process.env.E2E_SCALE || 1);
 const STORIES = readdirSync(join(root, 'src/content/lessons')).map((f) => f.replace('.json', ''));
 
 async function open(hash, { settings = LITE, device = PHONE, context = {}, init, routes } = {}) {
-  const ctx = await browser.newContext({ ...device, deviceScaleFactor: 1, ...context });
+  const ctx = await browser.newContext({ ...device, deviceScaleFactor: SCALE, ...context });
   ctx.setDefaultTimeout(20000);
   const page = await ctx.newPage();
   page.errors = [];
@@ -458,7 +461,7 @@ for (const [name, fn] of queue) {
   const t = Date.now();
   try {
     await fn();
-    console.log(`PASS ${name} ${((Date.now() - t) / 1000).toFixed(1)}s`);
+    console.log(`PASS ${name} ${((Date.now() - t) / 1000).toFixed(1)}s${SCALE === 1 ? '' : ` (drawn at ${SCALE})`}`);
   } catch (e) {
     failed++;
     console.log(`FAIL ${name}: ${e.message.slice(0, 1800)}\n${(e.stack.match(/[\w-]+\.mjs:\d+/g) ?? []).slice(0, 3).join(' ')}`);
