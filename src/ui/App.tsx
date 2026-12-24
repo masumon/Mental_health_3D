@@ -156,6 +156,7 @@ function About() {
       <h2>লাইসেন্স ও কৃতজ্ঞতা</h2>
       <ul>
         <li>3D anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International। অংশগুলো একত্র করা, সরল করা ও রং করা হয়েছে। <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">লাইসেন্স</a></li>
+        <li>ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas, CC BY 4.0, বদলানো হয়েছে। <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">লাইসেন্স</a></li>
         <li>মানুষের 3D মডেল: MakeHuman, CC0 1.0। পোশাক, ভঙ্গি ও রং এই প্রকল্পে বদলানো হয়েছে।</li>
         <li>ফন্ট: Noto Sans Bengali ও Baloo Da 2, SIL Open Font License 1.1।</li>
         <li>software: Three.js, React, three-mesh-bvh, Zod (MIT License)।</li>

@@ -8,6 +8,7 @@ import { askState, placesOf, resolveState } from '../lesson/resolve';
 import type { Cue, Lesson } from '../lesson/schema';
 import { hush, say } from '../narration/say';
 import { createVoices, onVoicesChanged } from '../narration/voices';
+import type { PlaceId } from '../stage/places/ids';
 import { SOUND } from '../stage/places/sound';
 import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
 import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, VoiceHelp } from './common';
@@ -16,6 +17,7 @@ import { choices } from './choices';
 import { Icon } from './icons';
 import { Ask } from './Interactions';
 import { Listen } from './Listen';
+import { outlineOf } from './outline';
 import { keepPlace } from './place';
 import { SceneView } from './SceneView';
 import { bn, getSettings, updateSettings, useSettings } from './settings';
@@ -87,6 +89,8 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const parts = useMemo(() => (task?.type === 'find' ? choices(task.target, state.labels, state.parts, PART.keys()).map((id) => ({ id, name: PART.get(id)!.name })) : undefined), [task, scene]);
   const playing = snap.status === 'playing';
   const place = scene.state.stage?.place;
+  // A picture that is only the body is still the body of whoever the story is about.
+  const outline = (at?: PlaceId) => outlineOf(at ?? place ?? places[0], lesson.casting);
   const part = selected && !task ? PART.get(selected) : undefined;
   const caption = base.overlay !== null || settings.captions === 'on' || (settings.captions === 'auto' && (!snap.voice || snap.muted));
 
@@ -184,7 +188,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     <main className="lesson" tabIndex={-1} data-status={begun ? snap.status : 'intro'} data-scene={scene.id} data-segment={segment.id}>
       <h1 className="sr" ref={title} tabIndex={-1}>{lesson.title}</h1>
       <SceneView state={state} motion={!begun || playing || !!task} speed={snap.speed} selected={selected} isolated={isolated} overrides={overrides} cut={cut} still={segment.id}
-        places={places} casting={lesson.casting} inset={inset} beats={begun} tools={false} onSelect={onSelect} onTouch={(mark) => setTouched({ mark })} engine={engine}
+        places={places} casting={lesson.casting} outline={outline} inset={inset} beats={begun} tools={false} onSelect={onSelect} onTouch={(mark) => setTouched({ mark })} engine={engine}
         onReady={() => { pair.current.ready = true; setReady(true); if (pair.current.begun) player.play(); }} />
       <div className="edges" style={{ opacity: state.narrow }} aria-hidden="true" />
       {/* The name of the scene fades from sight and stays for a screen reader. */}

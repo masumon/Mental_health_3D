@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import type { ShapeId } from '../body/picture.mjs';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
+import { wear } from '../engine/shape';
 import type { PartMode, SceneState } from '../engine/types';
-import { PARTS, PATHS, VIEWS, partName } from '../content';
+import { BODY, PARTS, PATHS, VIEWS, partName, viewOf } from '../content';
 import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
 import { heartBeat } from '../world/ambient';
@@ -24,6 +26,8 @@ interface Props {
   /** Places the story visits, first one first, and who plays which part there. */
   places?: PlaceId[];
   casting?: Partial<Record<PlaceId, Casting>>;
+  /** Whose body is drawn inside at a place of a story (nothing for a grown man). Left out where the page dresses the body itself (`useBody`). */
+  outline?: (place?: PlaceId) => ShapeId | undefined;
   /** Pixels at the bottom covered by words and buttons; the picture is composed above them. */
   inset?: number;
   /** The drawn heart is heard while the picture is inside the body. */
@@ -52,6 +56,12 @@ export function SceneView(p: Props) {
   const reduced = isReduced(settings);
   const tier = pickTier(settings);
   const off = settings.quality === 'off';
+  // The body belongs to the person in the picture. Another person comes with another place, which is a cut, so this is at once.
+  const worn = useRef<ShapeId | undefined>(undefined);
+  useEffect(() => () => { if (latest.current.outline) wear(undefined, true); }, []);
+
+  /** The camera's list of views, each one where this body holds the thing. A shot of the place itself is asked for first and is never bent. */
+  const views = useRef(new Proxy(VIEWS, { get: (all, id: string) => all[viewOf(id, worn.current)] }));
 
   useEffect(() => {
     if (off || lost || skipped || !hasWebGL()) {
@@ -68,11 +78,18 @@ export function SceneView(p: Props) {
         if (!live || !canvas.current || !labels.current) return;
         engine = new AnatomyEngine({
           canvas: canvas.current, labelRoot: labels.current, assetBase: import.meta.env.BASE_URL, tier, reducedMotion: reduced,
-          parts: PARTS, paths: PATHS, views: VIEWS, labelText: partName,
+          parts: PARTS, paths: PATHS, views: views.current, labelText: partName,
           onSelect: (id) => latest.current.onSelect(id),
           onTouch: (mark) => latest.current.onTouch?.(mark),
           onProgress: (f) => live && setProgress(f),
           onContextLost: () => live && setLost(true),
+          onPlace: (place) => {
+            const { outline } = latest.current;
+            if (!outline) return;
+            const shape = outline(place);
+            if (shape !== worn.current) wear(shape && BODY.shapes[shape], true);
+            worn.current = shape;
+          },
           onBeat: (s, inside) => { if (latest.current.beats && latest.current.motion) heartBeat(s, inside); },
         });
         engine.applyState(latest.current.state, true);
