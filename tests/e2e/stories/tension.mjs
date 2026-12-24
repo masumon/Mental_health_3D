@@ -10,7 +10,10 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    const seen = await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; });
+    const seen = await p.evaluate(() => {
+      const c = document.querySelector('.stage canvas');
+      return c.width > 0 && getComputedStyle(c).visibility;
+    });
     assert.equal(seen, 'visible', `scene ${i} is drawn`);
   }
   for (const [at_, ask, pick, reply, next] of [

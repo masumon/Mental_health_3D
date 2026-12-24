@@ -2,33 +2,69 @@ import * as THREE from 'three';
 import { NOISE, noiseTexture } from './noise';
 
 /** What the build notes about a person's face, kept on the skin material. */
-export interface FaceNotes { brow: [number, number, number]; thick: number; age: number; lip: number; }
+export interface FaceNotes {
+  brow: [number, number, number];
+  thick: number;
+  age: number;
+  lip: number;
+}
 /** How a cloth was woven or printed, kept on its material by the build. */
-export interface ClothNotes { kind: 'plain' | 'twill' | 'stripe' | 'check' | 'block' | 'jamdani'; band: [number, number, number] | null; extra: [number, number, number] | null; wide: number; front?: number; pocket?: number; }
+export interface ClothNotes {
+  kind: 'plain' | 'twill' | 'stripe' | 'check' | 'block' | 'jamdani';
+  band: [number, number, number] | null;
+  extra: [number, number, number] | null;
+  wide: number;
+  front?: number;
+  pocket?: number;
+}
 const KINDS = ['plain', 'twill', 'stripe', 'check', 'block', 'jamdani'];
 /** Two small pictures all people share: a face in four grey sheets, and an eye. */
-export interface FacePictures { face: THREE.Texture; eye: THREE.Texture; }
+export interface FacePictures {
+  face: THREE.Texture;
+  eye: THREE.Texture;
+}
 
 /** Loads both pictures; the four sheets become the four channels of one texture. */
 export async function facePictures(base: string): Promise<FacePictures> {
   const load = new THREE.ImageLoader();
-  const [face, eye] = await Promise.all([load.loadAsync(`${base}models/people/face.webp`), load.loadAsync(`${base}models/people/eye.webp`)]);
-  const s = face.width / 2, canvas = document.createElement('canvas');
+  const [face, eye] = await Promise.all([
+    load.loadAsync(`${base}models/people/face.webp`),
+    load.loadAsync(`${base}models/people/eye.webp`),
+  ]);
+  const s = face.width / 2,
+    canvas = document.createElement('canvas');
   canvas.width = canvas.height = face.width;
   const c = canvas.getContext('2d', { willReadFrequently: true })!;
   c.drawImage(face, 0, 0);
-  const all = c.getImageData(0, 0, s * 2, s * 2).data, out = new Uint8Array(s * s * 4);
+  const all = c.getImageData(0, 0, s * 2, s * 2).data,
+    out = new Uint8Array(s * s * 4);
   // Rows are turned over, so the first row is the chin.
-  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) for (let k = 0; k < 4; k++) out[((s - 1 - y) * s + x) * 4 + k] = all[((y + (k >> 1) * s) * s * 2 + x + (k % 2) * s) * 4]!;
+  for (let y = 0; y < s; y++)
+    for (let x = 0; x < s; x++)
+      for (let k = 0; k < 4; k++) out[((s - 1 - y) * s + x) * 4 + k] = all[((y + (k >> 1) * s) * s * 2 + x + (k % 2) * s) * 4]!;
   const t = new THREE.DataTexture(out, s, s, THREE.RGBAFormat);
-  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true;
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
   const e = new THREE.Texture(eye);
-  e.colorSpace = THREE.SRGBColorSpace; e.anisotropy = 4; e.needsUpdate = true;
+  e.colorSpace = THREE.SRGBColorSpace;
+  e.anisotropy = 4;
+  e.needsUpdate = true;
   return { face: t, eye: e };
 }
 
 const ROUGH: Record<string, { roughness: number }> = {
-  skin: { roughness: 0.62 }, cloth: { roughness: 0.92 }, coat: { roughness: 0.9 }, pants: { roughness: 0.94 }, scarf: { roughness: 0.88 }, wrap: { roughness: 0.7 }, hair: { roughness: 0.6 }, lash: { roughness: 0.7 }, eye: { roughness: 0.2 },
+  skin: { roughness: 0.62 },
+  cloth: { roughness: 0.92 },
+  coat: { roughness: 0.9 },
+  pants: { roughness: 0.94 },
+  scarf: { roughness: 0.88 },
+  wrap: { roughness: 0.7 },
+  hair: { roughness: 0.6 },
+  lash: { roughness: 0.7 },
+  eye: { roughness: 0.2 },
 };
 
 const HEAD = /* glsl */ `
@@ -149,7 +185,8 @@ const SKIN_ROUGH = /* glsl */ `#include <roughnessmap_fragment>
 const SKIN_BUMP = /* glsl */ `#include <normal_fragment_maps>
   normal = bump(-vViewPosition, normal, faceIn * ((faceAt.b - .5) * .0005 - lines * .0009));`;
 /** Light goes a little way into skin: it wraps round the edge of the shadow, and the edge turns red. Not in a fold: the rim of a half-closed lid would glow. */
-const SKIN_LIGHT = 'vec3 wrap = vec3(.34, .13, .07) * (1. - smoothstep(.0, .3, foldIn)); vec3 irradiance = mix(vec3(dotNL), clamp((dot(geometryNormal, directLight.direction) + wrap) / (1. + wrap), 0., 1.), .85) * directLight.color;';
+const SKIN_LIGHT =
+  'vec3 wrap = vec3(.34, .13, .07) * (1. - smoothstep(.0, .3, foldIn)); vec3 irradiance = mix(vec3(dotNL), clamp((dot(geometryNormal, directLight.direction) + wrap) / (1. + wrap), 0., 1.), .85) * directLight.color;';
 
 const HAIR_HEAD = /* glsl */ `
 float hash1(float x) { return fract(sin(x * 91.7) * 4375.85); }
@@ -186,35 +223,94 @@ const EYE_TAIL = /* glsl */ `
   outgoingLight += vec3(1., .96, .9) * (smoothstep(.988, .996, dot(reflect(-ev, en), normalize(vec3(-.32, .48, .82)))) * .85 + .05 * pow(1. - abs(dot(en, ev)), 3.));
   outgoingLight *= 1. - .95 * uShut;`;
 
-export interface PersonUniforms { uXray: { value: number }; uFade: { value: number }; uDrain: { value: number }; uShut: { value: number }; uGlow: { value: THREE.Color }; uCrease: { value: THREE.Vector3 }; }
+export interface PersonUniforms {
+  uXray: { value: number };
+  uFade: { value: number };
+  uDrain: { value: number };
+  uShut: { value: number };
+  uGlow: { value: THREE.Color };
+  uCrease: { value: THREE.Vector3 };
+}
 
-export function surface(part: string, high: boolean, notes: Partial<FaceNotes & ClothNotes>, pictures: FacePictures, shared: PersonUniforms): THREE.MeshStandardMaterial {
+export function surface(
+  part: string,
+  high: boolean,
+  notes: Partial<FaceNotes & ClothNotes>,
+  pictures: FacePictures,
+  shared: PersonUniforms,
+): THREE.MeshStandardMaterial {
   const s = ROUGH[part] ?? { roughness: 0.9 };
   const mat = new THREE.MeshStandardMaterial();
   // One shader serves the solid and the see-through person, so that looking inside never waits for a compiler.
-  mat.blending = THREE.NoBlending; mat.forceSinglePass = true;
+  mat.blending = THREE.NoBlending;
+  mat.forceSinglePass = true;
   mat.roughness = s.roughness;
   mat.vertexColors = true;
   const kind = part === 'lash' ? 'hair' : part === 'skin' || part === 'hair' || part === 'eye' ? part : notes.kind ? 'cloth' : 'flat';
   if (kind === 'eye') mat.map = pictures.eye;
   // Single hairs are drawn as part of a pixel; the picture itself stays opaque behind them.
-  if (kind === 'hair' && high) { mat.alphaToCoverage = true; mat.blending = THREE.CustomBlending; mat.blendSrc = THREE.OneFactor; mat.blendDst = THREE.ZeroFactor; mat.blendSrcAlpha = mat.blendDstAlpha = THREE.OneFactor; mat.blendEquationAlpha = THREE.MaxEquation; }
-  const own = kind === 'skin' ? { uFace: { value: pictures.face }, uBrow: { value: new THREE.Color(...(notes.brow ?? [0.01, 0.008, 0.006])) }, uTraits: { value: new THREE.Vector3(((notes.thick ?? 1) - 0.8) / 0.7, notes.age ?? 0, notes.lip ?? 0.6) } } : kind === 'cloth' ? { uNoise: { value: noiseTexture() }, uBand: { value: new THREE.Color(...(notes.band ?? [0.5, 0.5, 0.5])) }, uExtra: { value: new THREE.Color(...(notes.extra ?? [0.5, 0.5, 0.5])) }, uCut: { value: new THREE.Vector4(KINDS.indexOf(notes.kind!), notes.wide ?? 0, notes.front ?? 0, notes.pocket ?? 0) } } : {};
+  if (kind === 'hair' && high) {
+    mat.alphaToCoverage = true;
+    mat.blending = THREE.CustomBlending;
+    mat.blendSrc = THREE.OneFactor;
+    mat.blendDst = THREE.ZeroFactor;
+    mat.blendSrcAlpha = mat.blendDstAlpha = THREE.OneFactor;
+    mat.blendEquationAlpha = THREE.MaxEquation;
+  }
+  const own =
+    kind === 'skin'
+      ? {
+          uFace: { value: pictures.face },
+          uBrow: { value: new THREE.Color(...(notes.brow ?? [0.01, 0.008, 0.006])) },
+          uTraits: { value: new THREE.Vector3(((notes.thick ?? 1) - 0.8) / 0.7, notes.age ?? 0, notes.lip ?? 0.6) },
+        }
+      : kind === 'cloth'
+        ? {
+            uNoise: { value: noiseTexture() },
+            uBand: { value: new THREE.Color(...(notes.band ?? [0.5, 0.5, 0.5])) },
+            uExtra: { value: new THREE.Color(...(notes.extra ?? [0.5, 0.5, 0.5])) },
+            uCut: { value: new THREE.Vector4(KINDS.indexOf(notes.kind!), notes.wide ?? 0, notes.front ?? 0, notes.pocket ?? 0) },
+          }
+        : {};
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, shared, own);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec2 vPart;${kind === 'cloth' ? '\nattribute vec2 uv1; varying vec2 vTrim;' : ''}`).replace('#include <begin_vertex>', `#include <begin_vertex>\nvPart = uv;${kind === 'cloth' ? ' vTrim = uv1;' : ''}`);
-    let f = sh.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD}${kind === 'skin' ? BUMP + SKIN_HEAD : kind === 'cloth' ? BUMP + CLOTH_HEAD : kind === 'hair' ? HAIR_HEAD : ''}`);
+    sh.vertexShader = sh.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>\nvarying vec2 vPart;${kind === 'cloth' ? '\nattribute vec2 uv1; varying vec2 vTrim;' : ''}`,
+      )
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvPart = uv;${kind === 'cloth' ? ' vTrim = uv1;' : ''}`);
+    let f = sh.fragmentShader.replace(
+      '#include <common>',
+      `#include <common>\n${HEAD}${kind === 'skin' ? BUMP + SKIN_HEAD : kind === 'cloth' ? BUMP + CLOTH_HEAD : kind === 'hair' ? HAIR_HEAD : ''}`,
+    );
     if (kind === 'skin') {
       f = f.replace('#include <color_fragment>', SKIN_COLOR).replace('#include <roughnessmap_fragment>', SKIN_ROUGH);
       if (high) f = f.replace('#include <normal_fragment_maps>', SKIN_BUMP);
-      f = f.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', SKIN_LIGHT));
+      f = f.replace(
+        '#include <lights_physical_pars_fragment>',
+        THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', SKIN_LIGHT),
+      );
     }
-    if (kind === 'cloth') { f = f.replace('#include <color_fragment>', CLOTH_COLOR); if (high) f = f.replace('#include <normal_fragment_maps>', CLOTH_BUMP); }
+    if (kind === 'cloth') {
+      f = f.replace('#include <color_fragment>', CLOTH_COLOR);
+      if (high) f = f.replace('#include <normal_fragment_maps>', CLOTH_BUMP);
+    }
     if (kind === 'hair') f = f.replace('#include <color_fragment>', HAIR_COLOR);
     // Colour is read inside the triangle even on its edge, where it would otherwise run on past its own ends and spark.
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif');
-    f = f.replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;').replace('#include <color_fragment>', 'diffuseColor.rgb *= clamp(vTone, 0., 1.);');
-    sh.fragmentShader = f.replace('#include <opaque_fragment>', `${kind === 'hair' || kind === 'skin' ? SPARK : ''}${kind === 'hair' ? HAIR_TAIL : kind === 'eye' ? EYE_TAIL : kind === 'cloth' ? CLOTH_TAIL : ''}${TAIL}`);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;')
+      .replace(
+        '#include <color_vertex>',
+        '#include <color_vertex>\n#ifdef USE_COLOR\nvTone = color.rgb;\n#else\nvTone = vec3(1.);\n#endif',
+      );
+    f = f
+      .replace('#include <common>', '#include <common>\ncentroid varying vec3 vTone;')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb *= clamp(vTone, 0., 1.);');
+    sh.fragmentShader = f.replace(
+      '#include <opaque_fragment>',
+      `${kind === 'hair' || kind === 'skin' ? SPARK : ''}${kind === 'hair' ? HAIR_TAIL : kind === 'eye' ? EYE_TAIL : kind === 'cloth' ? CLOTH_TAIL : ''}${TAIL}`,
+    );
   };
   mat.customProgramCacheKey = () => `person-${kind}-${high}`;
   return mat;

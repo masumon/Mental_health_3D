@@ -1,4 +1,4 @@
 {
-  "names": {"hero": "রহিমা", "near": "পাশের মানুষ", "doctor": "ডাক্তার"},
+  "names": { "hero": "রহিমা", "near": "পাশের মানুষ", "doctor": "ডাক্তার" },
   "noFact": ["wg-onset-1", "wg-onset-2", "wg-onset-4", "wg-signs-4", "wg-help-1", "wg-close-1", "wg-close-2", "wg-close-3"]
 }

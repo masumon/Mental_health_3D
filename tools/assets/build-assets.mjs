@@ -49,22 +49,31 @@ function readPart(id) {
 }
 
 function merge(parts, clipBelow) {
-  const pos = [], nor = [], idx = [], key = new Map();
+  const pos = [],
+    nor = [],
+    idx = [],
+    key = new Map();
   for (const m of parts) {
     const remap = new Uint32Array(m.pos.length / 3);
     for (let i = 0; i < remap.length; i++) {
-      const x = m.pos[i * 3], y = m.pos[i * 3 + 1], z = m.pos[i * 3 + 2];
+      const x = m.pos[i * 3],
+        y = m.pos[i * 3 + 1],
+        z = m.pos[i * 3 + 2];
       const k = `${Math.round(x * 2e4)},${Math.round(y * 2e4)},${Math.round(z * 2e4)}`;
       let j = key.get(k);
       if (j === undefined) {
-        j = pos.length / 3; key.set(k, j);
-        pos.push(x, y, z); nor.push(0, 0, 0);
+        j = pos.length / 3;
+        key.set(k, j);
+        pos.push(x, y, z);
+        nor.push(0, 0, 0);
       }
       for (let c = 0; c < 3; c++) nor[j * 3 + c] += m.nor[i * 3 + c];
       remap[i] = j;
     }
     for (let t = 0; t < m.idx.length; t += 3) {
-      const a = remap[m.idx[t]], b = remap[m.idx[t + 1]], c = remap[m.idx[t + 2]];
+      const a = remap[m.idx[t]],
+        b = remap[m.idx[t + 1]],
+        c = remap[m.idx[t + 2]];
       if (a === b || b === c || a === c) continue;
       if (clipBelow !== undefined && Math.min(pos[a * 3 + 1], pos[b * 3 + 1], pos[c * 3 + 1]) < clipBelow) continue;
       idx.push(a, b, c);
@@ -72,14 +81,18 @@ function merge(parts, clipBelow) {
   }
   for (let i = 0; i < nor.length; i += 3) {
     const l = Math.hypot(nor[i], nor[i + 1], nor[i + 2]) || 1;
-    nor[i] /= l; nor[i + 1] /= l; nor[i + 2] /= l;
+    nor[i] /= l;
+    nor[i + 1] /= l;
+    nor[i + 2] /= l;
   }
   return compact(Float32Array.from(pos), Float32Array.from(nor), Uint32Array.from(idx));
 }
 
 function compact(pos, nor, idx) {
   const map = new Int32Array(pos.length / 3).fill(-1);
-  const p = [], n = [], out = new Uint32Array(idx.length);
+  const p = [],
+    n = [],
+    out = new Uint32Array(idx.length);
   for (let i = 0; i < idx.length; i++) {
     const v = idx[i];
     if (map[v] < 0) {
@@ -109,7 +122,8 @@ function rays() {
   const r = [];
   const g = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < AO_RAYS; i++) {
-    const z = Math.sqrt(1 - (i + 0.5) / AO_RAYS), s = Math.sqrt(1 - z * z);
+    const z = Math.sqrt(1 - (i + 0.5) / AO_RAYS),
+      s = Math.sqrt(1 - z * z);
     r.push(new THREE.Vector3(Math.cos(g * i) * s, Math.sin(g * i) * s, z));
   }
   return r;
@@ -118,10 +132,17 @@ const DIRS = rays();
 
 function occluder(meshes) {
   const g = new THREE.BufferGeometry();
-  const m = meshes.reduce((a, b) => {
-    a.off.push(a.v); a.v += b.pos.length / 3; a.i += b.idx.length; return a;
-  }, { off: [], v: 0, i: 0 });
-  const pos = new Float32Array(m.v * 3), idx = new Uint32Array(m.i);
+  const m = meshes.reduce(
+    (a, b) => {
+      a.off.push(a.v);
+      a.v += b.pos.length / 3;
+      a.i += b.idx.length;
+      return a;
+    },
+    { off: [], v: 0, i: 0 },
+  );
+  const pos = new Float32Array(m.v * 3),
+    idx = new Uint32Array(m.i);
   let k = 0;
   meshes.forEach((b, n) => {
     pos.set(b.pos, m.off[n] * 3);
@@ -134,14 +155,18 @@ function occluder(meshes) {
 }
 
 function bakeAO(m, occ, shade, dark) {
-  const n = m.pos.length / 3, ao = new Uint8Array(n * 4).fill(255);
+  const n = m.pos.length / 3,
+    ao = new Uint8Array(n * 4).fill(255);
   if (!occ) {
     if (dark) for (let i = 0; i < n; i++) if (dark(m.pos.subarray(i * 3, i * 3 + 3))) ao[i * 4] = ao[i * 4 + 1] = ao[i * 4 + 2] = 0;
     return ao;
   }
-  const far = occ.size * 0.45, eps = occ.size * 0.004;
-  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1);
-  const N = new THREE.Vector3(), ray = new THREE.Ray();
+  const far = occ.size * 0.45,
+    eps = occ.size * 0.004;
+  const q = new THREE.Quaternion(),
+    up = new THREE.Vector3(0, 0, 1);
+  const N = new THREE.Vector3(),
+    ray = new THREE.Ray();
   for (let i = 0; i < n; i++) {
     N.fromArray(m.nor, i * 3);
     q.setFromUnitVectors(up, N);
@@ -160,8 +185,16 @@ function bakeAO(m, occ, shade, dark) {
 
 /** Meshes that come from the second source. Each returns { mesh, shade?(position) } in body metres. */
 const FROM = { lungs, womb };
-const inPupil = ({ at, radius }) => (p) => Math.hypot(Math.abs(p[0]) - at[0], p[1] - at[1]) < radius * 1.02;
-const idsOf = (g) => g.ids ?? atlas.parts.filter((p) => p.system === g.match.system && new RegExp(g.match.name, 'i').test(p.name)).map((p) => p.id).concat(g.extra ?? []);
+const inPupil =
+  ({ at, radius }) =>
+  (p) =>
+    Math.hypot(Math.abs(p[0]) - at[0], p[1] - at[1]) < radius * 1.02;
+const idsOf = (g) =>
+  g.ids ??
+  atlas.parts
+    .filter((p) => p.system === g.match.system && new RegExp(g.match.name, 'i').test(p.name))
+    .map((p) => p.id)
+    .concat(g.extra ?? []);
 const bodyIds = (node) => [...new Set(idsOf(cfg.assets.body.find((g) => g.node === node)))];
 chest(bodyIds('ribcage'), bodyIds('diaphragm'));
 const report = {};
@@ -177,7 +210,20 @@ for (const [name, groups] of Object.entries(cfg.assets)) {
       continue;
     }
     const uniq = [...new Set(idsOf(g))];
-    base.set(g.node, { g, ids: uniq, mesh: simplify(inset(merge([...uniq.map(readPart), ...(g.join ? vessel(g.join.way, ...g.join.radius) : []), ...(g.pupil ? pupils(g.pupil) : [])], g.clipBelow), g.inset), g.ratio ?? 1) });
+    base.set(g.node, {
+      g,
+      ids: uniq,
+      mesh: simplify(
+        inset(
+          merge(
+            [...uniq.map(readPart), ...(g.join ? vessel(g.join.way, ...g.join.radius) : []), ...(g.pupil ? pupils(g.pupil) : [])],
+            g.clipBelow,
+          ),
+          g.inset,
+        ),
+        g.ratio ?? 1,
+      ),
+    });
   }
   const occs = new Map();
   const occFor = (g) => {
@@ -190,14 +236,17 @@ for (const [name, groups] of Object.entries(cfg.assets)) {
   };
   for (const [tier, k] of Object.entries(TIERS)) {
     const doc = new Document();
-    doc.getRoot().getAsset().copyright = 'BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International. Lungs, womb and ovaries: HuBMAP Human Reference Atlas, CC BY 4.0. Modified.';
-    const buf = doc.createBuffer(), scene = doc.createScene(name);
+    doc.getRoot().getAsset().copyright =
+      'BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International. Lungs, womb and ovaries: HuBMAP Human Reference Atlas, CC BY 4.0. Modified.';
+    const buf = doc.createBuffer(),
+      scene = doc.createScene(name);
     let tris = 0;
     for (const { g, ids, mesh } of base.values()) {
       const m = simplify(mesh, k);
       const ao = bakeAO(m, occFor(g), g.shade, g.pupil && inPupil(g.pupil));
       const acc = (type, arr, norm) => doc.createAccessor().setType(type).setArray(arr).setNormalized(!!norm).setBuffer(buf);
-      const prim = doc.createPrimitive()
+      const prim = doc
+        .createPrimitive()
         .setIndices(acc('SCALAR', m.pos.length / 3 < 65535 ? Uint16Array.from(m.idx) : m.idx))
         .setAttribute('POSITION', acc('VEC3', m.pos))
         .setAttribute('NORMAL', acc('VEC3', m.nor))
@@ -213,7 +262,8 @@ for (const [name, groups] of Object.entries(cfg.assets)) {
     );
     doc.createExtension(KHRMeshQuantization).setRequired(true);
     doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
-    const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
+    const io = new NodeIO()
+      .registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
       .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
     const bin = await io.writeBinary(doc);
     const file = `${name}${tier === 'lite' ? '.lite' : ''}.glb`;

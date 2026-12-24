@@ -1,956 +1,1090 @@
 {
- "version": "0.1.0",
- "note": "Named pictures of the living body that any story, page or test can ask for. Numbers are chosen for the picture and measure nobody. REVIEW REQUIRED.",
- "looks": {
-  "body": {
-   "note": "Whole person from outside in: brain and heart clear, everything else like glass.",
-   "solid": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "brainstem", "cerebellum", "heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins", "adrenals"],
-   "ghost": ["skin", "ribcage", "spine", "lungs", "diaphragm", "stomach", "bowel", "arm-bones", "hand-bones", "pelvis"]
-  },
-  "head": {
-   "note": "The brain inside the head.",
-   "solid": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "brainstem", "cerebellum", "eyes", "irises"],
-   "ghost": ["skin"]
-  },
-  "brain": {
-   "note": "Looking through the cortex at the deep parts.",
-   "solid": ["corpus-callosum", "thalamus", "hippocampus", "amygdala", "hypothalamus", "pituitary", "cingulate", "insula", "brainstem", "striatum"],
-   "ghost": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum"]
-  },
-  "chest": {
-   "note": "The heart between the lungs.",
-   "solid": ["heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins"],
-   "ghost": ["lungs", "diaphragm", "ribcage"]
-  },
-  "lungs": {
-   "note": "Breathing. The heart shows between the lungs.",
-   "solid": ["lungs", "diaphragm", "heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins"],
-   "ghost": ["ribcage", "airways"]
-  },
-  "belly": {
-   "note": "Stomach and bowel in front of the spine.",
-   "solid": ["stomach", "bowel"],
-   "ghost": ["skin", "spine", "diaphragm", "kidneys"]
-  },
-  "shoulders": {
-   "note": "Muscles of neck and shoulders on the real bones.",
-   "solid": ["neck-shoulder-muscles", "shoulder-girdle", "spine"],
-   "ghost": ["skin", "skull", "ribcage", "arm-bones"]
-  },
-  "arms": {
-   "note": "Both arms, for numbness, sweat and shaking.",
-   "solid": ["arm-bones", "shoulder-girdle", "neck-shoulder-muscles", "hand-bones"],
-   "ghost": ["skin", "spine", "ribcage", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital"]
-  },
-  "throat": {
-   "note": "Windpipe and neck muscles.",
-   "solid": ["airways", "voice-box", "thyroid"],
-   "ghost": ["skin", "spine", "neck-shoulder-muscles"]
-  },
-  "glands": {
-   "note": "From the base of the brain down to the glands on the kidneys.",
-   "solid": ["hypothalamus", "pituitary", "brainstem", "adrenals", "thyroid"],
-   "ghost": ["skin", "kidneys", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins"]
-  },
-  "gland-neck": {
-   "note": "The thyroid under the voice box, on the windpipe.",
-   "solid": ["thyroid", "voice-box", "airways"],
-   "ghost": ["skin", "spine", "neck-shoulder-muscles", "great-arteries"]
-  },
-  "eyes": {
-   "note": "Eyes, tear glands and the way down into the nose.",
-   "solid": ["eyes", "irises", "tear-glands", "nose"],
-   "ghost": ["skin"]
-  },
-  "nose": {
-   "note": "Air through the folds of the nose, and the way of a smell.",
-   "solid": ["nose", "airways", "hippocampus", "amygdala"],
-   "ghost": ["skin", "temporal", "prefrontal"]
-  },
-  "pelvis": {
-   "note": "Bladder and womb inside the hip bones. Only for a woman.",
-   "solid": ["bladder", "womb"],
-   "ghost": ["skin", "pelvis", "spine"]
-  },
-  "bladder": {
-   "note": "The bladder inside the hip bones.",
-   "solid": ["bladder"],
-   "ghost": ["skin", "pelvis", "spine"]
-  },
-  "adrenal": {
-   "note": "One adrenal gland on its kidney, cut to its inner layer by looking through.",
-   "solid": ["adrenal-core"],
-   "ghost": ["adrenals", "kidneys"]
-  },
-  "blood": {
-   "note": "Inside a blood vessel, many thousand times larger than life.",
-   "solid": ["vessel-wall", "red-cells", "blood-messengers"],
-   "ghost": []
-  },
-  "skin": {
-   "note": "A cut slice of skin, many times larger than life.",
-   "solid": ["skin-top", "skin-deep", "skin-fat", "sweat-gland", "sweat-drops", "skin-hair", "skin-muscle", "skin-vessels"],
-   "ghost": []
-  },
-  "synapse": {
-   "note": "Where one nerve cell ends and the next begins.",
-   "solid": ["nerve-pockets", "nerve-messengers", "nerve-doors", "nerve-next", "nerve-end"],
-   "ghost": []
-  },
-  "night": {
-   "note": "A night of sleep as a pool cut open. A picture of a comparison, not of an organ.",
-   "solid": ["night-water", "night-floor", "night-dreams"],
-   "ghost": []
-  },
-  "back": {
-   "note": "From behind: the cord inside the spine, up to the brain.",
-   "solid": ["thalamus", "insula", "cingulate", "brainstem"],
-   "ghost": ["skin", "spine", "ribcage", "pelvis", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum"]
-  },
-  "clock": {
-   "note": "The brain clock and the gland of the night.",
-   "solid": ["pineal", "hypothalamus"],
-   "ghost": ["brainstem", "thalamus", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum", "skin", "eyes"]
-  }
- },
- "bodies": {
-  "rest": {"heartRate": 70, "breathRate": 13, "breathDepth": 0.45, "tension": 0},
-  "alert": {"heartRate": 94, "breathRate": 18, "breathDepth": 0.5, "tension": 0.35},
-  "alarm": {"heartRate": 114, "breathRate": 24, "breathDepth": 0.6, "tension": 0.6},
-  "overbreathing": {"heartRate": 108, "breathRate": 30, "breathDepth": 0.75, "tension": 0.45},
-  "anger": {"heartRate": 108, "breathRate": 20, "breathDepth": 0.7, "tension": 0.75},
-  "low": {"heartRate": 66, "breathRate": 12, "breathDepth": 0.35, "tension": 0.15},
-  "easing": {"heartRate": 86, "breathRate": 13, "breathDepth": 0.6, "tension": 0.25},
-  "slow": {"heartRate": 76, "breathRate": 6, "breathDepth": 0.9, "tension": 0.08},
-  "asleep": {"heartRate": 58, "breathRate": 13, "breathDepth": 0.5, "tension": 0},
-  "dreaming": {"heartRate": 66, "breathRate": 16, "breathDepth": 0.45, "tension": 0}
- },
- "moments": {
-  "at-rest": {
-   "name": "শান্ত শরীর",
-   "look": "body",
-   "view": "person",
-   "body": "rest",
-   "highlight": [],
-   "labels": [],
-   "paths": [],
-   "ease": 8,
-   "simple": "হৃৎস্পন্দন ও শ্বাসের সংখ্যা একটা উদাহরণ, কারও মাপ নয়।",
-   "evidence": ["openstax-ans-control"]
-  },
-  "a-thought": {
-   "name": "একটা চিন্তা",
-   "look": "head",
-   "view": "head",
-   "body": "rest",
-   "highlight": ["prefrontal", "temporal"],
-   "labels": ["prefrontal"],
-   "paths": [],
-   "ease": 4,
-   "simple": "চিন্তা এক জায়গায় থাকে না, অনেক অংশ একসঙ্গে কাজ করে।",
-   "evidence": ["ninds-brain"]
-  },
-  "alarm-brain": {
-   "name": "মস্তিষ্ক বিপদ ভাবল",
-   "look": "brain",
-   "view": "network",
-   "body": "alert",
-   "highlight": ["amygdala", "hypothalamus"],
-   "labels": ["amygdala", "hypothalamus"],
-   "paths": ["threat-network"],
-   "ease": 3,
-   "simple": "অ্যামিগডালা \"ভয়ের সুইচ\" নয়। এটি ছাড়াও ভয় ও প্যানিক হতে পারে।",
-   "evidence": ["kyriakoulis-2025", "feinstein-2013", "fanselow-2018"]
-  },
-  "nerve-rush": {
-   "name": "স্নায়ুর দ্রুত ডাক",
-   "look": "body",
-   "view": "person",
-   "body": "alarm",
-   "highlight": ["heart-ventricles", "adrenals"],
-   "labels": [],
-   "paths": ["sympathetic"],
-   "ease": 3,
-   "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
-   "evidence": ["openstax-ans", "statpearls-stress"]
-  },
-  "adrenaline": {
-   "name": "অ্যাড্রিনালিন ছুটল",
-   "look": "glands",
-   "view": "adrenal",
-   "body": "alarm",
-   "highlight": ["adrenals"],
-   "labels": ["adrenals"],
-   "paths": ["sympathetic", "adrenaline"],
-   "ease": 3,
-   "simple": "কতটা বের হয়, মানুষ আর ঘটনাভেদে আলাদা।",
-   "evidence": ["openstax-adrenal", "carter-goldstein-2015"]
-  },
-  "heart-race": {
-   "name": "হৃৎপিণ্ড জোরে চলে",
-   "look": "chest",
-   "view": "heart",
-   "body": "alarm",
-   "highlight": ["heart-ventricles", "heart-atria"],
-   "labels": ["heart-ventricles"],
-   "paths": ["sympathetic"],
-   "ease": 3,
-   "simple": "রং আর গতি চোখে পড়ার জন্য একটু বাড়ানো।",
-   "evidence": ["openstax-ans", "mccorry-2007"]
-  },
-  "breath-fast": {
-   "name": "শ্বাস দ্রুত হয়",
-   "look": "lungs",
-   "view": "lungs",
-   "body": "overbreathing",
-   "highlight": ["lungs", "diaphragm"],
-   "labels": ["diaphragm"],
-   "paths": ["breath-nerve"],
-   "ease": 4,
-   "simple": "ফুসফুসের আকার সরল করে আঁকা।",
-   "evidence": ["openstax-breathing", "msd-hyperventilation"]
-  },
-  "light-head": {
-   "name": "মাথা হালকা লাগে",
-   "look": "head",
-   "view": "head",
-   "body": "overbreathing",
-   "highlight": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital"],
-   "labels": [],
-   "paths": [],
-   "ease": 4,
-   "simple": "মাথা ঘোরার আরও অনেক কারণ আছে। ছবিটা শুধু দ্রুত শ্বাসের কারণটা দেখায়।",
-   "evidence": ["msd-hyperventilation", "nhs-dizziness"]
-  },
-  "hands-tingle": {
-   "name": "হাত ঝিনঝিন করে",
-   "look": "arms",
-   "view": "arms",
-   "body": "overbreathing",
-   "highlight": ["arm-bones"],
-   "labels": [],
-   "paths": ["hand-feel"],
-   "ease": 4,
-   "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
-   "evidence": ["msd-hyperventilation", "nhs-pins-needles"]
-  },
-  "shaking": {
-   "name": "হাত কাঁপে, ঘাম হয়",
-   "look": "arms",
-   "view": "arms",
-   "body": "alarm",
-   "highlight": ["neck-shoulder-muscles"],
-   "labels": [],
-   "paths": ["motor", "sweat"],
-   "ease": 3,
-   "simple": "হাড় কাঁপে না, পেশি কাঁপায়। হাতের পেশি এই মডেলে নেই।",
-   "evidence": ["openstax-ans", "openstax-ans-control", "nhs-tremor"]
-  },
-  "muscles-tight": {
-   "name": "পেশি শক্ত হয়ে থাকে",
-   "look": "shoulders",
-   "view": "shoulders",
-   "body": "anger",
-   "highlight": ["neck-shoulder-muscles"],
-   "labels": ["neck-shoulder-muscles"],
-   "paths": ["motor"],
-   "ease": 5,
-   "simple": "শুধু ঘাড় ও কাঁধের পেশি আঁকা, শরীরের অন্য পেশিও শক্ত হতে পারে।",
-   "evidence": ["apa-stress"]
-  },
-  "head-tight": {
-   "name": "মাথায় চাপ",
-   "look": "shoulders",
-   "view": "neck",
-   "body": "alert",
-   "highlight": ["neck-shoulder-muscles"],
-   "labels": ["neck-shoulder-muscles"],
-   "paths": ["motor"],
-   "ease": 5,
-   "simple": "মাথাব্যথার কারণ অনেক। শক্ত পেশি তার একটা, একমাত্র নয়।",
-   "evidence": ["apa-stress", "nhs-wales-headache"]
-  },
-  "throat-tight": {
-   "name": "গলা চেপে আসে",
-   "look": "throat",
-   "view": "throat",
-   "body": "alert",
-   "highlight": ["airways", "neck-shoulder-muscles"],
-   "labels": ["airways"],
-   "paths": [],
-   "ease": 5,
-   "simple": "গলায় দলা লাগার ঠিক কারণ নিশ্চিত নয়।",
-   "evidence": ["hey-globus"]
-  },
-  "belly-knot": {
-   "name": "পেট মোচড়ায়",
-   "look": "belly",
-   "view": "belly",
-   "body": "alert",
-   "highlight": ["stomach", "bowel"],
-   "labels": ["stomach", "bowel"],
-   "paths": ["gut-brain"],
-   "ease": 5,
-   "simple": "চাপের সময় কারও হজম কমে, কারও উল্টো দ্রুত হয়।",
-   "evidence": ["statpearls-stress", "konturek-2011"]
-  },
-  "carrying": {
-   "name": "পেটে সন্তান, হরমোনের ডাক",
-   "look": "glands",
-   "view": "side",
-   "body": "alert",
-   "highlight": ["hypothalamus", "pituitary", "adrenals"],
-   "labels": ["pituitary", "adrenals"],
-   "paths": ["hpa"],
-   "ease": 8,
-   "simple": "বাইরের গড়নটুকু দেখানো। জরায়ু আর সন্তান আঁকা হয়নি।",
-   "evidence": ["msd-endocrine", "statpearls-cortisol"]
-  },
-  "slow-hormones": {
-   "name": "ধীর হরমোনের ডাক",
-   "look": "glands",
-   "view": "glands",
-   "body": "alert",
-   "highlight": ["hypothalamus", "pituitary", "adrenals"],
-   "labels": ["pituitary", "adrenals"],
-   "paths": ["hpa"],
-   "ease": 8,
-   "simple": "হরমোন রক্তে ভেসে যায়। রেখাটা শুধু দিক দেখায়।",
-   "evidence": ["msd-endocrine", "statpearls-cortisol"]
-  },
-  "cortisol": {
-   "name": "কর্টিসল সারা শরীরে",
-   "look": "glands",
-   "view": "glands",
-   "body": "alert",
-   "highlight": ["adrenals"],
-   "labels": ["adrenals"],
-   "paths": ["cortisol"],
-   "ease": 10,
-   "simple": "কর্টিসল খারাপ হরমোন নয়, রোজ সকালেও বাড়ে। সব চাপে এটা বাড়ে না।",
-   "evidence": ["mcewen-2019", "dickerson-kemeny-2004", "statpearls-cortisol"]
-  },
-  "own-brake": {
-   "name": "শরীরের নিজের ব্রেক",
-   "look": "brain",
-   "view": "brain",
-   "body": "easing",
-   "highlight": ["hippocampus", "hypothalamus", "pituitary"],
-   "labels": ["hypothalamus"],
-   "paths": ["cortisol-brake"],
-   "ease": 10,
-   "simple": "ফেরার পথে আরও অনেক অংশ কাজ করে, এখানে তিনটি দেখানো।",
-   "evidence": ["statpearls-stress", "statpearls-cortisol"]
-  },
-  "thinking-dims": {
-   "name": "গুছিয়ে ভাবা কঠিন হয়",
-   "look": "brain",
-   "view": "brain",
-   "body": "alert",
-   "highlight": ["amygdala"],
-   "labels": ["amygdala"],
-   "paths": ["threat-network"],
-   "ease": 5,
-   "simple": "কীভাবে হয়, তার বড় অংশ প্রাণীর ওপর গবেষণা থেকে জানা।",
-   "evidence": ["arnsten-2009", "yang-2018"],
-   "narrow": 0.35
-  },
-  "body-watched": {
-   "name": "শরীরের খবর বড় হয়ে লাগে",
-   "look": "brain",
-   "view": "brain",
-   "body": "alert",
-   "highlight": ["insula"],
-   "labels": ["insula"],
-   "paths": ["body-to-brain"],
-   "ease": 4,
-   "simple": "শরীরের অনুভূতি পড়তে ইনসুলার সঙ্গে আরও অনেক অংশ কাজ করে।",
-   "evidence": ["khalsa-2018"]
-  },
-  "fear-loop": {
-   "name": "ভয় আর শরীর একে অন্যকে বাড়ায়",
-   "look": "body",
-   "view": "person",
-   "body": "alarm",
-   "highlight": ["heart-ventricles"],
-   "labels": [],
-   "paths": ["body-to-brain", "sympathetic"],
-   "ease": 3,
-   "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
-   "evidence": ["ohst-2018", "khalsa-2018", "cntw-panic-2020"],
-   "narrow": 0.2
-  },
-  "far-away": {
-   "name": "নিজেকে দূরের লাগে",
-   "look": "brain",
-   "view": "brain",
-   "body": "alert",
-   "highlight": ["insula", "prefrontal"],
-   "labels": ["insula"],
-   "paths": [],
-   "ease": 6,
-   "simple": "মস্তিষ্কে ঠিক কী ঘটে, এখনো পুরো জানা নেই।",
-   "evidence": ["medford-2016", "msd-dpdr"],
-   "narrow": 0.45
-  },
-  "on-guard": {
-   "name": "সারাক্ষণ পাহারায়",
-   "look": "brain",
-   "view": "network",
-   "body": "alert",
-   "highlight": ["amygdala", "thalamus", "brainstem"],
-   "labels": ["amygdala"],
-   "paths": ["threat-network", "motor"],
-   "ease": 3,
-   "simple": "কোন অংশ কতটা কাজ করে, মানুষভেদে আলাদা।",
-   "evidence": ["nhs-ptsd", "kyriakoulis-2025"]
-  },
-  "memory-rings": {
-   "name": "পুরোনো স্মৃতি বেজে ওঠে",
-   "look": "brain",
-   "view": "network",
-   "body": "alert",
-   "highlight": ["hippocampus", "amygdala"],
-   "labels": ["hippocampus", "amygdala"],
-   "paths": ["threat-network"],
-   "ease": 4,
-   "simple": "স্মৃতি এক জায়গায় জমা থাকে না।",
-   "evidence": ["brewin-2018", "nimh-ptsd"]
-  },
-  "anger-rises": {
-   "name": "রাগে শরীর তৈরি হয়",
-   "look": "body",
-   "view": "upper",
-   "body": "anger",
-   "highlight": ["heart-ventricles", "great-arteries"],
-   "labels": [],
-   "paths": ["sympathetic", "motor"],
-   "ease": 3,
-   "simple": "রাগ আর ভয়ে শরীরের সাড়া অনেকটা একই রকম দেখায়।",
-   "evidence": ["shimbo-2024", "statpearls-stress"]
-  },
-  "low-energy": {
-   "name": "শরীর ভারী, ধীর",
-   "look": "body",
-   "view": "person",
-   "body": "low",
-   "highlight": [],
-   "labels": [],
-   "paths": [],
-   "ease": 10,
-   "simple": "মন খারাপে সবার শরীর এক রকম হয় না।",
-   "evidence": ["nhs-depression-symptoms", "nhs-tiredness"]
-  },
-  "little-pull": {
-   "name": "কিছুতেই টান নেই",
-   "look": "brain",
-   "view": "reward",
-   "body": "low",
-   "highlight": ["striatum"],
-   "labels": ["striatum"],
-   "paths": [],
-   "ease": 10,
-   "simple": "\"একটা রাসায়নিক কম বলেই এমন\", কথাটা প্রমাণিত নয়।",
-   "evidence": ["nhs-depression-symptoms", "moncrieff-2022"]
-  },
-  "pull": {
-   "name": "টান তৈরি হয়",
-   "look": "brain",
-   "view": "reward",
-   "body": "alert",
-   "highlight": ["striatum", "prefrontal"],
-   "labels": ["striatum"],
-   "paths": ["reward"],
-   "ease": 5,
-   "simple": "ডোপামিন \"আনন্দের হরমোন\" নয়, মূলত টান বা চাওয়ার সঙ্গে যুক্ত।",
-   "evidence": ["berridge-robinson-2016"]
-  },
-  "fond": {
-   "name": "কাউকে ভালো লাগা",
-   "look": "brain",
-   "view": "reward",
-   "body": "alert",
-   "highlight": ["striatum", "insula", "cingulate"],
-   "labels": ["striatum"],
-   "paths": ["reward"],
-   "ease": 6,
-   "simple": "অল্প কয়েকজনের মস্তিষ্কের ছবি থেকে জানা। ভালোবাসা মাপা যায় না।",
-   "evidence": ["acevedo-2012"]
-  },
-  "asleep": {"name": "ঘুম", "look": "head", "view": "head", "body": "asleep", "highlight": [], "labels": [], "paths": [], "ease": 12, "simple": "ঘুমের কয়েকটি ধাপ আছে, এখানে একটাই দেখানো।", "evidence": ["sharon-2024"]},
-  "dreaming": {"name": "স্বপ্ন", "look": "brain", "view": "brain", "body": "dreaming", "highlight": ["occipital", "amygdala", "hippocampus"], "labels": ["occipital", "hippocampus"], "paths": [], "ease": 8, "simple": "স্বপ্ন কেন হয়, এখনো জানা নেই।", "evidence": ["nir-tononi-2010", "sharon-2024"]},
-  "wide-awake": {
-   "name": "ঘুম আসে না",
-   "look": "brain",
-   "view": "network",
-   "body": "alert",
-   "highlight": ["hypothalamus", "amygdala", "insula"],
-   "labels": ["hypothalamus"],
-   "paths": ["threat-network"],
-   "ease": 6,
-   "simple": "ঘুম না আসার কারণ অনেক, দুশ্চিন্তা তার একটা।",
-   "evidence": ["goldstein-2013", "richards-2020"]
-  },
-  "slow-breath": {
-   "name": "ধীরে শ্বাস ছাড়া",
-   "look": "lungs",
-   "view": "lungs",
-   "body": "slow",
-   "highlight": ["lungs", "diaphragm"],
-   "labels": ["diaphragm"],
-   "paths": ["breath-nerve"],
-   "ease": 10,
-   "simple": "ঠিক কতবার শ্বাস, তা বাঁধা নেই। আরাম লাগলেই হলো।",
-   "evidence": ["nhs-breathing", "laborde-2022"]
-  },
-  "vagus-heart": {
-   "name": "ভেগাস স্নায়ু হৃৎপিণ্ড ধীর করে",
-   "look": "chest",
-   "view": "heart",
-   "body": "easing",
-   "highlight": ["heart-atria"],
-   "labels": ["heart-atria"],
-   "paths": ["vagus"],
-   "ease": 12,
-   "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
-   "evidence": ["mccorry-2007", "openstax-ans-control"]
-  },
-  "second-look": {
-   "name": "আরেকবার ভেবে দেখা",
-   "look": "brain",
-   "view": "brain",
-   "body": "easing",
-   "highlight": ["prefrontal", "cingulate"],
-   "labels": ["prefrontal"],
-   "paths": ["top-down"],
-   "ease": 8,
-   "simple": "সামনে থেকে অ্যামিগডালায় সরাসরি একটা তার, এমন নয়। পথটা সরল করা।",
-   "evidence": ["buhle-2014"]
-  },
-  "gut-wakes": {
-   "name": "পেট আবার চলে",
-   "look": "belly",
-   "view": "belly",
-   "body": "rest",
-   "highlight": ["stomach", "bowel"],
-   "labels": ["bowel"],
-   "paths": ["rest-digest"],
-   "ease": 10,
-   "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
-   "evidence": ["openstax-ans", "mccorry-2007"]
-  },
-  "settled": {
-   "name": "শরীর ফিরে এল",
-   "look": "body",
-   "view": "person",
-   "body": "rest",
-   "highlight": ["heart-ventricles"],
-   "labels": [],
-   "paths": ["vagus"],
-   "ease": 14,
-   "simple": "সময় মানুষভেদে আলাদা। কারও আবার ওঠে, আবার নামে।",
-   "evidence": ["statpearls-stress", "nhs-panic-disorder"]
-  },
-  "leaning-close": {
-   "name": "কেউ পাশে",
-   "look": "body",
-   "view": "upper",
-   "body": "easing",
-   "highlight": ["heart-ventricles"],
-   "labels": [],
-   "paths": ["body-to-brain"],
-   "ease": 10,
-   "simple": "কাছের মানুষের উপস্থিতি কার কতটা কাজে লাগে, আলাদা। আগে জিজ্ঞেস করতে হয়।",
-   "evidence": ["mindwell-helper", "mind-panic-help"]
-  },
-  "thyroid": {
-   "name": "থাইরয়েড",
-   "look": "gland-neck",
-   "view": "gland-neck",
-   "body": "rest",
-   "highlight": ["thyroid"],
-   "labels": ["thyroid", "voice-box"],
-   "paths": ["thyroid-call"],
-   "ease": 4,
-   "simple": "গ্রন্থিটা হাতে আঁকা, আকার মানুষভেদে আলাদা। কম না বেশি চলছে, শুধু রক্ত পরীক্ষায় জানা যায়।",
-   "evidence": ["cleveland-thyroid"]
-  },
-  "tears-rise": {
-   "name": "চোখের পানি",
-   "look": "eyes",
-   "view": "eyes",
-   "body": "low",
-   "highlight": ["tear-glands"],
-   "labels": ["tear-glands", "nose"],
-   "paths": ["tears"],
-   "ease": 4,
-   "simple": "পানির পথ আলো দিয়ে দেখানো। কান্নায় কার কেমন লাগবে, এক নয়।",
-   "evidence": ["cleveland-tears", "cleveland-crying", "aao-emotional-tears"]
-  },
-  "nose-air": {
-   "name": "নাক দিয়ে শ্বাস",
-   "look": "nose",
-   "view": "nose",
-   "body": "easing",
-   "highlight": ["nose"],
-   "labels": ["nose"],
-   "paths": ["air"],
-   "ease": 4,
-   "simple": "বাতাস চোখে দেখা যায় না, পথ বোঝাতে আঁকা।",
-   "evidence": ["cleveland-nose"]
-  },
-  "smell-back": {
-   "name": "গন্ধ থেকে মনে পড়া",
-   "look": "nose",
-   "view": "nose",
-   "body": "alert",
-   "highlight": ["hippocampus", "amygdala"],
-   "labels": ["nose", "amygdala"],
-   "paths": ["smell"],
-   "ease": 4,
-   "simple": "সবার হয় না। গন্ধ আর স্মৃতির পথ সরল করে আঁকা।",
-   "evidence": ["cleveland-nose", "vermetten-bremner-2003"]
-  },
-  "bladder-calls": {
-   "name": "বারবার টয়লেটের তাগিদ",
-   "look": "bladder",
-   "view": "pelvis",
-   "body": "alert",
-   "highlight": ["bladder"],
-   "labels": ["bladder"],
-   "paths": ["bladder-call"],
-   "ease": 4,
-   "simple": "থলি ভরা না হলেও তাগিদ লাগতে পারে। কারণ একটাই নয়।",
-   "evidence": ["mind-anxiety-symptoms"]
-  },
-  "cycle": {
-   "name": "মাসিকের হরমোনের পথ",
-   "look": "pelvis",
-   "view": "pelvis",
-   "body": "rest",
-   "highlight": ["womb"],
-   "labels": ["womb", "bladder"],
-   "paths": ["cycle-call"],
-   "ease": 4,
-   "simple": "হরমোন রক্তে যায়, এমন সোজা তারে নয়।",
-   "evidence": ["cleveland-stress-period", "cleveland-uterus"]
-  },
-  "cycle-brain": {
-   "name": "মস্তিষ্ক থেকে মাসিকের ডাক",
-   "look": "brain",
-   "view": "network",
-   "body": "alert",
-   "highlight": ["hypothalamus", "pituitary"],
-   "labels": ["hypothalamus", "pituitary"],
-   "paths": ["cycle-call"],
-   "ease": 4,
-   "simple": "এখান থেকে ডাক রক্তে নামে ডিম্বাশয়ে।",
-   "evidence": ["cleveland-stress-period"]
-  },
-  "adrenal-core": {
-   "name": "অ্যাড্রিনালের ভেতরে",
-   "look": "adrenal",
-   "view": "adrenal-close",
-   "body": "alarm",
-   "highlight": ["adrenal-core"],
-   "labels": ["adrenal-core", "adrenals"],
-   "paths": [],
-   "ease": 4,
-   "simple": "ভেতরের স্তর দেখতে বাইরেরটা কাচের মতো করা।",
-   "evidence": ["cleveland-adrenal", "statpearls-stress"]
-  },
-  "sweat": {
-   "name": "ঘাম",
-   "look": "skin",
-   "view": "skin-slice",
-   "body": "alarm",
-   "highlight": ["sweat-gland"],
-   "labels": ["sweat-gland", "sweat-drops"],
-   "paths": [],
-   "ease": 4,
-   "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
-   "evidence": ["cleveland-sweat-gland", "mind-anxiety-symptoms"]
-  },
-  "hair-rise": {
-   "name": "গায়ে কাঁটা",
-   "look": "skin",
-   "view": "skin-slice",
-   "body": "alarm",
-   "highlight": ["skin-muscle"],
-   "labels": ["skin-muscle", "skin-hair"],
-   "paths": [],
-   "ease": 4,
-   "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
-   "evidence": ["cleveland-goosebumps"]
-  },
-  "dry-skin": {
-   "name": "শুকনো, ফাটা ত্বক",
-   "look": "skin",
-   "view": "skin-slice",
-   "body": "easing",
-   "highlight": ["skin-top"],
-   "labels": ["skin-top", "skin-deep"],
-   "paths": [],
-   "ease": 4,
-   "simple": "ওপরের স্তরটা আলো করা। ফাটা দাগ এখানে আঁকা নেই।",
-   "evidence": ["nhs-wales-dermatitis"]
-  },
-  "blood-flow": {
-   "name": "রক্তের ভেতরে",
-   "look": "blood",
-   "view": "inside-blood",
-   "body": "alarm",
-   "highlight": ["blood-messengers"],
-   "labels": ["red-cells", "blood-messengers"],
-   "paths": [],
-   "ease": 4,
-   "simple": "হরমোন আসলে কণার চেয়ে অনেক ছোট আর সংখ্যায় আলাদা। চোখে পড়ার জন্য বড় করা।",
-   "evidence": ["cleveland-blood", "cleveland-hormones"]
-  },
-  "nerve-gap": {
-   "name": "দুই স্নায়ুর মাঝখানে",
-   "look": "synapse",
-   "view": "synapse",
-   "body": "alert",
-   "highlight": ["nerve-messengers"],
-   "labels": ["nerve-pockets", "nerve-messengers", "nerve-doors"],
-   "paths": [],
-   "ease": 4,
-   "simple": "একটা বার্তাবাহক মানে একটা অসুখ নয়। মাপ বাস্তবের মতো নয়।",
-   "evidence": ["cleveland-neurotransmitters"]
-  },
-  "night-pool": {
-   "name": "রাতের ঘুমের পাক",
-   "look": "night",
-   "view": "night-pool",
-   "body": "asleep",
-   "highlight": ["night-dreams"],
-   "labels": ["night-water", "night-floor", "night-dreams"],
-   "paths": ["night"],
-   "ease": 8,
-   "simple": "এটা তুলনা: পুকুর যত গভীর, ঘুম তত গভীর। কার রাত কেমন, তা এক নয়।",
-   "evidence": ["nhlbi-sleep"]
-  },
-  "pain-comes": {
-   "name": "ব্যথার খবর ওঠে",
-   "look": "back",
-   "view": "back",
-   "body": "alert",
-   "highlight": ["thalamus"],
-   "labels": ["spine", "thalamus"],
-   "paths": ["pain-call"],
-   "ease": 5,
-   "simple": "একটা পথ দেখানো, আসলে অনেক। ব্যথা যেকোনো জায়গা থেকে আসতে পারে।",
-   "evidence": ["iasp-pain", "ossipov-2010"]
-  },
-  "pain-loud": {
-   "name": "ব্যথার আওয়াজ বেড়ে গেছে",
-   "look": "back",
-   "view": "back",
-   "body": "alert",
-   "highlight": ["insula", "cingulate", "thalamus"],
-   "labels": ["insula"],
-   "paths": ["pain-loud"],
-   "ease": 5,
-   "simple": "রেখা মোটা মানে জোরে শোনা, নতুন আঘাত নয়।",
-   "evidence": ["finan-2013", "ossipov-2010"]
-  },
-  "pain-eases": {
-   "name": "মস্তিষ্ক আওয়াজ কমায়",
-   "look": "back",
-   "view": "back",
-   "body": "easing",
-   "highlight": ["brainstem"],
-   "labels": ["brainstem"],
-   "paths": ["pain-brake", "pain-soft"],
-   "ease": 6,
-   "simple": "কতটা কমে, তা একেকজনের একেক রকম।",
-   "evidence": ["ossipov-2010"]
-  },
-  "day-light": {
-   "name": "দিনের আলো আর ভেতরের ঘড়ি",
-   "look": "clock",
-   "view": "day-clock",
-   "body": "rest",
-   "highlight": ["hypothalamus", "pineal"],
-   "labels": ["hypothalamus", "pineal"],
-   "paths": ["day-light"],
-   "ease": 4,
-   "simple": "আলো চোখ দিয়ে ঘড়িতে যায়, ঘড়ি পিনিয়ালকে জানায়।",
-   "evidence": ["nhlbi-sleep-cycle", "statpearls-melatonin"]
-  },
-  "eyelid": {
-   "name": "চোখের পাতা লাফানো",
-   "look": "eyes",
-   "view": "eyes",
-   "body": "alert",
-   "highlight": ["eyes"],
-   "labels": ["eyes"],
-   "paths": ["lid-call"],
-   "ease": 4,
-   "simple": "ছোট পেশিটা এখানে আঁকা নেই, শুধু স্নায়ুর ডাক দেখানো।",
-   "evidence": ["nhs-twitching"]
-  },
-  "dry-eyes": {
-   "name": "চোখ শুকনো",
-   "look": "eyes",
-   "view": "eyes",
-   "body": "rest",
-   "highlight": ["eyes"],
-   "labels": ["eyes", "tear-glands"],
-   "paths": [],
-   "ease": 4,
-   "simple": "চোখ আর পানির গ্রন্থি। পলক কম পড়লে ওপরের ভেজা ভাব শুকায়।",
-   "evidence": ["cleveland-eye-strain", "cleveland-tears"]
-  },
-  "arms-close": {
-   "name": "হাতের ভেতরে",
-   "look": "arms",
-   "view": "hands",
-   "body": "alarm",
-   "highlight": ["hand-bones"],
-   "labels": ["hand-bones", "arm-bones"],
-   "paths": ["sympathetic"],
-   "ease": 4,
-   "simple": "হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
-   "evidence": ["mind-anxiety-symptoms"]
-  }
- },
- "shapes": {
-  "woman": { "name": "নারী", "knots": [[0.80, 0.97, 1.0, 0.95], [0.94, 1.03, 1.04, 0.95], [1.10, 0.88, 0.90, 0.95], [1.27, 0.89, 0.93, 0.94], [1.41, 0.86, 0.88, 0.93], [1.475, 0.82, 0.84, 1.0], [1.53, 0.91, 0.95, 0.96], [1.62, 0.97, 0.97, 0.97]],
-    "rises": [[0.075, 1.262, 0.085, 0.075, 0.036]] },
-  "expecting": { "name": "পেটে সন্তান", "knots": [[0.80, 0.99, 1.0, 0.95], [0.94, 1.05, 1.05, 0.95], [1.10, 0.93, 0.93, 0.95], [1.27, 0.90, 0.94, 0.94], [1.41, 0.86, 0.88, 0.93], [1.475, 0.82, 0.84, 1.0], [1.53, 0.91, 0.95, 0.96], [1.62, 0.97, 0.97, 0.97]],
-    "rises": [[0, 1.035, 0.13, 0.125, 0.115], [0.08, 1.258, 0.085, 0.075, 0.044]] },
-  "girl": { "name": "কিশোরী", "knots": [[0.80, 0.86, 0.88, 0.88], [0.94, 0.90, 0.90, 0.88], [1.10, 0.79, 0.82, 0.88], [1.27, 0.79, 0.83, 0.87], [1.41, 0.77, 0.80, 0.87], [1.475, 0.76, 0.80, 1.0], [1.53, 0.90, 0.95, 0.95], [1.62, 0.98, 0.98, 0.98]] },
-  "teen": { "name": "কিশোর", "knots": [[0.80, 0.84, 0.86, 0.90], [0.94, 0.84, 0.86, 0.90], [1.10, 0.81, 0.83, 0.90], [1.27, 0.81, 0.83, 0.89], [1.41, 0.82, 0.83, 0.89], [1.475, 0.80, 0.83, 1.0], [1.53, 0.92, 0.96, 0.95], [1.62, 0.98, 0.98, 0.98]] },
-  "child": { "name": "শিশু", "knots": [[0.80, 0.72, 0.80, 0.70], [0.94, 0.74, 0.84, 0.70], [1.10, 0.76, 0.88, 0.70], [1.27, 0.73, 0.84, 0.70], [1.41, 0.68, 0.76, 0.70], [1.475, 0.70, 0.76, 0.78], [1.54, 0.92, 0.97, 0.79], [1.75, 1.05, 1.03, 1.12]] }
- },
-"ages": [
-  {
-   "id": "child",
-   "name": "ছোটরা",
-   "rest": 18,
-   "breath": 5,
-   "rise": 1,
-   "topDown": 0.5,
-   "lines": ["ছোটদের হৃৎস্পন্দন এমনিতেই বড়দের চেয়ে দ্রুত।", "কষ্টের কথা মুখে আসে না। আসে পেটব্যথা, কান্না, আঁকড়ে ধরা, বিছানা ভেজানো।"],
-   "evidence": ["fleming-2011", "nhs-child-anxiety", "nimh-ptsd"],
-   "simple": "ছবির সংখ্যা একটা উদাহরণ, কোনো শিশুর মাপ নয়।"
-  },
-  {
-   "id": "teen",
-   "name": "কিশোর",
-   "rest": 4,
-   "breath": 1,
-   "rise": 1.1,
-   "topDown": 0.7,
-   "lines": ["ভেবে থামার অংশ সবার শেষে তৈরি হয়। তাই ঢেউটা জোরে লাগতে পারে।", "রাগ, চুপ হয়ে যাওয়া, স্কুল এড়ানো, এগুলোও কষ্টের ভাষা।"],
-   "evidence": ["nimh-teen-brain", "nhs-child-anxiety"],
-   "simple": "ঢেউ কতটা বড়, তা ছবির জন্য ধরা। বেশির ভাগ কিশোর সুস্থ বড় মানুষ হয়।"
-  },
-  {
-   "id": "adult",
-   "name": "বড়রা",
-   "rest": 0,
-   "breath": 0,
-   "rise": 1,
-   "topDown": 1,
-   "lines": ["কাজ, টাকা, সংসারের চাপে শরীর অনেক দিন তৈরি হয়ে থাকতে পারে।"],
-   "evidence": ["apa-stress"],
-   "simple": "সবার শরীর এক রকম সাড়া দেয় না।"
-  },
-  {
-   "id": "older",
-   "name": "বয়স্করা",
-   "rest": -4,
-   "breath": 0,
-   "rise": 0.7,
-   "topDown": 1,
-   "lines": ["বয়সে হৃৎস্পন্দন কম বাড়ে, রক্তচাপ বেশি বাড়তে পারে।", "বুক ধড়ফড় কম মানেই কষ্ট কম নয়। নতুন কোনো লক্ষণে আগে ডাক্তার।"],
-   "evidence": ["msd-ageing-heart", "grotle-2023"],
-   "simple": "এই তথ্য পরিশ্রমের সময়ের। মানসিক চাপেও এমন হবে, তা ধরে নেওয়া।"
-  }
- ],
- "messengers": [
-  {
-   "id": "noradrenaline",
-   "name": "নরঅ্যাড্রিনালিন",
-   "speed": "প্রায় সঙ্গে সঙ্গে",
-   "does": "হৃৎপিণ্ড জোরে চালায়, রক্তনালি সরু করে, শরীর সজাগ রাখে",
-   "moment": "nerve-rush",
-   "evidence": ["mccorry-2007", "carter-goldstein-2015", "openstax-ans"],
-   "from": "স্নায়ুর প্রান্ত ও অ্যাড্রিনাল",
-   "not": "একা \"ভয়\" তৈরি করে না"
-  },
-  {
-   "id": "adrenaline",
-   "name": "অ্যাড্রিনালিন",
-   "speed": "দ্রুত, রক্তে ভেসে",
-   "does": "হৃৎস্পন্দন, শ্বাসনালি আর পেশিকে তৈরি করে",
-   "moment": "adrenaline",
-   "evidence": ["openstax-adrenal", "statpearls-stress"],
-   "from": "অ্যাড্রিনালের ভেতরের অংশ",
-   "not": "শুধু ভয়ে নয়, খেলা, রাগ, আনন্দেও বাড়তে পারে"
-  },
-  {
-   "id": "cortisol",
-   "name": "কর্টিসল",
-   "speed": "ধীর: পরীক্ষায় ২১ থেকে ৪০ মিনিটে সবচেয়ে বেশি",
-   "does": "রক্তে শক্তি জোগায়, পরে নিজেই থামার খবর পাঠায়",
-   "moment": "cortisol",
-   "evidence": ["dickerson-kemeny-2004", "statpearls-cortisol", "mcewen-2019"],
-   "from": "অ্যাড্রিনালের বাইরের স্তর",
-   "not": "খারাপ হরমোন নয়; একবার মেপে চাপ বোঝা যায় না"
-  },
-  {
-   "id": "acetylcholine",
-   "name": "অ্যাসিটাইলকোলিন",
-   "speed": "প্রায় সঙ্গে সঙ্গে",
-   "does": "ভেগাসে হৃৎপিণ্ড ধীর করে, ঘামের স্নায়ুতে ঘাম আনে",
-   "moment": "vagus-heart",
-   "evidence": ["mccorry-2007", "openstax-ans-control"],
-   "from": "ভেগাস ও ঘামের স্নায়ু",
-   "not": "শুধু \"শান্তির\" রাসায়নিক নয়, কাজ জায়গাভেদে আলাদা"
-  },
-  {
-   "id": "dopamine",
-   "name": "ডোপামিন",
-   "speed": "ইশারা পেলেই দ্রুত",
-   "does": "কিছু পাওয়ার টান জাগায়",
-   "moment": "pull",
-   "evidence": ["berridge-robinson-2016"],
-   "from": "মাঝমস্তিষ্ক",
-   "not": "\"আনন্দের হরমোন\" নয়"
-  },
-  {
-   "id": "serotonin",
-   "name": "সেরোটোনিন",
-   "speed": "",
-   "does": "ঘুম, খিদে, মেজাজসহ অনেক কাজে জড়িত",
-   "moment": "little-pull",
-   "evidence": ["moncrieff-2022", "nhs-antidepressant-stop", "cleveland-serotonin", "jauhar-2023"],
-   "from": "ব্রেনস্টেম, আর শরীরে মূলত অন্ত্র",
-   "not": "কম বলেই বিষণ্নতা হয়, এর ধারাবাহিক প্রমাণ মেলেনি। গবেষকেরা একমত নন। ওষুধ নিজে থেকে বন্ধ নয়"
-  },
-  {
-   "id": "oxytocin",
-   "name": "অক্সিটোসিন",
-   "speed": "",
-   "does": "প্রসব ও বুকের দুধে নিশ্চিত কাজ আছে",
-   "moment": "fond",
-   "evidence": ["msd-endocrine", "nave-2015"],
-   "from": "হাইপোথ্যালামাসে তৈরি, পিটুইটারি থেকে ছাড়ে",
-   "not": "\"ভালোবাসার হরমোন\", এ কথা জোর দিয়ে বলা যায় না"
-  },
-  {
-   "id": "melatonin",
-   "name": "মেলাটোনিন",
-   "speed": "অন্ধকার নামলে ধীরে",
-   "does": "শরীরকে জানায় রাত হয়েছে",
-   "moment": "wide-awake",
-   "evidence": ["statpearls-melatonin"],
-   "from": "পিনিয়াল গ্রন্থি",
-   "not": "ঘুম পাড়িয়ে দেওয়ার সুইচ নয়; ডাক্তার ছাড়া ওষুধ হিসেবে নয়"
-  }
- ]
+  "version": "0.1.0",
+  "note": "Named pictures of the living body that any story, page or test can ask for. Numbers are chosen for the picture and measure nobody. REVIEW REQUIRED.",
+  "looks": {
+    "body": {
+      "note": "Whole person from outside in: brain and heart clear, everything else like glass.",
+      "solid": [
+        "prefrontal",
+        "motor-sensory",
+        "parietal",
+        "temporal",
+        "occipital",
+        "brainstem",
+        "cerebellum",
+        "heart-ventricles",
+        "heart-atria",
+        "coronary-arteries",
+        "great-arteries",
+        "pulmonary-arteries",
+        "great-veins",
+        "adrenals"
+      ],
+      "ghost": ["skin", "ribcage", "spine", "lungs", "diaphragm", "stomach", "bowel", "arm-bones", "hand-bones", "pelvis"]
+    },
+    "head": {
+      "note": "The brain inside the head.",
+      "solid": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "brainstem", "cerebellum", "eyes", "irises"],
+      "ghost": ["skin"]
+    },
+    "brain": {
+      "note": "Looking through the cortex at the deep parts.",
+      "solid": [
+        "corpus-callosum",
+        "thalamus",
+        "hippocampus",
+        "amygdala",
+        "hypothalamus",
+        "pituitary",
+        "cingulate",
+        "insula",
+        "brainstem",
+        "striatum"
+      ],
+      "ghost": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum"]
+    },
+    "chest": {
+      "note": "The heart between the lungs.",
+      "solid": ["heart-ventricles", "heart-atria", "coronary-arteries", "great-arteries", "pulmonary-arteries", "great-veins"],
+      "ghost": ["lungs", "diaphragm", "ribcage"]
+    },
+    "lungs": {
+      "note": "Breathing. The heart shows between the lungs.",
+      "solid": [
+        "lungs",
+        "diaphragm",
+        "heart-ventricles",
+        "heart-atria",
+        "coronary-arteries",
+        "great-arteries",
+        "pulmonary-arteries",
+        "great-veins"
+      ],
+      "ghost": ["ribcage", "airways"]
+    },
+    "belly": {
+      "note": "Stomach and bowel in front of the spine.",
+      "solid": ["stomach", "bowel"],
+      "ghost": ["skin", "spine", "diaphragm", "kidneys"]
+    },
+    "shoulders": {
+      "note": "Muscles of neck and shoulders on the real bones.",
+      "solid": ["neck-shoulder-muscles", "shoulder-girdle", "spine"],
+      "ghost": ["skin", "skull", "ribcage", "arm-bones"]
+    },
+    "arms": {
+      "note": "Both arms, for numbness, sweat and shaking.",
+      "solid": ["arm-bones", "shoulder-girdle", "neck-shoulder-muscles", "hand-bones"],
+      "ghost": ["skin", "spine", "ribcage", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital"]
+    },
+    "throat": {
+      "note": "Windpipe and neck muscles.",
+      "solid": ["airways", "voice-box", "thyroid"],
+      "ghost": ["skin", "spine", "neck-shoulder-muscles"]
+    },
+    "glands": {
+      "note": "From the base of the brain down to the glands on the kidneys.",
+      "solid": ["hypothalamus", "pituitary", "brainstem", "adrenals", "thyroid"],
+      "ghost": [
+        "skin",
+        "kidneys",
+        "prefrontal",
+        "motor-sensory",
+        "parietal",
+        "temporal",
+        "occipital",
+        "heart-ventricles",
+        "heart-atria",
+        "coronary-arteries",
+        "great-arteries",
+        "pulmonary-arteries",
+        "great-veins"
+      ]
+    },
+    "gland-neck": {
+      "note": "The thyroid under the voice box, on the windpipe.",
+      "solid": ["thyroid", "voice-box", "airways"],
+      "ghost": ["skin", "spine", "neck-shoulder-muscles", "great-arteries"]
+    },
+    "eyes": {
+      "note": "Eyes, tear glands and the way down into the nose.",
+      "solid": ["eyes", "irises", "tear-glands", "nose"],
+      "ghost": ["skin"]
+    },
+    "nose": {
+      "note": "Air through the folds of the nose, and the way of a smell.",
+      "solid": ["nose", "airways", "hippocampus", "amygdala"],
+      "ghost": ["skin", "temporal", "prefrontal"]
+    },
+    "pelvis": {
+      "note": "Bladder and womb inside the hip bones. Only for a woman.",
+      "solid": ["bladder", "womb"],
+      "ghost": ["skin", "pelvis", "spine"]
+    },
+    "bladder": {
+      "note": "The bladder inside the hip bones.",
+      "solid": ["bladder"],
+      "ghost": ["skin", "pelvis", "spine"]
+    },
+    "adrenal": {
+      "note": "One adrenal gland on its kidney, cut to its inner layer by looking through.",
+      "solid": ["adrenal-core"],
+      "ghost": ["adrenals", "kidneys"]
+    },
+    "blood": {
+      "note": "Inside a blood vessel, many thousand times larger than life.",
+      "solid": ["vessel-wall", "red-cells", "blood-messengers"],
+      "ghost": []
+    },
+    "skin": {
+      "note": "A cut slice of skin, many times larger than life.",
+      "solid": ["skin-top", "skin-deep", "skin-fat", "sweat-gland", "sweat-drops", "skin-hair", "skin-muscle", "skin-vessels"],
+      "ghost": []
+    },
+    "synapse": {
+      "note": "Where one nerve cell ends and the next begins.",
+      "solid": ["nerve-pockets", "nerve-messengers", "nerve-doors", "nerve-next", "nerve-end"],
+      "ghost": []
+    },
+    "night": {
+      "note": "A night of sleep as a pool cut open. A picture of a comparison, not of an organ.",
+      "solid": ["night-water", "night-floor", "night-dreams"],
+      "ghost": []
+    },
+    "back": {
+      "note": "From behind: the cord inside the spine, up to the brain.",
+      "solid": ["thalamus", "insula", "cingulate", "brainstem"],
+      "ghost": ["skin", "spine", "ribcage", "pelvis", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum"]
+    },
+    "clock": {
+      "note": "The brain clock and the gland of the night.",
+      "solid": ["pineal", "hypothalamus"],
+      "ghost": ["brainstem", "thalamus", "prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "cerebellum", "skin", "eyes"]
+    }
+  },
+  "bodies": {
+    "rest": { "heartRate": 70, "breathRate": 13, "breathDepth": 0.45, "tension": 0 },
+    "alert": { "heartRate": 94, "breathRate": 18, "breathDepth": 0.5, "tension": 0.35 },
+    "alarm": { "heartRate": 114, "breathRate": 24, "breathDepth": 0.6, "tension": 0.6 },
+    "overbreathing": { "heartRate": 108, "breathRate": 30, "breathDepth": 0.75, "tension": 0.45 },
+    "anger": { "heartRate": 108, "breathRate": 20, "breathDepth": 0.7, "tension": 0.75 },
+    "low": { "heartRate": 66, "breathRate": 12, "breathDepth": 0.35, "tension": 0.15 },
+    "easing": { "heartRate": 86, "breathRate": 13, "breathDepth": 0.6, "tension": 0.25 },
+    "slow": { "heartRate": 76, "breathRate": 6, "breathDepth": 0.9, "tension": 0.08 },
+    "asleep": { "heartRate": 58, "breathRate": 13, "breathDepth": 0.5, "tension": 0 },
+    "dreaming": { "heartRate": 66, "breathRate": 16, "breathDepth": 0.45, "tension": 0 }
+  },
+  "moments": {
+    "at-rest": {
+      "name": "শান্ত শরীর",
+      "look": "body",
+      "view": "person",
+      "body": "rest",
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "ease": 8,
+      "simple": "হৃৎস্পন্দন ও শ্বাসের সংখ্যা একটা উদাহরণ, কারও মাপ নয়।",
+      "evidence": ["openstax-ans-control"]
+    },
+    "a-thought": {
+      "name": "একটা চিন্তা",
+      "look": "head",
+      "view": "head",
+      "body": "rest",
+      "highlight": ["prefrontal", "temporal"],
+      "labels": ["prefrontal"],
+      "paths": [],
+      "ease": 4,
+      "simple": "চিন্তা এক জায়গায় থাকে না, অনেক অংশ একসঙ্গে কাজ করে।",
+      "evidence": ["ninds-brain"]
+    },
+    "alarm-brain": {
+      "name": "মস্তিষ্ক বিপদ ভাবল",
+      "look": "brain",
+      "view": "network",
+      "body": "alert",
+      "highlight": ["amygdala", "hypothalamus"],
+      "labels": ["amygdala", "hypothalamus"],
+      "paths": ["threat-network"],
+      "ease": 3,
+      "simple": "অ্যামিগডালা \"ভয়ের সুইচ\" নয়। এটি ছাড়াও ভয় ও প্যানিক হতে পারে।",
+      "evidence": ["kyriakoulis-2025", "feinstein-2013", "fanselow-2018"]
+    },
+    "nerve-rush": {
+      "name": "স্নায়ুর দ্রুত ডাক",
+      "look": "body",
+      "view": "person",
+      "body": "alarm",
+      "highlight": ["heart-ventricles", "adrenals"],
+      "labels": [],
+      "paths": ["sympathetic"],
+      "ease": 3,
+      "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
+      "evidence": ["openstax-ans", "statpearls-stress"]
+    },
+    "adrenaline": {
+      "name": "অ্যাড্রিনালিন ছুটল",
+      "look": "glands",
+      "view": "adrenal",
+      "body": "alarm",
+      "highlight": ["adrenals"],
+      "labels": ["adrenals"],
+      "paths": ["sympathetic", "adrenaline"],
+      "ease": 3,
+      "simple": "কতটা বের হয়, মানুষ আর ঘটনাভেদে আলাদা।",
+      "evidence": ["openstax-adrenal", "carter-goldstein-2015"]
+    },
+    "heart-race": {
+      "name": "হৃৎপিণ্ড জোরে চলে",
+      "look": "chest",
+      "view": "heart",
+      "body": "alarm",
+      "highlight": ["heart-ventricles", "heart-atria"],
+      "labels": ["heart-ventricles"],
+      "paths": ["sympathetic"],
+      "ease": 3,
+      "simple": "রং আর গতি চোখে পড়ার জন্য একটু বাড়ানো।",
+      "evidence": ["openstax-ans", "mccorry-2007"]
+    },
+    "breath-fast": {
+      "name": "শ্বাস দ্রুত হয়",
+      "look": "lungs",
+      "view": "lungs",
+      "body": "overbreathing",
+      "highlight": ["lungs", "diaphragm"],
+      "labels": ["diaphragm"],
+      "paths": ["breath-nerve"],
+      "ease": 4,
+      "simple": "ফুসফুসের আকার সরল করে আঁকা।",
+      "evidence": ["openstax-breathing", "msd-hyperventilation"]
+    },
+    "light-head": {
+      "name": "মাথা হালকা লাগে",
+      "look": "head",
+      "view": "head",
+      "body": "overbreathing",
+      "highlight": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital"],
+      "labels": [],
+      "paths": [],
+      "ease": 4,
+      "simple": "মাথা ঘোরার আরও অনেক কারণ আছে। ছবিটা শুধু দ্রুত শ্বাসের কারণটা দেখায়।",
+      "evidence": ["msd-hyperventilation", "nhs-dizziness"]
+    },
+    "hands-tingle": {
+      "name": "হাত ঝিনঝিন করে",
+      "look": "arms",
+      "view": "arms",
+      "body": "overbreathing",
+      "highlight": ["arm-bones"],
+      "labels": [],
+      "paths": ["hand-feel"],
+      "ease": 4,
+      "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
+      "evidence": ["msd-hyperventilation", "nhs-pins-needles"]
+    },
+    "shaking": {
+      "name": "হাত কাঁপে, ঘাম হয়",
+      "look": "arms",
+      "view": "arms",
+      "body": "alarm",
+      "highlight": ["neck-shoulder-muscles"],
+      "labels": [],
+      "paths": ["motor", "sweat"],
+      "ease": 3,
+      "simple": "হাড় কাঁপে না, পেশি কাঁপায়। হাতের পেশি এই মডেলে নেই।",
+      "evidence": ["openstax-ans", "openstax-ans-control", "nhs-tremor"]
+    },
+    "muscles-tight": {
+      "name": "পেশি শক্ত হয়ে থাকে",
+      "look": "shoulders",
+      "view": "shoulders",
+      "body": "anger",
+      "highlight": ["neck-shoulder-muscles"],
+      "labels": ["neck-shoulder-muscles"],
+      "paths": ["motor"],
+      "ease": 5,
+      "simple": "শুধু ঘাড় ও কাঁধের পেশি আঁকা, শরীরের অন্য পেশিও শক্ত হতে পারে।",
+      "evidence": ["apa-stress"]
+    },
+    "head-tight": {
+      "name": "মাথায় চাপ",
+      "look": "shoulders",
+      "view": "neck",
+      "body": "alert",
+      "highlight": ["neck-shoulder-muscles"],
+      "labels": ["neck-shoulder-muscles"],
+      "paths": ["motor"],
+      "ease": 5,
+      "simple": "মাথাব্যথার কারণ অনেক। শক্ত পেশি তার একটা, একমাত্র নয়।",
+      "evidence": ["apa-stress", "nhs-wales-headache"]
+    },
+    "throat-tight": {
+      "name": "গলা চেপে আসে",
+      "look": "throat",
+      "view": "throat",
+      "body": "alert",
+      "highlight": ["airways", "neck-shoulder-muscles"],
+      "labels": ["airways"],
+      "paths": [],
+      "ease": 5,
+      "simple": "গলায় দলা লাগার ঠিক কারণ নিশ্চিত নয়।",
+      "evidence": ["hey-globus"]
+    },
+    "belly-knot": {
+      "name": "পেট মোচড়ায়",
+      "look": "belly",
+      "view": "belly",
+      "body": "alert",
+      "highlight": ["stomach", "bowel"],
+      "labels": ["stomach", "bowel"],
+      "paths": ["gut-brain"],
+      "ease": 5,
+      "simple": "চাপের সময় কারও হজম কমে, কারও উল্টো দ্রুত হয়।",
+      "evidence": ["statpearls-stress", "konturek-2011"]
+    },
+    "carrying": {
+      "name": "পেটে সন্তান, হরমোনের ডাক",
+      "look": "glands",
+      "view": "side",
+      "body": "alert",
+      "highlight": ["hypothalamus", "pituitary", "adrenals"],
+      "labels": ["pituitary", "adrenals"],
+      "paths": ["hpa"],
+      "ease": 8,
+      "simple": "বাইরের গড়নটুকু দেখানো। জরায়ু আর সন্তান আঁকা হয়নি।",
+      "evidence": ["msd-endocrine", "statpearls-cortisol"]
+    },
+    "slow-hormones": {
+      "name": "ধীর হরমোনের ডাক",
+      "look": "glands",
+      "view": "glands",
+      "body": "alert",
+      "highlight": ["hypothalamus", "pituitary", "adrenals"],
+      "labels": ["pituitary", "adrenals"],
+      "paths": ["hpa"],
+      "ease": 8,
+      "simple": "হরমোন রক্তে ভেসে যায়। রেখাটা শুধু দিক দেখায়।",
+      "evidence": ["msd-endocrine", "statpearls-cortisol"]
+    },
+    "cortisol": {
+      "name": "কর্টিসল সারা শরীরে",
+      "look": "glands",
+      "view": "glands",
+      "body": "alert",
+      "highlight": ["adrenals"],
+      "labels": ["adrenals"],
+      "paths": ["cortisol"],
+      "ease": 10,
+      "simple": "কর্টিসল খারাপ হরমোন নয়, রোজ সকালেও বাড়ে। সব চাপে এটা বাড়ে না।",
+      "evidence": ["mcewen-2019", "dickerson-kemeny-2004", "statpearls-cortisol"]
+    },
+    "own-brake": {
+      "name": "শরীরের নিজের ব্রেক",
+      "look": "brain",
+      "view": "brain",
+      "body": "easing",
+      "highlight": ["hippocampus", "hypothalamus", "pituitary"],
+      "labels": ["hypothalamus"],
+      "paths": ["cortisol-brake"],
+      "ease": 10,
+      "simple": "ফেরার পথে আরও অনেক অংশ কাজ করে, এখানে তিনটি দেখানো।",
+      "evidence": ["statpearls-stress", "statpearls-cortisol"]
+    },
+    "thinking-dims": {
+      "name": "গুছিয়ে ভাবা কঠিন হয়",
+      "look": "brain",
+      "view": "brain",
+      "body": "alert",
+      "highlight": ["amygdala"],
+      "labels": ["amygdala"],
+      "paths": ["threat-network"],
+      "ease": 5,
+      "simple": "কীভাবে হয়, তার বড় অংশ প্রাণীর ওপর গবেষণা থেকে জানা।",
+      "evidence": ["arnsten-2009", "yang-2018"],
+      "narrow": 0.35
+    },
+    "body-watched": {
+      "name": "শরীরের খবর বড় হয়ে লাগে",
+      "look": "brain",
+      "view": "brain",
+      "body": "alert",
+      "highlight": ["insula"],
+      "labels": ["insula"],
+      "paths": ["body-to-brain"],
+      "ease": 4,
+      "simple": "শরীরের অনুভূতি পড়তে ইনসুলার সঙ্গে আরও অনেক অংশ কাজ করে।",
+      "evidence": ["khalsa-2018"]
+    },
+    "fear-loop": {
+      "name": "ভয় আর শরীর একে অন্যকে বাড়ায়",
+      "look": "body",
+      "view": "person",
+      "body": "alarm",
+      "highlight": ["heart-ventricles"],
+      "labels": [],
+      "paths": ["body-to-brain", "sympathetic"],
+      "ease": 3,
+      "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
+      "evidence": ["ohst-2018", "khalsa-2018", "cntw-panic-2020"],
+      "narrow": 0.2
+    },
+    "far-away": {
+      "name": "নিজেকে দূরের লাগে",
+      "look": "brain",
+      "view": "brain",
+      "body": "alert",
+      "highlight": ["insula", "prefrontal"],
+      "labels": ["insula"],
+      "paths": [],
+      "ease": 6,
+      "simple": "মস্তিষ্কে ঠিক কী ঘটে, এখনো পুরো জানা নেই।",
+      "evidence": ["medford-2016", "msd-dpdr"],
+      "narrow": 0.45
+    },
+    "on-guard": {
+      "name": "সারাক্ষণ পাহারায়",
+      "look": "brain",
+      "view": "network",
+      "body": "alert",
+      "highlight": ["amygdala", "thalamus", "brainstem"],
+      "labels": ["amygdala"],
+      "paths": ["threat-network", "motor"],
+      "ease": 3,
+      "simple": "কোন অংশ কতটা কাজ করে, মানুষভেদে আলাদা।",
+      "evidence": ["nhs-ptsd", "kyriakoulis-2025"]
+    },
+    "memory-rings": {
+      "name": "পুরোনো স্মৃতি বেজে ওঠে",
+      "look": "brain",
+      "view": "network",
+      "body": "alert",
+      "highlight": ["hippocampus", "amygdala"],
+      "labels": ["hippocampus", "amygdala"],
+      "paths": ["threat-network"],
+      "ease": 4,
+      "simple": "স্মৃতি এক জায়গায় জমা থাকে না।",
+      "evidence": ["brewin-2018", "nimh-ptsd"]
+    },
+    "anger-rises": {
+      "name": "রাগে শরীর তৈরি হয়",
+      "look": "body",
+      "view": "upper",
+      "body": "anger",
+      "highlight": ["heart-ventricles", "great-arteries"],
+      "labels": [],
+      "paths": ["sympathetic", "motor"],
+      "ease": 3,
+      "simple": "রাগ আর ভয়ে শরীরের সাড়া অনেকটা একই রকম দেখায়।",
+      "evidence": ["shimbo-2024", "statpearls-stress"]
+    },
+    "low-energy": {
+      "name": "শরীর ভারী, ধীর",
+      "look": "body",
+      "view": "person",
+      "body": "low",
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "ease": 10,
+      "simple": "মন খারাপে সবার শরীর এক রকম হয় না।",
+      "evidence": ["nhs-depression-symptoms", "nhs-tiredness"]
+    },
+    "little-pull": {
+      "name": "কিছুতেই টান নেই",
+      "look": "brain",
+      "view": "reward",
+      "body": "low",
+      "highlight": ["striatum"],
+      "labels": ["striatum"],
+      "paths": [],
+      "ease": 10,
+      "simple": "\"একটা রাসায়নিক কম বলেই এমন\", কথাটা প্রমাণিত নয়।",
+      "evidence": ["nhs-depression-symptoms", "moncrieff-2022"]
+    },
+    "pull": {
+      "name": "টান তৈরি হয়",
+      "look": "brain",
+      "view": "reward",
+      "body": "alert",
+      "highlight": ["striatum", "prefrontal"],
+      "labels": ["striatum"],
+      "paths": ["reward"],
+      "ease": 5,
+      "simple": "ডোপামিন \"আনন্দের হরমোন\" নয়, মূলত টান বা চাওয়ার সঙ্গে যুক্ত।",
+      "evidence": ["berridge-robinson-2016"]
+    },
+    "fond": {
+      "name": "কাউকে ভালো লাগা",
+      "look": "brain",
+      "view": "reward",
+      "body": "alert",
+      "highlight": ["striatum", "insula", "cingulate"],
+      "labels": ["striatum"],
+      "paths": ["reward"],
+      "ease": 6,
+      "simple": "অল্প কয়েকজনের মস্তিষ্কের ছবি থেকে জানা। ভালোবাসা মাপা যায় না।",
+      "evidence": ["acevedo-2012"]
+    },
+    "asleep": {
+      "name": "ঘুম",
+      "look": "head",
+      "view": "head",
+      "body": "asleep",
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "ease": 12,
+      "simple": "ঘুমের কয়েকটি ধাপ আছে, এখানে একটাই দেখানো।",
+      "evidence": ["sharon-2024"]
+    },
+    "dreaming": {
+      "name": "স্বপ্ন",
+      "look": "brain",
+      "view": "brain",
+      "body": "dreaming",
+      "highlight": ["occipital", "amygdala", "hippocampus"],
+      "labels": ["occipital", "hippocampus"],
+      "paths": [],
+      "ease": 8,
+      "simple": "স্বপ্ন কেন হয়, এখনো জানা নেই।",
+      "evidence": ["nir-tononi-2010", "sharon-2024"]
+    },
+    "wide-awake": {
+      "name": "ঘুম আসে না",
+      "look": "brain",
+      "view": "network",
+      "body": "alert",
+      "highlight": ["hypothalamus", "amygdala", "insula"],
+      "labels": ["hypothalamus"],
+      "paths": ["threat-network"],
+      "ease": 6,
+      "simple": "ঘুম না আসার কারণ অনেক, দুশ্চিন্তা তার একটা।",
+      "evidence": ["goldstein-2013", "richards-2020"]
+    },
+    "slow-breath": {
+      "name": "ধীরে শ্বাস ছাড়া",
+      "look": "lungs",
+      "view": "lungs",
+      "body": "slow",
+      "highlight": ["lungs", "diaphragm"],
+      "labels": ["diaphragm"],
+      "paths": ["breath-nerve"],
+      "ease": 10,
+      "simple": "ঠিক কতবার শ্বাস, তা বাঁধা নেই। আরাম লাগলেই হলো।",
+      "evidence": ["nhs-breathing", "laborde-2022"]
+    },
+    "vagus-heart": {
+      "name": "ভেগাস স্নায়ু হৃৎপিণ্ড ধীর করে",
+      "look": "chest",
+      "view": "heart",
+      "body": "easing",
+      "highlight": ["heart-atria"],
+      "labels": ["heart-atria"],
+      "paths": ["vagus"],
+      "ease": 12,
+      "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
+      "evidence": ["mccorry-2007", "openstax-ans-control"]
+    },
+    "second-look": {
+      "name": "আরেকবার ভেবে দেখা",
+      "look": "brain",
+      "view": "brain",
+      "body": "easing",
+      "highlight": ["prefrontal", "cingulate"],
+      "labels": ["prefrontal"],
+      "paths": ["top-down"],
+      "ease": 8,
+      "simple": "সামনে থেকে অ্যামিগডালায় সরাসরি একটা তার, এমন নয়। পথটা সরল করা।",
+      "evidence": ["buhle-2014"]
+    },
+    "gut-wakes": {
+      "name": "পেট আবার চলে",
+      "look": "belly",
+      "view": "belly",
+      "body": "rest",
+      "highlight": ["stomach", "bowel"],
+      "labels": ["bowel"],
+      "paths": ["rest-digest"],
+      "ease": 10,
+      "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
+      "evidence": ["openstax-ans", "mccorry-2007"]
+    },
+    "settled": {
+      "name": "শরীর ফিরে এল",
+      "look": "body",
+      "view": "person",
+      "body": "rest",
+      "highlight": ["heart-ventricles"],
+      "labels": [],
+      "paths": ["vagus"],
+      "ease": 14,
+      "simple": "সময় মানুষভেদে আলাদা। কারও আবার ওঠে, আবার নামে।",
+      "evidence": ["statpearls-stress", "nhs-panic-disorder"]
+    },
+    "leaning-close": {
+      "name": "কেউ পাশে",
+      "look": "body",
+      "view": "upper",
+      "body": "easing",
+      "highlight": ["heart-ventricles"],
+      "labels": [],
+      "paths": ["body-to-brain"],
+      "ease": 10,
+      "simple": "কাছের মানুষের উপস্থিতি কার কতটা কাজে লাগে, আলাদা। আগে জিজ্ঞেস করতে হয়।",
+      "evidence": ["mindwell-helper", "mind-panic-help"]
+    },
+    "thyroid": {
+      "name": "থাইরয়েড",
+      "look": "gland-neck",
+      "view": "gland-neck",
+      "body": "rest",
+      "highlight": ["thyroid"],
+      "labels": ["thyroid", "voice-box"],
+      "paths": ["thyroid-call"],
+      "ease": 4,
+      "simple": "গ্রন্থিটা হাতে আঁকা, আকার মানুষভেদে আলাদা। কম না বেশি চলছে, শুধু রক্ত পরীক্ষায় জানা যায়।",
+      "evidence": ["cleveland-thyroid"]
+    },
+    "tears-rise": {
+      "name": "চোখের পানি",
+      "look": "eyes",
+      "view": "eyes",
+      "body": "low",
+      "highlight": ["tear-glands"],
+      "labels": ["tear-glands", "nose"],
+      "paths": ["tears"],
+      "ease": 4,
+      "simple": "পানির পথ আলো দিয়ে দেখানো। কান্নায় কার কেমন লাগবে, এক নয়।",
+      "evidence": ["cleveland-tears", "cleveland-crying", "aao-emotional-tears"]
+    },
+    "nose-air": {
+      "name": "নাক দিয়ে শ্বাস",
+      "look": "nose",
+      "view": "nose",
+      "body": "easing",
+      "highlight": ["nose"],
+      "labels": ["nose"],
+      "paths": ["air"],
+      "ease": 4,
+      "simple": "বাতাস চোখে দেখা যায় না, পথ বোঝাতে আঁকা।",
+      "evidence": ["cleveland-nose"]
+    },
+    "smell-back": {
+      "name": "গন্ধ থেকে মনে পড়া",
+      "look": "nose",
+      "view": "nose",
+      "body": "alert",
+      "highlight": ["hippocampus", "amygdala"],
+      "labels": ["nose", "amygdala"],
+      "paths": ["smell"],
+      "ease": 4,
+      "simple": "সবার হয় না। গন্ধ আর স্মৃতির পথ সরল করে আঁকা।",
+      "evidence": ["cleveland-nose", "vermetten-bremner-2003"]
+    },
+    "bladder-calls": {
+      "name": "বারবার টয়লেটের তাগিদ",
+      "look": "bladder",
+      "view": "pelvis",
+      "body": "alert",
+      "highlight": ["bladder"],
+      "labels": ["bladder"],
+      "paths": ["bladder-call"],
+      "ease": 4,
+      "simple": "থলি ভরা না হলেও তাগিদ লাগতে পারে। কারণ একটাই নয়।",
+      "evidence": ["mind-anxiety-symptoms"]
+    },
+    "cycle": {
+      "name": "মাসিকের হরমোনের পথ",
+      "look": "pelvis",
+      "view": "pelvis",
+      "body": "rest",
+      "highlight": ["womb"],
+      "labels": ["womb", "bladder"],
+      "paths": ["cycle-call"],
+      "ease": 4,
+      "simple": "হরমোন রক্তে যায়, এমন সোজা তারে নয়।",
+      "evidence": ["cleveland-stress-period", "cleveland-uterus"]
+    },
+    "cycle-brain": {
+      "name": "মস্তিষ্ক থেকে মাসিকের ডাক",
+      "look": "brain",
+      "view": "network",
+      "body": "alert",
+      "highlight": ["hypothalamus", "pituitary"],
+      "labels": ["hypothalamus", "pituitary"],
+      "paths": ["cycle-call"],
+      "ease": 4,
+      "simple": "এখান থেকে ডাক রক্তে নামে ডিম্বাশয়ে।",
+      "evidence": ["cleveland-stress-period"]
+    },
+    "adrenal-core": {
+      "name": "অ্যাড্রিনালের ভেতরে",
+      "look": "adrenal",
+      "view": "adrenal-close",
+      "body": "alarm",
+      "highlight": ["adrenal-core"],
+      "labels": ["adrenal-core", "adrenals"],
+      "paths": [],
+      "ease": 4,
+      "simple": "ভেতরের স্তর দেখতে বাইরেরটা কাচের মতো করা।",
+      "evidence": ["cleveland-adrenal", "statpearls-stress"]
+    },
+    "sweat": {
+      "name": "ঘাম",
+      "look": "skin",
+      "view": "skin-slice",
+      "body": "alarm",
+      "highlight": ["sweat-gland"],
+      "labels": ["sweat-gland", "sweat-drops"],
+      "paths": [],
+      "ease": 4,
+      "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
+      "evidence": ["cleveland-sweat-gland", "mind-anxiety-symptoms"]
+    },
+    "hair-rise": {
+      "name": "গায়ে কাঁটা",
+      "look": "skin",
+      "view": "skin-slice",
+      "body": "alarm",
+      "highlight": ["skin-muscle"],
+      "labels": ["skin-muscle", "skin-hair"],
+      "paths": [],
+      "ease": 4,
+      "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
+      "evidence": ["cleveland-goosebumps"]
+    },
+    "dry-skin": {
+      "name": "শুকনো, ফাটা ত্বক",
+      "look": "skin",
+      "view": "skin-slice",
+      "body": "easing",
+      "highlight": ["skin-top"],
+      "labels": ["skin-top", "skin-deep"],
+      "paths": [],
+      "ease": 4,
+      "simple": "ওপরের স্তরটা আলো করা। ফাটা দাগ এখানে আঁকা নেই।",
+      "evidence": ["nhs-wales-dermatitis"]
+    },
+    "blood-flow": {
+      "name": "রক্তের ভেতরে",
+      "look": "blood",
+      "view": "inside-blood",
+      "body": "alarm",
+      "highlight": ["blood-messengers"],
+      "labels": ["red-cells", "blood-messengers"],
+      "paths": [],
+      "ease": 4,
+      "simple": "হরমোন আসলে কণার চেয়ে অনেক ছোট আর সংখ্যায় আলাদা। চোখে পড়ার জন্য বড় করা।",
+      "evidence": ["cleveland-blood", "cleveland-hormones"]
+    },
+    "nerve-gap": {
+      "name": "দুই স্নায়ুর মাঝখানে",
+      "look": "synapse",
+      "view": "synapse",
+      "body": "alert",
+      "highlight": ["nerve-messengers"],
+      "labels": ["nerve-pockets", "nerve-messengers", "nerve-doors"],
+      "paths": [],
+      "ease": 4,
+      "simple": "একটা বার্তাবাহক মানে একটা অসুখ নয়। মাপ বাস্তবের মতো নয়।",
+      "evidence": ["cleveland-neurotransmitters"]
+    },
+    "night-pool": {
+      "name": "রাতের ঘুমের পাক",
+      "look": "night",
+      "view": "night-pool",
+      "body": "asleep",
+      "highlight": ["night-dreams"],
+      "labels": ["night-water", "night-floor", "night-dreams"],
+      "paths": ["night"],
+      "ease": 8,
+      "simple": "এটা তুলনা: পুকুর যত গভীর, ঘুম তত গভীর। কার রাত কেমন, তা এক নয়।",
+      "evidence": ["nhlbi-sleep"]
+    },
+    "pain-comes": {
+      "name": "ব্যথার খবর ওঠে",
+      "look": "back",
+      "view": "back",
+      "body": "alert",
+      "highlight": ["thalamus"],
+      "labels": ["spine", "thalamus"],
+      "paths": ["pain-call"],
+      "ease": 5,
+      "simple": "একটা পথ দেখানো, আসলে অনেক। ব্যথা যেকোনো জায়গা থেকে আসতে পারে।",
+      "evidence": ["iasp-pain", "ossipov-2010"]
+    },
+    "pain-loud": {
+      "name": "ব্যথার আওয়াজ বেড়ে গেছে",
+      "look": "back",
+      "view": "back",
+      "body": "alert",
+      "highlight": ["insula", "cingulate", "thalamus"],
+      "labels": ["insula"],
+      "paths": ["pain-loud"],
+      "ease": 5,
+      "simple": "রেখা মোটা মানে জোরে শোনা, নতুন আঘাত নয়।",
+      "evidence": ["finan-2013", "ossipov-2010"]
+    },
+    "pain-eases": {
+      "name": "মস্তিষ্ক আওয়াজ কমায়",
+      "look": "back",
+      "view": "back",
+      "body": "easing",
+      "highlight": ["brainstem"],
+      "labels": ["brainstem"],
+      "paths": ["pain-brake", "pain-soft"],
+      "ease": 6,
+      "simple": "কতটা কমে, তা একেকজনের একেক রকম।",
+      "evidence": ["ossipov-2010"]
+    },
+    "day-light": {
+      "name": "দিনের আলো আর ভেতরের ঘড়ি",
+      "look": "clock",
+      "view": "day-clock",
+      "body": "rest",
+      "highlight": ["hypothalamus", "pineal"],
+      "labels": ["hypothalamus", "pineal"],
+      "paths": ["day-light"],
+      "ease": 4,
+      "simple": "আলো চোখ দিয়ে ঘড়িতে যায়, ঘড়ি পিনিয়ালকে জানায়।",
+      "evidence": ["nhlbi-sleep-cycle", "statpearls-melatonin"]
+    },
+    "eyelid": {
+      "name": "চোখের পাতা লাফানো",
+      "look": "eyes",
+      "view": "eyes",
+      "body": "alert",
+      "highlight": ["eyes"],
+      "labels": ["eyes"],
+      "paths": ["lid-call"],
+      "ease": 4,
+      "simple": "ছোট পেশিটা এখানে আঁকা নেই, শুধু স্নায়ুর ডাক দেখানো।",
+      "evidence": ["nhs-twitching"]
+    },
+    "dry-eyes": {
+      "name": "চোখ শুকনো",
+      "look": "eyes",
+      "view": "eyes",
+      "body": "rest",
+      "highlight": ["eyes"],
+      "labels": ["eyes", "tear-glands"],
+      "paths": [],
+      "ease": 4,
+      "simple": "চোখ আর পানির গ্রন্থি। পলক কম পড়লে ওপরের ভেজা ভাব শুকায়।",
+      "evidence": ["cleveland-eye-strain", "cleveland-tears"]
+    },
+    "arms-close": {
+      "name": "হাতের ভেতরে",
+      "look": "arms",
+      "view": "hands",
+      "body": "alarm",
+      "highlight": ["hand-bones"],
+      "labels": ["hand-bones", "arm-bones"],
+      "paths": ["sympathetic"],
+      "ease": 4,
+      "simple": "হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
+      "evidence": ["mind-anxiety-symptoms"]
+    }
+  },
+  "shapes": {
+    "woman": {
+      "name": "নারী",
+      "knots": [
+        [0.8, 0.97, 1.0, 0.95],
+        [0.94, 1.03, 1.04, 0.95],
+        [1.1, 0.88, 0.9, 0.95],
+        [1.27, 0.89, 0.93, 0.94],
+        [1.41, 0.86, 0.88, 0.93],
+        [1.475, 0.82, 0.84, 1.0],
+        [1.53, 0.91, 0.95, 0.96],
+        [1.62, 0.97, 0.97, 0.97]
+      ],
+      "rises": [[0.075, 1.262, 0.085, 0.075, 0.036]]
+    },
+    "expecting": {
+      "name": "পেটে সন্তান",
+      "knots": [
+        [0.8, 0.99, 1.0, 0.95],
+        [0.94, 1.05, 1.05, 0.95],
+        [1.1, 0.93, 0.93, 0.95],
+        [1.27, 0.9, 0.94, 0.94],
+        [1.41, 0.86, 0.88, 0.93],
+        [1.475, 0.82, 0.84, 1.0],
+        [1.53, 0.91, 0.95, 0.96],
+        [1.62, 0.97, 0.97, 0.97]
+      ],
+      "rises": [
+        [0, 1.035, 0.13, 0.125, 0.115],
+        [0.08, 1.258, 0.085, 0.075, 0.044]
+      ]
+    },
+    "girl": {
+      "name": "কিশোরী",
+      "knots": [
+        [0.8, 0.86, 0.88, 0.88],
+        [0.94, 0.9, 0.9, 0.88],
+        [1.1, 0.79, 0.82, 0.88],
+        [1.27, 0.79, 0.83, 0.87],
+        [1.41, 0.77, 0.8, 0.87],
+        [1.475, 0.76, 0.8, 1.0],
+        [1.53, 0.9, 0.95, 0.95],
+        [1.62, 0.98, 0.98, 0.98]
+      ]
+    },
+    "teen": {
+      "name": "কিশোর",
+      "knots": [
+        [0.8, 0.84, 0.86, 0.9],
+        [0.94, 0.84, 0.86, 0.9],
+        [1.1, 0.81, 0.83, 0.9],
+        [1.27, 0.81, 0.83, 0.89],
+        [1.41, 0.82, 0.83, 0.89],
+        [1.475, 0.8, 0.83, 1.0],
+        [1.53, 0.92, 0.96, 0.95],
+        [1.62, 0.98, 0.98, 0.98]
+      ]
+    },
+    "child": {
+      "name": "শিশু",
+      "knots": [
+        [0.8, 0.72, 0.8, 0.7],
+        [0.94, 0.74, 0.84, 0.7],
+        [1.1, 0.76, 0.88, 0.7],
+        [1.27, 0.73, 0.84, 0.7],
+        [1.41, 0.68, 0.76, 0.7],
+        [1.475, 0.7, 0.76, 0.78],
+        [1.54, 0.92, 0.97, 0.79],
+        [1.75, 1.05, 1.03, 1.12]
+      ]
+    }
+  },
+  "ages": [
+    {
+      "id": "child",
+      "name": "ছোটরা",
+      "rest": 18,
+      "breath": 5,
+      "rise": 1,
+      "topDown": 0.5,
+      "lines": ["ছোটদের হৃৎস্পন্দন এমনিতেই বড়দের চেয়ে দ্রুত।", "কষ্টের কথা মুখে আসে না। আসে পেটব্যথা, কান্না, আঁকড়ে ধরা, বিছানা ভেজানো।"],
+      "evidence": ["fleming-2011", "nhs-child-anxiety", "nimh-ptsd"],
+      "simple": "ছবির সংখ্যা একটা উদাহরণ, কোনো শিশুর মাপ নয়।"
+    },
+    {
+      "id": "teen",
+      "name": "কিশোর",
+      "rest": 4,
+      "breath": 1,
+      "rise": 1.1,
+      "topDown": 0.7,
+      "lines": ["ভেবে থামার অংশ তৈরি হয় শেষের দিকে। তাই ঢেউটা জোরে লাগতে পারে।", "রাগ, চুপ হয়ে যাওয়া, স্কুল এড়ানো, এগুলোও কষ্টের ভাষা।"],
+      "evidence": ["nimh-teen-brain", "nhs-child-anxiety"],
+      "simple": "ঢেউ কতটা বড়, তা ছবির জন্য ধরা। বেশির ভাগ কিশোর সুস্থ বড় মানুষ হয়।"
+    },
+    {
+      "id": "adult",
+      "name": "বড়রা",
+      "rest": 0,
+      "breath": 0,
+      "rise": 1,
+      "topDown": 1,
+      "lines": ["কাজ, টাকা, সংসারের চাপে শরীর অনেক দিন তৈরি হয়ে থাকতে পারে।"],
+      "evidence": ["apa-stress"],
+      "simple": "সবার শরীর এক রকম সাড়া দেয় না।"
+    },
+    {
+      "id": "older",
+      "name": "বয়স্করা",
+      "rest": -4,
+      "breath": 0,
+      "rise": 0.7,
+      "topDown": 1,
+      "lines": ["বয়সে হৃৎস্পন্দন কম বাড়ে, রক্তচাপ বেশি বাড়তে পারে।", "বুক ধড়ফড় কম মানেই কষ্ট কম নয়। নতুন কোনো লক্ষণে আগে ডাক্তার।"],
+      "evidence": ["msd-ageing-heart", "grotle-2023"],
+      "simple": "এই তথ্য পরিশ্রমের সময়ের। মানসিক চাপেও এমন হবে, তা ধরে নেওয়া।"
+    }
+  ],
+  "messengers": [
+    {
+      "id": "noradrenaline",
+      "name": "নরঅ্যাড্রিনালিন",
+      "speed": "প্রায় সঙ্গে সঙ্গে",
+      "does": "হৃৎপিণ্ড জোরে চালায়, রক্তনালি সরু করে, শরীর সজাগ রাখে",
+      "moment": "nerve-rush",
+      "evidence": ["mccorry-2007", "carter-goldstein-2015", "openstax-ans"],
+      "from": "স্নায়ুর প্রান্ত ও অ্যাড্রিনাল",
+      "not": "একা \"ভয়\" তৈরি করে না"
+    },
+    {
+      "id": "adrenaline",
+      "name": "অ্যাড্রিনালিন",
+      "speed": "দ্রুত, রক্তে ভেসে",
+      "does": "হৃৎস্পন্দন, শ্বাসনালি আর পেশিকে তৈরি করে",
+      "moment": "adrenaline",
+      "evidence": ["openstax-adrenal", "statpearls-stress"],
+      "from": "অ্যাড্রিনালের ভেতরের অংশ",
+      "not": "শুধু ভয়ে নয়, খেলা, রাগ, আনন্দেও বাড়তে পারে"
+    },
+    {
+      "id": "cortisol",
+      "name": "কর্টিসল",
+      "speed": "ধীর: পরীক্ষায় ২১ থেকে ৪০ মিনিটে সবচেয়ে বেশি",
+      "does": "রক্তে শক্তি জোগায়, পরে নিজেই থামার খবর পাঠায়",
+      "moment": "cortisol",
+      "evidence": ["dickerson-kemeny-2004", "statpearls-cortisol", "mcewen-2019"],
+      "from": "অ্যাড্রিনালের বাইরের স্তর",
+      "not": "খারাপ হরমোন নয়; একবার মেপে চাপ বোঝা যায় না"
+    },
+    {
+      "id": "acetylcholine",
+      "name": "অ্যাসিটাইলকোলিন",
+      "speed": "প্রায় সঙ্গে সঙ্গে",
+      "does": "ভেগাসে হৃৎপিণ্ড ধীর করে, ঘামের স্নায়ুতে ঘাম আনে",
+      "moment": "vagus-heart",
+      "evidence": ["mccorry-2007", "openstax-ans-control"],
+      "from": "ভেগাস ও ঘামের স্নায়ু",
+      "not": "শুধু \"শান্তির\" রাসায়নিক নয়, কাজ জায়গাভেদে আলাদা"
+    },
+    {
+      "id": "dopamine",
+      "name": "ডোপামিন",
+      "speed": "ইশারা পেলেই দ্রুত",
+      "does": "কিছু পাওয়ার টান জাগায়",
+      "moment": "pull",
+      "evidence": ["berridge-robinson-2016"],
+      "from": "মাঝমস্তিষ্ক",
+      "not": "\"আনন্দের হরমোন\" নয়"
+    },
+    {
+      "id": "serotonin",
+      "name": "সেরোটোনিন",
+      "speed": "",
+      "does": "ঘুম, খিদে, মেজাজসহ অনেক কাজে জড়িত",
+      "moment": "little-pull",
+      "evidence": ["moncrieff-2022", "nhs-antidepressant-stop", "cleveland-serotonin", "jauhar-2023"],
+      "from": "ব্রেনস্টেম, আর শরীরে মূলত অন্ত্র",
+      "not": "কম বলেই বিষণ্নতা হয়, এর ধারাবাহিক প্রমাণ মেলেনি। গবেষকেরা একমত নন। ওষুধ নিজে থেকে বন্ধ নয়"
+    },
+    {
+      "id": "oxytocin",
+      "name": "অক্সিটোসিন",
+      "speed": "",
+      "does": "জরায়ু সংকোচন ও বুকের দুধ নামানোয় কাজ আছে",
+      "moment": "fond",
+      "evidence": ["msd-endocrine", "nave-2015"],
+      "from": "হাইপোথ্যালামাসে তৈরি, পিটুইটারি থেকে ছাড়ে",
+      "not": "\"ভালোবাসার হরমোন\", এ কথা জোর দিয়ে বলা যায় না"
+    },
+    {
+      "id": "melatonin",
+      "name": "মেলাটোনিন",
+      "speed": "অন্ধকার নামলে ধীরে",
+      "does": "শরীরকে জানায় রাত হয়েছে",
+      "moment": "wide-awake",
+      "evidence": ["statpearls-melatonin"],
+      "from": "পিনিয়াল গ্রন্থি",
+      "not": "ঘুম পাড়িয়ে দেওয়ার সুইচ নয়; ডাক্তার ছাড়া ওষুধ হিসেবে নয়"
+    }
+  ]
 }

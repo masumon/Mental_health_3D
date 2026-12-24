@@ -10,11 +10,10 @@ Looked at on 2026-12-24 by the cloud test agent, on contact sheets of the stills
 
 ## Safety first: take these out of the frame
 
+*(2026-12-24 PC: `ca-heat-2` already uses `body`, `lo-close-3` moved to `lit` in the sunlit room away from the railing, and `af-brain-4`/`af-close-5` moved from `river` to `yard`.)*
+
 | Story | Scene | What is in view |
 |---|---|---|
-| `children-away` | `ca-heat-2` | ceiling fan |
-| `low-mood` | `lo-close-3` | he stands by a balcony railing |
-| `after-flood` | `af-brain-4`, `af-close-5` | open deep water |
 | `anger` | `an-road-1`, `an-road-3` | hanging straps in the bus; ordinary, a note only |
 
 ## Looks broken or fake

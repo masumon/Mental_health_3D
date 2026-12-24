@@ -1,809 +1,581 @@
 {
- "source": "BodyParts3D 4.0 (is-a tree), CC BY 4.0, via ashemag/human-atlas packed buffers",
- "assets": {
-  "brain": [
-   {
-    "node": "prefrontal",
-    "ids": [
-     "FJ1833",
-     "FJ1834",
-     "FJ1787",
-     "FJ1788",
-     "FJ1744",
-     "FJ1745",
-     "FJ1793",
-     "FJ1794"
+  "source": "BodyParts3D 4.0 (is-a tree), CC BY 4.0, via ashemag/human-atlas packed buffers",
+  "assets": {
+    "brain": [
+      {
+        "node": "prefrontal",
+        "ids": ["FJ1833", "FJ1834", "FJ1787", "FJ1788", "FJ1744", "FJ1745", "FJ1793", "FJ1794"],
+        "occ": "cortex"
+      },
+      {
+        "node": "motor-sensory",
+        "ids": ["FJ1800", "FJ1801", "FJ1797", "FJ1798"],
+        "occ": "cortex"
+      },
+      {
+        "node": "parietal",
+        "ids": ["FJ1835", "FJ1836", "FJ1841", "FJ1842", "FJ1732", "FJ1733"],
+        "occ": "cortex"
+      },
+      {
+        "node": "temporal",
+        "ids": ["FJ1837", "FJ1838", "FJ1839", "FJ1840", "FJ1789", "FJ1790", "FJ1746", "FJ1747", "FJ1783", "FJ1784", "FJ1785", "FJ1786"],
+        "occ": "cortex"
+      },
+      {
+        "node": "occipital",
+        "ids": ["FJ1791", "FJ1792"],
+        "occ": "cortex"
+      },
+      {
+        "node": "white-matter",
+        "ids": ["FJ1758", "FJ1806"],
+        "ratio": 0.6,
+        "occ": "cortex"
+      },
+      {
+        "node": "cingulate",
+        "ids": ["FJ1739", "FJ1740"],
+        "occ": "self"
+      },
+      {
+        "node": "insula",
+        "ids": ["FJ1748", "FJ1749"],
+        "occ": "self"
+      },
+      {
+        "node": "corpus-callosum",
+        "ids": ["FJ1742"],
+        "ratio": 0.6,
+        "occ": "self"
+      },
+      {
+        "node": "thalamus",
+        "ids": ["FJ1782", "FJ1827"],
+        "occ": "self"
+      },
+      {
+        "node": "hippocampus",
+        "ids": ["FJ1759", "FJ1807"],
+        "occ": "self"
+      },
+      {
+        "node": "amygdala",
+        "ids": ["FJ1753", "FJ1829"],
+        "occ": "self"
+      },
+      {
+        "node": "hypothalamus",
+        "ids": ["FJ1760", "FJ1808", "FJ1780", "FJ1828", "FJ1768", "FJ1815"],
+        "occ": "self"
+      },
+      {
+        "node": "pituitary",
+        "ids": ["FJ1796"],
+        "occ": "self"
+      },
+      {
+        "node": "brainstem",
+        "ids": ["FJ1770", "FJ1817", "FJ1774", "FJ1821", "FJ1775", "FJ1822", "FJ1769", "FJ1831", "FJ1779", "FJ1826", "FJ1762", "FJ1810"],
+        "occ": "self"
+      },
+      {
+        "node": "cerebellum",
+        "ids": ["FJ1781", "FJ1830"],
+        "occ": "cortex"
+      },
+      {
+        "node": "striatum",
+        "ids": ["FJ1754", "FJ1802", "FJ1776", "FJ1823"],
+        "ratio": 0.7,
+        "occ": "self"
+      },
+      {
+        "node": "pineal",
+        "ids": ["FJ1795"],
+        "occ": "self"
+      }
     ],
-    "occ": "cortex"
-   },
-   {
-    "node": "motor-sensory",
-    "ids": [
-     "FJ1800",
-     "FJ1801",
-     "FJ1797",
-     "FJ1798"
-    ],
-    "occ": "cortex"
-   },
-   {
-    "node": "parietal",
-    "ids": [
-     "FJ1835",
-     "FJ1836",
-     "FJ1841",
-     "FJ1842",
-     "FJ1732",
-     "FJ1733"
-    ],
-    "occ": "cortex"
-   },
-   {
-    "node": "temporal",
-    "ids": [
-     "FJ1837",
-     "FJ1838",
-     "FJ1839",
-     "FJ1840",
-     "FJ1789",
-     "FJ1790",
-     "FJ1746",
-     "FJ1747",
-     "FJ1783",
-     "FJ1784",
-     "FJ1785",
-     "FJ1786"
-    ],
-    "occ": "cortex"
-   },
-   {
-    "node": "occipital",
-    "ids": [
-     "FJ1791",
-     "FJ1792"
-    ],
-    "occ": "cortex"
-   },
-   {
-    "node": "white-matter",
-    "ids": [
-     "FJ1758",
-     "FJ1806"
-    ],
-    "ratio": 0.6,
-    "occ": "cortex"
-   },
-   {
-    "node": "cingulate",
-    "ids": [
-     "FJ1739",
-     "FJ1740"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "insula",
-    "ids": [
-     "FJ1748",
-     "FJ1749"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "corpus-callosum",
-    "ids": [
-     "FJ1742"
-    ],
-    "ratio": 0.6,
-    "occ": "self"
-   },
-   {
-    "node": "thalamus",
-    "ids": [
-     "FJ1782",
-     "FJ1827"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "hippocampus",
-    "ids": [
-     "FJ1759",
-     "FJ1807"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "amygdala",
-    "ids": [
-     "FJ1753",
-     "FJ1829"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "hypothalamus",
-    "ids": [
-     "FJ1760",
-     "FJ1808",
-     "FJ1780",
-     "FJ1828",
-     "FJ1768",
-     "FJ1815"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "pituitary",
-    "ids": [
-     "FJ1796"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "brainstem",
-    "ids": [
-     "FJ1770",
-     "FJ1817",
-     "FJ1774",
-     "FJ1821",
-     "FJ1775",
-     "FJ1822",
-     "FJ1769",
-     "FJ1831",
-     "FJ1779",
-     "FJ1826",
-     "FJ1762",
-     "FJ1810"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "cerebellum",
-    "ids": [
-     "FJ1781",
-     "FJ1830"
-    ],
-    "occ": "cortex"
-   },
-   {
-    "node": "striatum",
-    "ids": [
-     "FJ1754",
-     "FJ1802",
-     "FJ1776",
-     "FJ1823"
-    ],
-    "ratio": 0.7,
-    "occ": "self"
-   },
-   {
-    "node": "pineal",
-    "ids": [
-     "FJ1795"
-    ],
-    "occ": "self"
-   }
-  ],
-  "body": [
-   {
-    "node": "skin",
-    "ids": [
-     "FJ2810",
-     "FJ2814",
-     "FJ2812"
-    ],
-    "clipBelow": 0.86,
-    "ratio": 0.45,
-    "occ": "none"
-   },
-   {
-    "node": "skull",
-    "ids": [
-     "FJ3200",
-     "FJ3274",
-     "FJ3380",
-     "FJ3281",
-     "FJ3386",
-     "FJ3309",
-     "FJ3394",
-     "FJ3269",
-     "FJ3375",
-     "FJ3287",
-     "FJ3392",
-     "FJ3272",
-     "FJ3378",
-     "FJ3289"
-    ],
-    "ratio": 0.3,
-    "occ": "self"
-   },
-   {
-    "node": "spine",
-    "ids": [
-     "FJ3176",
-     "FJ3177",
-     "FJ3161",
-     "FJ3164",
-     "FJ3167",
-     "FJ3170",
-     "FJ3172",
-     "FJ3158",
-     "FJ3160",
-     "FJ3163",
-     "FJ3166",
-     "FJ3169",
-     "FJ3171",
-     "FJ3173",
-     "FJ3174",
-     "FJ3175",
-     "FJ3154",
-     "FJ3155",
-     "FJ3156",
-     "FJ3157",
-     "FJ3159",
-     "FJ3162",
-     "FJ3165",
-     "FJ3168",
-     "FJ3202",
-     "FJ3213",
-     "FJ3218",
-     "FJ3219",
-     "FJ3220",
-     "FJ3221",
-     "FJ3222",
-     "FJ3223",
-     "FJ3224",
-     "FJ3203",
-     "FJ3204",
-     "FJ3205",
-     "FJ3206",
-     "FJ3207",
-     "FJ3208",
-     "FJ3209",
-     "FJ3210",
-     "FJ3211",
-     "FJ3212",
-     "FJ3214",
-     "FJ3215",
-     "FJ3216",
-     "FJ3217"
-    ],
-    "ratio": 0.15,
-    "occ": "self"
-   },
-   {
-    "node": "ribcage",
-    "ids": [
-     "FJ3228",
-     "FJ3229",
-     "FJ3230",
-     "FJ3231",
-     "FJ3232",
-     "FJ3233",
-     "FJ3234",
-     "FJ3235",
-     "FJ3236",
-     "FJ3225",
-     "FJ3226",
-     "FJ3227",
-     "FJ3334",
-     "FJ3336",
-     "FJ3338",
-     "FJ3340",
-     "FJ3342",
-     "FJ3344",
-     "FJ3346",
-     "FJ3347",
-     "FJ3348",
-     "FJ3330",
-     "FJ3331",
-     "FJ3332",
-     "FJ3239",
-     "FJ3242",
-     "FJ3245",
-     "FJ3248",
-     "FJ3251",
-     "FJ3254",
-     "FJ3255",
-     "FJ3333",
-     "FJ3335",
-     "FJ3337",
-     "FJ3339",
-     "FJ3341",
-     "FJ3343",
-     "FJ3345",
-     "FJ3178",
-     "FJ3290",
-     "FJ3153"
-    ],
-    "ratio": 0.29,
-    "occ": "self"
-   },
-   {
-    "node": "shoulder-girdle",
-    "ids": [
-     "FJ3237",
-     "FJ3362",
-     "FJ3279",
-     "FJ3384",
-     "FJ3262",
-     "FJ3368"
-    ],
-    "ratio": 0.3,
-    "occ": "self"
-   },
-   {
-    "node": "neck-shoulder-muscles",
-    "ids": [
-     "FJ1520",
-     "FJ1520M",
-     "FJ1521",
-     "FJ1521M",
-     "FJ1554",
-     "FJ1554M",
-     "FJ1573",
-     "FJ1595",
-     "FJ1532",
-     "FJ1532M",
-     "FJ1545",
-     "FJ1545M"
-    ],
-    "ratio": 0.48,
-    "occ": "self"
-   },
-   {
-    "node": "heart-ventricles",
-    "ids": [
-     "FJ2428"
-    ],
-    "ratio": 0.8,
-    "occ": "heart"
-   },
-   {
-    "node": "heart-atria",
-    "ids": [
-     "FJ2438",
-     "FJ2439"
-    ],
-    "ratio": 0.6,
-    "occ": "heart"
-   },
-   {
-    "node": "coronary-arteries",
-    "ids": [
-     "FJ2631",
-     "FJ2632",
-     "FJ2633",
-     "FJ2634",
-     "FJ2635",
-     "FJ2636",
-     "FJ2637",
-     "FJ2638",
-     "FJ2639",
-     "FJ2640",
-     "FJ2641",
-     "FJ2642",
-     "FJ2643",
-     "FJ2644",
-     "FJ2645",
-     "FJ2646",
-     "FJ2647",
-     "FJ2648",
-     "FJ2649",
-     "FJ2650",
-     "FJ2651",
-     "FJ2652",
-     "FJ2653",
-     "FJ2654",
-     "FJ2667",
-     "FJ2668",
-     "FJ2671",
-     "FJ2672",
-     "FJ2673",
-     "FJ2674",
-     "FJ2675",
-     "FJ2677",
-     "FJ2692",
-     "FJ2693",
-     "FJ2694",
-     "FJ2695",
-     "FJ2714",
-     "FJ2719",
-     "FJ2723",
-     "FJ2737"
-    ],
-    "ratio": 0.36,
-    "occ": "none"
-   },
-   {
-    "node": "great-arteries",
-    "ids": [
-     "FJ3413",
-     "FJ3411",
-     "FJ3427",
-     "FJ1932",
-     "FJ3417",
-     "FJ3479",
-     "FJ3579",
-     "FJ3483",
-     "FJ3564",
-     "FJ1682",
-     "FJ1682M"
-    ],
-    "ratio": 0.8,
-    "occ": "none",
-    "join": {
-     "note": "The common carotid arteries end at the collar in the atlas; drawn up to the inner carotid.",
-     "way": {
-      "left": [
-       [
-        0.0186,
-        1.4475,
-        0.0068
-       ],
-       [
-        0.0225,
-        1.463,
-        0.003
-       ],
-       [
-        0.029,
-        1.488,
-        0.003
-       ],
-       [
-        0.0353,
-        1.5145,
-        0.0057
-       ]
-      ],
-      "right": [
-       [
-        -0.0167,
-        1.4475,
-        0.0108
-       ],
-       [
-        -0.021,
-        1.463,
-        0.005
-       ],
-       [
-        -0.0285,
-        1.488,
-        0.0035
-       ],
-       [
-        -0.0352,
-        1.5145,
-        0.0056
-       ]
-      ]
-     },
-     "radius": [
-      0.0036,
-      0.0024
-     ]
-    }
-   },
-   {
-    "node": "pulmonary-arteries",
-    "ids": [
-     "FJ2966",
-     "FJ2924",
-     "FJ3019"
-    ],
-    "ratio": 0.8,
-    "occ": "none"
-   },
-   {
-    "node": "great-veins",
-    "ids": [
-     "FJ3645",
-     "FJ3659",
-     "FJ3441"
-    ],
-    "occ": "none"
-   },
-   {
-    "node": "airways",
-    "match": {
-     "system": "respiratory",
-     "name": "bronch|Trachea|Cricoid"
-    },
-    "extra": [
-     "FJ2808",
-     "FJ2440"
-    ],
-    "ratio": 0.31,
-    "occ": "self"
-   },
-   {
-    "node": "diaphragm",
-    "ids": [
-     "FJ3131"
-    ],
-    "ratio": 0.28,
-    "occ": "self"
-   },
-   {
-    "node": "adrenals",
-    "ids": [
-     "FJ3129",
-     "FJ3130"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "kidneys",
-    "ids": [
-     "FJ3145",
-     "FJ3147"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "stomach",
-    "ids": [
-     "FJ2564"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "lungs",
-    "from": "lungs",
-    "ratio": 0.8,
-    "occ": "self"
-   },
-   {
-    "node": "bowel",
-    "ids": [
-     "FJ2566",
-     "FJ2572",
-     "FJ2567",
-     "FJ2571",
-     "FJ2573",
-     "FJ2574",
-     "FJ2575",
-     "FJ2576",
-     "FJ2577",
-     "FJ2578",
-     "FJ2579",
-     "FJ2580",
-     "FJ2581",
-     "FJ2582",
-     "FJ2583",
-     "FJ2584",
-     "FJ2585",
-     "FJ2586",
-     "FJ2587",
-     "FJ2588",
-     "FJ2589",
-     "FJ2590",
-     "FJ2591",
-     "FJ2592",
-     "FJ2593",
-     "FJ2594",
-     "FJ2595",
-     "FJ2596",
-     "FJ2597",
-     "FJ2598",
-     "FJ2600",
-     "FJ2601",
-     "FJ2602",
-     "FJ2603",
-     "FJ2604",
-     "FJ2605",
-     "FJ2606",
-     "FJ2607",
-     "FJ2608",
-     "FJ2609",
-     "FJ2610",
-     "FJ2611",
-     "FJ2612",
-     "FJ2613",
-     "FJ2614",
-     "FJ2615",
-     "FJ2616",
-     "FJ2617",
-     "FJ2618",
-     "FJ2619",
-     "FJ2620",
-     "FJ2621",
-     "FJ2622",
-     "FJ2623",
-     "FJ2624",
-     "FJ2625",
-     "FJ2626",
-     "FJ2627",
-     "FJ2628"
-    ],
-    "ratio": 0.5,
-    "occ": "self"
-   },
-   {
-    "node": "arm-bones",
-    "ids": [
-     "FJ3277",
-     "FJ3349",
-     "FJ3286",
-     "FJ3391"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "hand-bones",
-    "ids": [
-     "FJ3240",
-     "FJ3243",
-     "FJ3246",
-     "FJ3249",
-     "FJ3252",
-     "FJ3350",
-     "FJ3352",
-     "FJ3354",
-     "FJ3356",
-     "FJ3358",
-     "FJ3313",
-     "FJ3314",
-     "FJ3316",
-     "FJ3317",
-     "FJ3318",
-     "FJ3322",
-     "FJ3323",
-     "FJ3325",
-     "FJ3326",
-     "FJ3327",
-     "FJ3291",
-     "FJ3296",
-     "FJ3297",
-     "FJ3299",
-     "FJ3292",
-     "FJ3303",
-     "FJ3304",
-     "FJ3306",
-     "FJ3183",
-     "FJ3184",
-     "FJ3186",
-     "FJ3187",
-     "FJ3188",
-     "FJ3193",
-     "FJ3194",
-     "FJ3196",
-     "FJ3197",
-     "FJ3198",
-     "FJ3257",
-     "FJ3261",
-     "FJ3268",
-     "FJ3276",
-     "FJ3278",
-     "FJ3283",
-     "FJ3284",
-     "FJ3285",
-     "FJ3361",
-     "FJ3367",
-     "FJ3374",
-     "FJ3382",
-     "FJ3383",
-     "FJ3388",
-     "FJ3389",
-     "FJ3390"
-    ],
-    "ratio": 0.3,
-    "occ": "self"
-   },
-   {
-    "node": "eyes",
-    "ids": [
-     "FJ1317",
-     "FJ1368"
-    ],
-    "ratio": 0.08,
-    "occ": "none"
-   },
-   {
-    "node": "irises",
-    "ids": [
-     "FJ1297",
-     "FJ1348"
-    ],
-    "ratio": 1,
-    "occ": "none",
-    "pupil": {
-     "at": [
-      0.02978,
-      1.59585,
-      0.0622
-     ],
-     "radius": 0.0019
-    }
-   },
-   {
-    "node": "tear-glands",
-    "ids": [
-     "FJ1299",
-     "FJ1350",
-     "FJ1302",
-     "FJ1353",
-     "FJ1309",
-     "FJ1360"
-    ],
-    "ratio": 0.35,
-    "occ": "self"
-   },
-   {
-    "node": "nose",
-    "ids": [
-     "FJ3263",
-     "FJ3369",
-     "FJ2556",
-     "FJ2557",
-     "FJ2558"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "voice-box",
-    "ids": [
-     "FJ2808",
-     "FJ2440",
-     "FJ2770"
-    ],
-    "ratio": 0.5,
-    "occ": "self"
-   },
-   {
-    "node": "bladder",
-    "ids": [
-     "FJ3149"
-    ],
-    "occ": "self"
-   },
-   {
-    "node": "pelvis",
-    "ids": [
-     "FJ3288",
-     "FJ3152",
-     "FJ3393"
-    ],
-    "ratio": 0.39,
-    "occ": "self"
-   },
-   {
-    "node": "womb",
-    "from": "womb",
-    "occ": "self",
-    "ratio": 0.36
-   },
-   {
-    "node": "adrenal-core",
-    "ids": [
-     "FJ3129",
-     "FJ3130"
-    ],
-    "inset": 0.0011,
-    "ratio": 0.4,
-    "occ": "none"
-   }
-  ]
- },
- "occluderSets": {
-  "cortex": [
-   "prefrontal",
-   "motor-sensory",
-   "parietal",
-   "temporal",
-   "occipital",
-   "white-matter",
-   "cerebellum",
-   "brainstem"
-  ],
-  "heart": [
-   "heart-ventricles",
-   "heart-atria",
-   "great-arteries",
-   "great-veins"
-  ]
- }
+    "body": [
+      {
+        "node": "skin",
+        "ids": ["FJ2810", "FJ2814", "FJ2812"],
+        "clipBelow": 0.86,
+        "ratio": 0.45,
+        "occ": "none"
+      },
+      {
+        "node": "skull",
+        "ids": [
+          "FJ3200",
+          "FJ3274",
+          "FJ3380",
+          "FJ3281",
+          "FJ3386",
+          "FJ3309",
+          "FJ3394",
+          "FJ3269",
+          "FJ3375",
+          "FJ3287",
+          "FJ3392",
+          "FJ3272",
+          "FJ3378",
+          "FJ3289"
+        ],
+        "ratio": 0.3,
+        "occ": "self"
+      },
+      {
+        "node": "spine",
+        "ids": [
+          "FJ3176",
+          "FJ3177",
+          "FJ3161",
+          "FJ3164",
+          "FJ3167",
+          "FJ3170",
+          "FJ3172",
+          "FJ3158",
+          "FJ3160",
+          "FJ3163",
+          "FJ3166",
+          "FJ3169",
+          "FJ3171",
+          "FJ3173",
+          "FJ3174",
+          "FJ3175",
+          "FJ3154",
+          "FJ3155",
+          "FJ3156",
+          "FJ3157",
+          "FJ3159",
+          "FJ3162",
+          "FJ3165",
+          "FJ3168",
+          "FJ3202",
+          "FJ3213",
+          "FJ3218",
+          "FJ3219",
+          "FJ3220",
+          "FJ3221",
+          "FJ3222",
+          "FJ3223",
+          "FJ3224",
+          "FJ3203",
+          "FJ3204",
+          "FJ3205",
+          "FJ3206",
+          "FJ3207",
+          "FJ3208",
+          "FJ3209",
+          "FJ3210",
+          "FJ3211",
+          "FJ3212",
+          "FJ3214",
+          "FJ3215",
+          "FJ3216",
+          "FJ3217"
+        ],
+        "ratio": 0.15,
+        "occ": "self"
+      },
+      {
+        "node": "ribcage",
+        "ids": [
+          "FJ3228",
+          "FJ3229",
+          "FJ3230",
+          "FJ3231",
+          "FJ3232",
+          "FJ3233",
+          "FJ3234",
+          "FJ3235",
+          "FJ3236",
+          "FJ3225",
+          "FJ3226",
+          "FJ3227",
+          "FJ3334",
+          "FJ3336",
+          "FJ3338",
+          "FJ3340",
+          "FJ3342",
+          "FJ3344",
+          "FJ3346",
+          "FJ3347",
+          "FJ3348",
+          "FJ3330",
+          "FJ3331",
+          "FJ3332",
+          "FJ3239",
+          "FJ3242",
+          "FJ3245",
+          "FJ3248",
+          "FJ3251",
+          "FJ3254",
+          "FJ3255",
+          "FJ3333",
+          "FJ3335",
+          "FJ3337",
+          "FJ3339",
+          "FJ3341",
+          "FJ3343",
+          "FJ3345",
+          "FJ3178",
+          "FJ3290",
+          "FJ3153"
+        ],
+        "ratio": 0.29,
+        "occ": "self"
+      },
+      {
+        "node": "shoulder-girdle",
+        "ids": ["FJ3237", "FJ3362", "FJ3279", "FJ3384", "FJ3262", "FJ3368"],
+        "ratio": 0.3,
+        "occ": "self"
+      },
+      {
+        "node": "neck-shoulder-muscles",
+        "ids": [
+          "FJ1520",
+          "FJ1520M",
+          "FJ1521",
+          "FJ1521M",
+          "FJ1554",
+          "FJ1554M",
+          "FJ1573",
+          "FJ1595",
+          "FJ1532",
+          "FJ1532M",
+          "FJ1545",
+          "FJ1545M"
+        ],
+        "ratio": 0.48,
+        "occ": "self"
+      },
+      {
+        "node": "heart-ventricles",
+        "ids": ["FJ2428"],
+        "ratio": 0.8,
+        "occ": "heart"
+      },
+      {
+        "node": "heart-atria",
+        "ids": ["FJ2438", "FJ2439"],
+        "ratio": 0.6,
+        "occ": "heart"
+      },
+      {
+        "node": "coronary-arteries",
+        "ids": [
+          "FJ2631",
+          "FJ2632",
+          "FJ2633",
+          "FJ2634",
+          "FJ2635",
+          "FJ2636",
+          "FJ2637",
+          "FJ2638",
+          "FJ2639",
+          "FJ2640",
+          "FJ2641",
+          "FJ2642",
+          "FJ2643",
+          "FJ2644",
+          "FJ2645",
+          "FJ2646",
+          "FJ2647",
+          "FJ2648",
+          "FJ2649",
+          "FJ2650",
+          "FJ2651",
+          "FJ2652",
+          "FJ2653",
+          "FJ2654",
+          "FJ2667",
+          "FJ2668",
+          "FJ2671",
+          "FJ2672",
+          "FJ2673",
+          "FJ2674",
+          "FJ2675",
+          "FJ2677",
+          "FJ2692",
+          "FJ2693",
+          "FJ2694",
+          "FJ2695",
+          "FJ2714",
+          "FJ2719",
+          "FJ2723",
+          "FJ2737"
+        ],
+        "ratio": 0.36,
+        "occ": "none"
+      },
+      {
+        "node": "great-arteries",
+        "ids": ["FJ3413", "FJ3411", "FJ3427", "FJ1932", "FJ3417", "FJ3479", "FJ3579", "FJ3483", "FJ3564", "FJ1682", "FJ1682M"],
+        "ratio": 0.8,
+        "occ": "none",
+        "join": {
+          "note": "The common carotid arteries end at the collar in the atlas; drawn up to the inner carotid.",
+          "way": {
+            "left": [
+              [0.0186, 1.4475, 0.0068],
+              [0.0225, 1.463, 0.003],
+              [0.029, 1.488, 0.003],
+              [0.0353, 1.5145, 0.0057]
+            ],
+            "right": [
+              [-0.0167, 1.4475, 0.0108],
+              [-0.021, 1.463, 0.005],
+              [-0.0285, 1.488, 0.0035],
+              [-0.0352, 1.5145, 0.0056]
+            ]
+          },
+          "radius": [0.0036, 0.0024]
+        }
+      },
+      {
+        "node": "pulmonary-arteries",
+        "ids": ["FJ2966", "FJ2924", "FJ3019"],
+        "ratio": 0.8,
+        "occ": "none"
+      },
+      {
+        "node": "great-veins",
+        "ids": ["FJ3645", "FJ3659", "FJ3441"],
+        "occ": "none"
+      },
+      {
+        "node": "airways",
+        "match": {
+          "system": "respiratory",
+          "name": "bronch|Trachea|Cricoid"
+        },
+        "extra": ["FJ2808", "FJ2440"],
+        "ratio": 0.31,
+        "occ": "self"
+      },
+      {
+        "node": "diaphragm",
+        "ids": ["FJ3131"],
+        "ratio": 0.28,
+        "occ": "self"
+      },
+      {
+        "node": "adrenals",
+        "ids": ["FJ3129", "FJ3130"],
+        "occ": "self"
+      },
+      {
+        "node": "kidneys",
+        "ids": ["FJ3145", "FJ3147"],
+        "occ": "self"
+      },
+      {
+        "node": "stomach",
+        "ids": ["FJ2564"],
+        "occ": "self"
+      },
+      {
+        "node": "lungs",
+        "from": "lungs",
+        "ratio": 0.8,
+        "occ": "self"
+      },
+      {
+        "node": "bowel",
+        "ids": [
+          "FJ2566",
+          "FJ2572",
+          "FJ2567",
+          "FJ2571",
+          "FJ2573",
+          "FJ2574",
+          "FJ2575",
+          "FJ2576",
+          "FJ2577",
+          "FJ2578",
+          "FJ2579",
+          "FJ2580",
+          "FJ2581",
+          "FJ2582",
+          "FJ2583",
+          "FJ2584",
+          "FJ2585",
+          "FJ2586",
+          "FJ2587",
+          "FJ2588",
+          "FJ2589",
+          "FJ2590",
+          "FJ2591",
+          "FJ2592",
+          "FJ2593",
+          "FJ2594",
+          "FJ2595",
+          "FJ2596",
+          "FJ2597",
+          "FJ2598",
+          "FJ2600",
+          "FJ2601",
+          "FJ2602",
+          "FJ2603",
+          "FJ2604",
+          "FJ2605",
+          "FJ2606",
+          "FJ2607",
+          "FJ2608",
+          "FJ2609",
+          "FJ2610",
+          "FJ2611",
+          "FJ2612",
+          "FJ2613",
+          "FJ2614",
+          "FJ2615",
+          "FJ2616",
+          "FJ2617",
+          "FJ2618",
+          "FJ2619",
+          "FJ2620",
+          "FJ2621",
+          "FJ2622",
+          "FJ2623",
+          "FJ2624",
+          "FJ2625",
+          "FJ2626",
+          "FJ2627",
+          "FJ2628"
+        ],
+        "ratio": 0.5,
+        "occ": "self"
+      },
+      {
+        "node": "arm-bones",
+        "ids": ["FJ3277", "FJ3349", "FJ3286", "FJ3391"],
+        "occ": "self"
+      },
+      {
+        "node": "hand-bones",
+        "ids": [
+          "FJ3240",
+          "FJ3243",
+          "FJ3246",
+          "FJ3249",
+          "FJ3252",
+          "FJ3350",
+          "FJ3352",
+          "FJ3354",
+          "FJ3356",
+          "FJ3358",
+          "FJ3313",
+          "FJ3314",
+          "FJ3316",
+          "FJ3317",
+          "FJ3318",
+          "FJ3322",
+          "FJ3323",
+          "FJ3325",
+          "FJ3326",
+          "FJ3327",
+          "FJ3291",
+          "FJ3296",
+          "FJ3297",
+          "FJ3299",
+          "FJ3292",
+          "FJ3303",
+          "FJ3304",
+          "FJ3306",
+          "FJ3183",
+          "FJ3184",
+          "FJ3186",
+          "FJ3187",
+          "FJ3188",
+          "FJ3193",
+          "FJ3194",
+          "FJ3196",
+          "FJ3197",
+          "FJ3198",
+          "FJ3257",
+          "FJ3261",
+          "FJ3268",
+          "FJ3276",
+          "FJ3278",
+          "FJ3283",
+          "FJ3284",
+          "FJ3285",
+          "FJ3361",
+          "FJ3367",
+          "FJ3374",
+          "FJ3382",
+          "FJ3383",
+          "FJ3388",
+          "FJ3389",
+          "FJ3390"
+        ],
+        "ratio": 0.3,
+        "occ": "self"
+      },
+      {
+        "node": "eyes",
+        "ids": ["FJ1317", "FJ1368"],
+        "ratio": 0.08,
+        "occ": "none"
+      },
+      {
+        "node": "irises",
+        "ids": ["FJ1297", "FJ1348"],
+        "ratio": 1,
+        "occ": "none",
+        "pupil": {
+          "at": [0.02978, 1.59585, 0.0622],
+          "radius": 0.0019
+        }
+      },
+      {
+        "node": "tear-glands",
+        "ids": ["FJ1299", "FJ1350", "FJ1302", "FJ1353", "FJ1309", "FJ1360"],
+        "ratio": 0.35,
+        "occ": "self"
+      },
+      {
+        "node": "nose",
+        "ids": ["FJ3263", "FJ3369", "FJ2556", "FJ2557", "FJ2558"],
+        "occ": "self"
+      },
+      {
+        "node": "voice-box",
+        "ids": ["FJ2808", "FJ2440", "FJ2770"],
+        "ratio": 0.5,
+        "occ": "self"
+      },
+      {
+        "node": "bladder",
+        "ids": ["FJ3149"],
+        "occ": "self"
+      },
+      {
+        "node": "pelvis",
+        "ids": ["FJ3288", "FJ3152", "FJ3393"],
+        "ratio": 0.39,
+        "occ": "self"
+      },
+      {
+        "node": "womb",
+        "from": "womb",
+        "occ": "self",
+        "ratio": 0.36
+      },
+      {
+        "node": "adrenal-core",
+        "ids": ["FJ3129", "FJ3130"],
+        "inset": 0.0011,
+        "ratio": 0.4,
+        "occ": "none"
+      }
+    ]
+  },
+  "occluderSets": {
+    "cortex": ["prefrontal", "motor-sensory", "parietal", "temporal", "occipital", "white-matter", "cerebellum", "brainstem"],
+    "heart": ["heart-ventricles", "heart-atria", "great-arteries", "great-veins"]
+  }
 }

@@ -1,4 +1,4 @@
 {
-  "names": {"hero": "শিউলি", "near": "খালা"},
+  "names": { "hero": "শিউলি", "near": "খালা" },
   "noFact": ["pc-onset-1", "pc-onset-4", "pc-walk-3", "pc-stop-2", "pc-close-2"]
 }

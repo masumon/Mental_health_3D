@@ -1,4 +1,4 @@
 {
-  "names": {"hero": "আয়ান", "near": "মা", "dadi": "দাদি", "by": "স্যার", "far": "যাত্রী", "farther": "যাত্রী", "doctor": "ডাক্তার"},
+  "names": { "hero": "আয়ান", "near": "মা", "dadi": "দাদি", "by": "স্যার", "far": "যাত্রী", "farther": "যাত্রী", "doctor": "ডাক্তার" },
   "noFact": ["au-onset-1", "au-onset-2", "au-onset-5", "au-full-1", "au-full-2", "au-stare-2", "au-belief-1", "au-close-3"]
 }

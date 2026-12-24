@@ -22,8 +22,10 @@ const P: Record<string, string> = {
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   talk: 'M4 5.5h16v10.5h-9L7 19.5V16H4zM8 9.5h8M8 12.5h5',
   doctor: 'M4.5 19.5v-9L12 5l7.5 5.5v9zM12 10.5v5M9.5 13h5',
-  together: 'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 11.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3 19c0-3.4 2.4-5.4 5.5-5.4S14 15.600 14 19M15.500 14c2.900-.3 5.500 1.500 5.500 4.500',
-  sound: 'M9 18V6l10-2v11M9 18a2.600 2.600 0 1 1-5.200 0A2.600 2.600 0 0 1 9 18zM19 15a2.600 2.600 0 1 1-5.200 0 2.600 2.600 0 0 1 5.200 0z',
+  together:
+    'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 11.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3 19c0-3.4 2.4-5.4 5.5-5.4S14 15.600 14 19M15.500 14c2.900-.3 5.500 1.500 5.500 4.500',
+  sound:
+    'M9 18V6l10-2v11M9 18a2.600 2.600 0 1 1-5.200 0A2.600 2.600 0 0 1 9 18zM19 15a2.600 2.600 0 1 1-5.200 0 2.600 2.600 0 0 1 5.200 0z',
   nosound: 'M9 18V6l10-2v11M9 18a2.600 2.600 0 1 1-5.200 0A2.600 2.600 0 0 1 9 18zM4 4l16 16',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   home: 'M4 11l8-6.5 8 6.5v8.5h-5.5V14h-5v5.5H4z',
@@ -43,7 +45,17 @@ const P: Record<string, string> = {
 };
 export type IconName = keyof typeof P;
 export const Icon = ({ name, fill = false }: { name: string; fill?: boolean }) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    aria-hidden="true"
+    fill={fill ? 'currentColor' : 'none'}
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d={P[name]} />
   </svg>
 );

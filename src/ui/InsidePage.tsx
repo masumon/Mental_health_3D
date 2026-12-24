@@ -23,10 +23,21 @@ function Feeling({ id }: { id: string }) {
   if (data && x) return <Player x={x} data={data} />;
   return (
     <main className="lesson where" tabIndex={-1} data-scene="inside">
-      <div className="over"><div className="heard" aria-live="polite">
-        {failed ? <p>এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p> : data ? <p>এই পাতাটি নেই।</p> : <p>একটু অপেক্ষা করুন।</p>}
-        {(failed || data) && <p className="then"><a className="btn" href="#/inside">সব অনুভূতি</a><a className="btn quiet" href="#/calm">একটু শান্ত হই</a></p>}
-      </div></div>
+      <div className="over">
+        <div className="heard" aria-live="polite">
+          {failed ? <p>এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p> : data ? <p>এই পাতাটি নেই।</p> : <p>একটু অপেক্ষা করুন।</p>}
+          {(failed || data) && (
+            <p className="then">
+              <a className="btn" href="#/inside">
+                সব অনুভূতি
+              </a>
+              <a className="btn quiet" href="#/calm">
+                একটু শান্ত হই
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
     </main>
   );
 }
@@ -49,72 +60,175 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
   const frame = frames[at]!;
   const last = at === frames.length - 1;
   const shown = asked ? frame.moment : 'at-rest';
-  const state = useMemo<SceneState>(() => { const m = moment(shown, age); return { ...m, view: seen(m.view) }; }, [shown, age, seen]);
+  const state = useMemo<SceneState>(() => {
+    const m = moment(shown, age);
+    return { ...m, view: seen(m.view) };
+  }, [shown, age, seen]);
   const alarms = (x.doctor?.alarms ?? []).filter((a) => a !== 'harm').map((a) => data.alarms[a]!.text);
   const harm = x.doctor?.alarms.includes('harm');
   const who = BODY.ages.find((a) => a.id === age)!;
 
-  useEffect(() => { const o = new ResizeObserver(() => setInset(over.current?.offsetHeight ?? 0)); if (over.current) o.observe(over.current); return () => o.disconnect(); }, []);
+  useEffect(() => {
+    const o = new ResizeObserver(() => setInset(over.current?.offsetHeight ?? 0));
+    if (over.current) o.observe(over.current);
+    return () => o.disconnect();
+  }, []);
   // With a voice the steps go on by themselves. Without one, each waits for a tap, so nobody has to read fast.
   useEffect(() => {
-    if (!asked) { say([{ id: `inside-${x.id}-check`, text: `আগে এটুকু দেখুন। ${alarms.join('। ')}। এমন হলে দেরি নয়, ৯৯৯।` }], {}); return hush; }
+    if (!asked) {
+      say([{ id: `inside-${x.id}-check`, text: `আগে এটুকু দেখুন। ${alarms.join('। ')}। এমন হলে দেরি নয়, ৯৯৯।` }], {});
+      return hush;
+    }
     const rest = frames.slice(start.from);
-    say(rest.map((f) => ({ id: `inside-${x.id}-${f.key}`, text: f.lines.map((l) => (l.tag ? `${l.tag}: ${l.text}` : l.text)).join(' ') })), { line: (i) => setAt(start.from + i) });
+    say(
+      rest.map((f) => ({ id: `inside-${x.id}-${f.key}`, text: f.lines.map((l) => (l.tag ? `${l.tag}: ${l.text}` : l.text)).join(' ') })),
+      { line: (i) => setAt(start.from + i) },
+    );
     return hush;
     // The warning text is fixed for one sign.
   }, [asked, start, frames, muted, x.id]);
-  const go = (i: number) => { const to = Math.max(0, Math.min(frames.length - 1, i)); setAt(to); setStart({ from: to }); };
+  const go = (i: number) => {
+    const to = Math.max(0, Math.min(frames.length - 1, i));
+    setAt(to);
+    setStart({ from: to });
+  };
 
   return (
     <main className="lesson where inside" tabIndex={-1} data-scene="inside" data-sign={x.id} data-step={asked ? frame.key : 'check'}>
       <h1 className="sr">{x.name}</h1>
-      <SceneView state={state} motion speed={1} selected={null} isolated={null} overrides={{}} cut={null} still={data.stills[shown] ?? 'what-1'} tools={false} inset={inset} onSelect={() => {}} engine={engine} beats />
-      <p className="stage-tag"><b>{x.name}</b><span>সরল করা দৃশ্য</span></p>
+      <SceneView
+        state={state}
+        motion
+        speed={1}
+        selected={null}
+        isolated={null}
+        overrides={{}}
+        cut={null}
+        still={data.stills[shown] ?? 'what-1'}
+        tools={false}
+        inset={inset}
+        onSelect={() => {}}
+        engine={engine}
+        beats
+      />
+      <p className="stage-tag">
+        <b>{x.name}</b>
+        <span>সরল করা দৃশ্য</span>
+      </p>
       <div className="over" ref={over}>
         {!asked ? (
           <>
             <div className="heard" aria-live="polite">
               <p className="kind">আগে এটুকু দেখুন</p>
-              <ul className="alarms">{alarms.map((t) => <li key={t}>{t}</li>)}</ul>
+              <ul className="alarms">
+                {alarms.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
             </div>
             <div className="then">
-              <a className="btn call" href="tel:999"><Icon name="phone" /> ৯৯৯</a>
-              <button className="btn" onClick={() => setAsked(true)}>এমন কিছু নেই, দেখি</button>
+              <a className="btn call" href="tel:999">
+                <Icon name="phone" /> ৯৯৯
+              </a>
+              <button className="btn" onClick={() => setAsked(true)}>
+                এমন কিছু নেই, দেখি
+              </button>
             </div>
           </>
         ) : (
           <>
             <div className="heard" aria-live="polite" data-kind={frame.kind}>
               <p className="kind">{frame.label}</p>
-              {frame.lines.map((l) => <p key={l.text}>{l.tag && <small>{l.tag}</small>}{l.text}</p>)}
-              {frame.kind === 'doctor' && alarms.length > 0 && !x.check && <ul className="alarms">{alarms.map((t) => <li key={t}>{t}</li>)}</ul>}
+              {frame.lines.map((l) => (
+                <p key={l.text}>
+                  {l.tag && <small>{l.tag}</small>}
+                  {l.text}
+                </p>
+              ))}
+              {frame.kind === 'doctor' && alarms.length > 0 && !x.check && (
+                <ul className="alarms">
+                  {alarms.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              )}
               {frame.kind === 'doctor' && harm && <p>{data.alarms.harm!.text}</p>}
             </div>
             {(frame.kind === 'doctor' || last) && (
               <div className="then">
-                {frame.kind === 'doctor' && (alarms.length > 0 || harm) && <a className="btn call" href="tel:999"><Icon name="phone" /> ৯৯৯</a>}
-                {frame.kind === 'doctor' && harm && <a className="btn" href="#/help/alone"><Icon name="together" /> একা থাকবেন না</a>}
-                {last && <a className="btn" href="#/calm"><Icon name="leaf" /> একটু শান্ত হই</a>}
-                {last && <a className="btn quiet" href="#/inside">আর কী মেলে?</a>}
+                {frame.kind === 'doctor' && (alarms.length > 0 || harm) && (
+                  <a className="btn call" href="tel:999">
+                    <Icon name="phone" /> ৯৯৯
+                  </a>
+                )}
+                {frame.kind === 'doctor' && harm && (
+                  <a className="btn" href="#/help/alone">
+                    <Icon name="together" /> একা থাকবেন না
+                  </a>
+                )}
+                {last && (
+                  <a className="btn" href="#/calm">
+                    <Icon name="leaf" /> একটু শান্ত হই
+                  </a>
+                )}
+                {last && (
+                  <a className="btn quiet" href="#/inside">
+                    আর কী মেলে?
+                  </a>
+                )}
               </div>
             )}
             {!x.age && at < x.steps.length && x.group !== 'life' && (
               <div className="spots ages" role="group" aria-label="কার শরীর">
-                {BODY.ages.map((a) => <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>{a.name}</button>)}
-                {!x.body && age !== 'child' && <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>নারী</button>}
+                {BODY.ages.map((a) => (
+                  <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>
+                    {a.name}
+                  </button>
+                ))}
+                {!x.body && age !== 'child' && (
+                  <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>
+                    নারী
+                  </button>
+                )}
               </div>
             )}
-            {age !== 'adult' && at === 0 && <p className="age-note" aria-live="polite">{who.lines[0]}</p>}
+            {age !== 'adult' && at === 0 && (
+              <p className="age-note" aria-live="polite">
+                {who.lines[0]}
+              </p>
+            )}
             <ol className="steps" aria-label="ধাপ">
               {frames.map((f, i) => (
-                <li key={f.key}><button aria-label={`ধাপ ${bn(i + 1)}: ${f.label}`} aria-current={i === at ? 'step' : undefined} onClick={() => go(i)}><i style={{ transform: `scaleX(${i <= at ? 1 : 0})` }} /></button></li>
+                <li key={f.key}>
+                  <button aria-label={`ধাপ ${bn(i + 1)}: ${f.label}`} aria-current={i === at ? 'step' : undefined} onClick={() => go(i)}>
+                    <i style={{ transform: `scaleX(${i <= at ? 1 : 0})` }} />
+                  </button>
+                </li>
               ))}
             </ol>
             <div className="dock" role="group" aria-label="ধাপ নিয়ন্ত্রণ">
-              <button className="icon" onClick={() => go(at - 1)} disabled={at === 0} aria-label="আগের ধাপ"><Icon name="prev" fill /><small>আগের</small></button>
-              <button className="icon" onClick={() => go(at)} aria-label="এই ধাপ আবার"><Icon name="replay" /><small>আবার</small></button>
-              <button className="icon main" onClick={() => go(at + 1)} disabled={last} aria-label="পরের ধাপ"><Icon name="next" fill /></button>
-              <button className="icon" onClick={() => { hush(); setSheet(true); }} aria-label="আরও জানুন"><Icon name="more" /><small>আরও</small></button>
+              <button className="icon" onClick={() => go(at - 1)} disabled={at === 0} aria-label="আগের ধাপ">
+                <Icon name="prev" fill />
+                <small>আগের</small>
+              </button>
+              <button className="icon" onClick={() => go(at)} aria-label="এই ধাপ আবার">
+                <Icon name="replay" />
+                <small>আবার</small>
+              </button>
+              <button className="icon main" onClick={() => go(at + 1)} disabled={last} aria-label="পরের ধাপ">
+                <Icon name="next" fill />
+              </button>
+              <button
+                className="icon"
+                onClick={() => {
+                  hush();
+                  setSheet(true);
+                }}
+                aria-label="আরও জানুন"
+              >
+                <Icon name="more" />
+                <small>আরও</small>
+              </button>
             </div>
           </>
         )}
@@ -125,7 +239,21 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
 }
 
 /** Everything that would crowd the picture: other causes, what is certain and what is not, and where it comes from. */
-function More({ x, data, age, momentId, evidence, onClose }: { x: Inside; data: InsideData; age: AgeId; momentId: string; evidence: string[]; onClose: () => void }) {
+function More({
+  x,
+  data,
+  age,
+  momentId,
+  evidence,
+  onClose,
+}: {
+  x: Inside;
+  data: InsideData;
+  age: AgeId;
+  momentId: string;
+  evidence: string[];
+  onClose: () => void;
+}) {
   const causes = data.causes.filter((c) => c.signs.includes(x.id));
   const sign = data.signs.includes(x);
   const m = BODY.moments[momentId]!;
@@ -136,31 +264,65 @@ function More({ x, data, age, momentId, evidence, onClose }: { x: Inside; data: 
         <section>
           <h3>শরীরের কারণও হতে পারে</h3>
           <p className="fine">এটা রোগ মাপে না। ডাক্তার দেখে, দরকারে পরীক্ষা করে বলবেন।</p>
-          {causes.map((c) => <CauseRow key={c.id} c={c} />)}
+          {causes.map((c) => (
+            <CauseRow key={c.id} c={c} />
+          ))}
           <h4>{data.sooner.title}</h4>
-          <ul>{data.sooner.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          <ul>
+            {data.sooner.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
         </section>
       )}
       <section>
         <h3>কতটা জানা</h3>
-        <p><b>ভালো জানা:</b> {x.known.sure}</p>
-        <p><b>পুরো জানা নেই:</b> {x.known.unsure}</p>
-        <p><b>এই ছবিতে সরল করা:</b> {m.simple}</p>
+        <p>
+          <b>ভালো জানা:</b> {x.known.sure}
+        </p>
+        <p>
+          <b>পুরো জানা নেই:</b> {x.known.unsure}
+        </p>
+        <p>
+          <b>এই ছবিতে সরল করা:</b> {m.simple}
+        </p>
       </section>
       <section>
         <h3>{who.name}</h3>
-        {who.lines.map((l) => <p key={l}>{l}</p>)}
+        {who.lines.map((l) => (
+          <p key={l}>{l}</p>
+        ))}
         <p className="fine">{who.simple}</p>
       </section>
-      <details><summary>এই ধাপের সূত্র</summary><SourceList ids={[...evidence, ...m.evidence]} /></details>
-      <details><summary>বাকি সব সূত্র</summary><SourceList ids={[...x.steps.flatMap((s) => s.evidence), ...(x.doctor?.evidence ?? []), ...(x.doctor?.alarms ?? []).flatMap((a) => data.alarms[a]!.evidence), ...(x.family?.evidence ?? []), ...who.evidence, ...(sign ? [...data.sooner.evidence, ...causes.flatMap((c) => c.evidence)] : [])]} /></details>
+      <details>
+        <summary>এই ধাপের সূত্র</summary>
+        <SourceList ids={[...evidence, ...m.evidence]} />
+      </details>
+      <details>
+        <summary>বাকি সব সূত্র</summary>
+        <SourceList
+          ids={[
+            ...x.steps.flatMap((s) => s.evidence),
+            ...(x.doctor?.evidence ?? []),
+            ...(x.doctor?.alarms ?? []).flatMap((a) => data.alarms[a]!.evidence),
+            ...(x.family?.evidence ?? []),
+            ...who.evidence,
+            ...(sign ? [...data.sooner.evidence, ...causes.flatMap((c) => c.evidence)] : []),
+          ]}
+        />
+      </details>
       <p className="fine">কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এটা দেখে দেননি।</p>
     </Sheet>
   );
 }
 
 const CauseRow = ({ c }: { c: Cause }) => (
-  <details className="cause"><summary>{c.name}</summary>
-    <p>{c.feels}</p><p>{c.why}</p><p><b>ডাক্তারের কাছে:</b> {c.asks}</p>
+  <details className="cause">
+    <summary>{c.name}</summary>
+    <p>{c.feels}</p>
+    <p>{c.why}</p>
+    <p>
+      <b>ডাক্তারের কাছে:</b> {c.asks}
+    </p>
   </details>
 );

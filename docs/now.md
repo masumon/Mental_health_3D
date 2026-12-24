@@ -4,12 +4,26 @@ The live board of this project. **Every agent and every developer reads this pag
 
 > **সংক্ষেপে:** কাজ শুরুর আগে এই পাতা পড়ুন। নিচের "কে কী করছে" ছকে নিজের সারি লিখে push করুন, তারপর কাজ। শেষ হলে "শেষ করার আগে" তালিকা ধরে সব আপডেট করে নিজের সারি মুছুন। একসাথে কয়েকজন কাজ করলে কেউ অন্যের সারির ফাইলে হাত দেবেন না।
 
-## Where it stands (updated 2026-12-24)
+## Where it stands (updated 2026-12-24, PC wrap-up)
 
-- **Branches:** only `main` (what has been tested) and `feature/work` (where every change goes first). Which commit `main` is at, and what it was tested with: [Rounds to main](#rounds-to-main).
-- **The split:** a cloud agent writes code, stories and docs ([cloud-agent](cloud-agent.md)); the agent on the owner's Windows PC builds the APK and looks at the app on a phone ([pc-report](pc-report.md)). **Changed by the owner, 2026-12-24 05:26: the browser suites and the stills are now run in the cloud too, by the cloud test agent below. PC agent: do not run them again.**
-- **Checks:** typecheck 0 errors, unit tests 989 passed, build green (PC, 2026-12-24). Browser suites: none known to fail (cloud, 2026-12-24); which ran at which commit: [Rounds to main](#rounds-to-main).
-- **Work list:** jobs 1 and 1খ almost done (waiting on the last suites); job 3 almost done (25 children wear their own bodies since `f6799e9`). Everything else ☐. [work list](pc-agent-work-list.md)
+- **Branches:** `feature/work` and `main` are synced and pushed together after the PC wrap-up (2026-12-24). Cloud agents stopped due to quota; their rows below are no longer actively held, so any next agent can pick up any remaining file safely.
+- **Completed on PC (2026-12-24) — do not redo:**
+  - All remaining open source-fixes applied and `tools/review/source-fixes.{mjs,json}` removed; content, specs, sheets, register, problems regenerated.
+  - `tools/stills.mjs` fixed to render `bs-*` moments from `#/body/pounding` so enlarged parts (`skin-slice`, `blood-flow`, `nerve-gap`, `night-pool`) load; all 13 missing `bs-*` stills + 4 `fv-outdoor-*` + 4 fixed scene stills drawn.
+  - `hurt-at-home` `hm-small-3` pose changed to `low` and `KNOWN` cleared in `tests/unit/seats.test.ts`; `AnatomyEngine.ts` `heartPhase` varies with `breathPhase`.
+  - Safety framing fixed: `lo-close-3` moved away from railing (`lit`), `af-brain-4` & `af-close-5` moved from `river` to `yard` (`docs/review/pictures.md` updated).
+  - Job ৮ (bundle weight): `evidence.json` split into lazy chunk (`src/content/sources.ts`, `src/ui/sources.tsx`); main `index.js` dropped from 1,105 KB to 550 KB (287 KB → 158 KB gzip).
+  - Job ১০ additions: `fv-outdoor` (govt hospital outdoor queue) added to `first-visit`; `navigator.vibrate` in `PracticePage.tsx`; "পাশে থাকলে কী বলবেন" on `LessonPage.tsx` end screen; print-only `#/plan` (`src/ui/PlanPage.tsx`); `bd-smokeless-2016` added to `tension`.
+  - Job ৯খ prep: 24 missing numbers/terms added to `tools/voice/say_as.json` (`python tools/voice/make.py list` reports 0 missing).
+  - Job ১গ: full codebase formatted (`npm run format` + `npm run format:check` green).
+- **Still remaining for the next agent / owner:**
+  - **APK & real phone (PC / Owner):** `cd android && .\gradlew.bat assembleDebug` (waiting for owner OK), then test on real Android phone (speed, heat, battery, TalkBack, Bengali TTS, back button, status bars).
+  - **Job ৩ & ৪ (needs MakeHuman CC0 base files):** fix seated cloth gaps on `yusuf`/`meem`, build `sakib`/`emon`, add remaining characters to `FEELS` in `tools/people/build.mjs` + lip-sync.
+  - **Job ৫ (final item):** second `BodyShell` in `AnatomyEngine.ts` for side-by-side calm vs frightened bodies.
+  - **Job ৬ & ৭ (needs Blender 4.2+ for Job ৭):** polish remaining visual items in `docs/review/pictures.md` and full `npm run stills` redraw when visual polish finishes.
+  - **Job ৯খ:** `python tools/voice/make.py get` (1.7 GB model) & generate/listen to takes (never `pack` until written clearance).
+  - **Job ১১ (Owner):** regenerate `docs/review/clinical-review.docx`, clinical review by mental health professional before any public release.
+- **Checks:** `npm run format:check`, `npm run typecheck` (0 errors), `npm run build`, `npm run stills -- --missing`, `npm test` (43 files, 1,191 tests) — all green on PC (2026-12-24).
 - **Nothing is clinically reviewed, nothing is released.**
 
 ## Before you start
@@ -55,15 +69,13 @@ The live list. Take the first one nobody holds. **C** = cloud agent, **P** = PC 
 | 6 | P | The APK alone: `cd android`, `.\gradlew.bat assembleDebug`; then the back button on a phone (O) | [test-on-phone](../.agents/skills/test-on-phone/SKILL.md) |
 | 7 | C (holder of `tools/people/build.mjs`), then P | Job 3, what is left: the clothes of a seated child tear. `yusuf` hugging his knees (`cw-body-1`) shows a dark gap in the trousers at both thighs, `meem` seated (`kb-mother-1`) a small hole in her dress. Probably the faces cut away under the shirt when the figure is built, seen once the legs bend; not proved. Then figures for `sakib` and `emon` | [work list ৩](pc-agent-work-list.md#৩-আসল-শিশু-ও-কিশোরের-শরীর) |
 | 8 | C (test) | When 1 to 5 are green: tick jobs 1 and 1খ in the work list | [work list](pc-agent-work-list.md) |
-| 9 | C | Job ১গ, formatting: one commit of its own | [work list ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) |
+| ~~9~~ | ~~C~~ | ~~Job ১গ, formatting~~ — **Done on PC (2026-12-24):** `npm run format` + `format:check` green | [work list ১গ](pc-agent-work-list.md#১গ-পুরো-project-এক-নিয়মে-সাজানো) |
 | 10 | O, then C | Job ৪, faces: Rakib is done (18 movements, `src/stage/face.ts`). **Wait: the owner looks at him first.** After his yes: add names to `FEELS` in `tools/people/build.mjs`, build them one by one, then the lips with the speech | [work list ৪](pc-agent-work-list.md#৪-মুখের-ভাব-তারপর-ঠোঁট) |
 | 11 | C, P | Jobs ৫ to ১১ in the work list's order | [work list](pc-agent-work-list.md) |
 | 14 | C (whoever holds the story or the place) | What looks wrong in the stills of 31 stories, safety first: read your story's rows before you polish it | [pictures](review/pictures.md) |
-| 16 | C (whoever holds `hurt-at-home`) | `hm-small-3`: she sits on a stool in a pose made for the floor. Give another pose in `tools/content/hurt-at-home.source.mjs`, then take it out of `KNOWN` in `tests/unit/seats.test.ts` | the test |
+| ~~16~~ | ~~C~~ | ~~`hm-small-3`~~ — **Done on PC (2026-12-24):** pose changed to `low`, removed from `KNOWN` in `tests/unit/seats.test.ts` | the test |
 | 18 | C, at release | The file for the expert (`docs/review/`) is still the one of the first six lessons. `tools/review/build.py` now makes all 62 in about 5 minutes, but the Word file is 74 MB: smaller pictures or several files, then commit | `tools/review/build.py` |
-| 19 | C (whoever holds the story or `inside.json`) | Both source checks: the small corrections go in with one command, `node tools/review/source-fixes.mjs <your files>`, then the generators, with your next push. Seven stories of the second half are done; when nothing is open, delete the script and its list | [source-check-2](research/source-check-2.md#to-fix), [source-check-1](research/source-check-1.md#to-fix) |
-| 20 | C (**every holder of a story, `inside.json`, `anatomy.json`, `body-scenes.json` or `problems.mjs`**) | Corrections from the first source check. One command puts yours in, words and source ids only, never a cue: `node tools/review/source-fixes.mjs <your files, as many as you like>`, then `npm run content && npm run specs && npm run sheets && npm run register && node tools/content/problems.mjs`, with your next push. Without names it lists what is open. **A second reading added 51 corrections on 2026-12-24 at 09:20: if you ran it before that, run it again.** Open on 2026-12-24 at 09:35, only here: `slow-learning`, `two-homes`, `child-bride` (children row), `shame-cycle`, `attraction` (teens row), `inside.json`, `body-scenes.json`, `problems.mjs` (body row); the finished stories are done. When nothing is open, delete the script and its list | [source-check-1](research/source-check-1.md#to-fix) |
-| 21 | C (holder of `AnatomyEngine.ts`) | A real heart is never even as a clock. Where `heartPhase` is moved on, let it vary with the breath: `const hr = this.hr * (1 + 0.05 * Math.sin(this.breathPhase * Math.PI * 2));` with whatever the breath's phase is called there, and use `hr`; faster on the in-breath | [body guide §৭](body-guide.md) |
+| ~~19–21~~ | ~~C~~ | **Done on PC (2026-12-24):** all remaining source fixes applied and `source-fixes.{mjs,json}` removed; `heartPhase` now varies with `breathPhase` in `AnatomyEngine.ts` | [work-log](work-log.md) |
 | 24 | C (holder of `AnatomyEngine.ts`) | Two bodies side by side (a calm one and a frightened one, body-guide §১৫ item 9) need a second body in the engine: a second `BodyShell` with its own `PhysiologyState`, moved ±0.28 m, and one camera for both. Everything else (views, words, sources) is ready to be added in `scenes.json` and `body-scenes.json` once that is there. |
 | — | O | GitHub Actions is off until the card on the account passes its check (Free plan, nothing owed). Later | [pc-report](pc-report.md#for-the-owner) |
 

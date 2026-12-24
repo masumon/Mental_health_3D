@@ -179,7 +179,6 @@
   },
   {
    "id": "tension",
-   "body": "woman",
    "place": "uthan",
    "pose": "press",
    "brain": {
@@ -303,7 +302,6 @@
   },
   {
    "id": "unreality",
-   "body": "woman",
    "place": "campus",
    "pose": "absent",
    "brain": {
@@ -393,7 +391,6 @@
   },
   {
    "id": "nightmares",
-   "body": "woman",
    "place": "khat",
    "pose": "frozen",
    "brain": {
@@ -467,7 +464,6 @@
   },
   {
    "id": "low-mood",
-   "body": "woman",
    "place": "uthan",
    "pose": "low",
    "brain": {
@@ -660,7 +656,6 @@
   },
   {
    "id": "phobia",
-   "body": "woman",
    "place": "lift",
    "pose": "rooted",
    "brain": {
@@ -750,7 +745,6 @@
   },
   {
    "id": "control-at-home",
-   "body": "woman",
    "place": "bhara",
    "pose": "hold",
    "brain": {
@@ -822,7 +816,6 @@
   },
   {
    "id": "before-marriage",
-   "body": "woman",
    "place": "kone",
    "pose": "wipe",
    "brain": {
@@ -880,7 +873,6 @@
   },
   {
    "id": "first-year",
-   "body": "woman",
    "place": "heshel",
    "pose": "low",
    "brain": {
@@ -1009,7 +1001,6 @@
   },
   {
    "id": "postpartum",
-   "body": "woman",
    "place": "atur",
    "pose": "cradleAway",
    "brain": {
@@ -1090,12 +1081,11 @@
   },
   {
    "id": "childless",
-   "body": "woman",
    "place": "akika",
    "pose": "hold",
    "brain": {
     "moment": "memory-rings",
-    "text": "কষ্টের স্মৃতি আগে মনে আসে।",
+    "text": "মন খুব ভার হলে কষ্টের স্মৃতি আগে মনে আসতে পারে।",
     "evidence": [
      "kohler-2015"
     ]
@@ -1325,7 +1315,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "huddle",
+     "pose": "tired",
      "evidence": [
       "huntley-2019"
      ]
@@ -1334,12 +1324,11 @@
   },
   {
    "id": "after-divorce",
-   "body": "woman",
    "place": "adha",
    "pose": "gaze",
    "brain": {
     "moment": "memory-rings",
-    "text": "কষ্টের স্মৃতি আগে মনে আসে।",
+    "text": "মন খুব ভার হলে কষ্টের স্মৃতি আগে মনে আসতে পারে।",
     "evidence": [
      "kohler-2015"
     ]
@@ -1527,7 +1516,6 @@
   },
   {
    "id": "memory",
-   "body": "woman",
    "place": "ranna",
    "pose": "standing",
    "brain": {
@@ -1622,7 +1610,6 @@
   },
   {
    "id": "jinn-or-fit",
-   "body": "woman",
    "place": "sondhya",
    "pose": "absent",
    "brain": {
@@ -1912,7 +1899,6 @@
   },
   {
    "id": "attraction",
-   "body": "woman",
    "place": "poth",
    "pose": "phone",
    "brain": {
@@ -2051,7 +2037,7 @@
    "pose": "bagSit",
    "brain": {
     "moment": "thinking-dims",
-    "text": "ভেবে থামার অংশ সবার শেষে পাকে।",
+    "text": "ভেবে থামার অংশ পাকে শেষের দিকে।",
     "evidence": [
      "nimh-teen-brain"
     ]
@@ -2201,7 +2187,7 @@
   {
    "id": "online-threat",
    "age": "teen",
-   "body": "girl",
+   "body": "teen",
    "place": "janala",
    "pose": "phone",
    "brain": {
@@ -2274,7 +2260,6 @@
   },
   {
    "id": "all-eyes",
-   "body": "woman",
    "place": "klas",
    "pose": "paper",
    "brain": {
@@ -2446,7 +2431,7 @@
   {
    "id": "food-and-body",
    "age": "teen",
-   "body": "girl",
+   "body": "teen",
    "place": "thala",
    "pose": "ground",
    "brain": {
@@ -2782,7 +2767,6 @@
   },
   {
    "id": "after-flood",
-   "body": "woman",
    "place": "badh",
    "pose": "startle",
    "brain": {
@@ -2962,12 +2946,11 @@
   },
   {
    "id": "grief",
-   "body": "woman",
    "place": "kash",
    "pose": "toLeft",
    "brain": {
     "moment": "memory-rings",
-    "text": "কষ্টের স্মৃতি আগে মনে আসে।",
+    "text": "মন খুব ভার হলে কষ্টের স্মৃতি আগে মনে আসতে পারে।",
     "evidence": [
      "kohler-2015"
     ]
@@ -3045,7 +3028,6 @@
   },
   {
    "id": "children-away",
-   "body": "woman",
    "place": "baranda",
    "pose": "wipe",
    "brain": {
@@ -3259,7 +3241,6 @@
   },
   {
    "id": "when-to-go",
-   "body": "woman",
    "place": "uthan",
    "pose": "press",
    "brain": {
@@ -3298,7 +3279,6 @@
   },
   {
    "id": "practice",
-   "body": "woman",
    "place": "pukur",
    "pose": "sit",
    "brain": {
@@ -3500,7 +3480,7 @@
   {
    "id": "child-bride",
    "age": "teen",
-   "body": "girl",
+   "body": "teen",
    "place": "chula",
    "pose": "stir",
    "brain": {
@@ -3849,7 +3829,6 @@
   },
   {
    "id": "carer",
-   "body": "woman",
    "place": "sebaghor",
    "pose": "toRight",
    "brain": {

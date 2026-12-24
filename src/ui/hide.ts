@@ -8,11 +8,18 @@ import { hideSound } from '../world/ambient';
 let hidden = false;
 let from = '';
 const heard = new Set<() => void>();
-const tell = () => { for (const fn of heard) fn(); };
+const tell = () => {
+  for (const fn of heard) fn();
+};
 const TITLE = document.title;
 
 export const isHidden = () => hidden;
-export const onHide = (fn: () => void) => { heard.add(fn); return () => { heard.delete(fn); }; };
+export const onHide = (fn: () => void) => {
+  heard.add(fn);
+  return () => {
+    heard.delete(fn);
+  };
+};
 export function hide() {
   hush();
   hideSound(true);

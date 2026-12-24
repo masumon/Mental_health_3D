@@ -8,7 +8,19 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary' };
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.glb': 'model/gltf-binary',
+};
 
 export async function serve(dir = join(root, 'dist')) {
   const server = createServer(async (req, res) => {
@@ -42,4 +54,5 @@ export async function launch() {
 
 export const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'bn-BD' };
 export const DESKTOP = { viewport: { width: 1280, height: 800 }, locale: 'bn-BD' };
-export const ready = (page) => page.waitForFunction(() => document.querySelector('.stage')?.dataset.phase === 'ready', null, { timeout: 240000 });
+export const ready = (page) =>
+  page.waitForFunction(() => document.querySelector('.stage')?.dataset.phase === 'ready', null, { timeout: 240000 });

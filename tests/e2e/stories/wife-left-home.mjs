@@ -10,7 +10,14 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   for (const [at_, ask, pick, reply, next] of [
     [2, 'আপনার কোনটা চেনা লাগে?', 'সবাইকে বলি, ভালো আছি', /একজনকে অন্তত সত্যিটা/, 'wl-night'],
@@ -26,10 +33,14 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
   await step(p, 8);
   await p.getByText('জানালাগুলো ফেরত পাঠান').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+  const canvas = await p.locator('.stage canvas').boundingBox(),
+    panel = await p.locator('.ask').boundingBox();
   for (const [mark, name] of Object.entries({ clock: 'ওপারের ঘড়ি', khata: 'হিসাবের খাতা', mora: 'মোড়া', pakha: 'হাতপাখা' })) {
     const at_ = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y, `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`);
+    assert.ok(
+      at_.x > canvas.x && at_.x < canvas.x + canvas.width && at_.y > canvas.y && at_.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at_)}, the panel starts at ${panel.y}`,
+    );
     await btn(p, name).click();
     await p.waitForTimeout(150);
     assert.equal(await btn(p, name).getAttribute('aria-pressed'), 'true', `${mark} answers`);

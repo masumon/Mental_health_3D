@@ -10,12 +10,25 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   for (const [at_, ask, pick, reply, next] of [
     [2, 'এখন কী বলবেন?', 'আমি আছি। পা দুটো মাটিতে রাখো।', 'ঠিক। ছোট একটা কাজ, আর পাশে একজন মানুষ।', 'fm-frozen'],
     [4, 'সে জিজ্ঞেস করল, "শুনছ না তুমি?"', 'আমি শুনছি না। তবে তোমার ভয় লাগছে, বুঝছি।', 'সত্যিটা বললেন, আর কষ্টটাও মেনে নিলেন।', 'fm-angry'],
-    [8, 'কেউ একজন চামচ নিয়ে ছুটে এলেন। কী বলবেন?', 'মুখে কিছু দেবেন না। কাত করে দিই।', 'ঠিক। মুখে কিছু দিলে দাঁত বা চোয়ালে আঘাত লাগতে পারে।', 'fm-faint'],
+    [
+      8,
+      'কেউ একজন চামচ নিয়ে ছুটে এলেন। কী বলবেন?',
+      'মুখে কিছু দেবেন না। কাত করে দিই।',
+      'ঠিক। মুখে কিছু দিলে দাঁত বা চোয়ালে আঘাত লাগতে পারে।',
+      'fm-faint',
+    ],
   ]) {
     await step(p, at_);
     await p.getByText(ask).waitFor({ timeout: 240000 });

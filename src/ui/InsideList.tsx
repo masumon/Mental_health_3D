@@ -14,35 +14,65 @@ export function InsideList() {
   const [group, setGroup] = useState(kept);
   const [now, setNow] = useState('');
   const signs = data?.signs.filter((s) => !group || s.group === group) ?? [];
-  const pick = (id: string) => { kept = id === group ? '' : id; setGroup(kept); };
+  const pick = (id: string) => {
+    kept = id === group ? '' : id;
+    setGroup(kept);
+  };
   return (
     <main className="page list" tabIndex={-1}>
       <h1>আমার ভেতরে কী হচ্ছে?</h1>
       <p className="lead line">যেটা মেলে, সেটা ছুঁন। শরীরের ভেতরে গিয়ে দেখাব।</p>
-      {data && <Listen lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))} onLine={(i) => setNow(signs[i]?.id ?? '')} />}
+      {data && (
+        <Listen
+          lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
+          onLine={(i) => setNow(signs[i]?.id ?? '')}
+        />
+      )}
       <div className="nowrow">
-        <a className="btn big first" href="#/calm"><Icon name="leaf" /><span><b>এখনই হচ্ছে?</b><i>আগে শান্ত হই</i></span></a>
-        <a className="urgent" href="#/help/danger"><Icon name="emergency" />বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে</a>
+        <a className="btn big first" href="#/calm">
+          <Icon name="leaf" />
+          <span>
+            <b>এখনই হচ্ছে?</b>
+            <i>আগে শান্ত হই</i>
+          </span>
+        </a>
+        <a className="urgent" href="#/help/danger">
+          <Icon name="emergency" />
+          বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
+        </a>
       </div>
-      <p className="row"><a className="btn quiet" href="#/body"><Icon name="body" />শরীরে ছুঁয়ে দেখাই</a></p>
+      <p className="row">
+        <a className="btn quiet" href="#/body">
+          <Icon name="body" />
+          শরীরে ছুঁয়ে দেখাই
+        </a>
+      </p>
       {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
       {data && (
         <>
           <div className="tabs" role="group" aria-label="কোথায় লাগে">
-            {data.groups.map((g) => <button key={g.id} aria-pressed={g.id === group} onClick={() => pick(g.id)}>{g.name}</button>)}
+            {data.groups.map((g) => (
+              <button key={g.id} aria-pressed={g.id === group} onClick={() => pick(g.id)}>
+                {g.name}
+              </button>
+            ))}
           </div>
           <Rows of={signs} stills={data.stills} now={now} />
-          {!group && data.paths.map((p) => (
-            <section key={p.id} aria-labelledby={`in-${p.id}`}>
-              <h2 id={`in-${p.id}`}>{p.name}</h2>
-              <Rows of={data.journeys.filter((j) => j.group === p.id)} stills={data.stills} />
-            </section>
-          ))}
+          {!group &&
+            data.paths.map((p) => (
+              <section key={p.id} aria-labelledby={`in-${p.id}`}>
+                <h2 id={`in-${p.id}`}>{p.name}</h2>
+                <Rows of={data.journeys.filter((j) => j.group === p.id)} stills={data.stills} />
+              </section>
+            ))}
         </>
       )}
       {data && !group && <Problems />}
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
-      <p className="review">শরীরের ৩D: BodyParts3D, © The Database Center for Life Science; ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas। দুটোই CC BY 4.0, আমরা বদলে নিয়েছি।</p>
+      <p className="review">
+        শরীরের ৩D: BodyParts3D, © The Database Center for Life Science; ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas। দুটোই CC BY 4.0,
+        আমরা বদলে নিয়েছি।
+      </p>
     </main>
   );
 }
@@ -50,13 +80,37 @@ export function InsideList() {
 /** Every problem, and what it does in the body. Adult topics are not named here, as on the page of topics. */
 function Problems() {
   const [ids, setIds] = useState<Set<string>>(new Set());
-  useEffect(() => { let live = true; loadProblems().then((all) => { if (live) setIds(new Set(all.map((p) => p.id))); }, () => {}); return () => { live = false; }; }, []);
+  useEffect(() => {
+    let live = true;
+    loadProblems().then(
+      (all) => {
+        if (live) setIds(new Set(all.map((p) => p.id)));
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
   return (
     <section aria-labelledby="in-problems">
       <h2 id="in-problems">কোন সমস্যায় শরীরে কী হয়</h2>
       {GROUPS.map((g) => {
         const of = TOPICS.filter((t) => t.group === g.id && !t.adultOnly && ids.has(t.id));
-        return of.length > 0 && <details key={g.id}><summary>{g.name}</summary><ul className="problems">{of.map((t) => <li key={t.id}><a href={`#/body/of-${t.id}`}>{t.title}</a></li>)}</ul></details>;
+        return (
+          of.length > 0 && (
+            <details key={g.id}>
+              <summary>{g.name}</summary>
+              <ul className="problems">
+                {of.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#/body/of-${t.id}`}>{t.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        );
       })}
     </section>
   );
@@ -66,7 +120,17 @@ const Rows = ({ of, stills, now }: { of: Inside[]; stills: Record<string, string
   <ul className="insides">
     {of.map((s) => {
       const face = s.steps.find((t) => t.kind === 'organ' || t.kind === 'feel') ?? s.steps[0]!;
-      return <li key={s.id}><a href={`#/body/${s.id}`} data-now={now === s.id}><img src={`${import.meta.env.BASE_URL}fallback/${stills[face.moment]}.webp`} alt="" loading="lazy" /><span><b>{s.name}</b>{s.words[0] && <i>“{s.words[0]}”</i>}</span></a></li>;
+      return (
+        <li key={s.id}>
+          <a href={`#/body/${s.id}`} data-now={now === s.id}>
+            <img src={`${import.meta.env.BASE_URL}fallback/${stills[face.moment]}.webp`} alt="" loading="lazy" />
+            <span>
+              <b>{s.name}</b>
+              {s.words[0] && <i>“{s.words[0]}”</i>}
+            </span>
+          </a>
+        </li>
+      );
     })}
   </ul>
 );

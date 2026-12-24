@@ -1,4 +1,4 @@
 {
-  "names": {"hero": "নাঈম", "near": "রাফি", "mate": "রাফি", "doctor": "ডাক্তার"},
+  "names": { "hero": "নাঈম", "near": "রাফি", "mate": "রাফি", "doctor": "ডাক্তার" },
   "noFact": ["oc-onset-1", "oc-onset-4", "oc-body-3", "oc-outside-1", "oc-close-3"]
 }

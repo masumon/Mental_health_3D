@@ -9,11 +9,15 @@ export default async ({ lesson, btn, engine, until, step, clean, ready, LITE }) 
   await step(p, 7);
   await p.getByText('আয়ানের জন্য বাসটা শান্ত করুন। একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+  const canvas = await p.locator('.stage canvas').boundingBox(),
+    panel = await p.locator('.ask').boundingBox();
   const marks = { speaker: 'গানের বাক্স', shade: 'জানালার পর্দা', near: 'মা', wheel: 'চরকি' };
   for (const mark of Object.keys(marks)) {
     const at = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at.x > canvas.x && at.x < canvas.x + canvas.width && at.y > canvas.y && at.y < panel.y, `${mark} can be reached at ${JSON.stringify(at)}, the panel starts at ${panel.y}`);
+    assert.ok(
+      at.x > canvas.x && at.x < canvas.x + canvas.width && at.y > canvas.y && at.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at)}, the panel starts at ${panel.y}`,
+    );
   }
   for (const name of Object.values(marks)) await btn(p, name).click();
   await p.getByText('শব্দ সরে গেছে। চারটা রং আবার আলাদা।').waitFor();

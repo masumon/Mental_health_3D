@@ -1,4 +1,19 @@
 {
-  "names": {"hero": "শফিক", "near": "মা", "friend": "বন্ধু", "sister": "বোন", "boss": "মালিক", "doctor": "ডাক্তার"},
-  "noFact": ["cb-onset-1", "cb-onset-2", "cb-onset-3", "cb-onset-5", "cb-inside-2", "cb-inside-5", "cb-mother-1", "cb-mother-3", "cb-belief-1", "cb-belief-2", "cb-belief-7", "cb-close-1", "cb-close-3", "cb-close-4"]
+  "names": { "hero": "শফিক", "near": "মা", "friend": "বন্ধু", "sister": "বোন", "boss": "মালিক", "doctor": "ডাক্তার" },
+  "noFact": [
+    "cb-onset-1",
+    "cb-onset-2",
+    "cb-onset-3",
+    "cb-onset-5",
+    "cb-inside-2",
+    "cb-inside-5",
+    "cb-mother-1",
+    "cb-mother-3",
+    "cb-belief-1",
+    "cb-belief-2",
+    "cb-belief-7",
+    "cb-close-1",
+    "cb-close-3",
+    "cb-close-4"
+  ]
 }

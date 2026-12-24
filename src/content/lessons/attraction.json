@@ -2332,11 +2332,12 @@
     },
     {
      "id": "tn-steps-2",
-     "text": "বারবার না দেখে, দেখার একটা সময় ঠিক করুন।",
+     "text": "বারবার না দেখে, কিছুদিন মিউট করে রাখুন।",
      "start": 4.7,
-     "end": 9.5,
+     "end": 9.3,
      "evidence": [
-      "harvard-dopamine"
+      "harvard-dopamine",
+      "headspace-breakup"
      ],
      "cue": {
       "view": "path",
@@ -2349,8 +2350,8 @@
     {
      "id": "tn-steps-3",
      "text": "মন খুব খারাপ থাকলে তখনই লিখবেন না। একটু পরে।",
-     "start": 9.5,
-     "end": 14.6,
+     "start": 9.3,
+     "end": 14.4,
      "evidence": [
       "headspace-breakup"
      ],
@@ -2362,8 +2363,8 @@
     {
      "id": "tn-steps-4",
      "text": "আর পাশের জিনিসগুলোর দিকে একবার তাকান।",
-     "start": 14.6,
-     "end": 19.1,
+     "start": 14.4,
+     "end": 18.9,
      "evidence": [
       "headspace-breakup"
      ],
@@ -2441,7 +2442,7 @@
      }
     ]
    },
-   "duration": 19.1
+   "duration": 18.9
   },
   {
    "id": "tn-respect",
@@ -3157,5 +3158,5 @@
    "note": "সাদিয়া আর ফাহাদের গল্পের প্রথম খসড়া। ভাষা, চিকিৎসা ও আইনের দিক কেউ দেখেননি।"
   }
  ],
- "duration": 309.2
+ "duration": 309
 }

@@ -9,7 +9,14 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
   for (let i = 1; i <= 10; i++) {
     await step(p, i);
     await p.waitForTimeout(250);
-    assert.equal(await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; }), 'visible', `scene ${i} is drawn`);
+    assert.equal(
+      await p.evaluate(() => {
+        const c = document.querySelector('.stage canvas');
+        return c.width > 0 && getComputedStyle(c).visibility;
+      }),
+      'visible',
+      `scene ${i} is drawn`,
+    );
   }
   const answer = async (n, prompt, pick, reply) => {
     await step(p, n);
@@ -23,10 +30,14 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
   await step(p, 8);
   await p.getByText('কোন ধাপে কোন পাখি নামে? একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
-  const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+  const canvas = await p.locator('.stage canvas').boundingBox(),
+    panel = await p.locator('.ask').boundingBox();
   for (const mark of Object.keys(marks)) {
     const at = await engine(p, (e, m) => e.screenPoint(m), mark);
-    assert.ok(at.x > canvas.x && at.x < canvas.x + canvas.width && at.y > canvas.y && at.y < panel.y, `${mark} can be reached at ${JSON.stringify(at)}, the panel starts at ${panel.y}`);
+    assert.ok(
+      at.x > canvas.x && at.x < canvas.x + canvas.width && at.y > canvas.y && at.y < panel.y,
+      `${mark} can be reached at ${JSON.stringify(at)}, the panel starts at ${panel.y}`,
+    );
   }
   for (const name of Object.values(marks)) await btn(p, name).click();
   await p.getByText('কেউ তাড়া দেয়নি। পাখিগুলো একটা একটা করে নামল।').waitFor();

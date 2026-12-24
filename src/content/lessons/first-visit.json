@@ -1989,6 +1989,124 @@
    "duration": 39.7
   },
   {
+   "id": "fv-outdoor",
+   "title": "বহির্বিভাগের লাইন",
+   "beat": "prepare",
+   "lens": "outside",
+   "setting": "urban",
+   "state": {
+    "view": "wide",
+    "parts": {
+     "prefrontal": "hidden",
+     "motor-sensory": "hidden",
+     "parietal": "hidden",
+     "temporal": "hidden",
+     "occipital": "hidden",
+     "corpus-callosum": "hidden",
+     "thalamus": "hidden",
+     "hippocampus": "hidden",
+     "amygdala": "hidden",
+     "hypothalamus": "hidden",
+     "pituitary": "hidden",
+     "cingulate": "hidden",
+     "heart-ventricles": "hidden",
+     "heart-atria": "hidden",
+     "coronary-arteries": "hidden",
+     "great-arteries": "hidden",
+     "pulmonary-arteries": "hidden",
+     "great-veins": "hidden",
+     "white-matter": "hidden",
+     "skull": "hidden",
+     "shoulder-girdle": "hidden",
+     "neck-shoulder-muscles": "hidden",
+     "kidneys": "hidden",
+     "lungs": "hidden",
+     "bowel": "hidden",
+     "striatum": "hidden",
+     "arm-bones": "hidden",
+     "insula": "hidden",
+     "brainstem": "hidden",
+     "cerebellum": "hidden",
+     "airways": "hidden",
+     "diaphragm": "hidden",
+     "spine": "hidden",
+     "adrenals": "hidden",
+     "stomach": "hidden",
+     "skin": "hidden",
+     "ribcage": "hidden"
+    },
+    "highlight": [],
+    "labels": [],
+    "paths": [],
+    "physiology": {
+     "heartRate": 72,
+     "breathRate": 13,
+     "breathDepth": 0.45,
+     "tension": 0
+    },
+    "cut": 0,
+    "stage": {
+     "place": "outdoor",
+     "poses": {
+      "hero": "standing",
+      "near": "sit"
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "fv-outdoor-1",
+     "text": "সরকারি হাসপাতালের বহির্বিভাগে সকালে লাইন থাকে।",
+     "start": 0,
+     "end": 5.3,
+     "evidence": [
+      "nimh-outdoor"
+     ],
+     "audio": null
+    },
+    {
+     "id": "fv-outdoor-2",
+     "text": "কাউন্টার থেকে টিকিট নিয়ে বেঞ্চে বসেন। ডাক এলে ভেতরে।",
+     "start": 5.3,
+     "end": 11.2,
+     "evidence": [
+      "nimh-outdoor"
+     ],
+     "cue": {
+      "view": "line"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-outdoor-3",
+     "text": "কোন ঘরে যাবেন না বুঝলে তথ্যকেন্দ্র বা কর্মীকে জিজ্ঞেস করুন।",
+     "start": 11.2,
+     "end": 17.7,
+     "evidence": [
+      "nimh-contact"
+     ],
+     "cue": {
+      "view": "desk"
+     },
+     "audio": null
+    },
+    {
+     "id": "fv-outdoor-4",
+     "text": "একটু সময় লাগতে পারে। সঙ্গে পানি আর পুরোনো কাগজ রাখুন।",
+     "start": 17.7,
+     "end": 23.7,
+     "evidence": [
+      "nimh-outdoor"
+     ],
+     "cue": {
+      "view": "pair"
+     },
+     "audio": null
+    }
+   ],
+   "duration": 23.7
+  },
+  {
    "id": "fv-close",
    "title": "ফেরার পথে",
    "beat": "hope",
@@ -2227,5 +2345,5 @@
    "note": "ছবি পালিশ: হাত ঘামা বাইরে আর ভেতরে, প্রশ্নের দৃশ্যে মানুষ ও শরীর, শিশুর ঘরের ফ্রেম। দুটো লাইন ভাগ হয়েছে, নতুন তথ্য নেই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 255.5
+ "duration": 279.2
 }

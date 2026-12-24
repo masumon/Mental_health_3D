@@ -1,4 +1,37 @@
 {
-  "names": {"hero": "টুনি", "near": "বাবা", "up": "বাবা", "by": "দাদি", "doctor": "ডাক্তার", "ma": "মা", "kache": "মা", "dure": "মা", "apa": "আপা", "bondhu": "সহপাঠী"},
-  "noFact": ["cf-onset-1", "cf-onset-2", "cf-onset-3", "cf-onset-4", "cf-cloud-1", "cf-cloud-2", "cf-cloud-3", "cf-torch-4", "cf-torch-5", "cf-belief-1", "cf-belief-2", "cf-belief-3", "cf-close-1", "cf-close-3", "cf-gate-1", "cf-gate-2", "cf-gate-3", "cf-gate-9", "cf-wet-1", "cf-wet-2", "cf-wet-3"]
+  "names": {
+    "hero": "টুনি",
+    "near": "বাবা",
+    "up": "বাবা",
+    "by": "দাদি",
+    "doctor": "ডাক্তার",
+    "ma": "মা",
+    "kache": "মা",
+    "dure": "মা",
+    "apa": "আপা",
+    "bondhu": "সহপাঠী"
+  },
+  "noFact": [
+    "cf-onset-1",
+    "cf-onset-2",
+    "cf-onset-3",
+    "cf-onset-4",
+    "cf-cloud-1",
+    "cf-cloud-2",
+    "cf-cloud-3",
+    "cf-torch-4",
+    "cf-torch-5",
+    "cf-belief-1",
+    "cf-belief-2",
+    "cf-belief-3",
+    "cf-close-1",
+    "cf-close-3",
+    "cf-gate-1",
+    "cf-gate-2",
+    "cf-gate-3",
+    "cf-gate-9",
+    "cf-wet-1",
+    "cf-wet-2",
+    "cf-wet-3"
+  ]
 }

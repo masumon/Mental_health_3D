@@ -11,7 +11,10 @@ export default async ({ site, lesson, at, btn, engine, step, clean, ready, LITE 
     await step(p, i);
     await p.waitForTimeout(250);
     const box = await p.locator('.stage canvas').boundingBox();
-    const seen = await p.evaluate(() => { const c = document.querySelector('.stage canvas'); return c.width > 0 && getComputedStyle(c).visibility; });
+    const seen = await p.evaluate(() => {
+      const c = document.querySelector('.stage canvas');
+      return c.width > 0 && getComputedStyle(c).visibility;
+    });
     assert.ok(box.height > 800 && seen === 'visible', `scene ${i} fills the screen`);
   }
   await step(p, 5);
@@ -21,7 +24,18 @@ export default async ({ site, lesson, at, btn, engine, step, clean, ready, LITE 
   await p.locator('.ask .btn').last().click();
   assert.equal((await at(p)).scene, 'in-steps');
   await p.locator('.settle').waitFor({ timeout: 240000 });
-  for (let i = 0; i < 6 && await p.locator('.settle').isEnabled().catch(() => false); i++) { await p.locator('.settle').click(); await p.waitForTimeout(120); }
+  for (
+    let i = 0;
+    i < 6 &&
+    (await p
+      .locator('.settle')
+      .isEnabled()
+      .catch(() => false));
+    i++
+  ) {
+    await p.locator('.settle').click();
+    await p.waitForTimeout(120);
+  }
   await p.getByText('এই তো, ঢেউটা নেমে গেছে').waitFor();
   // Leaving and coming back finds the same scene.
   await p.goto(`${site.url}#/`);

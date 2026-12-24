@@ -9,9 +9,15 @@ export const PACE = { calm: { words: 1.65, gap: 1250 }, story: { words: 1.95, ga
 export type Pace = keyof typeof PACE;
 
 /** What a phone's Bengali voice does at rate 1, until this phone has been heard. */
-const USUAL = 2.5, SLOWEST = 0.58, FASTEST = 1.15;
+const USUAL = 2.5,
+  SLOWEST = 0.58,
+  FASTEST = 1.15;
 const words = (s: string) => s.trim().split(/\s+/).length;
-export const sentences = (s: string) => s.match(/[^।?!]+[।?!]*/g)?.map((x) => x.trim()).filter(Boolean) ?? [s];
+export const sentences = (s: string) =>
+  s
+    .match(/[^।?!]+[।?!]*/g)
+    ?.map((x) => x.trim())
+    .filter(Boolean) ?? [s];
 
 /** The emergency number is known by its three digits; a device voice would read it as nine hundred and ninety-nine. */
 export const aloud = (s: string) => s.replace(/(?<![০-৯])৯৯৯(?![০-৯])/g, 'নয় নয় নয়');
@@ -21,30 +27,60 @@ export class Paced implements VoiceProvider {
   private usual = USUAL;
   private turn = 0;
   private wait: ReturnType<typeof setTimeout> | undefined;
-  constructor(private readonly voice: VoiceProvider, private readonly now: () => number = () => performance.now()) {}
-  get id() { return this.voice.id; }
-  canSpeak(o: Pick<SpeakOptions, 'audio'>) { return this.voice.canSpeak(o); }
-  rate(pace: Pace, speed: number) { return Math.min(FASTEST, Math.max(SLOWEST, PACE[pace].words / this.usual)) * speed; }
+  constructor(
+    private readonly voice: VoiceProvider,
+    private readonly now: () => number = () => performance.now(),
+  ) {}
+  get id() {
+    return this.voice.id;
+  }
+  canSpeak(o: Pick<SpeakOptions, 'audio'>) {
+    return this.voice.canSpeak(o);
+  }
+  rate(pace: Pace, speed: number) {
+    return Math.min(FASTEST, Math.max(SLOWEST, PACE[pace].words / this.usual)) * speed;
+  }
   speak(o: SpeakOptions) {
     this.stop();
-    const mine = this.turn, parts = sentences(o.text), pace = o.pace ?? 'story', gap = PACE[pace].gap / Math.max(0.5, o.rate);
+    const mine = this.turn,
+      parts = sentences(o.text),
+      pace = o.pace ?? 'story',
+      gap = PACE[pace].gap / Math.max(0.5, o.rate);
     const say = (i: number) => {
       let from = 0;
-      const text = parts[i]!, rate = this.rate(pace, o.rate);
+      const text = parts[i]!,
+        rate = this.rate(pace, o.rate);
       this.voice.speak({
-        ...o, text: aloud(text), rate,
-        onStart: () => { if (mine !== this.turn) return; from = this.now(); if (i === 0) o.onStart(); },
+        ...o,
+        text: aloud(text),
+        rate,
+        onStart: () => {
+          if (mine !== this.turn) return;
+          from = this.now();
+          if (i === 0) o.onStart();
+        },
         onEnd: () => {
           if (mine !== this.turn) return;
-          const took = (this.now() - from) / 1000, n = words(text);
+          const took = (this.now() - from) / 1000,
+            n = words(text);
           // Very short sentences are mostly silence at both ends, and say little about speed.
           if (from && n >= 4 && took > 0.4) this.usual = Math.min(5, Math.max(1.2, this.usual * 0.5 + (n / took / rate) * 0.5));
-          this.wait = setTimeout(() => { if (mine !== this.turn) return; if (i + 1 < parts.length) say(i + 1); else o.onEnd(); }, gap);
+          this.wait = setTimeout(() => {
+            if (mine !== this.turn) return;
+            if (i + 1 < parts.length) say(i + 1);
+            else o.onEnd();
+          }, gap);
         },
-        onError: () => { if (mine === this.turn) o.onError(); },
+        onError: () => {
+          if (mine === this.turn) o.onError();
+        },
       });
     };
     say(0);
   }
-  stop() { this.turn++; clearTimeout(this.wait); this.voice.stop(); }
+  stop() {
+    this.turn++;
+    clearTimeout(this.wait);
+    this.voice.stop();
+  }
 }

@@ -1,4 +1,33 @@
 {
-  "names": {"hero": "জমিলা বা ইমরান", "near": "পাশের মানুষ", "by": "শাশুড়ি", "seller": "চায়ের দোকানদার", "doctor": "ডাক্তার"},
-  "noFact": ["lo-onset-1", "lo-onset-2", "lo-onset-3", "lo-onset-4", "lo-onset-5", "lo-onset-6", "lo-onset-7", "lo-thoughts-1", "lo-thoughts-2", "lo-thoughts-3", "lo-wheel-1", "lo-outside-1", "lo-outside-2", "lo-outside-3", "lo-outside-4", "lo-belief-1", "lo-belief-2", "lo-beside-1", "lo-beside-2", "lo-beside-3", "lo-beside-4", "lo-act-1", "lo-help-6", "lo-close-1", "lo-close-2", "lo-close-3", "lo-close-4", "lo-close-5"]
+  "names": { "hero": "জমিলা বা ইমরান", "near": "পাশের মানুষ", "by": "শাশুড়ি", "seller": "চায়ের দোকানদার", "doctor": "ডাক্তার" },
+  "noFact": [
+    "lo-onset-1",
+    "lo-onset-2",
+    "lo-onset-3",
+    "lo-onset-4",
+    "lo-onset-5",
+    "lo-onset-6",
+    "lo-onset-7",
+    "lo-thoughts-1",
+    "lo-thoughts-2",
+    "lo-thoughts-3",
+    "lo-wheel-1",
+    "lo-outside-1",
+    "lo-outside-2",
+    "lo-outside-3",
+    "lo-outside-4",
+    "lo-belief-1",
+    "lo-belief-2",
+    "lo-beside-1",
+    "lo-beside-2",
+    "lo-beside-3",
+    "lo-beside-4",
+    "lo-act-1",
+    "lo-help-6",
+    "lo-close-1",
+    "lo-close-2",
+    "lo-close-3",
+    "lo-close-4",
+    "lo-close-5"
+  ]
 }

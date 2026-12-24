@@ -2,7 +2,8 @@
 
 /** How strongly the drawn body answers at each age. Values for the picture, never a measurement. */
 export function forAge(scenes, physiology, ageId = 'adult') {
-  const age = scenes.ages.find((a) => a.id === ageId), rest = scenes.bodies.rest;
+  const age = scenes.ages.find((a) => a.id === ageId),
+    rest = scenes.bodies.rest;
   if (!age) throw new Error(`Unknown age: ${ageId}`);
   const keep = (n, lo, hi) => Math.round(Math.min(hi, Math.max(lo, n)) * 100) / 100;
   return {
@@ -28,10 +29,18 @@ export function picture(scenes, partIds, id, ageId = 'adult') {
   for (const p of m.ghost ?? []) parts[p] = 'ghost';
   for (const p of m.hidden ?? []) parts[p] = 'hidden';
   return {
-    view: m.view, parts, highlight: [...m.highlight], labels: [...m.labels], paths: [...m.paths],
-    physiology: forAge(scenes, scenes.bodies[m.body], ageId), cut: m.cut ?? 0, ease: m.ease, narrow: m.narrow ?? 0,
+    view: m.view,
+    parts,
+    highlight: [...m.highlight],
+    labels: [...m.labels],
+    paths: [...m.paths],
+    physiology: forAge(scenes, scenes.bodies[m.body], ageId),
+    cut: m.cut ?? 0,
+    ease: m.ease,
+    narrow: m.narrow ?? 0,
   };
 }
 
 /** The outline that goes with an age. A child's is one for girls and boys. Without one, it is the model itself, a grown man. */
-export const shapeOf = (ageId = 'adult', sex = 'man') => (ageId === 'child' ? 'child' : ageId === 'teen' ? (sex === 'woman' ? 'girl' : 'teen') : sex === 'woman' ? 'woman' : undefined);
+export const shapeOf = (ageId = 'adult', sex = 'man') =>
+  ageId === 'child' ? 'child' : ageId === 'teen' ? (sex === 'woman' ? 'girl' : 'teen') : sex === 'woman' ? 'woman' : undefined;

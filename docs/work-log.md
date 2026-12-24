@@ -17,6 +17,15 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 
 ---
 
+## 2026-12-24 · PC: অসম্পূর্ণ কাজ শেষ ও APK-র প্রস্তুতি · শেষ
+
+- করা হলো: (১) বাকি ৮ ফাইলের ২২টি উৎস-সংশোধন (`source-fixes.mjs all`) বসানো ও script/তালিকা মোছা; (২) `tools/stills.mjs`-এ `bs-*` আঁকার জন্য `#/body/pounding` ব্যবহার, যাতে enlarged অংশ (`skin-slice`, `blood-flow`, `nerve-gap`, `night-pool`) লোড হয়—বাকি ১৩টি `bs-*` স্থির ছবি আঁকা; (৩) `hurt-at-home`-এ `hm-small-3` ভঙ্গি `low` ও `seats.test.ts` থেকে `KNOWN` সরানো; (৪) `AnatomyEngine.ts`-এ শ্বাসের সঙ্গে `heartPhase` ওঠানামা; (৫) নিরাপত্তা ফ্রেম: `lo-close-3` রেলিং থেকে সরিয়ে `lit`, `af-brain-4` ও `af-close-5` `river` থেকে `yard`; (৬) কাজ ৮: `evidence.json` আলাদা lazy chunk-এ (`src/content/sources.ts`, `src/ui/sources.tsx`), প্রথম script `1105 KB` → `550 KB` (`287 KB` → `158 KB` gzip); (৭) কাজ ১০: `first-visit`-এ `fv-outdoor` (সরকারি হাসপাতালের আউটডোর), `PracticePage`-এ `navigator.vibrate`, `LessonPage` শেষে "পাশে থাকলে কী বলবেন", ছাপানোর নিজের নোটের পাতা `#/plan` (`PlanPage.tsx`), `tension`-এ `bd-smokeless-2016`; (৮) কাজ ৯খ: `tools/voice/say_as.json`-এ বাকি ২৪টি সংখ্যা/শব্দ যোগ (`make.py list` ০ বাকি); (৯) কাজ ১গ: `npm run format` দিয়ে পুরো প্রজেক্ট এক নিয়মে সাজানো
+- আগে ও পরে ছবি: ১৩টি নতুন `bs-*`, ৪টি `fv-outdoor-*`, ও ৪টি বদলানো দৃশ্যের স্থির ছবি (`hm-small-3`, `lo-close-3`, `af-brain-4`, `af-close-5`)
+- চালানো হয়েছে: `npm run format:check` ও `npm run check -- quick` সবুজ
+- চেষ্টা করে বাদ: MakeHuman CC0 ফোল্ডার ও Blender 4.2+ পিসিতে না থাকায় বাকি চরিত্রের মুখ/কাজ ৭ এখন করা হয়নি; ২টি শরীর পাশাপাশি APK স্থিতিশীলতার জন্য পরে রাখা হয়েছে
+- মালিকের কাছে চাওয়া: ফাইনাল APK বিল্ডের (`gradlew assembleDebug`) অনুমতি
+- পরের ধাপ: অনুমতি পেলে `cd android && .\gradlew.bat assembleDebug` চালিয়ে ফোনে পরীক্ষা
+
 ## 2026-12-24 · উৎসের দ্বিতীয় পড়া, প্রথম ভাগ · সংশোধন বসানো বাকি
 
 - করা হলো: "মেলে" বলা ১৯০টা উৎস (সংখ্যা, ওষুধ, প্রসব, শিশু, জরুরি) পাতায় আবার পড়া; ১৪৩টা মেলে, ৪৭টা আংশিক। ছয় গল্পের জরুরি কথা সঙ্গে সঙ্গে ঠিক; ছয় গল্পে সব সংশোধন বসানো; তালিকায় আরও ৫১টা, নতুন ছয়টা উৎস

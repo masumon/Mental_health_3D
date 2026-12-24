@@ -1,7 +1,12 @@
 /**
  * The picture cards under the home screen. A new part of the app is added here with one line and appears by itself.
  */
-export interface Way { href: string; still: string; title: string; line: string }
+export interface Way {
+  href: string;
+  still: string;
+  title: string;
+  line: string;
+}
 export const WAYS: Way[] = [
   { href: '#/topics', still: 'cover', title: 'সব বিষয়', line: 'গল্পে গল্পে' },
   { href: '#/explore', still: 'heart-1', title: 'নিজে ঘুরে দেখুন', line: 'মস্তিষ্ক, হৃৎপিণ্ড, শ্বাস' },

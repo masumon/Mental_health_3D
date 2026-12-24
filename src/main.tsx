@@ -15,13 +15,19 @@ armAmbient(soundWish);
 onSettings(refreshSound);
 
 // A still picture may not be drawn yet (npm run stills). A quiet landscape stands in, so that nothing looks broken.
-document.addEventListener('error', (e) => {
-  const img = e.target;
-  if (img instanceof HTMLImageElement && img.src.includes('/fallback/')) img.src = `${import.meta.env.BASE_URL}still.svg`;
-}, true);
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.src.includes('/fallback/')) img.src = `${import.meta.env.BASE_URL}still.svg`;
+  },
+  true,
+);
 createRoot(document.getElementById('root')!).render(<App />);
 
 // The APK serves its own files, so only the website needs the offline cache.
 if ('serviceWorker' in navigator && import.meta.env.PROD && !window.MindVoice) {
-  window.addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((e) => console.warn('offline cache unavailable', e)));
+  window.addEventListener('load', () =>
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((e) => console.warn('offline cache unavailable', e)),
+  );
 }

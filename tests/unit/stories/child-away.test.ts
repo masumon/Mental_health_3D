@@ -5,7 +5,8 @@ import { lessonSchema } from '../../../src/lesson/schema';
 
 const story = lessonSchema.parse(raw);
 
-const lines = story.scenes.flatMap((s) => s.segments), said = lines.map((g) => g.text).join(' ');
+const lines = story.scenes.flatMap((s) => s.segments),
+  said = lines.map((g) => g.text).join(' ');
 const all = JSON.stringify(story);
 
 describe('a story of two children who live far from home', () => {
@@ -20,11 +21,18 @@ describe('a story of two children who live far from home', () => {
   });
   it('says not every tear is homesickness, whose fault it is not, and whom to call', () => {
     for (const w of ['সব কান্না মন পোড়ার কান্না নয়', 'দোষ তোমার নয়', 'আগে বিশ্বাস করুন', '১০৯৮']) expect(said).toContain(w);
-    expect(lines.find((g) => g.text.includes('বাঁচতে ইচ্ছে'))).toMatchObject({ text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', cue: { overlay: 'alone' }, evidence: ['nhs-suicidal-thoughts'] });
+    expect(lines.find((g) => g.text.includes('বাঁচতে ইচ্ছে'))).toMatchObject({
+      text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',
+      cue: { overlay: 'alone' },
+      evidence: ['nhs-suicidal-thoughts'],
+    });
     for (const g of lines.filter((x) => x.text.includes('৯৯৯'))) expect(g.cue, g.id).toMatchObject({ overlay: 'emergency' });
   });
   it('sends a belly that hurts to a doctor first', () => {
-    const help = story.scenes.find((s) => s.id === 'cw-help')!.segments.map((g) => g.text).join(' ');
+    const help = story.scenes
+      .find((s) => s.id === 'cw-help')!
+      .segments.map((g) => g.text)
+      .join(' ');
     expect(help.indexOf('আগে পেটটা দেখি')).toBeGreaterThan(-1);
     expect(help.indexOf('আগে পেটটা দেখি')).toBeLessThan(help.indexOf('মনের কথা শুনব'));
   });

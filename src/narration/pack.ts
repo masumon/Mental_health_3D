@@ -6,7 +6,10 @@ import type { Lesson } from '../lesson/schema';
  * so a new voice is a new pack: no lesson, picture or subtitle has to be touched.
  */
 export interface VoicePack {
-  id: string; label: string; licence: string; source: string;
+  id: string;
+  label: string;
+  licence: string;
+  source: string;
   files: Record<string, { src: string; seconds: number }>;
 }
 export const PACK = raw as VoicePack;
@@ -21,7 +24,8 @@ export function applyPack(lesson: Lesson, pack = PACK): Lesson {
   const scenes = lesson.scenes.map((s) => {
     let t = 0;
     const segments = s.segments.map((g) => {
-      const f = pack.files[g.id], start = t;
+      const f = pack.files[g.id],
+        start = t;
       t = round(t + (f ? f.seconds + 0.6 : g.end - g.start));
       return { ...g, start, end: t, audio: f ? base + f.src : g.audio };
     });

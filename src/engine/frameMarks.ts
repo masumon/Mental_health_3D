@@ -1,7 +1,11 @@
 import * as THREE from 'three';
 
 /** The open part of the picture, in the picture's own measure from -1 to 1, before the view is lifted above the words. */
-export interface Room { side: number; low: number; top: number }
+export interface Room {
+  side: number;
+  low: number;
+  top: number;
+}
 
 /**
  * Where to stand so that every spot is inside the open part of the picture, looking the way the shot looks.
@@ -11,11 +15,28 @@ export interface Room { side: number; low: number; top: number }
  * distance `d`, so the shortest distance that has room for every pair is known at once, with nothing to try step by step.
  * The target then moves only as far as it must. `target` is moved in place; the distance is returned.
  */
-export function frameMarks(target: THREE.Vector3, dir: THREE.Vector3, marks: THREE.Vector3[], fov: number, aspect: number, room: Room, distance: number, farthest: number): number {
+export function frameMarks(
+  target: THREE.Vector3,
+  dir: THREE.Vector3,
+  marks: THREE.Vector3[],
+  fov: number,
+  aspect: number,
+  room: Room,
+  distance: number,
+  farthest: number,
+): number {
   if (!marks.length) return distance;
-  const back = dir.clone().normalize(), right = new THREE.Vector3(0, 1, 0).cross(back).normalize(), up = back.clone().cross(right);
-  const tan = Math.tan(THREE.MathUtils.degToRad(fov / 2)), wide = room.side * tan * aspect, top = room.top * tan, low = room.low * tan;
-  const at = marks.map((m) => { const v = m.clone().sub(target); return { r: v.dot(right), u: v.dot(up), f: v.dot(back) }; });
+  const back = dir.clone().normalize(),
+    right = new THREE.Vector3(0, 1, 0).cross(back).normalize(),
+    up = back.clone().cross(right);
+  const tan = Math.tan(THREE.MathUtils.degToRad(fov / 2)),
+    wide = room.side * tan * aspect,
+    top = room.top * tan,
+    low = room.low * tan;
+  const at = marks.map((m) => {
+    const v = m.clone().sub(target);
+    return { r: v.dot(right), u: v.dot(up), f: v.dot(back) };
+  });
   let d = distance;
   for (const a of at) {
     // Nothing to touch may be behind the camera, or right before its glass.

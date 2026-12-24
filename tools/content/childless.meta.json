@@ -1,33 +1,33 @@
 {
- "names": {
-  "hero": "শাহিদা",
-  "near": "মামুন",
-  "by": "আত্মীয়",
-  "guest": "অতিথি",
-  "aunt": "অতিথি",
-  "doctor": "ডাক্তার"
- },
- "noFact": [
-  "ch-onset-1",
-  "ch-onset-2",
-  "ch-onset-3",
-  "ch-onset-4",
-  "ch-onset-5",
-  "ch-thoughts-1",
-  "ch-thoughts-2",
-  "ch-kantha-1",
-  "ch-kantha-2",
-  "ch-kantha-3",
-  "ch-tugs-1",
-  "ch-tugs-2",
-  "ch-tugs-3",
-  "ch-tugs-4",
-  "ch-outside-1",
-  "ch-outside-2",
-  "ch-belief-1",
-  "ch-words-3",
-  "ch-close-1",
-  "ch-close-3",
-  "ch-close-5"
- ]
+  "names": {
+    "hero": "শাহিদা",
+    "near": "মামুন",
+    "by": "আত্মীয়",
+    "guest": "অতিথি",
+    "aunt": "অতিথি",
+    "doctor": "ডাক্তার"
+  },
+  "noFact": [
+    "ch-onset-1",
+    "ch-onset-2",
+    "ch-onset-3",
+    "ch-onset-4",
+    "ch-onset-5",
+    "ch-thoughts-1",
+    "ch-thoughts-2",
+    "ch-kantha-1",
+    "ch-kantha-2",
+    "ch-kantha-3",
+    "ch-tugs-1",
+    "ch-tugs-2",
+    "ch-tugs-3",
+    "ch-tugs-4",
+    "ch-outside-1",
+    "ch-outside-2",
+    "ch-belief-1",
+    "ch-words-3",
+    "ch-close-1",
+    "ch-close-3",
+    "ch-close-5"
+  ]
 }

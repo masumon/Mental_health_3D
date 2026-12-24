@@ -12,8 +12,12 @@ export function Again({ lines, onLine }: { lines: Line[]; onLine?: (i: number) =
     if (getSettings().muted) updateSettings({ muted: false });
     setNone(!say(lines, { line: onLine, done: () => onLine?.(-1) }, 'calm'));
   };
-  return <>
-    <button className="again" onClick={go} aria-label="আবার শুনুন"><Icon name="volume" /></button>
-    {none && <small role="status">এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি।</small>}
-  </>;
+  return (
+    <>
+      <button className="again" onClick={go} aria-label="আবার শুনুন">
+        <Icon name="volume" />
+      </button>
+      {none && <small role="status">এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি।</small>}
+    </>
+  );
 }

@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import story from '../../../src/content/lessons/phobia.json';
 
 const lines = (id: string) => story.scenes.find((s) => s.id === id)!.segments;
-const said = (id: string) => lines(id).map((g) => g.text).join(' ');
+const said = (id: string) =>
+  lines(id)
+    .map((g) => g.text)
+    .join(' ');
 
 describe('the strong fear of one thing', () => {
   it('never calls a real danger a fear', () => {
@@ -23,7 +26,12 @@ describe('the strong fear of one thing', () => {
     expect(said('ph-needle')).not.toMatch(/সেকেন্ড|পাঁচবার/);
   });
   it('gives the lift its size back, one small step after another', () => {
-    const x = story.scenes.find((s) => s.id === 'ph-ladder')!.interaction as unknown as { type: string; note: string; from: { stretch: number }; spots: { mark: string }[] };
+    const x = story.scenes.find((s) => s.id === 'ph-ladder')!.interaction as unknown as {
+      type: string;
+      note: string;
+      from: { stretch: number };
+      spots: { mark: string }[];
+    };
     expect(x.type).toBe('touch');
     expect(x.note).toContain('একা নয়');
     expect(x.from.stretch).toBe(1);

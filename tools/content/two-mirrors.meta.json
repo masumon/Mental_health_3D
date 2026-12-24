@@ -1,4 +1,43 @@
 {
-  "names": {"hero": "রাজু বা মীম (দৃশ্যে যার কথা)", "by": "মীম বা রাজু", "near": "মা, পাশের মানুষ বা মীম", "baba": "বাবা", "atithi": "আত্মীয়া", "across": "বাসের লোক", "doctor": "ডাক্তার"},
-  "noFact": ["kb-mirrors-1", "kb-mirrors-2", "kb-mirrors-3", "kb-mirrors-4", "kb-mirrors-5", "kb-mirrors-6", "kb-voice-1", "kb-voice-2", "kb-voice-3", "kb-voice-4", "kb-voice-5", "kb-brain-1", "kb-brain-2", "kb-looks-1", "kb-looks-2", "kb-looks-7", "kb-road-1", "kb-road-2", "kb-road-3", "kb-road-4", "kb-road-5", "kb-mother-1", "kb-mother-2", "kb-mother-3", "kb-mother-5", "kb-mother-7", "kb-close-1", "kb-close-2", "kb-close-3", "kb-close-6"]
+  "names": {
+    "hero": "রাজু বা মীম (দৃশ্যে যার কথা)",
+    "by": "মীম বা রাজু",
+    "near": "মা, পাশের মানুষ বা মীম",
+    "baba": "বাবা",
+    "atithi": "আত্মীয়া",
+    "across": "বাসের লোক",
+    "doctor": "ডাক্তার"
+  },
+  "noFact": [
+    "kb-mirrors-1",
+    "kb-mirrors-2",
+    "kb-mirrors-3",
+    "kb-mirrors-4",
+    "kb-mirrors-5",
+    "kb-mirrors-6",
+    "kb-voice-1",
+    "kb-voice-2",
+    "kb-voice-3",
+    "kb-voice-4",
+    "kb-voice-5",
+    "kb-brain-1",
+    "kb-brain-2",
+    "kb-looks-1",
+    "kb-looks-2",
+    "kb-looks-7",
+    "kb-road-1",
+    "kb-road-2",
+    "kb-road-3",
+    "kb-road-4",
+    "kb-road-5",
+    "kb-mother-1",
+    "kb-mother-2",
+    "kb-mother-3",
+    "kb-mother-5",
+    "kb-mother-7",
+    "kb-close-1",
+    "kb-close-2",
+    "kb-close-3",
+    "kb-close-6"
+  ]
 }

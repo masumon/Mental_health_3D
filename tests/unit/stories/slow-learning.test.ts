@@ -5,19 +5,27 @@ const lines = (id: string) => story.scenes.find((s) => s.id === id)!.segments;
 
 describe('a boy who learns slowly', () => {
   it('says at which age to have a child seen, and that lost skills never wait', () => {
-    const said = lines('lt-small').map((g) => g.text).join(' ');
+    const said = lines('lt-small')
+      .map((g) => g.text)
+      .join(' ');
     for (const w of ['কানের পরীক্ষা', 'দুই বছরেও', 'তিন বছরেও', 'যে বয়সেই হোক, দেরি নয়']) expect(said).toContain(w);
   });
   it('promises no cure, and calls it no mental illness', () => {
-    const said = lines('lt-doctor').map((g) => g.text).join(' ');
+    const said = lines('lt-doctor')
+      .map((g) => g.text)
+      .join(' ');
     for (const w of ['মানসিক রোগ নয়', 'এ কথা দিতে পারি না', 'নিজের গতিতে']) expect(said).toContain(w);
   });
   it('does not blame the mother', () => {
-    const said = lines('lt-belief').map((g) => g.text).join(' ');
+    const said = lines('lt-belief')
+      .map((g) => g.text)
+      .join(' ');
     for (const w of ['মাকে দোষ দিয়ে লাভ নেই']) expect(said).toContain(w);
   });
   it('opens the way for a mother who does not want to live', () => {
-    const said = lines('lt-mother').map((g) => g.text).join(' ');
+    const said = lines('lt-mother')
+      .map((g) => g.text)
+      .join(' ');
     for (const w of ['একা থাকবেন না']) expect(said).toContain(w);
     expect(lines('lt-mother').some((g) => (g.cue as { overlay?: string } | undefined)?.overlay === 'alone')).toBe(true);
   });

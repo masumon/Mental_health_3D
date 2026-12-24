@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
-import { SOURCES, TOPICS } from '../content';
+import { TOPICS } from '../content';
 import { AdultDoor, Adults } from './Adults';
 import { BodyPage } from './BodyPage';
 import { CalendarPage } from './CalendarPage';
@@ -19,6 +19,7 @@ import { Home } from './Home';
 import { Icon } from './icons';
 import { LessonPage } from './LessonPage';
 import { isOpen } from './pick';
+import { PlanPage } from './PlanPage';
 import { PosterPage } from './PosterPage';
 import { PracticePage } from './PracticePage';
 import { isNew } from './seen';
@@ -29,7 +30,12 @@ import { WorldView } from './WorldView';
 
 /** What stands behind a page: the living landscape, a 3D stage that fills the screen, or plain colour. */
 type Place = 'world' | 'stage' | 'page';
-const placeOf = (page?: string): Place => (!page || page === 'calm' || page === 'practice' || page === 'help' || page === 'safety' ? 'world' : page === 'body' || page === 'lesson' ? 'stage' : 'page');
+const placeOf = (page?: string): Place =>
+  !page || page === 'calm' || page === 'practice' || page === 'help' || page === 'safety'
+    ? 'world'
+    : page === 'body' || page === 'lesson'
+      ? 'stage'
+      : 'page';
 const ISSUES = `${DEVELOPER.url}/Mental_health_3D/issues`;
 
 const route = () => window.location.hash.replace(/^#\/?/, '').split('/');
@@ -39,12 +45,19 @@ export function App() {
   const [online, setOnline] = useState(navigator.onLine);
   const [settings, setSettings] = useState(false);
   useEffect(() => {
-    const nav = () => { setPath(route()); window.scrollTo(0, 0); };
+    const nav = () => {
+      setPath(route());
+      window.scrollTo(0, 0);
+    };
     const net = () => setOnline(navigator.onLine);
     window.addEventListener('hashchange', nav);
     window.addEventListener('online', net);
     window.addEventListener('offline', net);
-    return () => { window.removeEventListener('hashchange', nav); window.removeEventListener('online', net); window.removeEventListener('offline', net); };
+    return () => {
+      window.removeEventListener('hashchange', nav);
+      window.removeEventListener('online', net);
+      window.removeEventListener('offline', net);
+    };
   }, []);
   const hidden = useSyncExternalStore(onHide, isHidden);
   const [page, arg, more] = path;
@@ -55,12 +68,17 @@ export function App() {
   const [fresh, setFresh] = useState(isNew);
   const { light, sound } = useSettings();
   // A story sets its own place: its last page is a plain one.
-  useEffect(() => { if (page !== 'lesson') document.documentElement.dataset.place = place; }, [place, page]);
+  useEffect(() => {
+    if (page !== 'lesson') document.documentElement.dataset.place = place;
+  }, [place, page]);
   const story = page === 'lesson' && arg ? TOPICS.find((t) => t.id === arg && isOpen(t)) : undefined;
   // After a step to another page the reading starts at its heading. Without this a screen reader is left on a button that is gone.
   const came = useRef(false);
   useEffect(() => {
-    if (!came.current) { came.current = true; return; }
+    if (!came.current) {
+      came.current = true;
+      return;
+    }
     const h = document.querySelector<HTMLElement>('main h1');
     if (!h || h.closest('main')!.contains(document.activeElement)) return;
     h.tabIndex = -1;
@@ -71,57 +89,149 @@ export function App() {
     <>
       {world && <WorldView place={home ? 'home' : 'calm'} />}
       {light < 1 && <div className="dim" style={{ opacity: (1 - light) * 1.1 }} aria-hidden="true" />}
-      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main')?.focus(); }}>মূল অংশে যান</a>
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.querySelector<HTMLElement>('main')?.focus();
+        }}
+      >
+        মূল অংশে যান
+      </a>
       <header className="top">
-        {home ? <span className="brand">{site.appName}</span> : <a className="brand" href={help && arg ? '#/help' : '#/'} aria-label={`${site.shortName}: ${help && arg ? 'সাহায্যের পাতা' : 'শুরুর পাতা'}`}><Icon name="back" /><span>{site.shortName}</span></a>}
+        {home ? (
+          <span className="brand">{site.appName}</span>
+        ) : (
+          <a
+            className="brand"
+            href={help && arg ? '#/help' : '#/'}
+            aria-label={`${site.shortName}: ${help && arg ? 'সাহায্যের পাতা' : 'শুরুর পাতা'}`}
+          >
+            <Icon name="back" />
+            <span>{site.shortName}</span>
+          </a>
+        )}
         <nav aria-label="দ্রুত পথ">
-          <button className="icon" onClick={hide} aria-label="পাতা লুকান"><Icon name="calendar" /></button>
-          {world && <button className="icon" onClick={() => updateSettings({ sound: !sound })} aria-pressed={sound} aria-label="পেছনের শব্দ"><Icon name={sound ? 'sound' : 'nosound'} /></button>}
-          {place !== 'stage' && <button className="icon" onClick={() => setSettings(true)} aria-label="আরামের সেটিংস"><Icon name="settings" /></button>}
-          {!help && <a className="sos" href="#/help"><Icon name="phone" />সাহায্য</a>}
+          <button className="icon" onClick={hide} aria-label="পাতা লুকান">
+            <Icon name="calendar" />
+          </button>
+          {world && (
+            <button className="icon" onClick={() => updateSettings({ sound: !sound })} aria-pressed={sound} aria-label="পেছনের শব্দ">
+              <Icon name={sound ? 'sound' : 'nosound'} />
+            </button>
+          )}
+          {place !== 'stage' && (
+            <button className="icon" onClick={() => setSettings(true)} aria-label="আরামের সেটিংস">
+              <Icon name="settings" />
+            </button>
+          )}
+          {!help && (
+            <a className="sos" href="#/help">
+              <Icon name="phone" />
+              সাহায্য
+            </a>
+          )}
         </nav>
       </header>
-      {!online && <p className="offline" role="status">এখন ইন্টারনেট নেই। আগে খোলা অংশগুলো চলবে।</p>}
+      {!online && (
+        <p className="offline" role="status">
+          এখন ইন্টারনেট নেই। আগে খোলা অংশগুলো চলবে।
+        </p>
+      )}
       {place === 'page' && <Tabs at={page!} />}
       <div id="view" key={path.join('/')}>
-        {home ? (fresh ? <Welcome onDone={() => setFresh(false)} /> : <Home />)
-          : story ? (story.adultOnly ? <AdultDoor><LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} /></AdultDoor> : <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />)
-          : page === 'feel' ? <FeelPage />
-          : page === 'near' ? <FeelPage near />
-          : page === 'topics' ? <TopicsPage open={arg} />
-          : page === 'adults' ? <AdultDoor><Adults /></AdultDoor>
-          : page === 'family' ? <FamilyPage id={arg} />
-          : page === 'poster' ? <PosterPage />
-          : page === 'explore' ? <ExplorePage />
-          : page === 'body' ? (arg ? <InsidePage id={arg} /> : <BodyPage />)
-          : page === 'inside' ? <InsideList />
-          : page === 'calm' ? <CalmPage />
-          : page === 'practice' ? <PracticePage id={arg} />
-          : help ? <HelpPage door={arg} />
-          : page === 'sources' ? <Sources />
-          : page === 'about' ? <About />
-          : <main className="page" tabIndex={-1}><h1>পাতাটি নেই</h1><p><a href="#/">শুরুর পাতায় ফিরুন</a></p></main>}
+        {home ? (
+          fresh ? (
+            <Welcome onDone={() => setFresh(false)} />
+          ) : (
+            <Home />
+          )
+        ) : story ? (
+          story.adultOnly ? (
+            <AdultDoor>
+              <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />
+            </AdultDoor>
+          ) : (
+            <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />
+          )
+        ) : page === 'feel' ? (
+          <FeelPage />
+        ) : page === 'near' ? (
+          <FeelPage near />
+        ) : page === 'topics' ? (
+          <TopicsPage open={arg} />
+        ) : page === 'adults' ? (
+          <AdultDoor>
+            <Adults />
+          </AdultDoor>
+        ) : page === 'family' ? (
+          <FamilyPage id={arg} />
+        ) : page === 'plan' ? (
+          <PlanPage />
+        ) : page === 'poster' ? (
+          <PosterPage />
+        ) : page === 'explore' ? (
+          <ExplorePage />
+        ) : page === 'body' ? (
+          arg ? (
+            <InsidePage id={arg} />
+          ) : (
+            <BodyPage />
+          )
+        ) : page === 'inside' ? (
+          <InsideList />
+        ) : page === 'calm' ? (
+          <CalmPage />
+        ) : page === 'practice' ? (
+          <PracticePage id={arg} />
+        ) : help ? (
+          <HelpPage door={arg} />
+        ) : page === 'sources' ? (
+          <Sources />
+        ) : page === 'about' ? (
+          <About />
+        ) : (
+          <main className="page" tabIndex={-1}>
+            <h1>পাতাটি নেই</h1>
+            <p>
+              <a href="#/">শুরুর পাতায় ফিরুন</a>
+            </p>
+          </main>
+        )}
       </div>
       {settings && <SettingsSheet onClose={() => setSettings(false)} />}
     </>
   );
 }
 
-const TABS = [['', 'home', 'শুরু'], ['feel', 'heart', 'কেমন লাগছে'], ['topics', 'book', 'সব বিষয়'], ['calm', 'leaf', 'শান্ত হই']] as const;
+const TABS = [
+  ['', 'home', 'শুরু'],
+  ['feel', 'heart', 'কেমন লাগছে'],
+  ['topics', 'book', 'সব বিষয়'],
+  ['calm', 'leaf', 'শান্ত হই'],
+] as const;
 /** The four main places, on plain pages only. Where someone is calming down, calling or watching, it would only distract. */
 const Tabs = ({ at }: { at: string }) => (
   <nav className="tabs-bar" aria-label="প্রধান পাতা">
-    {TABS.map(([to, icon, name]) => <a key={to} href={`#/${to}`} aria-current={to === at ? 'page' : undefined}><Icon name={icon} />{name}</a>)}
+    {TABS.map(([to, icon, name]) => (
+      <a key={to} href={`#/${to}`} aria-current={to === at ? 'page' : undefined}>
+        <Icon name={icon} />
+        {name}
+      </a>
+    ))}
   </nav>
 );
+
+const AllSources = lazy(() => import('./sources').then((m) => ({ default: m.AllSources })));
 
 const Sources = () => (
   <main className="page" tabIndex={-1}>
     <h1>সূত্র ও প্রমাণ</h1>
     <p>প্রতিটি বৈজ্ঞানিক কথার পেছনে এই তালিকার এক বা একাধিক সূত্র আছে। সব সূত্র ২২ ও ২৩ ডিসেম্বর ২০২৬ তারিখে পড়া হয়েছে।</p>
-    <ul className="sources full">
-      {SOURCES.map((s) => <li key={s.id}><a href={s.url} target="_blank" rel="noreferrer noopener">{s.org}: {s.title}{s.year && ` (${s.year})`}</a><span>যা সমর্থন করে: {s.supports}</span>{s.limits && <span>সীমাবদ্ধতা: {s.limits}</span>}</li>)}
-    </ul>
+    <Suspense fallback={<p className="note">সূত্র আসছে…</p>}>
+      <AllSources />
+    </Suspense>
   </main>
 );
 
@@ -131,7 +241,10 @@ function About() {
     <main className="page" tabIndex={-1}>
       <h1>{site.appName}</h1>
       <p className="lead">{site.tagline}</p>
-      <p>মনের কষ্ট ভেতর থেকে কেমন লাগে, শরীরে তখন কী হয়, আর কখন কার কাছে যাওয়া যায়, তা এখানে ছোট ছোট 3D গল্পে দেখা যায়। যাঁর কষ্ট হচ্ছে তাঁর জন্য, আর যিনি পাশে আছেন তাঁর জন্যও।</p>
+      <p>
+        মনের কষ্ট ভেতর থেকে কেমন লাগে, শরীরে তখন কী হয়, আর কখন কার কাছে যাওয়া যায়, তা এখানে ছোট ছোট 3D গল্পে দেখা যায়। যাঁর কষ্ট হচ্ছে তাঁর জন্য,
+        আর যিনি পাশে আছেন তাঁর জন্যও।
+      </p>
       <h2>কীভাবে দেখবেন</h2>
       <ul>
         <li>একটা গল্প বাছুন, চাইলে হেডফোন দিন। গল্প নিজেই চলে, যেকোনো সময় থামানো যায়।</li>
@@ -141,22 +254,56 @@ function About() {
         <li>কণ্ঠ আপনার ফোনের নিজের বাংলা কণ্ঠ। না থাকলে লেখা দেখা যায়।</li>
       </ul>
       <h2>কতটা ভরসা করবেন</h2>
-      <p>চরিত্র আর সংলাপ বানানো, কোনো আসল মানুষের কথা নয়। স্বাস্থ্যের প্রতিটি তথ্যের পাশে মূল সূত্র আছে, গল্পের ভেতরে "আরও" থেকে বা <a href="#/sources">সূত্রের পাতায়</a> দেখা যায়। এটি চিকিৎসা দেয় না, রোগ নির্ণয় করে না, আর চিকিৎসকের বিকল্প নয়।</p>
+      <p>
+        চরিত্র আর সংলাপ বানানো, কোনো আসল মানুষের কথা নয়। স্বাস্থ্যের প্রতিটি তথ্যের পাশে মূল সূত্র আছে, গল্পের ভেতরে "আরও" থেকে বা{' '}
+        <a href="#/sources">সূত্রের পাতায়</a> দেখা যায়। এটি চিকিৎসা দেয় না, রোগ নির্ণয় করে না, আর চিকিৎসকের বিকল্প নয়।
+      </p>
       <ReviewNote />
-      <p>সূত্রগুলো পড়া হয়েছে ২২ ও ২৩ ডিসেম্বর ২০২৬। জরুরি নম্বর মিলিয়ে দেখার তারিখ <a href="#/help">সাহায্যের পাতায়</a> আছে।</p>
+      <p>
+        সূত্রগুলো পড়া হয়েছে ২২ ও ২৩ ডিসেম্বর ২০২৬। জরুরি নম্বর মিলিয়ে দেখার তারিখ <a href="#/help">সাহায্যের পাতায়</a> আছে।
+      </p>
       <h2>ভুল চোখে পড়লে</h2>
-      <p>কোনো কথা ভুল, কষ্টদায়ক বা বোঝা কঠিন মনে হলে জানাতে পারেন। পাতাটি সবাই পড়তে পারে, তাই নিজের নাম বা কষ্টের কথা সেখানে লিখবেন না। <a href={ISSUES} target="_blank" rel="noreferrer noopener">ভুল জানান</a></p>
-      {(o.address || o.phone || o.email) && <><h2>যোগাযোগ</h2><p>{[o.address, o.phone, o.email].filter(Boolean).join(', ')}</p></>}
+      <p>
+        কোনো কথা ভুল, কষ্টদায়ক বা বোঝা কঠিন মনে হলে জানাতে পারেন। পাতাটি সবাই পড়তে পারে, তাই নিজের নাম বা কষ্টের কথা সেখানে লিখবেন না।{' '}
+        <a href={ISSUES} target="_blank" rel="noreferrer noopener">
+          ভুল জানান
+        </a>
+      </p>
+      {(o.address || o.phone || o.email) && (
+        <>
+          <h2>যোগাযোগ</h2>
+          <p>{[o.address, o.phone, o.email].filter(Boolean).join(', ')}</p>
+        </>
+      )}
       <h2>গোপনীয়তা</h2>
-      <p>অ্যাকাউন্ট লাগে না। আপনার নাম, উত্তর বা ব্যবহারের তথ্য সংগ্রহ করা হয় না। শুধু লেখার আকার বা কণ্ঠের মতো পছন্দ, আর কোন পাঠে থেমেছিলেন, আপনার যন্ত্রে থাকে। সংবেদনশীল পাঠের বেলায় সেটুকুও রাখা হয় না। আরামের সেটিংসে "গোপনীয়তা" থেকে সব মুছে ফেলা যায়।</p>
+      <p>
+        অ্যাকাউন্ট লাগে না। আপনার নাম, উত্তর বা ব্যবহারের তথ্য সংগ্রহ করা হয় না। শুধু লেখার আকার বা কণ্ঠের মতো পছন্দ, আর কোন পাঠে থেমেছিলেন, আপনার
+        যন্ত্রে থাকে। সংবেদনশীল পাঠের বেলায় সেটুকুও রাখা হয় না। আরামের সেটিংসে "গোপনীয়তা" থেকে সব মুছে ফেলা যায়।
+      </p>
       <h2>স্কুল, ক্লিনিক বা বাড়ির জন্য</h2>
-      <p>দেয়ালে লাগানোর মতো এক পাতা: <a href="#/poster">কারও মন ভেঙে গেলে</a>। কাছের মানুষকে দেখানোর কার্ড: <a href="#/family">আমার কথাটা দেখাই</a>।</p>
+      <p>
+        দেয়ালে লাগানোর মতো এক পাতা: <a href="#/poster">কারও মন ভেঙে গেলে</a>। কাছের মানুষকে দেখানোর কার্ড:{' '}
+        <a href="#/family">আমার কথাটা দেখাই</a>।
+      </p>
       <h2>নির্মাতা</h2>
-      <div className="foot"><Credit /></div>
+      <div className="foot">
+        <Credit />
+      </div>
       <h2>লাইসেন্স ও কৃতজ্ঞতা</h2>
       <ul>
-        <li>3D anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International। অংশগুলো একত্র করা, সরল করা ও রং করা হয়েছে। <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">লাইসেন্স</a></li>
-        <li>ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas, CC BY 4.0, বদলানো হয়েছে। <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">লাইসেন্স</a></li>
+        <li>
+          3D anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International। অংশগুলো একত্র করা,
+          সরল করা ও রং করা হয়েছে।{' '}
+          <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">
+            লাইসেন্স
+          </a>
+        </li>
+        <li>
+          ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas, CC BY 4.0, বদলানো হয়েছে।{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">
+            লাইসেন্স
+          </a>
+        </li>
         <li>মানুষের 3D মডেল: MakeHuman, CC0 1.0। পোশাক, ভঙ্গি ও রং এই প্রকল্পে বদলানো হয়েছে।</li>
         <li>ফন্ট: Noto Sans Bengali ও Baloo Da 2, SIL Open Font License 1.1।</li>
         <li>software: Three.js, React, three-mesh-bvh, Zod (MIT License)।</li>

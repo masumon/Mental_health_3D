@@ -1,7 +1,26 @@
 {
   "version": "0.1.0",
   "note": "The card a person can hold up to someone at home when saying it is hard. Nothing chosen here is stored or sent. A story whose lesson file is marked sensitive must stand in 'never', because the person at home may be the danger. 'child-fear' stands there because its sentences are about a child, not said by the person who holds the phone. 'first-minutes', 'who-helps' and 'when-to-go' stand there because they speak to the person beside, or ask for a doctor and not for a card. REVIEW REQUIRED.",
-  "never": ["control-at-home", "before-marriage", "child-fear", "first-year", "coming-back", "gambling", "child-bride", "marriage-health", "shame-cycle", "hurt-at-home", "grief", "child-away", "online-threat", "first-minutes", "who-helps", "when-to-go", "after-divorce", "two-homes"],
+  "never": [
+    "control-at-home",
+    "before-marriage",
+    "child-fear",
+    "first-year",
+    "coming-back",
+    "gambling",
+    "child-bride",
+    "marriage-health",
+    "shame-cycle",
+    "hurt-at-home",
+    "grief",
+    "child-away",
+    "online-threat",
+    "first-minutes",
+    "who-helps",
+    "when-to-go",
+    "after-divorce",
+    "two-homes"
+  ],
   "pick": "কোনটা আপনার সঙ্গে মেলে?",
   "warn": "যাকে বিশ্বাস করেন, শুধু তাকেই দেখান।",
   "say": "আমার মনে একটা কষ্ট হচ্ছে। মুখে বলা কঠিন, তাই এটা দেখাচ্ছি।",
@@ -13,7 +32,11 @@
     { "icon": "heart", "text": "জিজ্ঞেস করুন, কী করলে একটু ভালো লাগবে।", "evidence": ["mind-panic-help"] },
     { "icon": "doctor", "text": "দরকার হলে আমার সঙ্গে ডাক্তারের কাছে চলুন।", "evidence": ["nhs-helping-others"] }
   ],
-  "danger": { "text": "আমি মরে যাওয়ার কথা বললে আমাকে একা রাখবেন না।", "link": "তখন কী করবেন", "evidence": ["nhs-suicidal-thoughts", "who-suicide"] },
+  "danger": {
+    "text": "আমি মরে যাওয়ার কথা বললে আমাকে একা রাখবেন না।",
+    "link": "তখন কী করবেন",
+    "evidence": ["nhs-suicidal-thoughts", "who-suicide"]
+  },
   "poster": {
     "title": "কারও মন ভেঙে গেলে",
     "steps": [

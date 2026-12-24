@@ -10,15 +10,29 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
     await step(p, n);
     await p.getByText(prompt).waitFor({ timeout: 240000 });
     await until(p, (e) => !e.cameraState().moving);
-    const canvas = await p.locator('.stage canvas').boundingBox(), panel = await p.locator('.ask').boundingBox();
+    const canvas = await p.locator('.stage canvas').boundingBox(),
+      panel = await p.locator('.ask').boundingBox();
     for (const mark of Object.keys(marks)) {
       const at = await engine(p, (e, m) => e.screenPoint(m), mark);
-      assert.ok(at.x > canvas.x && at.x < canvas.x + canvas.width && at.y > canvas.y && at.y < panel.y, `${mark} can be reached at ${JSON.stringify(at)}, the panel starts at ${panel.y}`);
+      assert.ok(
+        at.x > canvas.x && at.x < canvas.x + canvas.width && at.y > canvas.y && at.y < panel.y,
+        `${mark} can be reached at ${JSON.stringify(at)}, the panel starts at ${panel.y}`,
+      );
     }
     for (const name of Object.values(marks)) await btn(p, name).click();
     await p.getByText(done).waitFor();
   };
-  await touch(7, 'রেহানাকে নিরাপদ রাখুন। একে একে ছুঁয়ে দিন।', { cushion: 'ভাঁজ করা চাদর', jug: 'মাটির জগ', clock: 'দেয়ালের ঘড়ি', near: 'মায়ের হাত' }, 'বাতিটা আস্তে আস্তে ফিরছে। রেহানা একা নয়।');
-  await touch(10, 'লাইনে কী কী ঝুলছে? ছুঁয়ে নামিয়ে দিন।', { 'load-bag': 'কলেজের ব্যাগ', 'load-book': 'কিস্তির খাতা', 'load-phone': 'বাজতে থাকা ফোন' }, 'বাতি জ্বলছে। তার আগেও ঠিক ছিল।');
+  await touch(
+    7,
+    'রেহানাকে নিরাপদ রাখুন। একে একে ছুঁয়ে দিন।',
+    { cushion: 'ভাঁজ করা চাদর', jug: 'মাটির জগ', clock: 'দেয়ালের ঘড়ি', near: 'মায়ের হাত' },
+    'বাতিটা আস্তে আস্তে ফিরছে। রেহানা একা নয়।',
+  );
+  await touch(
+    10,
+    'লাইনে কী কী ঝুলছে? ছুঁয়ে নামিয়ে দিন।',
+    { 'load-bag': 'কলেজের ব্যাগ', 'load-book': 'কিস্তির খাতা', 'load-phone': 'বাজতে থাকা ফোন' },
+    'বাতি জ্বলছে। তার আগেও ঠিক ছিল।',
+  );
   clean(p);
 };
