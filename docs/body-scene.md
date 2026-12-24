@@ -45,7 +45,7 @@ For attraction and craving use `fond`, `pull`, `cortisol` and `second-look`. Dop
 
 ## A feeling, a road, a doctor
 
-`src/content/inside.json` holds 31 feelings (`sign`), 23 roads through the body (`journey`: worry, being judged, low mood, craving, attraction, a memory, a dream, settling, the stages of life, the way back) and 20 physical causes. Every step names a moment above and its sources. The app shows them at `#/inside` (all feelings by place) and `#/body/<id>` (one, step by step). A story uses the same steps:
+`src/content/inside.json` holds 46 feelings (`sign`), 23 roads through the body (`journey`: worry, being judged, low mood, craving, attraction, a memory, a dream, settling, the stages of life, the way back) and 20 physical causes. Every step names a moment above and its sources. The app shows them at `#/inside` (all feelings by place) and `#/body/<id>` (one, step by step). A story uses the same steps:
 
 ```js
 import { sign, journey, doctorOf } from './body.mjs';

@@ -53,7 +53,8 @@
    ],
    "info": "শরীর নড়ানোর নির্দেশ দেয় এবং স্পর্শ, ব্যথা ও তাপমাত্রার খবর গ্রহণ করে।",
    "evidence": [
-    "ninds-brain"
+    "ninds-brain",
+    "openstax-cns"
    ]
   },
   {
@@ -403,7 +404,8 @@
    ],
    "info": "নড়াচড়ার সমন্বয় ও শরীরের ভারসাম্য রাখতে সাহায্য করে।",
    "evidence": [
-    "ninds-brain"
+    "ninds-brain",
+    "openstax-cns"
    ]
   },
   {

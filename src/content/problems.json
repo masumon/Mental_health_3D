@@ -74,6 +74,15 @@
       "nhs-anxiety-fear-panic",
       "baker-2022"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "startle",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "mind-anxiety-symptoms"
+     ]
     }
    ]
   },
@@ -155,6 +164,15 @@
      "pose": "tired",
      "evidence": [
       "nhs-wales-panic"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "nhs-anxiety-fear-panic",
+      "mind-anxiety-symptoms"
      ]
     }
    ]
@@ -254,6 +272,30 @@
      "pose": "cramp",
      "evidence": [
       "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-twitching"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "cleveland-stress-period"
      ]
     }
    ]
@@ -401,6 +443,22 @@
       "nhs-nightmares",
       "nhs-insomnia"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "frozen",
+     "evidence": [
+      "cleveland-nightmare"
+     ]
+    },
+    {
+     "id": "goosebumps",
+     "spot": "hands",
+     "pose": "frozen",
+     "evidence": [
+      "cleveland-goosebumps"
+     ]
     }
    ]
   },
@@ -481,6 +539,31 @@
      "evidence": [
       "wahid-2021",
       "kaiser-2015"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "constipation",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhsw-constipation"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears",
+      "crying-review-2018"
      ]
     }
    ]
@@ -641,6 +724,22 @@
       "nhs-fainting",
       "leicspart-needles"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "goosebumps",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "cleveland-goosebumps"
+     ]
     }
    ]
   },
@@ -703,6 +802,14 @@
      "pose": "tired",
      "evidence": [
       "who-vaw"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "cleveland-stress-period"
      ]
     }
    ]
@@ -817,6 +924,14 @@
       "apa-stress",
       "nhs-stress"
      ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
+     ]
     }
    ]
   },
@@ -889,9 +1004,10 @@
    "pose": "cradleAway",
    "brain": {
     "moment": "wide-awake",
-    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
     "evidence": [
-     "goldstein-2013"
+     "goldstein-2013",
+     "motomura-2013"
     ]
    },
    "hormone": {
@@ -942,6 +1058,22 @@
      "pose": "cradleAway",
      "evidence": [
       "nhs-best-start-crying"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "cradleAway",
+     "evidence": [
+      "cleveland-tears"
      ]
     }
    ]
@@ -1013,6 +1145,30 @@
      "pose": "tired",
      "evidence": [
       "rcpsych-depression"
+     ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "cleveland-stress-period"
      ]
     }
    ]
@@ -1227,6 +1383,22 @@
      "evidence": [
       "nhs-grief"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "cleveland-stress-period"
+     ]
     }
    ]
   },
@@ -1328,6 +1500,15 @@
      "evidence": [
       "nhs-ocd-symptoms",
       "openstax-ans"
+     ]
+    },
+    {
+     "id": "raw-hands",
+     "spot": "hands",
+     "pose": "wash",
+     "evidence": [
+      "nhs-wales-dermatitis",
+      "nhs-ocd-symptoms"
      ]
     }
    ]
@@ -1478,6 +1659,14 @@
      "evidence": [
       "nhs-anxiety-fear-panic"
      ]
+    },
+    {
+     "id": "goosebumps",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "cleveland-goosebumps"
+     ]
     }
    ]
   },
@@ -1507,7 +1696,8 @@
      "spot": "face",
      "pose": "press",
      "evidence": [
-      "apa-stress"
+      "apa-stress",
+      "nhs-tmd"
      ]
     },
     {
@@ -1559,6 +1749,22 @@
      "pose": "cramp",
      "evidence": [
       "nimh-men"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "absent",
+     "evidence": [
+      "nhs-libido"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "blank",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -1671,6 +1877,21 @@
      "evidence": [
       "bd-men-worry-2022",
       "phw-psychosexual"
+     ]
+    },
+    {
+     "id": "body-guard",
+     "spot": "belly",
+     "evidence": [
+      "nhs-erection",
+      "nhs-vaginismus"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "evidence": [
+      "nhs-libido"
      ]
     }
    ]
@@ -1795,6 +2016,14 @@
      "evidence": [
       "rch-anxiety"
      ]
+    },
+    {
+     "id": "wet-bed",
+     "spot": "belly",
+     "pose": "absent",
+     "evidence": [
+      "nhs-bedwetting"
+     ]
     }
    ]
   },
@@ -1842,6 +2071,23 @@
      "pose": "tired",
      "evidence": [
       "nhs-pms"
+     ]
+    },
+    {
+     "id": "growing",
+     "spot": "face",
+     "pose": "absent",
+     "evidence": [
+      "raisingchildren-puberty"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-wales-periods",
+      "cleveland-stress-period"
      ]
     }
    ]
@@ -1914,6 +2160,22 @@
      "pose": "startle",
      "evidence": [
       "openstax-ans"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "mind-anxiety-symptoms"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "blank",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -2056,6 +2318,14 @@
     {
      "id": "alone",
      "spot": "whole",
+     "pose": "paper",
+     "evidence": [
+      "nhs-social-anxiety"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
      "pose": "paper",
      "evidence": [
       "nhs-social-anxiety"
@@ -2212,6 +2482,23 @@
       "cci-starvation",
       "nhs-eating"
      ]
+    },
+    {
+     "id": "cold-slow",
+     "spot": "chest",
+     "pose": "tired",
+     "evidence": [
+      "nhs-eating",
+      "nimh-eating"
+     ]
+    },
+    {
+     "id": "period",
+     "spot": "belly",
+     "pose": "belly",
+     "evidence": [
+      "nhs-eating"
+     ]
     }
    ]
   },
@@ -2267,6 +2554,22 @@
      "evidence": [
       "yang-2018",
       "nhs-tiredness"
+     ]
+    },
+    {
+     "id": "dry-eyes",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "cleveland-eye-strain"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -2371,6 +2674,14 @@
      "pose": "tired",
      "evidence": [
       "nida-treatment"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "hold",
+     "evidence": [
+      "nhs-alcohol-2026"
      ]
     }
    ]
@@ -2515,6 +2826,14 @@
      "evidence": [
       "openstax-ans"
      ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "startle",
+     "evidence": [
+      "nimh-ptsd"
+     ]
     }
    ]
   },
@@ -2595,6 +2914,24 @@
      "evidence": [
       "nhs-ptsd"
      ]
+    },
+    {
+     "id": "smell-memory",
+     "spot": "face",
+     "pose": "rooted",
+     "evidence": [
+      "nhs-ptsd",
+      "vermetten-bremner-2003"
+     ]
+    },
+    {
+     "id": "sweat",
+     "spot": "hands",
+     "pose": "rooted",
+     "evidence": [
+      "nimh-ptsd",
+      "nhs111w-ptsd"
+     ]
     }
    ]
   },
@@ -2668,6 +3005,15 @@
       "nhs-grief",
       "crying-review-2018"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "wipe",
+     "evidence": [
+      "cleveland-tears",
+      "crying-review-2018"
+     ]
     }
    ]
   },
@@ -2738,6 +3084,23 @@
      "evidence": [
       "nhs-tiredness"
      ]
+    },
+    {
+     "id": "hot-flush",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "nhsw-menopause",
+      "nhs-menopause-symptoms"
+     ]
+    },
+    {
+     "id": "desire",
+     "spot": "whole",
+     "pose": "tired",
+     "evidence": [
+      "nhs-libido"
+     ]
     }
    ]
   },
@@ -2807,6 +3170,14 @@
      "pose": "tired",
      "evidence": [
       "nhs-loneliness"
+     ]
+    },
+    {
+     "id": "constipation",
+     "spot": "belly",
+     "pose": "cramp",
+     "evidence": [
+      "nhsw-constipation"
      ]
     }
    ]
@@ -3230,6 +3601,14 @@
      "evidence": [
       "nhs-loneliness"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "tired",
+     "evidence": [
+      "cleveland-tears"
+     ]
     }
    ]
   },
@@ -3375,6 +3754,14 @@
      "evidence": [
       "apa-stress"
      ]
+    },
+    {
+     "id": "blocked-nose",
+     "spot": "face",
+     "pose": "huddle",
+     "evidence": [
+      "cleveland-tears"
+     ]
     }
    ]
   },
@@ -3432,9 +3819,10 @@
    "pose": "toLeft",
    "brain": {
     "moment": "wide-awake",
-    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
     "evidence": [
-     "goldstein-2013"
+     "goldstein-2013",
+     "motomura-2013"
     ]
    },
    "hormone": {
@@ -3485,6 +3873,14 @@
      "evidence": [
       "owh-caregiver",
       "fca-frustration"
+     ]
+    },
+    {
+     "id": "twitch",
+     "spot": "face",
+     "pose": "press",
+     "evidence": [
+      "nhs-twitching"
      ]
     }
    ]
@@ -3558,9 +3954,10 @@
    "pose": "notice",
    "brain": {
     "moment": "wide-awake",
-    "text": "ঘুম কম হলে খারাপটাই আগে আঁচ করে।",
+    "text": "ঘুম কম হলে ভয়ের জায়গা বেশি সাড়া দেয়।",
     "evidence": [
-     "goldstein-2013"
+     "goldstein-2013",
+     "motomura-2013"
     ]
    },
    "hormone": {

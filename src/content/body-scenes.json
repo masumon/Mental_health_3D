@@ -355,7 +355,7 @@
    "paths": ["body-to-brain", "sympathetic"],
    "ease": 3,
    "simple": "তার আর বিন্দুগুলো পথ বোঝায়, আসল স্নায়ু চোখে এমন দেখা যায় না।",
-   "evidence": ["ohst-2018", "khalsa-2018"],
+   "evidence": ["ohst-2018", "khalsa-2018", "cntw-panic-2020"],
    "narrow": 0.2
   },
   "far-away": {
@@ -661,6 +661,18 @@
    "simple": "এক টুকরো ত্বক, অনেক বড় করে কেটে দেখানো।",
    "evidence": ["cleveland-goosebumps"]
   },
+  "dry-skin": {
+   "name": "শুকনো, ফাটা ত্বক",
+   "look": "skin",
+   "view": "skin-slice",
+   "body": "easing",
+   "highlight": ["skin-top"],
+   "labels": ["skin-top", "skin-deep"],
+   "paths": [],
+   "ease": 4,
+   "simple": "ওপরের স্তরটা আলো করা। ফাটা দাগ এখানে আঁকা নেই।",
+   "evidence": ["nhs-wales-dermatitis"]
+  },
   "blood-flow": {
    "name": "রক্তের ভেতরে",
    "look": "blood",
@@ -776,7 +788,7 @@
    "rise": 0.7,
    "topDown": 1,
    "lines": ["বয়সে হৃৎস্পন্দন কম বাড়ে, রক্তচাপ বেশি বাড়তে পারে।", "বুক ধড়ফড় কম মানেই কষ্ট কম নয়। নতুন কোনো লক্ষণে আগে ডাক্তার।"],
-   "evidence": ["msd-ageing-heart"],
+   "evidence": ["msd-ageing-heart", "grotle-2023"],
    "simple": "এই তথ্য পরিশ্রমের সময়ের। মানসিক চাপেও এমন হবে, তা ধরে নেওয়া।"
   }
  ],
@@ -837,7 +849,7 @@
    "speed": "",
    "does": "ঘুম, খিদে, মেজাজসহ অনেক কাজে জড়িত",
    "moment": "little-pull",
-   "evidence": ["moncrieff-2022", "nhs-antidepressant-stop"],
+   "evidence": ["moncrieff-2022", "nhs-antidepressant-stop", "cleveland-serotonin", "jauhar-2023"],
    "from": "ব্রেনস্টেম, আর শরীরে মূলত অন্ত্র",
    "not": "কম বলেই বিষণ্নতা হয়, এর ধারাবাহিক প্রমাণ মেলেনি। গবেষকেরা একমত নন। ওষুধ নিজে থেকে বন্ধ নয়"
   },
