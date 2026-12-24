@@ -11,7 +11,7 @@ const askedAlone = { away: ['near'] };
 const teen = { age: 'teen' };
 
 export default {
-  schemaVersion: '1.1.0', id: 'all-eyes', version: '0.1.0',
+  schemaVersion: '1.1.0', id: 'all-eyes', version: '0.2.0',
   title: 'সব চোখ আমার দিকে', subtitle: 'লোকের সামনে ভয়, নুসরাতের চোখে',
   audience: '১০ থেকে ১৭ বছরের ছেলেমেয়ে, তাদের শিক্ষক আর পরিবার, আর লোকের সামনে যাঁদের বুক কাঁপে',
   ages: ['teen', 'adult'],
@@ -104,9 +104,10 @@ export default {
         { text: 'তোমারটা কবে?', ev: [], ...khala, cue: { view: 'aunt', ease: 4, stage: { stretch: 0.4, stare: 0.7 } } },
         { text: 'বয়স তো থেমে থাকে না, মা।', ev: [], ...dadi, cue: { view: 'two', ease: 4, physiology: rising, stage: { stretch: 0.7, stare: 1 } } },
         { text: 'প্রতিটা প্রশ্নে আলোর গোলটা একটু ছোট হয়।', ev: [], cue: { view: 'circle', ease: 6, physiology: high, stage: { stretch: 1 } } },
-        { text: 'এরপর আর কোথাও যাব না।', ev: ['nhs-social-anxiety'], ...shirin, cue: { view: 'face', ease: 4, stage: { poses: { hero: 'footing' }, thoughts: ['পালাই', 'আর আসব না'] } } },
-        { text: 'না গেলে আজ আরাম লাগে। কিন্তু পরেরবার ভয়টা আরও বড় হয়।', ev: ['rch-anxiety', 'nhs-anxiety-fear-panic'], cue: { view: 'circle', ease: 6, stage: { thoughts: [] } } },
-        { text: 'নুসরাত চিনতে পারে এই মুখটা। সে এসে পাশে দাঁড়ায়।', ev: ['nhs-helping-others'], cue: { view: 'pair', ease: 5, physiology: rising, stage: { away: [], stretch: 0.5, stare: 0.4, poses: { hero: 'stand', near: 'hearLeft' } } } },
+        { id: 'ae-wedding-4b', text: 'বুক ধড়ফড় করে। হাত ঘামে।', ev: ['nhs-social-anxiety', ...sourcesOf('heart-race')], cue: moment('heart-race', { stage: { stretch: 1, stare: 1, poses: { hero: 'footing' } } }) },
+        { text: 'এরপর আর কোথাও যাব না।', ev: ['nhs-social-anxiety'], ...shirin, cue: { ...leave('face'), ease: 4, stage: { inside: 0, stretch: 1, poses: { hero: 'footing' }, thoughts: ['পালাই', 'আর আসব না'] } } },
+        { text: 'না গেলে আজ আরাম লাগে। কিন্তু পরেরবার ভয়টা আরও বড় হয়।', ev: ['rch-anxiety', 'nhs-anxiety-fear-panic'], cue: moment('fear-loop', { stage: { stretch: 1, poses: { hero: 'footing' } } }) },
+        { text: 'নুসরাত চিনতে পারে এই মুখটা। সে এসে পাশে দাঁড়ায়।', ev: ['nhs-helping-others'], cue: { ...leave('pair'), ease: 5, physiology: rising, stage: { inside: 0, away: [], stretch: 0.5, stare: 0.4, poses: { hero: 'stand', near: 'hearLeft' } } } },
         { text: 'আপু, চলো মিষ্টি খাই। ওসব কথা এখন থাক।', ev: ['nhs-helping-others'], voice: 'companion', who: 'near', cue: { view: 'near', ease: 4, stage: { stretch: 0.15, stare: 0 } } },
         { text: 'গোলটা আবার বড় হয়। এক জায়গায় দুজন দাঁড়ালে।', ev: [], cue: { view: 'wide', ease: 7, physiology: calm, stage: { stretch: 0 } } },
       ],
@@ -137,8 +138,8 @@ export default {
         { text: 'ভয়টাকে ছোট ছোট ধাপে ভাগ করা যায়।', ev: ['nhs-social-anxiety', 'nice-cg159-young'] },
         { text: 'প্রথম সপ্তাহে শুধু জুঁই।', ev: ['nice-cg159-young'], cue: { view: 'front', ease: 5, stage: { stretch: 0.25, poses: { hero: 'recite' } } } },
         { text: 'তারপর তিনজন। গলা কাঁপে, তবু শেষ করে।', ev: ['nice-cg159-young'], cue: { view: 'heads', ease: 5, stage: { ...three, stretch: 0.35, stare: 0.6 } } },
-        { text: 'একটা ধাপে আরাম এলে তবেই পরেরটা। কারও গতি এক নয়।', ev: ['nhs-social-anxiety'], cue: { view: 'board', ease: 5, stage: { stretch: 0.15 } } },
-        { text: 'আজ পুরো ক্লাস। আগে একটু শ্বাস।', ev: ['nhs-social-anxiety', 'nhs-breathing'], cue: { view: 'through', ease: 5, physiology: rising, stage: { away: [], glow: [], stretch: 0.6, stare: 0.6, poses: { hero: 'paper' } } } },
+        { text: 'একটা ধাপে আরাম এলে তবেই পরেরটা। কারও গতি এক নয়।', ev: ['nhs-social-anxiety'], cue: moment('second-look', { ...teen, stage: { ...three, stretch: 0.15 } }) },
+        { text: 'আজ পুরো ক্লাস। আগে একটু শ্বাস।', ev: ['nhs-social-anxiety', 'nhs-breathing'], cue: { ...leave('through', {}, teen), ease: 5, physiology: rising, stage: { inside: 0, away: [], glow: [], stretch: 0.6, stare: 0.6, poses: { hero: 'paper' } } } },
       ],
       interaction: {
         type: 'settle', prompt: 'নুসরাতের সঙ্গে ধীরে শ্বাস ছাড়ো। চোখগুলো ছোট হোক।',
@@ -156,9 +157,9 @@ export default {
         { text: 'তাহলে মনোবিজ্ঞানী, মনোরোগ বিশেষজ্ঞ বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করো।', ev: ['nhs-social-anxiety', 'nhs-child-anxiety-disorders'], cue: { view: 'talk' } },
         { text: 'কথা বলার চিকিৎসায় ভয়ের কাজটা একটু একটু করে অভ্যাস করা হয়। মা-বাবাও থাকতে পারেন।', ev: ['nice-cg159-young', 'nhs-social-anxiety'], ...doctor, cue: { view: 'pair' } },
         { text: 'কেউ কষ্ট দিলে বা ভয় দেখালে ১০৯৮। শিশুদের জন্য, দিনরাত।', ev: ['bd-1098'], cue: { view: 'door', stage: { glow: ['door'] } } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
-        { text: 'এখনই বিপদ হলে পাশের মানুষকে ডাকো, আর ফোন করো ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { overlay: 'emergency' } },
-        { text: 'অপেক্ষা করলে বাদ দেওয়া জায়গা বাড়তে পারে। আগে বলা ভালো।', ev: ['rch-anxiety'], cue: { view: 'face' } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [], poses: { hero: 'tired', near: 'offerRight' } } } },
+        { text: 'এখনই বিপদ হলে পাশের মানুষকে ডাকো, আর ফোন করো ৯৯৯।', ev: ['bd-999', 'nhs-suicidal-thoughts'], cue: { overlay: 'emergency', view: 'doctor' } },
+        { text: 'অপেক্ষা করলে বাদ দেওয়া জায়গা বাড়তে পারে। আগে বলা ভালো।', ev: ['rch-anxiety'], cue: { view: 'face', stage: { poses: { hero: 'hear' } } } },
       ],
     },
     {
@@ -199,5 +200,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নুসরাতের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'নুসরাতের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'বিয়েবাড়ির ভিড়ে বুক, মুখ আর গলার টান ভেতর থেকে দেখা যায়। ছবি রোগীদের কথা ও মাপা গবেষণার সঙ্গে মেলানো। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

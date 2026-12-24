@@ -1,4 +1,4 @@
 {
   "names": {"hero": "তিথি", "near": "নাবিলা", "by": "পাহারাদার", "two": "লিফটের একজন", "doctor": "ডাক্তার"},
-  "noFact": ["ph-onset-1", "ph-onset-2", "ph-onset-3", "ph-onset-4", "ph-body-6", "ph-memory-1", "ph-memory-2", "ph-memory-3", "ph-memory-5", "ph-avoid-4", "ph-mock-1", "ph-mock-2", "ph-mock-3", "ph-child-2", "ph-child-3", "ph-child-6", "ph-beside-1", "ph-beside-4", "ph-ladder-1", "ph-close-1", "ph-close-2", "ph-close-4", "ph-close-5"]
+  "noFact": ["ph-onset-1", "ph-onset-2", "ph-onset-3", "ph-onset-4", "ph-body-6", "ph-memory-1", "ph-memory-2", "ph-memory-3", "ph-memory-5", "ph-avoid-4", "ph-mock-1", "ph-mock-2", "ph-mock-3", "ph-child-2", "ph-child-3", "ph-child-6", "ph-beside-1", "ph-beside-4", "ph-ladder-1", "ph-close-1", "ph-close-2", "ph-close-4", "ph-close-5", "ph-mock-2b"]
 }

@@ -1,6 +1,7 @@
 // Authoring source: Sohel at dawn, awake in a body that still sleeps. The pictures carry the story and the voice explains.
 // Script outline: research topic T03. People and lines are composed examples, and the app says so.
 import { back, brain, calm, high, inner, into, lungs, outside, person, rising, start } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const moyna = { voice: 'companion', who: 'near' };
 const dadi = { voice: 'other', who: 'by' };
@@ -13,7 +14,7 @@ const asleep = { heartRate: 60, breathRate: 11, breathDepth: 0.45, tension: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'sleep-paralysis',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'ঘুম ও বোবায় ধরা',
   subtitle: 'সোহেলের ভোর',
   audience: 'যাঁর ঘুম ভাঙে কিন্তু শরীর নড়ে না, আর যিনি তাঁর পাশে ঘুমান',
@@ -28,7 +29,7 @@ export default {
       segments: [
         { text: 'ভোর। রাতের শিফট শেষে সোহেল ঘুমিয়ে।', ev: [], cue: { ease: 4 } },
         { text: 'চোখ খুলে গেল। শরীর জাগল না।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { view: 'face', physiology: rising, ease: 5, stage: { poses: { hero: 'frozen' } } } },
-        { text: 'হাত তুলতে চায়। একটা আঙুলও নড়ে না।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { view: 'finger', stage: { glow: ['finger'], mood: 0.2 } } },
+        { text: 'হাত তুলতে চায়। একটা আঙুলও নড়ে না।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis'], cue: { view: 'chest', stage: { glow: ['finger'], mood: 0.2 } } },
         { text: 'চিৎকার করছি। কেউ শোনে না কেন?', ev: ['nhs-sleep-paralysis'], ...inner, cue: { view: 'cheek', physiology: high, ease: 5, stage: { glow: [], mood: 0.35, thoughts: ['কেউ শোনে না?'] } } },
       ],
     },
@@ -90,10 +91,10 @@ export default {
       state: start('ghor', 'three', { poses: { hero: 'rested' } }),
       segments: [
         { text: 'বোবায় ধরছে রে।', ev: [], ...dadi, cue: { view: 'by' } },
-        { text: 'আমাদের অনেক পরিবারে এই নামই চলে। অন্য দেশেও এর নানা গল্প আছে।', ev: ['olunu-2018'], cue: { view: 'three' } },
+        { text: 'আমাদের অনেক পরিবারে এই নামই চলে। অন্য দেশেও এর নানা গল্প আছে।', ev: ['olunu-2018'], cue: { view: 'wide' } },
         { text: 'চিকিৎসকেরা বলেন ঘুমের পক্ষাঘাত। নাম শুনে ভয় পাবেন না, এটা স্ট্রোক নয়।', ev: ['nhs-sleep-paralysis', 'nhs-stroke'], cue: { view: 'face', stage: { away: ['near', 'by'] } } },
         { text: 'খুব ভয় লাগে। তবে সাধারণত এতে ক্ষতি হয় না।', ev: ['nhs-sleep-paralysis', 'olunu-2018'], cue: { view: 'pair', stage: { away: ['by'], poses: { near: 'offerRight' } } } },
-        { text: 'দোয়ায় মন শান্ত হলে পড়ুন। সঙ্গে ঘুমটাও ঠিক করা চাই।', ev: ['nhs-sleep-paralysis', 'olunu-2018'], cue: { view: 'three', stage: { away: [], poses: { near: 'sit' } } } },
+        { text: 'দোয়ায় মন শান্ত হলে পড়ুন। সঙ্গে ঘুমটাও ঠিক করা চাই।', ev: ['nhs-sleep-paralysis', 'olunu-2018'], cue: { view: 'near', stage: { away: [], poses: { near: 'sit' } } } },
       ],
     },
     {
@@ -104,8 +105,8 @@ export default {
         { id: 'sl-why-0b', text: 'মোবাইল নয়। ভয়ে ঘুমটাই ভেঙে গিয়েছিল। কথাটা সে বলতে পারে না।', ev: [], cue: { view: 'face' } },
         { text: 'আমারই কেন হয়?', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
         { text: 'শুধু আপনার নয়। জীবনে একবার হলেও অনেকের হয়।', ev: ['cleveland-sleep-paralysis', 'olunu-2018'], cue: { view: 'room', stage: { poses: { hero: 'toLeft' } } } },
-        { text: 'রাতের শিফট, কম ঘুম, একেক দিন একেক সময়ে শোয়া। এতে বেশি হয়।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis', 'denis-2018'], cue: { view: 'table', stage: { glow: ['clock'] } } },
-        { text: 'দুশ্চিন্তা, প্যানিক বা পুরোনো আঘাতের সঙ্গেও এর যোগ আছে।', ev: ['nhs-sleep-paralysis', 'denis-2018'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } } },
+        { text: 'রাতের শিফট, কম ঘুম, একেক দিন একেক সময়ে শোয়া। এতে বেশি হয়।', ev: ['nhs-sleep-paralysis', 'cleveland-sleep-paralysis', 'denis-2018'], cue: moment('day-light', { stage: { poses: { hero: 'toLeft' } } }) },
+        { text: 'দুশ্চিন্তা, প্যানিক বা পুরোনো আঘাতের সঙ্গেও এর যোগ আছে।', ev: ['nhs-sleep-paralysis', 'denis-2018'], cue: leave('face', { glow: [], poses: { hero: 'tired' } }) },
       ],
     },
     {
@@ -135,8 +136,8 @@ export default {
       state: start('bela', 'face', { stretch: 0.6, mood: 0.2, poses: { hero: 'tired' } }, { physiology: rising }),
       segments: [
         { text: 'আর ঘুমাব না। আবার যদি ধরে?', ev: ['nhs-sleep-paralysis'], ...inner, cue: { stage: { thoughts: ['আবার যদি ধরে?'] } } },
-        { text: 'জেগে থাকলে ঘুম আরও কমে। তাতে এটা আবার হওয়ার সুযোগ বাড়ে।', ev: ['cleveland-sleep-paralysis', 'denis-2018'], cue: { view: 'wide', stage: { stretch: 1, thoughts: [] } } },
-        { text: 'মারধর নয়, ধোঁয়া দেওয়া নয়। এতে শুধু কষ্ট বাড়ে।', ev: [], cue: { view: 'three', stage: { stretch: 0.4, poses: { hero: 'tired', by: 'sit' } } } },
+        { text: 'জেগে থাকলে ঘুম আরও কমে। তাতে এটা আবার হওয়ার সুযোগ বাড়ে।', ev: ['cleveland-sleep-paralysis', 'denis-2018'], cue: moment('wide-awake', { stage: { stretch: 1 } }) },
+        { text: 'মারধর নয়, ধোঁয়া দেওয়া নয়। এতে শুধু কষ্ট বাড়ে।', ev: [], cue: leave('three', { stretch: 0.4, poses: { hero: 'tired', by: 'sit' } }) },
         { text: 'নিজে নিজে ঘুমের বড়ি কিনে খাবেন না। রোজ খেলে হঠাৎ ছাড়বেনও না। আগে ডাক্তারকে জিজ্ঞাসা করুন।', ev: ['nhs-insomnia', 'nhs-diazepam'], cue: { view: 'pair', physiology: calm, ease: 5, stage: { mood: 0, poses: { hero: 'toLeft', near: 'toRight' } } } },
         { text: 'ঘুমচোখে গাড়ি চালাবেন না, মেশিনেও হাত দেবেন না।', ev: ['nhs-insomnia', 'hse-shift'], cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
       ],
@@ -190,5 +191,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন কেমন দেখায় আর ঘরের মানুষ কী ভাবেন, সেই দুটি কথা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'সোহেলের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন কেমন দেখায় আর ঘরের মানুষ কী ভাবেন, সেই দুটি কথা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'সোহেলের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'বুকের চাপ, দিনের আলো আর জেগে থাকা মস্তিষ্ক এখন ভেতর থেকে দেখা যায়। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

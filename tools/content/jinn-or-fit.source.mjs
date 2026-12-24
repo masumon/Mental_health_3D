@@ -1,6 +1,7 @@
 // Authoring source: Rehana in her yard at dusk, when a light goes out that has nothing wrong with its wire. The pictures carry the story and the voice explains.
 // Script outline: research topic T37. People and lines are composed examples, and the app says so.
 import { DEEP, all, back, brain, calm, high, inner, into, outside, rising, start } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const mother = { voice: 'companion', who: 'near' };
 const imam = { voice: 'other', who: 'by' };
@@ -12,7 +13,7 @@ const dark = { stretch: 0.95, pale: 0.7 };
 export default {
   schemaVersion: '1.1.0',
   id: 'jinn-or-fit',
-  version: '0.1.0',
+  version: '0.2.0',
   title: '"জিনে ধরা" ও খিঁচুনির মতো কাঁপা',
   subtitle: 'রেহানার উঠানের বাতি',
   audience: 'যাঁর হঠাৎ জ্ঞান হারানোর মতো হয় বা শরীর কাঁপে, আর যিনি পাশে দাঁড়িয়ে ভয় পান',
@@ -28,7 +29,7 @@ export default {
         { text: 'সন্ধ্যার উঠান। রেহানা মায়ের পাশে বসে আছে।', ev: [], cue: { ease: 4 } },
         { text: 'কয়েক মাস ধরে সে চুপচাপ। কেউ খেয়াল করেনি।', ev: [], cue: { view: 'pair' } },
         { text: 'হঠাৎ আওয়াজ দূরে সরে গেল।', ev: ['nhs-dissociative', 'nhsscot-fds'], cue: { view: 'face', physiology: rising, ease: 5, stage: { stretch: 0.55, pale: 0.5, poses: { hero: 'absent' } } } },
-        { text: 'মা ডাকছে। শুনছি। মুখ খুলছে না।', ev: ['ilae-pnes-voices'], ...inner, cue: { stage: { thoughts: ['শুনছি তো!'] } } },
+        { text: 'মা ডাকছে। শুনছি। মুখ খুলছে না।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'near', stage: { thoughts: ['শুনছি তো!'], poses: { near: 'offerRight' } } } },
         { text: 'বাতিটা কাঁপল। তারপর নিভে গেল।', ev: [], cue: { view: 'bulb', ease: 3, stage: { ...dark, thoughts: [], poses: { hero: 'strange' } } } },
       ],
     },
@@ -37,8 +38,8 @@ export default {
       state: start('sondhya', 'body', { away: sits, stretch: 0.7, pale: 0.5, poses: { hero: 'strange', near: 'offerRight' } }, { physiology: high }),
       segments: [
         { text: 'হাত শক্ত হয়ে আসে, কাঁপে। নিজের হাত মনে হয় না।', ev: ['nhsscot-fds', 'nhs-dissociative'], cue: { view: 'hand', stage: { glow: ['hot-hand'] } } },
-        { text: 'বুক ধড়ফড়, শ্বাস দ্রুত।', ev: ['openstax-ans', 'nhs-anxiety-fear-panic'], cue: { view: 'body', stage: { glow: ['hot-chest'] } } },
-        { text: 'কেউ পড়ে যায়, কেউ শুধু শূন্যে তাকিয়ে থাকে।', ev: ['nhsscot-fds'], cue: { view: 'face', stage: { glow: [], poses: { hero: 'absent' } } } },
+        { text: 'বুক ধড়ফড়, শ্বাস দ্রুত।', ev: ['openstax-ans', 'nhs-anxiety-fear-panic'], cue: moment('heart-race', { stage: { glow: [] } }) },
+        { text: 'কেউ পড়ে যায়, কেউ শুধু শূন্যে তাকিয়ে থাকে।', ev: ['nhsscot-fds'], cue: leave('face', { glow: [], pale: 0.5, poses: { hero: 'absent' } }) },
         { text: 'সে ইচ্ছে করে করছে না। চাইলেই থামাতেও পারে না।', ev: ['epsoc-fds', 'sheffield-fds'], cue: { view: 'pair' } },
       ],
       interaction: {
@@ -59,8 +60,9 @@ export default {
         { text: 'বাতি নিভেছে। অথচ তার ছেঁড়েনি, বাল্বও ভালো।', ev: [] },
         { text: 'লাইনে চাপ বেশি। তাই আলো আসছে না।', ev: [], cue: { view: 'wires' } },
         { text: 'মস্তিষ্কেও এমন হতে পারে। গঠন ঠিক, যোগাযোগটা কিছুক্ষণ আটকায়।', ev: ['ninds-fnd', 'nhsscot-fds'], cue: { view: 'face', stage: { pale: 0.6 } } },
-        { text: 'কারও পেছনে থাকে চাপ, শোক, ভয় বা নির্যাতন। কারও কারণ জানা যায় না।', ev: ['epsoc-fds', 'ninds-fnd'], cue: { view: 'wires', stage: { pale: 0.3 } } },
-        { text: 'সব গলায় আটকে আছে।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['কাকে বলি?', 'কেউ বুঝবে না'] } } },
+        { text: 'কারও পেছনে থাকে চাপ, শোক, ভয় বা নির্যাতন। কারও কারণ জানা যায় না।', ev: ['epsoc-fds', 'ninds-fnd'], cue: moment('cortisol', { stage: { pale: 0.3 } }) },
+        { text: 'সব গলায় আটকে আছে।', ev: [], ...inner, cue: moment('throat-tight') },
+        { id: 'jf-load-6', text: 'কাকে বলি?', ev: [], ...inner, cue: leave('face', { thoughts: ['কেউ বুঝবে না'] }) },
       ],
       note: 'বাতি আর তার একটা উপমা। আসল মস্তিষ্ক এত সরল নয়।',
     },
@@ -81,7 +83,7 @@ export default {
       segments: [
         { text: 'রেহানা মাটিতে শুয়ে। উঠানে লোক জমে গেছে।', ev: [] },
         { text: 'ওকে জিনে ধরেছে!', ev: [], voice: 'other', who: 'far', cue: { view: 'crowd' } },
-        { text: 'নাটক করছে। বিয়ে দাও, ঠিক হয়ে যাবে।', ev: [], voice: 'other', who: 'far' },
+        { text: 'নাটক করছে। বিয়ে দাও, ঠিক হয়ে যাবে।', ev: [], voice: 'other', who: 'far', cue: { view: 'near' } },
         { text: 'সব শুনছি। খুব লজ্জা লাগছে।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'rest', stage: { away: lies, stare: 0, thoughts: [] } } },
         { text: 'এটা নাটক নয়। কষ্টটা সত্যি, শরীরটাও সত্যি কাঁপে।', ev: ['epsoc-fds', 'ds-conversion-2025'], cue: { view: 'laid' } },
         { text: 'ছোটদেরও হয়। একবার এক স্কুলে একসঙ্গে অনেক মেয়ে অসুস্থ হয়েছিল, কেউ কেউ কাঁপছিল। ভিড় আর গুজবে তা বেড়েছিল।', ev: ['gopalganj-2016', 'nimh-bd-2019'], cue: { view: 'aid' } },
@@ -92,7 +94,7 @@ export default {
       state: start('sondhya', 'by', { away: ['hero', 'far', 'farther'], stretch: 0.85, poses: { near: 'notice', by: 'standing' } }, { physiology: rising }),
       segments: [
         { text: 'মা ইমাম সাহেবকে ডেকেছেন। এমন সময়ে অনেকেই আগে তাঁর কাছে যান।', ev: ['korail-2024', 'nimh-pathway-2025'] },
-        { text: 'আমি দোয়া করছি। আপনারা ওকে হাসপাতালেও নিন।', ev: [], ...imam },
+        { text: 'আমি দোয়া করছি। আপনারা ওকে হাসপাতালেও নিন।', ev: [], ...imam, cue: { view: 'yard' } },
         { text: 'দোয়া মনে শক্তি দেয় অনেককে। চিকিৎসাও পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
         { text: 'বাঁধা, মারা, ধোঁয়া দেওয়া বা না খাইয়ে রাখা নয়। তাতে ক্ষতি হয়।', ev: ['epsoc-fds', 'hrw-shackling'], cue: { view: 'near' } },
         { text: 'শুধু ঝাড়ফুঁকে দেরি হলে মৃগীর মতো রোগও ধরা পড়ে না।', ev: ['epilepsy-bd-2020', 'ds-conversion-2025'], cue: { view: 'laid', stage: { away: lies } } },
@@ -147,8 +149,8 @@ export default {
         { text: 'আগে দেখব মৃগী বা অন্য অসুখ আছে কি না। দরকারে মস্তিষ্কের তরঙ্গের পরীক্ষা হবে।', ev: ['epsoc-fds', 'ds-conversion-2025', 'ninds-fnd'], ...doctor, cue: { view: 'talk' } },
         { text: 'আপনি ভান করছেন না। আমি বিশ্বাস করি।', ev: ['epsoc-fds', 'ilae-pnes-voices'], ...doctor, cue: { view: 'doctor' } },
         { text: 'এতদিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
-        { text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।', ev: ['epsoc-fds', 'ninds-fnd'], cue: { view: 'pair' } },
-        { text: 'মেডিসিন বা নিউরোলজির ডাক্তার, তারপর মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী। কাছের হাসপাতাল দিয়েই শুরু করুন।', ev: ['ds-conversion-2025', 'ninds-fnd'], cue: { view: 'door', stage: { glow: ['door'] } } },
+        { text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।', ev: ['epsoc-fds', 'ninds-fnd'], cue: moment('own-brake') },
+        { text: 'মেডিসিন বা নিউরোলজির ডাক্তার, তারপর মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী। কাছের হাসপাতাল দিয়েই শুরু করুন।', ev: ['ds-conversion-2025', 'ninds-fnd'], cue: leave('door', { glow: ['door'] }) },
         { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
       ],
     },
@@ -199,5 +201,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রেহানার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'রেহানার গল্পের প্রথম খসড়া। চালিয়ে দেখা হয়নি। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.0', date: '2026-12-24', note: 'বুক, চাপের হরমোন আর গলার দলা ভেতর থেকে দেখা যায়। "কাকে বলি?" নতুন লাইন। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

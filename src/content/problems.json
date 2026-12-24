@@ -596,7 +596,7 @@
     {
      "id": "aches",
      "spot": "back",
-     "pose": "neck",
+     "pose": "tired",
      "evidence": [
       "nhs-mus",
       "selim-2010"

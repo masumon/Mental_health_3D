@@ -1,6 +1,7 @@
 // Authoring source: Tuli and the stair that never ends. The dream itself is the place; the bedroom is what is outside it.
 // Script outline: research topic T32. People and lines are composed examples, and the app says so.
 import { back, brain, calm, high, inner, into, lungs, person, rising, start } from './shared.mjs';
+import { leave, moment } from './body.mjs';
 
 const mitu = { voice: 'companion', who: 'near' };
 const khala = { voice: 'other', who: 'by' };
@@ -16,7 +17,7 @@ const asleep = { heartRate: 60, breathRate: 11, breathDepth: 0.45, tension: 0 };
 export default {
   schemaVersion: '1.1.0',
   id: 'nightmares',
-  version: '0.3.0',
+  version: '0.4.0',
   title: 'স্বপ্ন ও দুঃস্বপ্ন',
   subtitle: 'তুলির শেষ না হওয়া সিঁড়ি',
   audience: 'যাঁর দুঃস্বপ্নে ঘুম ভাঙে, আর যিনি তাঁর পাশে ঘুমান',
@@ -75,8 +76,8 @@ export default {
       segments: [
         { text: 'মিতুর ঘুম ভাঙে। পাশে তুলির শ্বাস দ্রুত, কপালে ঘাম।', ev: ['cleveland-nightmare'] },
         null,
-        { text: 'আমি আছি। পানি খাবি?', ev: [], ...mitu, cue: { view: 'near', physiology: rising, stage: { ...sitting } } },
-        { text: 'আলো, পানি, চেনা গলা। তুলির শ্বাস ধীরে নামে।', ev: ['nhsinform-grounding', 'mindwell-helper'], cue: { view: 'pair', physiology: calm, ease: 6 } },
+        { text: 'আমি আছি। পানি খাবি?', ev: [], ...mitu, cue: leave('near', { ...sitting }, { physiology: rising }) },
+        { text: 'আলো, পানি, চেনা গলা। তুলির শ্বাস ধীরে নামে।', ev: ['nhsinform-grounding', 'mindwell-helper'], cue: { ...leave('face', { ...sitting }), physiology: calm, ease: 6 } },
       ],
       interaction: {
         type: 'say', prompt: 'আপনি মিতুর জায়গায় হলে কী বলতেন?',
@@ -90,12 +91,12 @@ export default {
     },
     {
       id: 'dr-belief', title: 'বলতে নেই?', beat: 'belief', lens: 'outside', setting: 'urban',
-      state: start('khata', 'three', { poses: { hero: 'tired', near: 'toRight' } }),
+      state: start('khata', 'three', { poses: { hero: 'toLeft', near: 'toRight' } }),
       segments: [
-        { text: 'স্বপ্নের কথা কাউকে বলতে নেই।', ev: [], ...khala, cue: { view: 'by' } },
-        { text: 'অনেক ঘরেই এ কথা চলে। বলবে কি না, সেটা তুলির ইচ্ছা।', ev: [], cue: { view: 'three' } },
-        { text: 'কেন স্বপ্ন দেখি, বিজ্ঞানও পুরো জানে না।', ev: ['sharon-2024'], cue: { view: 'window' } },
-        { text: 'তবে চাপে থাকলে দুঃস্বপ্ন বাড়তে পারে। সামনে তুলির পরীক্ষা।', ev: ['nhs-nightmares'], cue: { view: 'face', stage: { poses: { hero: 'tired' }, thoughts: ['পরীক্ষা'] } } },
+        { text: 'স্বপ্নের কথা কাউকে বলতে নেই।', ev: [], ...khala, cue: { view: 'three' } },
+        { text: 'অনেক ঘরেই এ কথা চলে। বলবে কি না, সেটা তুলির ইচ্ছা।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'tired', near: 'toRight' } } } },
+        { text: 'কেন স্বপ্ন দেখি, বিজ্ঞানও পুরো জানে না।', ev: ['sharon-2024'], cue: moment('dreaming') },
+        { text: 'তবে চাপে থাকলে দুঃস্বপ্ন বাড়তে পারে। সামনে তুলির পরীক্ষা।', ev: ['nhs-nightmares'], cue: leave('face', { poses: { hero: 'tired' }, thoughts: ['পরীক্ষা'] }) },
         { text: 'মন চাইলে বলুন, এমন কাউকে যে হাসবে না।', ev: ['nhs-helping-others'], cue: { view: 'pair', stage: { ...two, thoughts: [] } } },
       ],
     },
@@ -138,8 +139,8 @@ export default {
       state: start('khat', 'face', { ...woken }, { physiology: rising }),
       segments: [
         { text: 'আজ আর ঘুমাবই না।', ev: [], ...inner, cue: { stage: { thoughts: ['ঘুমাবই না'] } } },
-        { text: 'রাত জাগলে ভয় কমে না। শুধু পরের দিনটা ভারী হয়।', ev: ['nhs-insomnia'], cue: { ...back('face', { place: 'khata', away: ['near', 'by'], mood: 0.1, poses: { hero: 'doze' } }) } },
-        { id: 'dr-worse-2b', text: 'বই খুলে ঝিমাচ্ছিস? পড়ায় একদম মন নেই!', ev: [], ...khala, cue: { view: 'by', stage: { away: ['near'] } } },
+        { text: 'রাত জাগলে ভয় কমে না। শুধু পরের দিনটা ভারী হয়।', ev: ['nhs-insomnia'], cue: { ...back('desk', { place: 'khata', away: ['near', 'by'], mood: 0.1, poses: { hero: 'doze' } }) } },
+        { id: 'dr-worse-2b', text: 'বই খুলে ঝিমাচ্ছিস? পড়ায় একদম মন নেই!', ev: [], ...khala, cue: { view: 'three', stage: { away: ['near'] } } },
         { id: 'dr-worse-2c', text: 'মন আছে। ভাঙা ঘুমের পর চোখ লেগে আসে। আগে জিজ্ঞেস করুন, রাতটা কেমন গেল।', ev: ['nhs-insomnia', 'nhs-helping-others'], cue: { view: 'face' } },
         { text: 'শোয়ার আগে ফোন, চা আর সিগারেট বাদ।', ev: ['nhs-insomnia'], cue: { view: 'pair', stage: { ...two, mood: 0 } } },
         { text: 'ভয়ের স্বপ্ন দেখে তাড়াহুড়া করে কিছু ঠিক করবেন না। আগে মনটা শান্ত হোক।', ev: [], cue: { view: 'three', stage: { away: [], poses: { hero: 'sit', near: 'toRight' } } } },
@@ -150,16 +151,16 @@ export default {
       state: start('chamber', 'wide'),
       segments: [
         { text: 'দুঃস্বপ্ন নিয়মিত এলে, আর ঘুম বা দিন নষ্ট করলে ডাক্তার দেখান।', ev: ['nhs-nightmares', 'cleveland-nightmare'] },
-        { id: 'dr-help-1b', text: 'ফেলে রাখলে দিনে ঝিমুনি আসে, পড়া আর মেজাজ নষ্ট হয়, শুতেও ভয় লাগে।', ev: ['mayo-nightmare'], cue: { view: 'face' } },
-        { text: 'কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।', ev: ['nhs-nightmares'], ...doctor, cue: { view: 'doctor' } },
+        { id: 'dr-help-1b', text: 'ঘন ঘন হলে দিনে ঝিমুনি আসতে পারে, পড়া আর মেজাজে টান পড়তে পারে, শুতেও ভয় লাগতে পারে।', ev: ['mayo-nightmare'], cue: moment('low-energy') },
+        { text: 'কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।', ev: ['nhs-nightmares'], ...doctor, cue: leave('doctor') },
         { text: 'পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।', ev: ['nhs-nightmares', 'cleveland-nightmare'], cue: { view: 'talk' } },
         { text: 'কথা বলে করার চিকিৎসা আছে। তাতে অনেকের দুঃস্বপ্ন কমে।', ev: ['nhs-nightmares', 'aasm-nightmare-2018'], cue: { view: 'face' } },
-        { id: 'dr-help-4c', text: 'ছোটদের দুঃস্বপ্ন অনেক সময় তিন থেকে ছয় বছরে শুরু হয়। বয়সের সঙ্গে কমে আসে।', ev: ['mayo-nightmare'], cue: { view: 'talk' } },
+        { id: 'dr-help-4c', text: 'ছোটদের দুঃস্বপ্ন অনেক সময় তিন থেকে ছয় বছরে শুরু হয়। বয়সের সঙ্গে কমে আসে।', ev: ['mayo-nightmare'], cue: { view: 'doctor' } },
         { id: 'dr-help-4d', text: 'শিশু ভয় পেয়ে জাগলে পাশে থাকুন। দিনে বুঝিয়ে বলুন, স্বপ্নটা সত্যি নয়।', ev: ['cleveland-child-nightmares'], cue: { view: 'pair' } },
         { id: 'dr-help-4b', text: 'মনোরোগ বিশেষজ্ঞ, মনোবিজ্ঞানী, বা কাছের হাসপাতালের ডাক্তার দিয়ে শুরু করুন।', ev: ['nhs-nightmares'], cue: { view: 'wide' } },
-        { text: 'নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।', ev: ['nhs-antidepressant-stop'], ...doctor, cue: { view: 'pair' } },
+        { text: 'নিজে নিজে ওষুধ বন্ধ বা শুরু করবেন না।', ev: ['nhs-antidepressant-stop'], ...doctor, cue: { view: 'talk' } },
         { text: 'ঘুমের মধ্যে হাত-পা ছুড়ে কারও আঘাত লাগলে দেরি করবেন না।', ev: ['cleveland-rbd'], cue: { view: 'door', stage: { glow: ['door'] } } },
-        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [] } } },
+        { text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।', ev: ['nhs-suicidal-thoughts'], cue: { view: 'pair', overlay: 'alone', stage: { glow: [], poses: { hero: 'tired', near: 'offerRight' } } } },
       ],
     },
     {
@@ -197,5 +198,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন ঝিমানো আর ঘরের মানুষের ভুল বোঝা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: dr-help-1b, dr-help-4c, dr-help-4d। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.2.0', date: '2026-12-23', note: 'পরের দিন ঝিমানো আর ঘরের মানুষের ভুল বোঝা যোগ হয়েছে। কোনো বিশেষজ্ঞ দেখেননি।' }, { version: '0.1.0', date: '2026-12-23', note: 'তুলির গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' }, { version: '0.2.1', date: '2026-12-23', note: 'ফাঁক পূরণের নতুন কথা যোগ: কোথায় যাবেন, অনেকের হয়, ছোটদের কেমন হয়। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: dr-help-1b, dr-help-4c, dr-help-4d। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.4.0', date: '2026-12-24', note: 'বাইরে থেকে দেখা, ভুল ধারণা আর পরের দিনের দৃশ্যে মুখ ও শরীরের আলাদা ছবি। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };

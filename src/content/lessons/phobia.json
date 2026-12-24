@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "phobia",
- "version": "0.2.0",
+ "version": "0.3.0",
  "title": "একটা জিনিসের তীব্র ভয়",
  "subtitle": "তিথি আর লিফট",
  "audience": "যাঁর লিফট, কুকুর, উচ্চতা, সুচ বা অন্য কিছুতে তীব্র ভয়, আর যিনি তাঁর পাশে থাকেন",
@@ -971,7 +971,7 @@
      "end": 6.6,
      "evidence": [],
      "cue": {
-      "view": "pair",
+      "view": "face",
       "physiology": {
        "heartRate": 114,
        "breathRate": 24,
@@ -999,7 +999,7 @@
      "end": 9.6,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "wide",
       "stage": {
        "poses": {
         "hero": "rooted"
@@ -1022,7 +1022,7 @@
       "dailystar-lift-2025"
      ],
      "cue": {
-      "view": "wide",
+      "view": "window",
       "ease": 5,
       "physiology": {
        "heartRate": 98,
@@ -1131,7 +1131,7 @@
    "lens": "inside",
    "setting": "urban",
    "state": {
-    "view": "stairs",
+    "view": "wide",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -1197,7 +1197,7 @@
      "mood": 0,
      "thoughts": [],
      "poses": {
-      "hero": "lost"
+      "hero": "free"
      }
     }
    },
@@ -1466,7 +1466,7 @@
       "nhs-agoraphobia"
      ],
      "cue": {
-      "view": "front"
+      "view": "stairs"
      },
      "audio": null
     },
@@ -1696,7 +1696,12 @@
      "end": 5.1,
      "evidence": [],
      "cue": {
-      "view": "laugh"
+      "view": "laugh",
+      "stage": {
+       "poses": {
+        "two": "bye"
+       }
+      }
      },
      "voice": "other",
      "who": "two",
@@ -1704,9 +1709,9 @@
     },
     {
      "id": "ph-mock-2",
-     "text": "হাসিটা কানে লাগে। ভয়ের সঙ্গে জোটে লজ্জা।",
+     "text": "হাসিটা কানে লাগে।",
      "start": 5.1,
-     "end": 9.9,
+     "end": 8.1,
      "evidence": [],
      "cue": {
       "view": "face",
@@ -1721,13 +1726,207 @@
      "audio": null
     },
     {
-     "id": "ph-mock-3",
-     "text": "ঠেলে ঢোকাও। একবার ঢুকলেই ভয় ভাঙবে।",
-     "start": 9.9,
-     "end": 14.2,
+     "id": "ph-mock-2b",
+     "text": "ভয়ের সঙ্গে জোটে লজ্জা।",
+     "start": 8.1,
+     "end": 11.3,
      "evidence": [],
      "cue": {
-      "view": "laugh"
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "mood": 0.35
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "ph-mock-3",
+     "text": "ঠেলে ঢোকাও। একবার ঢুকলেই ভয় ভাঙবে।",
+     "start": 11.3,
+     "end": 15.6,
+     "evidence": [],
+     "cue": {
+      "view": "wide",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 114,
+       "breathRate": 24,
+       "breathDepth": 0.6,
+       "tension": 0.66
+      },
+      "stage": {
+       "inside": 0,
+       "stretch": 0.6,
+       "poses": {
+        "hero": "rooted",
+        "two": "heed"
+       }
+      }
      },
      "voice": "other",
      "who": "two",
@@ -1736,8 +1935,8 @@
     {
      "id": "ph-mock-4",
      "text": "না। জোর করলে বা চমকে দিলে ভয় আরও বাড়তে পারে।",
-     "start": 14.2,
-     "end": 19.5,
+     "start": 15.6,
+     "end": 20.9,
      "evidence": [
       "mind-phobia-friends"
      ],
@@ -1762,11 +1961,12 @@
     {
      "id": "ph-mock-5",
      "text": "ভয়টা বিপদের চেয়ে অনেক বড়। তবু কষ্টটা সত্যি।",
-     "start": 19.5,
-     "end": 24.8,
+     "start": 20.9,
+     "end": 26.2,
      "evidence": [
       "nhs-phobias",
-      "fife-phobias"
+      "fife-phobias",
+      "nhs111w-phobias"
      ],
      "cue": {
       "view": "pair",
@@ -1792,7 +1992,7 @@
      "audio": null
     }
    ],
-   "duration": 24.8
+   "duration": 26.2
   },
   {
    "id": "ph-child",
@@ -1801,7 +2001,7 @@
    "lens": "outside",
    "setting": "any",
    "state": {
-    "view": "three",
+    "view": "face",
     "parts": {
      "prefrontal": "hidden",
      "motor-sensory": "hidden",
@@ -1880,7 +2080,7 @@
      "end": 10,
      "evidence": [],
      "cue": {
-      "view": "by"
+      "view": "three"
      },
      "voice": "other",
      "who": "by",
@@ -2052,8 +2252,103 @@
       "bii-tension"
      ],
      "cue": {
-      "view": "talk",
-      "ease": 4
+      "view": "heart",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "ghost",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
+       "airways": "hidden",
+       "diaphragm": "ghost",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "ghost",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [
+       "heart-ventricles",
+       "heart-atria"
+      ],
+      "labels": [
+       "heart-ventricles"
+      ],
+      "paths": [
+       "sympathetic"
+      ],
+      "physiology": {
+       "heartRate": 46,
+       "breathRate": 12,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "cut": 0,
+      "ease": 3,
+      "narrow": 0,
+      "stage": {
+       "inside": 1,
+       "thoughts": [],
+       "poses": {
+        "hero": "tired"
+       }
+      }
      },
      "audio": null
     },
@@ -2067,7 +2362,94 @@
       "bhf-needles"
      ],
      "cue": {
-      "view": "doctor"
+      "view": "doctor",
+      "parts": {
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
+       "white-matter": "hidden",
+       "cingulate": "hidden",
+       "insula": "hidden",
+       "corpus-callosum": "hidden",
+       "thalamus": "hidden",
+       "hippocampus": "hidden",
+       "amygdala": "hidden",
+       "hypothalamus": "hidden",
+       "pituitary": "hidden",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "skin": "hidden",
+       "skull": "hidden",
+       "spine": "hidden",
+       "ribcage": "hidden",
+       "shoulder-girdle": "hidden",
+       "neck-shoulder-muscles": "hidden",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "adrenals": "hidden",
+       "kidneys": "hidden",
+       "stomach": "hidden",
+       "lungs": "hidden",
+       "bowel": "hidden",
+       "striatum": "hidden",
+       "arm-bones": "hidden",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "hidden",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "hidden",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden",
+       "night-water": "hidden",
+       "night-floor": "hidden",
+       "night-dreams": "hidden"
+      },
+      "highlight": [],
+      "labels": [],
+      "paths": [],
+      "cut": 0,
+      "narrow": 0,
+      "physiology": {
+       "heartRate": 70,
+       "breathRate": 13,
+       "breathDepth": 0.45,
+       "tension": 0
+      },
+      "stage": {
+       "inside": 0,
+       "poses": {
+        "hero": "brace"
+       }
+      }
      },
      "voice": "other",
      "who": "doctor",
@@ -2083,7 +2465,7 @@
       "bhf-needles"
      ],
      "cue": {
-      "view": "talk",
+      "view": "face",
       "ease": 4,
       "physiology": {
        "heartRate": 72,
@@ -2108,8 +2490,13 @@
       "bii-tension"
      ],
      "cue": {
-      "view": "face",
-      "ease": 4
+      "view": "pair",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "tense"
+       }
+      }
      },
      "audio": null
     },
@@ -2122,7 +2509,13 @@
       "nhs-phobias"
      ],
      "cue": {
-      "view": "doctor"
+      "view": "face",
+      "ease": 4,
+      "stage": {
+       "poses": {
+        "hero": "loosen"
+       }
+      }
      },
      "audio": null
     }
@@ -2212,7 +2605,7 @@
      "end": 4.3,
      "evidence": [],
      "cue": {
-      "view": "guard",
+      "view": "wide",
       "ease": 4
      },
      "audio": null
@@ -2512,9 +2905,9 @@
     },
     {
      "id": "ph-ladder-3",
-     "text": "একটা ধাপে থাকে, যতক্ষণ ভয়টা না নামে। তারপর পরেরটা।",
+     "text": "একটা ধাপে একটু একটু করে সময় বাড়ায়। সহজ লাগলে তারপর পরেরটা।",
      "start": 12.6,
-     "end": 18.3,
+     "end": 19.2,
      "evidence": [
       "nhs111w-phobias",
       "dailystar-lift-2025"
@@ -2534,8 +2927,8 @@
     {
      "id": "ph-ladder-4",
      "text": "থাকতে থাকতে মস্তিষ্ক নতুন করে শেখে: এখানে বিপদ নেই।",
-     "start": 18.3,
-     "end": 24,
+     "start": 19.2,
+     "end": 24.9,
      "evidence": [
       "hauner-2012"
      ],
@@ -2647,8 +3040,8 @@
     {
      "id": "ph-ladder-5",
      "text": "এক দিনে নয়। এক সপ্তাহ শুধু বোতাম টেপা, সেটাও এগোনো।",
-     "start": 24,
-     "end": 29.8,
+     "start": 24.9,
+     "end": 30.7,
      "evidence": [
       "nhs111w-phobias"
      ],
@@ -2855,7 +3248,7 @@
      }
     ]
    },
-   "duration": 29.8
+   "duration": 30.7
   },
   {
    "id": "ph-close",
@@ -3069,13 +3462,14 @@
    "en": "Phobia",
    "meaning": "একটা জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবনে বাধা দেয়।",
    "evidence": [
-    "nhs-phobias"
+    "nhs-phobias",
+    "nhs111w-phobias"
    ]
   },
   {
    "term": "ভয়ের সিঁড়ি",
    "en": "Graded exposure",
-   "meaning": "ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। এক ধাপে ভয় নামলে তারপর পরের ধাপ।",
+   "meaning": "ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। সময় বাড়ে একটু একটু করে।",
    "evidence": [
     "nhs111w-phobias",
     "dailystar-lift-2025"
@@ -3158,7 +3552,12 @@
    "version": "0.2.0",
    "date": "2026-12-23",
    "note": "ঘর থেকে বের হওয়ার ভয়ের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-24",
+   "note": "লিফট, এড়িয়ে চলা আর সুইয়ের দৃশ্যে শরীরের ভেতরটা দেখা যায়, তারপর আবার মুখে ফেরা। ছবি রোগীদের কথা ও মাপা গবেষণার সঙ্গে মেলানো। কোনো বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 286.1
+ "duration": 288.4
 }

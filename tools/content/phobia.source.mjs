@@ -19,7 +19,7 @@ const stay = ({ place, ...s }) => s;
 export default {
   schemaVersion: '1.1.0',
   id: 'phobia',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'একটা জিনিসের তীব্র ভয়',
   subtitle: 'তিথি আর লিফট',
   audience: 'যাঁর লিফট, কুকুর, উচ্চতা, সুচ বা অন্য কিছুতে তীব্র ভয়, আর যিনি তাঁর পাশে থাকেন',
@@ -58,9 +58,9 @@ export default {
       state: at('wide', { ...ride, glow: ['f-1'], poses: { hero: 'standing' } }, { physiology: calm }),
       segments: [
         { text: 'তিন বছর আগে। তিথি একা লিফটে।', ev: [], cue: { ease: 4 } },
-        { text: 'লোডশেডিং।', ev: [], cue: { view: 'pair', physiology: high, stage: { glow: ['f-1', 'dark'], stretch: 0.8, mood: 0.35, poses: { hero: 'jolt' } } } },
-        { text: 'কেউ আছেন?', ev: [], ...inner, cue: { view: 'face', stage: { poses: { hero: 'rooted' }, thoughts: ['কেউ আছেন?'] } } },
-        { text: 'কুড়ি মিনিট পর দরজা খুলেছিল। ভয়টা থেকে গেছে।', ev: ['nhs111w-phobias', 'dailystar-lift-2025'], cue: { view: 'wide', ease: 5, physiology: rising, stage: { thoughts: [], stretch: 0.3, mood: 0.2, poses: { hero: 'lost' } } } },
+        { text: 'লোডশেডিং।', ev: [], cue: { view: 'face', physiology: high, stage: { glow: ['f-1', 'dark'], stretch: 0.8, mood: 0.35, poses: { hero: 'jolt' } } } },
+        { text: 'কেউ আছেন?', ev: [], ...inner, cue: { view: 'wide', stage: { poses: { hero: 'rooted' }, thoughts: ['কেউ আছেন?'] } } },
+        { text: 'কুড়ি মিনিট পর দরজা খুলেছিল। ভয়টা থেকে গেছে।', ev: ['nhs111w-phobias', 'dailystar-lift-2025'], cue: { view: 'window', ease: 5, physiology: rising, stage: { thoughts: [], stretch: 0.3, mood: 0.2, poses: { hero: 'lost' } } } },
         { text: 'সেই দিনটা এখন প্রতিটা লিফটে এসে দাঁড়ায়।', ev: [], cue: { view: 'front', ease: 5, stage: { ...quiet, stretch: 0.8, mood: 0.2, poses: { hero: 'rooted', near: 'stayRight', by: 'rail' } } } },
         { text: 'সবার এমন ঘটনা থাকে না। কেউ ছোটবেলায় বাড়ির কারও ভয় দেখে শেখে।', ev: ['nhs111w-phobias', 'fife-phobias'], cue: { view: 'face', ease: 4, stage: { mood: 0 } } },
         { text: 'লিফটে বাতাস চলে। আটকালে উদ্ধারের ব্যবস্থাও থাকে।', ev: ['dailystar-lift-2025'], cue: { view: 'buttons', ease: 4, physiology: calm, stage: { ...ride, poses: { hero: 'standing' } } } },
@@ -69,13 +69,13 @@ export default {
     },
     {
       id: 'ph-avoid', title: 'সিঁড়ি দিয়ে পালানো', beat: 'urge', lens: 'inside', setting: 'urban',
-      state: at('stairs', { ...alone, glow: ['shut', 'stairs'], poses: { hero: 'lost' } }, { physiology: calm }),
+      state: at('wide', { ...alone, glow: ['shut', 'stairs'], poses: { hero: 'free' } }, { physiology: calm }),
       segments: [
         { text: 'তিথি প্রতিবার সিঁড়ি ধরে। সঙ্গে সঙ্গে বুক হালকা।', ev: ['nhs111w-phobias'] },
         { text: 'মস্তিষ্ক তখন একটা ভুল শেখে: পালিয়েই বেঁচেছি।', ev: ['nhs111w-phobias'], cue: moment('alarm-brain', { stage: stay(alone) }) },
         { text: 'তাই পরের বার ভয়টা আরও বড়।', ev: ['nhs111w-phobias'], cue: leave('front', { ...stay(alone), stretch: 1, poses: { hero: 'rooted' } }, { body: 'alarm' }) },
         { text: 'বান্ধবীর বাসা বারোতলায়, ডাক্তার দশতলায়। যাওয়া হয় না।', ev: [], cue: { view: 'face', ease: 4, stage: { mood: 0.3, stretch: 0.5, poses: { hero: 'lost' } } } },
-        { id: 'ph-avoid-4b', text: 'কারও ভয় বাস, বাজার বা ভিড়ে। শেষে ঘর থেকেই বের হওয়া হয় না। এরও চিকিৎসা আছে।', ev: ['nhs-agoraphobia'], cue: { view: 'front' } },
+        { id: 'ph-avoid-4b', text: 'কারও ভয় বাস, বাজার বা ভিড়ে। শেষে ঘর থেকেই বের হওয়া হয় না। এরও চিকিৎসা আছে।', ev: ['nhs-agoraphobia'], cue: { view: 'stairs' } },
         { text: 'এড়াতে এড়াতে জীবনটাই ছোট হয়ে আসে।', ev: ['nhs111w-phobias', 'nhs-phobias'], cue: { view: 'wide', ease: 6, physiology: calm, stage: { glow: ['shut'], mood: 0.4 } } },
       ],
       interaction: {
@@ -93,19 +93,20 @@ export default {
       id: 'ph-mock', title: 'এত বড় মেয়ে!', beat: 'belief', lens: 'outside', setting: 'urban',
       state: at('front', { ...crowd, stretch: 0.4, poses: { hero: 'rooted', near: 'stayRight', by: 'rail', two: 'standing' } }, { physiology: rising }),
       segments: [
-        { text: 'এত বড় মেয়ে, লিফটে ভয়! ভিডিও কর, ভিডিও কর!', ev: [], ...rider, cue: { view: 'laugh' } },
-        { text: 'হাসিটা কানে লাগে। ভয়ের সঙ্গে জোটে লজ্জা।', ev: [], cue: { view: 'face', ease: 4, stage: { mood: 0.35, poses: { hero: 'lost' } } } },
-        { text: 'ঠেলে ঢোকাও। একবার ঢুকলেই ভয় ভাঙবে।', ev: [], ...rider, cue: { view: 'laugh' } },
+        { text: 'এত বড় মেয়ে, লিফটে ভয়! ভিডিও কর, ভিডিও কর!', ev: [], ...rider, cue: { view: 'laugh', stage: { poses: { two: 'bye' } } } },
+        { text: 'হাসিটা কানে লাগে।', ev: [], cue: { view: 'face', ease: 4, stage: { mood: 0.35, poses: { hero: 'lost' } } } },
+        { id: 'ph-mock-2b', text: 'ভয়ের সঙ্গে জোটে লজ্জা।', ev: [], cue: moment('heart-race', { stage: { mood: 0.35 } }) },
+        { text: 'ঠেলে ঢোকাও। একবার ঢুকলেই ভয় ভাঙবে।', ev: [], ...rider, cue: leave('wide', { stretch: 0.6, poses: { hero: 'rooted', two: 'heed' } }, { body: 'alarm' }) },
         { text: 'না। জোর করলে বা চমকে দিলে ভয় আরও বাড়তে পারে।', ev: ['mind-phobia-friends'], cue: { view: 'front', ease: 4, physiology: high, stage: { stretch: 1, poses: { hero: 'jolt' } } } },
-        { text: 'ভয়টা বিপদের চেয়ে অনেক বড়। তবু কষ্টটা সত্যি।', ev: ['nhs-phobias', 'fife-phobias'], cue: { view: 'pair', ease: 5, physiology: rising, stage: { away: ['two', 'one'], stretch: 0.4, mood: 0.2, poses: { hero: 'heed' } } } },
+        { text: 'ভয়টা বিপদের চেয়ে অনেক বড়। তবু কষ্টটা সত্যি।', ev: ['nhs-phobias', 'fife-phobias', 'nhs111w-phobias'], cue: { view: 'pair', ease: 5, physiology: rising, stage: { away: ['two', 'one'], stretch: 0.4, mood: 0.2, poses: { hero: 'heed' } } } },
       ],
     },
     {
       id: 'ph-child', title: 'তুলির অন্ধকার', beat: 'aftermath', lens: 'outside', setting: 'any',
-      state: at('three', { place: 'khata', stretch: 0, glow: [], poses: { hero: 'startle', near: 'toRight', by: 'standing' } }),
+      state: at('face', { place: 'khata', stretch: 0, glow: [], poses: { hero: 'startle', near: 'toRight', by: 'standing' } }),
       segments: [
         { text: 'তুলির ভয় অন্ধকারে। বড় হওয়ার পথে অনেক ভয় আসে, এটা স্বাভাবিক।', ev: ['fife-phobias'] },
-        { text: 'চুপ কর, নইলে ভূতে ধরবে!', ev: [], voice: 'other', who: 'by', cue: { view: 'by' } },
+        { text: 'চুপ কর, নইলে ভূতে ধরবে!', ev: [], voice: 'other', who: 'by', cue: { view: 'three' } },
         { text: 'তুলি চুপ করে। ভয়টা চুপ করে না।', ev: [], cue: { view: 'face', ease: 4, stage: { poses: { hero: 'blank' } } } },
         { text: 'ভয় লাগছে বুঝি? আমি পাশে বসি।', ev: ['fife-phobias'], voice: 'companion', who: 'near', cue: { view: 'pair', stage: { away: ['by'], poses: { hero: 'toLeft', near: 'offerRight' } } } },
         { text: 'আজ দরজা পর্যন্ত, কাল সুইচ পর্যন্ত। ছোট ছোট ধাপ।', ev: ['fife-phobias'], cue: { view: 'near', ease: 4 } },
@@ -117,11 +118,11 @@ export default {
       state: at('wide', { place: 'chamber', stretch: 0, glow: [], poses: { hero: 'brace', doctor: 'listen' } }, { physiology: rising }),
       segments: [
         { text: 'ফয়সাল সুচ দেখলেই মাথা ঘুরে পড়ে যায়।', ev: ['bii-tension', 'nhs-fainting'], cue: { view: 'face' } },
-        { text: 'এই ভয়টা একটু আলাদা। এতে রক্তচাপ হঠাৎ নেমে যেতে পারে।', ev: ['bii-tension'], cue: { view: 'talk', ease: 4 } },
-        { text: 'আগেই বলেছেন, ভালো করেছেন। আপনি শুয়ে নিন।', ev: ['nhs-fainting', 'bhf-needles'], voice: 'other', who: 'doctor', cue: { view: 'doctor' } },
-        { text: 'টিকা বা রক্ত দেওয়ার আগেই জানান। তাহলে পড়ে গিয়ে চোট লাগার ভয় কমে।', ev: ['nhs-fainting', 'bhf-needles'], cue: { view: 'talk', ease: 4, physiology: calm, stage: { poses: { hero: 'listen' } } } },
-        { text: 'শরীর শক্ত করে রক্তচাপ ধরে রাখার একটা কৌশলও আছে। সেটা শিখিয়ে দেন প্রশিক্ষিত কেউ।', ev: ['bii-tension'], cue: { view: 'face', ease: 4 } },
-        { text: 'ভয়ে টিকা বা চিকিৎসা বাদ দেবেন না।', ev: ['nhs-phobias'], cue: { view: 'doctor' } },
+        { text: 'এই ভয়টা একটু আলাদা। এতে রক্তচাপ হঠাৎ নেমে যেতে পারে।', ev: ['bii-tension'], cue: moment('heart-race', { physiology: { ...calm, heartRate: 46, breathRate: 12 }, stage: { poses: { hero: 'tired' } } }) },
+        { text: 'আগেই বলেছেন, ভালো করেছেন। আপনি শুয়ে নিন।', ev: ['nhs-fainting', 'bhf-needles'], voice: 'other', who: 'doctor', cue: leave('doctor', { poses: { hero: 'brace' } }) },
+        { text: 'টিকা বা রক্ত দেওয়ার আগেই জানান। তাহলে পড়ে গিয়ে চোট লাগার ভয় কমে।', ev: ['nhs-fainting', 'bhf-needles'], cue: { view: 'face', ease: 4, physiology: calm, stage: { poses: { hero: 'listen' } } } },
+        { text: 'শরীর শক্ত করে রক্তচাপ ধরে রাখার একটা কৌশলও আছে। সেটা শিখিয়ে দেন প্রশিক্ষিত কেউ।', ev: ['bii-tension'], cue: { view: 'pair', ease: 4, stage: { poses: { hero: 'tense' } } } },
+        { text: 'ভয়ে টিকা বা চিকিৎসা বাদ দেবেন না।', ev: ['nhs-phobias'], cue: { view: 'face', ease: 4, stage: { poses: { hero: 'loosen' } } } },
       ],
       note: 'কৌশলটার গবেষণা এখানে মাত্র একজনকে নিয়ে। অজ্ঞান হওয়ার অন্য কারণও থাকে, তাই একবার ডাক্তার দেখান।',
     },
@@ -129,7 +130,7 @@ export default {
       id: 'ph-beside', title: 'আপনি যখন চান', beat: 'companion', lens: 'outside', setting: 'urban',
       state: at('wide', { ...quiet, stretch: 0.6, poses: { hero: 'rooted', near: 'stayRight', by: 'rail' } }, { physiology: rising }),
       segments: [
-        { text: 'পাহারাদার সব দেখেছেন। তিনি হাসেননি।', ev: [], cue: { view: 'guard', ease: 4 } },
+        { text: 'পাহারাদার সব দেখেছেন। তিনি হাসেননি।', ev: [], cue: { view: 'wide', ease: 4 } },
         { text: 'দরজাটা আমি ধরে রাখছি। আপনি যখন চান, তখন।', ev: ['mind-phobia-friends'], ...guard, cue: { view: 'guard' } },
         { text: 'আজ না উঠলেও চলবে। আমি সিঁড়িতেই সঙ্গে যাব।', ev: ['mind-phobia-friends'], ...nabila, cue: { view: 'pair', ease: 5, stage: { stretch: 0.3, poses: { hero: 'heed' } } } },
         { text: 'কেউ টানছে না। শ্বাসটা একটু লম্বা হয়।', ev: [], cue: { view: 'face', ease: 8, physiology: calm, stage: { stretch: 0.2 } } },
@@ -150,7 +151,7 @@ export default {
       segments: [
         { text: 'সেদিন তিথি হেঁটে নয়তলায় উঠেছিল। চাকরিটা হয়েছে।', ev: [] },
         { text: 'এখন সে থেরাপিস্টের কাছে যায়। লিফটটাকে ভাগ করে নেয় ছোট ছোট ধাপে।', ev: ['nhs-phobias', 'nhs111w-phobias', 'dailystar-lift-2025'], cue: { view: 'front', ease: 5, stage: { ...quiet, stretch: 0.8, poses: { hero: 'standing' } } } },
-        { text: 'একটা ধাপে থাকে, যতক্ষণ ভয়টা না নামে। তারপর পরেরটা।', ev: ['nhs111w-phobias', 'dailystar-lift-2025'], cue: { view: 'face', ease: 8, physiology: rising } },
+        { text: 'একটা ধাপে একটু একটু করে সময় বাড়ায়। সহজ লাগলে তারপর পরেরটা।', ev: ['nhs111w-phobias', 'dailystar-lift-2025'], cue: { view: 'face', ease: 8, physiology: rising } },
         { text: 'থাকতে থাকতে মস্তিষ্ক নতুন করে শেখে: এখানে বিপদ নেই।', ev: ['hauner-2012'], cue: moment('second-look', { stage: stay(quiet) }) },
         { text: 'এক দিনে নয়। এক সপ্তাহ শুধু বোতাম টেপা, সেটাও এগোনো।', ev: ['nhs111w-phobias'], cue: leave('front', { ...stay(quiet), stretch: 0.8, poses: { hero: 'standing', near: 'stayRight', by: 'rail' } }) },
       ],
@@ -186,8 +187,8 @@ export default {
   ],
   casting: { lift: { hero: 'tithi', near: 'nabila', by: 'pahara' }, cabin: { hero: 'tithi', near: 'nabila' }, chamber: { hero: 'imran', near: null } },
   keyTerms: [
-    { term: 'ফোবিয়া', en: 'Phobia', meaning: 'একটা জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবনে বাধা দেয়।', evidence: ['nhs-phobias'] },
-    { term: 'ভয়ের সিঁড়ি', en: 'Graded exposure', meaning: 'ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। এক ধাপে ভয় নামলে তারপর পরের ধাপ।', evidence: ['nhs111w-phobias', 'dailystar-lift-2025'] },
+    { term: 'ফোবিয়া', en: 'Phobia', meaning: 'একটা জিনিস, জায়গা বা অবস্থার এমন তীব্র ভয়, যা আসল বিপদের চেয়ে অনেক বড় আর জীবনে বাধা দেয়।', evidence: ['nhs-phobias', 'nhs111w-phobias'] },
+    { term: 'ভয়ের সিঁড়ি', en: 'Graded exposure', meaning: 'ভয়ের জিনিসটার কাছে ছোট ছোট ধাপে যাওয়া। সময় বাড়ে একটু একটু করে।', evidence: ['nhs111w-phobias', 'dailystar-lift-2025'] },
   ],
   checks: [
     { id: 'q1', question: 'ভয়ের জিনিসটা বারবার এড়িয়ে গেলে কী হয়?', options: ['ভয় নিজে নিজে চলে যায়', 'তখন স্বস্তি লাগে, পরে ভয় বড় হয়', 'কিছুই বদলায় না'], answer: 1, explain: 'মস্তিষ্ক শেখে, পালিয়েই বেঁচেছি। তাই পরের বার ঘণ্টা আরও জোরে বাজে।', scene: 'ph-avoid', evidence: ['nhs111w-phobias'] },
@@ -208,5 +209,5 @@ export default {
   ],
   review: { clinical: 'REVIEW REQUIRED', script: 'REVIEW REQUIRED', visual: 'REVIEW REQUIRED', language: 'REVIEW REQUIRED', reviewer: null, reviewedAt: null },
   publishStatus: 'PROTOTYPE',
-  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তিথি ও লিফটের গল্প, নতুন দুটি জায়গাসহ (লিফটের সামনে, লিফটের ভেতরে)। চালিয়ে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ঘর থেকে বের হওয়ার ভয়ের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }],
+  revisions: [{ version: '0.1.0', date: '2026-12-23', note: 'তিথি ও লিফটের গল্প, নতুন দুটি জায়গাসহ (লিফটের সামনে, লিফটের ভেতরে)। চালিয়ে দেখা হয়নি।' }, { version: '0.2.0', date: '2026-12-23', note: 'ঘর থেকে বের হওয়ার ভয়ের কথা যোগ। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' }, { version: '0.3.0', date: '2026-12-24', note: 'লিফট, এড়িয়ে চলা আর সুইয়ের দৃশ্যে শরীরের ভেতরটা দেখা যায়, তারপর আবার মুখে ফেরা। ছবি রোগীদের কথা ও মাপা গবেষণার সঙ্গে মেলানো। কোনো বিশেষজ্ঞ দেখেননি।' }],
 };
