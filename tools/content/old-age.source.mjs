@@ -45,13 +45,13 @@ export default {
         { text: 'তারপর রাবেয়াও চলে গেল।', ev: [], ...inner, cue: { stage: { stretch: 0.75, mood: 0.3, poses: { hero: 'ground' } } } },
         { text: 'এখন কানেও কম শোনেন। আড্ডায় আর যান না।', ev: ['nia-connect'], cue: { stage: { stretch: 1 } } },
         { text: 'বয়স্ক মানুষের প্রায় চারজনে একজন এমন একা। আপনি একমাত্র নন।', ev: ['who-older'], cue: { view: 'face', stage: { poses: { hero: 'tired' } } } },
-        { text: 'একটা জানালায় এখনো আলো আছে।', ev: [], cue: { view: 'kept', stage: { glow: ['window'], mood: 0.15 } } },
+        { text: 'একটা জানালায় এখনো আলো আছে।', ev: [], cue: { view: 'kept', stage: { away: ['hero', 'near', 'by'], glow: ['window'], mood: 0.15 } } },
       ],
       note: 'জানালা বন্ধ হওয়া একটা উপমা। ভেতরে কেমন লাগে, তার ছবি।',
     },
     {
       id: 'oa-body', title: 'হাট? হাট তো কাল', beat: 'body', lens: 'inside', setting: 'rural',
-      state: start('dawa', 'body', { away: ['near'], stretch: 1, mood: 0.15, glow: ['hot-knee'], poses: { hero: 'knees' } }, { physiology: low }),
+      state: start('dawa', 'body', { away: ['near'], stretch: 1, mood: 0.15, glow: ['hot-knee'], poses: { hero: 'ground' } }, { physiology: low }),
       segments: [
         { text: 'হাঁটু ব্যথা করে। তাই হাঁটাও কম।', ev: ['nia-connect'] },
         { text: 'দাদা, ভাত খাবেন?', ev: [], ...runa, cue: { view: 'over', stage: { glow: [], poses: { hero: 'toRight', by: 'standing' } } } },

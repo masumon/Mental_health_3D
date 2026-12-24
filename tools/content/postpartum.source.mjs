@@ -125,7 +125,7 @@ export default {
       segments: [
         { text: 'দাও, ওকে আমি ধরি।', ev: [], ...rafiq, cue: { view: 'pair', ease: 4 } },
         { text: 'তুমি ঘুমাও। দুই ঘণ্টা আমি আছি।', ev: [], ...rafiq, cue: { view: 'held', physiology: calm, ease: 6, stage: { ...two, mood: 0.15 } } },
-        { text: 'রোজিনা শুয়ে পড়ে। কত দিন পর, কান খাড়া না রেখে।', ev: [], cue: { view: 'bed', ease: 7, stage: { ...slept, mood: 0.1 } } },
+        { text: 'রোজিনা শুয়ে পড়ে। কত দিন পর, কান খাড়া না রেখে।', ev: [], cue: { view: 'sleep', ease: 7, stage: { ...slept, mood: 0.1 } } },
         { text: 'সব কাজ একা মায়ের নয়। হাত লাগাতে বলা যায়, নিজে থেকেও লাগানো যায়।', ev: ['nhs-postnatal-depression', 'womenshealth-ppd'], cue: { view: 'room', ease: 5 } },
       ],
       interaction: {

@@ -51,7 +51,7 @@ export default {
       state: start('baranda', 'body', { ...alone, stretch: 0.3, mood: 0.1, glow: ['hot-chest'], poses: { hero: 'startle' } }, { physiology: warm, ease: 4 }),
       segments: [
         { text: 'হঠাৎ বুক থেকে মুখ পর্যন্ত গরম উঠে এল।', ev: ['nhsw-menopause'], cue: { stage: { glow: ['hot-chest', 'hot-neck', 'hot-face'] } } },
-        { text: 'পাখা ছাড়লেন।', ev: [], cue: { view: 'fan', stage: { glow: ['fan', 'hot-face'] } } },
+        { text: 'পাখা ছাড়লেন।', ev: [], cue: { view: 'body', stage: { glow: ['hot-face'], poses: { hero: 'wipe' } } } },
         { text: 'একটু পরেই শীত। পাখা বন্ধ।', ev: ['nhsw-menopause'], cue: { view: 'wide', physiology: low, ease: 8, stage: { glow: [], poses: { hero: 'belly' } } } },
         { text: 'চলুন, ভেতরে দেখি।', ev: [], cue: into('person', inbody, { glow: [] }) },
         { text: 'মস্তিষ্কের এই ছোট জায়গাটা শরীরের তাপ সামলায়।', ev: ['openstax-heat'], cue: { view: 'network', highlight: ['hypothalamus'] } },

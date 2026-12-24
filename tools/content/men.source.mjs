@@ -31,9 +31,9 @@ export default {
       segments: [
         { text: 'রাত। চাকরির পরীক্ষার ফল বেরিয়েছে।', ev: [], cue: { ease: 4 } },
         { text: 'রিফাতের নাম নেই। এবারও না।', ev: [], cue: { view: 'desk', stage: { poses: { hero: 'phone' }, mood: 0.2 } } },
-        { text: 'কী রে বাবা, গলাটা এমন কেন?', ev: [], ...caller, cue: { view: 'face', stage: { poses: { hero: 'call' } } } },
+        { text: 'কী রে বাবা, গলাটা এমন কেন?', ev: [], ...caller, cue: { view: 'desk', stage: { poses: { hero: 'call' } } } },
         { text: 'না মা। কিছু হয়নি।', ev: [], ...me, cue: { view: 'face', stage: { mood: 0.3 } } },
-        { text: 'মাকে কী বলব? আর কত বার?', ev: [], ...inner, cue: { view: 'chest', physiology: heavy, stage: { poses: { hero: 'blank' }, thoughts: ['এবারও না', 'বয়স যাচ্ছে'] } } },
+        { text: 'মাকে কী বলব? আর কত বার?', ev: [], ...inner, cue: { view: 'face', physiology: heavy, stage: { poses: { hero: 'press' }, thoughts: ['এবারও না', 'বয়স যাচ্ছে'] } } },
       ],
     },
     {
@@ -110,7 +110,7 @@ export default {
         { text: 'হাসিটা মুখেই থাকল।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'tired' }, mood: 0.25 } } },
         { text: 'পুরুষকেই কর্তা থাকতে হবে, এই ধারণা আর মন খারাপ একসঙ্গে দেখা গেছে। বাংলাদেশের গবেষণাতেই।', ev: ['james-hawkins-2018'], cue: { view: 'land' } },
         { id: 'mn-belief-4b', text: 'ছোটবেলাতেই শেখানো হয়, ছেলেরা কাঁদে না। বড় হয়ে তাই সাহায্য চাইতেও আটকায়।', ev: ['apa-boys-2019'], cue: { view: 'pair' } },
-        { id: 'mn-belief-4c', text: 'আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন।', ev: ['apa-boys-2019'], cue: { view: 'wide' } },
+        { id: 'mn-belief-4c', text: 'আপনার ছেলে কাঁদলে থামতে বলবেন না। পাশে বসুন।', ev: ['apa-boys-2019', 'childmind-boys'], cue: { view: 'wide' } },
         { text: 'কাঁদলে দায়িত্ব কমে না। একা বইলেও ভার কমে না।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'sit' } } } },
       ],
       note: 'গবেষণাটা দুই এলাকার বিবাহিত পুরুষদের নিয়ে, ২০১১ সালের। কোনটা কারণ, কোনটা ফল, তা এতে বোঝা যায় না।',
@@ -177,9 +177,9 @@ export default {
       state: start('mess', 'face', { ...alone, mood: 0.15, poses: { hero: 'call' } }, { physiology: heavy }),
       segments: [
         { text: 'মা, চাকরিটা এবারও হয়নি। মনটা ভালো নেই।', ev: [], ...me, cue: { ease: 4 } },
-        { text: 'রিফাত এই প্রথম সত্যিটা বলল।', ev: [], cue: { view: 'chest' } },
+        { text: 'রিফাত এই প্রথম সত্যিটা বলল।', ev: [], cue: { view: 'desk' } },
         { text: 'বাড়ি আয় বাবা। ভাত রেঁধে রাখি।', ev: [], ...caller, cue: { view: 'face', physiology: calm, ease: 8, stage: { mood: 0 } } },
-        { text: 'চাকরি আজও নেই। তবু বুকটা একটু হালকা।', ev: [], cue: { view: 'desk', stage: { poses: { hero: 'sit' } } } },
+        { text: 'চাকরি আজও নেই। তবু বুকটা একটু হালকা।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'sit' } } } },
         { text: 'আপনার পাশের চুপ মানুষটাকে আজ একবার জিজ্ঞেস করুন। সত্যি কেমন আছ?', ev: ['nhs-helping-others'], cue: { view: 'wide', stage: { glow: ['lamp'] } } },
       ],
     },

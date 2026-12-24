@@ -69,7 +69,7 @@ export default {
       state: start('mukho', 'gap', { ...empty, stretch: 1, mood: 0.2 }, { physiology: low }),
       segments: [
         { text: 'কেন এমন হয়? চলুন, ভেতরে দেখি।', ev: [], cue: moment('alarm-brain', { labels: [], paths: [], highlight: [] }) },
-        { text: '"আজ পারতেই হবে।" এই চাপটাকে মাথা বিপদের মতো ধরে।', ev: ['ouh-anxiety-sex', 'openstax-ans'], cue: moment('alarm-brain') },
+        { text: '"আজ পারতেই হবে।" এই চাপে দুশ্চিন্তা বাড়ে, শরীর সাড়া দিতে চায় না।', ev: ['ouh-anxiety-sex', 'openstax-ans'], cue: moment('alarm-brain') },
         { text: 'কিডনির ওপরের গ্রন্থি থেকে অ্যাড্রিনালিন ছোটে।', ev: ['openstax-adrenal', 'openstax-ans'], cue: moment('adrenaline') },
         { text: 'বুক জোরে চলে। শরীর তখন পাহারায়।', ev: ['openstax-ans'], cue: moment('heart-race', { labels: [] }) },
         { text: 'মন চলে যায় ভয়ের দিকে। কাছে আসার টান কমে যায়।', ev: ['ouh-anxiety-sex'], cue: moment('body-watched', { labels: [] }) },
@@ -99,7 +99,7 @@ export default {
       segments: [
         { text: 'জানালার বাইরে সারা রাত একটা আলো চেঁচায়।', ev: [], cue: { stage: { glow: ['sign'], mood: 0.3 } } },
         { text: 'ধাতু ক্ষয়ে শরীর শেষ। ছোটবেলা থেকে শুনছি।', ev: ['strong-dhat-2022'], ...his, cue: { view: 'his', physiology: rising } },
-        { text: 'আগে ভয় দেখানো হয়। তারপর বোতল।', ev: ['bd-men-worry-2022', 'tbs-street-cure-2022'], cue: { view: 'bottles', stage: { glow: ['sign', 'bottle'] } } },
+        { text: 'ভয়টা আগে থেকেই থাকে। সেটাকেই পুঁজি করে বোতল।', ev: ['bd-men-worry-2022', 'tbs-street-cure-2022'], cue: { view: 'bottles', stage: { glow: ['sign', 'bottle'] } } },
         { text: 'বীর্য বের হলে শরীর ক্ষয় হয় না।', ev: ['nhs-norfolk-body', 'strong-dhat-2022'], cue: { view: 'gap', physiology: low, stage: { glow: ['bottle'], mood: 0.1 } } },
         { text: 'দুর্বল লাগাটা মিথ্যা নয়। কারণটা অন্য কোথাও। সেটা খোঁজা যায়।', ev: ['strong-dhat-2022'], cue: { view: 'his' } },
         { text: 'নামহীন বোতলে কী আছে, কেউ বলে না। ভেষজ লেখা জিনিসেও সিসা পাওয়া গেছে।', ev: ['tbs-street-cure-2022', 'fda-ayurvedic-2025', 'nhs-erection'], cue: { view: 'bottles' } },

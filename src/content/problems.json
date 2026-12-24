@@ -882,7 +882,7 @@
    "id": "first-year",
    "body": "woman",
    "place": "heshel",
-   "pose": "tired",
+   "pose": "low",
    "brain": {
     "moment": "alarm-brain",
     "text": "ছোট হওয়ার ভয়ও মস্তিষ্কের কাছে বিপদ।",
@@ -902,7 +902,7 @@
     {
      "id": "appetite",
      "spot": "belly",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "apa-stress"
      ]
@@ -936,7 +936,7 @@
     {
      "id": "desire",
      "spot": "whole",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "nhs-libido"
      ]
@@ -974,7 +974,7 @@
     {
      "id": "belly",
      "spot": "belly",
-     "pose": "belly",
+     "pose": "cramp",
      "evidence": [
       "nhs-preg-vomit",
       "nhs-preg-tired"
@@ -983,7 +983,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "tired",
+     "pose": "awake",
      "evidence": [
       "nhs-preg-tired"
      ]
@@ -1039,7 +1039,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "cradleAway",
+     "pose": "awake",
      "evidence": [
       "nhs-postnatal-depression",
       "witkowska-2024"
@@ -1092,7 +1092,7 @@
    "id": "childless",
    "body": "woman",
    "place": "akika",
-   "pose": "toLeft",
+   "pose": "hold",
    "brain": {
     "moment": "memory-rings",
     "text": "কষ্টের স্মৃতি আগে মনে আসে।",
@@ -1153,7 +1153,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "rcpsych-depression"
      ]
@@ -1169,7 +1169,7 @@
     {
      "id": "desire",
      "spot": "whole",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "nhs-libido"
      ]
@@ -1356,7 +1356,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "awake",
+     "pose": "tired",
      "evidence": [
       "healthdirect-divorce",
       "richards-2020"
@@ -1391,7 +1391,7 @@
     {
      "id": "anger",
      "spot": "face",
-     "pose": "storm",
+     "pose": "press",
      "evidence": [
       "nhs-grief"
      ]
@@ -1686,8 +1686,8 @@
   },
   {
    "id": "men",
-   "place": "mess",
-   "pose": "call",
+   "place": "nishi",
+   "pose": "brace",
    "brain": {
     "moment": "thinking-dims",
     "text": "চাপে গুছিয়ে ভাবা কঠিন হয়। বিপদটাই আগে চোখে পড়ে।",
@@ -1726,7 +1726,7 @@
     {
      "id": "tight-head",
      "spot": "head",
-     "pose": "blank",
+     "pose": "press",
      "evidence": [
       "nimh-men",
       "apa-stress"
@@ -1743,7 +1743,7 @@
     {
      "id": "appetite",
      "spot": "belly",
-     "pose": "absent",
+     "pose": "tired",
      "evidence": [
       "apa-stress"
      ]
@@ -1751,7 +1751,7 @@
     {
      "id": "anger",
      "spot": "face",
-     "pose": "storm",
+     "pose": "press",
      "evidence": [
       "nimh-men",
       "wahid-2021"
@@ -1768,7 +1768,7 @@
     {
      "id": "desire",
      "spot": "whole",
-     "pose": "absent",
+     "pose": "tired",
      "evidence": [
       "nhs-libido"
      ]
@@ -1776,7 +1776,7 @@
     {
      "id": "twitch",
      "spot": "face",
-     "pose": "blank",
+     "pose": "press",
      "evidence": [
       "nhs-twitching"
      ]
@@ -3047,7 +3047,7 @@
    "id": "children-away",
    "body": "woman",
    "place": "baranda",
-   "pose": "tired",
+   "pose": "wipe",
    "brain": {
     "moment": "wide-awake",
     "text": "গরম লাগা, ঘুম ভাঙা, একা ঘর। তিনটা একসঙ্গে মনকে ভারী করে।",
@@ -3091,7 +3091,7 @@
     {
      "id": "tears",
      "spot": "face",
-     "pose": "tired",
+     "pose": "wipe",
      "evidence": [
       "nhsw-menopause"
      ]
@@ -3115,7 +3115,7 @@
     {
      "id": "hot-flush",
      "spot": "face",
-     "pose": "tired",
+     "pose": "wipe",
      "evidence": [
       "nhsw-menopause",
       "nhs-menopause-symptoms"
@@ -3170,7 +3170,7 @@
     {
      "id": "appetite",
      "spot": "belly",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "nia-depression"
      ]
@@ -3178,7 +3178,7 @@
     {
      "id": "sleepless",
      "spot": "face",
-     "pose": "tired",
+     "pose": "awake",
      "evidence": [
       "nhs-depression-symptoms"
      ]
@@ -3194,7 +3194,7 @@
     {
      "id": "alone",
      "spot": "whole",
-     "pose": "tired",
+     "pose": "absent",
      "evidence": [
       "nhs-loneliness"
      ]

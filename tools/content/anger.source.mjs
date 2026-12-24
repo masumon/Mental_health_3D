@@ -110,8 +110,8 @@ export default {
       id: 'an-steps', title: 'দরজায় দুই মিনিট', beat: 'steps', lens: 'inside', setting: 'any',
       state: start('chulo', 'wide', { away: ['child'], stretch: 0.7, poses: { hero: 'footing' } }, { physiology: warm }),
       segments: [
-        { text: 'পরদিন। ঘরে ঢোকার আগে আসিফ দুই মিনিট থামলেন।', ev: ['mind-anger'], cue: { ease: 4, stage: { glow: ['door'] } } },
-        { text: 'আমার রাগ হচ্ছে। দশ মিনিট পর কথা বলি।', ev: ['mind-anger'], ...me, cue: { view: 'face', stage: { glow: [], poses: { hero: 'footing' } } } },
+        { text: 'পরদিন। ঘরে ঢোকার আগে আসিফ দুই মিনিট থামলেন।', ev: ['mind-anger'], cue: { view: 'door', ease: 4, stage: { glow: ['door'] } } },
+        { text: 'আমার রাগ হচ্ছে। দশ মিনিট পর কথা বলি।', ev: ['mind-anger'], ...me, cue: { view: 'face', stage: { glow: [], poses: { hero: 'standing' } } } },
         { text: 'জিনিস ভাঙলে বা চেঁচালে রাগ কমে, এমন প্রমাণ মেলেনি।', ev: ['osu-anger'], cue: { view: 'pot', stage: { stretch: 0.85, glow: ['pot'] } } },
         { text: 'শরীর শান্ত করলে কমে। দেড়শোর বেশি গবেষণা মিলিয়ে তা-ই দেখা গেছে।', ev: ['osu-anger'], cue: { view: 'pot', stage: { stretch: 0.4 } } },
         { text: 'নেশা দিয়ে রাগ নামাবেন না। রাগের মাথায় মেসেজও পাঠাবেন না।', ev: ['nhs-anger', 'mind-anger'], cue: { view: 'face', stage: { glow: [] } } },

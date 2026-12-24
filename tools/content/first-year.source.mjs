@@ -121,7 +121,7 @@ export default {
         { text: 'বাংলাদেশের জরিপে প্রায় পাঁচজনে একজন বিবাহিত নারীর মধ্যে উদ্বেগ বা বিষণ্নতার লক্ষণ মিলেছে।', ev: ['walter-2025'], cue: { view: 'wide', ease: 5, stage: { glow: [], away: ['cook', 'saas', 'mate'], poses: { hero: 'low' } } } },
         { text: 'তাঁদের পাঁচজনে চারজন কারও কাছে সাহায্য চাননি।', ev: ['walter-2025'], cue: { view: 'face', stage: { mood: 0.2, thoughts: ['শুধু আমারই?'], poses: { hero: 'absent' } } } },
         { text: 'তানিয়া একা নয়। এটা তার দুর্বলতাও নয়।', ev: ['walter-2025', 'who-mhgap-dep'], cue: { view: 'body', stage: { mood: 0, thoughts: [], poses: { hero: 'notice' } } } },
-        { text: 'চুপ করে সওয়া কোনো চিকিৎসা নয়। বলা যায়, সাহায্যও চাওয়া যায়।', ev: ['nhs-helping-others', 'who-depression'], cue: { view: 'pair', stage: { away: ['cook'], poses: { hero: 'tellLeft', saas: 'hearLeft' } } } },
+        { text: 'চুপ করে সওয়া কোনো চিকিৎসা নয়। বলা যায়, সাহায্যও চাওয়া যায়।', ev: ['nhs-helping-others', 'who-depression'], cue: { view: 'pair', stage: { away: ['cook'], poses: { hero: 'tellLeft', saas: 'toLeft' } } } },
       ],
     },
     {

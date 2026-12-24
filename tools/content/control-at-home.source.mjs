@@ -81,7 +81,7 @@ export default {
       segments: [
         { text: 'আমারই দোষ?', ev: ['who-lives-2014'], ...inner, cue: { ease: 3, stage: { stretch: 0.5, thoughts: ['আমারই দোষ?'] } } },
         { text: 'কাকে বলব?', ev: ['bbs-vaw-2024'], ...inner, cue: { view: 'face', stage: { stretch: 0.75, mood: 0.35, thoughts: ['আমারই দোষ?', 'কাকে বলব?'], poses: { hero: 'low' } } } },
-        { text: 'বাচ্চাদের কী হবে?', ev: ['who-lives-2014'], ...inner, cue: { view: 'wide', stage: { poses: { hero: 'ground' }, stretch: 1, thoughts: ['আমারই দোষ?', 'কাকে বলব?', 'বাচ্চাদের কী হবে?'] } } },
+        { text: 'বাচ্চাদের কী হবে?', ev: ['who-lives-2014'], ...inner, cue: { view: 'wide', stage: { poses: { hero: 'ground' }, stretch: 1, thoughts: ['বাচ্চাদের কী হবে?'] } } },
         { text: 'আপনি ছোট হননি। আপনার চারপাশ ছোট করে রাখা হয়েছে।', ev: ['who-vaw', 'govuk-abuse'], cue: { view: 'chest', stage: { thoughts: [], glow: [], poses: { hero: 'tired' } } } },
         { text: 'দেশের জরিপে, নির্যাতিত স্ত্রীদের ১০০ জনে ৬৪ জন কাউকে বলেননি।', ev: ['bbs-vaw-2024'], cue: { view: 'steps' } },
         { text: 'চুপ থাকা মানে মেনে নেওয়া নয়। দোষ আপনার নয়।', ev: ['who-lives-2014', 'refuge-supporter'], cue: { view: 'hear', physiology: wary, ease: 8, stage: { stretch: 0.6, mood: 0.15 } } },

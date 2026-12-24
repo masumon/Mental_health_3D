@@ -149,8 +149,8 @@ export default {
       id: 'tl-help', title: 'কখন একা সামলানো নয়', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide', { poses: { hero: 'sit', near: 'toRight', doctor: 'listen' } }),
       segments: [
-        { text: 'বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক দিন থাকে।', ev: ['sbarra-2015'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'দুই সপ্তাহ ধরে রোজ মন খারাপ, বা রোজকার কাজ আটকে গেলে দেখান। যত আগে, তত ভালো।', ev: ['nhs-low-mood', 'healthdirect-divorce'], ...doctor, cue: { view: 'talk', stage: { poses: { hero: 'toLeft' } } } },
+        { text: 'বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক বেশি হয়।', ev: ['sbarra-2015'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'দুই সপ্তাহ ধরে রোজ মন খারাপ, বা রোজকার কাজ আটকে গেলে দেখান। যত আগে, তত ভালো।', ev: ['nhs-low-mood', 'healthdirect-divorce', 'who-depression'], ...doctor, cue: { view: 'talk', stage: { poses: { hero: 'toLeft' } } } },
         { text: 'কোথায় যাবেন বুঝতে না পারলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'], cue: { view: 'pair' } },
         { text: 'দেনমোহর, ভরণপোষণ বা সন্তানের কাগজ নিয়ে প্রশ্ন? সরকারি আইনি সহায়তা, ১৬৬৯৯। ফোনে টাকা লাগে না।', ev: ['bd-16699', 'bd-legal-aid-2000'], cue: { view: 'talk' } },
         { text: 'ঘরে মারধর বা ভয় থাকলে, আগে বা এখন, ১০৯।', ev: ['bd-109'], cue: { view: 'pair' } },

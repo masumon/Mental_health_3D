@@ -1713,7 +1713,7 @@
        ],
        "poses": {
         "hero": "tellLeft",
-        "saas": "hearLeft"
+        "saas": "toLeft"
        }
       }
      },

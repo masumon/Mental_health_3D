@@ -335,6 +335,11 @@
      "cue": {
       "view": "kept",
       "stage": {
+       "away": [
+        "hero",
+        "near",
+        "by"
+       ],
        "glow": [
         "window"
        ],
@@ -415,7 +420,7 @@
       "hot-knee"
      ],
      "poses": {
-      "hero": "knees"
+      "hero": "ground"
      }
     }
    },
