@@ -1,4 +1,19 @@
 {
-  "names": {"hero": "সালমা", "near": "হেনা", "out": "হেনা", "doctor": "ডাক্তার"},
-  "noFact": ["co-onset-1", "co-onset-2", "co-onset-5", "co-signs-1", "co-outside-1", "co-belief-1", "co-plan-6", "co-close-1", "co-close-5"]
+ "names": {
+  "hero": "সালমা",
+  "near": "হেনা",
+  "out": "হেনা",
+  "doctor": "ডাক্তার"
+ },
+ "noFact": [
+  "co-onset-1",
+  "co-onset-2",
+  "co-onset-5",
+  "co-signs-1",
+  "co-outside-1",
+  "co-belief-1",
+  "co-plan-6",
+  "co-close-1",
+  "co-close-5"
+ ]
 }
