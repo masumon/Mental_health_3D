@@ -162,7 +162,7 @@
   {
    "id": "tension",
    "place": "uthan",
-   "pose": "tired",
+   "pose": "press",
    "brain": {
     "moment": "alarm-brain",
     "text": "ঘটনা ঘটেনি। তবু মস্তিষ্ক বিপদ ধরে নিল।",

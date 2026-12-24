@@ -66,7 +66,7 @@ export default {
       segments: [
         { text: 'দুই কিডনির ওপরে ছোট দুটি অ্যাড্রিনাল গ্রন্থি থাকে। সংকেত পেলে এরা রক্তে অ্যাড্রিনালিন ও নরঅ্যাড্রিনালিন ছাড়ে।', ev: ['openstax-adrenal', 'mccorry-2007'], cue: { highlight: ['adrenals'], labels: ['adrenals', 'kidneys'] } },
         { text: 'রক্তের সঙ্গে মিশে এই হরমোন হৃৎপিণ্ডে ও শরীরের অন্য জায়গায় পৌঁছায়।', ev: ['openstax-adrenal'], cue: { view: 'torso', paths: ['adrenaline'], labels: ['adrenals', 'heart-ventricles'], physiology: alarm } },
-        { text: 'তবে সবার শরীর সমানভাবে সাড়া দেয় না। একই মানুষেরও একেক সময় একেক রকম হতে পারে।', ev: ['carter-goldstein-2015'] },
+        { text: 'তবে সবার শরীর সমানভাবে সাড়া দেয় না। চাপের ধরন আলাদা হলে সাড়াও আলাদা হতে পারে।', ev: ['carter-goldstein-2015'] },
         { text: 'কর্টিসল নামের আরেকটি হরমোনের পথ আলাদা এবং ধীর। দুটিকে এক ভাবা ঠিক নয়।', ev: ['openstax-adrenal', 'apa-stress'], cue: { labels: ['adrenals'] } },
       ],
       note: 'হলুদ রেখা রক্তে হরমোন চলাচলের নকশা।',
@@ -112,8 +112,8 @@ export default {
         { text: 'এবার আসল চক্রটি দেখি। প্রথমে শরীরে একটা অনুভূতি হয়, যেমন বুক ধড়ফড়।', ev: ['khalsa-2018'], cue: { loop: 1, highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
         { text: 'সেই খবর মস্তিষ্কে পৌঁছায়। ইনসুলাসহ কয়েকটি অংশ শরীরের ভেতরের এই খবর গ্রহণ করে।', ev: ['khalsa-2018'], cue: { loop: 1, paths: ['body-to-brain'], highlight: ['insula'], labels: ['insula'] } },
         { text: 'মনে তখন ভয়ংকর একটা অর্থ আসতে পারে: আমার কি হার্ট অ্যাটাক হচ্ছে, আমি কি মরে যাচ্ছি?', ev: ['ohst-2018', 'nice-cg113-public'], cue: { loop: 2, highlight: ['prefrontal', 'insula'], labels: [] } },
-        { text: 'এই চিন্তায় ভয় আরও বাড়ে। মস্তিষ্ক আবার সতর্কসংকেত পাঠায়।', ev: ['ohst-2018', 'kyriakoulis-2025'], cue: { loop: 3, paths: ['body-to-brain', 'sympathetic'], highlight: ['amygdala', 'brainstem'] } },
-        { text: 'তাতে শরীরের অনুভূতি আরও জোরালো হয়, আর চক্রটি ঘুরতে থাকে। চক্রটি চিনতে পারা কাজে লাগে, কারণ এর যেকোনো জায়গায় ভয়টা কমানোর চেষ্টা করা যায়।', ev: ['ohst-2018'], cue: { loop: 4, highlight: ['heart-ventricles', 'airways'], labels: [] } },
+        { text: 'এই চিন্তায় ভয় আরও বাড়ে। মস্তিষ্ক আবার সতর্কসংকেত পাঠায়।', ev: ['ohst-2018', 'kyriakoulis-2025', 'cntw-panic-2020'], cue: { loop: 3, paths: ['body-to-brain', 'sympathetic'], highlight: ['amygdala', 'brainstem'] } },
+        { text: 'তাতে শরীরের অনুভূতি আরও জোরালো হয়, আর চক্রটি ঘুরতে থাকে। চক্রটি চিনতে পারা কাজে লাগে, কারণ এর যেকোনো জায়গায় ভয়টা কমানোর চেষ্টা করা যায়।', ev: ['ohst-2018', 'cntw-panic-2020'], cue: { loop: 4, highlight: ['heart-ventricles', 'airways'], labels: [] } },
       ],
       interaction: { type: 'find', target: 'heart-ventricles', prompt: 'চক্রটি যে অঙ্গের অনুভূতি থেকে শুরু হতে দেখলেন, সেটি স্পর্শ করুন।', success: 'ঠিক। এই পাঠে আমরা হৃৎস্পন্দন দিয়ে শুরু করেছি। কারও ক্ষেত্রে শ্বাস বা মাথা ঘোরা দিয়েও শুরু হতে পারে।' },
     },
@@ -123,7 +123,7 @@ export default {
       segments: [
         { text: 'শরীরে শান্ত করার ব্যবস্থাও আছে। এর নাম প্যারাসিমপ্যাথেটিক স্নায়ুব্যবস্থা। ভেগাস স্নায়ু এর বড় একটি পথ।', ev: ['openstax-ans', 'mccorry-2007'], cue: { paths: ['vagus'], labels: ['brainstem', 'heart-ventricles'] } },
         { text: 'এটি হৃৎস্পন্দন ধীর করতে সাহায্য করে। প্যানিক অ্যাটাকের ঢেউ সাধারণত নিজে থেকেই কমে আসে।', ev: ['mccorry-2007', 'nhs-wales-panic'], cue: { physiology: calm, highlight: ['heart-ventricles'], labels: ['heart-ventricles'] } },
-        { text: 'কারও দ্রুত কমে, কারও সময় লাগে, পরে ক্লান্তও লাগতে পারে। সবার অভিজ্ঞতা এক রকম নয়।', ev: ['nhs-wales-panic', 'carter-goldstein-2015'], cue: { highlight: [], labels: [] } },
+        { text: 'কারও দ্রুত কমে, কারও সময় লাগে, পরে ক্লান্তও লাগতে পারে। সবার অভিজ্ঞতা এক রকম নয়।', ev: ['nhs-wales-panic', 'carter-goldstein-2015', 'hse-panic'], cue: { highlight: [], labels: [] } },
       ],
       note: 'সবুজ রেখা ভেগাস স্নায়ুর নকশা, সঠিক অবস্থান নয়।',
     },

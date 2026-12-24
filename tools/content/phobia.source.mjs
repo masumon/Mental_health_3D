@@ -118,8 +118,8 @@ export default {
       segments: [
         { text: 'ফয়সাল সুচ দেখলেই মাথা ঘুরে পড়ে যায়।', ev: ['bii-tension', 'nhs-fainting'], cue: { view: 'face' } },
         { text: 'এই ভয়টা একটু আলাদা। এতে রক্তচাপ হঠাৎ নেমে যেতে পারে।', ev: ['bii-tension'], cue: { view: 'talk', ease: 4 } },
-        { text: 'আগেই বলেছেন, ভালো করেছেন। আপনি শুয়ে নিন।', ev: ['nhs-fainting'], voice: 'other', who: 'doctor', cue: { view: 'doctor' } },
-        { text: 'টিকা বা রক্ত দেওয়ার আগেই জানান। তাহলে পড়ে গিয়ে চোট লাগে না।', ev: ['nhs-fainting'], cue: { view: 'talk', ease: 4, physiology: calm, stage: { poses: { hero: 'listen' } } } },
+        { text: 'আগেই বলেছেন, ভালো করেছেন। আপনি শুয়ে নিন।', ev: ['nhs-fainting', 'bhf-needles'], voice: 'other', who: 'doctor', cue: { view: 'doctor' } },
+        { text: 'টিকা বা রক্ত দেওয়ার আগেই জানান। তাহলে পড়ে গিয়ে চোট লাগার ভয় কমে।', ev: ['nhs-fainting', 'bhf-needles'], cue: { view: 'talk', ease: 4, physiology: calm, stage: { poses: { hero: 'listen' } } } },
         { text: 'শরীর শক্ত করে রক্তচাপ ধরে রাখার একটা কৌশলও আছে। সেটা শিখিয়ে দেন প্রশিক্ষিত কেউ।', ev: ['bii-tension'], cue: { view: 'face', ease: 4 } },
         { text: 'ভয়ে টিকা বা চিকিৎসা বাদ দেবেন না।', ev: ['nhs-phobias'], cue: { view: 'doctor' } },
       ],

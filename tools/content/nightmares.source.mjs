@@ -127,10 +127,10 @@ export default {
       id: 'dr-night', title: 'রাতে আবার ভাঙলে', beat: 'prepare', lens: 'inside', setting: 'urban',
       state: start('khat', 'lamp', { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }, { physiology: rising }),
       segments: [
-        { text: 'আগে আলো জ্বালান।', ev: ['nhsinform-grounding'] },
-        { text: 'নিজেকে বলুন, এটা স্বপ্ন ছিল। আমি আমার ঘরে।', ev: ['nhsinform-grounding'], cue: { view: 'wide' } },
-        { text: 'হালকা করে শ্বাস নিন। আরও আস্তে ছাড়ুন।', ev: ['nhs-breathing'], cue: { ...into('breathing', lungs, { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }), physiology: { ...calm, breathRate: 7 }, ease: 5, highlight: ['diaphragm'] } },
-        { text: 'রোজ একই সময়ে শোয়া, আর তার আগে একটু শান্ত সময়। এতেও লাভ হয়।', ev: ['nhs-nightmares', 'nhs-insomnia'], cue: { ...back('window', { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }) } },
+        { text: 'আগে আলো জ্বালান।', ev: ['nhsinform-grounding', 'forthvalley-nightmares'] },
+        { text: 'নিজেকে বলুন, এটা স্বপ্ন ছিল। আমি আমার ঘরে।', ev: ['nhsinform-grounding', 'forthvalley-nightmares'], cue: { view: 'wide' } },
+        { text: 'হালকা করে শ্বাস নিন। আরও আস্তে ছাড়ুন।', ev: ['nhs-breathing', 'cntw-panic-2020'], cue: { ...into('breathing', lungs, { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }), physiology: { ...calm, breathRate: 7 }, ease: 5, highlight: ['diaphragm'] } },
+        { text: 'রোজ একই সময়ে ওঠা, আর শোয়ার আগে একটু শান্ত সময়। এতেও লাভ হয়।', ev: ['nhs-nightmares', 'nhs-insomnia'], cue: { ...back('window', { away: ['near'], glow: ['lamp'], poses: { hero: 'rested' } }) } },
       ],
     },
     {

@@ -58,7 +58,7 @@ export default {
       segments: [
         { text: 'তিরিশ জোড়া চোখ। মাথা এটাকেই বিপদ ধরে নিল।', ev: ['nhs-social-anxiety'] },
         { text: 'ভেতরের পাহারা জেগে ওঠে।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', teen) },
-        { text: 'তখন গুছিয়ে ভাবা কঠিন হয়। জানা লাইনও হারিয়ে যায়।', ev: sourcesOf('thinking-dims'), cue: moment('thinking-dims', teen) },
+        { text: 'তখন গুছিয়ে ভাবা কঠিন হয়। জানা লাইনও মনে না আসতে পারে।', ev: [...sourcesOf('thinking-dims'), 'shields-2017'], cue: moment('thinking-dims', teen) },
         { text: 'মন ঘুরে যায় নিজের দিকে। গলা কাঁপছে কি? মুখ লাল?', ev: sourcesOf('body-watched'), cue: moment('body-watched', teen) },
         { text: 'নিজের কাঁপুনি যত দেখি, চোখগুলো তত বড় হয়।', ev: sourcesOf('fear-loop'), ...nusrat, cue: leave('face', { stretch: 1, thoughts: ['গলা কাঁপছে', 'সবাই বুঝে গেল'], poses: { hero: 'footing' } }, { ...teen, body: 'alarm', ease: 5 }) },
         { text: 'তুমি দুর্বল নও। তোমার মাথা তোমাকে বাঁচাতে চাইছে, ভুল জায়গায়।', ev: ['fanselow-2018', 'nhs-social-anxiety'], cue: { view: 'through', ease: 5, stage: { thoughts: [], stretch: 0.85, poses: { hero: 'paper' } } } },

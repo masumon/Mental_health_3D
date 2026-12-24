@@ -105,7 +105,7 @@ export default {
         { text: 'না। যে মানুষ মন দিয়ে নামাজ পড়তে চায়, তারও এমন হতে পারে।', ev: ['iocdf-islam'], cue: { view: 'face', stage: { glow: [], stretch: 0.4 } } },
         { text: 'না চাইতেই যে চিন্তা আসে, সেটা আপনার চরিত্র নয়।', ev: ['nhs-ocd-symptoms', 'iocdf-islam'], cue: { view: 'thorn' } },
         { text: 'এমন অনাহূত চিন্তা প্রায় সবার মনেই কখনো না কখনো আসে।', ev: ['nhs-ocd-symptoms'], cue: { view: 'street', stage: { stretch: 0 } } },
-        { text: 'নামাজও চলবে, চিকিৎসাও চলবে। চাইলে বিশ্বস্ত আলেমের সঙ্গেও কথা বলুন।', ev: ['iocdf-islam'], cue: { view: 'mat', stage: { glow: ['mat'] } } },
+        { text: 'নামাজও চলবে, চিকিৎসাও চলবে। আলেমের সঙ্গে কথা বলা যায়, তবে একই প্রশ্ন বারবার নয়।', ev: ['iocdf-islam'], cue: { view: 'mat', stage: { glow: ['mat'] } } },
       ],
     },
     {
@@ -136,7 +136,7 @@ export default {
         { id: 'oc-doctor-1b', text: 'কেন হয়, পুরো জানা নেই। এটা চরিত্রের দোষ নয়।', ev: ['nhs-wales-ocd', 'nhs-ocd-symptoms'], ...doctor, cue: { view: 'doctor' } },
         { text: 'একে বলে ERP। ভয়টার সামনে একটু একটু করে দাঁড়াবেন, আর বারবার করাটা কমাবেন।', ev: ['nhs-ocd-treatment'], ...doctor, cue: { view: 'talk' } },
         { text: 'সবচেয়ে কম ভয়টা আগে। প্রশিক্ষিত থেরাপিস্ট পাশে থাকেন।', ev: ['nhs-ocd-treatment'], cue: { view: 'pair' } },
-        { text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ করতে কয়েক সপ্তাহ লাগে, নিজে বন্ধ করবেন না।', ev: ['nhs-ocd-treatment'], cue: { view: 'face' } },
+        { text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ বুঝতে ১২ সপ্তাহও লাগতে পারে, নিজে বন্ধ করবেন না।', ev: ['nhs-ocd-treatment'], cue: { view: 'face' } },
         { text: 'দিনের অনেকটা সময় গেলে, বা পড়া, নামাজ, সম্পর্ক আটকে গেলে দেরি নয়।', ev: ['nhs-ocd-symptoms', 'nhs-wales-ocd'], cue: { view: 'wide' } },
         { text: 'সাহায্য ছাড়া এটা সাধারণত কমে না।', ev: ['nhs-wales-ocd'], cue: { view: 'pair' } },
         { id: 'oc-doctor-6b', text: 'অনেকের শুরু হয় কিশোর বা তরুণ বয়সে। শিশু নিজে না-ও বুঝতে পারে, বড়রা খেয়াল করুন।', ev: ['nimh-ocd-2023'], cue: { view: 'talk' } },

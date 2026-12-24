@@ -45,7 +45,7 @@ export default {
         type: 'recognise', prompt: 'আপনার কি এমন হয়?',
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
-          { text: 'সব শুনি, সাড়া দিতে পারি না', cue: { view: 'face', stage: { pale: 0.7, poses: { hero: 'absent' } } }, reply: 'আরও অনেকে এমনটাই বলেন। আপনি একা নন। ডাক্তারকে ঠিক এভাবেই বলুন।', evidence: ['ilae-pnes-voices', 'nhsscot-fds'] },
+          { text: 'সব শুনি, সাড়া দিতে পারি না', cue: { view: 'face', stage: { pale: 0.7, poses: { hero: 'absent' } } }, reply: 'আরও কেউ কেউ এমনটা বলেছেন। আপনি একা নন। ডাক্তারকে ঠিক এভাবেই বলুন।', evidence: ['ilae-pnes-voices', 'nhsscot-fds'] },
           { text: 'হাত পা কাঁপে বা শক্ত হয়', cue: { view: 'hand', stage: { poses: { hero: 'strange' } } }, reply: 'কারণ একাধিক হতে পারে, মৃগীও। তাই পরীক্ষা দরকার।', evidence: ['epsoc-fds', 'nhs-seizure'] },
           { text: 'মাঝের সময়টা মনে থাকে না', cue: { view: 'bulb', stage: { stretch: 0.95 } }, reply: 'এটাও হতে পারে। পাশের কেউ দেখে থাকলে তাঁকে সঙ্গে নিয়ে যান।', evidence: ['nhs-dissociative', 'sheffield-fds'] },
           { text: 'আমার এমন হয় না', cue: { view: 'near', stage: { stretch: 0, pale: 0, poses: { hero: 'awake', near: 'notice' } } }, reply: 'তাহলে মায়ের চোখে দেখুন। আপনার পাশের কারও হয়তো হয়।', evidence: ['nhsscot-fds'] },
@@ -84,7 +84,7 @@ export default {
         { text: 'নাটক করছে। বিয়ে দাও, ঠিক হয়ে যাবে।', ev: [], voice: 'other', who: 'far' },
         { text: 'সব শুনছি। খুব লজ্জা লাগছে।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'rest', stage: { away: lies, stare: 0, thoughts: [] } } },
         { text: 'এটা নাটক নয়। কষ্টটা সত্যি, শরীরটাও সত্যি কাঁপে।', ev: ['epsoc-fds', 'ds-conversion-2025'], cue: { view: 'laid' } },
-        { text: 'ছোটদেরও হয়। একবার এক স্কুলে একসঙ্গে অনেক মেয়ের হয়েছিল। ভিড় আর ভয়ে তা বেড়েছিল।', ev: ['gopalganj-2016', 'nimh-bd-2019'], cue: { view: 'aid' } },
+        { text: 'ছোটদেরও হয়। একবার এক স্কুলে একসঙ্গে অনেক মেয়ে অসুস্থ হয়েছিল, কেউ কেউ কাঁপছিল। ভিড় আর গুজবে তা বেড়েছিল।', ev: ['gopalganj-2016', 'nimh-bd-2019'], cue: { view: 'aid' } },
       ],
     },
     {
@@ -93,7 +93,7 @@ export default {
       segments: [
         { text: 'মা ইমাম সাহেবকে ডেকেছেন। এমন সময়ে অনেকেই আগে তাঁর কাছে যান।', ev: ['korail-2024', 'nimh-pathway-2025'] },
         { text: 'আমি দোয়া করছি। আপনারা ওকে হাসপাতালেও নিন।', ev: [], ...imam },
-        { text: 'দোয়া মনে শক্তি দেয়। চিকিৎসা পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
+        { text: 'দোয়া মনে শক্তি দেয় অনেককে। চিকিৎসাও পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
         { text: 'বাঁধা, মারা, ধোঁয়া দেওয়া বা না খাইয়ে রাখা নয়। তাতে ক্ষতি হয়।', ev: ['epsoc-fds', 'hrw-shackling'], cue: { view: 'near' } },
         { text: 'শুধু ঝাড়ফুঁকে দেরি হলে মৃগীর মতো রোগও ধরা পড়ে না।', ev: ['epilepsy-bd-2020', 'ds-conversion-2025'], cue: { view: 'laid', stage: { away: lies } } },
       ],
@@ -102,7 +102,7 @@ export default {
         cue: { view: 'aid', stage: { away: lies, poses: { near: 'toLeft' } } },
         options: [
           { text: 'ঢং বন্ধ কর! লোকে কী বলবে?', fits: false, cue: { view: 'laid', stage: { away: lies, pale: 0.8, stretch: 1 } }, reply: 'সে শুনতে পাচ্ছে। লজ্জা আর ভয় চাপটা বাড়ায়।', evidence: ['ds-conversion-2025', 'ilae-pnes-voices'] },
-          { text: 'আমি আছি। তুই নিরাপদ।', fits: true, cue: { view: 'laid', stage: { away: lies, pale: 0.1, stretch: 0.5 } }, reply: 'সাড়া না দিলেও কথাটা কানে যেতে পারে। শান্ত গলাই দরকার।', evidence: ['nhsscot-fds', 'epsoc-fds'] },
+          { text: 'আমি আছি। তুই নিরাপদ।', fits: true, cue: { view: 'laid', stage: { away: lies, pale: 0.1, stretch: 0.5 } }, reply: 'সাড়া না দিলেও কথাটা কানে যেতে পারে। শান্ত গলাই দরকার।', evidence: ['nhsscot-fds', 'epsoc-fds', 'ilae-pnes-voices'] },
           { text: 'ধরে রাখো, নড়তে দিও না!', fits: false, cue: { view: 'aid', stage: { away: lies, pale: 0.7, stretch: 1 } }, reply: 'চেপে ধরলে ব্যথা লাগে, ভয়ও বাড়ে। জায়গা ফাঁকা করুন।', evidence: ['epsoc-fds'] },
           { text: 'একটু সরে দাঁড়ান। কাল ডাক্তার দেখাব।', fits: true, cue: { view: 'aid', stage: { away: lies, pale: 0.1, stretch: 0.4 } }, reply: 'ভিড় কমল, পথটাও ঠিক হলো। প্রথমবার হলে কাল নয়, এখনই নিন।', evidence: ['nhsscot-fds', 'nhs-seizure'] },
         ],
@@ -124,7 +124,7 @@ export default {
         from: { stretch: 0.7, pale: 0.4 },
         spots: [
           { mark: 'cushion', name: 'ভাঁজ করা চাদর', reply: 'মাথার নিচে নরম কিছু। চোট লাগবে না।', evidence: ['nhs-seizure', 'epsoc-fds'], cue: { view: 'aid' } },
-          { mark: 'jug', name: 'মাটির জগ', reply: 'শক্ত জিনিস সরে গেল।', evidence: ['nhsscot-fds', 'epsoc-fds'], cue: { view: 'aid' } },
+          { mark: 'jug', name: 'মাটির জগ', reply: 'শক্ত জিনিস সরে গেল।', evidence: ['nhsscot-fds', 'epsoc-fds', 'cdc-seizure-aid'], cue: { view: 'aid' } },
           { mark: 'clock', name: 'দেয়ালের ঘড়ি', reply: 'সময় দেখে রাখুন। ডাক্তার জানতে চাইবেন।', evidence: ['nhs-seizure'], cue: { view: 'aid' } },
           { mark: 'near', name: 'মায়ের হাত', reply: 'চেপে ধরা নয়, পাশে থাকা। নিচু গলায় কথা।', evidence: ['epsoc-fds', 'nhsscot-fds'], cue: { view: 'aid' } },
         ],
@@ -144,7 +144,7 @@ export default {
       id: 'jf-doctor', title: 'বিশ্বাস করা', beat: 'help', lens: 'outside', setting: 'urban',
       state: start('chamber', 'wide'),
       segments: [
-        { text: 'আগে দেখব মৃগী বা অন্য অসুখ আছে কি না। দরকারে মস্তিষ্কের তরঙ্গের পরীক্ষা হবে।', ev: ['epsoc-fds', 'ds-conversion-2025'], ...doctor, cue: { view: 'talk' } },
+        { text: 'আগে দেখব মৃগী বা অন্য অসুখ আছে কি না। দরকারে মস্তিষ্কের তরঙ্গের পরীক্ষা হবে।', ev: ['epsoc-fds', 'ds-conversion-2025', 'ninds-fnd'], ...doctor, cue: { view: 'talk' } },
         { text: 'আপনি ভান করছেন না। আমি বিশ্বাস করি।', ev: ['epsoc-fds', 'ilae-pnes-voices'], ...doctor, cue: { view: 'doctor' } },
         { text: 'এতদিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
         { text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।', ev: ['epsoc-fds', 'ninds-fnd'], cue: { view: 'pair' } },
@@ -158,7 +158,7 @@ export default {
       segments: [
         { text: 'আরেক সন্ধ্যা। রেহানা এবার বলতে শুরু করেছে।', ev: [] },
         { text: 'মা, আমার কিছু কথা ছিল।', ev: [], voice: 'other', who: 'hero', cue: { view: 'wires', stage: { poses: { near: 'toRight' } } } },
-        { text: 'আবারও হতে পারে। তবু অনেকের ধীরে ধীরে কমে।', ev: ['ninds-fnd', 'nhsscot-fds'], cue: { view: 'wide' } },
+        { text: 'আবারও হতে পারে। তবু চিকিৎসা নিলে অনেকের কমে।', ev: ['ninds-fnd', 'nhsscot-fds', 'ilae-pnes-voices'], cue: { view: 'wide' } },
       ],
       interaction: {
         type: 'touch', prompt: 'লাইনে কী কী ঝুলছে? ছুঁয়ে নামিয়ে দিন।',

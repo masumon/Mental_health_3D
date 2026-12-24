@@ -54,7 +54,7 @@ export default {
         { id: 'in-thoughts-3b', text: 'আমার মাথাটা কি খারাপ হয়ে যাচ্ছে?', ev: ['cntw-panic-2020'], ...inner, cue: { view: 'face', stage: { poses: { hero: 'press' }, thoughts: ['মাথা খারাপ?'] } } },
         { text: 'মা, আমাকে বাঁচাও।', ev: ['hewitt-2021'], ...inner, cue: { view: 'desk', stage: { poses: { hero: 'storm' }, thoughts: [] } } },
         { id: 'in-thoughts-4b', text: 'প্যানিকে মাথা খারাপ হয় না। শুধু ভয়টা তা-ই বলে।', ev: ['cntw-panic-2020'], cue: { view: 'face', narrow: 0.1, stage: { mood: 0.5 } } },
-        { text: 'বুকের ধড়ফড় ভয় বাড়ায়। সেই ভয় আবার ধড়ফড় বাড়ায়।', ev: ['khalsa-2018', 'ohst-2018'], cue: { ...into('person', through), paths: ['body-to-brain', 'sympathetic'], narrow: 0.1 } },
+        { text: 'বুকের ধড়ফড় ভয় বাড়ায়। সেই ভয় আবার ধড়ফড় বাড়ায়।', ev: ['khalsa-2018', 'ohst-2018', 'cntw-panic-2020'], cue: { ...into('person', through), paths: ['body-to-brain', 'sympathetic'], narrow: 0.1 } },
         { text: 'আগেও তো এমন হয়েছিল। চলে গিয়েছিল।', ev: ['hewitt-2021'], ...inner, cue: { ...back('face', { poses: { hero: 'ground' }, mood: 0.3, stretch: 0.35, glow: ['lamp'], thoughts: ['চলে গিয়েছিল'] }), physiology: rising, ease: 8 } },
       ],
       interaction: {

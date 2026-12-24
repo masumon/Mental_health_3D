@@ -138,7 +138,7 @@ export default {
         { text: 'হাসান, এটা এখন। তুই মোড়ে, আমি পাশে।', ev: ['mind-ptsd-friends', 'mind-ptsd-self'], ...rashed },
         { text: 'রাশেদ হঠাৎ জড়িয়ে ধরেনি। গলা নিচু, নড়াচড়া আস্তে।', ev: ['mind-ptsd-friends'], cue: { view: 'near' } },
         { text: 'আস্তে শ্বাস ছাড়। চারপাশে কী দেখছিস, বল।', ev: ['mind-ptsd-friends'], ...rashed, cue: { view: 'pair', physiology: rising, ease: 6, stage: { stretch: 0.1, poses: { hero: 'rail', near: 'stayRight' } } } },
-        { text: 'এখনকার একটা জিনিস ধরলেই তখনটা একটু সরে।', ev: ['mind-ptsd-self', 'nhsinform-grounding'], cue: { view: 'hand', stage: { pale: 0.7, glow: ['rail'] } } },
+        { text: 'এখনকার একটা জিনিস ধরলে তখনটা একটু সরতে পারে।', ev: ['mind-ptsd-self', 'nhsinform-grounding'], cue: { view: 'hand', stage: { pale: 0.7, glow: ['rail'] } } },
       ],
       interaction: {
         type: 'touch', prompt: 'হাসানকে এখনকার জিনিসগুলো ছুঁয়ে দেখান।',

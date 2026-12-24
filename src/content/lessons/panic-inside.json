@@ -213,7 +213,35 @@
        "lungs": "ghost",
        "bowel": "ghost",
        "striatum": "hidden",
-       "arm-bones": "ghost"
+       "arm-bones": "ghost",
+       "adrenal-core": "hidden",
+       "thyroid": "hidden",
+       "voice-box": "hidden",
+       "hand-bones": "ghost",
+       "eyes": "hidden",
+       "irises": "hidden",
+       "tear-glands": "hidden",
+       "nose": "hidden",
+       "bladder": "hidden",
+       "womb": "hidden",
+       "pelvis": "ghost",
+       "pineal": "hidden",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
+       "skin-top": "hidden",
+       "skin-deep": "hidden",
+       "skin-fat": "hidden",
+       "sweat-gland": "hidden",
+       "sweat-drops": "hidden",
+       "skin-hair": "hidden",
+       "skin-muscle": "hidden",
+       "skin-vessels": "hidden",
+       "nerve-end": "hidden",
+       "nerve-pockets": "hidden",
+       "nerve-messengers": "hidden",
+       "nerve-doors": "hidden",
+       "nerve-next": "hidden"
       },
       "highlight": [
        "heart-ventricles",
@@ -964,7 +992,8 @@
      "end": 27.6,
      "evidence": [
       "khalsa-2018",
-      "ohst-2018"
+      "ohst-2018",
+      "cntw-panic-2020"
      ],
      "cue": {
       "view": "person",
