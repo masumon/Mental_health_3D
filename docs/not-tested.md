@@ -66,6 +66,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 
 ## Not looked at
 
+- [ ] In motion, job ১খ of 2026-12-24 (c2a4e00, eb8e261, 12dee80): the changed poses and views in thirteen stories, the tailor's shop, the veranda on the embankment (`badh`), and the open cracks in plaster. Single pictures were looked at, movement was not
 - [ ] All sixty-two lessons played from start to end by a person, at the calm pace, with sound
 - [ ] Movement between poses and scene changes in real time (only still pictures were looked at)
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
