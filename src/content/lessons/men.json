@@ -121,7 +121,7 @@
      "end": 11.2,
      "evidence": [],
      "cue": {
-      "view": "face",
+      "view": "desk",
       "stage": {
        "poses": {
         "hero": "call"
@@ -154,7 +154,7 @@
      "end": 17.4,
      "evidence": [],
      "cue": {
-      "view": "chest",
+      "view": "face",
       "physiology": {
        "heartRate": 84,
        "breathRate": 16,
@@ -163,7 +163,7 @@
       },
       "stage": {
        "poses": {
-        "hero": "blank"
+        "hero": "press"
        },
        "thoughts": [
         "এবারও না",
@@ -1668,7 +1668,8 @@
      "start": 28.4,
      "end": 33.5,
      "evidence": [
-      "apa-boys-2019"
+      "apa-boys-2019",
+      "childmind-boys"
      ],
      "cue": {
       "view": "wide"
@@ -2405,7 +2406,7 @@
      "end": 8.2,
      "evidence": [],
      "cue": {
-      "view": "chest"
+      "view": "desk"
      },
      "audio": null
     },
@@ -2438,7 +2439,7 @@
      "end": 16.5,
      "evidence": [],
      "cue": {
-      "view": "desk",
+      "view": "face",
       "stage": {
        "poses": {
         "hero": "sit"

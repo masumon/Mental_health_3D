@@ -2067,7 +2067,7 @@
    "segments": [
     {
      "id": "tl-help-1",
-     "text": "বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক দিন থাকে।",
+     "text": "বেশির ভাগ মানুষ ধীরে সামলে ওঠেন। একশো জনে ১০ থেকে ১৫ জনের কষ্ট অনেক বেশি হয়।",
      "start": 0,
      "end": 8.1,
      "evidence": [
@@ -2087,7 +2087,8 @@
      "end": 16.1,
      "evidence": [
       "nhs-low-mood",
-      "healthdirect-divorce"
+      "healthdirect-divorce",
+      "who-depression"
      ],
      "cue": {
       "view": "talk",

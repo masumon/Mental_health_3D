@@ -420,12 +420,14 @@
      "end": 7.5,
      "evidence": [],
      "cue": {
-      "view": "fan",
+      "view": "body",
       "stage": {
        "glow": [
-        "fan",
         "hot-face"
-       ]
+       ],
+       "poses": {
+        "hero": "wipe"
+       }
       }
      },
      "audio": null
