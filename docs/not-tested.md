@@ -74,7 +74,7 @@ Jobs 1 and 1খ, branches `fix/job-1-checks` and `fix/job-1b-code-reading`. Each
 - [ ] Rebuilt people from every side while they move: hair edge, cloth through cloth, hands on things
 - [ ] The new "এখনই সাহায্য" button on the picture, at 150% text and on a phone held sideways
 - [ ] The living body with its new real organs (2026-12-24): 20 moments looked at in the cloud on a drawn phone screen, both qualities. **Not on a real phone**, where the thin glass skin, the enlarged blood, skin and nerve views, and the frame rate of `body` are the things to look at
-- [ ] `#/inside` and all 54 pages at `#/body/<id>`: the picture under each step, whether the words cover it on a small phone, the alarm signs that come first, the age buttons, the voice moving the steps on
+- [ ] `#/inside` and all 69 pages at `#/body/<id>` (15 signs are new since 2026-12-24): the picture under each step, whether the words cover it on a small phone, the alarm signs that come first, the age buttons, the voice moving the steps on
 - [ ] The `bs-…` still of each body moment: not drawn yet, older stills stand in
 - [ ] Start page and end page of each story after the text changes
 - [ ] The lines added to older stories, with the picture under each: `in-thoughts-3b`, `in-thoughts-4b`, `in-belief-6`, `te-outside-5`, `te-help-5b`, `un-help-5b`, `sl-help-5a`, `dr-wake-5`, `dr-help-4b`, `lo-help-2b`, `lo-help-5b`, `oc-doctor-6b`, `at-help-3b`, `co-help-3b`
