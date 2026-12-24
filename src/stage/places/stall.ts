@@ -18,7 +18,7 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
   k.soft([2.3, 0.05, 0.36], 0.015, (p) => mix(WOOD, '#977452', 0.5 + 0.5 * Math.sin(p.x * 40)), { at: [0.15, 0.385, 0] });
   for (const x of [-0.88, 1.18]) for (const z of [-0.13, 0.13]) k.rod([x, -0.02, z * 1.2], [x, 0.37, z], 0.022, WOOD);
   // The stall itself stands across from the bench, to the person's left and front.
-  const sx = 1.25, sz = 2.15;
+  const sx = 1.25, sz = 2.15, fire = sx + 0.8;
   for (const [x, z] of [[-1.15, -0.55], [1.15, -0.55], [-1.15, 0.85], [1.15, 0.85]] as const) bamboo([sx + x, 0, sz + z], [sx + x, z < 0 ? 1.92 : 2.2, sz + z], 0.035);
   bamboo([sx - 1.3, 1.9, sz - 0.6], [sx + 1.3, 1.9, sz - 0.6]); bamboo([sx - 1.3, 2.18, sz + 0.9], [sx + 1.3, 2.18, sz + 0.9]);
   const roof: P3[][] = [];
@@ -31,20 +31,41 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
   const jar = (x: number, z: number, c: string) => { m.turned([[0, 0], [0.066, 0], [0.07, 0.02], [0.07, 0.15], [0.055, 0.175]], c, { at: [x, 0.785, z] }); k.turned([[0, 0], [0.06, 0], [0.06, 0.03], [0, 0.034]], '#b9473f', { at: [x, 0.96, z] }); };
   jar(sx - 0.86, sz - 0.4, '#d8b478'); jar(sx - 0.68, sz - 0.36, '#c98f52'); jar(sx - 0.5, sz - 0.4, '#e2cc97');
   for (let i = 0; i < 6; i++) m.turned([[0, 0], [0.024, 0], [0.03, 0.075], [0.027, 0.075], [0.022, 0.006]], '#b7c9c4', { at: [sx - 0.14 + (i % 3) * 0.075, 0.785, sz - 0.5 + Math.floor(i / 3) * 0.08] });
-  // Clay stove with a kettle.
-  k.turned([[0, 0], [0.24, 0], [0.25, 0.1], [0.19, 0.3], [0.13, 0.31], [0.12, 0.2]], (p) => mix(CLAY, '#4a342a', smooth(0.22, 0.32, p.y)), { at: [sx + 0.62, 0.78, sz - 0.4], scale: [0.8, 0.7, 0.8] });
-  m.turned([[0, 0], [0.1, 0], [0.125, 0.05], [0.115, 0.12], [0.06, 0.17], [0.05, 0.18], [0.012, 0.19], [0.014, 0.215], [0, 0.22]], '#8f9793', { at: [sx + 0.62, 0.995, sz - 0.4] });
-  m.pipe([[sx + 0.51, 1.07, sz - 0.4], [sx + 0.45, 1.1, sz - 0.41], [sx + 0.42, 1.16, sz - 0.42]], 0.012, '#8f9793');
-  k.pipe([[sx + 0.56, 1.17, sz - 0.4], [sx + 0.58, 1.27, sz - 0.4], [sx + 0.68, 1.27, sz - 0.4], [sx + 0.7, 1.17, sz - 0.4]], 0.008, '#4b4038');
-  // Bananas and a string of small packets.
-  k.rod([sx - 0.9, 1.9, sz - 0.6], [sx - 0.9, 1.6, sz - 0.6], 0.008, '#8d8a55');
-  for (let i = 0; i < 16; i++) { const a = i * 1.05, y = 1.58 - Math.floor(i / 6) * 0.09; k.pipe([[sx - 0.9 + Math.cos(a) * 0.03, y, sz - 0.6 + Math.sin(a) * 0.03], [sx - 0.9 + Math.cos(a) * 0.09, y - 0.05, sz - 0.6 + Math.sin(a) * 0.09], [sx - 0.9 + Math.cos(a) * 0.08, y - 0.13, sz - 0.6 + Math.sin(a) * 0.08]], 0.016, i % 3 ? '#e0bb45' : '#c9b04a', 5); }
+  // Clay stove with a kettle, black below from years of fire, at the end of the counter so that it never hides the seller's face.
+  k.turned([[0, 0], [0.24, 0], [0.25, 0.1], [0.19, 0.3], [0.13, 0.31], [0.12, 0.2]], (p) => mix(CLAY, '#4a342a', smooth(0.89, 1.0, p.y)), { at: [fire, 0.78, sz - 0.4], scale: [0.8, 0.7, 0.8] });
+  k.ball(0.075, '#e2763a', { at: [fire, 0.93, sz - 0.4], scale: [1, 0.45, 1] });
+  const pot = (p: THREE.Vector3) => mix('#3a332e', '#8f9793', smooth(1.02, 1.13, p.y + 0.012 * Math.sin(p.x * 40) * Math.sin(p.z * 37)));
+  m.turned([[0, 0], [0.1, 0], [0.125, 0.05], [0.115, 0.12], [0.06, 0.17], [0.05, 0.18], [0.012, 0.19], [0.014, 0.215], [0, 0.22]], pot, { at: [fire, 0.995, sz - 0.4] });
+  m.pipe([[fire - 0.11, 1.07, sz - 0.4], [fire - 0.17, 1.1, sz - 0.41], [fire - 0.2, 1.16, sz - 0.42]], 0.012, '#7d827e');
+  k.pipe([[fire - 0.06, 1.17, sz - 0.4], [fire - 0.04, 1.27, sz - 0.4], [fire + 0.06, 1.27, sz - 0.4], [fire + 0.08, 1.17, sz - 0.4]], 0.008, '#4b4038');
+  // A tray of tea just poured, a tin of condensed milk, buns under a clear bag, a bowl to rinse the glasses in.
+  m.turned([[0, 0], [0.15, 0], [0.165, 0.018], [0.158, 0.018], [0.145, 0.006], [0, 0.006]], '#a9afab', { at: [sx + 0.2, 0.785, sz - 0.47] });
+  for (const [x, z] of [[-0.06, -0.04], [0.05, -0.06], [0.0, 0.055]] as const) k.turned([[0, 0.002], [0.02, 0.002], [0.026, 0.05], [0, 0.05]], '#b06a32', { at: [sx + 0.2 + x, 0.792, sz - 0.47 + z] }).turned([[0.021, 0], [0.03, 0.072], [0.027, 0.072], [0.026, 0.05]], '#dfe6df', { at: [sx + 0.2 + x, 0.791, sz - 0.47 + z] });
+  k.turned([[0, 0], [0.038, 0], [0.038, 0.085], [0.034, 0.085], [0.034, 0.075], [0, 0.075]], (p) => new THREE.Color(p.y > 0.815 && p.y < 0.85 ? '#3f6fa0' : '#e9e4d6'), { at: [sx + 0.43, 0.785, sz - 0.36] });
+  for (let i = 0; i < 7; i++) k.ball(0.05, (p) => mix('#d9a564', '#a8662f', smooth(0.8, 0.86, p.y - (p.y > 0.862 ? 0.05 : 0))), { at: [sx - 0.3 + (i % 3) * 0.085 + (i > 5 ? 0.08 : 0), 0.815 + (i > 5 ? 0.05 : 0), sz - 0.32 + Math.floor((i % 6) / 3) * 0.085], scale: [1, 0.68, 1] });
+  k.turned([[0, 0], [0.09, 0], [0.13, 0.08], [0.122, 0.08], [0.085, 0.012], [0, 0.012]], '#4d86a6', { at: [sx + 0.5, 0.785, sz - 0.13] });
+  // Behind and beside: a drum of water with its mug, a stool, a crate of empty bottles.
+  k.turned([[0, 0], [0.2, 0], [0.215, 0.2], [0.205, 0.3], [0.215, 0.42], [0.2, 0.62], [0.16, 0.64], [0, 0.64]], '#2f6f9c', { at: [sx + 1.42, -0.02, sz - 0.1] }).turned([[0, 0], [0.045, 0], [0.05, 0.1], [0.046, 0.1], [0.04, 0.008]], '#c4513f', { at: [sx + 1.4, 0.625, sz - 0.12] });
+  k.soft([0.3, 0.03, 0.3], 0.012, '#b9473f', { at: [sx - 1.42, 0.36, sz - 0.28], turn: [0, 18, 0], of: 'plain' }); for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) k.rod([sx - 1.42 + x * 0.14, -0.02, sz - 0.28 + z * 0.14], [sx - 1.42 + x * 0.11, 0.35, sz - 0.28 + z * 0.11], 0.016, '#a53d36');
+  // A hand of bananas and strings of small packets.
+  k.rod([sx - 0.9, 1.9, sz - 0.6], [sx - 0.9, 1.68, sz - 0.6], 0.006, '#8d8a55').rod([sx - 0.9, 1.7, sz - 0.6], [sx - 0.9, 1.4, sz - 0.6], 0.02, '#8a8a4c', 0.013);
+  for (let i = 0; i < 24; i++) {
+    const tier = Math.floor(i / 8), a = (i % 8) * 0.785 + tier * 0.4, y = 1.63 - tier * 0.085, c = Math.cos(a), q = Math.sin(a);
+    k.pipe([[0.015, 0], [0.05, -0.028], [0.082, -0.012], [0.1, 0.034]].map(([d, h]) => [sx - 0.9 + c * d!, y + h!, sz - 0.6 + q * d!] as P3), 0.0175, (p) => (Math.sin(p.x * 160 + p.y * 90) > 0.93 ? new THREE.Color('#8a6a2c') : mix('#e3bf49', '#b9b04c', smooth(1.6, 1.66, p.y))), 8);
+  }
   for (let c = 0; c < 4; c++) for (let i = 0; i < 6; i++) k.box([0.065, 0.075, 0.012], ['#c65348', '#3c8a6d', '#d9a441', '#5b7fa8'][(c + i) % 4]!, { at: [sx - 0.35 + c * 0.085, 1.82 - i * 0.085, sz - 0.6], turn: [0, (c * 13 + i * 7) % 20, 0] });
-  // Trodden earth, a road, grass at its edge, a rickshaw standing by.
+  // In town a pavement of red and grey tiles, worn and patched; outside it trodden earth, a road, grass at its edge.
+  if (city) {
+    const T = 0.32, tiles: number[] = [];
+    k.add(new THREE.PlaneGeometry(14.08, 6.4).rotateX(-Math.PI / 2), '#6f6a62', { at: [0.48, -0.028, 1.4], of: 'floor' });
+    for (let a = 0; a < 44; a++) for (let b = 0; b < 20; b++) { const x = -6.56 + a * T, z = -1.8 + b * T, e = 0.007, c = x + T - e, d = z + T - e; tiles.push(x + e, 0, z + e, x + e, 0, d, c, 0, d, x + e, 0, z + e, c, 0, d, c, 0, z + e); }
+    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(tiles, 3)); g.computeVertexNormals();
+    k.add(g, (p) => { const a = Math.floor((p.x + 6.56) / T), b = Math.floor((p.z + 1.8) / T), n = ((a * 7 + b * 13) % 11) / 11; return mix((a + b) % 4 === 0 ? '#a5786a' : '#aca496', '#857d72', 0.12 + 0.4 * n + 0.22 * Math.sin(p.x * 1.1 + 2) * Math.sin(p.z * 1.7)); }, { at: [0, -0.024, 0], of: 'floor' });
+  }
   const soil: P3[][] = [];
   for (let i = 0; i <= 24; i++) soil.push(Array.from({ length: 25 }, (_, j) => { const x = -6 + j * 0.6, z = -6 + i * 0.6; return [x, -0.03 + 0.02 * Math.sin(x * 2.3) * Math.sin(z * 1.9), z] as P3; }).reverse());
-  k.sheet(soil, (p) => mix(Math.sin(p.x * 1.7 + p.z) > 0 ? '#a98a63' : '#a08059', '#6f7d3f', smooth(3.4, 5.6, Math.hypot(p.x - 0.6, (p.z - 0.8) * 0.9))), { of: city ? 'floor' : 'earth' });
-  k.box([3.2, 0.03, 130], (p) => mix('#b7976d', '#9c7f58', smooth(0.4, 0.1, Math.abs(Math.abs(p.x + 4.4) - 0.7))), { at: [-4.4, -0.03, 0], of: city ? 'floor' : 'earth' });
+  if (!city) k.sheet(soil, (p) => mix(Math.sin(p.x * 1.7 + p.z) > 0 ? '#a98a63' : '#a08059', '#6f7d3f', smooth(3.4, 5.6, Math.hypot(p.x - 0.6, (p.z - 0.8) * 0.9))), { of: 'earth' });
+  if (!city) k.box([3.2, 0.03, 130], (p) => mix('#b7976d', '#9c7f58', smooth(0.4, 0.1, Math.abs(Math.abs(p.x + 4.4) - 0.7))), { at: [-4.4, -0.03, 0], of: 'earth' });
   for (let i = 0; i < (city ? 0 : high ? 150 : 70); i++) { const a = r() * 6.28, d = 3.2 + r() * 5, x = 0.6 + Math.cos(a) * d, z = 0.8 + Math.sin(a) * d; if (x < -2.7 && x > -6.2) continue; const h = 0.08 + r() * 0.16; grass(k, [x, -0.03, z], h * 1.15, r, '#6f8a42', '#86994b'); }
   const body = new THREE.Mesh(k.merge(), placeMaterial(u, { grain: 0.1, side: THREE.DoubleSide })), metal = new THREE.Mesh(m.merge(), placeMaterial(u, { roughness: 0.3, metalness: 0.35, grain: 0 }));
   for (const x of [body, metal]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; group.add(x); }
@@ -95,7 +116,7 @@ const teaStall = (city: boolean): PlaceMaker => ({ high, u }) => {
       boy: { target: [-0.62, 1.1, 0.05], dir: [0.34, 0.03, 1], radius: 0.28, fov: 38 },
       land: { target: [0.4, 1.3, 0.6], dir: [0.55, 0.12, -1], radius: 2.2, fov: 50 },
     },
-    marks: { kettle: [sx + 0.62, 1.1, sz - 0.4], near: [0.62, 0.98, 0.1], lap: [0, 0.62, 0.28], feet: [0, 0.012, 0.42] },
+    marks: { kettle: [fire, 1.1, sz - 0.4], near: [0.62, 0.98, 0.1], lap: [0, 0.62, 0.28], feet: [0, 0.012, 0.42] },
     update(t) { (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t; },
   };
 };
