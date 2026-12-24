@@ -12,7 +12,6 @@ Looked at on 2026-12-24 by the cloud test agent, on contact sheets of the stills
 
 | Story | Scene | What is in view |
 |---|---|---|
-| `bipolar` | `bi-onset-4`, `bi-thoughts-2`, `bi-thoughts-5`, `bi-close-4`, `bi-steady-1` | ceiling fan over a person in distress |
 | `children-away` | `ca-heat-2` | ceiling fan |
 | `low-mood` | `lo-close-3` | he stands by a balcony railing |
 | `after-flood` | `af-brain-4`, `af-close-5` | open deep water |
@@ -24,8 +23,6 @@ Looked at on 2026-12-24 by the cloud test agent, on contact sheets of the stills
 |---|---|---|
 | `after-flood` | `af-belief-3`, `af-onset-2` | an empty field, nobody |
 | `after-divorce` | `tl-body-1` | the face is out of focus |
-| `after-trauma` | `at-road-3/9`, `at-belief-1/5`, `at-outside-5` | the main person or the friend out of focus |
-| `after-trauma` | `at-road-2/6` | an empty field |
 | `anger` | `an-home-3/4`, `an-close-2` | the child has no visible hands (old body, look again after the redraw) |
 | `anger` | `an-line-3`, `an-work-1`, `an-steps-1` | the main person out of focus |
 | `anger` | `an-pot-4` | head cut off |
