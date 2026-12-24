@@ -111,6 +111,12 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
   group.add(book, phone);
   const REST = new THREE.Vector3(0.29, 0.418, 0.04), LAP = new THREE.Vector3(0, 0.715, 0.315), HERS = new THREE.Vector3(0.6, 0.845, 0.335);
   book.position.copy(REST);
+  // Her tea of the morning, red and sweet once, gone cold beside her with a skin on it.
+  const mug = new THREE.Mesh(new Kit(high).turned([[0, 0], [0.034, 0], [0.038, 0.006], [0.0385, 0.078], [0.041, 0.082], [0.0375, 0.083], [0.0355, 0.076]], (p) => (p.y > 0.0795 ? new THREE.Color('#2f2a33') : mix('#b3322c', '#c9473a', 0.5 + 0.5 * Math.sin(p.x * 160))), { of: 'metal' })
+    .add(new THREE.CircleGeometry(0.0365, 24).rotateX(-Math.PI / 2), (p) => mix('#7a4a2a', '#a9764a', smooth(0.012, 0.034, Math.hypot(p.x, p.z))), { at: [0, 0.062, 0] })
+    .pipe([[-0.037, 0.066, 0], [-0.062, 0.062, 0], [-0.064, 0.03, 0], [-0.038, 0.02, 0]], 0.0048, '#a92e29', 12).merge(), placeMaterial(u, { roughness: 0.42, grain: 0.03, side: THREE.DoubleSide }));
+  mug.position.set(-0.41, 0.41, 0.03); mug.rotation.y = -0.5; mug.castShadow = mug.receiveShadow = true;
+  if (!night) group.add(mug);
   // Karim's afternoon: a radio that is well inside but stuck at its loudest, and a thick file of reports in place of the passbook.
   const set = radio(u, high), file = night ? null : reports(u);
   if (file) { set.group.position.set(-0.52, 0.41, -0.04); set.group.scale.setScalar(1.3); set.group.rotation.y = 0.32; file.position.copy(REST); group.add(set.group, file); }
@@ -179,7 +185,7 @@ const yard = (night: boolean): PlaceMaker => ({ high, u }) => {
       const k = (now: number, want: number, rate: number) => (still ? want : THREE.MathUtils.damp(now, want, rate, dt));
       (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
       const played = !night && s.glow.includes('radio'), told = played || (!night && s.glow.includes('file'));
-      if (file) { set.group.visible = told; if (told) set.update(moving ? t : 1.3, stretch, played); file.visible = told; book.visible = !told; phone.visible = !told; }
+      if (file) { set.group.visible = told; if (told) set.update(moving ? t : 1.3, stretch, played); file.visible = told; book.visible = !told; phone.visible = mug.visible = !told; }
       knot.update(t, told ? 0 : stretch, s.glow.find((g) => g.startsWith('thread-')) ?? null, k);
       hang.forEach((c, i) => { c.rotation.x = 0.012 * Math.sin(t * 0.9 + i); });
       const away = s.away, p = s.poses;
@@ -235,7 +241,7 @@ function cloth(x: number, z: number, w: number, [a, b]: [string, string], high: 
   for (let i = 0; i <= 8; i++) rows.push(Array.from({ length: n + 1 }, (_, j) => { const q = i / 8; return [x + 0.055 * q * Math.sin(j * 1.35 + z) + 0.03 * q * Math.sin(j * 0.5 + 1), 1.67 - q * h - 0.02 * Math.sin((j / n) * Math.PI), z + (j / n) * w] as P3; }));
   return k.sheet(rows, (p) => (p.y < 1.67 - h * 0.86 || p.y > 1.61 ? new THREE.Color(b) : mix(a, '#ffffff', 0.05 + 0.05 * Math.sin(p.z * 30)))).merge();
 }
-function banana(k: Kit, at: P3, r: () => number) {
+export function banana(k: Kit, at: P3, r: () => number) {
   for (let s = 0; s < 3; s++) {
     const h = 1.3 + r() * 0.9, x = at[0] + (r() - 0.5) * 1.1, z = at[2] + (r() - 0.5) * 1.1;
     k.rod([x, at[1], z], [x + 0.06, at[1] + h, z], 0.1, '#8c9a5a', 0.06);
