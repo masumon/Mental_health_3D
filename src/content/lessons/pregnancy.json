@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1.1.0",
  "id": "pregnancy",
- "version": "0.3.0",
+ "version": "0.4.0",
  "title": "গর্ভাবস্থা",
  "subtitle": "নাজমার ঘর",
  "audience": "যিনি মা হতে চলেছেন, আর যাঁরা তাঁর স্বামী, শাশুড়ি, মা, বোন",
@@ -223,33 +223,63 @@
    "segments": [
     {
      "id": "pr-body-1",
-     "text": "বমি ভাব। সারা দিন ক্লান্তি।",
+     "text": "বমি ভাব।",
      "start": 0,
-     "end": 3.6,
+     "end": 3,
      "evidence": [
-      "nhs-preg-tired",
       "nhs-preg-vomit"
      ],
+     "cue": {
+      "stage": {
+       "poses": {
+        "hero": "throat"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-body-1b",
+     "text": "সারা দিন ক্লান্তি।",
+     "start": 3,
+     "end": 6,
+     "evidence": [
+      "nhs-preg-tired"
+     ],
+     "cue": {
+      "view": "leak",
+      "ease": 6,
+      "stage": {
+       "poses": {
+        "hero": "low"
+       }
+      }
+     },
      "audio": null
     },
     {
      "id": "pr-body-2",
      "text": "রাতে ঘুম ভাঙে। অদ্ভুত স্বপ্নও আসে।",
-     "start": 3.6,
-     "end": 7.8,
+     "start": 6,
+     "end": 10.2,
      "evidence": [
       "nhs-preg-tired"
      ],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "poses": {
+        "hero": "awake"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "pr-body-3",
      "text": "চলুন, আলতো করে ভেতরে যাই।",
-     "start": 7.8,
-     "end": 11.2,
+     "start": 10.2,
+     "end": 13.6,
      "evidence": [],
      "cue": {
       "view": "belly",
@@ -269,8 +299,8 @@
     {
      "id": "pr-body-4",
      "text": "ছোট্ট একটা হৃদয়। মায়ের হৃদয়ের চেয়ে দ্রুত চলে।",
-     "start": 11.2,
-     "end": 16.8,
+     "start": 13.6,
+     "end": 19.2,
      "evidence": [
       "leeds-fetal-heart"
      ],
@@ -279,8 +309,8 @@
     {
      "id": "pr-body-5",
      "text": "চব্বিশ সপ্তাহের কাছাকাছি সে মায়ের বুকের শব্দ শুনতে পায়।",
-     "start": 16.8,
-     "end": 23.1,
+     "start": 19.2,
+     "end": 25.5,
      "evidence": [
       "nhsinform-weeks"
      ],
@@ -345,8 +375,8 @@
     {
      "id": "pr-body-6",
      "text": "পানিও পেটে না থাকলে, বা মাথা ঘুরে পড়ার মতো হলে আজই ডাক্তার।",
-     "start": 23.1,
-     "end": 29.7,
+     "start": 25.5,
+     "end": 32.1,
      "evidence": [
       "nhs-preg-vomit"
      ],
@@ -398,7 +428,7 @@
        "inside": 0,
        "glow": [],
        "poses": {
-        "hero": "tired"
+        "hero": "cramp"
        }
       },
       "labels": []
@@ -470,7 +500,7 @@
      }
     ]
    },
-   "duration": 29.7
+   "duration": 32.1
   },
   {
    "id": "pr-drops",
@@ -573,7 +603,10 @@
        "thoughts": [
         "ঠিক আছে তো?",
         "কী হবে?"
-       ]
+       ],
+       "poses": {
+        "hero": "absent"
+       }
       }
      },
      "voice": "inner",
@@ -625,7 +658,12 @@
       "nasreen-2011"
      ],
      "cue": {
-      "view": "seat"
+      "view": "seat",
+      "stage": {
+       "poses": {
+        "hero": "ground"
+       }
+      }
      },
      "audio": null
     },
@@ -872,13 +910,13 @@
       "nhs-preg-tired"
      ],
      "cue": {
-      "view": "torso",
+      "view": "face",
       "parts": {
-       "prefrontal": "solid",
-       "motor-sensory": "solid",
-       "parietal": "solid",
-       "temporal": "solid",
-       "occipital": "solid",
+       "prefrontal": "hidden",
+       "motor-sensory": "hidden",
+       "parietal": "hidden",
+       "temporal": "hidden",
+       "occipital": "hidden",
        "corpus-callosum": "hidden",
        "thalamus": "hidden",
        "hippocampus": "hidden",
@@ -886,12 +924,12 @@
        "hypothalamus": "hidden",
        "pituitary": "hidden",
        "cingulate": "hidden",
-       "heart-ventricles": "solid",
-       "heart-atria": "solid",
-       "coronary-arteries": "solid",
-       "great-arteries": "solid",
-       "pulmonary-arteries": "solid",
-       "great-veins": "solid",
+       "heart-ventricles": "hidden",
+       "heart-atria": "hidden",
+       "coronary-arteries": "hidden",
+       "great-arteries": "hidden",
+       "pulmonary-arteries": "hidden",
+       "great-veins": "hidden",
        "white-matter": "hidden",
        "skull": "hidden",
        "shoulder-girdle": "hidden",
@@ -902,35 +940,42 @@
        "striatum": "hidden",
        "arm-bones": "hidden",
        "insula": "hidden",
-       "brainstem": "solid",
-       "cerebellum": "solid",
-       "airways": "solid",
-       "diaphragm": "ghost",
-       "spine": "ghost",
+       "brainstem": "hidden",
+       "cerebellum": "hidden",
+       "airways": "hidden",
+       "diaphragm": "hidden",
+       "spine": "hidden",
        "adrenals": "hidden",
-       "stomach": "solid",
+       "stomach": "hidden",
        "skin": "hidden",
        "ribcage": "hidden"
       },
+      "highlight": [],
+      "paths": [],
+      "cut": 0,
       "stage": {
-       "inside": 1,
-       "thoughts": [],
-       "glow": []
+       "inside": 0,
+       "glow": [
+        "hot-eyes"
+       ],
+       "mood": 0.2,
+       "poses": {
+        "hero": "low"
+       }
       },
-      "highlight": [
-       "stomach"
-      ],
-      "labels": []
+      "labels": [],
+      "ease": 5
      },
      "audio": null
     },
     {
      "id": "pr-brain-5",
-     "text": "ঘুম কম হলে মস্তিষ্ক খারাপটাই আগে আঁচ করে।",
+     "text": "ঘুম কম হলে মস্তিষ্কের ভয়ের জায়গা বেশি সাড়া দেয়।",
      "start": 24.4,
-     "end": 29.2,
+     "end": 30.1,
      "evidence": [
-      "goldstein-2013"
+      "goldstein-2013",
+      "motomura-2013"
      ],
      "cue": {
       "view": "network",
@@ -996,8 +1041,8 @@
     {
      "id": "pr-brain-6",
      "text": "হরমোন, কম ঘুম, দুশ্চিন্তা। তিনটা ফোঁটা একসঙ্গে পড়ে।",
-     "start": 29.2,
-     "end": 35,
+     "start": 30.1,
+     "end": 35.9,
      "evidence": [
       "mind-perinatal",
       "nhs-preg-tired"
@@ -1058,19 +1103,25 @@
     {
      "id": "pr-brain-7",
      "text": "কোনোটা একা দায়ী নয়। আপনিও দায়ী নন।",
-     "start": 35,
-     "end": 39.5,
+     "start": 35.9,
+     "end": 40.4,
      "evidence": [
       "mind-perinatal"
      ],
      "cue": {
-      "view": "face"
+      "view": "face",
+      "stage": {
+       "mood": 0,
+       "poses": {
+        "hero": "sit"
+       }
+      }
      },
      "audio": null
     }
    ],
    "note": "মস্তিষ্কের ছবিটা একটা ধারণা, আপনার মস্তিষ্কের ছবি নয়।",
-   "duration": 39.5
+   "duration": 40.4
   },
   {
    "id": "pr-outside",
@@ -1164,7 +1215,12 @@
      "end": 7.4,
      "evidence": [],
      "cue": {
-      "view": "pair"
+      "view": "pair",
+      "stage": {
+       "poses": {
+        "hero": "ashamed"
+       }
+      }
      },
      "audio": null
     },
@@ -1180,7 +1236,10 @@
        "mood": 0.25,
        "thoughts": [
         "সবাই হাসবে"
-       ]
+       ],
+       "poses": {
+        "hero": "low"
+       }
       }
      },
      "voice": "inner",
@@ -1281,7 +1340,7 @@
         }
        }
       },
-      "reply": "পাশে থাকা কাজে দেয়। গ্রামের মায়েদের গবেষণাতেও তা-ই দেখা গেছে।",
+      "reply": "পাশে থাকলে ভরসা মেলে। গ্রামের গবেষণায়, ঘরের কাজে সাহায্য পাওয়া মায়েদের উদ্বেগ কম দেখা গেছে।",
       "evidence": [
        "nasreen-2011",
        "nhs-helping-others"
@@ -1405,7 +1464,14 @@
       "nasa-eclipse"
      ],
      "cue": {
-      "view": "door"
+      "view": "door",
+      "stage": {
+       "away": [
+        "hero",
+        "near",
+        "by"
+       ]
+      }
      },
      "audio": null
     },
@@ -1418,7 +1484,10 @@
       "rangdin-food"
      ],
      "cue": {
-      "view": "by"
+      "view": "by",
+      "stage": {
+       "away": []
+      }
      },
      "audio": null
     },
@@ -1601,9 +1670,9 @@
     },
     {
      "id": "pr-say-4",
-     "text": "ভয়টা মুখে আনলে মনের ভার একটু নামে।",
+     "text": "ভয়টা মুখে আনলে মনের ভার একটু নামতে পারে।",
      "start": 14.3,
-     "end": 18.6,
+     "end": 19.1,
      "evidence": [
       "nhs-preg-mind"
      ],
@@ -1619,8 +1688,8 @@
     {
      "id": "pr-say-5",
      "text": "এবার আস্তে শ্বাস ছাড়ি। জোর করে নয়।",
-     "start": 18.6,
-     "end": 23,
+     "start": 19.1,
+     "end": 23.5,
      "evidence": [
       "nhs-breathing"
      ],
@@ -1743,7 +1812,7 @@
      76
     ]
    },
-   "duration": 23
+   "duration": 23.5
   },
   {
    "id": "pr-ready",
@@ -2209,50 +2278,113 @@
     },
     {
      "id": "pr-danger-2",
-     "text": "রক্ত যাওয়া বা পানি ভাঙা। খিঁচুনি। তীব্র মাথাব্যথা। চোখে ঝাপসা দেখা।",
+     "text": "রক্ত যাওয়া বা পানি ভাঙা। খিঁচুনি।",
      "start": 5.1,
-     "end": 12.4,
+     "end": 9.3,
      "evidence": [
       "dghs-danger",
       "cdc-maternal"
      ],
      "cue": {
-      "view": "face"
+      "view": "belly",
+      "stage": {
+       "poses": {
+        "hero": "belly"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-danger-2b",
+     "text": "তীব্র মাথাব্যথা। চোখে ঝাপসা দেখা।",
+     "start": 9.3,
+     "end": 13.4,
+     "evidence": [
+      "dghs-danger",
+      "cdc-maternal"
+     ],
+     "cue": {
+      "view": "face",
+      "stage": {
+       "glow": [
+        "hot-head"
+       ],
+       "poses": {
+        "hero": "press"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "pr-danger-3",
-     "text": "জ্বর। বুকে ব্যথা। শ্বাসকষ্ট। পেটে তীব্র ব্যথা। মুখ, হাত ফুলে যাওয়া।",
-     "start": 12.4,
-     "end": 19.7,
+     "text": "জ্বর। বুকে ব্যথা। শ্বাসকষ্ট।",
+     "start": 13.4,
+     "end": 17,
      "evidence": [
       "cdc-maternal",
       "dghs-danger"
      ],
      "cue": {
-      "view": "near"
+      "view": "pair",
+      "stage": {
+       "glow": [
+        "hot-chest"
+       ],
+       "poses": {
+        "hero": "brace"
+       }
+      }
+     },
+     "audio": null
+    },
+    {
+     "id": "pr-danger-3b",
+     "text": "পেটে তীব্র ব্যথা। মুখ, হাত ফুলে যাওয়া।",
+     "start": 17,
+     "end": 21.6,
+     "evidence": [
+      "cdc-maternal",
+      "dghs-danger"
+     ],
+     "cue": {
+      "view": "pair",
+      "stage": {
+       "glow": [
+        "hot-belly"
+       ],
+       "poses": {
+        "hero": "cramp"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "pr-danger-4",
      "text": "বাচ্চার নড়াচড়া কমে গেলে বা থেমে গেলে কাল নয়, এখনই।",
-     "start": 19.7,
-     "end": 25.6,
+     "start": 21.6,
+     "end": 27.5,
      "evidence": [
       "nhs-baby-moves"
      ],
      "cue": {
-      "view": "belly"
+      "view": "belly",
+      "stage": {
+       "glow": [],
+       "poses": {
+        "hero": "belly"
+       }
+      }
      },
      "audio": null
     },
     {
      "id": "pr-danger-5",
      "text": "সোজা হাসপাতাল। গাড়ি না পেলে ফোন করুন ৯৯৯।",
-     "start": 25.6,
-     "end": 30.5,
+     "start": 27.5,
+     "end": 32.4,
      "evidence": [
       "dghs-danger",
       "bd-999"
@@ -2263,6 +2395,11 @@
       "stage": {
        "glow": [
         "van"
+       ],
+       "away": [
+        "hero",
+        "near",
+        "by"
        ]
       }
      },
@@ -2270,7 +2407,7 @@
     }
    ],
    "note": "এসব লক্ষণে জীবনের ঝুঁকি থাকতে পারে। কারও অনুমতি বা সকালের জন্য অপেক্ষা নয়।",
-   "duration": 30.5
+   "duration": 32.4
   },
   {
    "id": "pr-close",
@@ -2434,7 +2571,8 @@
    "meaning": "প্রসবের আগে মা ও বাচ্চার নিয়মিত পরীক্ষা। শরীরের সঙ্গে মনেরও।",
    "evidence": [
     "who-anc-2016",
-    "dghs-danger"
+    "dghs-danger",
+    "nhs-preg-mind"
    ]
   }
  ],
@@ -2520,7 +2658,12 @@
    "version": "0.3.0",
    "date": "2026-12-23",
    "note": "দুর্বল জায়গায় নতুন কথা যোগ: pr-help-3c। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।"
+  },
+  {
+   "version": "0.4.0",
+   "date": "2026-12-24",
+   "note": "দুর্বল দৃশ্য পালিশ: বমি ভাব, ক্লান্তি, খোলা চোখ আলাদা করে; ভেতর থেকে কান্নায় ফেরা; বিপদের লক্ষণ শরীরের জায়গা ধরে; দরজার ছবি যেখানে মুখে ঢুকে যেত তা ঠিক। কথা একই। বিশেষজ্ঞ দেখেননি।"
   }
  ],
- "duration": 309.9
+ "duration": 315.6
 }

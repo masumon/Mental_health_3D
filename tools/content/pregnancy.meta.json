@@ -1,4 +1,34 @@
 {
-  "names": {"hero": "নাজমা", "lying": "নাজমা", "near": "সেলিম", "sleeper": "সেলিম", "by": "শাশুড়ি", "doctor": "ডাক্তার"},
-  "noFact": ["pr-onset-1", "pr-onset-2", "pr-onset-3", "pr-onset-4", "pr-onset-5", "pr-body-3", "pr-drops-1", "pr-drops-2", "pr-drops-3", "pr-drops-4", "pr-outside-1", "pr-outside-2", "pr-outside-3", "pr-outside-4", "pr-belief-1", "pr-belief-2", "pr-say-1", "pr-say-2", "pr-say-3", "pr-ready-3", "pr-close-1", "pr-close-2"]
+ "names": {
+  "hero": "নাজমা",
+  "lying": "নাজমা",
+  "near": "সেলিম",
+  "sleeper": "সেলিম",
+  "by": "শাশুড়ি",
+  "doctor": "ডাক্তার"
+ },
+ "noFact": [
+  "pr-onset-1",
+  "pr-onset-2",
+  "pr-onset-3",
+  "pr-onset-4",
+  "pr-onset-5",
+  "pr-body-3",
+  "pr-drops-1",
+  "pr-drops-2",
+  "pr-drops-3",
+  "pr-drops-4",
+  "pr-outside-1",
+  "pr-outside-2",
+  "pr-outside-3",
+  "pr-outside-4",
+  "pr-belief-1",
+  "pr-belief-2",
+  "pr-say-1",
+  "pr-say-2",
+  "pr-say-3",
+  "pr-ready-3",
+  "pr-close-1",
+  "pr-close-2"
+ ]
 }
