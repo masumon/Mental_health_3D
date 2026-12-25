@@ -25,6 +25,30 @@ describe('colours', () => {
   }
 });
 
+describe('one design for every page', () => {
+  const start = css.indexOf('* {\n  box-sizing');
+  const head = css.slice(0, start);
+  // Paper has its own sizes and is black on white.
+  const rest = [css.slice(start), ...['again', 'poster', 'problem'].map((f) => readFileSync(`src/ui/${f}.css`, 'utf8'))].join('\n');
+  const names = (of: RegExp) => new Set([...head.matchAll(of)].map((m) => m[1]!));
+  it('writes a colour, a corner, a letter size or a gap only in the shared set', () => {
+    expect(start).toBeGreaterThan(0);
+    expect(rest.match(/#[0-9a-f]{3,8}\b|rgba?\(\d[^)]*\)/gi) ?? [], 'colours').toEqual([]);
+    expect(rest.match(/radius: [^;]*[1-9][^;]*;/g) ?? [], 'corners').toEqual([]);
+    expect(rest.match(/font(-size)?: [^;]*\d(rem|em)\b[^;]*;/g) ?? [], 'letters').toEqual([]);
+    expect(rest.match(/box-shadow: [^;]*rgb\(0[^;]*;/g) ?? [], 'shadows').toEqual([]);
+    // 9mm is on paper; 34vh is the open middle of the first page lying down.
+    expect(
+      (rest.match(/\bgap: [^;]*\d[^;]*;/g) ?? []).filter((g) => !/9mm|34vh/.test(g)),
+      'gaps',
+    ).toEqual([]);
+  });
+  it('keeps the set small', () => {
+    expect(names(/(--t-[\w-]+):/g).size, 'letter sizes').toBeLessThanOrEqual(7);
+    expect(names(/(--r-[\w-]+):/g).size, 'corners').toBeLessThanOrEqual(4);
+    expect(names(/(--[\w-]+): (?:#[0-9a-f]{6}|\d+ \d+ \d+);/g).size, 'colours at one time of day').toBeLessThanOrEqual(30);
+  });
+});
 describe('ways into a story', () => {
   const ids = new Set(TOPICS.map((t) => t.id));
   it('never puts a topic for adults beside anything a teenager sees', () => {

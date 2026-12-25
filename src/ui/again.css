@@ -6,7 +6,7 @@
   width: 52px;
   height: 52px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   background: rgb(var(--veil) / 0.9);
   color: var(--accent);
   cursor: pointer;
@@ -19,8 +19,8 @@
   box-shadow: 0 0 0 3px var(--accent);
 }
 .poster li[data-now='true'] {
-  box-shadow: 0 0 0 3px #37685b;
-  border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--accent);
+  border-radius: var(--r-m);
 }
 @media print {
   .poster li {
