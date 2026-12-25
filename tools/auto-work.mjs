@@ -85,6 +85,8 @@ const run = (file, args, minutes, env = {}) =>
 async function voices(minutes) {
   const python = join(ROOT, '.venv-voice/Scripts/python.exe');
   const only = existsSync(READY) ? readFileSync(READY, 'utf8').split(/\s+/).filter(Boolean) : [];
+  // The owner put the voices on hold: while this file is there none are made.
+  if (existsSync(join(ROOT, 'tools/voice/hold'))) return true;
   if (!only.length || !existsSync(python)) return true;
   if (!(await room(6, 10))) return false;
   say(`কণ্ঠ বানানো: ${only.length} গল্প, সবচেয়ে বেশি ${minutes} মিনিট`);
@@ -191,7 +193,7 @@ for (let n = 1; n <= ROUNDS;) {
       say('ব্যবহারের সীমা অনেকক্ষণেও খোলেনি, তাই থামলাম।');
       break;
     }
-    say('ব্যবহারের সীমা শেষ। আধা ঘণ্টা পরে আবার; এই ফাঁকে কণ্ঠ।');
+    say('ব্যবহারের সীমা শেষ। আধা ঘণ্টা পরে আবার।');
     const from = Date.now();
     await voices(30);
     await wait(Math.max(0, 30 * MIN - (Date.now() - from)));
