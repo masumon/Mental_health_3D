@@ -14,7 +14,7 @@ One chat does one piece. Answer the owner in short, plain Bengali.
 3. In `docs/plan.md`, take the first row of the "দ্রুত পথ" table marked ☐ (it goes before the "অগ্রগতি" table, which only keeps the state of each part). Skip ☑ (done) and ◐ (only the real-phone lines are left; it counts as done for the steps that need it). Read any "চলছে" line under the table: it says where the last chat stopped.
 4. Find that step's heading by line number (`^## `) and read **only that section**. If it names one more page, read only the part it names.
 5. Do the whole row in this chat. If it does not fit, stop at a clean commit and write the "চলছে" line. Follow "কম token, দ্রুত কাজ" under the table: no planning-only commits, scripts instead of reading, questions kept for the owner's two looks.
-6. **The owner's phone is away (25 December 2026): use the Android emulator on this PC, and never stop or wait for a phone.** If `adb devices` shows a real phone, first offer the owner the waiting lines in `docs/not-tested.md`, "ফোন হাতে এলে".
+6. **A real phone in `adb devices` comes first** (the owner, 25 December 2026, evening): test there, not on the emulator, by the rules in `CLAUDE.md`, and take the waiting lines of `docs/not-tested.md`, "ফোন হাতে এলে", that belong to the step. No phone: the emulator, and never stop or wait for a phone.
 
 ## 2. Tools: use what is there, install only what is missing
 

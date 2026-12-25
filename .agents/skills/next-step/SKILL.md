@@ -11,10 +11,10 @@ One chat does one piece. Answer the owner in short, plain Bengali.
 
 1. `git status --short`. If the owner has changes of their own, keep them and say so. Then `git switch feature/work` and `git pull --ff-only`.
 2. `npm ci` only if `node_modules` is missing or `package-lock.json` changed.
-3. In `docs/plan.md`, take the first row of the "অগ্রগতি" table marked ☐. Skip ☑ (done) and ◐ (only the real-phone lines are left; it counts as done for the steps that need it). Read any "চলছে" line under the table: it says where the last chat stopped.
+3. In `docs/plan.md`, take the first row of the "দ্রুত পথ" table marked ☐ (it goes before the "অগ্রগতি" table, which only keeps the state of each part). Skip ☑ (done) and ◐ (only the real-phone lines are left; it counts as done for the steps that need it). Read any "চলছে" line under the table: it says where the last chat stopped.
 4. Find that step's heading by line number (`^## `) and read **only that section**. If it names one more page, read only the part it names.
-5. Choose one numbered part of the step that fits one chat.
-6. **The owner's phone is away (25 December 2026): use the Android emulator on this PC, and never stop or wait for a phone.** If `adb devices` shows a real phone, first offer the owner the waiting lines in `docs/not-tested.md`, "ফোন হাতে এলে".
+5. Do the whole row in this chat. If it does not fit, stop at a clean commit and write the "চলছে" line. Follow "কম token, দ্রুত কাজ" under the table: no planning-only commits, scripts instead of reading, questions kept for the owner's two looks.
+6. **A real phone in `adb devices` comes first** (the owner, 25 December 2026, evening): test there, not on the emulator, by the rules in `CLAUDE.md`, and take the waiting lines of `docs/not-tested.md`, "ফোন হাতে এলে", that belong to the step. No phone: the emulator, and never stop or wait for a phone.
 
 ## 2. Tools: use what is there, install only what is missing
 
@@ -54,9 +54,11 @@ The owner said on 25 December 2026: use better technology or a better plan freel
 ## 4. Prove it
 
 1. The tests you touched, then `npm run check -- quick`, then `npm run e2e -- <the suites you touched>` after a build.
-2. Look at the before and after pictures: eyes, face, hands, weight on the feet, cloth, light. Not better: put it back.
+2. Look at the before and after pictures: eyes, face, hands, weight on the feet, cloth, light. For a page: nothing cut, crooked, blurred or pale on pale, by day and by night; it should calm. Not better: put it back.
 3. For speed: measure before and after on the emulator and write "emulator" beside each number. It only compares; it never proves 30 frames a second on a phone. That line waits for the phone.
 4. Run every line of the step's "পাস হবে যখন". Tick ☑ with the date only when all of them were run and passed. Mark ◐ with the date when all but the real-phone lines were run and passed, and see that those lines stand in `docs/not-tested.md`, "ফোন হাতে এলে". Otherwise write one "চলছে" line under the table: what is done, what is next, in which file.
+
+**While the browser suites run, do not sit and wait** (the owner, 25 December 2026): commit the finished piece without pushing, start the suites in the background, and begin the code of the next number. What may and may not be touched meanwhile is in `docs/plan.md`, "পরীক্ষা পেছনে, code সামনে". Green: push the first commit. Red: put the new work aside and repair that first. Report the two pieces separately, and never let the first one's result stand for the second.
 
 ## 5. Save it
 

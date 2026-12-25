@@ -6,7 +6,7 @@ Short 3D stories in Bengali about mind, brain and body, for people in Bangladesh
 
 **To work:** use the `next-step` skill (`/next-step`). It also answers "নির্দেশনা পড়ুন", "কাজ শুরু করুন" and "চালিয়ে যান". One row of "দ্রুত পথ" in `docs/plan.md` a chat, then `/clear`.
 
-**No phone for now (25 December 2026):** use the Android emulator on this PC, never wait for a phone. Mark a step ◐ when only its real-phone lines are left; they wait in `docs/not-tested.md`, "ফোন হাতে এলে". Emulator numbers are not phone numbers.
+**The phone is here (the owner, 25 December 2026, evening):** when `adb devices` shows a real phone, test on it and leave the emulator off. Always name the serial (`adb -s <serial>`), install with `-r` so that its data stays, put back every setting you change, and look at no other app. Only TalkBack stays on the emulator: `tools/talkback.py` can touch no real screen. No phone connected: use the emulator, never wait; mark a step ◐ when only its real-phone lines are left (`docs/not-tested.md`, "ফোন হাতে এলে"). Emulator numbers are not phone numbers.
 
 **Better is welcome (the owner, 25 December 2026):** without asking, use a better technology or plan than the one written, and fix or improve any gap, as long as the aim above holds. Show it is better (before and after), and write it into the plan and `docs/work-log.md`. "Never", zero cost and "Ask the owner first" below still hold; a new navigation or overall look is shown to the owner as pictures.
 

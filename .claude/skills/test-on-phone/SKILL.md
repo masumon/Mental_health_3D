@@ -16,7 +16,7 @@ Pages: [PC and phone work](../../../docs/pc-and-phone-work.md) has each step and
 
 ## No phone: the emulator
 
-The owner's phone is away (25 December 2026) and the owner has said to use the emulator on this PC. Building the debug APK and installing it there needs no further yes.
+Only when `adb devices` shows no real phone; then the emulator on this PC. Building the debug APK and installing it there needs no further yes.
 
 1. `adb devices`. An `emulator-…` line marked `device` is ready: use it. Otherwise `emulator -list-avds` (in `$env:ANDROID_HOME\emulator` when it is not on the path) and take one that exists. No name shown: look in Android Studio, Device Manager. A new system image has a licence: the owner's.
 2. Start it so that the terminal stays free: `Start-Process "$env:ANDROID_HOME\emulator\emulator.exe" -ArgumentList '-avd','<name>','-gpu','host'`. Wait until `adb shell getprop sys.boot_completed` gives `1`.
