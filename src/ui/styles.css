@@ -1424,8 +1424,8 @@ i {
 }
 [data-place='stage'] .top .brand {
   border-radius: 50%;
-  width: 46px;
-  height: 46px;
+  width: var(--tap);
+  height: var(--tap);
   justify-content: center;
 }
 [data-place='stage'] .offline {
@@ -1800,6 +1800,9 @@ i {
   display: flex;
   align-items: center;
 }
+.folds details details {
+  padding-left: 1.2em;
+}
 .insides {
   list-style: none;
   padding: 0;
@@ -1877,8 +1880,13 @@ i {
 .over .dock .icon {
   color: #f2f4ec;
 }
+/* The thin line is touched over the whole gap above and below it. */
 .over .steps {
-  margin: 0;
+  margin: -8px 0;
+}
+.over .steps button {
+  height: var(--tap);
+  padding: calc((var(--tap) - 4px) / 2) 0;
 }
 .over .ask {
   text-align: center;
@@ -2060,8 +2068,8 @@ i {
 .tools button {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: var(--tap);
+  height: var(--tap);
   border-radius: 50%;
 }
 .stage-msg {

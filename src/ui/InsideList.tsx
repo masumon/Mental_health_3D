@@ -1,19 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GROUPS, TOPICS } from '../content';
-import { loadProblems, type Inside } from '../content/inside';
+import { loadProblems, type Inside, type InsideData } from '../content/inside';
 import { Icon } from './icons';
+import { More, useShelf } from './lists';
 import { Listen } from './Listen';
 import { useInside } from './useInside';
 
 /** The place last looked at, until the app is closed: coming back finds the list as it was. */
 let kept = '';
 
+/** The first of each place, then the second of each: the first six cards cover the whole body. */
+const mixed = ({ groups, signs }: InsideData) => {
+  const by = groups.map((g) => signs.filter((s) => s.group === g.id));
+  return signs.flatMap((_, i) => by.flatMap((of) => of[i] ?? []));
+};
+
 /** Every feeling in people's own words, then the ways through the body. `#/inside` */
 export function InsideList() {
   const { data, failed } = useInside();
   const [group, setGroup] = useState(kept);
   const [now, setNow] = useState('');
-  const signs = data?.signs.filter((s) => !group || s.group === group) ?? [];
+  const all = useMemo(() => (!data ? [] : group ? data.signs.filter((s) => s.group === group) : mixed(data)), [data, group]);
+  const { shown: signs, more } = useShelf(`inside-${group}`, all);
   const pick = (id: string) => {
     kept = id === group ? '' : id;
     setGroup(kept);
@@ -21,13 +29,19 @@ export function InsideList() {
   return (
     <main className="page list" tabIndex={-1}>
       <h1>আমার ভেতরে কী হচ্ছে?</h1>
-      <p className="lead line">যেটা মেলে, সেটা ছুঁন। শরীরের ভেতরে গিয়ে দেখাব।</p>
-      {data && (
-        <Listen
-          lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
-          onLine={(i) => setNow(signs[i]?.id ?? '')}
-        />
-      )}
+      <p className="lead line">যেটা মেলে, সেটা ছুঁন।</p>
+      <div className="row">
+        {data && (
+          <Listen
+            lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
+            onLine={(i) => setNow(signs[i]?.id ?? '')}
+          />
+        )}
+        <a className="btn quiet" href="#/body">
+          <Icon name="body" />
+          শরীরে ছুঁয়ে দেখাই
+        </a>
+      </div>
       <div className="nowrow">
         <a className="btn big first" href="#/calm">
           <Icon name="leaf" />
@@ -41,12 +55,6 @@ export function InsideList() {
           বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
         </a>
       </div>
-      <p className="row">
-        <a className="btn quiet" href="#/body">
-          <Icon name="body" />
-          শরীরে ছুঁয়ে দেখাই
-        </a>
-      </p>
       {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
       {data && (
         <>
@@ -58,16 +66,20 @@ export function InsideList() {
             ))}
           </div>
           <Rows of={signs} stills={data.stills} now={now} />
-          {!group &&
-            data.paths.map((p) => (
-              <section key={p.id} aria-labelledby={`in-${p.id}`}>
-                <h2 id={`in-${p.id}`}>{p.name}</h2>
-                <Rows of={data.journeys.filter((j) => j.group === p.id)} stills={data.stills} />
-              </section>
-            ))}
+          <More onClick={more} />
+          {!group && (
+            <div className="folds">
+              {data.paths.map((p) => (
+                <details key={p.id}>
+                  <summary>{p.name}</summary>
+                  <Rows of={data.journeys.filter((j) => j.group === p.id)} stills={data.stills} />
+                </details>
+              ))}
+              <Problems />
+            </div>
+          )}
         </>
       )}
-      {data && !group && <Problems />}
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
       <p className="review">
         শরীরের ৩D: BodyParts3D, © The Database Center for Life Science; ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas। দুটোই CC BY 4.0,
@@ -93,8 +105,8 @@ function Problems() {
     };
   }, []);
   return (
-    <section aria-labelledby="in-problems">
-      <h2 id="in-problems">কোন সমস্যায় শরীরে কী হয়</h2>
+    <details>
+      <summary>কোন সমস্যায় শরীরে কী হয়</summary>
       {GROUPS.map((g) => {
         const of = TOPICS.filter((t) => t.group === g.id && !t.adultOnly && ids.has(t.id));
         return (
@@ -112,7 +124,7 @@ function Problems() {
           )
         );
       })}
-    </section>
+    </details>
   );
 }
 

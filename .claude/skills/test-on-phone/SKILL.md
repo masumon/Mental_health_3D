@@ -24,6 +24,7 @@ The owner's phone is away (25 December 2026) and the owner has said to use the e
 4. Open a scene, then `chrome://inspect` in the PC's Chrome, `inspect` under the app, and in its console `__engine.stats()`.
 5. In the same console see what draws: `(g => g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))(document.createElement('canvas').getContext('webgl2'))`. "SwiftShader" or "llvmpipe" is software: write that beside the number.
 6. Write "emulator", the AVD's name and the date beside every number. Compare only with numbers from the same AVD.
+7. TalkBack: `adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService`, then `accessibility_enabled 1` and `touch_exploration_enabled 1` the same way. `python tools/talkback.py sheet h n n p540,1570 t` swipes, touches and double-taps; the green box is where TalkBack is. Afterwards delete the first setting and put the other two to 0. Do not run it beside a build or the browser suites.
 
 The emulator cannot settle real speed, heat, battery, how the Bengali voice sounds, or how touch feels. Those lines wait in [not-tested, "ফোন হাতে এলে"](../../../docs/not-tested.md#ফোন-হাতে-এলে).
 
