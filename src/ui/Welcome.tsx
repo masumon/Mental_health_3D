@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { hush, say } from '../narration/say';
 import { Choice } from './common';
 import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { markSeen } from './seen';
 import { updateSettings, useSettings } from './settings';
 
@@ -60,11 +60,12 @@ export function Welcome({ onDone }: { onDone: () => void }) {
     <main className="home welcome" tabIndex={-1}>
       <section className="arrive">
         <div className="say">
-          <h1 ref={head} tabIndex={-1}>
-            {STEPS[at]![0]!.replace(/।$/, '')}
-          </h1>
+          <Head mid listen={at === 0 && <Listen lines={FIRST} onLine={setNow} />}>
+            <h1 ref={head} tabIndex={-1}>
+              {STEPS[at]![0]!.replace(/।$/, '')}
+            </h1>
+          </Head>
           {at < 2 && <p>{STEPS[at]![1]}</p>}
-          {at === 0 && <Listen lines={FIRST} onLine={setNow} />}
         </div>
         {at === 0 && (
           <div className="acts">

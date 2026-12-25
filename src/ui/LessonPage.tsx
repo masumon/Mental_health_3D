@@ -17,7 +17,7 @@ import { loadProblems } from '../content/inside';
 import { choices } from './choices';
 import { Icon } from './icons';
 import { Ask } from './Interactions';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { MiniBody } from './MiniBody';
 import { outlineOf } from './outline';
 import { keepPlace } from './place';
@@ -363,7 +363,21 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
       <div className="over" ref={over} data-intro={!begun}>
         {!begun ? (
           <section className="intro">
-            <h2 data-now={intro === 0}>{lesson.subtitle}</h2>
+            <Head
+              mid
+              listen={
+                <Listen
+                  lines={[
+                    { id: `ui-${lesson.id}-sub`, text: lesson.subtitle },
+                    { id: `ui-${lesson.id}-note`, text: lesson.contentNote },
+                    { id: 'ui-start', text: from ? 'এখান থেকে দেখি' : 'শুরু করি' },
+                  ]}
+                  onLine={setIntro}
+                />
+              }
+            >
+              <h2 data-now={intro === 0}>{lesson.subtitle}</h2>
+            </Head>
             <p data-now={intro === 1}>{lesson.contentNote}</p>
             <button className="btn big" onClick={start} data-now={intro === 2}>
               <Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}
@@ -373,14 +387,6 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               এখন এমন হচ্ছে? আগে শান্ত হই
             </a>
             {from && <ReviewNote />}
-            <Listen
-              lines={[
-                { id: `ui-${lesson.id}-sub`, text: lesson.subtitle },
-                { id: `ui-${lesson.id}-note`, text: lesson.contentNote },
-                { id: 'ui-start', text: from ? 'এখান থেকে দেখি' : 'শুরু করি' },
-              ]}
-              onLine={setIntro}
-            />
             <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা বা কোনো দৃশ্য এড়িয়ে যাওয়া যায়।</small>
           </section>
         ) : (
@@ -643,10 +649,11 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
   );
   return (
     <main className="page end" tabIndex={-1}>
-      <h1 ref={top} tabIndex={-1}>
-        আজ এটুকুই যথেষ্ট
-      </h1>
-      <Listen lines={lines} onLine={setNow} />
+      <Head listen={<Listen lines={lines} onLine={setNow} />}>
+        <h1 ref={top} tabIndex={-1}>
+          আজ এটুকুই যথেষ্ট
+        </h1>
+      </Head>
       <ul className="cards">
         {lesson.summary.map((s, i) => (
           <li key={s.text} data-now={now === i + 1}>
@@ -667,7 +674,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
             </li>
           ))}
         </ul>
-        <p className="row">
+        <p className="pairs">
           <button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}>
             <Icon name="replay" />
             আবার দেখি

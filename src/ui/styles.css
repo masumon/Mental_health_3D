@@ -257,7 +257,7 @@ span.brand {
   justify-content: center;
   gap: var(--g-s);
   min-height: var(--tap);
-  padding: 8px 20px;
+  padding: var(--g-s) var(--g-l);
   border-radius: var(--r-l);
   background: var(--accent);
   color: var(--on-accent);
@@ -347,8 +347,8 @@ small {
 }
 .note {
   background: var(--surface);
-  padding: 16px 18px;
-  border-radius: var(--r-m);
+  padding: var(--g-l);
+  border-radius: var(--r-l);
   display: grid;
   gap: var(--g-s);
 }
@@ -537,7 +537,7 @@ html[data-place='world'] {
   display: grid;
   gap: var(--g-s);
   justify-items: center;
-  padding: 8px 14px 26px;
+  padding: 8px 0 26px;
   background: radial-gradient(closest-side, rgb(var(--veil) / 0.72), rgb(var(--veil) / 0.46) 58%, transparent);
 }
 .arrive h1 {
@@ -575,44 +575,6 @@ html[data-place='world'] {
 .arrive .acts.start {
   grid-template-columns: minmax(0, 1fr);
 }
-.door {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto;
-  gap: var(--g-m);
-  align-items: center;
-  min-height: 92px;
-  padding: 8px 14px 8px 8px;
-  border-radius: var(--r-l);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text);
-  text-decoration: none;
-  text-align: start;
-}
-.door img {
-  width: 92px;
-  height: 74px;
-  object-fit: cover;
-  border-radius: var(--r-m);
-}
-.door :is(b, i) {
-  display: block;
-}
-.door b {
-  font: 600 var(--t-l)/1.35 var(--head);
-}
-.door i {
-  color: var(--dim);
-  line-height: 1.4;
-}
-.door svg {
-  rotate: 180deg;
-  color: var(--dim);
-}
-.door[data-now='true'] {
-  outline: 3px solid var(--link);
-  outline-offset: 3px;
-}
 .home-more summary {
   display: flex;
   align-items: center;
@@ -626,12 +588,6 @@ html[data-place='world'] {
 .home-more[open] summary {
   margin-bottom: 18px;
 }
-.btn.big {
-  min-height: 64px;
-  border-radius: var(--r-l);
-  font: 600 var(--t-l)/1.3 var(--head);
-  padding: 10px 24px;
-}
 .btn.glass {
   background: rgb(var(--veil) / 0.88);
   color: var(--text);
@@ -639,13 +595,15 @@ html[data-place='world'] {
 i {
   font-style: normal;
 }
-.btn.first {
+.btn.big {
   min-height: 72px;
-  border-radius: var(--r-l);
+  padding: var(--g-m) var(--g-xl);
+  font: 600 var(--t-l)/1.3 var(--head);
+}
+.btn.first {
   gap: var(--g-l);
   justify-content: flex-start;
   text-align: start;
-  padding: 10px 26px;
 }
 .btn.first svg {
   width: 32px;
@@ -664,6 +622,144 @@ i {
   outline-offset: 3px;
 }
 
+/* The top of a page: the title, and beside it the one round button that reads the page aloud. It has no other place and no other look. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--g-xs) var(--g-m);
+  align-items: start;
+}
+.head > .fine {
+  grid-column: 1 / -1;
+}
+.head.mid {
+  grid-template-columns: auto auto;
+  column-gap: var(--g-s);
+  align-items: center;
+  justify-content: center;
+}
+.hear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-round);
+  background: var(--soft);
+  color: var(--text);
+}
+/* Over the 3D picture the letters are light at any time of day, so the ground under the sign is dark. */
+.over .hear {
+  background: rgb(var(--glass) / 0.17);
+}
+.hear[data-on='true'],
+.over .hear[data-on='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Something to choose: one shape on every page, in the settings, under the body and in a story. */
+:is(.groups, .phrases, .tabs, .spots, .picks) button,
+.signs :is(a, button),
+.seg span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--g-s);
+  min-height: var(--tap);
+  padding: var(--g-s) var(--g-l);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  line-height: 1.3;
+  text-decoration: none;
+}
+:is(.groups, .phrases, .tabs, .spots, .signs) [aria-pressed='true'],
+.seg input:checked + span {
+  background: var(--soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+/* Over the 3D picture the same shape is glass. */
+.over :is(.spots, .picks) button,
+.over .signs :is(a, button) {
+  background: rgb(var(--glass) / 0.15);
+  box-shadow: none;
+  transition: background 0.3s;
+}
+.over :is(.spots, .signs) [aria-pressed='true'] {
+  background: rgb(var(--mint));
+  color: rgb(var(--shade));
+}
+
+/* A row with a picture: what it is, and at most one quiet line under it. */
+.door,
+.feels a,
+.insides a {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--g-m);
+  min-height: 88px;
+  height: 100%;
+  padding: var(--g-s) var(--g-l) var(--g-s) var(--g-s);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.4;
+  text-align: start;
+  text-decoration: none;
+}
+.door {
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+}
+:is(.door, .feels a, .insides a) > img {
+  width: 88px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--r-m);
+  background: var(--pic);
+}
+:is(.door, .feels a, .insides a) > span {
+  display: grid;
+  gap: var(--g-xs);
+}
+.door b,
+.feels b:first-child,
+.insides b {
+  font: 600 var(--t-m)/1.4 var(--head);
+}
+.feels b {
+  font-weight: 400;
+}
+:is(.door, .feels, .insides) i {
+  color: var(--dim);
+  font-size: var(--t-s);
+}
+.door > svg {
+  rotate: 180deg;
+  color: var(--dim);
+}
+/* What is being read aloud now. */
+:is(.door, .feels a, .insides a, .phrases button)[data-now='true'] {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Small buttons that belong together: two and two, all of one width. */
+.pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--g-s);
+}
+.pairs .btn {
+  padding-inline: var(--g-m);
+}
+.pairs > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* A tile is one of the few main ways: a sign or a picture, a name, and at most one line. */
 .tiles {
   list-style: none;
@@ -679,7 +775,7 @@ i {
   gap: var(--g-m);
   width: 100%;
   min-height: max(84px, var(--tap));
-  padding: 12px 16px;
+  padding: var(--g-m) var(--g-l);
   border-radius: var(--r-l);
   background: rgb(var(--veil) / 0.92);
   color: var(--text);
@@ -736,7 +832,7 @@ i {
 .tile.pic > span {
   position: absolute;
   inset: auto 0 0;
-  padding: 34px 12px 9px;
+  padding: 34px var(--g-m) var(--g-s);
   background: linear-gradient(transparent, rgb(var(--shade) / 0.88) 44%);
 }
 .urgent {
@@ -745,7 +841,7 @@ i {
   justify-content: center;
   gap: var(--g-s);
   min-height: var(--tap);
-  padding: 4px 16px;
+  padding: var(--g-xs) var(--g-l);
   border-radius: var(--r-l);
   background: var(--help-bg);
   color: var(--help);
@@ -755,7 +851,7 @@ i {
 .card {
   background: rgb(var(--veil) / 0.94);
   border-radius: var(--r-l);
-  padding: 14px 16px;
+  padding: var(--g-l);
   text-align: start;
 }
 .plain {
@@ -772,14 +868,6 @@ i {
   color: var(--accent);
   margin-top: 2px;
 }
-.listen {
-  display: grid;
-  justify-items: start;
-  gap: var(--g-s);
-}
-.arrive .listen {
-  justify-items: center;
-}
 
 .nowrow {
   display: grid;
@@ -792,37 +880,6 @@ i {
   flex-wrap: wrap;
   gap: var(--g-s);
 }
-.groups button,
-.phrases button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--g-s);
-  min-height: var(--tap);
-  padding: 6px 16px;
-  border-radius: var(--r-l);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
-  line-height: 1.3;
-  text-align: start;
-}
-.groups svg {
-  width: 20px;
-  height: 20px;
-}
-.groups [aria-pressed='true'],
-.phrases [aria-pressed='true'] {
-  background: var(--soft);
-  box-shadow: inset 0 0 0 2px var(--accent);
-  font-weight: 600;
-}
-.phrases button {
-  min-height: max(56px, var(--tap));
-  font-size: var(--t-m);
-}
-.phrases [data-now='true'] {
-  outline: 3px solid var(--link);
-  outline-offset: 2px;
-}
 
 /* By feeling: the picture and the words side by side, so that one is read with the other. */
 .feels {
@@ -830,43 +887,6 @@ i {
   padding: 0;
   display: grid;
   gap: var(--g-m);
-}
-.feels a {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--g-l);
-  min-height: 96px;
-  border-radius: var(--r-l);
-  overflow: hidden;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  height: 100%;
-}
-.feels img {
-  width: 96px;
-  height: 100%;
-  min-height: 96px;
-  object-fit: cover;
-  background: var(--pic);
-}
-.feels a > span {
-  padding: 12px 14px 12px 0;
-  display: grid;
-  gap: var(--g-xs);
-  line-height: 1.4;
-}
-.feels b {
-  font-weight: 400;
-  font-size: var(--t-m);
-}
-.feels b:first-child {
-  font-weight: 600;
-}
-.feels i {
-  color: var(--dim);
-  font-size: var(--t-s);
 }
 .feels small {
   display: flex;
@@ -884,25 +904,9 @@ i {
   width: 1.1em;
   height: 1.1em;
 }
-.feels [data-now='true'] small,
-.feels [data-now='true'] {
-  color: var(--text);
-}
-.pairs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--g-s);
-}
 .btn.wide {
   width: 100%;
   justify-content: center;
-}
-.feels [data-now='true'] {
-  box-shadow: 0 0 0 3px var(--accent);
-  background: var(--soft);
-}
-.feels [data-now='true'] i {
-  color: var(--text);
 }
 .find {
   display: flex;
@@ -1031,7 +1035,7 @@ i {
   font-size: var(--t-xl);
   line-height: 1.4;
 }
-.poster svg {
+.poster li svg {
   width: 52px;
   height: 52px;
   color: var(--accent);
@@ -1111,10 +1115,8 @@ i {
 }
 .help h1 {
   text-align: center;
-  padding: 4px 10px;
-  border-radius: var(--r-l);
 }
-.help > :is(h1, .lead) {
+.help > :is(.head, .lead) {
   background: radial-gradient(closest-side, rgb(var(--veil) / 0.82), rgb(var(--veil) / 0.5) 62%, transparent);
 }
 .help .lead {
@@ -1136,7 +1138,7 @@ i {
   align-items: center;
   gap: var(--g-l);
   min-height: 84px;
-  padding: 10px 22px;
+  padding: var(--g-m) var(--g-xl);
   border-radius: var(--r-l);
   background: rgb(var(--veil) / 0.9);
   color: var(--text);
@@ -1188,8 +1190,8 @@ i {
   display: flex;
   align-items: center;
   gap: var(--g-l);
-  min-height: 68px;
-  padding: 8px 20px;
+  min-height: 72px;
+  padding: var(--g-s) var(--g-l);
   border-radius: var(--r-l);
   background: var(--surface-2);
   color: var(--text);
@@ -1642,17 +1644,6 @@ i {
   gap: var(--g-s);
   justify-content: center;
 }
-.spots button {
-  min-height: 48px;
-  padding: 8px 14px;
-  border-radius: var(--r-l);
-  background: rgb(var(--glass) / 0.15);
-  font-weight: 600;
-}
-.spots [aria-pressed='true'] {
-  background: rgb(var(--mint));
-  color: rgb(var(--shade));
-}
 /* The body page: the body above, and under it a sheet that never covers it. Lying down, they stand side by side. */
 .bodypage {
   display: flex;
@@ -1704,24 +1695,6 @@ i {
 .bodysheet-tabs [aria-selected='true'] {
   background: var(--surface);
   color: var(--accent);
-}
-.bodysheet .spots button,
-.bodysheet .signs :is(a, button) {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  color: var(--text);
-}
-.bodysheet .spots [aria-pressed='true'],
-.bodysheet .signs [aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--surface);
-}
-.bodysheet .signs button {
-  flex: none;
-  min-height: 48px;
-  padding: 6px 16px;
-  border-radius: var(--r-l);
 }
 .sent {
   display: grid;
@@ -1791,17 +1764,9 @@ i {
   padding: 2px 0 6px;
   scroll-snap-type: x proximity;
 }
-.signs a {
+.signs :is(a, button) {
   flex: none;
   scroll-snap-align: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 6px 16px;
-  border-radius: var(--r-l);
-  border: 1px solid rgb(var(--mint) / 0.4);
-  color: var(--stage-text);
-  text-decoration: none;
 }
 .signs a:only-child {
   margin: 0 auto;
@@ -1843,11 +1808,6 @@ i {
   border-radius: var(--r-m);
   background: rgb(var(--warm) / 0.18);
 }
-.ages button {
-  min-height: 44px;
-  padding: 4px 12px;
-  font-weight: 400;
-}
 .age-note {
   text-align: center;
   font-size: var(--t-s);
@@ -1870,40 +1830,6 @@ i {
   display: grid;
   gap: var(--g-s);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-}
-.insides a {
-  display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--g-m);
-  min-height: 80px;
-  height: 100%;
-  border-radius: var(--r-l);
-  overflow: hidden;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-}
-.insides img {
-  width: 80px;
-  height: 100%;
-  min-height: 80px;
-  object-fit: cover;
-  background: var(--pic);
-}
-.insides a > span {
-  padding: 10px 14px 10px 0;
-  display: grid;
-  gap: var(--g-xs);
-  line-height: 1.4;
-}
-.insides [data-now='true'] {
-  box-shadow: 0 0 0 3px var(--accent);
-  background: var(--soft);
-}
-.insides i {
-  color: var(--dim);
-  font-size: var(--t-s);
 }
 .where .over details {
   text-align: center;
@@ -1962,30 +1888,11 @@ i {
   gap: var(--g-s);
   width: 100%;
 }
-.picks button {
-  min-height: 58px;
-  padding: 8px 12px;
-  border-radius: var(--r-m);
-  background: rgb(var(--glass) / 0.14);
-  line-height: 1.35;
-  display: flex;
-  gap: var(--g-s);
-  align-items: center;
-  justify-content: center;
-  transition:
-    background 0.3s,
-    box-shadow 0.3s;
-}
 /* The things to touch are in the picture; their names stay small so that it can be seen. */
 .picks[data-kind='touch'] {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-}
-.picks[data-kind='touch'] button {
-  min-height: 44px;
-  padding: 4px 16px;
-  border-radius: var(--r-l);
 }
 .ask:has([data-kind='touch']) {
   min-height: 0;
@@ -1995,7 +1902,7 @@ i {
   font-size: var(--t-m);
 }
 .picks [data-lit='true'] {
-  background: rgb(rgb(var(--spot)) / 0.34);
+  background: rgb(var(--spot) / 0.34);
 }
 .picks [aria-pressed='true'] {
   box-shadow: inset 0 0 0 2px rgb(var(--mint));
@@ -2343,22 +2250,6 @@ input[type='range'] {
   flex-wrap: wrap;
   gap: var(--g-s);
 }
-.tabs button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--g-s);
-  flex: 1 0 auto;
-  min-height: 48px;
-  padding: 4px 12px;
-  border-radius: var(--r-m);
-  background: var(--surface);
-}
-.tabs [aria-pressed='true'] {
-  background: var(--text);
-  color: var(--bg);
-  font-weight: 600;
-}
 .parts ul {
   list-style: none;
   padding: 0;
@@ -2408,17 +2299,10 @@ input[type='range'] {
   cursor: pointer;
 }
 .seg span {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding: 4px 12px;
-  border-radius: var(--r-m);
-  background: var(--surface-2);
+  width: 100%;
 }
-.seg input:checked + span {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+.tabs button {
+  flex: 1 0 auto;
 }
 .seg input:focus-visible + span {
   outline: 3px solid var(--link);
@@ -2709,7 +2593,7 @@ dd {
   .btn.quiet,
   .btn.glass,
   .tile:not(.pic),
-  .feels a,
+  :is(.door, .feels a, .insides a),
   .seg span,
   .call-card {
     box-shadow: inset 0 0 0 2px var(--text);

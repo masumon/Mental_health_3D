@@ -3,7 +3,7 @@ import near from '../content/near.json';
 import type { Topic } from '../content';
 import { SourceList } from './common';
 import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { More, StoryCard, useShelf } from './lists';
 import { FEEL, NEAR, OPEN, seenIn, SPOTS } from './pick';
 
@@ -31,9 +31,10 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
   const main = OPEN.find((t) => t.main)!;
   return (
     <main className="page list" tabIndex={-1}>
-      <h1>{title}</h1>
-      <p className="lead line">{lead}</p>
-      <Listen lines={lines} onLine={setNow} />
+      <Head listen={<Listen lines={lines} onLine={setNow} />}>
+        <h1>{title}</h1>
+        <p className="lead line">{lead}</p>
+      </Head>
       <div className="nowrow">
         {beside ? (
           <a className="btn big first" href={`#/lesson/${main.id}/${main.beside}`}>

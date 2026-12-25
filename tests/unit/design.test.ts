@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EVIDENCE_IDS, contrast, tokens } from './design.helpers';
 import family from '../../src/content/family.json';
@@ -47,6 +47,14 @@ describe('one design for every page', () => {
     expect(names(/(--t-[\w-]+):/g).size, 'letter sizes').toBeLessThanOrEqual(7);
     expect(names(/(--r-[\w-]+):/g).size, 'corners').toBeLessThanOrEqual(4);
     expect(names(/(--[\w-]+): (?:#[0-9a-f]{6}|\d+ \d+ \d+);/g).size, 'colours at one time of day').toBeLessThanOrEqual(30);
+  });
+  it('puts the button that reads a page aloud beside its title, and nowhere else', () => {
+    for (const f of readdirSync('src/ui').filter((n) => n.endsWith('.tsx'))) {
+      const page = readFileSync(`src/ui/${f}`, 'utf8');
+      const all = page.match(/<(Listen|Again)\b/g)?.length ?? 0;
+      const beside = page.match(/listen=\{[^<]*<(Listen|Again)\b/g)?.length ?? 0;
+      expect(beside, f).toBe(all);
+    }
   });
 });
 describe('ways into a story', () => {

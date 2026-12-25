@@ -584,46 +584,58 @@ async function access(which) {
     problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
   };
   const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
+  // Three at a time: each page is looked at in a context of its own, so none can touch another.
+  const three = async (list, look) => {
+    const left = [...list];
+    await Promise.all(
+      [1, 2, 3].map(async () => {
+        for (let hash; (hash = left.shift());) await look(hash);
+      }),
+    );
+  };
   if (which === 'pages')
-    for (const hash of [
-      '#/',
-      '#/calm',
-      '#/practice',
-      '#/practice/muscle',
-      '#/topics/care',
-      '#/body',
-      '#/help',
-      '#/help/danger',
-      '#/help/talk',
-      '#/help/doctor',
-      '#/help/alone',
-      '#/calendar',
-      '#/feel',
-      '#/near',
-      '#/topics',
-      '#/adults',
-      '#/family',
-      '#/poster',
-      '#/sources',
-      '#/about',
-      '#/nowhere',
-      ...STORIES.map((id) => `#/lesson/${id}`),
-    ]) {
-      const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
-      await p
-        .locator('main')
-        .waitFor()
-        .catch(() => {
-          throw new Error(`${hash} has no page: ${p.errors}`);
-        });
-      await check(p, hash);
-      if (hash === '#/') {
-        await p.keyboard.press('Tab');
-        assert.match(await p.evaluate(() => document.activeElement.textContent), /মূল অংশে যান/);
-      }
-      clean(p, hash === '#/nowhere' ? [] : []);
-      await p.context().close();
-    }
+    await three(
+      [
+        '#/',
+        '#/calm',
+        '#/practice',
+        '#/practice/muscle',
+        '#/topics/care',
+        '#/body',
+        '#/help',
+        '#/help/danger',
+        '#/help/talk',
+        '#/help/doctor',
+        '#/help/alone',
+        '#/calendar',
+        '#/feel',
+        '#/near',
+        '#/topics',
+        '#/adults',
+        '#/family',
+        '#/poster',
+        '#/sources',
+        '#/about',
+        '#/nowhere',
+        ...STORIES.map((id) => `#/lesson/${id}`),
+      ],
+      async (hash) => {
+        const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
+        await p
+          .locator('main')
+          .waitFor()
+          .catch(() => {
+            throw new Error(`${hash} has no page: ${p.errors}`);
+          });
+        await check(p, hash);
+        if (hash === '#/') {
+          await p.keyboard.press('Tab');
+          assert.match(await p.evaluate(() => document.activeElement.textContent), /মূল অংশে যান/);
+        }
+        clean(p, hash === '#/nowhere' ? [] : []);
+        await p.context().close();
+      },
+    );
   if (which === 'lesson') {
     const l = await lesson({ context: { bypassCSP: true }, settings: { ...LITE, quality: 'off', textScale: 1.3 } });
     await check(l, 'player');

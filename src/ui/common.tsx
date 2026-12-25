@@ -81,6 +81,11 @@ export function PartCard({
           <h2>{part.name}</h2>
           <span lang="en">{part.term}</span>
         </div>
+        {onSpeak && (
+          <button className="hear" onClick={onSpeak} aria-label={`শুনুন: ${part.name}`}>
+            <Icon name="volume" />
+          </button>
+        )}
         <button className="icon" onClick={onClose} aria-label="তথ্য বন্ধ করুন">
           <Icon name="close" />
         </button>
@@ -91,12 +96,6 @@ export function PartCard({
           <Icon name="eye" />
           {isolated ? 'সব দেখান' : 'শুধু এটি দেখুন'}
         </button>
-        {onSpeak && (
-          <button className="btn quiet" onClick={onSpeak}>
-            <Icon name="volume" />
-            শুনুন
-          </button>
-        )}
       </div>
       <details>
         <summary>সূত্র</summary>

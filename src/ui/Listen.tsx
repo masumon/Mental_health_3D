@@ -1,8 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { hush, say, type Line } from '../narration/say';
 import { onVoicesChanged } from '../narration/voices';
 import { Icon } from './icons';
 import { getSettings, isReduced, updateSettings } from './settings';
+
+/** The top of a page: its title, at most one line under it, and beside them the one round button that reads the page aloud. */
+export const Head = ({ children, listen, mid }: { children: ReactNode; listen?: ReactNode; mid?: boolean }) => (
+  <div className={mid ? 'head mid' : 'head'}>
+    <div>{children}</div>
+    {listen}
+  </div>
+);
 
 /** Reads a page's choices one by one, so that nobody has to be able to read. `onLine` says which one is being read, -1 for none. */
 export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) => void }) {
@@ -69,16 +77,15 @@ export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) 
     }
   }, [key]);
   return (
-    <div className="listen">
-      <button className="btn quiet" onClick={on ? stop : start} aria-pressed={on}>
+    <>
+      <button className="hear" onClick={on ? stop : start} data-on={on} aria-label={on ? 'থামান' : 'শুনুন'}>
         <Icon name={on ? 'pause' : 'volume'} />
-        {on ? 'থামান' : 'শুনুন'}
       </button>
       {none && (
         <p className="fine" role="status">
           এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি। কীভাবে যোগ করবেন, তা "শোনা" সেটিংসে আছে।
         </p>
       )}
-    </div>
+    </>
   );
 }

@@ -3,7 +3,7 @@ import { GROUPS, TOPICS } from '../content';
 import { loadProblems, type Inside, type InsideData } from '../content/inside';
 import { Icon } from './icons';
 import { More, useShelf } from './lists';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { useInside } from './useInside';
 
 /** The place last looked at, until the app is closed: coming back finds the list as it was. */
@@ -28,20 +28,19 @@ export function InsideList() {
   };
   return (
     <main className="page list" tabIndex={-1}>
-      <h1>আমার ভেতরে কী হচ্ছে?</h1>
-      <p className="lead line">যেটা মেলে, সেটা ছুঁন।</p>
-      <div className="row">
-        {data && (
-          <Listen
-            lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
-            onLine={(i) => setNow(signs[i]?.id ?? '')}
-          />
-        )}
-        <a className="btn quiet" href="#/body">
-          <Icon name="body" />
-          শরীরে ছুঁয়ে দেখাই
-        </a>
-      </div>
+      <Head
+        listen={
+          data && (
+            <Listen
+              lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
+              onLine={(i) => setNow(signs[i]?.id ?? '')}
+            />
+          )
+        }
+      >
+        <h1>আমার ভেতরে কী হচ্ছে?</h1>
+        <p className="lead line">যেটা মেলে, সেটা ছুঁন।</p>
+      </Head>
       <div className="nowrow">
         <a className="btn big first" href="#/calm">
           <Icon name="leaf" />
@@ -58,7 +57,7 @@ export function InsideList() {
       {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
       {data && (
         <>
-          <div className="tabs" role="group" aria-label="কোথায় লাগে">
+          <div className="groups" role="group" aria-label="কোথায় লাগে">
             {data.groups.map((g) => (
               <button key={g.id} aria-pressed={g.id === group} onClick={() => pick(g.id)}>
                 {g.name}
@@ -67,6 +66,10 @@ export function InsideList() {
           </div>
           <Rows of={signs} stills={data.stills} now={now} />
           <More onClick={more} />
+          <a className="btn quiet wide" href="#/body">
+            <Icon name="body" />
+            শরীরে ছুঁয়ে দেখাই
+          </a>
           {!group && (
             <div className="folds">
               {data.paths.map((p) => (

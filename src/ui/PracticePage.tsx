@@ -5,7 +5,7 @@ import { setGuide } from '../world/guide';
 import { Again } from './Again';
 import { SourceList } from './common';
 import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { bn, useSettings } from './settings';
 import { live } from './spoken';
 import { steady } from './twice';
@@ -42,11 +42,12 @@ function Choose() {
   const [now, setNow] = useState(-1);
   return (
     <main className="help" tabIndex={-1}>
-      <h1>{practice.title}</h1>
+      <Head mid listen={<Listen lines={LIST} onLine={setNow} />}>
+        <h1>{practice.title}</h1>
+      </Head>
       <p className="lead">
         <span>{practice.lead}</span>
       </p>
-      <Listen lines={LIST} onLine={setNow} />
       <nav className="doors soft" aria-label={practice.title}>
         <a href="#/calm" data-now={now === 1}>
           <Icon name="leaf" />
@@ -59,11 +60,11 @@ function Choose() {
           </a>
         ))}
       </nav>
-      <div className="row">
+      <div className="pairs">
         <a className="btn glass" href="#/lesson/practice">
           গল্পে দেখি, কোনটা কীভাবে
         </a>
-        <a className="btn quiet" href="#/plan">
+        <a className="btn glass" href="#/plan">
           নিজের নোট লিখি
         </a>
       </div>
@@ -102,13 +103,14 @@ function Guided({ set }: { set: Practice }) {
         <Squeeze key={step.id} step={step} />
       ) : (
         <div className="say" aria-live={live()}>
-          <h1 className="rise" key={`${step.id}-a`}>
-            {step.text}
-          </h1>
+          <Head mid listen={<Again lines={lines} />}>
+            <h1 className="rise" key={`${step.id}-a`}>
+              {step.text}
+            </h1>
+          </Head>
           <p className="rise" key={`${step.id}-b`}>
             {step.more}
           </p>
-          <Again lines={lines} />
         </div>
       )}
       <div className="acts">

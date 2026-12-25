@@ -3,7 +3,7 @@ import family from '../content/family.json';
 import { holdBack } from './back';
 import { SourceList } from './common';
 import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { FEEL } from './pick';
 
 /** Said aloud it is often too hard, so the phone says it. What is touched here lives only while the page is open. */
@@ -28,15 +28,20 @@ export function FamilyPage({ id }: { id?: string }) {
   if (!show)
     return (
       <main className="page" tabIndex={-1}>
-        <h1>{family.pick}</h1>
-        <p className="lead line">ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
-        <Listen
-          lines={[
-            { id: 'ui-family-0', text: `${family.pick} ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।` },
-            ...choices.map((w, i) => ({ id: `ui-family-${topic?.id ?? 'any'}-${i + 1}`, text: `${w}।` })),
-          ]}
-          onLine={setNow}
-        />
+        <Head
+          listen={
+            <Listen
+              lines={[
+                { id: 'ui-family-0', text: `${family.pick} ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।` },
+                ...choices.map((w, i) => ({ id: `ui-family-${topic?.id ?? 'any'}-${i + 1}`, text: `${w}।` })),
+              ]}
+              onLine={setNow}
+            />
+          }
+        >
+          <h1>{family.pick}</h1>
+          <p className="lead line">ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
+        </Head>
         <div className="phrases" role="group" aria-label={family.pick}>
           {choices.map((w, i) => (
             <button key={w} aria-pressed={picked.includes(w)} data-now={now === i + 1} onClick={() => toggle(w)}>
@@ -63,10 +68,11 @@ export function FamilyPage({ id }: { id?: string }) {
   const first = picked.length ? 3 : 2;
   return (
     <main className="page showing" tabIndex={-1}>
-      <h1 ref={head} tabIndex={-1}>
-        {family.say}
-      </h1>
-      <Listen lines={lines} onLine={setNow} />
+      <Head listen={<Listen lines={lines} onLine={setNow} />}>
+        <h1 ref={head} tabIndex={-1}>
+          {family.say}
+        </h1>
+      </Head>
       {picked.length > 0 && (
         <ul className="mine" data-now={now === 1}>
           {picked.map((w) => (

@@ -89,7 +89,7 @@ Code লেখা: `withLayers` ([bodyLayers.ts](../src/content/bodyLayers.ts)),
 
 ## ভাগ ২. পুরো অ্যাপের চেহারা
 
-**চলছে (২৫ ডিসেম্বর):** নম্বর ১ শেষ। সব পাতা রং, কোণ, অক্ষর, ফাঁক (`gap`) আর ছায়া নেয় [styles.css](../src/ui/styles.css)-এর ওপরের এক সেট থেকে; `design.test.ts` তা ধরে রাখে। ভেতরের ফাঁক (`padding`) নম্বর ২-এ, জিনিস ধরে। পরের কাজ নম্বর ২, `src/ui/common.tsx` আর `Listen.tsx` থেকে। এই ভাগ শেষের আগে মেমরি বাড়া (ওপরের ছকে ১৪.৫%) কমাতে হবে: প্রতি বারে ~০.২ MB, DOM আর listener বাড়ে না, কারণ জানা নেই। ৮ পাতার ছবি: `node tools/page-sheet.mjs <নাম> [dawn/dusk/night] [চওড়া]`।
+**চলছে (২৫ ডিসেম্বর):** নম্বর ১ শেষ। সব পাতা রং, কোণ, অক্ষর, ফাঁক (`gap`) আর ছায়া নেয় [styles.css](../src/ui/styles.css)-এর ওপরের এক সেট থেকে; `design.test.ts` তা ধরে রাখে। নম্বর ২ শেষ: "শুনুন" এক গোল বোতাম, সব পাতায় শিরোনামের পাশে (`Head`, [Listen.tsx](../src/ui/Listen.tsx)); বাছার ঘর, ছবির সারি, বড় ও ছোট বোতামের একটাই নিয়ম [styles.css](../src/ui/styles.css)-এ, ভেতরের ফাঁকও সেখানে। পরের কাজ নম্বর ৩, [FeelPage.tsx](../src/ui/FeelPage.tsx) আর [InsideList.tsx](../src/ui/InsideList.tsx)-এর সাজ এক করা থেকে। এই ভাগ শেষের আগে মেমরি বাড়া (ওপরের ছকে ১৪.৫%) কমাতে হবে: প্রতি বারে ~০.২ MB, DOM আর listener বাড়ে না, কারণ জানা নেই। ৮ পাতার ছবি: `node tools/page-sheet.mjs <নাম> [dawn/dusk/night] [চওড়া]`।
 
 **ছবিতে যা পাওয়া গেছে** (৮ পাতা, ৩৯০ × ৮৪৪, ২৫ ডিসেম্বর):
 

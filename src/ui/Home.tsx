@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ReviewNote } from './common';
 import { Credit } from './Foot';
 import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import { getPlace } from './place';
 import { seeWelcomeAgain } from './seen';
 import { WAYS, picture } from './ways';
@@ -33,9 +33,10 @@ export function Home() {
     <main className="home" tabIndex={-1}>
       <section className="arrive">
         <div className="say">
-          <h1>এখানে কোনো তাড়া নেই</h1>
+          <Head mid listen={<Listen lines={LINES} onLine={setNow} />}>
+            <h1>এখানে কোনো তাড়া নেই</h1>
+          </Head>
           <p>এখন কেমন আছেন?</p>
-          <Listen lines={LINES} onLine={setNow} />
         </div>
         <div className="acts start">
           <a className="btn big first" href="#/calm" data-now={now === 1}>
@@ -84,7 +85,7 @@ export function Home() {
                 </li>
               ))}
             </ul>
-            <p className="row">
+            <p className="pairs">
               <a className="btn quiet" href="#/sources">
                 সূত্র ও প্রমাণ
               </a>
@@ -165,7 +166,7 @@ function Today() {
         {face && (
           <>
             <p>{face.say}</p>
-            <p className="row">
+            <p className="pairs">
               {face.to.map(([href, name]) => (
                 <a key={href} className="btn quiet" href={href}>
                   {name}

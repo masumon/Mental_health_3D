@@ -4,6 +4,7 @@ import emergency from '../config/emergency.json';
 import help from '../content/help.json';
 import { hush, say } from '../narration/say';
 import { Again } from './Again';
+import { Head } from './Listen';
 import { SourceList } from './common';
 import { Icon } from './icons';
 import { bn } from './settings';
@@ -86,8 +87,9 @@ export function HelpPage({ door }: { door?: string }) {
   if (!at)
     return (
       <main className="help" tabIndex={-1}>
-        <h1>{help.ask.text}</h1>
-        <Again lines={lines} onLine={setLine} />
+        <Head mid listen={<Again lines={lines} onLine={setLine} />}>
+          <h1>{help.ask.text}</h1>
+        </Head>
         <nav className="doors" aria-label="কোন সাহায্য">
           {ASKS.map((a, i) => (
             <a key={a.href} href={a.href} data-now={line === i + 1}>
@@ -100,8 +102,9 @@ export function HelpPage({ door }: { door?: string }) {
     );
   return (
     <main className="help" tabIndex={-1} data-door={at}>
-      <h1>{DOORS[at].title}</h1>
-      <Again lines={lines} onLine={setLine} />
+      <Head mid listen={<Again lines={lines} onLine={setLine} />}>
+        <h1>{DOORS[at].title}</h1>
+      </Head>
       {at === 'alone' && (
         <p className="lead">
           {texts.slice(1).map((t, i) => (

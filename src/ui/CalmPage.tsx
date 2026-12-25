@@ -3,6 +3,7 @@ import calm from '../content/calm.json';
 import { hush, say } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
+import { Head } from './Listen';
 import { SourceList } from './common';
 import { getPlace } from './place';
 import { bn, updateSettings, useSettings, type Settings } from './settings';
@@ -39,14 +40,15 @@ export function CalmPage() {
         <Breath text={step.text} more={step.more} onSkip={() => to(i + 1)} />
       ) : (
         <div className="say" aria-live={live()}>
-          <h1 className="rise" key={`${step.id}-a`}>
-            {step.text}
-          </h1>
+          <Head mid listen={<Again lines={lines} />}>
+            <h1 className="rise" key={`${step.id}-a`}>
+              {step.text}
+            </h1>
+          </Head>
           <p className="rise" key={`${step.id}-b`}>
             {step.more}
           </p>
           {'count' in step && <Tally key={step.id} n={step.count as number} />}
-          <Again lines={lines} />
         </div>
       )}
       <div className="acts">
@@ -112,7 +114,11 @@ function Tally({ n }: { n: number }) {
   return (
     <div className="tally" role="group" aria-label="একটা করে ছুঁন">
       {Array.from({ length: n }, (_, k) => (
-        <button key={k} aria-pressed={found.includes(k)} onClick={() => setFound(found.includes(k) ? found.filter((x) => x !== k) : [...found, k])}>
+        <button
+          key={k}
+          aria-pressed={found.includes(k)}
+          onClick={() => setFound(found.includes(k) ? found.filter((x) => x !== k) : [...found, k])}
+        >
           {bn(k + 1)}
         </button>
       ))}

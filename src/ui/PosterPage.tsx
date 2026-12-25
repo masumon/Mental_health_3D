@@ -3,7 +3,7 @@ import emergency from '../config/emergency.json';
 import family from '../content/family.json';
 import { SourceList } from './common';
 import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import './poster.css';
 
 const talk = emergency.helplines.filter((h) => h.door === 'talk');
@@ -15,9 +15,10 @@ export function PosterPage() {
   const lines = [p.title, ...p.steps.map((s) => s.text), p.danger].map((text, i) => ({ id: `ui-poster-${i}`, text }));
   return (
     <main className="page" tabIndex={-1}>
-      <Listen lines={lines} onLine={setNow} />
       <section className="poster" aria-labelledby="poster">
-        <h1 id="poster">{p.title}</h1>
+        <Head listen={<Listen lines={lines} onLine={setNow} />}>
+          <h1 id="poster">{p.title}</h1>
+        </Head>
         <ol>
           {p.steps.map((s, i) => (
             <li key={s.text} data-now={now === i + 1}>
