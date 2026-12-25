@@ -10,8 +10,9 @@ export type Pace = keyof typeof PACE;
 
 /** What a phone's Bengali voice does at rate 1, until this phone has been heard. */
 const USUAL = 2.5,
-  SLOWEST = 0.58,
   FASTEST = 1.15;
+/** A machine voice dragged slower than this breaks up and sounds like a machine. The rest of the slowness is silence. */
+const SLOWEST = { calm: 0.75, story: 0.82 } as const;
 const words = (s: string) => s.trim().split(/\s+/).length;
 export const sentences = (s: string) =>
   s
@@ -38,14 +39,14 @@ export class Paced implements VoiceProvider {
     return this.voice.canSpeak(o);
   }
   rate(pace: Pace, speed: number) {
-    return Math.min(FASTEST, Math.max(SLOWEST, PACE[pace].words / this.usual)) * speed;
+    return Math.min(FASTEST, Math.max(SLOWEST[pace], PACE[pace].words / this.usual)) * speed;
   }
   speak(o: SpeakOptions) {
     this.stop();
     const mine = this.turn,
       parts = sentences(o.text),
       pace = o.pace ?? 'story',
-      gap = PACE[pace].gap / Math.max(0.5, o.rate);
+      speed = Math.max(0.5, o.rate);
     const say = (i: number) => {
       let from = 0;
       const text = parts[i]!,
@@ -65,11 +66,13 @@ export class Paced implements VoiceProvider {
             n = words(text);
           // Very short sentences are mostly silence at both ends, and say little about speed.
           if (from && n >= 4 && took > 0.4) this.usual = Math.min(5, Math.max(1.2, this.usual * 0.5 + (n / took / rate) * 0.5));
+          // What the voice could not be slowed by is left as quiet after the sentence.
+          const owed = Math.max(0, n / PACE[pace].words - n / (this.usual * this.rate(pace, 1)));
           this.wait = setTimeout(() => {
             if (mine !== this.turn) return;
             if (i + 1 < parts.length) say(i + 1);
             else o.onEnd();
-          }, gap);
+          }, (PACE[pace].gap + owed * 1000) / speed);
         },
         onError: () => {
           if (mine === this.turn) o.onError();

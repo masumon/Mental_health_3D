@@ -67,6 +67,11 @@ describe('the pace people are spoken to in', () => {
     expect(wpm).toBeLessThan(80);
     expect(said).toHaveLength(12);
   });
+  it('never drags a voice so slow that it breaks up', () => {
+    const p = new Paced(phone(4).voice);
+    expect(p.rate('calm', 1)).toBe(0.75);
+    expect(p.rate('story', 1)).toBe(0.82);
+  });
   it('keeps stories moving, and still slower than the phone would', () => {
     const p = new Paced(phone(2.5).voice);
     expect(p.rate('story', 1)).toBeGreaterThan(p.rate('calm', 1));

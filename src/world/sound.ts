@@ -27,6 +27,7 @@ function seal(d: Float32Array, n: number) {
 export class SoundWorld {
   private readonly out: GainNode;
   private readonly duckBus: GainNode;
+  private readonly heartDuck: GainNode;
   private readonly natureBus: GainNode;
   private readonly musicBus: GainNode;
   private readonly wet: ConvolverNode;
@@ -56,7 +57,8 @@ export class SoundWorld {
     this.duckBus = this.bus(1, this.out);
     this.natureBus = this.bus(mix.nature, this.duckBus);
     this.musicBus = this.bus(mix.music, this.duckBus);
-    this.heartBus = this.bus(mix.heart, this.out);
+    this.heartDuck = this.bus(1, this.out);
+    this.heartBus = this.bus(mix.heart, this.heartDuck);
     this.toneBus = this.bus(0, this.duckBus);
     this.wet = c.createConvolver();
     this.wet.buffer = this.room();
@@ -85,6 +87,8 @@ export class SoundWorld {
   /** Quiet enough that a whispering voice is still clear. */
   duck(on: boolean) {
     this.ease(this.duckBus.gain, on ? 0.3 : 1, on ? 0.35 : 1.4);
+    // The drawn heart is part of the story, so it only steps back: still heard, never over the words.
+    this.ease(this.heartDuck.gain, on ? 0.5 : 1, on ? 0.35 : 1.4);
   }
   /** Everything fades away at once, for the quick way out of a page. */
   silence(s = 0.05) {
