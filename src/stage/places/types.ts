@@ -28,6 +28,8 @@ export interface Shot {
   tall?: P3;
   /** Lens in degrees. */
   fov?: number;
+  /** The thing looked at is far behind a person: nothing is left out of focus, or the face would be a smudge. */
+  deep?: boolean;
 }
 export interface PlaceLight {
   sun: string;

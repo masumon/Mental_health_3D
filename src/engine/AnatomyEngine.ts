@@ -94,6 +94,8 @@ export class AnatomyEngine {
   private speed = 1;
   private reduced: boolean;
   private viewId = '';
+  /** The shot looks past a person at something far behind: the lens keeps all of it sharp. */
+  private deep = false;
   private placeId = '';
   private touchKey = '';
   private inset = 0;
@@ -578,6 +580,7 @@ export class AnatomyEngine {
     const view = this.o.views[id];
     if (!shot && !view) return;
     this.viewId = id;
+    this.deep = shot?.deep ?? false;
     if (shot) {
       const f = this.fitShot(shot.radius, shot.fov);
       const d = this.fitMarks(shot.target, shot.dir, f.fov, f.distance);
@@ -792,7 +795,7 @@ export class AnatomyEngine {
     if (this.lens) {
       const there = this.stage?.presence ?? 0,
         inside = this.state?.stage?.inside ?? 0;
-      this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
+      this.lens.how.set(0.9, this.deep ? 0 : there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
       this.lens.focus = this.camera.position.distanceTo(this.controls.target);
       this.lens.render(this.scene, this.camera, this.shared.uTime.value);
     } else {

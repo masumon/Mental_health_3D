@@ -70,9 +70,14 @@ export default {
           ...inner,
           cue: { view: 'face', stage: { thoughts: ['থাকে না কেন?'] } },
         },
-        { text: 'তুলনা করলে শিশু টের পায়। নিজেকে ছোট ভাবে।', ev: ['rcpsych-slow-learning'], cue: { view: 'body', stage: { thoughts: [] } } },
+        {
+          text: 'তুলনা করলে শিশু টের পায়। নিজেকে ছোট ভাবে।',
+          ev: ['rcpsych-slow-learning'],
+          // The sister stands where this camera stands, and her back filled the picture: she is out for these two lines.
+          cue: { view: 'body', stage: { thoughts: [], away: without('hero', 'near', 'aunt') } },
+        },
         { text: 'আমার কি কোনো ভুল হয়েছিল?', ev: [], ...mother, cue: { view: 'near' } },
-        { text: 'বোন ঝুমুর একটা জিনিস দেখেছে। ছুঁয়ে গুনলে ভাই পারে।', ev: [], cue: { view: 'sister' } },
+        { text: 'বোন ঝুমুর একটা জিনিস দেখেছে। ছুঁয়ে গুনলে ভাই পারে।', ev: [], cue: { view: 'sister', stage: { away: without('hero', 'near', 'aunt', 'sister') } } },
       ],
     },
     {

@@ -161,7 +161,7 @@ export const thala: PlaceMaker = (o) => {
       over: { target: [-0.38, 0.98, 0.12], dir: [0.16, 0.14, 1], radius: 0.64, fov: 44 },
       by: { target: [-0.77, 1.12, 0.1], dir: [0.34, 0.05, 1], radius: 0.3, fov: 37 },
       father: { target: [1.45, 1.1, 0.54], dir: [-1, 0.08, 0.62], radius: 0.34, fov: 40 },
-      plate: { target: [0.0, 0.74, 0.52], dir: [0.08, 0.62, 1], radius: 0.36, fov: 40 },
+      plate: { target: [0.0, 0.9, 0.4], dir: [0.08, 0.52, 1], radius: 0.47, fov: 40 },
       // From her own eyes, down at the plate.
       hers: { target: [0, 0.68, 0.64], dir: [0.03, 1, -0.62], radius: 0.3, fov: 46 },
       bowl: { target: [0.2, 0.76, 0.5], dir: [0.02, 0.62, 1], radius: 0.4, fov: 42 },

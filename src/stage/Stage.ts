@@ -244,7 +244,7 @@ export class Stage {
     return this.current?.place.shots;
   }
   /** A shot in the coordinates of the anatomy scene, or null when the id is not one. */
-  shot(id: string, place?: PlaceId, tall = false): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number } | null {
+  shot(id: string, place?: PlaceId, tall = false): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number; deep: boolean } | null {
     const b = place ? this.places.get(place) : this.current;
     const s = b?.place.shots[id];
     if (!b || !s) return null;
@@ -253,6 +253,7 @@ export class Stage {
       dir: new THREE.Vector3(...s.dir),
       radius: s.radius * STAGE_SCALE,
       fov: s.fov ?? 30,
+      deep: s.deep ?? false,
     };
   }
 

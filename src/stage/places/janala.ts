@@ -317,9 +317,8 @@ export const janala: PlaceMaker = ({ high, u }) => {
   const morning = halo('#ffd09a', 2.8, [(W0 + W1) / 2, 1.55, Z0 + 0.12]),
     warm = halo('#ffbe78', 1.5, [LAMP[0], LAMP[1] - 0.03, LAMP[2] + 0.12]),
     glow = halo('#ffb070', 3.2, [-0.5, 1.0, 0.1]),
-    screen = halo('#8fc4ff', 0.6, [HAND[0], HAND[1] + 0.06, HAND[2] + 0.02]),
-    face = halo('#7fb4f2', 0.48, [-0.02, 1.12, 0.17]);
-  group.add(dome, town, garden, light, morning, warm, glow, screen, face);
+    screen = halo('#a9ccf0', 0.6, [HAND[0], HAND[1] + 0.06, HAND[2] + 0.02]);
+  group.add(dome, town, garden, light, morning, warm, glow, screen);
   let dawn = 0,
     lamp = 1,
     held = 1;
@@ -403,8 +402,7 @@ export const janala: PlaceMaker = ({ high, u }) => {
       held = to(held, st.poses.hero === 'phone' ? 1 : 0, 3);
       warm.material.opacity = 0.62 * lamp * dim;
       glow.material.opacity = 0.2 * lamp * dim;
-      screen.material.opacity = 0.5 * held * (1 - 0.7 * dawn) * dim;
-      face.material.opacity = 0.2 * held * (1 - 0.8 * dawn) * dim;
+      screen.material.opacity = 0.32 * held * (1 - 0.7 * dawn) * dim;
       lit.opacity = 0.92 * dawn * dim;
       morning.material.opacity = 0.5 * dawn * dim;
     },
