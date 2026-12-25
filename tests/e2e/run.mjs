@@ -385,6 +385,12 @@ const suites = {
       if (tried.at(-1)) break;
     }
     assert.ok(tried.at(-1), `touching the model picks a place: ${tried}`);
+    // The second name on the sheet: a messenger is drawn on the same body and told in words.
+    await p.getByRole('tab', { name: 'বার্তা' }).click();
+    await btn(p, 'কর্টিসল').click();
+    await p.locator('.sent').getByText('কোথা থেকে').waitFor();
+    await until(p, (e) => e.state.paths.includes('cortisol'));
+    await p.getByRole('tab', { name: 'অনুভূতি' }).click();
     await p.locator('.then a[href^="#/lesson/"]').click();
     await p.locator('.intro').or(p.locator('.dock')).first().waitFor();
     clean(p);

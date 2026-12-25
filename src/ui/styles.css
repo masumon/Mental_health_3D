@@ -1532,6 +1532,107 @@ i {
   background: #cfe6da;
   color: #14302b;
 }
+/* The body page: the body above, and under it a sheet that never covers it. Lying down, they stand side by side. */
+.bodypage {
+  display: flex;
+  flex-direction: column;
+}
+.lesson.bodypage > .stage {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+}
+.bodypage .tools {
+  top: calc(max(6px, env(safe-area-inset-top)) + 58px);
+  bottom: auto;
+  flex-direction: column;
+}
+.bodysheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  max-height: 47dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 16px 14px;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+.bodysheet[data-low='true'] > :not(.bodysheet-tabs) {
+  display: none;
+}
+.bodysheet-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--surface-2);
+}
+.bodysheet-tabs button {
+  min-height: var(--tap);
+  border-radius: 99px;
+  font-weight: 600;
+}
+.bodysheet-tabs [aria-selected='true'] {
+  background: var(--surface);
+  color: var(--accent);
+}
+.bodysheet .spots button,
+.bodysheet .signs :is(a, button) {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.bodysheet .spots [aria-pressed='true'],
+.bodysheet .signs [aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+.bodysheet .signs button {
+  flex: none;
+  min-height: 48px;
+  padding: 6px 16px;
+  border-radius: 24px;
+}
+.sent {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+.sent .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  padding: 0;
+}
+.sent .key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+@media (orientation: landscape) {
+  .bodypage {
+    flex-direction: row;
+  }
+  .bodysheet {
+    flex: 1;
+    max-height: none;
+    /* A margin, not padding: what is scrolled must not pass under the help button. */
+    margin-top: 60px;
+    border-radius: 24px 0 0;
+  }
+  .lesson.bodypage > .stage {
+    flex: 1.1;
+  }
+}
 /* What is happening inside: one step at a time, few words, the picture above them. */
 .signs {
   display: flex;

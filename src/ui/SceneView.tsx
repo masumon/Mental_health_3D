@@ -254,6 +254,9 @@ export function SceneView(p: Props) {
           <button onClick={() => e.current?.zoomBy(1.25)} aria-label="দূরে নিন">
             <Icon name="minus" />
           </button>
+          <button onClick={() => e.current?.rotateBy(Math.PI / 4, 0)} aria-label="ঘোরান">
+            <Icon name="replay" />
+          </button>
           <button onClick={() => e.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন">
             <Icon name="reset" />
           </button>
