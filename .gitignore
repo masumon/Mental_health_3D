@@ -9,3 +9,4 @@ android/.gradle/
 test-results/
 voice-build/
 .venv-voice/
+__pycache__/

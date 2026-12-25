@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 
-/** Lets the page colour the phone's own bars like the light it shows. It takes a colour and nothing else. */
+/** Lets the page colour the phone's own bars like the light it shows, and read how large the person likes their letters. */
 final class Shell {
   private final MainActivity activity;
   private final View root;
@@ -27,6 +27,12 @@ final class Shell {
         activity.whenOpen(() -> paint(c));
       }
     });
+  }
+
+  /** The phone's own letter size. The page takes it once, as its first choice; after that its own setting decides. */
+  @JavascriptInterface
+  public float textScale() {
+    return activity.getResources().getConfiguration().fontScale;
   }
 
   @SuppressWarnings("deprecation")

@@ -34,6 +34,8 @@ export interface Settings {
   keep: boolean;
 }
 const KEY = 'mind3d.settings.v2';
+/** The phone's letter size as the nearest of the app's own steps. */
+export const scaleFrom = (phone = 1): Settings['textScale'] => (phone >= 1.4 ? 1.5 : phone >= 1.23 ? 1.3 : phone >= 1.08 ? 1.15 : 1);
 const defaults: Settings = {
   world: 'auto',
   light: 1,
@@ -46,7 +48,8 @@ const defaults: Settings = {
   pace: 4,
   quality: 'auto',
   motion: 'auto',
-  textScale: 1,
+  // Only the Android app can ask the phone. A browser applies the phone's size to the page by itself.
+  textScale: scaleFrom(typeof window === 'undefined' ? 1 : window.MindShell?.textScale?.()),
   captions: 'on',
   speed: 1,
   stops: false,
@@ -105,8 +108,8 @@ export function soundWish(s = current): SoundWish {
 }
 declare global {
   interface Window {
-    /** The Android shell. Only looks go through it: the colour behind the clock and the phone's own buttons. */
-    MindShell?: { bars(colour: string): void };
+    /** The Android shell. Only looks go through it: the bars' colour, and the phone's letter size. */
+    MindShell?: { bars(colour: string): void; textScale?(): number };
   }
 }
 const BAR: Record<WorldName, string> = { dawn: '#eef2eb', dusk: '#2b2839', night: '#14232b' };
