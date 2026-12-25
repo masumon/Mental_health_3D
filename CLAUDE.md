@@ -4,7 +4,7 @@ Short 3D stories in Bengali about mind, brain and body, for people in Bangladesh
 
 **Aim:** the person is living 3D, outside and inside (brain, organs, hormones, layer by layer); the room may be a picture or video. Few words. Real, calm, smooth on a phone. Answer the owner in short, plain Bengali.
 
-**To work:** use the `next-step` skill (`/next-step`). It also answers "নির্দেশনা পড়ুন", "কাজ শুরু করুন" and "চালিয়ে যান". One piece a chat, then `/clear`.
+**To work:** use the `next-step` skill (`/next-step`). It also answers "নির্দেশনা পড়ুন", "কাজ শুরু করুন" and "চালিয়ে যান". One row of "দ্রুত পথ" in `docs/plan.md` a chat, then `/clear`.
 
 **No phone for now (25 December 2026):** use the Android emulator on this PC, never wait for a phone. Mark a step ◐ when only its real-phone lines are left; they wait in `docs/not-tested.md`, "ফোন হাতে এলে". Emulator numbers are not phone numbers.
 
