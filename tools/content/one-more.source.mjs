@@ -293,7 +293,7 @@ export default {
       interaction: {
         type: 'touch',
         prompt: 'চারটা জিনিস ছুঁয়ে দাও। দরজাগুলো একে একে বন্ধ হোক।',
-        note: 'একদিনে সব করতে হবে না। একটা দিয়ে শুরু করলেও হয়।',
+        note: 'এক দিনে সব করতে হবে না। একটা দিয়ে শুরু করলেও হয়।',
         done: 'সব দরজা বন্ধ। ঘরটা আবার দেখা যায়।',
         cue: { view: 'things', stage: { glow: ['charge', 'ball'], poses: { hero: 'sit' } } },
         from: { stretch: 0.4 },

@@ -103,11 +103,11 @@ export default {
         type: 'touch',
         prompt: 'একটা একটা চিহ্ন ছুঁয়ে চিনে নিন',
         done: 'চেনা থাকলে আগেই থামা যায়।',
-        note: 'একদিনের বদল মানেই অসুখ ফেরা নয়।',
+        note: 'এক দিনের বদল মানেই অসুখ ফেরা নয়।',
         cue: { view: 'steps' },
         from: { stretch: 0.8 },
         spots: [
-          { mark: 'dhap-ek', name: 'ঘুম কমছে', reply: 'কয়েক রাত পরপর? কাউকে জানান।', evidence: ['nhsborders-relapse'] },
+          { mark: 'dhap-ek', name: 'ঘুম কমছে', reply: 'পরপর কয়েক রাত? কাউকে জানান।', evidence: ['nhsborders-relapse'] },
           { mark: 'dhap-dui', name: 'মন বসছে না', reply: 'কাজ কমান, বিরতি বাড়ান।', evidence: ['nhsborders-relapse', 'rethink-recovery'] },
           { mark: 'dhap-tin', name: 'আচরণ বদলাচ্ছে', reply: 'এটা অনেক সময় ঘরের মানুষ আগে দেখেন।', evidence: ['nhsborders-relapse'] },
           { mark: 'dhap-char', name: 'কথা কমছে', reply: 'একজনকে শুধু লিখুন: আজ ভালো নেই।', evidence: ['rethink-recovery'] },
@@ -134,7 +134,7 @@ export default {
           cue: { view: 'talk', stage: { glow: ['paper'], poses: { hero: 'explain', near: 'toRight' } } },
         },
         {
-          text: 'ওষুধের কোনো বদল ডাক্তারের সঙ্গে কথা বলে।',
+          text: 'ওষুধে কোনো বদল আনতে হলে আগে ডাক্তারের সঙ্গে কথা।',
           ev: ['nhs-antidepressant-stop'],
           cue: { view: 'face', stage: { glow: [], poses: { hero: 'sit' } } },
         },
@@ -160,7 +160,7 @@ export default {
           cue: { view: 'table', stage: { glow: ['chobi'] } },
         },
         { text: 'মা-বাবাও চিকিৎসার অংশ।', ev: ['nimh-children'], cue: { view: 'pair', stage: { glow: [] } } },
-        { text: 'প্রথম সপ্তাহে দুইটা ক্লাস। তারপর দেখি।', ev: ['evelina-school', 'youngminds-school'], ...teacher, cue: { view: 'apa' } },
+        { text: 'প্রথম সপ্তাহে দুটো ক্লাস। তারপর দেখি।', ev: ['evelina-school', 'youngminds-school'], ...teacher, cue: { view: 'apa' } },
         {
           text: 'বন্ধুরা জিজ্ঞেস করলে বলব, শরীর ভালো ছিল না।',
           ev: ['evelina-school'],
@@ -240,7 +240,7 @@ export default {
       segments: [
         { text: 'আমার কি বিয়ে হবে?', ev: [], ...hero, cue: { view: 'face' } },
         {
-          text: 'অসুখ খুব গুরুতর না হলে, মনের অসুখ থাকা বেশির ভাগ মানুষেরই বিয়ে হয়। পাশের দেশের একটা লেখা এটাই বলে।',
+          text: 'পাশের দেশের একটা লেখা বলছে, মনের অসুখ খুব গুরুতর না হলে বেশির ভাগ মানুষেরই বিয়ে হয়।',
           ev: ['sharma-2015'],
           cue: { view: 'trio' },
         },
@@ -266,7 +266,7 @@ export default {
           cue: { view: 'pair' },
         },
       ],
-      note: 'আইনের কথা ছোট করে বলা। নিজের ঘটনায় আইনের মানুষের পরামর্শ নিন।',
+      note: 'আইনের কথা ছোট করে বলা। নিজের ঘটনায় আইনজীবীর পরামর্শ নিন।',
     },
     {
       id: 'rc-close',
@@ -297,7 +297,7 @@ export default {
     {
       id: 'q1',
       question: 'আবার খারাপ লাগছে। এর মানে?',
-      options: ['সব চেষ্টা বৃথা', 'পথের একটা নামা, আগে জানাই', 'আমারই দোষ'],
+      options: ['সব চেষ্টা বৃথা', 'পথে একবার নামা, আগেই জানাব', 'আমারই দোষ'],
       answer: 1,
       explain: 'পিছিয়ে যাওয়া পথেরই অংশ। আগে জানালে আগে সাহায্য মেলে।',
       scene: 'rc-again',

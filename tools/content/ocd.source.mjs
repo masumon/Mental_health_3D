@@ -95,7 +95,7 @@ export default {
           cue: { physiology: uneasy, stage: { stretch: 0.75, mood: 0.2, poses: { hero: 'standing' } } },
         },
         {
-          text: 'যতবার ধোয়া, কাঁটার পথ তত গভীর।',
+          text: 'যতবার ধোয়, কাঁটার পথ তত গভীর হয়।',
           ev: ['mind-ocd-friends', 'cntw-ocd'],
           cue: { physiology: rising, stage: { stretch: 1, mood: 0.3 } },
         },
@@ -216,7 +216,7 @@ export default {
           cue: moment('a-thought', { labels: [], stage: { ...alone, stretch: 0, poses: { hero: 'standing' } } }),
         },
         {
-          text: 'এমন অনাহূত চিন্তা প্রায় সবার মনেই কখনো না কখনো আসে।',
+          text: 'এমন না চাওয়া চিন্তা প্রায় সবার মনেই কখনো না কখনো আসে।',
           ev: ['nhs-ocd-symptoms'],
           cue: leave('street', { ...alone, stretch: 0 }),
         },
@@ -319,7 +319,7 @@ export default {
         },
         { text: 'সবচেয়ে কম ভয়টা আগে। প্রশিক্ষিত থেরাপিস্ট পাশে থাকেন।', ev: ['nhs-ocd-treatment'], cue: { view: 'pair' } },
         {
-          text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ বুঝতে ১২ সপ্তাহও লাগতে পারে, নিজে বন্ধ করবেন না।',
+          text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ হচ্ছে কি না বুঝতে ১২ সপ্তাহও লাগতে পারে। নিজে বন্ধ করবেন না।',
           ev: ['nhs-ocd-treatment'],
           cue: { view: 'face' },
         },

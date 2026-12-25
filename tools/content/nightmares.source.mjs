@@ -168,7 +168,7 @@ export default {
             text: 'এটা স্বপ্ন ছিল। তুই ঘরেই আছিস।',
             fits: true,
             cue: { view: 'pair', stage: { ...sitting } },
-            reply: 'সে এখন কোথায় আছে, সেটা মনে করিয়ে দেওয়া। এতে ভয় নামে।',
+            reply: 'সে এখন কোথায় আছে, সেটা মনে করিয়ে দেওয়াই ভালো। এতে ভয় কমে।',
             evidence: ['nhsinform-grounding', 'mindwell-helper'],
           },
           {
@@ -251,7 +251,7 @@ export default {
       interaction: {
         type: 'touch',
         prompt: 'এবার স্বপ্নটা বদলান। চারটা জিনিস ছুঁয়ে দিন।',
-        note: 'পদ্ধতিটা বেশি পরীক্ষা করা হয়েছে বড়দের ওপর।',
+        note: 'এই পদ্ধতির বেশির ভাগ গবেষণা বড়দের নিয়ে।',
         done: 'একই স্বপ্ন, নতুন শেষ।',
         cue: { view: 'touch', stage: { place: 'shopno', away: ['near'], poses: { hero: 'free' } } },
         from: { stretch: 1, mood: 0.35 },
@@ -354,13 +354,13 @@ export default {
         { text: 'দুঃস্বপ্ন নিয়মিত এলে, আর ঘুম বা দিন নষ্ট করলে ডাক্তার দেখান।', ev: ['nhs-nightmares', 'cleveland-nightmare'] },
         {
           id: 'dr-help-1b',
-          text: 'ঘন ঘন হলে দিনে ঝিমুনি আসতে পারে, পড়া আর মেজাজে টান পড়তে পারে, শুতেও ভয় লাগতে পারে।',
+          text: 'ঘন ঘন হলে দিনে ঝিমুনি আসতে পারে। পড়া আর মেজাজে টান পড়তে পারে, শুতেও ভয় লাগতে পারে।',
           ev: ['mayo-nightmare'],
           cue: moment('low-energy'),
         },
         { text: 'কোনো ভয়ের ঘটনার পর শুরু হয়েছে? আজ বলতে না চাইলেও চলবে।', ev: ['nhs-nightmares'], ...doctor, cue: leave('doctor') },
         {
-          text: 'পেছনে পুরোনো আঘাত থাকতে পারে, কোনো ওষুধও থাকতে পারে।',
+          text: 'পেছনে মনের পুরোনো আঘাত থাকতে পারে, কোনো ওষুধের প্রভাবও থাকতে পারে।',
           ev: ['nhs-nightmares', 'cleveland-nightmare'],
           cue: { view: 'talk' },
         },

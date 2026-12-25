@@ -38,7 +38,7 @@ export default {
         { text: 'কী রে বাবা, গলাটা এমন কেন?', ev: [], ...caller, cue: { view: 'desk', stage: { poses: { hero: 'call' } } } },
         { text: 'না মা। কিছু হয়নি।', ev: [], ...me, cue: { view: 'face', stage: { mood: 0.3 } } },
         {
-          text: 'মাকে কী বলব? আর কত বার?',
+          text: 'মাকে কী বলব? আর কতবার?',
           ev: [],
           ...inner,
           cue: { view: 'face', physiology: heavy, stage: { poses: { hero: 'press' }, thoughts: ['এবারও না', 'বয়স যাচ্ছে'] } },
@@ -63,12 +63,12 @@ export default {
           cue: { view: 'wide', physiology: heavy, stage: { poses: { hero: 'ground' }, stretch: 0.7, mood: 0.35 } },
         },
         {
-          text: 'বিদেশে টাকা আসে। মনের ভার কমে, এমন নয়। মতলবের এক গবেষণাও তাই বলে।',
+          text: 'বিদেশে গেলে টাকা আসে। তাতে মনের ভার কমে, এমন নয়। মতলবের এক গবেষণাও তাই বলে।',
           ev: ['kuhn-2020'],
           cue: { view: 'picture', stage: { glow: ['picture'] } },
         },
       ],
-      note: 'গবেষণাটা এক এলাকার। বিদেশে গেলেই মন খারাপ হয়, এমন প্রমাণ এটা দেয় না।',
+      note: 'গবেষণাটা এক এলাকার। বিদেশে গেলেই মন খারাপ হয়, এটা তা প্রমাণ করে না।',
     },
     {
       id: 'mn-sack',
@@ -117,7 +117,7 @@ export default {
           {
             text: 'কাজ নেই, বা ফল আসছে না',
             cue: { view: 'hero', stage: { stretch: 0.8, thoughts: ['কাজ'] } },
-            reply: 'ফল একটা পরীক্ষার। আপনার পুরো দাম নয়। একজনকে আজ বলুন।',
+            reply: 'ফলটা একটা পরীক্ষার, আপনার দামের নয়। আজ একজনকে বলুন।',
             evidence: ['nhs-low-mood'],
           },
           {
@@ -129,7 +129,7 @@ export default {
           {
             text: 'বুকে হঠাৎ জোর চাপ',
             cue: { view: 'chest', overlay: 'emergency', stage: { stretch: 0.8, glow: ['hot-chest'] } },
-            reply: 'বুকে নতুন চাপ বা ব্যথাকে শুধু টেনশন ধরবেন না। এখনই ৯৯৯।',
+            reply: 'বুকে নতুন চাপ বা ব্যথাকে শুধু টেনশন ভাববেন না। এখনই ৯৯৯।',
             evidence: ['nhs-heart-attack', 'bd-999'],
           },
         ],
@@ -222,7 +222,7 @@ export default {
           },
         },
         {
-          text: 'এটা খারাপ মানুষ হওয়া নয়।',
+          text: 'এর মানে আপনি খারাপ মানুষ নন।',
           ev: ['rcpsych-depression'],
           cue: { ...back('hero', { stretch: 0.9, poses: { hero: 'footing' } }), physiology: heavy },
         },
@@ -242,7 +242,7 @@ export default {
         { text: 'সবাই হাসল। জাহাঙ্গীরও হাসলেন।', ev: [], cue: { view: 'pair', stage: { poses: { hero: 'shrug' } } } },
         { text: 'হাসিটা মুখেই থাকল।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'tired' }, mood: 0.25 } } },
         {
-          text: 'পুরুষকেই কর্তা থাকতে হবে, এই ধারণা আর মন খারাপ একসঙ্গে দেখা গেছে। বাংলাদেশের গবেষণাতেই।',
+          text: '“পুরুষকেই কর্তা থাকতে হবে”, এই ধারণা আর মন খারাপ একসঙ্গে দেখা গেছে বাংলাদেশের গবেষণাতেই।',
           ev: ['james-hawkins-2018'],
           cue: { view: 'land' },
         },
@@ -376,7 +376,7 @@ export default {
         { text: 'দুই মাস।', ev: [], ...me, cue: { view: 'face' } },
         { text: 'দুই সপ্তাহের বেশি মন খারাপ, ঘুম বা কাজ আটকালে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'nhs-depression'], cue: { view: 'talk' } },
         {
-          text: 'এটা দুর্বলতা নয়। কথা বলে চিকিৎসা আছে, দরকার হলে ওষুধও।',
+          text: 'এটা দুর্বলতা নয়। কথা বলার চিকিৎসা আছে, দরকার হলে ওষুধও।',
           ev: ['nhs-depression', 'rcpsych-depression'],
           ...doctor,
           cue: { view: 'doctor' },
@@ -421,7 +421,7 @@ export default {
     {
       term: 'খিটখিটে মেজাজ',
       en: 'Irritability',
-      meaning: 'অল্প কথায় রাগ উঠে আসা। কখনো কখনো এটা বিষণ্নতার লক্ষণ।',
+      meaning: 'অল্প কথাতেই রেগে যাওয়া। কখনো কখনো এটা বিষণ্নতার লক্ষণ।',
       evidence: ['nimh-men', 'mayo-male-depression'],
     },
     { term: 'চাপ', en: 'Stress', meaning: 'কঠিন কিছুর সামনে শরীর আর মনের তৈরি হয়ে ওঠা। অনেক দিন চললে ক্লান্ত করে।', evidence: ['apa-stress'] },

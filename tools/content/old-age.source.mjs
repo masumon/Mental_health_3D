@@ -58,7 +58,7 @@ export default {
         { text: 'তারপর রাবেয়াও চলে গেল।', ev: [], ...inner, cue: { stage: { stretch: 0.75, mood: 0.3, poses: { hero: 'ground' } } } },
         { text: 'এখন কানেও কম শোনেন। আড্ডায় আর যান না।', ev: ['nia-connect'], cue: { stage: { stretch: 1 } } },
         {
-          text: 'বয়স্ক মানুষের প্রায় চারজনে একজন এমন একা। আপনি একমাত্র নন।',
+          text: 'প্রতি চারজন বয়স্ক মানুষের প্রায় একজন এমন একা। শুধু আপনি নন।',
           ev: ['who-older'],
           cue: { view: 'face', stage: { poses: { hero: 'tired' } } },
         },
@@ -286,7 +286,7 @@ export default {
           cue: { view: 'pair', stage: { place: 'dawa', stretch: 0.75, away: ['by'], poses: { hero: 'toLeft', near: 'listen' } } },
         },
       ],
-      note: 'রঙিন উঠানটা তাঁর মনে থাকা দিন। ঠিক এমনই ছিল, তা নয়।',
+      note: 'রঙিন উঠানটা তাঁর মনে যেমন আছে, তেমন। আসলে ঠিক এমনই ছিল, তা নয়।',
     },
     {
       id: 'oa-belief',
@@ -305,7 +305,7 @@ export default {
         { text: 'থাকবেই, এমন নয়।', ev: ['nia-depression'], cue: { view: 'face', stage: { poses: { hero: 'notice', by: 'standing' } } } },
         {
           id: 'oa-belief-2b',
-          text: 'মন খারাপের রোগে মস্তিষ্কের কয়েকটা জালের যোগাযোগ বদলায়।',
+          text: 'মন খারাপের রোগে মস্তিষ্কের কয়েকটা অংশের যোগাযোগ বদলায়।',
           ev: ['kaiser-2015'],
           cue: moment('thinking-dims', { age: 'older' }),
         },
@@ -478,7 +478,7 @@ export default {
     {
       term: 'হঠাৎ বিভ্রান্তি',
       en: 'Delirium',
-      meaning: 'কয়েক ঘণ্টা বা দিনে মাথা এলোমেলো হওয়া। এটা জরুরি অবস্থা।',
+      meaning: 'কয়েক ঘণ্টা বা কয়েক দিনে মাথা এলোমেলো হয়ে যাওয়া। এটা জরুরি অবস্থা।',
       evidence: ['nhsw-confusion', 'healthdirect-delirium'],
     },
   ],
@@ -497,7 +497,7 @@ export default {
       question: 'দাদা একই গল্প আবার বলছেন। কোনটা ভালো?',
       options: ['বলেছ তো আগে', 'আজ কী বার, বলো তো', 'তারপর কী হলো?'],
       answer: 2,
-      explain: 'শোনা আর ছোট প্রশ্নে তিনি একা থাকেন না।',
+      explain: 'মন দিয়ে শুনলে আর ছোট একটা প্রশ্ন করলে তাঁর একা লাগা কমে।',
       scene: 'oa-outside',
       evidence: ['alz-talk'],
     },
