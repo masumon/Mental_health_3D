@@ -13,6 +13,8 @@ export interface Mix {
 /** Sa Re Ga Pa Dha over two octaves, from a low D. A tune on these five notes cannot clash. */
 const SCALE = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.26, 739.99, 880];
 const TAU = Math.PI * 2;
+/** Hz. */
+export const LOWEST = 190;
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 /** Blends the end of a loop into its start, so it has no click and no seam. */
@@ -55,8 +57,14 @@ export class SoundWorld {
     this.out = this.bus(1, limit);
     limit.connect(c.destination);
     this.duckBus = this.bus(1, this.out);
-    this.natureBus = this.bus(mix.nature, this.duckBus);
-    this.musicBus = this.bus(mix.music, this.duckBus);
+    // A phone's small speaker only rattles at the low notes, so place and tune are cut below them.
+    const low = c.createBiquadFilter();
+    low.type = 'highpass';
+    low.frequency.value = LOWEST;
+    low.Q.value = 0.7;
+    low.connect(this.duckBus);
+    this.natureBus = this.bus(mix.nature, low);
+    this.musicBus = this.bus(mix.music, low);
     this.heartDuck = this.bus(1, this.out);
     this.heartBus = this.bus(mix.heart, this.heartDuck);
     this.toneBus = this.bus(0, this.duckBus);
@@ -150,7 +158,7 @@ export class SoundWorld {
     } else if (next === 'night') {
       layer(
         this.loop('crickets', 11, (l, r) => this.crickets(l, r)),
-        0.55,
+        0.34,
         'lowpass',
         5200,
         0.4,
@@ -423,14 +431,14 @@ export class SoundWorld {
   private crickets(l: Float32Array, r: Float32Array) {
     const rate = this.c.sampleRate;
     for (const [hz, every, pulses, pan, amp] of [
-      [4150, 0.92, 3, 0.2, 0.07],
-      [4480, 1.31, 4, 0.85, 0.05],
-      [3870, 2.35, 7, 0.55, 0.035],
+      [4150, 1.4, 2, 0.2, 0.06],
+      [4480, 2.2, 3, 0.85, 0.04],
+      [3870, 3.6, 3, 0.55, 0.028],
     ] as const) {
       for (let t = rnd(0, every); t < l.length / rate - 1; t += every * rnd(0.94, 1.06))
         for (let p = 0; p < pulses; p++) {
-          const at = Math.floor((t + p * 0.043) * rate),
-            n = Math.floor(0.03 * rate);
+          const at = Math.floor((t + p * 0.085) * rate),
+            n = Math.floor(0.055 * rate);
           for (let i = 0; i < n; i++) {
             const v = amp * Math.sin((TAU * hz * i) / rate) * Math.sin((Math.PI * i) / n) ** 2;
             l[at + i]! += v * (1 - pan);
@@ -441,7 +449,7 @@ export class SoundWorld {
   }
   private room() {
     const rate = this.c.sampleRate,
-      len = Math.floor(rate * 3.4),
+      len = Math.floor(rate * 1.6),
       b = this.c.createBuffer(2, len, rate);
     for (let ch = 0; ch < 2; ch++) {
       const d = b.getChannelData(ch);

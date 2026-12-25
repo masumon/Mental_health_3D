@@ -146,6 +146,7 @@ export class World {
   constructor(private o: WorldOptions) {
     this.renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, powerPreference: 'low-power' });
     this.scale = Math.min(devicePixelRatio || 1, o.lite ? 1.1 : 1.75);
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.renderer.setPixelRatio(this.scale);
     o.canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();

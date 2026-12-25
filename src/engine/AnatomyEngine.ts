@@ -139,6 +139,8 @@ export class AnatomyEngine {
     const speed = savedSpeed();
     this.governor = new Governor(speed.at, speed.ceiling);
     this.setRatio();
+    // Asking the chip how each shader compiled makes the page wait for it; only a developer needs the answer.
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.renderer.info.autoReset = false; // the lens draws several passes; all of them are one picture
     this.renderer.setClearColor(0, 0);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -219,6 +221,8 @@ export class AnatomyEngine {
 
   /** Resolves once the first place and the body can be shown; later places follow while the lesson runs. */
   async load(assets: AssetId[], places: PlaceId[] = [], casting: Partial<Record<PlaceId, Casting>> = {}): Promise<void> {
+    // Nothing is drawn until everything has been asked for: a picture drawn half way makes the page wait for each shader.
+    this.busy = true;
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     const done = assets.map(() => 0);
     let people = 0;
@@ -248,7 +252,6 @@ export class AnatomyEngine {
       }),
     ]);
     if (this.disposed) return;
-    this.busy = true;
     try {
       await this.warm(places[0]);
     } finally {

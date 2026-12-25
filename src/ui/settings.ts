@@ -145,13 +145,16 @@ export function pickTier(s: Settings): 'high' | 'lite' {
   if (isTouch()) return savedSpeed().at >= STEPS.length - 1 ? 'high' : 'lite';
   return (nav.deviceMemory ?? 4) >= 4 && navigator.hardwareConcurrency >= 6 ? 'high' : 'lite';
 }
+let webgl: boolean | null = null;
+/** Asked once: making a context to find out costs a phone a fifth of a second, and pages ask at every turn. */
 export function hasWebGL(): boolean {
+  if (webgl !== null) return webgl;
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return gl !== null;
+    return (webgl = gl !== null);
   } catch {
-    return false;
+    return (webgl = false);
   }
 }
 export const bn = (v: number | string) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]!);

@@ -379,6 +379,13 @@ const suites = {
     // Nothing plays before a touch. The headphone tone never starts by itself and stops in a lesson.
     const init = () => {
       window.ctxs = [];
+      window.cuts = [];
+      const make = BaseAudioContext.prototype.createBiquadFilter;
+      BaseAudioContext.prototype.createBiquadFilter = function () {
+        const f = make.call(this);
+        window.cuts.push(f);
+        return f;
+      };
       const A = window.AudioContext;
       window.AudioContext = class extends A {
         constructor(...a) {
@@ -393,6 +400,8 @@ const suites = {
     assert.equal(await p.evaluate(() => window.ctxs.filter((c) => c.state === 'running').length), 0, 'silent until touched');
     await p.locator('h1').click();
     await p.waitForFunction(() => window.ctxs.some((c) => c.state === 'running'));
+    // Place and tune are cut below what a small speaker can sound, or it rattles.
+    await p.waitForFunction(() => window.cuts.some((f) => f.type === 'highpass' && f.frequency.value >= 180));
     await btn(p, /শব্দ/).first().click();
     clean(p);
   },
@@ -681,6 +690,18 @@ const suites = {
     const tops = await l.locator('.sheet .tabs button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
     assert.deepEqual([tops[0] === tops[1], tops[2] === tops[3], tops[1] < tops[2]], [true, true, true]);
     clean(l);
+
+    // Where nothing may move, the name of a new place never stays over the picture.
+    const q = await open('#/lesson/anger', { settings: { ...LITE, muted: true, motion: 'reduced' } });
+    await btn(q, /শুরু করুন|এখান থেকে দেখুন/).click();
+    await q.locator('.chapter h2').waitFor({ state: 'attached' });
+    assert.deepEqual(
+      await q
+        .locator('.chapter')
+        .evaluate((e) => [getComputedStyle(e, '::before').opacity, getComputedStyle(e.querySelector('h2')).opacity]),
+      ['0', '0'],
+    );
+    clean(q);
   },
   access: () => access('pages'),
   accessLesson: () => access('lesson'),

@@ -1779,18 +1779,30 @@ i {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: start center;
   pointer-events: none;
+}
+/* The cut to a new place is hidden for a moment only; then the name stands small over the picture, and goes. Where
+   nothing may move, neither is shown: the name stays for a screen reader. */
+.chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--stage);
-  /* The name stands still first, then the scene comes through it. */
-  animation: chapter var(--slow) ease var(--slow) both;
+  opacity: 0;
+  animation: chapter var(--open) ease both;
 }
 .chapter h2 {
-  margin: 0;
-  font: 600 var(--t-hero)/var(--lh-head) var(--head);
-  padding: 0 var(--g-xl);
+  position: relative;
+  margin: 18vh var(--g-xl) 0;
+  padding: var(--g-s) var(--g-l);
+  border-radius: var(--r-m);
+  background: var(--stage);
+  font: 600 var(--t-xl)/var(--lh-head) var(--head);
   text-align: center;
   text-wrap: balance;
+  opacity: 0;
+  animation: chapter var(--turn) ease var(--slow) both;
 }
 @keyframes chapter {
   from {

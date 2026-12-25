@@ -133,6 +133,7 @@ export class Stage {
   private async build(id: PlaceId, casting: Partial<Record<PlaceId, Casting>>, pictures: FacePictures, onStep?: () => void): Promise<void> {
     const place = PLACES[id]({ high: this.o.high, u: this.u });
     partLeaves(place.group);
+    await new Promise((go) => setTimeout(go));
     const parts = casting[id] ?? {};
     const cast = place.cast
       .filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null)
