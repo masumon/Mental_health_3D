@@ -11,7 +11,7 @@ const measure = async (hash) => {
   const page = await ctx.newPage();
   await page.addInitScript(() => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'lite' })));
   await page.goto(site.url + hash);
-  if (hash.startsWith('#/lesson')) await page.getByRole('button', { name: /শুরু করি|এখান থেকে দেখি/ }).click();
+  if (hash.startsWith('#/lesson')) await page.getByRole('button', { name: /শুরু করুন|এখান থেকে দেখুন/ }).click();
   // The list has come, or the 3D stands.
   const list = { '#/feel': '.feels a', '#/inside': '.insides a', '#/topics': 'a.tile' }[hash];
   if (list) await page.locator(list).first().waitFor();

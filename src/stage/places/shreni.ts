@@ -705,14 +705,14 @@ function chalked() {
   g.strokeStyle = g.fillStyle = 'rgba(240,238,224,.92)';
   g.lineCap = g.lineJoin = 'round';
   g.lineWidth = 5;
-  g.font = '600 62px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = '600 62px "Hind Siliguri", sans-serif';
   g.textBaseline = 'middle';
   g.fillText('আমাদের নদী', 60, 66);
   g.beginPath();
   g.moveTo(58, 112);
   g.lineTo(390, 108);
   g.stroke();
-  g.font = '500 42px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = '500 42px "Hind Siliguri", sans-serif';
   ['১। উৎস', '২। গতিপথ', '৩। মোহনা'].forEach((x, i) => g.fillText(x, 72, 186 + i * 84));
   g.beginPath();
   g.moveTo(470, 190);

@@ -958,7 +958,7 @@ function screen() {
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
   const font = (n: number) => {
-    g.font = `600 ${n}px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif`;
+    g.font = `600 ${n}px "Hind Siliguri", sans-serif`;
     g.textAlign = 'center';
   };
   const draw = (call: boolean) => {

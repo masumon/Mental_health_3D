@@ -28,7 +28,7 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
   await answer(5, 'দাদিকে কী বললে ভালো হয়?', 'দোয়া করুন আম্মা।', 'দোয়া আর ডাক্তার পাশাপাশি চলে।');
   const marks = { seeds: 'তেঁতুলবিচি', clay: 'মাটির দলা', hen: 'উঠানের মুরগি', plant: 'রতনের চারা' };
   await step(p, 7);
-  await p.getByText('রতনের সঙ্গে শিখুন। একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
+  await p.getByText('রতনের সঙ্গে শিখুন। একে একে স্পর্শ করুন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

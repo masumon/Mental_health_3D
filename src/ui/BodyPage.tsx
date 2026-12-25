@@ -209,7 +209,7 @@ export function BodyPage() {
                 <p className="fine" role="alert">
                   ভেতরের ছবি আসেনি।{' '}
                   <button className="link" onClick={fetchLayers}>
-                    আবার চেষ্টা করি
+                    আবার চেষ্টা করুন
                   </button>
                 </p>
               )}
@@ -219,7 +219,7 @@ export function BodyPage() {
                 <Who age={age} setAge={setAge} sex={sex} setSex={setSex} />
               </details>
               <details>
-                <summary>নাম ধরে খুঁজি</summary>
+                <summary>নাম ধরে খুঁজুন</summary>
                 <div className="signs" role="group" aria-label="এখানে যা যা আছে">
                   <Some
                     id={`body-${depth.name}`}
@@ -256,7 +256,7 @@ export function BodyPage() {
                   <Pic name="lily" /> একটু শান্ত হই
                 </a>
                 <a className="btn quiet" href={`#/lesson/${spot.story ?? story}/${spot.scene}`}>
-                  <Icon name="play" fill /> ভেতরে দেখি
+                  <Icon name="play" fill /> ভেতরে দেখুন
                 </a>
               </div>
             )}
@@ -314,7 +314,7 @@ export function BodyPage() {
         )}
         <details>
           <summary>এটা রোগ মাপে না</summary>
-          <p>এটি শুধু শরীরের সাড়া দেখায়। কী হয়েছে, তা ডাক্তারই দেখে বলতে পারেন। কোথায় ছুঁলেন, সেটা কোথাও রাখা হয় না।</p>
+          <p>এটি শুধু শরীরের সাড়া দেখায়। কী হয়েছে, তা ডাক্তারই দেখে বলতে পারেন। কোথায় স্পর্শ করলেন, সেটা কোথাও রাখা হয় না।</p>
           <SourceList
             ids={
               tab === 'layer'

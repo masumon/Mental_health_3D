@@ -11,8 +11,8 @@ const STEPS = [
   ['কীভাবে দেখতে আরাম লাগে?', 'বড় ও সহজ বাছলে লেখা আর বোতাম বড় হয়, আর পাতাগুলো নিজেই পড়ে শোনায়।'],
   [
     'এটা শুধু আপনার জন্য।',
-    'কেউ কাছে এলে ওপরের ক্যালেন্ডার চিহ্ন ছুঁন। পাতাটা সাধারণ ক্যালেন্ডার হয়ে যাবে।',
-    'ফিরতে চাইলে আজকের তারিখে পরপর দুবার ছুঁন।',
+    'কেউ কাছে এলে ওপরের ক্যালেন্ডার চিহ্ন স্পর্শ করুন। পাতাটা সাধারণ ক্যালেন্ডার হয়ে যাবে।',
+    'ফিরতে চাইলে আজকের তারিখে পরপর দুবার স্পর্শ করুন।',
     'কী দেখলেন, তা এই ফোন থেকে কোথাও যায় না। কোনো অ্যাকাউন্টও লাগে না।',
   ],
 ];
@@ -20,7 +20,7 @@ const STEPS = [
 /** The first page waits in silence. Whoever cannot read touches "listen", and hears which button is which. */
 const FIRST = [
   ...STEPS[0]!,
-  'এখন অস্থির লাগলে এই বোতামটি ছুঁন।',
+  'এখন অস্থির লাগলে এই বোতামটি স্পর্শ করুন।',
   'গল্প কণ্ঠসহ দেখতে চাইলে এটি।',
   'চুপচাপ দেখতে চাইলে এটি। তখন কথাগুলো লেখা থাকে।',
 ].map((text, i) => ({ id: `ui-welcome-1-${i + 1}`, text }));
@@ -78,13 +78,13 @@ export function Welcome({ onDone }: { onDone: () => void }) {
             <button className="tile" data-now={now === 3} onClick={() => start(false)}>
               <Icon name="volume" />
               <span>
-                <b>কণ্ঠসহ দেখি</b>
+                <b>কণ্ঠসহ দেখুন</b>
               </span>
             </button>
             <button className="tile" data-now={now === 4} onClick={() => start(true)}>
               <Icon name="mute" />
               <span>
-                <b>চুপচাপ দেখি</b>
+                <b>চুপচাপ দেখুন</b>
               </span>
             </button>
             <button className="btn glass wide" onClick={leave}>
@@ -147,7 +147,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
               </li>
             </ul>
             <button className="btn big wide" onClick={leave}>
-              এবার দেখি
+              এবার দেখুন
             </button>
           </div>
         )}

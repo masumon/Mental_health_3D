@@ -85,7 +85,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কখনো এমন হয়েছে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'জেগেও নড়তে পারিনি',
@@ -284,7 +284,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'ঘরের জিনিসগুলো ছুঁয়ে দিন। ঘরটা ঘুমের জন্য তৈরি হবে।',
+        prompt: 'ঘরের জিনিসগুলো স্পর্শ করুন। ঘরটা ঘুমের জন্য তৈরি হবে।',
         note: 'সব একসঙ্গে না পারলে একটা দিয়ে শুরু করুন।',
         done: 'ঘর তৈরি। এবার শরীরের পালা।',
         cue: { view: 'touch', stage: { away: ['by'], poses: { hero: 'toLeft', near: 'toRight' } } },

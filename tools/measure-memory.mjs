@@ -44,7 +44,7 @@ const open = async (hash, ctx = usual) => {
     },
   };
 };
-const start = (page) => page.getByRole('button', { name: /শুরু করি|এখান থেকে দেখি/ }).click();
+const start = (page) => page.getByRole('button', { name: /শুরু করুন|এখান থেকে দেখুন/ }).click();
 /** Tells the page that the phone's screen went to another app. */
 const hide = (page) =>
   page.evaluate(() => {
@@ -69,7 +69,7 @@ const visit = async (ids, warm, count, ctx) => {
   for (const id of ids) {
     if (done === count) break;
     await r.page.evaluate((h) => (location.hash = h), `#/lesson/${id}`);
-    const button = r.page.getByRole('button', { name: /শুরু করি|এখান থেকে দেখি/ });
+    const button = r.page.getByRole('button', { name: /শুরু করুন|এখান থেকে দেখুন/ });
     // A story for adults asks first: leave it out.
     if (
       !(await button.waitFor({ timeout: 6000 }).then(

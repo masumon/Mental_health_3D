@@ -11,7 +11,7 @@ export interface Print {
   draw: Draw;
 }
 
-const FONT = '"Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif',
+const FONT = '"Hind Siliguri", sans-serif',
   DIGITS = '০১২৩৪৫৬৭৮৯';
 const bn = (n: number) => String(n).replace(/\d/g, (d) => DIGITS[+d]!);
 const text = (g: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, ink: string, room = Infinity) => {

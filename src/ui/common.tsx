@@ -138,7 +138,7 @@ export function LayerSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet title="ভেতরে দেখি" onClose={onClose}>
+    <Sheet title="ভেতরে দেখুন" onClose={onClose}>
       {/* Layers of the whole body live on the body page; their file is not here. */}
       {LAYERS.filter((l) => PART.get(l.parts[0]!)?.asset !== 'layers').map((l) => {
         const modes = new Set(l.parts.map((id) => overrides[id] ?? parts[id] ?? 'hidden'));
@@ -164,7 +164,7 @@ export function LayerSheet({
         <input type="range" min={0} max={1} step={0.05} value={cut} onChange={(e) => onCut(Number(e.target.value))} />
       </label>
       <button className="btn quiet" onClick={onReset}>
-        আগের মতো করি
+        শুরুর অবস্থায় আনুন
       </button>
     </Sheet>
   );
@@ -410,7 +410,7 @@ function Own() {
     <>
       <p className="note">
         <span>
-          <b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন ছুঁলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার চাপুন।
+          <b>পাতা লুকানো:</b> ওপরের ক্যালেন্ডার চিহ্ন স্পর্শ করলে অ্যাপটি সাধারণ ক্যালেন্ডার হয়ে যায়, শব্দও থামে। ফিরতে আজকের তারিখে পরপর দুবার স্পর্শ করুন।
         </span>
       </p>
       <Toggle name="keep" label="কোথায় থেমেছিলাম, মনে রাখুক" />
@@ -441,7 +441,7 @@ export const NoVoice = () => (
 );
 export const AddVoice = () => (
   <p>
-    Android ফোনে কণ্ঠ যোগ করতে Settings থেকে Text-to-speech output খুলুন। Google-এর engine-এর পাশের সেটিংসে Install voice data চাপুন, শেষে বাংলা
+    Android ফোনে কণ্ঠ যোগ করতে Settings থেকে Text-to-speech output খুলুন। Google-এর engine-এর পাশের সেটিংসে Install voice data স্পর্শ করুন, শেষে বাংলা
     বাছুন। ফোনভেদে নামগুলো একটু আলাদা হতে পারে।
   </p>
 );

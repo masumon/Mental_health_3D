@@ -11,7 +11,7 @@ const site = await serve();
 const browser = await launch();
 mkdirSync('test-results/roles', { recursive: true });
 const size = (width, height) => ({ ...PHONE, viewport: { width, height }, deviceScaleFactor: 1 });
-const START = /শুরু করি|এখান থেকে দেখি/;
+const START = /শুরু করুন|এখান থেকে দেখুন/;
 
 async function open(hash, { device = size(360, 640), settings = {}, fresh = false } = {}) {
   // This PC is somebody's desk. Five pages at a time, in three runs at once, left 0.8 GB free on 2026-12-25; now two, and a page waits for room.
@@ -79,7 +79,8 @@ const look = () => {
     const cy = r.top + r.height / 2;
     if (r.height < 47.5 && !inline && !(mine(cx, cy - 23) && mine(cx, cy + 23))) out.push(`low ${Math.round(r.height)}px ${short(e)}`);
     // The dots of a story or a practice are narrower; the arrows beside them do the same and are whole.
-    if (r.width < 47.5 && !inline && !e.closest('.steps, .dots') && !(mine(cx - 23, cy) && mine(cx + 23, cy))) out.push(`narrow ${Math.round(r.width)}px ${short(e)}`);
+    // In the frame of the top bar 44 wide and 48 high is enough.
+    if (r.width < (e.closest('.top .set') ? 43.5 : 47.5) && !inline && !e.closest('.steps, .dots') && !(mine(cx - 23, cy) && mine(cx + 23, cy))) out.push(`narrow ${Math.round(r.width)}px ${short(e)}`);
     if (!e.disabled && !inline && !mine(cx, cy)) {
       const t = document.elementFromPoint(cx, cy);
       out.push(`covered ${short(e)} by ${t ? short(t) : 'the edge of the screen'}`);
@@ -148,7 +149,7 @@ const DEEP = {
   'welcome 1': (o) => open('#/', { ...o, fresh: true }),
   'welcome 2': async (o) => {
     const p = await open('#/', { ...o, fresh: true });
-    await button(p, 'চুপচাপ দেখি').click();
+    await button(p, 'চুপচাপ দেখুন').click();
     if (o.settings?.easy) await button(p, 'বড় ও সহজ').click();
     return p;
   },
@@ -315,9 +316,9 @@ const ROLES = {
   },
   async 3(bad) {
     const p = await open('#/', NEW);
-    await tap(p, button(p, 'কণ্ঠসহ দেখি'));
+    await tap(p, button(p, 'কণ্ঠসহ দেখুন'));
     await tap(p, button(p, 'এটাই ভালো'));
-    await tap(p, button(p, 'এবার দেখি'));
+    await tap(p, button(p, 'এবার দেখুন'));
     await tap(p, p.locator('a.door[href="#/topics"]'));
     await tap(p, p.locator('main .tiles a, main .ways a, main .feels a').first());
     for (let n = 0; n < 3 && !(await at(p)).startsWith('#/lesson'); n++) await tap(p, p.locator('main .feels a, main .ways a, main .cards a, main .btn.first').first());

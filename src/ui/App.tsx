@@ -3,7 +3,8 @@ import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
 import { TOPICS } from '../content';
 import { AdultDoor, Adults } from './Adults';
-import { canGoBack, step } from './back';
+import { step } from './back';
+import { Bar } from './Bar';
 import { BodyPage } from './BodyPage';
 import { CalendarPage } from './CalendarPage';
 import { CalmPage } from './CalmPage';
@@ -15,16 +16,16 @@ import { Credit } from './Foot';
 import { HelpPage } from './HelpPage';
 import { InsideList } from './InsideList';
 import { InsidePage } from './InsidePage';
-import { hide, isHidden, onHide } from './hide';
+import { isHidden, onHide } from './hide';
 import { Home } from './Home';
-import { Icon, Pic } from './icons';
+import { Pic } from './icons';
 import { LessonPage } from './LessonPage';
 import { isOpen } from './pick';
 import { PlanPage } from './PlanPage';
 import { PosterPage } from './PosterPage';
 import { PracticePage } from './PracticePage';
 import { isNew } from './seen';
-import { updateSettings, useSettings } from './settings';
+import { useSettings } from './settings';
 import { Coming, Safe } from './States';
 import { TopicsPage } from './TopicsPage';
 import { Welcome } from './Welcome';
@@ -91,7 +92,7 @@ export function App() {
   const [fresh, setFresh] = useState(isNew);
   // Not during a story, on one symptom's page, or at the first welcome. The calendar returns before this is used.
   const bar = page !== 'lesson' && !(page === 'body' && arg) && !(home && fresh);
-  const { light, sound } = useSettings();
+  const { light } = useSettings();
   // A story sets its own place: its last page is a plain one.
   useLayoutEffect(() => {
     if (page !== 'lesson') document.documentElement.dataset.place = place;
@@ -124,46 +125,7 @@ export function App() {
       >
         মূল অংশে যান
       </a>
-      <header className="top">
-        {home ? (
-          <span className="brand">{site.appName}</span>
-        ) : (
-          <a
-            className="brand"
-            href={`#/${upOf(page, arg)}`}
-            aria-label="পেছনে"
-            onClick={(e) => {
-              if (!canGoBack()) return;
-              e.preventDefault();
-              window.history.back();
-            }}
-          >
-            <Icon name="back" />
-            <span>পেছনে</span>
-          </a>
-        )}
-        <nav aria-label="দ্রুত পথ">
-          <button className="icon" onClick={hide} aria-label="পাতা লুকান">
-            <Icon name="calendar" />
-          </button>
-          {world && (
-            <button className="icon" onClick={() => updateSettings({ sound: !sound })} aria-pressed={sound} aria-label="পেছনের শব্দ">
-              <Icon name={sound ? 'sound' : 'nosound'} />
-            </button>
-          )}
-          {place !== 'stage' && (
-            <button className="icon" onClick={() => setSettings(true)} aria-label="আরামের সেটিংস">
-              <Icon name="settings" />
-            </button>
-          )}
-          {!help && (
-            <a className="sos" href="#/help">
-              <Icon name="phone" />
-              সাহায্য
-            </a>
-          )}
-        </nav>
-      </header>
+      <Bar up={home ? null : upOf(page, arg)} sound={world} settings={place === 'stage' ? null : () => setSettings(true)} help={!help} />
       {!online && (
         <p className="offline" role="status">
           এখন ইন্টারনেট নেই। আগে খোলা অংশগুলো চলবে।
@@ -305,9 +267,9 @@ function About() {
       <h2>কীভাবে দেখবেন</h2>
       <ul>
         <li>একটা গল্প বাছুন, চাইলে হেডফোন দিন। গল্প নিজেই চলে, যেকোনো সময় থামানো যায়।</li>
-        <li>মাঝে মাঝে গল্প থেমে আপনাকে কিছু ছুঁতে বলে। না চাইলে পরের ধাপে যান।</li>
-        <li>নাম না জানলে “কেমন লাগছে?” বা শরীরের ছবি থেকে শুরু করুন। পড়তে না চাইলে “শুনুন” চাপুন।</li>
-        <li>খুব অস্থির লাগলে শুরুর পাতার প্রথম বোতামটি চাপুন।</li>
+        <li>মাঝে মাঝে গল্প থেমে আপনাকে কিছু স্পর্শ করতে বলে। না চাইলে পরের ধাপে যান।</li>
+        <li>নাম না জানলে “কেমন লাগছে?” বা শরীরের ছবি থেকে শুরু করুন। পড়তে না চাইলে “শুনুন” স্পর্শ করুন।</li>
+        <li>খুব অস্থির লাগলে শুরুর পাতার প্রথম বোতামটি স্পর্শ করুন।</li>
         <li>কণ্ঠ আপনার ফোনের নিজের বাংলা কণ্ঠ। না থাকলে লেখা দেখা যায়।</li>
       </ul>
       <h2>কতটা ভরসা করবেন</h2>
@@ -362,7 +324,7 @@ function About() {
           </a>
         </li>
         <li>মানুষের 3D মডেল: MakeHuman, CC0 1.0। পোশাক, ভঙ্গি ও রং এই প্রকল্পে বদলানো হয়েছে।</li>
-        <li>ফন্ট: Noto Sans Bengali ও Baloo Da 2, SIL Open Font License 1.1।</li>
+        <li>ফন্ট: Hind Siliguri, SIL Open Font License 1.1।</li>
         <li>software: Three.js, React, three-mesh-bvh, Zod (MIT License)।</li>
         <li>স্নায়ুপথ, হরমোনের রেখা, হাওরের ছবি ও পরিবেশের শব্দ এই প্রকল্পেই বানানো।</li>
       </ul>

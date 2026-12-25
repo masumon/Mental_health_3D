@@ -114,8 +114,8 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'ঘরের তিনটা চিহ্ন ছুঁয়ে দেখুন।',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        prompt: 'ঘরের তিনটা চিহ্ন স্পর্শ করে দেখুন।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         done: 'এটা সংসারের নিয়ম নয়। এটা নিয়ন্ত্রণ।',
         cue: { view: 'touch', stage: { ...alone, poses: { hero: 'tired' }, glow: [] } },
         from: { stretch: 0.9, mood: 0.35 },
@@ -328,7 +328,7 @@ export default {
         type: 'recognise',
         cue: { view: 'pair', stage: { glow: [], poses: { hero: 'toLeft', near: 'toRight' } } },
         prompt: 'আপনার সেই একজন কে হতে পারেন?',
-        note: 'উত্তরটা মনে মনে রাখুন। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'উত্তরটা মনে মনে রাখুন। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'আপন কেউ',

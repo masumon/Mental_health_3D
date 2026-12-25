@@ -137,7 +137,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'উঠানের জিনিসগুলো ছুঁয়ে দেখুন। কার ভয় কী?',
+        prompt: 'উঠানের জিনিসগুলো স্পর্শ করে দেখুন। কার ভয় কী?',
         done: 'ভার পুরো যায়নি। তবে বাঁশটা একটু সোজা হলো।',
         note: 'বাঁশের ভার এখানে একটা উপমা।',
         cue: { view: 'touch', stage: { poses: { hero: 'around' }, glow: [] } },
@@ -240,7 +240,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'চেনা কারও মধ্যে কোনটা দেখেছেন?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'আগের মতো কথা বলেন না',
@@ -277,7 +277,7 @@ export default {
       setting: 'rural',
       state: start('tong', 'pair', { mood: 0.1, poses: { hero: 'ground' } }, { physiology: worn }),
       segments: [
-        { text: 'পুরুষ মানুষের আবার মন খারাপ কীসের!', ev: [], voice: 'other', who: 'seller', cue: { view: 'tea' } },
+        { text: 'পুরুষ মানুষের আবার মন খারাপ কিসের!', ev: [], voice: 'other', who: 'seller', cue: { view: 'tea' } },
         { text: 'কথাটা তাঁর বাবাও শুনেছেন। হয়তো দাদাও।', ev: [], cue: { view: 'face', stage: { poses: { hero: 'shrug' } } } },
         {
           text: 'তাই অনেক পুরুষ কষ্টের কথা বলেন না, চিকিৎসাও কম নেন।',

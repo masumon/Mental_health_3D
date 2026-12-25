@@ -177,12 +177,12 @@ export function HelpPage({ door }: { door?: string }) {
       )}
       {at === 'danger' && (
         <a className="btn glass" href="#/lesson/first-minutes">
-          পাশের মানুষ কী করবেন, দেখি
+          পাশের মানুষ কী করবেন, দেখুন
         </a>
       )}
       {at === 'doctor' && (
         <a className="btn glass" href="#/lesson/first-visit">
-          প্রথম দিন কী হয়, দেখি
+          প্রথম দিন কী হয়, দেখুন
         </a>
       )}
       {at === 'talk' && (
@@ -191,7 +191,7 @@ export function HelpPage({ door }: { door?: string }) {
         </a>
       )}
       <details className="tiny">
-        <summary>নম্বরগুলো কোথা থেকে</summary>
+        <summary>নম্বরগুলোর সূত্র</summary>
         <p>
           প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই অ্যাপ কাউকে খবর পাঠায় না।
         </p>

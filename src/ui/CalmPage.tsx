@@ -116,7 +116,7 @@ export function CalmPage() {
 function Tally({ n }: { n: number }) {
   const [found, setFound] = useState<number[]>([]);
   return (
-    <div className="tally" role="group" aria-label="একটা করে ছুঁন">
+    <div className="tally" role="group" aria-label="একটা করে স্পর্শ করুন">
       {Array.from({ length: n }, (_, k) => (
         <button
           key={k}

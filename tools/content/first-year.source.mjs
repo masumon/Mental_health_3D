@@ -130,7 +130,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'নতুন কোনো জায়গায় গেলে আপনার শরীর কী বলে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         cue: { ...back('body', { ...dawn, mood: 0.1, glow: [], poses: { ...dawn.poses, hero: 'tired' } }), labels: [], physiology: calm },
         options: [
           {
@@ -190,9 +190,9 @@ export default {
       interaction: {
         type: 'settle',
         cue: into('person', { ...person, ...all(CORTEX, 'ghost') }, { ...night, stretch: 0.4 }),
-        prompt: 'তানিয়ার সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।',
+        prompt: 'তানিয়ার সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার স্পর্শ করুন।',
         done: 'রাতটা একটু হালকা। যতটা আরাম লাগে, ততটুকুই।',
-        note: 'ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না।',
+        note: 'ছবিটা আপনার স্পর্শে চলে, আপনার শরীর মাপে না।',
         rates: [98, 92, 86, 80, 74],
       },
     },
@@ -362,7 +362,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'পাঁচটা বয়াম, পাঁচটা ছোট কাজ। একে একে ছুঁয়ে নাম দিন।',
+        prompt: 'পাঁচটা বয়াম, পাঁচটা ছোট কাজ। একে একে স্পর্শ করে নাম দিন।',
         note: 'সব ঘরে সব কটা এক দিনে হয় না। একটা দিয়ে শুরু করা যায়। ভয় বা মার থাকলে এগুলো যথেষ্ট নয়।',
         done: 'তাকটা আর অচেনা নয়।',
         cue: { view: 'touch', stage: { ...together, glow: [], poses: { hero: 'toLeft', saas: 'toRight', cook: 'stir' } } },

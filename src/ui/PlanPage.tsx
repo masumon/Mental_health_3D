@@ -14,10 +14,10 @@ export function PlanPage() {
       <div className="poster-actions">
         <button className="btn" onClick={() => window.print()}>
           <Icon name="next" />
-          ছাপাই বা PDF করি
+          ছাপুন বা PDF করুন
         </button>
         <a className="btn quiet" href="#/practice">
-          চর্চার পাতায় ফিরি
+          চর্চার পাতায় ফিরুন
         </a>
       </div>
       <section className="plan-card">

@@ -22,7 +22,7 @@ export default {
   id: 'two-mirrors',
   version: '0.2.0',
   title: 'দুই আয়না',
-  subtitle: 'কৈশোরে শরীর আর মন, রাজু ও মীমের চোখে',
+  subtitle: 'কৈশোরে শরীর আর মন, রাজু ও মিমের চোখে',
   audience: '১০ থেকে ১৯ বছরের ছেলেমেয়ে, তাদের মা-বাবা, আর যাঁদের ঘরে এই বয়সের কেউ আছে',
   ages: ['teen', 'adult'],
   contentNote:
@@ -49,7 +49,7 @@ export default {
           cue: { view: 'face', ease: 5, stage: { poses: { hero: 'voice', by: 'bagHeld' } } },
         },
         { text: 'এটা কি আমার গলা?', ev: [], ...child, cue: { ease: 3, stage: { thoughts: ['আমার গলা?'] } } },
-        { text: 'মীমের তেরো। এই সপ্তাহে তার প্রথম মাসিক হয়েছে।', ev: [], cue: { view: 'her', ease: 5, stage: { thoughts: [] } } },
+        { text: 'মিমের তেরো। এই সপ্তাহে তার প্রথম মাসিক হয়েছে।', ev: [], cue: { view: 'her', ease: 5, stage: { thoughts: [] } } },
         { text: 'কেউ যেন টের না পায়।', ev: [], ...sister, cue: { ease: 3 } },
         { text: 'দুজনেই ভাবছে, এমন শুধু আমার হচ্ছে।', ev: [], cue: { view: 'mirrors', ease: 6, stage: { stretch: 0.3 } } },
       ],
@@ -129,7 +129,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'কোনটা নিয়ে তোমার চিন্তা হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবে, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবে, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'মুখে ব্রণ',
@@ -246,7 +246,7 @@ export default {
       setting: 'urban',
       state: start('bus', 'wide', { ...bus, stretch: 0, stare: 0.4, poses: { hero: 'bagSit', across: 'sit' } }, { physiology: rising }),
       segments: [
-        { text: 'বাসে বাড়ি ফিরছে মীম। ওপাশের লোকটা তাকিয়েই আছে।', ev: [], cue: { ease: 5, stage: { stare: 1 } } },
+        { text: 'বাসে বাড়ি ফিরছে মিম। ওপাশের লোকটা তাকিয়েই আছে।', ev: [], cue: { ease: 5, stage: { stare: 1 } } },
         { text: 'একটা খারাপ কথা বলল। তারপর হাসল।', ev: [], cue: { view: 'chest', ease: 4 } },
         {
           text: 'চারপাশ সরু হয়ে আসে। ব্যাগটা বুকে চেপে ধরে সে।',
@@ -370,7 +370,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'চারটা জিনিস ছুঁয়ে দাও। আয়নার ঢেউ শান্ত হোক।',
+        prompt: 'চারটা জিনিস স্পর্শ করো। আয়নার ঢেউ শান্ত হোক।',
         note: 'সব এক দিনে নয়। আজ একটা দিয়ে শুরু করলেও হয়।',
         done: 'আয়নায় নদীটা এখন শান্ত।',
         cue: { view: 'things', stage: { glow: ['kapor', 'ball'], poses: { hero: 'sit' } } },
@@ -546,7 +546,7 @@ export default {
   },
   publishStatus: 'PROTOTYPE',
   revisions: [
-    { version: '0.1.0', date: '2026-12-23', note: 'রাজু ও মীমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' },
+    { version: '0.1.0', date: '2026-12-23', note: 'রাজু ও মিমের গল্পের প্রথম খসড়া। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।' },
     { version: '0.2.0', date: '2026-12-23', note: 'দুর্বল জায়গায় নতুন কথা যোগ: kb-help-3b। চালিয়ে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।' },
   ],
 };

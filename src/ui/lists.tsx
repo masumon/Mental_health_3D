@@ -24,7 +24,7 @@ export const More = ({ onClick }: { onClick?: () => void }) =>
   onClick ? (
     <button className="btn quiet wide" onClick={onClick}>
       <Icon name="more" />
-      আরও দেখি
+      আরও দেখুন
     </button>
   ) : null;
 
@@ -37,7 +37,7 @@ export function Some({ id, of }: { id: string; of: ReactNode[] }) {
       {more && (
         <button onClick={more}>
           <Icon name="more" />
-          আরও দেখি
+          আরও দেখুন
         </button>
       )}
     </>

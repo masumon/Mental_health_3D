@@ -663,7 +663,7 @@ function haloTexture() {
 function wordTexture(text: string) {
   const c = document.createElement('canvas'),
     g = c.getContext('2d')!,
-    font = '600 64px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+    font = '600 64px "Hind Siliguri", sans-serif';
   g.font = font;
   c.width = Math.ceil(g.measureText(text).width) + 72;
   c.height = 124;

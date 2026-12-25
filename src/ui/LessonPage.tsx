@@ -109,7 +109,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [intro, setIntro] = useState(-1);
   const title = useRef<HTMLHeadingElement>(null);
   const [bar, setBar] = useState<Element | null>(null);
-  useEffect(() => setBar(document.querySelector('.top nav')), []);
+  useEffect(() => setBar(document.querySelector('.top .set')), []);
   // A hand that shakes moves one step, not two, by button, key or question. Each way has its own guard, so a wrong press can be taken back at once.
   const [on] = useState(() => steady());
   const [back] = useState(() => steady());
@@ -378,7 +378,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                     { id: `ui-${lesson.id}-for`, text: `কার জন্য: ${lesson.audience}।` },
                     { id: `ui-${lesson.id}-why`, text: `কী বুঝবেন: ${lesson.objectives[0]}।` },
                     { id: `ui-${lesson.id}-note`, text: lesson.contentNote },
-                    { id: 'ui-start', text: from ? 'এখান থেকে দেখি' : 'শুরু করি' },
+                    { id: 'ui-start', text: from ? 'এখান থেকে দেখুন' : 'শুরু করুন' },
                   ]}
                   onLine={setIntro}
                 />
@@ -403,7 +403,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
             </dl>
             <p data-now={intro === 3}>{lesson.contentNote}</p>
             <button className="btn big" onClick={start} data-now={intro === 4}>
-              <Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}
+              <Icon name="play" fill /> {from ? 'এখান থেকে দেখুন' : 'শুরু করুন'}
             </button>
             <a className="before" href="#/calm">
               <Pic name="lily" />
@@ -583,19 +583,19 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               <div className="pairs">
                 <button className="btn quiet" onClick={() => engine.current?.zoomBy(0.8)}>
                   <Icon name="plus" />
-                  কাছে আনি
+                  কাছে আনুন
                 </button>
                 <button className="btn quiet" onClick={() => engine.current?.zoomBy(1.25)}>
                   <Icon name="minus" />
-                  দূরে নিই
+                  দূরে নিন
                 </button>
                 <button className="btn quiet" onClick={() => engine.current?.resetView()}>
                   <Icon name="reset" />
-                  আগের মতো
+                  শুরুর অবস্থায়
                 </button>
                 <button className="btn quiet" onClick={() => setSheet('layers')}>
                   <Icon name="layers" />
-                  ভেতরে দেখি
+                  ভেতরে দেখুন
                 </button>
               </div>
             </details>
@@ -686,12 +686,12 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
     // After a hard story the soft place comes first.
     ...(lesson.sensitive ? [calm] : []),
     { to: '#/help/doctor', icon: 'doctor', say: 'ডাক্তার দেখাতে চাই' },
-    { to: '#/help/talk', icon: 'talk', say: 'কারও সঙ্গে কথা বলি' },
+    { to: '#/help/talk', icon: 'talk', say: 'কারও সঙ্গে কথা বলুন' },
     ...(lesson.sensitive
       ? [{ to: '#/help/danger', icon: 'emergency', say: 'এখনই বিপদ হলে' } as Door]
       : family.never.includes(lesson.id)
         ? []
-        : [{ to: `#/family/${lesson.id}`, icon: 'show', say: 'কাছের মানুষকে দেখাই' } as Door]),
+        : [{ to: `#/family/${lesson.id}`, icon: 'show', say: 'কাছের মানুষকে দেখান' } as Door]),
     ...(lesson.sensitive ? [] : [calm]),
     ...(more ? [more] : []),
   ];
@@ -751,7 +751,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
         <p className="pairs">
           <button className="btn quiet" onClick={() => onScene(lesson.scenes[0]!.id)}>
             <Icon name="replay" />
-            আবার দেখি
+            আবার দেখুন
           </button>
           {inside && (
             <a className="btn quiet" href={`#/body/of-${lesson.id}`}>
@@ -762,7 +762,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
         </p>
       </section>
       <a className="lowline" href="#/help/alone">
-        আর বাঁচতে ইচ্ছে করছে না? এখানে চাপুন
+        আর বাঁচতে ইচ্ছে করছে না? এখানে স্পর্শ করুন
       </a>
       <details>
         <summary>কতটা বুঝলাম</summary>
@@ -783,7 +783,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
                   <p>
                     <b>{a === c.answer ? 'ঠিক।' : 'আরেকবার ভাবুন।'}</b> {c.explain}{' '}
                     <button className="link" onClick={() => onScene(c.scene)}>
-                      ওই ধাপটা আবার দেখি
+                      ওই ধাপটা আবার দেখুন
                     </button>
                   </p>
                 )}

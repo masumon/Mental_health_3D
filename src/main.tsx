@@ -1,9 +1,7 @@
-import '@fontsource/noto-sans-bengali/bengali-400.css';
-import '@fontsource/noto-sans-bengali/bengali-600.css';
-import '@fontsource/noto-sans-bengali/latin-400.css';
-import '@fontsource/noto-sans-bengali/latin-600.css';
-import '@fontsource/baloo-da-2/bengali-600.css';
-import '@fontsource/baloo-da-2/latin-600.css';
+import '@fontsource/hind-siliguri/bengali-400.css';
+import '@fontsource/hind-siliguri/bengali-600.css';
+import '@fontsource/hind-siliguri/latin-400.css';
+import '@fontsource/hind-siliguri/latin-600.css';
 import './ui/styles.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';

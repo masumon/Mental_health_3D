@@ -31,7 +31,7 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
     assert.equal((await at(p)).scene, next);
   }
   await step(p, 8);
-  await p.getByText('দেয়ালের দাগ, তাক আর জানালা ছুঁয়ে').waitFor({ timeout: 240000 });
+  await p.getByText('দেয়ালের দাগ, তাক আর জানালা স্পর্শ করে').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

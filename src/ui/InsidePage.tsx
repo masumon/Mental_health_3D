@@ -141,7 +141,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                 <Icon name="phone" /> ৯৯৯
               </a>
               <button className="btn glass" onClick={() => setAsked(true)}>
-                এমন কিছু নেই, দেখি
+                এমন কিছু নেই, দেখান
               </button>
             </div>
           </>

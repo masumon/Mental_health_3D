@@ -33,7 +33,7 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
   await answer(9, 'সকালে বোনকে কী বললে সত্যিই কাজে লাগে?', 'প্রতি শুক্রবারের রাতটা আমার।', 'একটা নির্দিষ্ট কাজ, নির্দিষ্ট দিনে। কাপ কমল।');
   const marks = { bag: 'ওষুধের ব্যাগ', tiffin: 'দুপুরের খাবার', basin: 'গোসল করানো', lamp: 'শুক্রবারের রাত' };
   await step(p, 8);
-  await p.getByText('কোন কাজটা অন্য কেউ নিতে পারে? একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
+  await p.getByText('কোন কাজটা অন্য কেউ নিতে পারে? একে একে স্পর্শ করুন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

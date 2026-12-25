@@ -101,6 +101,6 @@ export function AdultDoor({ children }: { children: ReactNode }) {
 export const Adults = () => (
   <main className="page list" tabIndex={-1}>
     <Aloud of={ADULT} title="বড়দের জন্য" lead="লজ্জার কিছু নেই। এখানে যা দেখবেন, তা কেউ জানবে না।" id="adults" />
-    <p className="fine">আশেপাশে কেউ থাকলে ওপরের ক্যালেন্ডার চিহ্ন ছুঁলেই পাতা লুকায়। ফোনের ব্রাউজারের ইতিহাস আলাদা মুছতে হয়।</p>
+    <p className="fine">আশেপাশে কেউ থাকলে ওপরের ক্যালেন্ডার চিহ্ন স্পর্শ করলেই পাতা লুকায়। ফোনের ব্রাউজারের ইতিহাস আলাদা মুছতে হয়।</p>
   </main>
 );

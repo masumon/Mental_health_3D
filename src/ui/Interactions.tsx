@@ -89,7 +89,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
         <p>{end ? task.done : task.prompt}</p>
         {end ? (
           <button className="btn" onClick={onNext}>
-            এগিয়ে যাই
+            এগিয়ে যান
           </button>
         ) : (
           <>
@@ -98,7 +98,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
               <span>ছাড়ছি</span>
             </button>
             <button className="link" onClick={onNext}>
-              এড়িয়ে যাই
+              এড়িয়ে যান
             </button>
           </>
         )}
@@ -125,7 +125,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
           ))}
         </div>
         <button className="btn" onClick={onNext}>
-          এগিয়ে যাই
+          এগিয়ে যান
         </button>
         {task.type === 'recognise' && <small>{task.note}</small>}
       </section>
@@ -152,7 +152,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
           ))}
         </div>
         <button className="btn" onClick={onNext}>
-          এগিয়ে যাই
+          এগিয়ে যান
         </button>
         <small>{task.note}</small>
       </section>
@@ -177,7 +177,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
           ))}
         </div>
         <button className="btn" onClick={onNext}>
-          এগিয়ে যাই
+          এগিয়ে যান
         </button>
       </section>
     );
@@ -196,7 +196,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
         </div>
       )}
       <button className="btn" onClick={onNext}>
-        {found === 'yes' ? 'এগিয়ে যাই' : 'এড়িয়ে যাই'}
+        {found === 'yes' ? 'এগিয়ে যান' : 'এড়িয়ে যান'}
       </button>
     </section>
   );

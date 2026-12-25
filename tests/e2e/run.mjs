@@ -33,7 +33,7 @@ async function open(hash, { settings = LITE, device = PHONE, context = {}, init,
   await page.goto(site.url + hash);
   return page;
 }
-const START = /শুরু করি|এখান থেকে দেখি/;
+const START = /শুরু করুন|এখান থেকে দেখুন/;
 const lesson = async (o = {}) => {
   const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o);
   if (o.adult) await btn(p, '১৮ বা তার বেশি').click();
@@ -131,7 +131,7 @@ const suites = {
     assert.ok(Math.abs(turned.position[0] - start.position[0]) > 0.05, 'dragging turns the model');
     const d = await more(p);
     await fold(d, 'ছবি কাছে বা দূরে');
-    await d.getByRole('button', { name: 'কাছে আনি' }).click();
+    await d.getByRole('button', { name: 'কাছে আনুন' }).click();
     assert.ok(dist(await cam()) < dist(turned) * 0.9, 'zoom in');
     await d.getByRole('button', { name: 'আগের মতো' }).click();
     await shut(p);
@@ -150,7 +150,7 @@ const suites = {
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'solid', 'closing brings the rest back');
     const deep = await more(p);
     await fold(deep, 'ছবি কাছে বা দূরে');
-    await deep.getByRole('button', { name: 'ভেতরে দেখি' }).click();
+    await deep.getByRole('button', { name: 'ভেতরে দেখুন' }).click();
     await p.locator('dialog .seg', { hasText: 'হৃৎপিণ্ড' }).getByRole('radio', { name: /লুক/ }).check();
     assert.equal((await engine(p, (e) => e.partState('heart-ventricles'))).mode, 'hidden', 'a layer can be hidden');
     await shut(p);
@@ -244,7 +244,7 @@ const suites = {
     const q = p.locator('.quiz').first();
     await q.locator('input').first().check();
     assert.equal(await q.locator('[data-state="right"]').count(), 1, 'an answer is explained');
-    await q.getByText('ওই ধাপটা আবার দেখি').click();
+    await q.getByText('ওই ধাপটা আবার দেখুন').click();
     await p.locator('main.lesson').waitFor();
     clean(p);
     // Asked to, a story waits at the end of a step and says what the button will do.
@@ -303,10 +303,10 @@ const suites = {
     await p.goto(`${site.url}#/practice`);
     await p.getByRole('link', { name: 'শরীর ঢিলা করা' }).click();
     await btn(p, 'পরেরটা').click();
-    await btn(p, 'একবার করি').click();
+    await btn(p, 'একবার করুন').click();
     await p.locator('.guide', { hasText: 'এবার ছেড়ে দিন' }).waitFor({ timeout: 9000 });
     await btn(p, 'থামান').click();
-    await btn(p, 'একবার করি').waitFor();
+    await btn(p, 'একবার করুন').waitFor();
     clean(p);
   },
   async ways() {
@@ -318,11 +318,11 @@ const suites = {
       }
     };
     const p = await open('#/', { init });
-    await btn(p, 'চুপচাপ দেখি').click();
+    await btn(p, 'চুপচাপ দেখুন').click();
     await btn(p, 'বড় ও সহজ').click();
     assert.equal(await p.evaluate(() => document.documentElement.hasAttribute('data-easy')), true);
     await btn(p, 'এটাই ভালো').click();
-    await btn(p, 'এবার দেখি').click();
+    await btn(p, 'এবার দেখুন').click();
     // By feeling, with nothing named; and the back button of the phone closes a sheet first.
     await p.getByRole('link', { name: /আমার মতো কেউ/ }).click();
     await p.locator('.tiles a').first().waitFor();
@@ -330,7 +330,7 @@ const suites = {
     await p.getByRole('link', { name: 'কোনটা জানি না' }).click();
     await p.locator('.feels a').first().waitFor();
     assert.equal(await p.locator('.feels a').count(), 6);
-    await btn(p, 'আরও দেখি').click();
+    await btn(p, 'আরও দেখুন').click();
     assert.ok((await p.locator('.feels a').count()) > 6);
     await btn(p, 'আরামের সেটিংস').click();
     await p.locator('dialog').waitFor();
@@ -463,7 +463,7 @@ const suites = {
     // A sign that can also be an emergency asks about that before it explains anything.
     await p.locator('main[data-sign="dizzy"][data-step="check"] .alarms li').first().waitFor();
     assert.equal(await p.locator('.then a[href="tel:999"]').count(), 1);
-    await btn(p, 'এমন কিছু নেই, দেখি').click();
+    await btn(p, 'এমন কিছু নেই, দেখান').click();
     await ready(p);
     const seen = [];
     for (let i = 0; i < 20; i++) {
@@ -593,6 +593,40 @@ const suites = {
     assert.ok(a.equals(b), 'nothing moves inside a sentence');
     clean(p);
   },
+  // The bar on every kind of page: help and hide are always whole, whatever the width and the letters.
+  async bar() {
+    const problems = [];
+    for (const [width, easy, textScale] of [[390, true, 1], [320, false, 1.5], [320, true, 1.5], [360, false, 1]]) {
+      const settings = { quality: 'off', world: 'dawn', easy, textScale };
+      const p = await open('#/about', { settings, context: { viewport: { width, height: 740 } } });
+      for (const hash of ['#/', '#/calm', '#/topics', '#/practice', '#/body', '#/help']) {
+        await p.evaluate((h) => (location.hash = h), hash);
+        await p.waitForTimeout(400);
+        const found = await p.evaluate((help) => {
+          const bar = document.querySelector('.top');
+          const seen = [...bar.querySelectorAll('a, button')].filter((e) => e.checkVisibility());
+          const cut = seen.filter((e) => {
+            const r = e.getBoundingClientRect();
+            return r.left < 0 || r.right > innerWidth || r.width < 43.5 || r.height < 47.5;
+          });
+          const out = cut.map((e) => `cut or small: ${e.getAttribute('aria-label') ?? e.textContent}`);
+          if (!seen.some((e) => e.getAttribute('aria-label') === 'পাতা লুকান')) out.push('no way to hide');
+          if (!help && !seen.some((e) => e.matches('.sos'))) out.push('no help');
+          if (document.documentElement.scrollWidth > innerWidth) out.push('wider than the screen');
+          return out;
+        }, hash === '#/help');
+        problems.push(...found.map((f) => `${width}px easy ${easy} letters ${textScale} ${hash}: ${f}`));
+        // On a common phone the card of danger is whole on the first screen, and no larger than the way to calm.
+        if (hash === '#/' && width === 360) {
+          const [card, calm, tabs] = await p.evaluate(() => ['.urgent', '.btn.first', '.tabs-bar'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
+          if (card.bottom > tabs.top) problems.push(`danger is ${Math.round(card.bottom - tabs.top)}px below the first screen`);
+          if (card.height > calm.height + 1) problems.push('danger is larger than calm');
+        }
+      }
+      await p.context().close();
+    }
+    assert.deepEqual(problems, []);
+  },
   access: () => access('pages'),
   accessLesson: () => access('lesson'),
   accessWorlds: () => access('worlds'),
@@ -698,7 +732,7 @@ async function access(which) {
     const e = await open('#/explore', { context: { bypassCSP: true } });
     await ready(e);
     await check(e, 'explore');
-    await btn(e, 'ভেতরে দেখি').click();
+    await btn(e, 'ভেতরে দেখুন').click();
     await check(e, 'layers');
   }
   if (which === 'worlds')

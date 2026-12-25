@@ -70,7 +70,7 @@ export default {
       interaction: {
         type: 'find',
         target: 'adrenals',
-        prompt: 'কর্টিসল কোথা থেকে আসে? খুঁজে ছুঁয়ে দিন।',
+        prompt: 'কর্টিসল কোথা থেকে আসে? খুঁজে স্পর্শ করুন।',
         success: 'ঠিক। এটা অ্যাড্রিনাল গ্রন্থি, কিডনির ওপরে বসে থাকে।',
       },
       note: 'কর্টিসল খারাপ হরমোন নয়, রোজ লাগে। ছবিটা কারও শরীরের মাপ নয়।',
@@ -213,7 +213,7 @@ export default {
           ...friend,
           cue: { ...leave('by', { stretch: 1, poses: { by: 'standing', hero: 'toLeft' } }) },
         },
-        { id: 'cg-notice-6b', text: 'কাল প্রেসার মাপাতে নিয়ে যাব।', ev: [], ...friend, ...friend, cue: { view: 'three', ease: 5 } },
+        { id: 'cg-notice-6b', text: 'কাল প্রেশার মাপাতে নিয়ে যাব।', ev: [], ...friend, ...friend, cue: { view: 'three', ease: 5 } },
       ],
     },
     {
@@ -265,7 +265,7 @@ export default {
           cue: { view: 'talk', stage: { poses: { hero: 'sit' } } },
         },
         {
-          text: 'প্রেসার বেশি হলে সাধারণত টের পাওয়া যায় না। তাই মাপতে হয়।',
+          text: 'প্রেশার বেশি হলে সাধারণত টের পাওয়া যায় না। তাই মাপতে হয়।',
           ev: ['nhs-high-bp'],
           cue: { view: 'pair', stage: { glow: ['pressure'] } },
         },
@@ -295,7 +295,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনি বা চেনা কেউ কি কারও সেবা করেন? কোনটা মেলে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'ছোট কথায় রেগে যাই',
@@ -306,7 +306,7 @@ export default {
           {
             text: 'ঘুম হয় না, মাথা ধরে থাকে',
             cue: { view: 'talk' },
-            reply: 'নিজের জন্যও ডাক্তার দেখান। প্রেসারটা মাপান।',
+            reply: 'নিজের জন্যও ডাক্তার দেখান। প্রেশারটা মাপান।',
             evidence: ['owh-caregiver', 'nhs-high-bp'],
           },
           {
@@ -348,7 +348,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'কোন কাজটা অন্য কেউ নিতে পারে? একে একে ছুঁয়ে দিন।',
+        prompt: 'কোন কাজটা অন্য কেউ নিতে পারে? একে একে স্পর্শ করুন।',
         note: 'এটা একটা উদাহরণ। আপনার বাড়ির ভাগ আপনাদের মতো হবে।',
         done: 'চারটা কাজ চারভাবে ভাগ হলো। জানালার কাপগুলো কমে গেল।',
         cue: { view: 'touch', stage: { away: without('mother'), stretch: 0.1, glow: ['shared'] } },

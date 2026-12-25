@@ -124,7 +124,7 @@ for (const quality of ['lite', 'high']) {
       }
     }
     if (scene.state) {
-      if (!(await press(byText('শুরু করি')))) throw new Error(`no start button on ${scene.hash}`);
+      if (!(await press(byText('শুরু করুন')))) throw new Error(`no start button on ${scene.hash}`);
       await sleep(1000);
       if (!(await press(`document.querySelector('[aria-label="থামান"]')`))) throw new Error(`no pause button on ${scene.hash}`);
       await sleep(500);

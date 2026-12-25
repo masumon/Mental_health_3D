@@ -12,19 +12,19 @@ const height = 844;
 const site = await serve();
 const browser = await launch();
 const shots = [];
-// Four at a time: quick, and it leaves the PC some room.
+// Two at a time: the PC keeps some room.
 const take = async (hash, i) => {
   const ctx = await browser.newContext({ ...PHONE, viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   await page.addInitScript((w) => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'lite', world: w })), world);
   await page.goto(site.url + hash);
-  if (hash.startsWith('#/lesson')) await page.getByRole('button', { name: /শুরু করি|এখান থেকে দেখি/ }).click();
+  if (hash.startsWith('#/lesson')) await page.getByRole('button', { name: /শুরু করুন|এখান থেকে দেখুন/ }).click();
   if (hash === '#/body' || hash.startsWith('#/lesson')) await ready(page);
   await page.waitForTimeout(3500);
   shots[i] = await page.screenshot();
   await ctx.close();
 };
-for (let i = 0; i < PAGES.length; i += 4) await Promise.all(PAGES.slice(i, i + 4).map((hash, k) => take(hash, i + k)));
+for (let i = 0; i < PAGES.length; i += 2) await Promise.all(PAGES.slice(i, i + 2).map((hash, k) => take(hash, i + k)));
 await browser.close();
 site.close();
 mkdirSync('test-results/pages', { recursive: true });

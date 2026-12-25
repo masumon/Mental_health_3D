@@ -62,10 +62,10 @@ function Choose() {
       </nav>
       <div className="pairs">
         <a className="btn glass" href="#/lesson/practice">
-          গল্পে দেখি, কোনটা কীভাবে
+          গল্পে দেখুন, কোনটা কীভাবে
         </a>
         <a className="btn glass" href="#/plan">
-          নিজের নোট লিখি
+          নিজের নোট লিখুন
         </a>
       </div>
       <About ids={[...practice.evidence, ...SETS.flatMap((s) => s.steps.flatMap((x) => x.evidence))]} />
@@ -182,7 +182,7 @@ function Squeeze({ step }: { step: Step }) {
             setPhase(phase ? '' : 'hold');
           }}
         >
-          {phase ? 'থামান' : 'একবার করি'}
+          {phase ? 'থামান' : 'একবার করুন'}
         </button>
       </div>
     </div>

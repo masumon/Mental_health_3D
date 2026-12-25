@@ -88,7 +88,7 @@ function plan(u: PlaceUniforms) {
   g.fillRect(0, 0, 300, 400);
   g.fillStyle = '#b5432f';
   g.textAlign = 'center';
-  g.font = '600 40px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = '600 40px "Hind Siliguri", sans-serif';
   g.fillText('পড়ার রুটিন', 150, 54);
   g.strokeStyle = '#6f86a8';
   g.lineWidth = 3;
@@ -104,7 +104,7 @@ function plan(u: PlaceUniforms) {
     g.lineTo(x, 372);
     g.stroke();
   }
-  g.font = '500 30px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = '500 30px "Hind Siliguri", sans-serif';
   g.fillStyle = '#33405c';
   for (const [i, w] of ['বাংলা', 'গণিত', 'বিজ্ঞান', 'ইংরেজি', 'ভূগোল', 'আঁকা'].entries()) g.fillText(w, 112, 118 + i * 48);
   g.strokeStyle = '#2f8a5c';

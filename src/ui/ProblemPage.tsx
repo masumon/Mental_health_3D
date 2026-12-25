@@ -230,7 +230,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
                 <Icon name="phone" /> ৯৯৯
               </a>
               <button className="btn glass" onClick={() => setAsked(true)}>
-                এমন কিছু নেই, দেখি
+                এমন কিছু নেই, দেখান
               </button>
             </div>
           </>
@@ -251,7 +251,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
                   </a>
                 )}
                 <a className="btn" href={`#/lesson/${problem.id}`}>
-                  <Icon name="play" fill /> গল্পে দেখি, পথ কী
+                  <Icon name="play" fill /> গল্পে দেখুন, পথ কী
                 </a>
                 <a className="btn quiet" href="#/calm">
                   <Pic name="lily" /> একটু শান্ত হই
@@ -307,7 +307,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
           {data.signs.some((s) => s.id === stop.id) && (
             <p>
               <a className="btn quiet" href={`#/body/${stop.id}`}>
-                {stop.name}: কেন হয়, কী করি
+                {stop.name}: কেন হয়, কী করবেন
               </a>
             </p>
           )}

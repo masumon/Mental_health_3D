@@ -30,7 +30,7 @@ const MARKS = [
     'আর, বা, তাই, আবার, খুব, আছে, বাছা',
   ],
   ['এক জিনিসের দুই নাম', stem('পাঠ|বার্তা|সাবটাইটেল|সাবটাইটেলসহ|মডিউল|লেসন'), 'গল্প, ভেতরে, খবর, কথার লেখা'],
-  // A name keeps its own figures: 3D, CC BY 4.0, Baloo Da 2.
+  // A name keeps its own figures: 3D, CC BY 4.0.
   // In the anatomy a layer of skin or gland is a layer. On a page it is a hard word for "further in".
   [
     'পাতায় কঠিন শব্দ',

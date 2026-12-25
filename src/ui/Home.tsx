@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ReviewNote } from './common';
 import { Credit } from './Foot';
 import { Icon, Pic } from './icons';
+import { Danger } from './Places';
 import { Head, Listen } from './Listen';
 import { getPlace } from './place';
 import { seeWelcomeAgain } from './seen';
@@ -9,15 +10,15 @@ import { WAYS, picture, type Way } from './ways';
 
 const LINES = [
   'এখানে কোনো তাড়া নেই।',
-  'এখন অস্থির লাগলে সবচেয়ে বড় বোতামটি ছুঁন। আস্তে শ্বাস নেব, পাশে একটা নরম কণ্ঠ থাকবে।',
-  'শরীরে কী হচ্ছে, তা ঘুরিয়ে আর ছুঁয়ে দেখতে পারেন।',
+  'এখন অস্থির লাগলে সবচেয়ে বড় বোতামটি স্পর্শ করুন। আস্তে শ্বাস নেব, পাশে একটা নরম কণ্ঠ থাকবে।',
+  'শরীরে কী হচ্ছে, তা ঘুরিয়ে আর স্পর্শ করে দেখতে পারেন।',
   'আমার মতো কেউ, এই বোতামে গল্প আছে। রোগের নাম জানতে হবে না।',
-  'কাছের কাউকে বুঝতে চাইলে, পাশের মানুষের জন্য বোতামটি ছুঁন।',
+  'কাছের কাউকে বুঝতে চাইলে, পাশের মানুষের জন্য বোতামটি স্পর্শ করুন।',
   'খুব বিপদ মনে হলে ওপরের ডান কোণে সাহায্য আছে।',
 ].map((text, i) => ({ id: `ui-home-${i + 1}`, text }));
 
 const DOORS = [
-  { href: '#/body', still: 'what-1', title: 'শরীরে কী হচ্ছে', line: 'ঘুরিয়ে, ছুঁয়ে দেখুন' },
+  { href: '#/body', still: 'what-1', title: 'শরীরে কী হচ্ছে', line: 'ঘুরিয়ে, স্পর্শ করে দেখুন' },
   { href: '#/topics', still: 'te-knot-4', title: 'আমার মতো কেউ', line: 'ভেতর থেকে দেখা' },
   { href: '#/near', still: 'in-companion-4', title: 'পাশের মানুষের জন্য', line: 'তাকে বুঝতে চাই' },
 ];
@@ -36,7 +37,7 @@ export function Home() {
           <Head mid listen={<Listen lines={LINES} onLine={setNow} />}>
             <h1>এখানে কোনো তাড়া নেই</h1>
           </Head>
-          <p>যেটা দরকার, ছুঁন।</p>
+          <p>যেটা দরকার, স্পর্শ করুন।</p>
         </div>
         <div className="acts start">
           <a className="btn big first" href="#/calm" data-now={now === 1}>
@@ -61,10 +62,7 @@ export function Home() {
               <Icon name="back" />
             </a>
           ))}
-          <a className="urgent wide" href="#/help/danger" data-now={now === 5}>
-            <Icon name="emergency" />
-            বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
-          </a>
+          <Danger now={now === 5} />
         </div>
       </section>
       <div className="below">
@@ -80,14 +78,14 @@ export function Home() {
               </a>
             </section>
             <section aria-labelledby="to-look">
-              <h2 id="to-look">দেখি ও জানি</h2>
+              <h2 id="to-look">দেখুন ও জানুন</h2>
               <Pictures of={WAYS.look} />
               <a className="btn quiet wide" href="#/adults">
                 বড়দের কথা
               </a>
             </section>
             <section aria-labelledby="to-show">
-              <h2 id="to-show">দেখাই ও জানাই</h2>
+              <h2 id="to-show">দেখান ও জানান</h2>
               <Pictures of={WAYS.show} />
               <p className="pairs">
                 <a className="btn quiet" href="#/poster">
@@ -147,7 +145,7 @@ const FACES = [
     say: 'এমন দিনও থাকে। একটু জিরিয়ে নিতে পারেন, বা দেখতে পারেন কী হচ্ছে।',
     to: [
       ['#/calm', 'একটু শান্ত হই'],
-      ['#/feel', 'কেমন লাগছে, দেখি'],
+      ['#/feel', 'কেমন লাগছে, দেখুন'],
     ],
   },
   {
@@ -156,7 +154,7 @@ const FACES = [
     say: 'বলতে পেরেছেন, এটাই যথেষ্ট। আপনাকে একা সামলাতে হবে না।',
     to: [
       ['#/calm', 'একটু শান্ত হই'],
-      ['#/help/talk', 'কারও সঙ্গে কথা বলি'],
+      ['#/help/talk', 'কারও সঙ্গে কথা বলুন'],
       ['#/help/alone', 'আর বাঁচতে ইচ্ছে করছে না'],
     ],
   },
@@ -191,7 +189,7 @@ function Today() {
           </>
         )}
       </div>
-      <p className="fine">যা ছুঁলেন, তা কোথাও রাখা হয় না।</p>
+      <p className="fine">যা স্পর্শ করলেন, তা কোথাও রাখা হয় না।</p>
     </div>
   );
 }

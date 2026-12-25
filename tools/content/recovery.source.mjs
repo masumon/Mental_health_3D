@@ -76,7 +76,7 @@ export default {
           cue: leave('face', { mood: 0.2 }, { body: 'low' }),
         },
         {
-          text: 'গতবার কীসে ভালো লেগেছিল? সেটা এখনো জানা আছে।',
+          text: 'গতবার কিসে ভালো লেগেছিল? সেটা এখনো জানা আছে।',
           ev: ['rethink-recovery'],
           ...near,
           cue: { view: 'near', stage: { poses: { near: 'offerRight' } } },
@@ -101,7 +101,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'একটা একটা চিহ্ন ছুঁয়ে চিনে নিন',
+        prompt: 'একটা একটা চিহ্ন স্পর্শ করে চিনে নিন',
         done: 'চেনা থাকলে আগেই থামা যায়।',
         note: 'এক দিনের বদল মানেই অসুখ ফেরা নয়।',
         cue: { view: 'steps' },

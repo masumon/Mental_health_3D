@@ -33,7 +33,7 @@ export function InsideList() {
         }
       >
         <h1>আমার ভেতরে কী হচ্ছে?</h1>
-        <p className="lead line">যেটা মেলে, সেটা ছুঁন।</p>
+        <p className="lead line">যেটা মেলে, সেটা স্পর্শ করুন।</p>
       </Head>
       <Now />
       <Places place={place} pick={pick} />

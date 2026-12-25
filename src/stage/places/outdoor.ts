@@ -23,7 +23,7 @@ const SILL = 1.0,
   SHELF: P3 = [X1 - 0.15, SILL + 0.012, 0.02],
   SEATS = [-1.95, -1.42, -0.89, 0.72, 1.25, 1.78],
   SEAT_Z = Z0 + 0.44;
-const FONT = '"Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+const FONT = '"Hind Siliguri", sans-serif';
 
 /**
  * The outdoor of a government hospital on a working morning: a line at the ticket window, people waiting on steel chairs, and at the

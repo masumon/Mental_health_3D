@@ -354,7 +354,7 @@ export function board(text: string, w: number, h: number, ink: string, paper: st
   g.textBaseline = 'middle';
   let size = c.height * 0.5;
   do {
-    g.font = `600 ${size}px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif`;
+    g.font = `600 ${size}px "Hind Siliguri", sans-serif`;
     size *= 0.94;
   } while (g.measureText(text).width > c.width * 0.86);
   g.fillText(text, c.width / 2, c.height * 0.54);

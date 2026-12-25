@@ -76,7 +76,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'একই স্বপ্ন বারবার আসে',
@@ -250,7 +250,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'এবার স্বপ্নটা বদলান। চারটা জিনিস ছুঁয়ে দিন।',
+        prompt: 'এবার স্বপ্নটা বদলান। চারটা জিনিস স্পর্শ করুন।',
         note: 'এই পদ্ধতির বেশির ভাগ গবেষণা বড়দের নিয়ে।',
         done: 'একই স্বপ্ন, নতুন শেষ।',
         cue: { view: 'touch', stage: { place: 'shopno', away: ['near'], poses: { hero: 'free' } } },

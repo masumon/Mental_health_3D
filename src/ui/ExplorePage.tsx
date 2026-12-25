@@ -134,7 +134,7 @@ export function ExplorePage() {
             onSpeak={null}
           />
         ) : (
-          <p className="caption">আঙুল দিয়ে ঘোরান, দুই আঙুলে কাছে আনুন। যেকোনো অংশ ছুঁলে তার নাম আর কাজ জানা যায়।</p>
+          <p className="caption">আঙুল দিয়ে ঘোরান, দুই আঙুলে কাছে আনুন। যেকোনো অংশ স্পর্শ করলে তার নাম আর কাজ জানা যায়।</p>
         )}
         <div className="row">
           <button className="btn quiet" aria-pressed={excited} onClick={() => setExcited(!excited)}>

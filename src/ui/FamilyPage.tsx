@@ -32,7 +32,7 @@ export function FamilyPage({ id }: { id?: string }) {
           listen={
             <Listen
               lines={[
-                { id: 'ui-family-0', text: `${family.pick} ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।` },
+                { id: 'ui-family-0', text: `${family.pick} স্পর্শ করে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।` },
                 ...choices.map((w, i) => ({ id: `ui-family-${topic?.id ?? 'any'}-${i + 1}`, text: `${w}।` })),
               ]}
               onLine={setNow}
@@ -40,7 +40,7 @@ export function FamilyPage({ id }: { id?: string }) {
           }
         >
           <h1>{family.pick}</h1>
-          <p className="lead line">ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
+          <p className="lead line">স্পর্শ করে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
         </Head>
         <div className="phrases" role="group" aria-label={family.pick}>
           {choices.map((w, i) => (
@@ -98,12 +98,12 @@ export function FamilyPage({ id }: { id?: string }) {
       {topic && (
         <a className="btn quiet" href={`#/lesson/${topic.id}`}>
           <Pic name="together" />
-          গল্পটা একসঙ্গে দেখি
+          গল্পটা একসঙ্গে দেখুন
         </a>
       )}
       <button className="btn quiet" onClick={() => setShow(false)}>
         <Icon name="back" />
-        বদলাই
+        বদলান
       </button>
       <p className="fine">{family.not} কোনো বিশেষজ্ঞ এখনো এই লেখা দেখে দেননি।</p>
       <details>

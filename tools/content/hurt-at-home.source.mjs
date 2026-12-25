@@ -140,8 +140,8 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'ঘরের চারটা জিনিস ছুঁয়ে দেখুন।',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        prompt: 'ঘরের চারটা জিনিস স্পর্শ করে দেখুন।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         done: 'গায়ে হাত না তুললেও এটা নির্যাতন।',
         cue: { view: 'touch', stage: { ...alone, poses: { hero: 'tired' }, glow: [] } },
         from: { stretch: 1, mood: 0.3 },

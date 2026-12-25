@@ -438,7 +438,7 @@ function messages() {
   g.fillRect(0, 0, 256, 540);
   g.fillStyle = '#4d6f86';
   g.fillRect(0, 0, 256, 54);
-  g.font = '600 27px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+  g.font = '600 27px "Hind Siliguri", sans-serif';
   g.textBaseline = 'middle';
   for (const [i, text] of ['কোথায়?', 'কার সঙ্গে?', 'ছবি পাঠাও', 'এখনই ধরো', 'কোথায়?', 'কত খরচ?', 'ফোন ধরো'].entries()) {
     const y = 74 + i * 65,

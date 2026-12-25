@@ -95,7 +95,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'বড় কোনো দিনের আগে আপনার শরীর কোথায় টের পায়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         cue: { ...back('hers', { ...mirror, glow: [] }), labels: [], physiology: rising },
         options: [
           {
@@ -353,7 +353,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'তাকের পাঁচটা জিনিস পাঁচটা কথা। একে একে ছুঁয়ে দিন।',
+        prompt: 'তাকের পাঁচটা জিনিস পাঁচটা কথা। একে একে স্পর্শ করুন।',
         note: 'কথা বললে একে অন্যকে বোঝা সহজ হয়। তাতে সংসার কেমন হবে, তা আগে থেকে বলা যায় না।',
         done: 'দেয়ালটা এখনো আছে। মাঝখানে বড় একটা জানালা।',
         cue: { view: 'touch', stage: { ...chair, mood: 0, poses: { hero: 'toLeft', near: 'toLeft', mate: 'toRight' } } },

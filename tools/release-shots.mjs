@@ -22,7 +22,7 @@ const work = async () => {
     await page.addInitScript(() => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ world: 'dawn' })));
     await page.goto(site.url + hash);
     const story = hash.startsWith('#/lesson');
-    if (story) await page.getByRole('button', { name: /শুরু করি|এখান থেকে দেখি/ }).click();
+    if (story) await page.getByRole('button', { name: /শুরু করুন|এখান থেকে দেখুন/ }).click();
     if (story || hash === '#/body') await ready(page);
     await page.waitForTimeout(story ? 6000 : 3500);
     await page.screenshot({ path: `${out}${n}.png` });

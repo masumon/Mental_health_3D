@@ -259,11 +259,11 @@ export function SceneView(p: Props) {
           <button onClick={() => e.current?.rotateBy(Math.PI / 4, 0)} aria-label="ঘোরান">
             <Icon name="replay" />
           </button>
-          <button onClick={() => e.current?.resetView()} aria-label="আগের মতো">
+          <button onClick={() => e.current?.resetView()} aria-label="শুরুর অবস্থায়">
             <Icon name="reset" />
           </button>
           {p.onLayers && (
-            <button onClick={p.onLayers} aria-label="ভেতরে দেখি">
+            <button onClick={p.onLayers} aria-label="ভেতরে দেখুন">
               <Icon name="layers" />
             </button>
           )}

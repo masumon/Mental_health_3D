@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import near from '../content/near.json';
 import type { Topic } from '../content';
 import { SourceList } from './common';
-import { Icon, Pic } from './icons';
+import { Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { More, StoryCard, useShelf } from './lists';
 import { FEEL, mixed, NEAR, OPEN, seenIn, SPOTS } from './pick';
-import { Nothing, Now, Places, usePlace } from './Places';
+import { Danger, Nothing, Now, Places, usePlace } from './Places';
 
 const feltIn = (place: string) => FEEL.filter((t) => SPOTS.find((s) => s.id === place)!.of.includes(t.place!));
 
@@ -28,7 +28,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
   const said = (t: Topic) => t.feels![SPOTS.find((s) => s.id === place)?.also?.[t.id] ?? 0]!;
   const words = (t: Topic) => (beside ? seenIn(t.id)!.sees : [said(t)]);
   const title = beside ? near.title : 'কেমন লাগছে?';
-  const lead = beside ? near.lead : 'যেটা মেলে, সেটা ছুঁন।';
+  const lead = beside ? near.lead : 'যেটা মেলে, সেটা স্পর্শ করুন।';
   const lines = [
     { id: `ui-${key}-0`, text: `${title} ${lead}` },
     ...shown.map((t) => ({ id: `ui-${key}-${t.id}`, text: `${words(t).join('। ')}।` })),
@@ -49,10 +49,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
               <i>পাশে থেকে কী করবেন</i>
             </span>
           </a>
-          <a className="urgent" href="#/help/danger">
-            <Icon name="emergency" />
-            জ্ঞান নেই, শ্বাসকষ্ট, বুকে ব্যথা হলে
-          </a>
+          <Danger text="জ্ঞান নেই, শ্বাসকষ্ট, বুকে ব্যথা" />
         </div>
       ) : (
         <>
@@ -81,7 +78,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
           <p className="pairs">
             <a className="btn quiet" href="#/body">
               <Pic name="body" />
-              শরীরে ছুঁয়ে দেখি
+              শরীরে স্পর্শ করে দেখুন
             </a>
             <a className="btn quiet" href="#/topics">
               <Pic name="book" />
@@ -93,7 +90,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
         <>
           <a className="btn quiet wide" href="#/inside">
             <Pic name="body" />
-            শরীরে কী হয়, দেখি
+            শরীরে কী হয়, দেখুন
           </a>
           <Nothing />
         </>
@@ -101,7 +98,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
       {beside && (
         <details>
-          <summary>এগুলো কোথা থেকে</summary>
+          <summary>এগুলোর সূত্র</summary>
           <SourceList ids={NEAR.flatMap((t) => seenIn(t.id)!.evidence)} />
         </details>
       )}

@@ -87,7 +87,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'সব শুনি, সাড়া দিতে পারি না',
@@ -281,7 +281,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'রেহানাকে নিরাপদ রাখুন। একে একে ছুঁয়ে দিন।',
+        prompt: 'রেহানাকে নিরাপদ রাখুন। একে একে স্পর্শ করুন।',
         note: 'যা যা হাতের কাছে আছে, তা দিয়েই হয়।',
         done: 'বাতিটা আস্তে আস্তে ফিরছে। রেহানা একা নয়।',
         cue: { view: 'aid', stage: { stretch: 0, poses: { near: 'toLeft' } } },
@@ -402,7 +402,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'লাইনে কী কী ঝুলছে? ছুঁয়ে নামিয়ে দিন।',
+        prompt: 'লাইনে কী কী ঝুলছে? স্পর্শ করে নামিয়ে দিন।',
         note: 'কথা বললেই সব মিটে যায় না। তবে একা বইতে হয় না।',
         done: 'বাতি জ্বলছে। তার আগেও ঠিক ছিল।',
         cue: { view: 'wires', physiology: calm, parts: outside, stage: { stretch: 0, poses: { hero: 'toLeft', near: 'toRight' } } },

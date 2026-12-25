@@ -25,6 +25,34 @@ export const Places = ({ place, pick }: ReturnType<typeof usePlace>) => (
   </div>
 );
 
+/** The card of danger: one shape on every page that has it. Seen at once, never an alarm: no red light, nothing that blinks. */
+export function Danger({
+  now,
+  to = '#/help/danger',
+  sign = 'emergency',
+  title = 'এখনই বিপদ?',
+  text = 'বুকে ব্যথা, শরীরের এক পাশ অবশ, জ্ঞান হারানো',
+}: {
+  now?: boolean;
+  to?: string;
+  sign?: 'emergency' | 'talk';
+  title?: string;
+  text?: string;
+}) {
+  return (
+    <a className="urgent" href={to} data-now={now}>
+      <span className="mark">
+        <Icon name={sign} />
+      </span>
+      <span>
+        <b>{title}</b>
+        <i>{text}</i>
+      </span>
+      <Icon name="back" />
+    </a>
+  );
+}
+
 /** First calm, then danger: the same two at the top of both pages. */
 export const Now = () => (
   <div className="nowrow">
@@ -35,10 +63,7 @@ export const Now = () => (
         <i>আগে শান্ত হই</i>
       </span>
     </a>
-    <a className="urgent" href="#/help/danger">
-      <Icon name="emergency" />
-      বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
-    </a>
+    <Danger />
   </div>
 );
 
@@ -50,11 +75,11 @@ export const Nothing = () => (
     <p className="pairs">
       <a className="btn quiet" href="#/topics">
         <Icon name="search" />
-        খুঁজি
+        খুঁজুন
       </a>
       <a className="btn quiet" href="#/help/talk">
         <Pic name="talk" />
-        কথা বলি
+        কথা বলুন
       </a>
     </p>
   </section>

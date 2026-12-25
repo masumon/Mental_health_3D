@@ -482,7 +482,7 @@ function poster() {
   g.fillStyle = '#3f6f78';
   g.fillRect(0, 0, 300, 38);
   g.fillStyle = '#fff8e6';
-  g.font = '700 21px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+  g.font = '700 21px "Hind Siliguri", sans-serif';
   g.textAlign = 'center';
   g.fillText('ক্লাস রুটিন', 150, 27);
   g.strokeStyle = '#b7a985';
@@ -499,7 +499,7 @@ function poster() {
     g.stroke();
   }
   g.fillStyle = '#54606a';
-  g.font = '600 13px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+  g.font = '600 13px "Hind Siliguri", sans-serif';
   const s = ['বাংলা', 'গণিত', 'ইংরেজি', 'বিজ্ঞান', 'ইতিহাস'];
   for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) g.fillText(s[(i * 2 + j) % 5]!, 41 + i * 54.4, 73 + j * 31);
   const t = new THREE.CanvasTexture(c);

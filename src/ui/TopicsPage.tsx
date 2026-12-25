@@ -4,6 +4,7 @@ import { Icon, Pic } from './icons';
 import { More, Stories, useShelf } from './lists';
 import { Head, Listen } from './Listen';
 import { ADULT, faceOf, find, FOR_ALL, grave, groupsOf, isOpen } from './pick';
+import { Danger } from './Places';
 import { bn } from './settings';
 import { picture } from './ways';
 
@@ -84,10 +85,7 @@ export function TopicsPage({ open }: { open?: string }) {
         />
       </label>
       {grave(text) && (
-        <a className="urgent" href="#/help/alone">
-          <Icon name="talk" />
-          আপনি একা নন। এখনই কারও সঙ্গে কথা বলা যায়।
-        </a>
+        <Danger to="#/help/alone" sign="talk" title="আপনি একা নন" text="এখনই কারও সঙ্গে কথা বলা যায়।" />
       )}
       <p className="sr" role="status">
         {typed ? `${bn(list.length)}টি গল্প পাওয়া গেছে` : ''}

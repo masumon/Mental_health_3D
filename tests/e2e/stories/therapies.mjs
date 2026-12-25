@@ -37,7 +37,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     assert.equal((await at(p)).scene, next);
   }
   await step(p, 2);
-  await p.getByText('একটা একটা সুতা ছুঁয়ে দেখুন').waitFor({ timeout: 240000 });
+  await p.getByText('একটা একটা সুতা স্পর্শ করে দেখুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   for (const [mark, name] of Object.entries({ 'shuta-chinta': 'ভাবনা', 'shuta-kaj': 'কাজ', 'shuta-shorir': 'শরীর', 'shuta-mon': 'মন' })) {
     const canvas = await p.locator('.stage canvas').boundingBox(),
@@ -56,7 +56,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await p.locator('.ask .btn').last().click();
   assert.equal((await at(p)).scene, 'th-ladder');
   await step(p, 3);
-  await p.getByText('দোকানে যাওয়ার ভয়। একটা একটা ধাপ ছুঁয়ে নামুন').waitFor({ timeout: 240000 });
+  await p.getByText('দোকানে যাওয়ার ভয়। একটা একটা ধাপ স্পর্শ করে নামুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   for (const [mark, name] of Object.entries({
     'dhap-ek': 'দরজায় দাঁড়ানো',
