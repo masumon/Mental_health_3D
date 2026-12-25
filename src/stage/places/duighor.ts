@@ -438,7 +438,7 @@ export const duighor: PlaceMaker = ({ high, u }) => {
       bou: { target: [1.8, 1.36, -0.38], dir: [-0.5, -0.02, 1], radius: 0.34, fov: 36 },
       notun: { target: [1.98, 0.95, -0.7], dir: [-0.42, 0.06, 1], radius: 1.02, fov: 46 },
       juta: { target: [2.1, 0.1, -0.7], dir: [-0.4, 0.5, 1], radius: 0.36, fov: 38 },
-      chhoto: { target: [-0.86, 0.1, -0.7], dir: [0.34, 0.5, 1], radius: 0.36, fov: 38 },
+      chhoto: { target: [-0.86, 0.1, -0.7], dir: [-0.35, 0.9, 0.5], radius: 0.36, fov: 38 },
       baba: { target: [LINE, 1.44, -0.92], dir: [-0.22, 0.0, 1], radius: 0.33, fov: 36 },
       majhe: { target: [LINE, 1.0, -0.95], dir: [0.0, 0.1, 1], radius: 1.42, fov: 50, tall: [LINE, 1.05, -0.95] },
       jhuma: { target: [LINE, 1.08, -0.3], dir: [0.2, 0.0, 1], radius: 0.31, fov: 36 },

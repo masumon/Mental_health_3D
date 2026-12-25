@@ -6,6 +6,7 @@ import { readdirSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { blankCheck } from './blank.mjs';
 import { insideCheck } from './inside.mjs';
 import { DESKTOP, PHONE, launch, ready, root, serve } from './lib.mjs';
 
@@ -651,6 +652,8 @@ const suites = {
   },
   // The page faults of ui-audit.md that could come back: white on white, a small link, a list a thousand screens long, the way back.
   async repairs() {
+    // On a tall phone these three once opened on a bare wall.
+    assert.deepEqual(await blankCheck(browser, site.url, ['breakup', 'online-threat', 'after-divorce', 'exam-bullying', 'hurt-at-home']), []);
     const p = await open('#/body/dizzy', { settings: { ...LITE, muted: true } });
     const [ink, ground] = await p.locator('.then .btn.glass').evaluate((e) =>
       [getComputedStyle(e).color, getComputedStyle(e).backgroundColor].map((c) =>

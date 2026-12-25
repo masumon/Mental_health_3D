@@ -586,7 +586,10 @@ export class AnatomyEngine {
       const d = this.fitMarks(shot.target, shot.dir, f.fov, f.distance);
       // A wide scene of things to touch may need the camera further back than a drag may take it.
       this.controls.maxDistance = this.touchKey ? Math.max(FAR, d * 1.02) : FAR;
-      return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, d);
+      // Never behind the near wall. What the shorter way loses at the edges, a wider lens gives back.
+      const inside = Math.min(d, this.stage!.indoors(shot.target, shot.dir, d));
+      const fov = inside < d ? Math.min(Math.max(f.fov, 84), THREE.MathUtils.radToDeg(2 * Math.atan((Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * d) / inside))) : f.fov;
+      return this.moveTo(shot.target, shot.dir, 0, instant, fov, inside);
     }
     if (!view) return;
     const target = new THREE.Vector3(...view.target).applyQuaternion(this.body.quaternion),
@@ -811,7 +814,7 @@ export class AnatomyEngine {
       else this.renderer.render(this.scene, this.camera);
     }
     const size = this.o.canvas;
-    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion, this.inset);
+    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion, this.inset, this.roof);
   }
 
   /** Stops live playback and draws one exact moment of a state. Used to make the still images. */

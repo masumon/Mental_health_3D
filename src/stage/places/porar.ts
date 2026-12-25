@@ -438,7 +438,7 @@ export const porar: PlaceMaker = ({ high, u }) => {
     light: { sun: '#ffd49a', sunAt: [-2.5, 2.5, 2.5], sunPower: 2.1, sky: '#8aa0cc', ground: '#5b4a4c', fill: 1.05, air: 0.5 },
     shots: {
       wide: { target: [-0.2, 1.02, 0.2], dir: [0.82, 0.2, 1], radius: 1.12, fov: 52, tall: [-0.22, 1.04, 0.22] },
-      page: { target: [-0.6, 1.28, 0.36], dir: [1, 0.05, 0.36], radius: 1.12, fov: 58, tall: [-0.5, 1.28, 0.3] },
+      page: { target: [-0.6, 1.28, 0.36], dir: [1, 0.05, 0.1], radius: 1.12, fov: 58, tall: [-0.5, 1.28, 0.3] },
       face: { target: [0, 1.09, 0.06], dir: [0.45, 0.03, 1], radius: 0.25, fov: 34 },
       chest: { target: [0, 0.88, 0.06], dir: [0.4, 0.08, 1], radius: 0.33, fov: 36 },
       desk: { target: [-0.56, 0.76, 0.42], dir: [0.72, 0.72, 0.8], radius: 0.4, fov: 42 },

@@ -269,7 +269,7 @@ export const maath: PlaceMaker = ({ high, u }) => {
       wide: { target: [0.62, 1.02, 0.85], dir: [-1, 0.14, 0.2], radius: 1.45, fov: 50, tall: [0.5, 1.05, 0.75] },
       front: { target: [0.12, 1.06, 0], dir: [-0.32, 0.06, 1], radius: 1.12, fov: 46, tall: [0.06, 1.08, 0] },
       face: { target: [0, 1.42, 0.05], dir: [-0.42, 0.01, 1], radius: 0.26, fov: 34 },
-      boys: { target: [1.1, 0.95, 1.6], dir: [-0.65, 0.1, -0.86], radius: 0.8, fov: 58, tall: [1.05, 0.95, 1.55] },
+      boys: { target: [1.1, 0.95, 1.6], dir: [-0.65, 0.1, -0.86], radius: 0.8, fov: 58, tall: [1.4, 0.95, 2.0] },
       film: { target: [by.at[0] - 0.05, 0.95, by.at[2] - 0.1], dir: [-0.6, 0.06, -1], radius: 0.34, fov: 40 },
       pair: { target: [0.31, 1.12, 0], dir: [-0.18, 0.05, 1], radius: 0.72, fov: 42 },
       near: { target: [0.62, 1.44, 0], dir: [-0.5, 0.01, 1], radius: 0.28, fov: 36 },

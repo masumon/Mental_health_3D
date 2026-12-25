@@ -1575,6 +1575,12 @@ i {
   width: 100vw;
   justify-self: center;
 }
+/* Lying down, the four places stand at the left: the row is as wide as what is left. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tabs-bar ~ #view .calm .dots {
+    width: calc(100vw - 84px - env(safe-area-inset-left));
+  }
+}
 .calm .dots button {
   flex: 1;
   height: var(--tap);
@@ -1865,6 +1871,12 @@ i {
 }
 .intro h2 {
   font-size: var(--t-hero);
+}
+/* With the largest letters the words are longer than the screen: the button to begin stays in sight. */
+.intro > .btn.big {
+  position: sticky;
+  bottom: var(--g-s);
+  z-index: 1;
 }
 .intro p {
   font-size: var(--t-m);

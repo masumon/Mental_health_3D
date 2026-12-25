@@ -64,6 +64,9 @@ interface Thought {
   text: string;
 }
 
+/** The camera keeps this far, in metres, from a wall behind it. */
+const WALL_ROOM = 0.14;
+
 export class Stage {
   readonly group = new THREE.Group();
   private readonly places = new Map<PlaceId, Built>();
@@ -255,6 +258,39 @@ export class Stage {
       fov: s.fov ?? 30,
       deep: s.deep ?? false,
     };
+  }
+
+  /**
+   * How far the camera may stand from `target` along `dir` and still be in the room. On a tall screen a shot steps back,
+   * and a few centimetres too many put it behind the near wall: the picture is then nothing but plaster.
+   * A wall is what three rays side by side all meet, near the camera's end; a thing somebody holds is not.
+   */
+  indoors(target: THREE.Vector3, dir: THREE.Vector3, distance: number): number {
+    const b = this.current;
+    if (!b) return distance;
+    const figures = new Set<THREE.Object3D>([...b.people.values()].map((p) => p.figure.root));
+    const solid: THREE.Mesh[] = [];
+    const walk = (o: THREE.Object3D) => {
+      if (figures.has(o) || !o.visible) return;
+      const m = o as THREE.Mesh;
+      if (m.isMesh && !(m as unknown as THREE.SkinnedMesh).isSkinnedMesh && !(m.material as THREE.Material).transparent) solid.push(m);
+      o.children.forEach(walk);
+    };
+    walk(b.root);
+    b.root.updateWorldMatrix(true, true);
+    const d = dir.clone().normalize(),
+      side = new THREE.Vector3(d.z, 0, -d.x).normalize().multiplyScalar(0.3),
+      ray = new THREE.Raycaster();
+    ray.near = distance * 0.7;
+    ray.far = distance + WALL_ROOM;
+    let near = Infinity;
+    for (const k of [0, -1, 1]) {
+      ray.set(target.clone().addScaledVector(side, k), d);
+      const hit = ray.intersectObjects(solid, false)[0];
+      if (!hit) return distance;
+      near = Math.min(near, hit.distance);
+    }
+    return near - WALL_ROOM;
   }
 
   apply(state: StageState | null, instant: boolean) {
@@ -547,6 +583,16 @@ export class Stage {
     // Words start below the buttons and the note at the top of the screen.
     const v = cam.view?.enabled ? cam.view : null,
       high = v ? Math.min(tall ? 0.62 : 0.5, 1 - (2 * (v.offsetY + 146)) / v.fullHeight) : tall ? 0.6 : 0.5;
+    // A word is never over the face: one that would be goes above the hair, or under the chin when there is no room there.
+    const face = { x: (2 * head.x) / (view * cam.aspect), y: (2 * head.y) / view },
+      r = (0.15 * STAGE_SCALE * 2) / view;
+    const beside = (x: number, y: number, w: number, h: number, slot: number) => {
+      const hw = w / (view * cam.aspect),
+        hh = h / view;
+      if (Math.abs(x - face.x) > hw + r / cam.aspect || Math.abs(y - face.y) > hh + r) return y;
+      const above = face.y + r + hh + 0.02;
+      return above <= high + 0.02 && slot < 2 ? above : face.y - r * 1.25 - hh - 0.02 - (slot >> 1) * hh * 2.4;
+    };
     for (const th of this.thoughts) {
       const i = s.thoughts.indexOf(th.text);
       th.now = k(th.now, i >= 0 ? 1 : 0, 2.2);
@@ -561,7 +607,7 @@ export class Stage {
         h = Math.min(view * (tall ? 0.056 : 0.1), (view * cam.aspect * 0.86) / ratio);
       const edge = 0.95 - (h * ratio) / (view * cam.aspect);
       const x = THREE.MathUtils.clamp(side * (tall ? 0.5 : 0.62) + sway * 0.03, -edge, edge),
-        y = high - slot * (tall ? 0.15 : 0.24) + Math.sin(t * 1.1 + slot) * 0.015;
+        y = beside(x, high - slot * (tall ? 0.15 : 0.24), ratio * h, h, slot) + Math.sin(t * 1.1 + slot) * 0.015;
       this.group.worldToLocal(th.sprite.position.set((x * view * cam.aspect) / 2, (y * view) / 2, -depth).applyMatrix4(cam.matrixWorld));
       const size = (h / STAGE_SCALE) * (0.94 + 0.06 * d.beat);
       th.sprite.scale.set(size * ratio, size, 1);

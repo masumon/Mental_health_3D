@@ -77,22 +77,24 @@ const rand = (s: number) => {
   const x = Math.sin(s * 127.1) * 43758.5453;
   return x - Math.floor(x);
 };
+/** How far to the side of the head's middle a thread stays, in metres, while it passes the shoulders and the neck. */
+const CLEAR = 0.4;
 /** Winds around the head, leaving the face itself open. */
 function knotted(o: ThreadSpec, c: THREE.Vector3) {
   const p = [new THREE.Vector3(...o.from)],
     n = 13;
-  p.push(
-    p[0]!
-      .clone()
-      .lerp(c, 0.4)
-      .add(new THREE.Vector3(p[0]!.x > 0.1 ? 0.1 : -0.17, 0.02, 0.1)),
-  );
+  // AGENTS.md, "Never": nothing like a rope near a neck. A thread rises an arm's length to the side and comes in above the head.
+  const side = p[0]!.x > 0.1 ? 1 : -1,
+    out = Math.max(CLEAR, Math.abs(p[0]!.x - c.x));
+  p.push(new THREE.Vector3(c.x + side * out, c.y - 0.3, c.z + 0.1), new THREE.Vector3(c.x + side * CLEAR, c.y + 0.14, c.z + 0.06));
   for (let i = 0; i < n; i++) {
     const a = o.seed * 1.9 + i * (1.75 + 0.5 * rand(o.seed + i)),
       up = -0.35 + 1.25 * rand(o.seed * 3 + i * 7),
       r = 0.2 + 0.085 * rand(o.seed * 5 + i * 3);
     const d = new THREE.Vector3(Math.sin(a) * Math.cos(up), Math.sin(up), Math.cos(a) * Math.cos(up)).multiplyScalar(r);
     d.y *= 0.95;
+    // The turns stay at the brow and above it.
+    d.y = Math.max(d.y, 0.07);
     d.z -= 0.02;
     // In front of the face it passes above the brow.
     if (d.z > 0.04 && Math.abs(d.x) < 0.15) d.y = Math.max(d.y, 0.145 + 0.05 * rand(i + o.seed));

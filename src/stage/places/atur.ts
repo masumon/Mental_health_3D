@@ -606,7 +606,7 @@ const make =
         held: { target: [0.64, 0.98, 0.14], dir: [-0.2, 0.18, 1], radius: 0.42, fov: 40 },
         alone: { target: [1.3, 0.72, -0.5], tall: [1.3, 0.72, -0.5], dir: [-0.5, 0.16, 1], radius: 0.7, fov: 44 },
         bed: { target: [0.1, 0.62, -0.5], tall: [0.24, 0.62, -0.45], dir: [0.1, 0.62, 1], radius: 0.92, fov: 48 },
-        sleep: { target: [0.62, 0.58, -0.74], dir: [-0.16, 0.62, 1], radius: 0.34, fov: 38 },
+        sleep: { target: [0.62, 0.58, -0.74], dir: [-0.16, 1.2, 0.6], radius: 0.34, fov: 38 },
         lamp: { target: [1.3, 0.95, 0.42], dir: [-0.5, 0.16, 1], radius: 0.42, fov: 40 },
         touch: { target: [0.2, 0.62, 0.02], tall: [0.2, 0.62, 0.02], dir: [0.04, 0.5, 1], radius: 1.2, fov: 50 },
         mora: { target: [0.4, 0.82, 0.4], dir: [-0.4, 0.14, 1], radius: 0.74, fov: 44 },
