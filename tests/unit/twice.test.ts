@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { steady, TWICE } from '../../src/ui/twice';
+import { steady, steadyPages, TWICE } from '../../src/ui/twice';
 
 /** A clock moved by hand, so that no test waits. */
 const at = () => {
@@ -53,5 +53,41 @@ describe('a hand that shakes', () => {
     clock.go(200);
     once(() => step--);
     expect(step).toBe(6);
+  });
+});
+
+describe('a double touch on the way to another page', () => {
+  const world = () => {
+    const root = new EventTarget();
+    const stop = steadyPages(root as unknown as Window);
+    const touch = (t: number, x = 100, y = 100, detail = 1) => {
+      const e = new Event('click', { cancelable: true });
+      Object.defineProperties(e, { timeStamp: { value: t }, clientX: { value: x }, clientY: { value: y }, detail: { value: detail } });
+      root.dispatchEvent(e);
+      return !e.defaultPrevented;
+    };
+    return { touch, turn: () => root.dispatchEvent(new Event('hashchange')), stop };
+  };
+  it('drops the second touch on the same spot, and takes the next one that is meant', () => {
+    const w = world();
+    expect(w.touch(1000)).toBe(true);
+    w.turn();
+    expect(w.touch(1120, 106)).toBe(false);
+    expect(w.touch(1000 + TWICE)).toBe(true);
+  });
+  it('takes a touch elsewhere, a keyboard or screen reader, and two touches on one page', () => {
+    const w = world();
+    expect(w.touch(1000)).toBe(true);
+    expect(w.touch(1100)).toBe(true);
+    w.turn();
+    expect(w.touch(1200, 300)).toBe(true);
+    expect(w.touch(1200, 100, 100, 0)).toBe(true);
+  });
+  it('lets go when the app closes', () => {
+    const w = world();
+    w.touch(1000);
+    w.turn();
+    w.stop();
+    expect(w.touch(1100)).toBe(true);
   });
 });

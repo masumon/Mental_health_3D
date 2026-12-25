@@ -29,6 +29,7 @@ import { Coming, Safe } from './States';
 import { TopicsPage } from './TopicsPage';
 import { Welcome } from './Welcome';
 import { WorldView } from './WorldView';
+import { steadyPages } from './twice';
 
 /** What stands behind a page: the living landscape, a 3D stage that fills the screen, or plain colour. */
 type Place = 'world' | 'stage' | 'page';
@@ -63,6 +64,7 @@ export function App() {
   const [path, setPath] = useState(route);
   const [online, setOnline] = useState(navigator.onLine);
   const [settings, setSettings] = useState(false);
+  useEffect(() => steadyPages(), []);
   useEffect(() => {
     step(window.location.hash);
     const nav = () => {
