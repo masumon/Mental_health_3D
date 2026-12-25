@@ -25,12 +25,18 @@ export function WorldView({ place }: { place: 'home' | 'calm' }) {
         world.current = w;
         w.onLost = () => setOn(false);
         const unguide = onGuide((g) => w.guide(g));
-        const scroll = () => (window.scrollY > window.innerHeight * 1.05 ? w.stop() : w.start());
+        let rest = 0;
+        const scroll = () => {
+          w.stop();
+          clearTimeout(rest);
+          rest = window.setTimeout(() => window.scrollY <= window.innerHeight * 1.05 && w.start(), 200);
+        };
         const move = (e: PointerEvent) => w.tilt((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
         window.addEventListener('scroll', scroll, { passive: true });
         window.addEventListener('pointermove', move, { passive: true });
         end = () => {
           unguide();
+          clearTimeout(rest);
           window.removeEventListener('scroll', scroll);
           window.removeEventListener('pointermove', move);
           w.dispose();

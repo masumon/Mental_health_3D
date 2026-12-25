@@ -48,6 +48,12 @@
   }
 }
 
+.plan .poster-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--g-s);
+  align-items: stretch;
+}
 .plan-card {
   display: grid;
   gap: var(--g-l);
@@ -75,7 +81,9 @@
   color: var(--text);
   font: inherit;
   line-height: var(--lh-row);
-  resize: vertical;
+  resize: none;
+  field-sizing: content;
+  min-height: 6.5rem;
 }
 .plan-field textarea::placeholder {
   color: var(--dim);

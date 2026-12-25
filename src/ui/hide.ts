@@ -12,6 +12,10 @@ const tell = () => {
   for (const fn of heard) fn();
 };
 const TITLE = document.title;
+/** Kept so that the way back is written only the first time: a calendar that explains itself every time is no cover. */
+const TOLD = 'mind3d.hid';
+let tell_ = false;
+export const firstHide = () => tell_;
 
 export const isHidden = () => hidden;
 export const onHide = (fn: () => void) => {
@@ -24,6 +28,12 @@ export function hide() {
   hush();
   hideSound(true);
   from = window.location.hash;
+  try {
+    tell_ = !localStorage.getItem(TOLD);
+    localStorage.setItem(TOLD, '1');
+  } catch {
+    tell_ = true;
+  }
   hidden = true;
   document.title = 'ক্যালেন্ডার';
   window.location.replace('#/calendar');

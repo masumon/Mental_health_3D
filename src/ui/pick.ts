@@ -38,19 +38,21 @@ export const SPOTS: { id: string; name: string; of: string[]; also?: Record<stri
 /** The first of each place, then the second of each: the first cards cover the whole body. */
 export const mixed = <T>(by: T[][]): T[] =>
   Array.from({ length: Math.max(0, ...by.map((of) => of.length)) }, (_, i) => by.flatMap((of) => of[i] ?? [])).flat();
-/** The story whose picture stands for its group. A group not named here shows its first story that has a picture. */
+/**
+ * The picture that stands for a group: a face that can be seen, no words in the scene, and no two alike.
+ * A group not named here shows its first story that has a picture.
+ */
 const FACE: Record<string, string> = {
-  mind: 'low-mood',
-  home: 'postpartum',
-  work: 'men',
-  young: 'child-fear',
-  loss: 'old-age',
-  mistaken: 'voices',
+  mind: 'in-onset-2',
+  home: 'pp-lamp-2',
+  mistaken: 'ep-onset-3',
+  work: 'an-road-2',
+  young: 'cf-torch-1',
+  habit: 'om-mother-4',
+  loss: 'oa-onset-2',
+  care: 'wh-friend-3',
 };
-export const faceOf = (group: string) => {
-  const mine = OPEN.filter((t) => t.group === group && t.still);
-  return (mine.find((t) => t.id === FACE[group]) ?? mine[0])?.still;
-};
+export const faceOf = (group: string) => FACE[group] ?? OPEN.find((t) => t.group === group && t.still)?.still;
 
 export interface Seen {
   sees: string[];

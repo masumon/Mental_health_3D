@@ -284,7 +284,7 @@ function About() {
       <h2>ভুল চোখে পড়লে</h2>
       <p>
         কোনো কথা ভুল, কষ্টদায়ক বা বোঝা কঠিন মনে হলে জানাতে পারেন। পাতাটি সবাই পড়তে পারে, তাই নিজের নাম বা কষ্টের কথা সেখানে লিখবেন না।{' '}
-        <a href={ISSUES} target="_blank" rel="noreferrer noopener">
+        <a className="tap" href={ISSUES} target="_blank" rel="noreferrer noopener">
           ভুল জানান
         </a>
       </p>
@@ -313,13 +313,13 @@ function About() {
         <li>
           3D anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International। অংশগুলো একত্র করা,
           সরল করা ও রং করা হয়েছে।{' '}
-          <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">
+          <a className="tap" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer noopener">
             লাইসেন্স
           </a>
         </li>
         <li>
           ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas, CC BY 4.0, বদলানো হয়েছে।{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">
+          <a className="tap" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">
             লাইসেন্স
           </a>
         </li>

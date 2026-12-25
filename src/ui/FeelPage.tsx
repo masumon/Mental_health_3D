@@ -27,6 +27,8 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
   const { shown, more } = useShelf(beside ? key : `${key}-${place}`, list);
   const said = (t: Topic) => t.feels![SPOTS.find((s) => s.id === place)?.also?.[t.id] ?? 0]!;
   const words = (t: Topic) => (beside ? seenIn(t.id)!.sees : [said(t)]);
+  // The card of someone beside shows one thing seen; "listen" and the story say the rest.
+  const card = (t: Topic) => (beside ? words(t).slice(0, 1) : words(t).map((w) => `“${w}”`));
   const title = beside ? near.title : 'কেমন লাগছে?';
   const lead = beside ? near.lead : 'যেটা মেলে, সেটা স্পর্শ করুন।';
   const lines = [
@@ -57,15 +59,16 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
           <Places place={place} pick={pick} />
         </>
       )}
-      <ul className="feels">
+      <ul className={beside ? 'feels beside-cards' : 'feels'}>
         {shown.map((t, i) => (
           <StoryCard
             key={t.id}
             t={t}
-            say={beside ? words(t) : words(t).map((w) => `“${w}”`)}
+            say={card(t)}
             under={beside ? seenIn(t.id)!.taken : undefined}
             still={beside ? seenIn(t.id)!.still : t.still}
             where={false}
+            time={!beside}
             now={now === i + 1}
           />
         ))}

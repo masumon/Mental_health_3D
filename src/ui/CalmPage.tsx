@@ -55,7 +55,7 @@ export function CalmPage() {
       <div className="acts">
         {i === 0 && (
           <p className="first">
-            বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে {' '}
+            বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে{' '}
             <a href="#/help/danger">
               <Icon name="emergency" /> আগে জরুরি সাহায্য
             </a>

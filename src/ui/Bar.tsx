@@ -17,7 +17,8 @@ function useFit() {
         if (bar.scrollWidth <= bar.clientWidth) return;
       }
     };
-    fit();
+    // The watcher speaks once as soon as the page is laid out, before it is painted. Measuring here as well would lay the
+    // whole page out inside React's own task, which made it the longest block on the 3D pages.
     const watch = new ResizeObserver(fit);
     // The bar for the width of the screen; what is in it for the size of the letters, and for what a story adds.
     for (const e of [bar, ...bar.children]) watch.observe(e);

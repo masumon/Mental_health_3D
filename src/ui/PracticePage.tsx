@@ -4,7 +4,7 @@ import { hush, say } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
 import { SourceList } from './common';
-import { Icon, Pic } from './icons';
+import { Icon, Pic, Sign } from './icons';
 import { Head, Listen } from './Listen';
 import { bn, useSettings } from './settings';
 import { live } from './spoken';
@@ -55,7 +55,7 @@ function Choose() {
         </a>
         {SETS.map((s, i) => (
           <a key={s.id} data-now={now === i + 2} href={`#/practice/${s.id}`}>
-            <Icon name={s.icon} />
+            <Sign name={s.icon} />
             <b>{s.title}</b>
           </a>
         ))}

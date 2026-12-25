@@ -2,7 +2,7 @@ import { useState } from 'react';
 import emergency from '../config/emergency.json';
 import family from '../content/family.json';
 import { SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Sign } from './icons';
 import { Head, Listen } from './Listen';
 import './poster.css';
 
@@ -22,7 +22,7 @@ export function PosterPage() {
         <ol>
           {p.steps.map((s, i) => (
             <li key={s.text} data-now={now === i + 1}>
-              <Icon name={s.icon} />
+              <Sign name={s.icon} />
               <b>{s.text}</b>
             </li>
           ))}

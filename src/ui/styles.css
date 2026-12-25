@@ -1015,16 +1015,33 @@ i {
 /* The places of the body: cells of one width, with straight edges on both sides. */
 .groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(4.9rem, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--g-s);
 }
 .groups button {
-  padding-inline: 0;
+  padding-inline: var(--g-xs);
+}
+.groups > :last-child:nth-child(4n + 3) {
+  grid-column: span 2;
+}
+/* What it is taken for is the line that undoes the mistake, so it is not the faint one. */
+.beside-cards i {
+  color: var(--link);
+  font-weight: 600;
 }
 .phrases {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: var(--g-s);
+}
+.phrases button {
+  justify-content: flex-start;
+  text-align: start;
+}
+/* The way on stays in reach, however long the list. */
+.show-now {
+  position: sticky;
+  bottom: calc(var(--tabs, 0px) + var(--g-s));
+  z-index: 3;
 }
 
 /* By feeling: the picture and the words side by side, so that one is read with the other. */
@@ -1180,7 +1197,8 @@ i {
   font-size: var(--t-xl);
   line-height: var(--lh-row);
 }
-.poster li svg {
+.poster li :is(svg, .pic-sign) {
+  flex: none;
   width: 52px;
   height: 52px;
   color: var(--accent);
@@ -1447,7 +1465,15 @@ i {
 .cal-grid > * {
   display: grid;
   place-items: center;
+  min-height: clamp(var(--tap), 9dvh, 76px);
+}
+.cal-grid > b {
   min-height: var(--tap);
+}
+.cal-tip {
+  padding: var(--g-s) var(--g-m);
+  border-radius: var(--r-m);
+  background: var(--soft);
 }
 .cal-grid b {
   color: var(--dim);
@@ -1462,6 +1488,8 @@ i {
   aspect-ratio: 1;
   min-height: var(--tap);
   justify-self: center;
+  align-self: center;
+  max-height: 56px;
 }
 
 .calm {
@@ -1800,6 +1828,22 @@ i {
 }
 .over > * {
   width: min(100%, 34rem);
+}
+.tap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+}
+.folds summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.over .btn:is(.glass, .quiet) {
+  background: rgb(var(--shade) / 0.72);
 }
 .intro {
   display: grid;
@@ -2273,7 +2317,7 @@ details > .spots + .spots {
   top: 0;
   pointer-events: auto;
   max-width: 9.2rem;
-  min-height: 32px;
+  min-height: var(--tap);
   padding: var(--g-xs) var(--g-s);
   border-radius: var(--r-s);
   background: rgb(var(--shade) / 0.8);
@@ -2516,10 +2560,16 @@ input[type='range'] {
 }
 .part header,
 .sheet header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--g-m);
+  padding-block: var(--g-s);
+  margin-top: calc(-1 * var(--g-s));
+  background: var(--surface);
 }
 .part span[lang] {
   color: var(--dim);
@@ -2529,6 +2579,10 @@ input[type='range'] {
   display: flex;
   flex-wrap: wrap;
   gap: var(--g-s);
+}
+.sheet .tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 .parts ul {
   list-style: none;
@@ -2569,6 +2623,11 @@ input[type='range'] {
 .seg label {
   position: relative;
   flex: 1 0 auto;
+}
+/* Four to choose from stand two and two, never three and one stretched. */
+.seg:has(> label:nth-of-type(4):last-of-type) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 .seg input {
   position: absolute;
@@ -3041,5 +3100,44 @@ details[open] > :not(summary) {
   .lesson .stage-tag {
     top: 14px;
     left: 68px;
+  }
+}
+
+/* Lying down there is width to spare and no height: the four places stand at the left side, and the ways in stand in two columns. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tabs-bar {
+    inset: 50px auto 0 0;
+    width: calc(84px + env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+    padding: var(--g-xs) var(--g-xs) var(--g-xs) max(var(--g-xs), env(safe-area-inset-left));
+    border-top: 0;
+    border-right: 1px solid var(--line);
+  }
+  .tabs-bar a {
+    grid-auto-flow: row;
+    align-content: center;
+    gap: var(--g-xs);
+  }
+  .tabs-bar ~ #view {
+    --tabs: 0px;
+    margin-left: calc(84px + env(safe-area-inset-left));
+  }
+  .arrive {
+    justify-content: flex-start;
+    gap: var(--g-s);
+  }
+  .arrive .say {
+    padding-block: var(--g-xs);
+  }
+  .arrive .acts.start {
+    width: min(100%, 44rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .arrive .acts.start > * {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 }

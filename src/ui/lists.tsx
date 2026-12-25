@@ -51,6 +51,7 @@ export function StoryCard({
   under,
   still = t.still,
   where = true,
+  time = true,
   now,
 }: {
   t: Topic;
@@ -58,6 +59,7 @@ export function StoryCard({
   under?: string;
   still?: string;
   where?: boolean;
+  time?: boolean;
   now?: boolean;
 }) {
   return (
@@ -69,18 +71,20 @@ export function StoryCard({
             <b key={w}>{w}</b>
           ))}
           {under && <i>{under}</i>}
-          <small>
-            <span>
-              <Icon name="clock" />
-              {bn(t.min ?? 1)} মিনিট
-            </span>
-            {where && t.place && (
+          {time && (
+            <small>
               <span>
-                <Icon name="body" />
-                {PLACE[t.place]}
+                <Icon name="clock" />
+                {bn(t.min ?? 1)} মিনিট
               </span>
-            )}
-          </small>
+              {where && t.place && (
+                <span>
+                  <Icon name="body" />
+                  {PLACE[t.place]}
+                </span>
+              )}
+            </small>
+          )}
         </span>
       </a>
     </li>

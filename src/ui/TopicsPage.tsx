@@ -41,6 +41,7 @@ const Tiles = ({ now }: { now: number }) => (
             {still && <img src={picture(still)} alt="" />}
             <span>
               <b>{g.name}</b>
+              <i>{bn(FOR_ALL.filter((t) => t.group === g.id && isOpen(t)).length)}টা গল্প</i>
             </span>
           </a>
         </li>

@@ -6,12 +6,16 @@ import { Icon, Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { FEEL } from './pick';
 
+const OFFERED = new Set(FEEL.filter((t) => t.group === 'mind' && !family.never.includes(t.id)).flatMap((t) => t.feels!));
+
 /** Said aloud it is often too hard, so the phone says it. What is touched here lives only while the page is open. */
 export function FamilyPage({ id }: { id?: string }) {
   const topic = FEEL.find((t) => t.id === id && !family.never.includes(t.id));
-  const choices = topic
-    ? topic.feels!
-    : [...new Set(FEEL.filter((t) => t.group === 'mind' && !family.never.includes(t.id)).flatMap((t) => t.feels!))];
+  // With no story chosen there are many: they stand in groups, so that someone who is struggling finds their own.
+  const groups = topic
+    ? [{ name: '', of: topic.feels! }]
+    : family.groups.map((g) => ({ ...g, of: g.of.filter((w) => OFFERED.has(w)) })).filter((g) => g.of.length);
+  const choices = groups.flatMap((g) => g.of);
   const [picked, setPicked] = useState<string[]>([]);
   const [show, setShow] = useState(false);
   const [now, setNow] = useState(-1);
@@ -42,15 +46,20 @@ export function FamilyPage({ id }: { id?: string }) {
           <h1>{family.pick}</h1>
           <p className="lead line">স্পর্শ করে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
         </Head>
-        <div className="phrases" role="group" aria-label={family.pick}>
-          {choices.map((w, i) => (
-            <button key={w} aria-pressed={picked.includes(w)} data-now={now === i + 1} onClick={() => toggle(w)}>
-              <Icon name={picked.includes(w) ? 'check' : 'plus'} />
-              {w}
-            </button>
-          ))}
-        </div>
-        <button className="btn big" onClick={() => setShow(true)}>
+        {groups.map((g) => (
+          <section key={g.name} aria-label={g.name || family.pick}>
+            {g.name && <h2>{g.name}</h2>}
+            <div className="phrases">
+              {g.of.map((w) => (
+                <button key={w} aria-pressed={picked.includes(w)} data-now={now === choices.indexOf(w) + 1} onClick={() => toggle(w)}>
+                  <Icon name={picked.includes(w) ? 'check' : 'plus'} />
+                  {w}
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+        <button className="btn big show-now" onClick={() => setShow(true)}>
           <Icon name="show" />
           এবার দেখান
         </button>

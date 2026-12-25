@@ -634,6 +634,54 @@ const suites = {
     }
     assert.deepEqual(problems, []);
   },
+  // The page faults of ui-audit.md that could come back: white on white, a small link, a list a thousand screens long, the way back.
+  async repairs() {
+    const p = await open('#/body/dizzy', { settings: { ...LITE, muted: true } });
+    const [ink, ground] = await p.locator('.then .btn.glass').evaluate((e) =>
+      [getComputedStyle(e).color, getComputedStyle(e).backgroundColor].map((c) =>
+        c
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .reduce((a, b) => a + Number(b), 0),
+      ),
+    );
+    assert.ok(ink > 600 && ground < 200, `light words on a dark button, got ${ink} on ${ground}`);
+
+    await p.goto(`${site.url}#/about`);
+    await p.locator('a.tap').first().waitFor();
+    for (const a of await p.locator('a.tap').all()) assert.ok((await a.boundingBox()).height >= 47.5);
+
+    await p.goto(`${site.url}#/sources`);
+    await p.locator('.folds summary').first().waitFor();
+    assert.ok((await p.evaluate(() => document.querySelectorAll('.sources li').length)) === 0, 'nothing is drawn until asked');
+    await p.locator('.folds summary').first().click();
+    await p.locator('.folds .sources li').first().waitFor();
+    await p.locator('.find input').fill('NHS');
+    await p.locator('.sources li').first().waitFor();
+    assert.ok((await p.locator('.sources li').count()) <= 20);
+
+    await p.goto(`${site.url}#/practice`);
+    await p.locator('.pic-sign').first().waitFor();
+    assert.equal(await p.locator('main li a svg:empty, main li a svg:not(:has(*))').count(), 0, 'a sign that draws nothing');
+
+    const tip = p.locator('.cal-tip');
+    await btn(p, 'পাতা লুকান').click();
+    await tip.waitFor();
+    await p.locator('[aria-current="date"]').click({ clickCount: 2 });
+    await btn(p, 'পাতা লুকান').click();
+    await p.locator('.cal-grid').waitFor();
+    assert.equal(await tip.count(), 0, 'the way back is written the first time only');
+    clean(p);
+    await p.context().close();
+
+    const l = await open('#/', { settings: LITE, device: { ...PHONE, viewport: { width: 780, height: 360 } } });
+    const tabs = await l.locator('.tabs-bar').boundingBox();
+    assert.ok(tabs.x === 0 && tabs.width < 100 && tabs.height > 250, 'lying down, the four places stand at the side');
+    await btn(l, 'আরামের সেটিংস').click();
+    const tops = await l.locator('.sheet .tabs button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
+    assert.deepEqual([tops[0] === tops[1], tops[2] === tops[3], tops[1] < tops[2]], [true, true, true]);
+    clean(l);
+  },
   access: () => access('pages'),
   accessLesson: () => access('lesson'),
   accessWorlds: () => access('worlds'),

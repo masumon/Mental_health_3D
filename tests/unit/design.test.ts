@@ -96,7 +96,7 @@ describe('the small pictures', () => {
   const files = readdirSync('public/icons');
   it('has one for each name, light enough', () => {
     const names = readFileSync('src/ui/icons.tsx', 'utf8')
-      .match(/PicName = ([^;]+);/)![1]!
+      .match(/PicName =\s*([^;]+);/)![1]!
       .match(/\w+/g)!;
     const likes = Object.keys(examples).map((n) => `like-${n}`);
     expect(files.sort()).toEqual([...names, ...likes].map((n) => `${n}.webp`).sort());

@@ -143,7 +143,10 @@ export function Welcome({ onDone }: { onDone: () => void }) {
               </li>
               <li>
                 <Icon name="eye" />
-                <span>{STEPS[2]![3]} তবে ব্রাউজারের নিজের ইতিহাস থেকে যায়, সেটা ব্রাউজারে মুছতে হয়।</span>
+                <span>
+                  {STEPS[2]![3]}
+                  {!window.MindVoice && ' তবে ব্রাউজারের নিজের ইতিহাস থেকে যায়, সেটা ব্রাউজারে মুছতে হয়।'}
+                </span>
               </li>
             </ul>
             <button className="btn big wide" onClick={leave}>
