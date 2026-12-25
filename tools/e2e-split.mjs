@@ -16,8 +16,11 @@ const run = (suite) =>
 const queue = [...args],
   bad = [];
 await Promise.all(
-  Array.from({ length: j }, async () => {
-    for (let s; (s = queue.shift());) {
+  // One more than asked for helps out, but only while 5.5 GB or more is free: it looks before each suite and leaves room for the rest.
+  Array.from({ length: j + 1 }, async (_, me) => {
+    for (let s; ; ) {
+      if (me === j) while (queue.length && freemem() < 5.5e9) await new Promise((ok) => setTimeout(ok, 5000));
+      if (!(s = queue.shift())) break;
       // The PC is somebody's desk: with little memory left the next suite waits, two minutes at most.
       for (let i = 0; i < 60 && freemem() < 3e9; i++) await new Promise((ok) => setTimeout(ok, 2000));
       const r = await run(s);
