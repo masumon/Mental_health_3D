@@ -253,7 +253,7 @@ const suites = {
     await p.getByRole('heading', { name: 'কথা বলুন' }).waitFor();
     // Someone who wants to stand by a friend sees what can be seen from outside, and is led to the friend's scene.
     await p.goto(`${site.url}#/`);
-    await p.getByRole('link', { name: 'আমি পাশে আছি' }).click();
+    await p.getByRole('link', { name: /পাশের মানুষের জন্য/ }).click();
     await p.locator('.feels a').first().waitFor();
     await p.getByRole('link', { name: /এখনই তার খুব খারাপ লাগছে/ }).click();
     await btn(p, START).waitFor();
@@ -295,7 +295,7 @@ const suites = {
     await btn(p, 'এটাই ভালো').click();
     await btn(p, 'এবার দেখি').click();
     // By feeling, with nothing named; and the back button of the phone closes a sheet first.
-    await p.getByRole('link', { name: /কেমন লাগছে\?/ }).click();
+    await p.getByRole('link', { name: /আমার মতো কেউ/ }).click();
     await p.locator('.feels a').first().waitFor();
     assert.ok((await p.locator('.feels a').count()) > 5);
     await btn(p, 'আরামের সেটিংস').click();

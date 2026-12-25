@@ -1,23 +1,30 @@
 import { useState } from 'react';
 import { ReviewNote } from './common';
-import { Foot } from './Foot';
+import { Credit } from './Foot';
 import { Icon } from './icons';
 import { Listen } from './Listen';
 import { getPlace } from './place';
+import { seeWelcomeAgain } from './seen';
 import { WAYS, picture } from './ways';
 
 const LINES = [
   'এখানে কোনো তাড়া নেই।',
   'এখন অস্থির লাগলে সবচেয়ে বড় বোতামটি ছুঁন। আস্তে শ্বাস নেব, পাশে একটা নরম কণ্ঠ থাকবে।',
-  'কোথায় কষ্ট, তা শরীরের ছবিতে ছুঁয়ে দেখাতে পারেন।',
-  'কেমন লাগছে, তা ছবি দেখে বেছে নিতে পারেন। রোগের নাম জানতে হবে না।',
-  'কাছের কাউকে বুঝতে চাইলে, আমি পাশে আছি, এই বোতামটি ছুঁন।',
+  'শরীরে কী হচ্ছে, তা ঘুরিয়ে আর ছুঁয়ে দেখতে পারেন।',
+  'আমার মতো কেউ, এই বোতামে গল্প আছে। রোগের নাম জানতে হবে না।',
+  'কাছের কাউকে বুঝতে চাইলে, পাশের মানুষের জন্য বোতামটি ছুঁন।',
   'খুব বিপদ মনে হলে ওপরের ডান কোণে সাহায্য আছে।',
 ].map((text, i) => ({ id: `ui-home-${i + 1}`, text }));
 
+const DOORS = [
+  { href: '#/body', still: 'what-1', title: 'শরীরে কী হচ্ছে', line: 'ঘুরিয়ে, ছুঁয়ে দেখুন' },
+  { href: '#/feel', still: 'te-knot-4', title: 'আমার মতো কেউ', line: 'ভেতর থেকে দেখা' },
+  { href: '#/near', still: 'in-companion-4', title: 'পাশের মানুষের জন্য', line: 'তাকে বুঝতে চাই' },
+];
+
 /**
- * Whoever feels worst comes first and never has to scroll. Then the two ways in without any name:
- * a place on the body, or a feeling. Then whoever stands beside someone.
+ * Whoever feels worst comes first and never has to scroll. Then three ways in that need no name: the body,
+ * somebody like me, somebody beside me. Everything else waits, closed, under one word.
  */
 export function Home() {
   const [now, setNow] = useState(-1);
@@ -27,42 +34,32 @@ export function Home() {
       <section className="arrive">
         <div className="say">
           <h1>এখানে কোনো তাড়া নেই</h1>
+          <p>এখন কেমন আছেন?</p>
           <Listen lines={LINES} onLine={setNow} />
         </div>
-        <div className="acts">
+        <div className="acts start">
           <a className="btn big first" href="#/calm" data-now={now === 1}>
             <Icon name="leaf" />
             <span>
-              <b>এখন অস্থির লাগছে</b>
+              <b>এখনই শান্ত হতে চাই</b>
               <i>আস্তে শ্বাস, নরম কণ্ঠ</i>
-            </span>
-          </a>
-          <a className="tile pic" href="#/body" data-now={now === 2}>
-            <img src={picture('what-1')} alt="" />
-            <span>
-              <b>কোথায় কষ্ট?</b>
-              <i>শরীরে ছুঁয়ে দেখান</i>
-            </span>
-          </a>
-          <a className="tile pic" href="#/feel" data-now={now === 3}>
-            <img src={picture('te-knot-4')} alt="" />
-            <span>
-              <b>কেমন লাগছে?</b>
-              <i>ছবি দেখে বাছুন</i>
-            </span>
-          </a>
-          <a className="tile" href="#/near" data-now={now === 4}>
-            <Icon name="together" />
-            <span>
-              <b>আমি পাশে আছি</b>
-              <i>কাছের কাউকে বুঝতে চাই</i>
             </span>
           </a>
           {place && (
             <a className="btn glass wide" href={`#/lesson/${place.lesson}/${place.scene}`}>
-              <Icon name="play" fill /> যেখানে থেমেছিলেন
+              <Icon name="play" fill /> আগের গল্পটা চালিয়ে যান
             </a>
           )}
+          {DOORS.map((d, i) => (
+            <a key={d.href} className="door" href={d.href} data-now={now === i + 2}>
+              <img src={picture(d.still)} alt="" />
+              <span>
+                <b>{d.title}</b>
+                <i>{d.line}</i>
+              </span>
+              <Icon name="back" />
+            </a>
+          ))}
           <a className="urgent wide" href="#/help/danger" data-now={now === 5}>
             <Icon name="emergency" />
             বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
@@ -71,23 +68,47 @@ export function Home() {
       </section>
       <div className="below">
         <div className="page">
-          <Today />
-          <h2>চাইলে ঘুরে দেখুন</h2>
-          <ul className="ways">
-            {WAYS.map((w) => (
-              <li key={w.href}>
-                <a href={w.href}>
-                  <img src={picture(w.still)} alt="" loading="lazy" />
-                  <span>
-                    <b>{w.title}</b>
-                    <i>{w.line}</i>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <details className="home-more">
+            <summary>আরও</summary>
+            <Today />
+            <ul className="ways">
+              {WAYS.map((w) => (
+                <li key={w.href}>
+                  <a href={w.href}>
+                    <img src={picture(w.still)} alt="" loading="lazy" />
+                    <span>
+                      <b>{w.title}</b>
+                      <i>{w.line}</i>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="row">
+              <a className="btn quiet" href="#/sources">
+                সূত্র ও প্রমাণ
+              </a>
+              <a className="btn quiet" href="#/about">
+                পরিচিতি ও লাইসেন্স
+              </a>
+              <a className="btn quiet" href="#/plan">
+                আমার নিজের নোট
+              </a>
+              <a className="btn quiet" href="#/poster">
+                দেয়ালে লাগানোর পাতা
+              </a>
+              <a className="btn quiet" href="#/adults">
+                বড়দের কথা
+              </a>
+              <button className="btn quiet" onClick={seeWelcomeAgain}>
+                শুরুর তিনটা কথা আবার
+              </button>
+            </p>
+          </details>
           <ReviewNote />
-          <Foot />
+          <footer className="foot">
+            <Credit />
+          </footer>
         </div>
       </div>
     </main>

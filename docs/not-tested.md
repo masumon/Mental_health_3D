@@ -16,6 +16,7 @@ When something passes, write the date, device and commit beside it. When it fail
 - [ ] **ধাপ ৪:** `lite` মানে পেশির থামে ৩০ fps; অঙ্গে আঙুলের ছোঁয়া ঠিক জায়গায় লাগে
 - [ ] **ধাপ ৬:** `panic-inside` টানা অন্তত ৩০ fps, আর ১৫ মিনিট পরেও গরমে fps পড়ে না; আঁকা ঘরের ছবি বা ভিডিও আটকায় না
 - [ ] **ধাপ ৮:** প্রতি ১০ গল্পের APK ফোনে মাপা, মালিককে দেখানো
+- শুরুর নতুন পাতা (ধাপ ৩.২): ফোনে বা emulator-এ দেখা হয়নি; TalkBack দিয়ে "আরও" ভাঁজ আর তিনটা পথ শোনা হয়নি।
 
 ## Do this first, on the PC
 

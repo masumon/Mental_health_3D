@@ -25,13 +25,3 @@ export const Credit = () => (
     )}
   </>
 );
-
-export const Foot = () => (
-  <footer className="foot">
-    <p>
-      <a href="#/sources">সূত্র ও প্রমাণ</a>
-      <a href="#/about">পরিচিতি ও লাইসেন্স</a>
-    </p>
-    <Credit />
-  </footer>
-);

@@ -57,7 +57,7 @@ export default async ({ site, START, lesson, at, btn, engine, until, step, clean
   await p.getByRole('heading', { name: 'আজ এটুকুই যথেষ্ট' }).waitFor({ timeout: 240000 });
   await trace('at the end');
   await p.goto(`${site.url}#/`);
-  assert.equal(await p.getByRole('link', { name: 'যেখানে থেমেছিলেন' }).getAttribute('href'), '#/lesson/tension/te-knot');
+  assert.equal(await p.getByRole('link', { name: 'আগের গল্পটা চালিয়ে যান' }).getAttribute('href'), '#/lesson/tension/te-knot');
   await p.goto(`${site.url}#/help/danger`);
   for (const n of ['999', '109', '16699'])
     assert.ok(await p.locator(`a[href="tel:${n}"]`).count(), `${n} can be called from the danger page`);
