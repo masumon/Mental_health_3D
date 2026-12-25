@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
 import { TOPICS } from '../content';
@@ -17,7 +17,7 @@ import { InsideList } from './InsideList';
 import { InsidePage } from './InsidePage';
 import { hide, isHidden, onHide } from './hide';
 import { Home } from './Home';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { LessonPage } from './LessonPage';
 import { isOpen } from './pick';
 import { PlanPage } from './PlanPage';
@@ -25,6 +25,7 @@ import { PosterPage } from './PosterPage';
 import { PracticePage } from './PracticePage';
 import { isNew } from './seen';
 import { updateSettings, useSettings } from './settings';
+import { Coming, Safe } from './States';
 import { TopicsPage } from './TopicsPage';
 import { Welcome } from './Welcome';
 import { WorldView } from './WorldView';
@@ -90,7 +91,7 @@ export function App() {
   const bar = page !== 'lesson' && !(page === 'body' && arg) && !(home && fresh);
   const { light, sound } = useSettings();
   // A story sets its own place: its last page is a plain one.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (page !== 'lesson') document.documentElement.dataset.place = place;
   }, [place, page]);
   const story = page === 'lesson' && arg ? TOPICS.find((t) => t.id === arg && isOpen(t)) : undefined;
@@ -168,64 +169,68 @@ export function App() {
       )}
       {bar && <Tabs page={page ?? ''} low={page === 'body'} />}
       <div id="view" key={path.join('/')}>
-        {home ? (
-          fresh ? (
-            <Welcome onDone={() => setFresh(false)} />
-          ) : (
-            <Home />
-          )
-        ) : story ? (
-          story.adultOnly ? (
-            <AdultDoor>
+        <Safe page>
+          {home ? (
+            fresh ? (
+              <Welcome onDone={() => setFresh(false)} />
+            ) : (
+              <Home />
+            )
+          ) : story ? (
+            story.adultOnly ? (
+              <AdultDoor>
+                <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />
+              </AdultDoor>
+            ) : (
               <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />
+            )
+          ) : page === 'feel' ? (
+            <FeelPage />
+          ) : page === 'near' ? (
+            <FeelPage near />
+          ) : page === 'topics' ? (
+            <TopicsPage open={arg} />
+          ) : page === 'adults' ? (
+            <AdultDoor>
+              <Adults />
             </AdultDoor>
+          ) : page === 'family' ? (
+            <FamilyPage id={arg} />
+          ) : page === 'plan' ? (
+            <PlanPage />
+          ) : page === 'poster' ? (
+            <PosterPage />
+          ) : page === 'explore' ? (
+            <ExplorePage />
+          ) : page === 'body' ? (
+            arg ? (
+              <InsidePage id={arg} />
+            ) : (
+              <BodyPage />
+            )
+          ) : page === 'inside' ? (
+            <InsideList />
+          ) : page === 'calm' ? (
+            <CalmPage />
+          ) : page === 'practice' ? (
+            <PracticePage id={arg} />
+          ) : help ? (
+            <HelpPage door={arg} />
+          ) : page === 'sources' ? (
+            <Sources />
+          ) : page === 'about' ? (
+            <About />
           ) : (
-            <LessonPage key={`${arg}/${more ?? ''}`} id={story.id} from={more} />
-          )
-        ) : page === 'feel' ? (
-          <FeelPage />
-        ) : page === 'near' ? (
-          <FeelPage near />
-        ) : page === 'topics' ? (
-          <TopicsPage open={arg} />
-        ) : page === 'adults' ? (
-          <AdultDoor>
-            <Adults />
-          </AdultDoor>
-        ) : page === 'family' ? (
-          <FamilyPage id={arg} />
-        ) : page === 'plan' ? (
-          <PlanPage />
-        ) : page === 'poster' ? (
-          <PosterPage />
-        ) : page === 'explore' ? (
-          <ExplorePage />
-        ) : page === 'body' ? (
-          arg ? (
-            <InsidePage id={arg} />
-          ) : (
-            <BodyPage />
-          )
-        ) : page === 'inside' ? (
-          <InsideList />
-        ) : page === 'calm' ? (
-          <CalmPage />
-        ) : page === 'practice' ? (
-          <PracticePage id={arg} />
-        ) : help ? (
-          <HelpPage door={arg} />
-        ) : page === 'sources' ? (
-          <Sources />
-        ) : page === 'about' ? (
-          <About />
-        ) : (
-          <main className="page" tabIndex={-1}>
-            <h1>পাতাটি নেই</h1>
-            <p>
-              <a href="#/">শুরুর পাতায় ফিরুন</a>
-            </p>
-          </main>
-        )}
+            <main className="page" tabIndex={-1}>
+              <h1>এই পাতাটা নেই</h1>
+              <p>ঠিকানাটা হয়তো বদলেছে। এখান থেকে আবার শুরু করা যায়।</p>
+              <a className="btn wide" href="#/">
+                <Pic name="home" />
+                শুরুর পাতা
+              </a>
+            </main>
+          )}
+        </Safe>
       </div>
       {settings && <SettingsSheet onClose={() => setSettings(false)} />}
     </>
@@ -236,7 +241,7 @@ const TABS = [
   ['', 'home', 'শুরু'],
   ['body', 'body', 'শরীর'],
   ['topics', 'book', 'গল্প'],
-  ['calm', 'leaf', 'শান্ত হই'],
+  ['calm', 'lily', 'শান্ত হই'],
 ] as const;
 /** Which of the four a page belongs to. Every page not named here belongs to the start; help belongs to none. */
 const UNDER: Record<string, string | null> = {
@@ -265,7 +270,7 @@ const Tabs = ({ page, low }: { page: string; low: boolean }) => {
           // A second tap on the page one is on goes back to its top.
           onClick={() => to === page && window.scrollTo(0, 0)}
         >
-          <Icon name={icon} />
+          <Pic name={icon} />
           {name}
         </a>
       ))}
@@ -279,7 +284,7 @@ const Sources = () => (
   <main className="page" tabIndex={-1}>
     <h1>সূত্র ও প্রমাণ</h1>
     <p>প্রতিটি বৈজ্ঞানিক কথার পেছনে এই তালিকার এক বা একাধিক সূত্র আছে। সব সূত্র ২২ ও ২৩ ডিসেম্বর ২০২৬ তারিখে পড়া হয়েছে।</p>
-    <Suspense fallback={<p className="note">সূত্র আসছে…</p>}>
+    <Suspense fallback={<Coming rows={8} what="সূত্র আসছে…" />}>
       <AllSources />
     </Suspense>
   </main>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { SPOTS } from './pick';
 
 /** The place last looked at, until the app is closed. One for both pages: whoever goes from stories to the body is not asked again. */
@@ -29,7 +29,7 @@ export const Places = ({ place, pick }: ReturnType<typeof usePlace>) => (
 export const Now = () => (
   <div className="nowrow">
     <a className="btn big first" href="#/calm">
-      <Icon name="leaf" />
+      <Pic name="lily" />
       <span>
         <b>এখনই হচ্ছে?</b>
         <i>আগে শান্ত হই</i>

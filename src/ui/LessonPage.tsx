@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { PART, TOPICS, loadLesson } from '../content';
 import family from '../content/family.json';
@@ -15,7 +15,7 @@ import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
 import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, Toggle, AddVoice, NoVoice } from './common';
 import { loadProblems } from '../content/inside';
 import { choices } from './choices';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Ask } from './Interactions';
 import { Head, Listen } from './Listen';
 import { MiniBody } from './MiniBody';
@@ -24,6 +24,7 @@ import { keepPlace } from './place';
 import { REGIONS, regionsOf } from './regions';
 import { SceneView } from './SceneView';
 import { bn, getSettings, updateSettings, useSettings } from './settings';
+import { Missing } from './States';
 import { live } from './spoken';
 import { steady } from './twice';
 
@@ -49,22 +50,24 @@ export function LessonPage({ id, from }: { id: string; from?: string }) {
     };
   }, [id, attempt]);
 
+  // The dark stage is there from the first moment, so that neither the light nor the height of the page jumps when the story comes.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.place = error ? 'page' : 'stage';
+  }, [error]);
   if (error)
     return (
       <main className="page" tabIndex={-1}>
-        <div role="alert">
-          <h1>গল্পটি আনা যায়নি</h1>
-          <p>ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>
-          <button className="btn" onClick={() => setAttempt((n) => n + 1)}>
-            আবার চেষ্টা
-          </button>
-        </div>
+        <Missing what="গল্পটা আসেনি" again={() => setAttempt((n) => n + 1)} />
       </main>
     );
   if (!lesson)
     return (
-      <main className="page" role="status">
-        <p>গল্প আসছে…</p>
+      <main className="lesson where" tabIndex={-1}>
+        <div className="over">
+          <p className="heard" role="status">
+            গল্প আসছে…
+          </p>
+        </div>
       </main>
     );
   return <Stage lesson={lesson} from={from} />;
@@ -172,7 +175,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
       player.dispose();
     };
   }, [player]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.place = snap.status === 'ended' ? 'page' : 'stage';
     return () => {
       document.documentElement.dataset.place = 'page';
@@ -384,7 +387,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               <Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}
             </button>
             <a className="before" href="#/calm">
-              <Icon name="leaf" />
+              <Pic name="lily" />
               এখন এমন হচ্ছে? আগে শান্ত হই
             </a>
             {from && <ReviewNote />}
@@ -499,7 +502,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
         <Sheet title="আরও" onClose={() => setSheet(null)}>
           <div className="pairs four">
             <a className="btn quiet" href="#/calm">
-              <Icon name="leaf" />
+              <Pic name="lily" />
               একটু শান্ত হই
             </a>
             <button className="btn quiet" onClick={toggleMute}>
@@ -614,7 +617,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   );
 }
 
-type Door = { to: string; icon: Parameters<typeof Icon>[0]['name']; say: string };
+type Door = { to: string; icon?: string; say: string };
 function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => void }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [now, setNow] = useState(-1);
@@ -639,7 +642,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
     top.current?.focus();
     window.scrollTo(0, 0);
   }, []);
-  const calm: Door = { to: '#/calm', icon: 'leaf', say: 'একটু শান্ত হই' };
+  const calm: Door = { to: '#/calm', say: 'একটু শান্ত হই' };
   const doors: Door[] = [
     // After a hard story the soft place comes first.
     ...(lesson.sensitive ? [calm] : []),
@@ -679,7 +682,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
           {doors.map((d, i) => (
             <li key={d.to}>
               <a className="tile" href={d.to} data-now={now === said + i}>
-                <Icon name={d.icon} />
+                {d.icon ? <Icon name={d.icon} /> : <Pic name="lily" />}
                 <b>{d.say}</b>
               </a>
             </li>

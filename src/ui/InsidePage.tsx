@@ -8,7 +8,7 @@ import type { SceneState } from '../engine/types';
 import { hush, say } from '../narration/say';
 import { Sheet, SourceList } from './common';
 import { find, framesOf } from './frames';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Who } from './Who';
 import { ProblemPage } from './ProblemPage';
 import { SceneView } from './SceneView';
@@ -20,17 +20,22 @@ export const InsidePage = ({ id }: { id: string }) => (id.startsWith('of-') ? <P
 
 function Feeling({ id }: { id: string }) {
   useEnlarged();
-  const { data, failed } = useInside();
+  const { data, failed, again } = useInside();
   const x = data && find(data, id);
   if (data && x) return <Player x={x} data={data} />;
   return (
     <main className="lesson where" tabIndex={-1} data-scene="inside">
       <div className="over">
         <div className="heard" aria-live="polite">
-          {failed ? <p>এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p> : data ? <p>এই পাতাটি নেই।</p> : <p>একটু অপেক্ষা করুন।</p>}
+          {failed ? <p>এই অংশটা আসেনি। ইন্টারনেট এলে আবার চেষ্টা করুন।</p> : data ? <p>এই পাতাটি নেই।</p> : <p>আসছে…</p>}
           {(failed || data) && (
             <p className="then">
-              <a className="btn" href="#/inside">
+              {failed && (
+                <button className="btn" onClick={again}>
+                  আবার চেষ্টা
+                </button>
+              )}
+              <a className={failed ? 'btn quiet' : 'btn'} href="#/inside">
                 সব অনুভূতি
               </a>
               <a className="btn quiet" href="#/calm">
@@ -173,7 +178,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                 )}
                 {last && (
                   <a className="btn" href="#/calm">
-                    <Icon name="leaf" /> একটু শান্ত হই
+                    <Pic name="lily" /> একটু শান্ত হই
                   </a>
                 )}
                 {last && (

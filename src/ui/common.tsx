@@ -4,6 +4,7 @@ import type { PartMode } from '../engine/types';
 import { onTone, setTone } from '../world/ambient';
 import { holdBack } from './back';
 import { Icon } from './icons';
+import { Coming, Safe } from './States';
 import { clearTraces } from './seen';
 import { updateSettings, useSettings, type Settings } from './settings';
 
@@ -61,9 +62,11 @@ export const ReviewNote = () => (
 const LazySourceList = lazy(() => import('./sources').then((m) => ({ default: m.SourceList })));
 
 export const SourceList = ({ ids }: { ids: string[] }) => (
-  <Suspense fallback={<p className="note">সূত্র আসছে…</p>}>
-    <LazySourceList ids={ids} />
-  </Suspense>
+  <Safe>
+    <Suspense fallback={<Coming rows={ids.length} what="সূত্র আসছে…" />}>
+      <LazySourceList ids={ids} />
+    </Suspense>
+  </Safe>
 );
 
 export function PartCard({

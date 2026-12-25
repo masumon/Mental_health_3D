@@ -90,14 +90,5 @@ async function worker(n) {
 }
 await Promise.all([0, 1].map(worker));
 
-if (!only.length) {
-  const svg = await readFile(join(root, 'public/icon.svg'), 'utf8');
-  for (const size of [192, 512]) {
-    const page = await browser.newPage({ viewport: { width: size, height: size } });
-    await page.setContent(`<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
-    await page.screenshot({ path: join(root, `public/icon-${size}.png`) });
-    await page.close();
-  }
-}
 await browser.close();
 site.close();

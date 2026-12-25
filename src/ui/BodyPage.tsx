@@ -8,7 +8,7 @@ import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, SceneState } from '../engine/types';
 import { hush, say } from '../narration/say';
 import { PartCard, SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Some } from './lists';
 import { SceneView } from './SceneView';
 import { useSettings } from './settings';
@@ -253,7 +253,7 @@ export function BodyPage() {
                   </a>
                 )}
                 <a className="btn" href="#/calm">
-                  <Icon name="leaf" /> একটু শান্ত হই
+                  <Pic name="lily" /> একটু শান্ত হই
                 </a>
                 <a className="btn quiet" href={`#/lesson/${spot.story ?? story}/${spot.scene}`}>
                   <Icon name="play" fill /> ভেতরে দেখি

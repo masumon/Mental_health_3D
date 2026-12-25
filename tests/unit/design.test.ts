@@ -76,6 +76,22 @@ describe('one design for every page', () => {
     }
   });
 });
+describe('the small pictures', () => {
+  const files = readdirSync('public/icons');
+  it('has one for each name, light enough', () => {
+    const names = readFileSync('src/ui/icons.tsx', 'utf8')
+      .match(/PicName = ([^;]+);/)![1]!
+      .match(/\w+/g)!;
+    expect(files.sort()).toEqual(names.map((n) => `${n}.webp`).sort());
+    const sizes = files.map((f) => readFileSync(`public/icons/${f}`).length);
+    expect(Math.max(...sizes)).toBeLessThanOrEqual(6 * 1024);
+    expect(sizes.reduce((a, b) => a + b)).toBeLessThanOrEqual(150 * 1024);
+  });
+  it('shows what is on its way, or did not come, in one way on every page', () => {
+    for (const f of readdirSync('src/ui').filter((n) => n.endsWith('.tsx') && n !== 'States.tsx'))
+      expect(readFileSync(`src/ui/${f}`, 'utf8'), f).not.toMatch(/fallback=\{<p|আনা গেল না|একটু অপেক্ষা করুন/);
+  });
+});
 describe('ways into a story', () => {
   const ids = new Set(TOPICS.map((t) => t.id));
   it('never puts a topic for adults beside anything a teenager sees', () => {

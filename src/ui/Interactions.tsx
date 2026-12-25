@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Physiology } from '../engine/types';
 import type { Cue, Interaction } from '../lesson/schema';
 import { hush, say, type Line } from '../narration/say';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { bn, useSettings } from './settings';
 import { live } from './spoken';
 
@@ -94,7 +94,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
         ) : (
           <>
             <button className="settle" onClick={tap} style={{ '--n': taps / (task.rates.length - 1) } as React.CSSProperties}>
-              <Icon name="leaf" />
+              <Pic name="lily" />
               <span>ছাড়ছি</span>
             </button>
             <button className="link" onClick={onNext}>

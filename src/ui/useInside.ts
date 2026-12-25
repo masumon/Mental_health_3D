@@ -7,11 +7,13 @@ import { wear } from '../engine/shape';
 import { isReduced, useSettings } from './settings';
 
 /** The signs and journeys, or null while they load. If they cannot be fetched, the page around them still works. */
-export function useInside(): { data: InsideData | null; failed: boolean } {
+export function useInside(): { data: InsideData | null; failed: boolean; again: () => void } {
   const [data, setData] = useState<InsideData | null>(null);
   const [failed, setFailed] = useState(false);
+  const [turn, setTurn] = useState(0);
   useEffect(() => {
     let live = true;
+    setFailed(false);
     loadInside().then(
       (d) => {
         if (live) setData(d);
@@ -23,8 +25,8 @@ export function useInside(): { data: InsideData | null; failed: boolean } {
     return () => {
       live = false;
     };
-  }, []);
-  return { data, failed };
+  }, [turn]);
+  return { data, failed, again: () => setTurn((n) => n + 1) };
 }
 
 // The app starts without them.

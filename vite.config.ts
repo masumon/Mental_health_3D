@@ -48,10 +48,27 @@ const csp = (): Plugin => ({
   ],
 });
 
+/** The three Bengali letter files come with the page, not after it: words that change their letters make everything under them jump. */
+const lettersFirst = (): Plugin => ({
+  name: 'letters-first',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle }) =>
+      Object.keys(bundle ?? {})
+        .filter((f) => /-bengali-(400|600)-normal-[^/]*\.woff2$/.test(f))
+        .map((f) => ({
+          tag: 'link',
+          injectTo: 'head' as const,
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `./${f}`, crossorigin: '' },
+        })),
+  },
+});
+
 // Relative base: the same build runs at a domain root, in a sub-folder and inside the APK.
 export default defineConfig({
   base: './',
-  plugins: [react(), csp(), offlineCache()],
+  plugins: [react(), csp(), lettersFirst(), offlineCache()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
   test: { include: ['tests/unit/**/*.test.ts'] },
 } as Parameters<typeof defineConfig>[0]);

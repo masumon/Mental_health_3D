@@ -491,6 +491,30 @@ const suites = {
     clean(p, ['3D scene failed', 'Failed to load resource']);
     await p.context().close();
 
+    // Words that do not come: the page stays whole, says so softly, and brings them when asked again.
+    let away = true;
+    const w = await open('#/inside', {
+      context: { serviceWorkers: 'block' },
+      routes: (page) => page.route(/assets\/(inside|sources|panic-attack)-[^/]*\.js/, (r) => (away ? r.abort() : r.continue())),
+    });
+    await w.locator('.missing').waitFor();
+    assert.equal(await w.locator('.coming').count(), 0, 'nothing pretends to be on its way');
+    assert.equal(await w.locator('.sos').count(), 1);
+    await w.evaluate(() => (location.hash = '#/lesson/panic-attack'));
+    await w.getByText('গল্পটা আসেনি').waitFor();
+    await w.evaluate(() => (location.hash = '#/sources'));
+    await w.getByText('এই পাতাটা খোলা গেল না').or(w.locator('.missing')).first().waitFor();
+    assert.equal(await w.locator('.sos').count(), 1, 'help stays when a page breaks');
+    assert.equal(await w.locator('.tabs-bar a').count(), 4);
+    away = false;
+    await btn(w, 'আবার চেষ্টা').click();
+    await w.locator('.sources li').first().waitFor();
+    await w.evaluate(() => (location.hash = '#/inside'));
+    await w.locator('.insides a').first().waitFor();
+    await w.evaluate(() => (location.hash = '#/no-such-page'));
+    await w.getByText('এই পাতাটা নেই').waitFor();
+    await w.context().close();
+
     // A slow line, and a jump to a chapter whose place has not come yet: when it comes, the camera must look where that place wants it.
     let hold = true;
     const held = [];

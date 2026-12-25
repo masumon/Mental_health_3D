@@ -6,12 +6,13 @@ import { More, useShelf } from './lists';
 import { Head, Listen } from './Listen';
 import { mixed, SPOTS } from './pick';
 import { Nothing, Now, Places, usePlace } from './Places';
+import { Coming, Missing } from './States';
 import { useInside } from './useInside';
 import { picture } from './ways';
 
 /** Every feeling in people's own words, then the ways through the body. `#/inside` */
 export function InsideList() {
-  const { data, failed } = useInside();
+  const { data, failed, again } = useInside();
   const { place, pick } = usePlace();
   const [now, setNow] = useState('');
   const all = useMemo(() => {
@@ -36,7 +37,8 @@ export function InsideList() {
       </Head>
       <Now />
       <Places place={place} pick={pick} />
-      {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
+      {failed && <Missing again={again} />}
+      {!data && !failed && <Coming rows={6} />}
       {data && (
         <>
           <Rows of={signs} now={now} />

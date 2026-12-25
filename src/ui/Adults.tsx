@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useState, type ReactNode } from 'react';
 import emergency from '../config/emergency.json';
 import { Icon } from './icons';
 import { Stories } from './lists';
@@ -47,7 +47,7 @@ export function AdultDoor({ children }: { children: ReactNode }) {
   };
   const [now, setNow] = useState(-1);
   // A story typed in by its address brings a dark stage with it. The question before it is an ordinary page.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (is !== 'adult') document.documentElement.dataset.place = 'page';
   }, [is]);
   if (is === 'adult') return <>{children}</>;

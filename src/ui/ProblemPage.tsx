@@ -12,7 +12,7 @@ import { EMPTY_STAGE } from '../stage/state';
 import { AdultDoor } from './Adults';
 import { Sheet, SourceList } from './common';
 import { around, LAID, stopsOf, type Spot } from './frames';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
 import { useBody, useEnlarged, useInside } from './useInside';
@@ -23,7 +23,8 @@ type Cast = Partial<Record<PlaceId, Casting>>;
 /** One problem on one person: how it looks from outside, then in through the same spot, then what it does to the mind. `#/body/of-<lesson>` */
 export function ProblemPage({ id }: { id: string }) {
   useEnlarged();
-  const { data, failed } = useInside();
+  const { data, failed, again } = useInside();
+  const [turn, setTurn] = useState(0);
   const [got, setGot] = useState<{ id: string; problem?: Problem; cast?: Cast } | null>(null);
   const topic = TOPICS.find((t) => t.id === id);
   useEffect(() => {
@@ -39,7 +40,7 @@ export function ProblemPage({ id }: { id: string }) {
     return () => {
       live = false;
     };
-  }, [id, topic]);
+  }, [id, topic, turn]);
   const problem = got?.id === id ? got.problem : undefined;
   if (data && problem && topic) {
     const page = <Player key={id} title={topic.title} problem={problem} data={data} cast={got!.cast} />;
@@ -50,10 +51,20 @@ export function ProblemPage({ id }: { id: string }) {
     <main className="lesson where" tabIndex={-1} data-scene="inside">
       <div className="over">
         <div className="heard" aria-live="polite">
-          <p>{wait ? 'একটু অপেক্ষা করুন।' : 'এই পাতাটি আনা গেল না।'}</p>
+          <p>{wait ? 'আসছে…' : 'এই অংশটা আসেনি। ইন্টারনেট এলে আবার চেষ্টা করুন।'}</p>
           {!wait && (
             <p className="then">
-              <a className="btn" href="#/inside">
+              <button
+                className="btn"
+                onClick={() => {
+                  setGot(null);
+                  setTurn(turn + 1);
+                  if (failed) again();
+                }}
+              >
+                আবার চেষ্টা
+              </button>
+              <a className="btn quiet" href="#/inside">
                 সব অনুভূতি
               </a>
               <a className="btn quiet" href="#/calm">
@@ -243,7 +254,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
                   <Icon name="play" fill /> গল্পে দেখি, পথ কী
                 </a>
                 <a className="btn quiet" href="#/calm">
-                  <Icon name="leaf" /> একটু শান্ত হই
+                  <Pic name="lily" /> একটু শান্ত হই
                 </a>
               </div>
             )}

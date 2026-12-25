@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ReviewNote } from './common';
 import { Credit } from './Foot';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { getPlace } from './place';
 import { seeWelcomeAgain } from './seen';
@@ -40,7 +40,7 @@ export function Home() {
         </div>
         <div className="acts start">
           <a className="btn big first" href="#/calm" data-now={now === 1}>
-            <Icon name="leaf" />
+            <Pic name="lily" />
             <span>
               <b>এখনই শান্ত হতে চাই</b>
               <i>আস্তে শ্বাস, নরম কণ্ঠ</i>
@@ -172,7 +172,7 @@ function Today() {
       <div className="faces" role="group" aria-labelledby="today">
         {FACES.map((f) => (
           <button key={f.id} aria-pressed={f.id === id} onClick={() => setId(f.id === id ? null : f.id)}>
-            <Icon name={f.id} />
+            <Pic name={f.id} />
             {f.name}
           </button>
         ))}

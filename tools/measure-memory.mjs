@@ -8,7 +8,11 @@ const PAGES = ['#/', '#/feel', '#/topics', '#/inside', '#/help', '#/calm'];
 const STORY = 'panic-attack';
 const site = await serve();
 const browser = await launch();
-const ctx = await browser.newContext({ ...PHONE, deviceScaleFactor: 1 });
+// Chrome turns busy functions into machine code and keeps it: 0.8 of the 1.4 MB that ten visits added on 25 December 2026, and it stops growing after about twelve.
+// What the app itself leaves behind is seen in a browser that does not do that.
+const bare = await launch(['--js-flags=--no-opt --no-maglev --no-sparkplug']);
+const bareCtx = await bare.newContext({ ...PHONE, deviceScaleFactor: 1 });
+const usual = await browser.newContext({ ...PHONE, deviceScaleFactor: 1 });
 const only = process.argv[2];
 let failed = 0;
 const say = (what, value, limit, unit) => {
@@ -17,7 +21,7 @@ const say = (what, value, limit, unit) => {
   console.log(`${ok ? 'ok  ' : 'OVER'} ${what}: ${value.toFixed(1)} ${unit} (limit ${limit})`);
 };
 
-const open = async (hash) => {
+const open = async (hash, ctx = usual) => {
   const page = await ctx.newPage();
   await page.addInitScript(() => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'lite' })));
   await page.goto(site.url + hash);
@@ -58,8 +62,8 @@ const pageHeap = async (hash) => {
 };
 
 /** Opens and leaves stories in one page; the heap of the home page after `warm` of them, and after all. */
-const visit = async (ids, warm, count) => {
-  const r = await open('#/');
+const visit = async (ids, warm, count, ctx) => {
+  const r = await open('#/', ctx);
   let first = 0;
   let done = 0;
   for (const id of ids) {
@@ -92,16 +96,21 @@ const three = [STORY, 'tension', 'grief'];
 
 // The heap of a page does not depend on its neighbours, so these run together.
 if (only !== 'busy') {
-  const [again, fresh] = await Promise.all([
-    visit([...three, ...three, ...three, ...three, three[0]], 3, 13),
+  const rounds = [...three, ...three, ...three, ...three, three[0]];
+  const [again, own, fresh] = await Promise.all([
+    visit(rounds, 3, 13),
+    visit(rounds, 3, 13, bareCtx),
     visit([STORY, ...all.filter((id) => id !== STORY)], 2, 12),
     (async () => {
       for (let i = 0; i < PAGES.length; i += 2) for (const tell of await Promise.all(PAGES.slice(i, i + 2).map(pageHeap))) tell();
     })(),
   ]);
   console.log(`     ten different stories: ${fresh.first.toFixed(1)} -> ${fresh.last.toFixed(1)} MB (their words stay in memory)`);
-  console.log(`     the same three, ten more times: ${again.first.toFixed(1)} -> ${again.last.toFixed(1)} MB`);
-  say('left behind by ten visits', Math.max(0, (again.last / again.first - 1) * 100), 10, '%');
+  console.log(
+    `     the same three, ten more times: ${again.first.toFixed(1)} -> ${again.last.toFixed(1)} MB with Chrome's machine code (${((again.last / again.first - 1) * 100).toFixed(1)} %)`,
+  );
+  console.log(`     the app's own data: ${own.first.toFixed(1)} -> ${own.last.toFixed(1)} MB`);
+  say('left behind by ten visits', Math.max(0, (own.last / own.first - 1) * 100), 10, '%');
 }
 
 // The main thread is measured alone, or the others would be counted in the waiting.
@@ -119,6 +128,6 @@ if (only !== 'visits') {
   await still.page.waitForTimeout(2500);
   console.log(`     a page with nothing moving, to compare: ${(await still.busy()).toFixed(1)} %`);
 }
-await browser.close();
+await Promise.all([browser.close(), bare.close()]);
 site.close();
 process.exit(failed ? 1 : 0);

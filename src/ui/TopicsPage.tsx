@@ -113,7 +113,7 @@ export function TopicsPage({ open }: { open?: string }) {
         </a>
         {ADULT.length > 0 && (
           <a className="btn quiet" href="#/adults">
-            <Icon name="low" />
+            <Icon name="lock" />
             বড়দের কথা
           </a>
         )}

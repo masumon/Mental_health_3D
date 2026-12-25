@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { hush, say } from '../narration/say';
 import { Choice } from './common';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { markSeen } from './seen';
 import { updateSettings, useSettings } from './settings';
@@ -70,7 +70,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
         {at === 0 && (
           <div className="acts">
             <a className="btn big first" href="#/calm" data-now={now === 2} onClick={leave}>
-              <Icon name="leaf" />
+              <Pic name="lily" />
               <span>
                 <b>এখন অস্থির লাগছে</b>
               </span>

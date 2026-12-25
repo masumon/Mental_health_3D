@@ -218,7 +218,7 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: var(--g-m);
-  padding: 6px max(14px, env(safe-area-inset-left)) 6px;
+  padding: 6px max(16px, env(safe-area-inset-left)) 6px;
   padding-top: max(6px, env(safe-area-inset-top));
   background: var(--bg);
   min-height: 56px;
@@ -337,7 +337,7 @@ span.brand {
   width: 100%;
   max-width: 44rem;
   margin: 0 auto;
-  padding: 20px 18px 48px;
+  padding: 20px 16px 48px;
   display: flex;
   flex-direction: column;
   gap: var(--g-l);
@@ -549,7 +549,7 @@ html[data-place='world'] {
   justify-content: space-between;
   align-items: center;
   gap: var(--g-xl);
-  padding: 4px 18px max(20px, env(safe-area-inset-bottom));
+  padding: 4px 16px max(20px, env(safe-area-inset-bottom));
   text-align: center;
 }
 .arrive .say {
@@ -624,9 +624,14 @@ i {
   justify-content: flex-start;
   text-align: start;
 }
-.btn.first svg {
-  width: 32px;
-  height: 32px;
+.pic-sign {
+  flex: none;
+  object-fit: contain;
+}
+.btn.first .pic-sign {
+  width: 48px;
+  height: 48px;
+  margin: calc(-1 * var(--g-xs)) 0;
 }
 .btn.first :is(b, i) {
   display: block;
@@ -1002,10 +1007,9 @@ i {
   background: var(--surface);
   line-height: var(--lh-row);
 }
-.faces svg {
-  width: 40px;
-  height: 40px;
-  color: var(--accent);
+.faces img {
+  width: 48px;
+  height: 48px;
 }
 .faces [aria-pressed='true'] {
   background: var(--soft);
@@ -1093,6 +1097,24 @@ i {
 .poster .numbers b {
   font: 600 var(--t-xl)/var(--lh-head) var(--head);
 }
+/* On its way, or not come: States.tsx. The ground is as high as the rows of a list. */
+.coming {
+  display: grid;
+  gap: var(--g-m);
+}
+.coming i {
+  min-height: 88px;
+  border-radius: var(--r-l);
+  background: var(--surface-2);
+  opacity: 0.55;
+}
+.missing {
+  display: grid;
+  gap: var(--g-s);
+  padding: var(--g-l);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
 .poster small {
   color: var(--dim);
 }
@@ -1133,8 +1155,13 @@ i {
   font-weight: 600;
   background: var(--soft);
 }
-.tabs-bar [aria-current] svg {
-  stroke-width: 2.3;
+.tabs-bar img {
+  width: 30px;
+  height: 30px;
+  opacity: 0.82;
+}
+.tabs-bar [aria-current] img {
+  opacity: 1;
 }
 .tabs-bar + #view {
   padding-bottom: var(--tabs);

@@ -4,7 +4,7 @@ import { hush, say } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
 import { SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { bn, useSettings } from './settings';
 import { live } from './spoken';
@@ -50,7 +50,7 @@ function Choose() {
       </p>
       <nav className="doors soft" aria-label={practice.title}>
         <a href="#/calm" data-now={now === 1}>
-          <Icon name="leaf" />
+          <Pic name="lily" />
           <b>{FLOWER}</b>
         </a>
         {SETS.map((s, i) => (

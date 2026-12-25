@@ -1,6 +1,5 @@
 package io.github.masumon.mentalhealth3d;
 
-import android.app.Activity;
 import android.graphics.Color;
 import android.os.Build;
 import android.view.View;
@@ -9,10 +8,10 @@ import android.webkit.JavascriptInterface;
 
 /** Lets the page colour the phone's own bars like the light it shows. It takes a colour and nothing else. */
 final class Shell {
-  private final Activity activity;
+  private final MainActivity activity;
   private final View root;
 
-  Shell(Activity activity, View root) {
+  Shell(MainActivity activity, View root) {
     this.activity = activity;
     this.root = root;
   }
@@ -26,6 +25,7 @@ final class Shell {
       @Override
       public void run() {
         paint(c);
+        activity.drawn();
       }
     });
   }
