@@ -240,7 +240,8 @@ const inSight = async (p, l) => {
 };
 const ADULT = ['marriage-health', 'shame-cycle'];
 /** Words that no page may say to anyone. A real person's harsh words inside a story are the story's own matter and are read by hand. */
-const NEVER = /পাগল|মানিয়ে নিন|সেরে যাবে|কেমিক্যাল ইমব্যালান্স|গ্যারান্টি|আপনার দোষ/;
+// "পাগল হয়ে যাচ্ছি" is the person's own fear, quoted in a source note; it names nobody.
+const NEVER = /পাগল(?! হয়ে যাচ্ছি)|মানিয়ে নিন|সেরে যাবে|কেমিক্যাল ইমব্যালান্স|গ্যারান্টি|আপনার দোষ/;
 
 /** Several at once, each in a page of its own that is closed after it. */
 const each = async (list, look, n = 2) => {

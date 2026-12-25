@@ -60,9 +60,11 @@ describe('a double touch on the way to another page', () => {
   const world = () => {
     const root = new EventTarget();
     const stop = steadyPages(root as unknown as Window);
-    const touch = (t: number, x = 100, y = 100, detail = 1) => {
+    const touch = (t: number, x = 100, y = 100, detail = 1, name = '') => {
       const e = new Event('click', { cancelable: true });
       Object.defineProperties(e, { timeStamp: { value: t }, clientX: { value: x }, clientY: { value: y }, detail: { value: detail } });
+      const on = { getAttribute: () => null, textContent: name };
+      if (name) Object.defineProperty(e, 'target', { value: { closest: () => on } });
       root.dispatchEvent(e);
       return !e.defaultPrevented;
     };
@@ -82,6 +84,14 @@ describe('a double touch on the way to another page', () => {
     w.turn();
     expect(w.touch(1200, 300)).toBe(true);
     expect(w.touch(1200, 100, 100, 0)).toBe(true);
+  });
+  it('takes a quick second press on "back", which stands in the same place, but not on what is new there', () => {
+    const w = world();
+    w.touch(1000, 20, 20, 1, 'পেছনে');
+    w.turn();
+    expect(w.touch(1150, 20, 20, 1, 'পেছনে')).toBe(true);
+    w.turn();
+    expect(w.touch(1300, 20, 20, 1, 'শুনুন')).toBe(false);
   });
   it('lets go when the app closes', () => {
     const w = world();
