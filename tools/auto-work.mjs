@@ -105,6 +105,7 @@ const RULES = `Unattended run by tools/auto-work.mjs; nobody is there to answer.
 - Never ask. Choose, and go on. What only the owner can judge or do goes as one line into docs/for-owner.md with the path of the picture or sound; never write that the owner agreed.
 - Money, accounts, accepting terms, release keys, publishing, main, a new recorded voice: leave them, one line in docs/for-owner.md.
 - The session ends with your last message, and what runs in the background dies with it: before you finish, see the result of every test you started, waiting in calls of at most ten minutes.
+- Memory: never under 3 GB free. At most two browser pages at once over all scripts together, one measuring script at a time, never beside the emulator or Gradle. Look at the free memory before each heavy job.
 - One heavy job at a time. Stop the emulator and Gradle you started.
 - When a story's words are settled, add its id on a line of tools/voice/ready.txt. Do not run make.py yourself: the script does, between sessions.
 - Not finished: leave a clean commit and the "চলছে" line, and end.`;
@@ -156,6 +157,10 @@ for (let n = 1; n <= ROUNDS;) {
     continue;
   }
   const before = git('rev-parse', 'HEAD');
+  // A session that was cut off (a restart, a closed window) leaves its work in the folder. It is ours, not the owner's.
+  const cut = git('status', '--short')
+    ? "\n- The changes in the working folder are the last session's unfinished work on this row, cut off before it ended. Read `git diff`, keep what is good and go on from there; do not begin the row again."
+    : '';
   say(`chat ${row.chat} শুরু: ${row.work.slice(0, 110)}`);
   const r = await run(
     claude(),
@@ -164,8 +169,8 @@ for (let n = 1; n <= ROUNDS;) {
       '/next-step',
       '--append-system-prompt',
       still
-        ? `${RULES}\n- The last ${still} sessions left no commit. Read the end of test-results/auto/sessions.txt, take a smaller piece or another way, and commit it.`
-        : RULES,
+        ? `${RULES}${cut}\n- The last ${still} sessions left no commit. Read the end of test-results/auto/sessions.txt, take a smaller piece or another way, and commit it.`
+        : RULES + cut,
       '--permission-mode',
       'auto',
       '--strict-mcp-config',
