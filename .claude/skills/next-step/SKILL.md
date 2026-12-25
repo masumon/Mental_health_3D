@@ -54,9 +54,11 @@ The owner said on 25 December 2026: use better technology or a better plan freel
 ## 4. Prove it
 
 1. The tests you touched, then `npm run check -- quick`, then `npm run e2e -- <the suites you touched>` after a build.
-2. Look at the before and after pictures: eyes, face, hands, weight on the feet, cloth, light. Not better: put it back.
+2. Look at the before and after pictures: eyes, face, hands, weight on the feet, cloth, light. For a page: nothing cut, crooked, blurred or pale on pale, by day and by night; it should calm. Not better: put it back.
 3. For speed: measure before and after on the emulator and write "emulator" beside each number. It only compares; it never proves 30 frames a second on a phone. That line waits for the phone.
 4. Run every line of the step's "পাস হবে যখন". Tick ☑ with the date only when all of them were run and passed. Mark ◐ with the date when all but the real-phone lines were run and passed, and see that those lines stand in `docs/not-tested.md`, "ফোন হাতে এলে". Otherwise write one "চলছে" line under the table: what is done, what is next, in which file.
+
+**While the browser suites run, do not sit and wait** (the owner, 25 December 2026): commit the finished piece without pushing, start the suites in the background, and begin the code of the next number. What may and may not be touched meanwhile is in `docs/plan.md`, "পরীক্ষা পেছনে, code সামনে". Green: push the first commit. Red: put the new work aside and repair that first. Report the two pieces separately, and never let the first one's result stand for the second.
 
 ## 5. Save it
 
