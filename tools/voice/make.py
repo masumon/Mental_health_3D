@@ -5,8 +5,13 @@
   python tools/voice/make.py try --voice nina         a few lines to listen to first; girl and boy are the children
   python tools/voice/make.py samples                  a minute with all six kinds of voice, voice-build/samples/six.mp3
   python tools/voice/make.py make [--only low-mood]   speak every line; stop it any time, it goes on where it was
+  python tools/voice/make.py make --takes 3 --enough 0.6 --workers 3   the fast way: stop at the first good take, three at a time
+  python tools/voice/make.py speed [--workers 3]      time ten real lines, and what all of them would need
   python tools/voice/make.py redo lo-outside-3 ...    other takes of lines you did not like
+  python tools/voice/make.py left                     which lines are not made yet
+  python tools/voice/make.py bring takes.zip          add the lines another computer made; lines already here stay
   python tools/voice/make.py pack                     put the finished files into the app (only when cleared)
+  python tools/voice/make.py pack --opus 20           the same, smaller: Ogg Opus at 20 kbit/s
 
 Everything it makes goes to voice-build/, which Git ignores.
 """
@@ -135,7 +140,31 @@ def np_log(v):
     return math.log(max(v, 1e-6))
 
 
-def speak(todo, takes, out, first_seed=1, ears=None, again=False):
+def finished(out):
+    """What is made so far. Several workers each keep a list of their own, lines-<n>.json, beside lines.json."""
+    done = {}
+    for f in [out / "lines.json", *sorted(out.glob("lines-*.json"))]:
+        if f.exists():
+            done.update(read(f))
+    return done
+
+
+def join(out):
+    """The workers' lists into the one list. Only when no worker is running."""
+    done = finished(out)
+    if done:
+        save(out / "lines.json", done)
+        for f in out.glob("lines-*.json"):
+            f.unlink()
+
+
+def save(file, what):
+    new = file.with_suffix(".new")  # a stop in the middle of writing must not lose the list
+    new.write_text(json.dumps(what, ensure_ascii=False, indent=1), encoding="utf-8")
+    new.replace(file)
+
+
+def speak(todo, takes, out, first_seed=1, ears=None, again=False, enough=None, worker=None, threads=0):
     import numpy as np
     import soundfile as sf
     import polish
@@ -143,8 +172,9 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
     from libra import Libra
     if not (MODEL / "onnx" / "talker.onnx").exists() and not (MODEL / "talker.onnx").exists():
         sys.exit("The model is not here yet: python tools/voice/make.py get")
-    tts, log = Libra(MODEL), out / "lines.json"
-    done = read(log) if log.exists() else {}
+    out.mkdir(parents=True, exist_ok=True)
+    tts, log = Libra(MODEL, threads), out / ("lines.json" if worker is None else f"lines-{worker}.json")
+    done, mine = finished(out), read(log) if log.exists() else {}
     for k, (group, id_, text, voice, tone) in enumerate(todo, 1):
         t = CAST["tones"][tone]
         try:
@@ -172,6 +202,9 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
                 bad += 6 * about["heard_wrong"]
             if best is None or bad < best[0]:
                 best = (bad, seed, x, about)
+            # A good take needs no rival. Danger signs always get every take.
+            if enough is not None and tone != "steady" and best[0] <= enough:
+                break
         if best is None:
             print(f"FAILED  {id_}: no take ended by itself, try redo")
             continue
@@ -180,10 +213,46 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
         file.parent.mkdir(parents=True, exist_ok=True)
         # 24 kHz mono at 48 kbit/s: about 0.36 MB a minute.
         sf.write(file, x, tts.rate, format="MP3", bitrate_mode="CONSTANT", compression_level=MP3_48)
-        done[id_] = dict(key=key, group=group, text=text, said=said, voice=voice, tone=tone, mood=mood, seed=seed, bad=round(bad, 2), length=round(len(x) / tts.rate, 2), **about)
-        log.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{k}/{len(todo)} {id_} {voice} {tone} take {seed} {about['seconds']} s")
+        done[id_] = mine[id_] = dict(key=key, group=group, text=text, said=said, voice=voice, tone=tone, mood=mood, seed=seed, bad=round(bad, 2), length=round(len(x) / tts.rate, 2), **about)
+        save(log, mine)
+        print(f"{k}/{len(todo)} {id_} {voice} {tone} take {seed} {about['seconds']} s", flush=True)
     return done
+
+
+def many(args, workers):
+    """The same command in several processes, each with its share of the lines."""
+    import os
+    import subprocess
+    threads = max(1, (os.cpu_count() or 4) // 2 // workers)
+    running = [subprocess.Popen([sys.executable, __file__, *args, "--share", f"{i}/{workers}", "--threads", str(threads)]) for i in range(workers)]
+    try:
+        return max(p.wait() for p in running)
+    except KeyboardInterrupt:
+        for p in running:
+            p.wait()
+        return 1
+
+
+def speed(all_, share, threads):
+    """Ten real lines from across the stories, one take each. Nothing is kept."""
+    import time
+    from libra import Libra
+    stories = [x for x in all_ if x[0] not in ("calm", "help", "body")]
+    i, n = share
+    ten = [stories[k * len(stories) // 10 + 7] for k in range(10)][i::n]
+    t = time.time()
+    tts = Libra(MODEL, threads)
+    print(f"worker {i + 1}/{n}: {tts.talker.get_providers()[0]}, model ready in {time.time() - t:.0f} s", flush=True)
+    sound, t = 0, time.time()
+    for _, id_, text, voice, tone in ten:
+        reader, style, temp, *_ = reading(id_, voice, tone)
+        x = tts.say(for_the_ear(text), reader, style, 1, temp)
+        sound += 0 if x is None else len(x) / tts.rate
+    work = time.time() - t
+    # Seven hours of sound: 100 finished lines measured 0.113 s a letter, tails counted (25 December 2026).
+    hours = sum(len(x[2]) for x in all_) * 0.113 / 3600
+    print(f"worker {i + 1}/{n}: {sound:.1f} s of sound in {work:.1f} s, {work / max(sound, 0.1):.2f} s for each second. "
+          f"All {len(all_)} lines, about {hours:.1f} h of sound, one take: {hours * work / max(sound, 0.1) / n:.1f} h with {n} at a time", flush=True)
 
 
 def samples(all_, takes):
@@ -235,19 +304,60 @@ def listener():
 
 # ---- into the app --------------------------------------------------------------------------------------
 
-def pack():
+def left():
+    done = finished(OUT / "takes")
+    ids = [x[1] for x in lines() if done.get(x[1], {}).get("text") != x[2] or not (OUT / "takes" / x[0] / f"{x[1]}.mp3").exists()]
+    print(f"{len(ids)} lines left to make. {' '.join(ids[:20])}")
+    return ids
+
+
+def bring(file):
+    """A zip of a takes folder made elsewhere (tools/voice/colab.ipynb). Only lines of this app, and only those missing here."""
+    import io
+    import zipfile
+    join(OUT / "takes")
+    here, want, new = finished(OUT / "takes"), {x[1]: x for x in lines()}, 0
+    with zipfile.ZipFile(file) as z:
+        theirs = json.load(io.TextIOWrapper(z.open("lines.json"), encoding="utf-8"))
+        inside = set(z.namelist())
+        for id_, (group, _, text, *_) in want.items():
+            to, name = OUT / "takes" / group / f"{id_}.mp3", f"{group}/{id_}.mp3"
+            if here.get(id_, {}).get("text") == text and to.exists() or theirs.get(id_, {}).get("text") != text or name not in inside:
+                continue
+            to.parent.mkdir(parents=True, exist_ok=True)
+            to.write_bytes(z.read(name))
+            here[id_] = theirs[id_]
+            new += 1
+    save(OUT / "takes" / "lines.json", here)
+    print(f"{new} lines brought in.")
+    left()
+
+
+def smaller(mp3, to, kbps):
+    """The same sound as Ogg Opus. libsndfile maps 0..1 onto 256 down to 6 kbit/s for one channel."""
+    import soundfile as sf
+    x, rate = sf.read(mp3, dtype="float32")
+    sf.write(to, x, rate, format="OGG", subtype="OPUS", compression_level=(256 - kbps) / (256 - 6))
+
+
+def pack(opus=None):
     if CAST["cleared"] is not True:
         sys.exit("Not cleared: whose voices these are is not established. Read docs/voice-making.md, part 1. Nothing was changed.")
+    join(OUT / "takes")
     done, want = read(OUT / "takes" / "lines.json"), {x[1]: x for x in lines()}
     files, missing = {}, [i for i, x in want.items() if done.get(i, {}).get("text") != x[2]]
     for id_ in want:
         if id_ in missing:
             continue
         d = done[id_]
-        to = ROOT / "public" / "voice" / d["group"] / f"{id_}.mp3"
+        made, to = OUT / "takes" / d["group"] / f"{id_}.mp3", ROOT / "public" / "voice" / d["group"] / f"{id_}.{'ogg' if opus else 'mp3'}"
         to.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(OUT / "takes" / d["group"] / f"{id_}.mp3", to)
-        files[id_] = {"src": f"voice/{d['group']}/{id_}.mp3", "seconds": d["length"]}
+        if opus:
+            smaller(made, to, opus)
+            to.with_suffix(".mp3").unlink(missing_ok=True)
+        else:
+            shutil.copyfile(made, to)
+        files[id_] = {"src": f"voice/{d['group']}/{to.name}", "seconds": d["length"]}
     (SRC / "voice-pack.json").write_text(json.dumps(
         {"id": "libra", "label": "কম্পিউটারে তৈরি কণ্ঠ", "licence": "Apache-2.0", "source": f"https://huggingface.co/{REPO}", "files": files},
         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -259,21 +369,31 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("do", choices=["get", "list", "try", "samples", "make", "redo", "pack"])
-    p.add_argument("ids", nargs="*", help="for redo: ids of lines")
+    p.add_argument("do", choices=["get", "list", "try", "samples", "make", "speed", "redo", "left", "bring", "pack"])
+    p.add_argument("ids", nargs="*", help="for redo: ids of lines; for bring: the zip file")
     p.add_argument("--only", nargs="*", help="lessons, or calm, help, body")
     p.add_argument("--voice", help="for try: another voice, or girl, boy")
     p.add_argument("--takes", type=int, default=4)
     p.add_argument("--seed", type=int, default=0, help="for redo: first take number, a new one gives new takes")
     p.add_argument("--check", action="store_true", help="also let a speech recogniser compare the takes")
+    p.add_argument("--enough", type=float, help="stop at the first take with this score or lower; 0.6 is as good as most of the lines made before")
+    p.add_argument("--workers", type=int, default=1, help="for make, speed: how many at a time, each needs about 3 GB of memory")
+    p.add_argument("--opus", type=int, metavar="KBPS", help="for pack: Ogg Opus at this rate in place of MP3")
+    p.add_argument("--share", help=argparse.SUPPRESS)
+    p.add_argument("--threads", type=int, default=0, help=argparse.SUPPRESS)
     a = p.parse_args()
     if a.do == "get":
         from huggingface_hub import snapshot_download
         from libra import FILES
         print(snapshot_download(REPO, revision=REVISION, allow_patterns=list(FILES), local_dir=MODEL))
         return
+    if a.do == "left":
+        left()
+        return
+    if a.do == "bring":
+        return bring(a.ids[0])
     if a.do == "pack":
-        return pack()
+        return pack(a.opus)
     all_ = [x for x in lines() if not a.only or x[0] in a.only]
     if a.do == "list":
         count = {}
@@ -289,8 +409,15 @@ def main():
             print(f"{v:6} {t:8} {n}")
         print(f"{len(all_)} lines, {sum(len(x[2]) for x in all_)} letters")
         return
+    share = tuple(map(int, a.share.split("/"))) if a.share else (0, 1)
+    if a.do == "speed" and a.workers == 1:
+        return speed(all_, share, a.threads)
+    if a.do == "make" and not a.share:
+        join(OUT / "takes")
     ears = listener() if a.check else None
-    if a.do == "samples" or a.do == "make" and not (OUT / "samples" / "six.mp3").exists():
+    if a.do == "speed":
+        sys.exit(many(["speed"], a.workers))
+    if a.do == "samples" or a.do == "make" and not a.share and not (OUT / "samples" / "six.mp3").exists():
         samples(list(lines()), a.takes)
         if a.do == "samples":
             return
@@ -301,11 +428,17 @@ def main():
         speak([(g, i, t, a.voice or v, k) for g, i, t, v, k in some], a.takes, OUT / "try" / (a.voice or "cast"), ears=ears)
     elif a.do == "redo":
         log = OUT / "takes" / "lines.json"
+        join(OUT / "takes")
         done = read(log) if log.exists() else {}
         for x in [x for x in all_ if x[1] in a.ids]:
             speak([x], a.takes, OUT / "takes", first_seed=a.seed or done.get(x[1], {}).get("seed", 0) + a.takes, ears=ears, again=True)
+    elif a.workers > 1:
+        args = ["make", "--takes", str(a.takes)] + (["--enough", str(a.enough)] if a.enough is not None else [])
+        code = many(args + (["--check"] if a.check else []) + (["--only", *a.only] if a.only else []), a.workers)
+        join(OUT / "takes")
+        sys.exit(code)
     else:
-        speak(all_, a.takes, OUT / "takes", ears=ears)
+        speak(all_[share[0]::share[1]], a.takes, OUT / "takes", ears=ears, enough=a.enough, worker=share[0] if a.share else None, threads=a.threads)
 
 
 if __name__ == "__main__":
