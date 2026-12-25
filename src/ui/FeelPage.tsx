@@ -33,7 +33,15 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
     <main className="page list" tabIndex={-1}>
       <h1>{title}</h1>
       <p className="lead line">{lead}</p>
-      <Listen lines={lines} onLine={setNow} />
+      <div className="row">
+        <Listen lines={lines} onLine={setNow} />
+        {!beside && (
+          <a className="btn quiet" href="#/topics">
+            <Icon name="book" />
+            সব বিষয়
+          </a>
+        )}
+      </div>
       <div className="nowrow">
         {beside ? (
           <a className="btn big first" href={`#/lesson/${main.id}/${main.beside}`}>

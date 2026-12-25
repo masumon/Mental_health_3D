@@ -66,6 +66,8 @@ export function App() {
   const place = placeOf(page);
   const world = place === 'world';
   const [fresh, setFresh] = useState(isNew);
+  // Not during a story, on one symptom's page, or at the first welcome. The calendar returns before this is used.
+  const bar = page !== 'lesson' && !(page === 'body' && arg) && !(home && fresh);
   const { light, sound } = useSettings();
   // A story sets its own place: its last page is a plain one.
   useEffect(() => {
@@ -139,7 +141,7 @@ export function App() {
           এখন ইন্টারনেট নেই। আগে খোলা অংশগুলো চলবে।
         </p>
       )}
-      {place === 'page' && <Tabs at={page!} />}
+      {bar && <Tabs page={page ?? ''} low={page === 'body'} />}
       <div id="view" key={path.join('/')}>
         {home ? (
           fresh ? (
@@ -207,21 +209,44 @@ export function App() {
 
 const TABS = [
   ['', 'home', 'শুরু'],
-  ['feel', 'heart', 'কেমন লাগছে'],
-  ['topics', 'book', 'সব বিষয়'],
+  ['body', 'body', 'শরীর'],
+  ['feel', 'book', 'গল্প'],
   ['calm', 'leaf', 'শান্ত হই'],
 ] as const;
-/** The four main places, on plain pages only. Where someone is calming down, calling or watching, it would only distract. */
-const Tabs = ({ at }: { at: string }) => (
-  <nav className="tabs-bar" aria-label="প্রধান পাতা">
-    {TABS.map(([to, icon, name]) => (
-      <a key={to} href={`#/${to}`} aria-current={to === at ? 'page' : undefined}>
-        <Icon name={icon} />
-        {name}
-      </a>
-    ))}
-  </nav>
-);
+/** Which of the four a page belongs to. Every page not named here belongs to the start; help belongs to none. */
+const UNDER: Record<string, string | null> = {
+  body: 'body',
+  inside: 'body',
+  explore: 'body',
+  feel: 'feel',
+  topics: 'feel',
+  adults: 'feel',
+  calm: 'calm',
+  practice: 'calm',
+  plan: 'calm',
+  help: null,
+  safety: null,
+};
+/** The four main places. `low` keeps the bar at the bottom on a wide screen too, over a page that fills the screen. */
+const Tabs = ({ page, low }: { page: string; low: boolean }) => {
+  const at = page in UNDER ? UNDER[page] : '';
+  return (
+    <nav className={low ? 'tabs-bar low' : 'tabs-bar'} aria-label="প্রধান পাতা">
+      {TABS.map(([to, icon, name]) => (
+        <a
+          key={to}
+          href={`#/${to}`}
+          aria-current={to === at ? 'page' : undefined}
+          // A second tap on the page one is on goes back to its top.
+          onClick={() => to === page && window.scrollTo(0, 0)}
+        >
+          <Icon name={icon} />
+          {name}
+        </a>
+      ))}
+    </nav>
+  );
+};
 
 const AllSources = lazy(() => import('./sources').then((m) => ({ default: m.AllSources })));
 
