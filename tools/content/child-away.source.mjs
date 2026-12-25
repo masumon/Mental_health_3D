@@ -177,7 +177,7 @@ export default {
           cue: moment('leaning-close', { ...child, ease: 5, stage: { ...hostel.sits } }),
         },
         { text: 'আস্তে শ্বাস ছাড়লে হৃৎপিণ্ডও ধীরে চলে।', ev: sourcesOf('vagus-heart'), cue: moment('vagus-heart', child) },
-        { text: 'শরীরের পাহারা তখন একটু ঢিলে হয়।', ev: sourcesOf('settled'), cue: moment('settled', child) },
+        { text: 'শরীরের পাহারা তখন একটু ঢিলা হয়।', ev: sourcesOf('settled'), cue: moment('settled', child) },
         {
           text: 'কাঁদা দোষ নয়। শুধু একা একা কাঁদতে যেন না হয়।',
           ev: ['aboutkidshealth-homesick'],

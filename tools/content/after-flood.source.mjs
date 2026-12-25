@@ -322,7 +322,7 @@ export default {
           ...doctor,
           cue: { view: 'talk' },
         },
-        { text: 'কথার চিকিৎসা আছে। দরকার হলে ওষুধও, শুধু ডাক্তারের কথায়।', ev: ['who-ptsd', 'nhs-ptsd'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'কথা বলার চিকিৎসা আছে। দরকার হলে ওষুধও, শুধু ডাক্তারের কথায়।', ev: ['who-ptsd', 'nhs-ptsd'], ...doctor, cue: { view: 'doctor' } },
         {
           text: 'দশ বছর আগের ভয় হলেও দেখানো যায়। না দেখালে বছরের পর বছর থাকতে পারে।',
           ev: ['nhs111w-ptsd', 'koyra-2020'],

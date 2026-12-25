@@ -137,7 +137,7 @@ export default {
           who: 'hero',
           cue: { view: 'wide', stage: { glow: [], mood: 0.3, poses: { hero: 'phone' } } },
         },
-        { text: 'ঘুম না হলে মগজের ভয়ের জায়গা বেশি সাড়া দেয়।', ev: ['goldstein-2013'], cue: moment('wide-awake') },
+        { text: 'ঘুম না হলে মস্তিষ্কের ভয়ের জায়গা বেশি সাড়া দেয়।', ev: ['goldstein-2013'], cue: moment('wide-awake') },
         { text: 'কাঁধ আর ঘাড় শক্ত হয়ে থাকে। মাথা ধরে।', ev: ['apa-stress'], cue: moment('muscles-tight') },
         {
           text: 'এটা ঢং নয়। মনের চাপ শরীরেও লাগে।',
@@ -169,11 +169,11 @@ export default {
           cue: { view: 'watched', stage: { stretch: 1, mood: 0.25, poses: { hero: 'flee' }, thoughts: ['সবাই দেখছে', 'আমি কী করলাম?'] } },
         },
         {
-          text: 'এক জরিপে, স্বামী বিদেশে এমন দশজনে প্রায় চারজন বলেছেন, লোকে তাঁদের বিচার করে।',
+          text: 'এক জরিপে, স্বামী বিদেশে থাকেন এমন দশজনে প্রায় চারজন বলেছেন, লোকে তাঁদের বিচার করে।',
           ev: ['rmmru-2020'],
           cue: { view: 'watched', stage: { thoughts: [] } },
         },
-        { text: 'অন্যেরা বিচার করছে, এমন চাপে শরীরের সাড়া সবচেয়ে বড় হয়।', ev: ['dickerson-kemeny-2004'], cue: moment('cortisol') },
+        { text: 'অন্যরা বিচার করছে, এমন চাপে শরীরের সাড়া সবচেয়ে বড় হয়।', ev: ['dickerson-kemeny-2004'], cue: moment('cortisol') },
         {
           text: 'বাজারে যাওয়া দোষ নয়। সেজে থাকাও দোষ নয়।',
           ev: [],
@@ -235,7 +235,7 @@ export default {
             text: 'কাল থেকে রোজ একটা সময় ঠিক করি।',
             fits: true,
             cue: { view: 'picture', stage: { stretch: 0, mood: 0, glow: ['picture'], poses: { hero: 'gaze' } } },
-            reply: 'নেপালের এক গবেষণায় রোজ কথা হওয়া স্ত্রীদের মনের জোর বেশি ছিল।',
+            reply: 'নেপালের এক গবেষণায় যে স্ত্রীদের রোজ কথা হতো, তাঁদের মনের জোর বেশি ছিল।',
             evidence: ['aryal-2020'],
           },
         ],
@@ -381,7 +381,7 @@ export default {
           ev: ['who-depression'],
           cue: { view: 'face' },
         },
-        { text: 'কথা বলে চিকিৎসা আছে। দরকার হলে ওষুধও, সব বুঝিয়ে।', ev: ['nhs-depression'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'কথা বলার চিকিৎসা আছে। দরকার হলে ওষুধও, সব বুঝিয়ে বলে।', ev: ['nhs-depression'], ...doctor, cue: { view: 'doctor' } },
         {
           id: 'wl-help-5b',
           text: 'ঠিক চিকিৎসা আর পাশে মানুষ পেলে বেশির ভাগ মানুষের মন আবার ভালো হয়।',
@@ -435,7 +435,7 @@ export default {
     {
       term: 'কর্টিসল',
       en: 'Cortisol',
-      meaning: 'চাপের সময় বাড়া একটা হরমোন। অন্যেরা বিচার করছে, এমন চাপে সাড়া সবচেয়ে বড়।',
+      meaning: 'চাপের সময় বাড়া একটা হরমোন। অন্যরা বিচার করছে, এমন চাপে সাড়া সবচেয়ে বড়।',
       evidence: ['dickerson-kemeny-2004', 'statpearls-cortisol'],
     },
   ],
@@ -454,7 +454,7 @@ export default {
       question: 'বারবার মাথাব্যথা আর ক্লান্তি। আগে কী?',
       options: ['মনের চাপ ভেবে সয়ে যাওয়া', 'রোজ ব্যথার ওষুধ', 'ডাক্তার দেখানো'],
       answer: 2,
-      explain: 'রক্ত কম থাকা বা থাইরয়েডেও এমন হতে পারে। তাই আগে শরীর দেখা।',
+      explain: 'রক্ত কম থাকা বা থাইরয়েডের সমস্যাতেও এমন হতে পারে। তাই আগে শরীর দেখা।',
       scene: 'wl-help',
       evidence: ['nhs-iron-anaemia', 'nhsw-underactive-thyroid', 'nhs-wales-headache'],
     },

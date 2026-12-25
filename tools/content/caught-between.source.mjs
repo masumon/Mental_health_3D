@@ -419,7 +419,7 @@ export default {
           ev: ['who-depression', 'nhs-depression'],
           cue: { view: 'face' },
         },
-        { text: 'কথা বলে চিকিৎসা আছে। ওষুধ লাগবে কি না, ডাক্তার ঠিক করেন।', ev: ['who-depression', 'nhs-depression'], cue: { view: 'talk' } },
+        { text: 'কথা বলার চিকিৎসা আছে। ওষুধ লাগবে কি না, ডাক্তার ঠিক করেন।', ev: ['who-depression', 'nhs-depression'], cue: { view: 'talk' } },
         { text: 'আগে এলে চিকিৎসা ভালো কাজ করে।', ev: ['nimh-men'], cue: { view: 'pair' } },
         {
           text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',

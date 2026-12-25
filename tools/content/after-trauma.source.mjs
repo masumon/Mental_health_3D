@@ -442,7 +442,7 @@ export default {
           ...doctor,
           cue: { view: 'talk' },
         },
-        { text: 'এর জন্য আলাদা কথার চিকিৎসা আছে। ধীরে, আপনার গতিতে।', ev: ['nice-ptsd', 'who-ptsd'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'এর জন্য আলাদা কথা বলার চিকিৎসা আছে। ধীরে, আপনার গতিতে।', ev: ['nice-ptsd', 'who-ptsd'], ...doctor, cue: { view: 'doctor' } },
         {
           id: 'at-help-2b',
           text: 'এড়িয়ে চলা কাজে একটু একটু করে ফেরাও চিকিৎসার অংশ হতে পারে। যেমন, রাস্তায় চলা।',

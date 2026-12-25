@@ -92,7 +92,7 @@ export default {
           {
             text: 'রোজকার কাজই আটকে গেছে',
             cue: { view: 'doctor', stage: { place: 'chamber', glow: [] } },
-            reply: 'সাইকিয়াট্রিস্ট দেখান। কথা বলে চিকিৎসাও সঙ্গে চলতে পারে।',
+            reply: 'সাইকিয়াট্রিস্ট দেখান। কথা বলার চিকিৎসাও সঙ্গে চলতে পারে।',
             evidence: ['rcpsych-psychiatrist', 'rcpsych-antidepressants'],
           },
           {

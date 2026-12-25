@@ -26,8 +26,8 @@ export default {
   audience: 'যে শিশুর শিখতে বা কথা বলতে দেরি হয়, তার মা-বাবা, দাদি আর শিক্ষক',
   ages: ['child', 'adult', 'older'],
   contentNote: 'এক শিশুকে অন্যের সঙ্গে তুলনা করা হয়, মা দোষ শোনেন। কেউ মারে না। রতন বানানো চরিত্র।',
-  objectives: ['দেরি মানে কেন অলস নয়', 'কোন বয়সে কী না হলে দেখাবেন', 'ঘরে ও স্কুলে কীভাবে শেখাবেন'],
-  disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি শিশুর কোনো অবস্থা ধরে না। পরীক্ষা ও সিদ্ধান্ত ডাক্তারের সঙ্গে।',
+  objectives: ['দেরি মানে কেন অলসতা নয়', 'কোন বয়সে কী না হলে দেখাবেন', 'ঘরে ও স্কুলে কীভাবে শেখাবেন'],
+  disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি শিশুর রোগ নির্ণয় করে না। পরীক্ষা ও সিদ্ধান্ত ডাক্তারের সঙ্গে।',
   scenes: [
     {
       id: 'lt-onset',
@@ -38,7 +38,7 @@ export default {
       state: start('matirghor', 'wide', { away: without('hero', 'near'), stretch: 0.8, poses: { hero: 'count', near: 'toRight' } }),
       segments: [
         { text: 'বিকেল। রতন তেঁতুলবিচি গুনছে।', ev: [], cue: { ease: 4 } },
-        { text: 'এক, দুই... পাঁচ।', ev: [], ...child, cue: { view: 'seeds' } },
+        { text: 'এক, দুই… পাঁচ।', ev: [], ...child, cue: { view: 'seeds' } },
         {
           text: 'সবাই পারে। আমি আটকে যাই।',
           ev: ['rcpsych-slow-learning'],
@@ -181,7 +181,7 @@ export default {
           ev: ['nhs-learning-disability', 'rcpsych-slow-learning'],
           cue: { view: 'near', stage: { poses: { near: 'tired' } } },
         },
-        { text: 'সিলেটে অটিজম আছে এমন শিশুর মায়েরাও এ দোষ শুনেছেন।', ev: ['sylhet-autism'], cue: { view: 'pair' } },
+        { text: 'সিলেটে অটিজম আছে এমন শিশুদের মায়েরাও এমন দোষ শুনেছেন।', ev: ['sylhet-autism'], cue: { view: 'pair' } },
       ],
       interaction: {
         type: 'say',
@@ -304,7 +304,7 @@ export default {
       segments: [
         { text: 'সারা দিন ওর পেছনে। আর পারি না।', ev: [], ...mother },
         {
-          text: 'দেশে এমন শিশুর ৯০৬ জন অভিভাবকের দশে প্রায় আটজন মাঝারি চাপে ছিলেন।',
+          text: 'দেশে এমন শিশুদের ৯০৬ জন অভিভাবকের মধ্যে প্রতি দশে প্রায় আটজন মাঝারি চাপে ছিলেন।',
           ev: ['bd-ndd-caregivers'],
           cue: { view: 'father', ease: 4 },
         },
@@ -436,7 +436,7 @@ export default {
   ],
   today: 2,
   summary: [
-    { text: 'দেরি মানে অলস নয়, মায়ের দোষও নয়।', still: 'lt-marks-3' },
+    { text: 'দেরি মানে অলসতা নয়, মায়ের দোষও নয়।', still: 'lt-marks-3' },
     { text: 'কথা দেরিতে এলে আগে কানের পরীক্ষা।', still: 'lt-doctor-1' },
     { text: 'এক ধাপ করে, হাতে ধরে, বারবার।', still: 'lt-hands-2' },
     { text: 'তুলনা শুধু গতকালের নিজের সঙ্গে।', still: 'lt-close-2' },

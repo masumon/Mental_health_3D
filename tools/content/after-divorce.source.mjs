@@ -336,7 +336,7 @@ export default {
       setting: 'urban',
       state: start('adha', 'touch', { ...alone, poses: { hero: 'gaze' }, stretch: 0.9, mood: 0.2 }, { physiology: heavy }),
       segments: [
-        { text: 'খালি জায়গা একদিনে ভরে না। সময় লাগে।', ev: ['healthdirect-divorce'], cue: { ease: 5 } },
+        { text: 'খালি জায়গা এক দিনে ভরে না। সময় লাগে।', ev: ['healthdirect-divorce'], cue: { ease: 5 } },
         {
           text: 'সবকিছু হাতে নেই। একটা জায়গা আছে, একটা জিনিস আছে। সেখান থেকে শুরু।',
           ev: ['healthdirect-divorce'],

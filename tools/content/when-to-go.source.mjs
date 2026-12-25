@@ -114,7 +114,7 @@ export default {
       setting: 'urban',
       state: start('atur', 'three', birth, { physiology: rising }),
       segments: [
-        { text: 'সন্তান হওয়ার সাত দিন। মা একদম ঘুমান না, এলোমেলো বলেন।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'] },
+        { text: 'সন্তান হয়েছে সাত দিন। মা একদম ঘুমান না, এলোমেলো বলেন।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'] },
         { text: 'যা নেই, তা দেখেন বা শোনেন।', ev: ['nhs-postpartum-psychosis'], cue: { view: 'face' } },
         { text: 'কেউ বলেন, আছর লেগেছে।', ev: ['who-simh-bd-2020'], cue: { view: 'by' } },
         { text: 'এটা একটা অসুখ। খুব দ্রুত বাড়ে।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'], cue: { view: 'pair' } },
@@ -248,7 +248,7 @@ export default {
       segments: [
         { text: 'রবিবার যাব। তুই সঙ্গে চল।', ev: [], voice: 'other', who: 'hero' },
         { text: 'চলো।', ev: [], ...near, cue: { view: 'near' } },
-        { text: 'দেরি হয়ে গেছে মনে হলেও, আজকেরটাই সবচেয়ে কাছের দিন।', ev: [], cue: { view: 'wide' } },
+        { text: 'দেরি হয়ে গেছে মনে হলেও, শুরু করার সবচেয়ে কাছের দিন আজই।', ev: [], cue: { view: 'wide' } },
       ],
     },
   ],
@@ -263,7 +263,7 @@ export default {
     {
       term: 'হঠাৎ বিভ্রান্তি',
       en: 'Sudden confusion',
-      meaning: 'কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।',
+      meaning: 'কয়েক ঘণ্টা বা কয়েক দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।',
       evidence: ['nhs-confusion', 'nhs-wales-confusion', 'healthdirect-delirium'],
     },
   ],

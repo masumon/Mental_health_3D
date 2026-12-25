@@ -304,7 +304,7 @@ export default {
         { physiology: rising },
       ),
       segments: [
-        { text: 'বন্ধু বলে, কপাল খুললে একদিনেই।', ev: [], cue: { ease: 5 } },
+        { text: 'বন্ধু বলে, কপাল খুললে এক দিনেই।', ev: [], cue: { ease: 5 } },
         {
           text: 'কপাল খোলার গল্প সবাই বলে। হারার গল্প কেউ বলে না।',
           ev: [],

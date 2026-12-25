@@ -421,7 +421,7 @@ export default {
           ev: ['who-depression'],
           cue: { view: 'face' },
         },
-        { text: 'কথা বলে চিকিৎসা আছে। দরকার হলে ওষুধও আছে।', ev: ['who-depression'], ...doctor, cue: { view: 'doctor' } },
+        { text: 'কথা বলার চিকিৎসা আছে। দরকার হলে ওষুধও আছে।', ev: ['who-depression'], ...doctor, cue: { view: 'doctor' } },
         { text: 'আগে একা কথা বলতে চাইলে ডাক্তারকে সেটা বলুন।', ev: ['who-lives-2014'], cue: { view: 'face' } },
         { text: 'মাঝখানে চাপে থাকা আরিফও নিজের জন্য আসতে পারে।', ev: ['nhs-stress', 'nhs-gad'], cue: { view: 'pair' } },
         {

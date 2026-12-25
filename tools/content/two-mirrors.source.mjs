@@ -105,7 +105,7 @@ export default {
           cue: moment('slow-hormones', { ...teen, highlight: ['hypothalamus', 'pituitary'], labels: ['pituitary'], paths: [] }),
         },
         {
-          text: 'মেয়েদের বেশির ভাগ শুরু হয় আট থেকে তেরোয়, ছেলেদের নয় থেকে চৌদ্দয়।',
+          text: 'বেশির ভাগ মেয়ের শুরু হয় আট থেকে তেরো বছরে, ছেলেদের নয় থেকে চৌদ্দ বছরে।',
           ev: ['raisingchildren-puberty'],
           cue: leave('over', { stretch: 0.3, glow: ['grow'], poses: { hero: 'stand', by: 'stand' } }, { ...teen, ease: 6 }),
         },
@@ -152,7 +152,7 @@ export default {
           {
             text: 'একটুতেই রাগ বা কান্না',
             cue: { view: 'mirrors', stage: { glow: [], stretch: 0.6 } },
-            reply: 'মনও এখন বদলাচ্ছে। কদিনে হালকা না হলে বিশ্বাসের একজনকে বলো।',
+            reply: 'মনও এখন বদলাচ্ছে। কয়েক দিনে হালকা না হলে বিশ্বাসের একজনকে বলো।',
             evidence: ['raisingchildren-puberty', 'nhs-low-mood', 'rcn-teen-moods'],
           },
         ],
@@ -371,7 +371,7 @@ export default {
       interaction: {
         type: 'touch',
         prompt: 'চারটা জিনিস ছুঁয়ে দাও। আয়নার ঢেউ শান্ত হোক।',
-        note: 'সব একদিনে নয়। আজ একটা দিয়ে শুরু করলেও হয়।',
+        note: 'সব এক দিনে নয়। আজ একটা দিয়ে শুরু করলেও হয়।',
         done: 'আয়নায় নদীটা এখন শান্ত।',
         cue: { view: 'things', stage: { glow: ['kapor', 'ball'], poses: { hero: 'sit' } } },
         from: { stretch: 0.45 },

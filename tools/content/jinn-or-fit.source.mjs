@@ -357,7 +357,7 @@ export default {
         { text: 'আপনি ভান করছেন না। আমি বিশ্বাস করি।', ev: ['epsoc-fds', 'ilae-pnes-voices'], ...doctor, cue: { view: 'doctor' } },
         { text: 'এত দিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
         {
-          text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।',
+          text: 'মৃগী না হলে কথা বলার চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।',
           ev: ['epsoc-fds', 'ninds-fnd'],
           cue: moment('own-brake'),
         },

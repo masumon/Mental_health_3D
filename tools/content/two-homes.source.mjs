@@ -67,7 +67,7 @@ export default {
       segments: [
         { text: 'কেউ মারা যায়নি। তবু বুকের ভেতর কী যেন ভেঙে গেছে।', ev: [] },
         { text: 'মস্তিষ্কে বিপদের ঘণ্টা বাজে।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', { ease: 5 }) },
-        { text: 'এক ছোট গবেষণায়, সম্পর্ক ভাঙার কষ্টে মস্তিষ্কের এমন কিছু জায়গা জেগেছে, যা শরীরের ব্যথায়ও জাগে।', ev: ['kross-2011'] },
+        { text: 'এক ছোট গবেষণায় সম্পর্ক ভাঙার কষ্টে মস্তিষ্কের কিছু জায়গা সাড়া দিয়েছে, যেগুলো শরীরের ব্যথায়ও দেয়।', ev: ['kross-2011'] },
         { text: 'বুক ধড়ফড় করে।', ev: sourcesOf('heart-race'), cue: moment('heart-race') },
         { text: 'গলা দিয়ে ভাত নামে না।', ev: sourcesOf('throat-tight'), cue: moment('throat-tight') },
         { text: 'ঘুম আসে না। কান পড়ে থাকে ওই ঘরের দরজায়।', ev: sourcesOf('wide-awake'), cue: moment('wide-awake') },
@@ -91,7 +91,7 @@ export default {
           {
             text: 'গলা দিয়ে খাবার নামে না',
             cue: { view: 'body', stage: { glow: ['hot-throat'] } },
-            reply: 'কষ্টে গলায় দলা আটকে আছে মনে হতে পারে। না গেলে বা গিলতে ব্যথা হলে ডাক্তার দেখান।',
+            reply: 'কষ্টে গলায় দলা আটকে আছে মনে হতে পারে। না কমলে বা গিলতে ব্যথা হলে ডাক্তার দেখান।',
             evidence: ['hey-globus', 'nhs-indigestion'],
           },
           {
@@ -285,7 +285,7 @@ export default {
       interaction: {
         type: 'touch',
         prompt: 'একটা একটা থালা ছুঁয়ে দিন। কার কী দরকার, শুনুন।',
-        note: 'এতে সব ঠিক হয়ে যায় না। তবে কেউ আর না শোনা থাকে না।',
+        note: 'এতে সব ঠিক হয়ে যায় না। তবে কারও কথা আর না শোনা থাকে না।',
         done: 'দাগটা সরু হলো। পুরো মুছল না। তবু পাঁচজনের কথাই শোনা হলো।',
         cue: {
           view: 'touch',
@@ -348,13 +348,13 @@ export default {
           cue: { view: 'pair', ease: 4 },
         },
         { text: 'কথাটা সাজেদার জন্য, কাজলের জন্য, মতিনের জন্যও।', ev: ['who-depression'], cue: { view: 'talk', ease: 4 } },
-        { text: 'মারধর, ভয় দেখানো, খরচ বন্ধ করা নির্যাতন। ফোন ১০৯।', ev: ['bd-dv-act-2010', 'nhs-abuse', 'bd-109'] },
+        { text: 'মারধর, ভয় দেখানো, খরচ বন্ধ করা: এগুলো নির্যাতন। ফোন করুন ১০৯।', ev: ['bd-dv-act-2010', 'nhs-abuse', 'bd-109'] },
         {
           text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',
           ev: ['nhs-suicidal-thoughts'],
           cue: { view: 'pair', overlay: 'alone' },
         },
-        { text: 'এখনই বিপদ হলে ফোন ৯৯৯।', ev: ['bd-999'], cue: { view: 'door', overlay: 'emergency' } },
+        { text: 'এখনই বিপদ হলে ফোন করুন ৯৯৯।', ev: ['bd-999'], cue: { view: 'door', overlay: 'emergency' } },
       ],
     },
     {

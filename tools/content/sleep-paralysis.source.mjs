@@ -77,7 +77,7 @@ export default {
           },
         },
         {
-          text: 'ঘুমে বুকের কিছু পেশি ঢিলে থাকে। হয়তো সে জন্যই ভারী লাগে।',
+          text: 'ঘুমে বুকের কিছু পেশি ঢিলা থাকে। হয়তো সে জন্যই ভারী লাগে।',
           ev: ['olunu-2018'],
           cue: { ...back('chest', { ...held, glow: ['weight'] }), labels: [] },
         },
@@ -116,7 +116,7 @@ export default {
     },
     {
       id: 'sl-switch',
-      title: 'দুইটা সুইচ',
+      title: 'দুটো সুইচ',
       beat: 'clear-thinking',
       lens: 'inside',
       setting: 'urban',
@@ -124,7 +124,7 @@ export default {
       segments: [
         { text: 'ভাবুন দুটো সুইচ। একটা জাগার, একটা নড়ার। স্বপ্নের ঘুমে দুটোই নেভানো।', ev: [] },
         {
-          text: 'স্বপ্নের সময় মস্তিষ্ক হাত-পা ঢিলে করে রাখে, যাতে স্বপ্ন দেখে আমরা উঠে না দৌড়াই।',
+          text: 'স্বপ্নের সময় মস্তিষ্ক হাত-পা ঢিলা করে রাখে, যাতে স্বপ্ন দেখে আমরা উঠে না দৌড়াই।',
           ev: ['cleveland-sleep-paralysis', 'sharon-2024'],
           cue: { ...into('person', { ...person, brainstem: 'solid' }, alone), highlight: ['brainstem'], labels: ['brainstem'] },
         },
@@ -335,7 +335,7 @@ export default {
           cue: leave('three', { stretch: 0.4, poses: { hero: 'tired', by: 'sit' } }),
         },
         {
-          text: 'নিজে নিজে ঘুমের বড়ি কিনে খাবেন না। রোজ খেলে হঠাৎ ছাড়বেনও না। আগে ডাক্তারকে জিজ্ঞাসা করুন।',
+          text: 'নিজে নিজে ঘুমের বড়ি কিনে খাবেন না। রোজ খেলে হঠাৎ ছাড়বেনও না। আগে ডাক্তারকে জিজ্ঞেস করুন।',
           ev: ['nhs-insomnia', 'nhs-diazepam'],
           cue: { view: 'pair', physiology: calm, ease: 5, stage: { mood: 0, poses: { hero: 'toLeft', near: 'toRight' } } },
         },
@@ -372,7 +372,7 @@ export default {
         },
         {
           id: 'sl-help-5b',
-          text: 'ডাকলে বা ছুঁলেও কিছুতেই না জাগলে, কিংবা শ্বাস ঠিকমতো না চললে এখনই ৯৯৯।',
+          text: 'ডাকলে বা ছুঁলেও কিছুতেই না জাগলে, বা শ্বাস ঠিকমতো না চললে এখনই ৯৯৯।',
           ev: ['nhs-heart-attack', 'bd-999'],
           cue: { view: 'pair', overlay: 'emergency' },
         },
@@ -424,7 +424,7 @@ export default {
     {
       term: 'স্বপ্নের ঘুম',
       en: 'REM sleep',
-      meaning: 'ঘুমের যে অংশে স্পষ্ট স্বপ্ন বেশি হয়, আর হাত-পায়ের পেশি ঢিলে থাকে।',
+      meaning: 'ঘুমের যে অংশে স্পষ্ট স্বপ্ন বেশি হয়, আর হাত-পায়ের পেশি ঢিলা থাকে।',
       evidence: ['cleveland-sleep-paralysis', 'sharon-2024'],
     },
   ],
