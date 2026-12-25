@@ -7,6 +7,7 @@ import { Head, Listen } from './Listen';
 import { mixed, SPOTS } from './pick';
 import { Nothing, Now, Places, usePlace } from './Places';
 import { useInside } from './useInside';
+import { picture } from './ways';
 
 /** Every feeling in people's own words, then the ways through the body. `#/inside` */
 export function InsideList() {
@@ -38,7 +39,7 @@ export function InsideList() {
       {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
       {data && (
         <>
-          <Rows of={signs} stills={data.stills} now={now} />
+          <Rows of={signs} now={now} />
           <More onClick={more} />
           <a className="btn quiet wide" href="#/feel">
             <Icon name="book" />
@@ -49,7 +50,7 @@ export function InsideList() {
               {data.paths.map((p) => (
                 <details key={p.id}>
                   <summary>{p.name}</summary>
-                  <Rows of={data.journeys.filter((j) => j.group === p.id)} stills={data.stills} />
+                  <Rows of={data.journeys.filter((j) => j.group === p.id)} />
                 </details>
               ))}
               <Problems />
@@ -106,21 +107,18 @@ function Problems() {
   );
 }
 
-const Rows = ({ of, stills, now }: { of: Inside[]; stills: Record<string, string>; now?: string }) => (
+const Rows = ({ of, now }: { of: Inside[]; now?: string }) => (
   <ul className="insides">
-    {of.map((s) => {
-      const face = s.steps.find((t) => t.kind === 'organ' || t.kind === 'feel') ?? s.steps[0]!;
-      return (
-        <li key={s.id}>
-          <a href={`#/body/${s.id}`} data-now={now === s.id}>
-            <img src={`${import.meta.env.BASE_URL}fallback/${stills[face.moment]}.webp`} alt="" loading="lazy" />
-            <span>
-              <b>{s.name}</b>
-              {s.words[0] && <i>“{s.words[0]}”</i>}
-            </span>
-          </a>
-        </li>
-      );
-    })}
+    {of.map((s) => (
+      <li key={s.id}>
+        <a href={`#/body/${s.id}`} data-now={now === s.id}>
+          <img src={picture(`bs-${s.pic}`)} alt="" loading="lazy" />
+          <span>
+            <b>{s.name}</b>
+            {s.words[0] && <i>“{s.words[0]}”</i>}
+          </span>
+        </a>
+      </li>
+    ))}
   </ul>
 );

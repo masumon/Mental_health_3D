@@ -293,6 +293,11 @@ describe('what is happening inside', () => {
         g.id,
       ).toBe(true);
   });
+  it('shows each feeling in a list with a picture of its own', () => {
+    const lists = [data.signs, ...data.paths.map((p) => data.journeys.filter((j) => j.group === p.id))];
+    for (const list of lists) expect(new Set(list.map((x) => x.pic)).size).toBe(list.length);
+    for (const x of every) expect(existsSync(`public/fallback/bs-${x.pic}.webp`), x.id).toBe(true);
+  });
   it.each(every.map((x) => [x.id, x] as const))('%s: every step has a picture, a source and few words', (_, x) => {
     for (const s of x.steps) {
       expect(s.moment in BODY.moments, s.moment).toBe(true);

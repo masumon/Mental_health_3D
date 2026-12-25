@@ -39,6 +39,17 @@ const MARKS = [
   ],
   ['ইংরেজি সংখ্যা', { test: (t) => /[0-9]/.test(t.replace(/3D|%1\$s|[A-Za-z][A-Za-z .]*[0-9][0-9. ]*/g, '')) }, 'বাংলা অঙ্ক'],
   ['চিহ্ন', /"|\.\.\.|\|| [।,?!]|।।|!!|,,|\p{M}ঃ /u, '“ ”, …, দাঁড়ির আগে ফাঁক নয়'],
+  [
+    'শিরোনামে বা বোতামে দাঁড়ি',
+    { test: (t, _, kind) => kind === 'title' && /[^।]।$/.test(t.trim()) && !/[।?!].*।$/.test(t.trim()) },
+    'শিরোনাম আর বোতামে দাঁড়ি নয়',
+  ],
+  [
+    'দাঁড়ি নেই',
+    { test: (t, _, kind) => kind === 'line' && t.trim().split(/\s+/).length > 4 && !/[।?!:…”)]$/.test(t.trim()) },
+    'পুরো বাক্যে দাঁড়ি',
+  ],
+  ['সময়ের ফরম্যাট', /[০-৯]\s*(?:মি\.|সে\.|ঘ\.|min|sec)/u, '৫ মিনিট'],
   ['মেশানো সম্বোধন', { test: (t) => [APNI, TUMI, TUI].filter((r) => r.test(t)).length > 1 }, 'এক বাক্যে এক সম্বোধন'],
   [
     'বানান',
@@ -49,12 +60,12 @@ const MARKS = [
 
 const ok = JSON.parse(readFileSync('tools/language-ok.json', 'utf8')).lines;
 const used = new Set();
-export function marks(text, where = '') {
+export function marks(text, where = '', kind = '') {
   const plain = text
     .replace(/\$\{[^}]*\}/g, 'ক')
     .replace(/\$\{.*/, '')
     .replace(/https?:\S+|#\/\S+/g, '');
-  const out = MARKS.filter(([, look]) => look.test(plain, where)).map(([name]) => name);
+  const out = MARKS.filter(([, look]) => look.test(plain, where, kind)).map(([name]) => name);
   for (const s of plain.split(/[।?!]+/)) {
     const n = s.trim().split(/\s+/).length;
     if (n > LONG) out.push(`লম্বা (${n} শব্দ)`);
@@ -75,10 +86,10 @@ function fromCode(file) {
     .replace(/\/\*[\s\S]*?\*\//g, blank)
     .replace(/(^|[\s;,{(])\/\/[^\n]*/g, blank);
   const rows = [];
-  const take = (at, text) => {
+  const take = (at, text, kind) => {
     // The table of like letters in pick.ts is no sentence.
     if (BN.test(text) && !/: ,|const /.test(text.replace(/\s+/g, ' ')))
-      rows.push([at + text.search(/\S/), text.replace(/\s+/g, ' ').trim()]);
+      rows.push([at + text.search(/\S/), text.replace(/\s+/g, ' ').trim(), kind]);
   };
   code = code.replace(/'((?:[^'\\\n]|\\.)*)'|"([^"\n]*)"|`((?:[^`\\]|\\.)*)`/g, (m, a, b, c, at) => {
     const text = a ?? b ?? c;
@@ -88,9 +99,14 @@ function fromCode(file) {
     take(at + 1, text);
     return blank(m);
   });
-  for (const m of code.matchAll(/[^<>{}]+/g)) take(m.index, m[0]);
+  // Only words that fill their tag alone: `<h2>…</h2>` is a title, `<p>…</p>` a line to read.
+  for (const m of code.matchAll(/[^<>{}]+/g)) {
+    const open = /<(\w+)[^<>]*>$/.exec(code.slice(Math.max(0, m.index - 300), m.index))?.[1];
+    const alone = open && code.startsWith(`</${open}>`, m.index + m[0].length);
+    take(m.index, m[0], !alone ? '' : /^(h[1-3]|button|summary|legend|label)$/.test(open) ? 'title' : open === 'p' ? 'line' : '');
+  }
   const line = (at) => readFileSync(file, 'utf8').slice(0, at).split('\n').length;
-  return rows.sort((a, b) => a[0] - b[0]).map(([at, text]) => ({ where: `${file}:${line(at)}`, text }));
+  return rows.sort((a, b) => a[0] - b[0]).map(([at, text, kind]) => ({ where: `${file}:${line(at)}`, text, kind }));
 }
 function fromJson(file, skip = /^(note|evidence|words|source|sources|licence)$/) {
   const lines = readFileSync(file, 'utf8').split('\n');
@@ -103,7 +119,7 @@ function fromJson(file, skip = /^(note|evidence|words|source|sources|licence)$/)
       let i = lines.findIndex((l, n) => n >= from && l.includes(q));
       if (i < 0) i = lines.findIndex((l) => l.includes(q));
       else from = i;
-      rows.push({ where: `${file}:${i + 1}`, text: v });
+      rows.push({ where: `${file}:${i + 1}`, text: v, kind: /^(title|name|label|button)$/.test(key) ? 'title' : '' });
     } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!skip.test(k)) walk(x, k);
   };
   walk(JSON.parse(lines.join('\n')));
@@ -152,8 +168,8 @@ if (part) {
   let found = 0;
   for (const p of [part, ...rest]) {
     let last = '';
-    for (const { where, text } of await get(p)) {
-      const m = marks(text, where);
+    for (const { where, text, kind } of await get(p)) {
+      const m = marks(text, where, kind);
       if (m.length) found++;
       if (!all && !m.length) continue;
       const [file, line] = where.split(/:(?=\d+$)/);
@@ -170,7 +186,7 @@ if (part) {
   for (const p of [...Object.keys(PARTS), ...STORIES]) {
     const rows = await get(p);
     const n = rows.filter((r) => {
-      const m = marks(r.text, r.where);
+      const m = marks(r.text, r.where, r.kind);
       for (const x of m) sum[x.replace(/ \(.*/, '')] = (sum[x.replace(/ \(.*/, '')] ?? 0) + 1;
       return m.length;
     }).length;

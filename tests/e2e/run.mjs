@@ -337,6 +337,15 @@ const suites = {
     await p.goBack();
     await p.locator('dialog').waitFor({ state: 'detached' });
     assert.match(p.url(), /#\/feel$/, 'back closed the sheet and stayed on the page');
+    // The back button at the top goes to the page before, as the phone's own does; with nothing behind, to the step above.
+    await p.getByRole('link', { name: 'পেছনে' }).click();
+    await p.waitForURL(/#\/topics$/);
+    await p.getByRole('link', { name: 'পেছনে' }).click();
+    await p.waitForURL(/#\/$/);
+    const alone = await open('#/practice/breath');
+    await alone.getByRole('link', { name: 'পেছনে' }).click();
+    await alone.waitForURL(/#\/practice$/);
+    clean(alone);
     // A word people really use finds a story. A word nobody knows offers another way instead of an empty page.
     await p.goto(`${site.url}#/topics`);
     await p.getByRole('searchbox').fill('জিন');

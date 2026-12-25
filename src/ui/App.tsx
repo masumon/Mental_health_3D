@@ -3,6 +3,7 @@ import site from '../config/site.config.json';
 import { DEVELOPER } from '../config/developer';
 import { TOPICS } from '../content';
 import { AdultDoor, Adults } from './Adults';
+import { canGoBack, step } from './back';
 import { BodyPage } from './BodyPage';
 import { CalendarPage } from './CalendarPage';
 import { CalmPage } from './CalmPage';
@@ -38,6 +39,23 @@ const placeOf = (page?: string): Place =>
       : 'page';
 const ISSUES = `${DEVELOPER.url}/Mental_health_3D/issues`;
 
+/** The step above a page, for whoever came straight to it. A page not named here lies under the start. */
+const upOf = (page = '', arg?: string) => {
+  if (arg && ['help', 'topics', 'practice'].includes(page)) return page;
+  return (
+    {
+      body: arg ? 'inside' : '',
+      inside: 'body',
+      explore: 'body',
+      lesson: 'topics',
+      adults: 'topics',
+      practice: 'calm',
+      safety: 'help',
+      sources: 'about',
+    }[page] ?? ''
+  );
+};
+
 const route = () => window.location.hash.replace(/^#\/?/, '').split('/');
 
 export function App() {
@@ -45,7 +63,9 @@ export function App() {
   const [online, setOnline] = useState(navigator.onLine);
   const [settings, setSettings] = useState(false);
   useEffect(() => {
+    step(window.location.hash);
     const nav = () => {
+      step(window.location.hash);
       setPath(route());
       window.scrollTo(0, 0);
     };
@@ -107,11 +127,15 @@ export function App() {
         ) : (
           <a
             className="brand"
-            href={help && arg ? '#/help' : page === 'topics' && arg ? '#/topics' : '#/'}
-            aria-label={`${site.shortName}: ${help && arg ? 'সাহায্যের পাতা' : page === 'topics' && arg ? 'গল্পের পাতা' : 'শুরুর পাতা'}`}
+            href={`#/${upOf(page, arg)}`}
+            onClick={(e) => {
+              if (!canGoBack()) return;
+              e.preventDefault();
+              window.history.back();
+            }}
           >
             <Icon name="back" />
-            <span>{site.shortName}</span>
+            <span>পেছনে</span>
           </a>
         )}
         <nav aria-label="দ্রুত পথ">

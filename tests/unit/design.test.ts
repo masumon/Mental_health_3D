@@ -5,7 +5,7 @@ import family from '../../src/content/family.json';
 import near from '../../src/content/near.json';
 import words from '../../src/content/search-words.json';
 import { TOPICS } from '../../src/content';
-import { holdBack, onPop, type Stack } from '../../src/ui/back';
+import { canGoBack, holdBack, onPop, step, type Stack } from '../../src/ui/back';
 import { ADULT, FEEL, FOR_ALL, NEAR, OPEN, find, fold, isOpen } from '../../src/ui/pick';
 
 const css = readFileSync('src/ui/styles.css', 'utf8');
@@ -47,6 +47,21 @@ describe('one design for every page', () => {
     expect(names(/(--t-[\w-]+):/g).size, 'letter sizes').toBeLessThanOrEqual(7);
     expect(names(/(--r-[\w-]+):/g).size, 'corners').toBeLessThanOrEqual(4);
     expect(names(/(--[\w-]+): (?:#[0-9a-f]{6}|\d+ \d+ \d+);/g).size, 'colours at one time of day').toBeLessThanOrEqual(30);
+  });
+  it('has three heights of a line and four lengths of movement, and moves only place and opacity', () => {
+    expect([...names(/(--lh-[\w-]+):/g)]).toEqual(['--lh-head', '--lh-row', '--lh-read']);
+    expect([...head.matchAll(/(--[\w-]+): [\d.]+m?s;/g)].map((m) => m[1])).toEqual(['--press', '--turn', '--open', '--slow']);
+    expect(rest.match(/line-height: (?!var\(--lh-)[^;]*;/g) ?? [], 'heights').toEqual([]);
+    expect(rest.match(/font: \d[^;]*var\(--t-[\w-]+\)(?!\/var\(--lh-)[^;]*;/g) ?? [], 'heights beside a size').toEqual([]);
+    // The veil behind a sheet does not get the shared set in an older WebView, so it carries its own number.
+    expect(rest.replaceAll('var(--open, 320ms)', '').match(/(transition|animation)[^;]*\d(ms|s)\b[^;]*;/g) ?? [], 'lengths').toEqual([]);
+    expect(rest.match(/transition: (?!transform|opacity|none|\s)[^;]*;/g) ?? [], 'what moves').toEqual([]);
+    for (const [, frames] of rest.matchAll(/@keyframes \w+ \{([\s\S]*?)\n\}/g))
+      for (const [, what] of frames!.matchAll(/^\s+([\w-]+):/gm)) expect(['opacity', 'transform']).toContain(what);
+  });
+  it('gives the title of a page one size, or the larger one over a living picture', () => {
+    for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/\bh1\s*$/.test(of!) && /--t-/.test(rule!)) expect(rule, of).toMatch(/--t-(xxl|hero)/);
   });
   it('puts the button that reads a page aloud beside its title, and nowhere else', () => {
     for (const f of readdirSync('src/ui').filter((n) => n.endsWith('.tsx'))) {
@@ -120,6 +135,45 @@ function fake(): Stack & { all: unknown[] } {
   };
   return s;
 }
+describe('the back button at the top', () => {
+  const history = () => {
+    const all: unknown[] = [null];
+    let at = 0;
+    return {
+      get state() {
+        return all[at];
+      },
+      replaceState(d: unknown) {
+        all[at] = d;
+      },
+      go(hash: string) {
+        all.length = ++at;
+        all.push(null);
+        step(hash, this);
+      },
+      swap(hash: string) {
+        all[at] = null;
+        step(hash, this);
+      },
+      back(hash: string) {
+        at--;
+        step(hash, this);
+      },
+    };
+  };
+  it('goes to the page before, never out of the app, and does not count hiding behind the calendar', () => {
+    const s = history();
+    step('#/feel', s);
+    expect(canGoBack(s)).toBe(false);
+    s.swap('#/calendar');
+    s.swap('#/feel');
+    expect(canGoBack(s)).toBe(false);
+    s.go('#/lesson/grief');
+    expect(canGoBack(s)).toBe(true);
+    s.back('#/feel');
+    expect(canGoBack(s)).toBe(false);
+  });
+});
 const later = () => new Promise((r) => setTimeout(r, 5));
 
 describe('the back button of the phone', () => {

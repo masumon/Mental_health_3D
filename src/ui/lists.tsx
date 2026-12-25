@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Topic } from '../content';
 import { Icon } from './icons';
 import { isOpen, PLACE } from './pick';
@@ -27,6 +27,22 @@ export const More = ({ onClick }: { onClick?: () => void }) =>
       আরও দেখি
     </button>
   ) : null;
+
+/** The same for names to choose from: six, and a button for the rest. Nothing is hidden past an edge. */
+export function Some({ id, of }: { id: string; of: ReactNode[] }) {
+  const { shown, more } = useShelf(id, of);
+  return (
+    <>
+      {shown}
+      {more && (
+        <button onClick={more}>
+          <Icon name="more" />
+          আরও দেখি
+        </button>
+      )}
+    </>
+  );
+}
 
 /** One story: its picture, what is said about it, how long it is and, if asked, where in the body it is felt. */
 export function StoryCard({

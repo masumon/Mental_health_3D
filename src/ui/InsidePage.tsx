@@ -9,6 +9,7 @@ import { hush, say } from '../narration/say';
 import { Sheet, SourceList } from './common';
 import { find, framesOf } from './frames';
 import { Icon } from './icons';
+import { Who } from './Who';
 import { ProblemPage } from './ProblemPage';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
@@ -183,18 +184,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
               </div>
             )}
             {!x.age && at < x.steps.length && x.group !== 'life' && (
-              <div className="spots ages" role="group" aria-label="কার শরীর">
-                {BODY.ages.map((a) => (
-                  <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>
-                    {a.name}
-                  </button>
-                ))}
-                {!x.body && age !== 'child' && (
-                  <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>
-                    নারী
-                  </button>
-                )}
-              </div>
+              <Who age={age} setAge={setAge} sex={x.body ? undefined : sex} setSex={setSex} />
             )}
             {age !== 'adult' && at === 0 && (
               <p className="age-note" aria-live="polite">

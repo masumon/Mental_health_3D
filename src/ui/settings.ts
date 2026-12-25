@@ -19,7 +19,7 @@ export interface Settings {
   quality: 'auto' | 'high' | 'lite' | 'off';
   motion: 'auto' | 'full' | 'reduced';
   textScale: 1 | 1.15 | 1.3 | 1.5;
-  /** Auto shows the words only while no voice can be heard. */
+  /** The words of a story: always, unless the person wants less. Auto shows them only while no voice can be heard. */
   captions: 'auto' | 'on' | 'off';
   speed: number;
   /** A story waits at the end of every step until it is told to go on. */
@@ -47,7 +47,7 @@ const defaults: Settings = {
   quality: 'auto',
   motion: 'auto',
   textScale: 1,
-  captions: 'auto',
+  captions: 'on',
   speed: 1,
   stops: false,
   volume: 1,

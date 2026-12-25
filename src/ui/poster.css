@@ -6,7 +6,7 @@
 @media print {
   .poster {
     font-size: 21pt;
-    line-height: 1.6;
+    line-height: var(--lh-row);
   }
   .poster h1 {
     font-size: 34pt;
@@ -74,7 +74,7 @@
   background: var(--surface-2);
   color: var(--text);
   font: inherit;
-  line-height: 1.5;
+  line-height: var(--lh-row);
   resize: vertical;
 }
 .plan-field textarea::placeholder {

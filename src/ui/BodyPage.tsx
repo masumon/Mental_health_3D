@@ -9,8 +9,10 @@ import type { PartMode, SceneState } from '../engine/types';
 import { hush, say } from '../narration/say';
 import { PartCard, SourceList } from './common';
 import { Icon } from './icons';
+import { Some } from './lists';
 import { SceneView } from './SceneView';
 import { useSettings } from './settings';
+import { Who } from './Who';
 import { useBody, useInside, useLayers, useSex } from './useInside';
 
 type Tab = 'layer' | 'feel' | 'path';
@@ -214,27 +216,19 @@ export function BodyPage() {
               {depth.paths.length > 0 && <p className="fine">স্নায়ুর পথ আঁকা, বোঝানোর জন্য।</p>}
               <details>
                 <summary>কার শরীর</summary>
-                <div className="spots ages" role="group" aria-label="কার শরীর">
-                  {BODY.ages.map((a) => (
-                    <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>
-                      {a.name}
-                    </button>
-                  ))}
-                  {age !== 'child' && (
-                    <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>
-                      নারী
-                    </button>
-                  )}
-                </div>
+                <Who age={age} setAge={setAge} sex={sex} setSex={setSex} />
               </details>
               <details>
                 <summary>নাম ধরে খুঁজি</summary>
                 <div className="signs" role="group" aria-label="এখানে যা যা আছে">
-                  {depth.solid.map((id) => (
-                    <button key={id} onClick={() => setPicked(id)}>
-                      {PART.get(id)!.name}
-                    </button>
-                  ))}
+                  <Some
+                    id={`body-${depth.name}`}
+                    of={depth.solid.map((id) => (
+                      <button key={id} onClick={() => setPicked(id)}>
+                        {PART.get(id)!.name}
+                      </button>
+                    ))}
+                  />
                 </div>
               </details>
             </>
@@ -244,7 +238,7 @@ export function BodyPage() {
             <div className="heard" aria-live="polite">
               {spot ? (spoken ? [spot.lines[line]!] : spot.lines).map((t) => <p key={t}>{t}</p>) : <p>{body.ask.text}</p>}
             </div>
-            <div className="spots" role="group" aria-label="শরীরের জায়গা">
+            <div className="spots five" role="group" aria-label="শরীরের জায়গা">
               {body.spots.map((s) => (
                 <button key={s.id} aria-pressed={s.id === id} onClick={() => setId(s.id === id ? null : s.id)}>
                   {s.name}
@@ -268,11 +262,14 @@ export function BodyPage() {
             )}
             {signs.length > 0 ? (
               <nav className="signs" aria-label="কোনটা মেলে?">
-                {signs.map((s) => (
-                  <a key={s.id} href={`#/body/${s.id}`}>
-                    {s.name}
-                  </a>
-                ))}
+                <Some
+                  id={`body-${id}`}
+                  of={signs.map((s) => (
+                    <a key={s.id} href={`#/body/${s.id}`}>
+                      {s.name}
+                    </a>
+                  ))}
+                />
                 <a href="#/feel">কোনোটাই মেলে না</a>
               </nav>
             ) : (

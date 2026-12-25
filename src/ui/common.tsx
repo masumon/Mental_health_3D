@@ -7,6 +7,10 @@ import { Icon } from './icons';
 import { clearTraces } from './seen';
 import { updateSettings, useSettings, type Settings } from './settings';
 
+/** Where the last touch was, from the left. A sheet opens from there. */
+let touched = '';
+if (typeof window !== 'undefined') window.addEventListener('pointerdown', (e) => (touched = `${e.clientX}px`), true);
+
 /** Bottom sheet built on the native dialog, which brings focus trapping and Escape with it. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -14,6 +18,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   leave.current = onClose;
   useEffect(() => {
     const d = ref.current!;
+    if (touched) d.style.setProperty('--from', `calc(${touched} - (100vw - min(100vw, 40rem)) / 2)`);
     d.showModal();
     // The phone's back button closes the sheet, not the page under it.
     const release = holdBack(() => leave.current());
@@ -347,8 +352,8 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
             name="captions"
             legend="কথার লেখা"
             options={[
-              { value: 'auto', label: 'কণ্ঠ না থাকলে' },
               { value: 'on', label: 'সব সময়' },
+              { value: 'auto', label: 'কণ্ঠ না থাকলে' },
               { value: 'off', label: 'বন্ধ' },
             ]}
           />
