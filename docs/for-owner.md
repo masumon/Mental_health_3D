@@ -18,3 +18,4 @@
 - [ ] বাকি আইকন (পাশের মানুষ, ডাক্তার, কথা বলা, ফোন, ক্যালেন্ডার, হৃৎপিণ্ড): `test-results/icons/sheet2.png`; পাতায় `test-results/pages/c5-after.webp`, রাতে `c5-after-night.webp`
 - [ ] আরও ১৫ গল্পের বদলানো লাইন, আগে ও পরে: `test-results/stories/c6-lines.txt`
 - [ ] শেষ ২৬ গল্পের বদলানো লাইন, আগে ও পরে: `test-results/stories/c7-lines.txt` ও `c8-lines.txt`; সবচেয়ে বেশি বদল `panic-attack`-এ
+- [ ] শোয়ানো ছোট ফোনের পাতা দেখা: `test-results/roles/c9-lying.webp`
