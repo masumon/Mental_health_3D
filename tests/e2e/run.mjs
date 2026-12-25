@@ -133,7 +133,7 @@ const suites = {
     await fold(d, 'ছবি কাছে বা দূরে');
     await d.getByRole('button', { name: 'কাছে আনুন' }).click();
     assert.ok(dist(await cam()) < dist(turned) * 0.9, 'zoom in');
-    await d.getByRole('button', { name: 'আগের মতো' }).click();
+    await d.getByRole('button', { name: 'শুরুর অবস্থায়' }).click();
     await shut(p);
     await until(p, (e) => !e.cameraState().moving);
     const back = await cam();
@@ -508,7 +508,7 @@ const suites = {
     assert.equal(await w.locator('.tabs-bar a').count(), 4);
     away = false;
     await btn(w, 'আবার চেষ্টা').click();
-    await w.locator('.sources li').first().waitFor();
+    await w.locator('.folds summary').first().waitFor();
     await w.evaluate(() => (location.hash = '#/inside'));
     await w.locator('.insides a').first().waitFor();
     await w.evaluate(() => (location.hash = '#/no-such-page'));
