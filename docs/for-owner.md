@@ -11,7 +11,9 @@
 | থেমে থাকা ছবি | `test-results/crop-before.jpg` | `test-results/fix6.jpg` | কারও মাথা বা মুখ কাটা পড়ে কি না |
 | ভেতরের শরীর | `test-results/k4/inside.jpg` (আগে-পরে একসাথে) | | শরীরের সামনে ঘরের কিছু আছে কি না |
 
-APK: `android/app/build/outputs/apk/debug/app-debug.apk`। ফোনে অক্ষর বড় করা থাকলে অ্যাপ প্রথমবার বড় অক্ষরেই খোলার কথা (আসল ফোনে দেখা হয়নি)।
+APK: `android/app/build/outputs/apk/debug/app-debug.apk`। ফোনে অক্ষর বড় করা থাকলে অ্যাপ প্রথমবার বড় অক্ষরেই খোলার কথা (ইমুলেটরে তা-ই হয়; আসল ফোনে দেখা হয়নি)। মাপ ৮৪.৫ MB।
+
+`main`-এ এখনো কিছু তোলা হয়নি, সব `feature/work`-এ; তুলবেন কি না আপনার সিদ্ধান্ত।
 
 **সারি ক৫ (২৫ ডিসেম্বর), দেখবেন:** নতুন থেমে থাকা ছবি `test-results/scenes/s00.jpg` থেকে `s17.jpg`; আগে-পরে `test-results/crop-before.jpg`, `test-results/fix6.jpg`। দুই জায়গা ইচ্ছাকৃত ধরে রাখা, আপনার চোখে ঠিক কি না: `fm-faint-3` (মেয়ের পিঠে রোগী অনেকটা ঢাকা), `ca-onset-3` (নিচে মাথার ওপরটুকু)।
 
