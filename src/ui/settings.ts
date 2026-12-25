@@ -22,6 +22,8 @@ export interface Settings {
   /** Auto shows the words only while no voice can be heard. */
   captions: 'auto' | 'on' | 'off';
   speed: number;
+  /** A story waits at the end of every step until it is told to go on. */
+  stops: boolean;
   volume: number;
   muted: boolean;
   /** Large and simple: bigger words and buttons, no second lines, and pages that read themselves. */
@@ -47,6 +49,7 @@ const defaults: Settings = {
   textScale: 1,
   captions: 'auto',
   speed: 1,
+  stops: false,
   volume: 1,
   muted: false,
   easy: false,

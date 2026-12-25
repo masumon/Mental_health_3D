@@ -45,6 +45,7 @@ export function CalmPage() {
           <p className="rise" key={`${step.id}-b`}>
             {step.more}
           </p>
+          {'count' in step && <Tally key={step.id} n={step.count as number} />}
           <Again lines={lines} />
         </div>
       )}
@@ -54,11 +55,13 @@ export function CalmPage() {
             বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে <a href="#/help/danger">আগে জরুরি সাহায্য</a>
           </p>
         )}
-        <ol className="dots" aria-label={`ধাপ ${bn(i + 1)}, মোট ${bn(STEPS.length)}`}>
+        <div className="dots" role="group" aria-label={`ধাপ ${bn(i + 1)}, মোট ${bn(STEPS.length)}`}>
           {STEPS.map((s, n) => (
-            <li key={s.id} aria-current={n === i ? 'step' : undefined} />
+            <button key={s.id} aria-label={`ধাপ ${bn(n + 1)}: ${s.text}`} aria-current={n === i ? 'step' : undefined} onClick={() => to(n)}>
+              <i />
+            </button>
           ))}
-        </ol>
+        </div>
         {last ? (
           <>
             <a className="btn" href={place ? `#/lesson/${place.lesson}/${place.scene}` : '#/'}>
@@ -74,10 +77,13 @@ export function CalmPage() {
             </div>
           </>
         ) : (
-          <div className="pair">
-            <button className="btn glass" disabled={i === 0} onClick={() => to(i - 1)}>
-              আগেরটা
-            </button>
+          /* The first step has one button only: there is nothing to go back to. */
+          <div className={i === 0 ? 'pair one' : 'pair'}>
+            {i > 0 && (
+              <button className="btn glass" onClick={() => to(i - 1)}>
+                আগেরটা
+              </button>
+            )}
             <button className="btn" onClick={() => to(i + 1)}>
               পরেরটা
             </button>
@@ -97,6 +103,20 @@ export function CalmPage() {
         </details>
       </div>
     </main>
+  );
+}
+
+/** One circle for each thing found, touched when it is found. Nothing is counted or kept. */
+function Tally({ n }: { n: number }) {
+  const [found, setFound] = useState<number[]>([]);
+  return (
+    <div className="tally" role="group" aria-label="একটা করে ছুঁন">
+      {Array.from({ length: n }, (_, k) => (
+        <button key={k} aria-pressed={found.includes(k)} onClick={() => setFound(found.includes(k) ? found.filter((x) => x !== k) : [...found, k])}>
+          {bn(k + 1)}
+        </button>
+      ))}
+    </div>
   );
 }
 

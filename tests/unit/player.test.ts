@@ -43,6 +43,21 @@ describe('lesson player', () => {
     p.next();
     expect(p.getSnapshot()).toMatchObject({ scene: 2, status: 'playing' });
   });
+  it('waits at the end of each step when asked, and goes on from there', () => {
+    const p = make([], { stops: true });
+    p.play();
+    run(p, lesson.scenes[0]!.duration + 2);
+    expect(p.getSnapshot()).toMatchObject({ scene: 0, status: 'paused', between: true, progress: 1 });
+    p.play();
+    expect(p.getSnapshot()).toMatchObject({ scene: 1, segment: 0, status: 'playing', between: false });
+  });
+  it('goes on playing when the next step is chosen at such a stop', () => {
+    const p = make([], { stops: true });
+    p.play();
+    run(p, lesson.scenes[0]!.duration + 2);
+    p.next();
+    expect(p.getSnapshot()).toMatchObject({ scene: 1, status: 'playing', between: false });
+  });
   it('plays a step chosen while a question is open, instead of waiting there paused', () => {
     const p = make();
     p.play();

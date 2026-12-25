@@ -25,6 +25,7 @@
     {
       "id": "calm-4",
       "kind": "sense",
+      "count": 5,
       "text": "পাঁচটা জিনিস দেখুন",
       "more": "চারপাশে তাকান। একটা একটা করে নাম বলুন।",
       "evidence": ["nhsinform-grounding"]
@@ -32,6 +33,7 @@
     {
       "id": "calm-5",
       "kind": "sense",
+      "count": 4,
       "text": "চারটা জিনিস ছুঁয়ে দেখুন",
       "more": "কাপড়, চেয়ার, দেয়াল বা নিজের হাত।",
       "evidence": ["nhsinform-grounding"]
@@ -39,6 +41,7 @@
     {
       "id": "calm-6",
       "kind": "sense",
+      "count": 3,
       "text": "তিনটা শব্দ শুনুন",
       "more": "কাছের একটা, দূরের একটা, আর যেটা এতক্ষণ খেয়াল করেননি।",
       "evidence": ["nhsinform-grounding"]

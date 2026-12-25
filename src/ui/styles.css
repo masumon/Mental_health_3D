@@ -186,7 +186,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 44px;
+  min-height: var(--tap);
   min-width: 0;
 }
 .brand span,
@@ -334,7 +334,7 @@ small {
 }
 summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--tap);
   display: flex;
   align-items: center;
   color: var(--link);
@@ -1285,7 +1285,9 @@ i {
 .calm .acts {
   width: min(100%, 27rem);
   display: grid;
-  gap: 10px;
+  /* One column that the wide row of dots cannot push out. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
 }
 .calm .pair {
   display: grid;
@@ -1310,34 +1312,70 @@ i {
 .calm .first {
   background: rgb(var(--veil) / 0.9);
   border-radius: 18px;
-  padding: 8px 14px;
+  padding: 6px 14px 0;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--text);
   justify-self: center;
 }
 .calm .first a {
   color: var(--help);
   font-weight: 600;
-  display: inline-block;
-  min-height: 24px;
-}
-.dots {
   display: flex;
   justify-content: center;
-  gap: 7px;
-  list-style: none;
+  align-items: center;
+  min-height: var(--tap);
+}
+.calm .pair.one {
+  grid-template-columns: 1fr;
+}
+/* Eight places to touch, each a whole finger tall; the mark inside stays small. They take the full width of the screen. */
+.calm .dots {
+  display: flex;
+  width: 100vw;
+  justify-self: center;
+}
+.calm .dots button {
+  flex: 1;
+  height: var(--tap);
+  min-width: 0;
   padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
-.dots li {
-  width: 8px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgb(var(--veil) / 0.75);
+.calm .dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: rgb(var(--veil) / 0.9);
+  box-shadow: 0 0 0 1px var(--accent);
 }
-.dots [aria-current] {
-  width: 24px;
+.calm .dots [aria-current] i {
+  width: 26px;
   background: var(--accent);
+}
+.tally {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tally button {
+  width: max(56px, var(--tap));
+  height: max(56px, var(--tap));
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: rgb(var(--veil) / 0.85);
+  color: var(--text);
+  font: 600 1.2rem var(--head);
+  cursor: pointer;
+}
+.tally button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .rise {
   animation: rise 1.1s ease both;
@@ -2375,6 +2413,9 @@ input[type='range'] {
 }
 .sources a {
   overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
 }
 .sources span {
   color: var(--dim);

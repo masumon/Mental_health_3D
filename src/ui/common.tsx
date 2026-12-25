@@ -200,7 +200,7 @@ const Level = ({ name, label }: { name: 'volume' | 'natureLevel' | 'musicLevel';
     </label>
   );
 };
-const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart' | 'easy' | 'buzz' | 'keep'; label: string }) => {
+export const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart' | 'easy' | 'buzz' | 'keep' | 'stops'; label: string }) => {
   const s = useSettings();
   return (
     <label className="toggle">
@@ -351,6 +351,7 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
               { value: 'off', label: 'বন্ধ' },
             ]}
           />
+          <Toggle name="stops" label="প্রতিটা ধাপের শেষে থামুক" />
           <SoundChoices tone />
           {canBuzz && <Toggle name="buzz" label="শ্বাসের ছন্দে ফোন আলতো কাঁপবে" />}
           {voice !== false && (

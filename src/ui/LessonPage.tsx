@@ -12,7 +12,7 @@ import { createVoices, onVoicesChanged } from '../narration/voices';
 import type { PlaceId } from '../stage/places/ids';
 import { SOUND } from '../stage/places/sound';
 import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
-import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, VoiceHelp } from './common';
+import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, Toggle, VoiceHelp } from './common';
 import { loadProblems } from '../content/inside';
 import { choices } from './choices';
 import { Icon } from './icons';
@@ -75,7 +75,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const settings = useSettings();
   const player = useMemo(() => {
     const s = getSettings();
-    const p = new LessonPlayer(lesson, createVoices(), { speed: s.speed, muted: s.muted, volume: s.volume });
+    const p = new LessonPlayer(lesson, createVoices(), { speed: s.speed, muted: s.muted, volume: s.volume, stops: s.stops });
     const at = lesson.scenes.findIndex((x) => x.id === from);
     if (at > 0) p.goTo(at);
     return p;
@@ -136,6 +136,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     [task, scene],
   );
   const playing = snap.status === 'playing';
+  const go = playing ? 'থামান' : snap.between ? 'পরের ধাপ' : 'চালান';
   const place = scene.state.stage?.place;
   // A picture that is only the body is still the body of whoever the story is about.
   const outline = (at?: PlaceId) => outlineOf(at ?? place ?? places[0], lesson.casting);
@@ -190,6 +191,9 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   useEffect(() => {
     player.setMuted(settings.muted);
   }, [settings.muted]);
+  useEffect(() => {
+    player.setStops(settings.stops);
+  }, [settings.stops]);
 
   // Each step starts from the author's framing; personal layer choices last for one step.
   useEffect(() => {
@@ -456,10 +460,11 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                   setIsolated(null);
                   player.toggle();
                 }}
-                aria-label={playing ? 'থামান' : 'চালান'}
+                // A screen reader hears this one apart from the button beside it.
+                aria-label={snap.between ? `${go} চালান` : go}
               >
                 <Icon name={playing ? 'pause' : 'play'} fill={!playing} />
-                <small>{playing ? 'থামান' : 'চালান'}</small>
+                <small>{go}</small>
               </button>
               <button className="icon" onClick={next} aria-label="পরের ধাপ">
                 <Icon name="next" fill />
@@ -514,6 +519,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               </label>
             ))}
           </fieldset>
+          <Toggle name="stops" label="প্রতিটা ধাপের শেষে থামুক" />
           <label className="range">
             কণ্ঠের জোর
             <input

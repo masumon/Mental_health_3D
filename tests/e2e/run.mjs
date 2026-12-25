@@ -226,6 +226,8 @@ const suites = {
     await btn(p, 'থামান').click();
     await step(p, 11);
     await p.locator('a.call[href="tel:999"]').waitFor({ timeout: 30000 });
+    // A robot can answer, pause, jump and press within the time the app takes for one shaking touch (ui/twice.ts). A person cannot.
+    await p.waitForTimeout(500);
     await btn(p, 'পরের ধাপ').click();
     await p.getByRole('heading', { name: 'আজ এটুকুই যথেষ্ট' }).waitFor();
     await p.getByText('কতটা বুঝলাম').click();
@@ -235,6 +237,23 @@ const suites = {
     await q.getByText('দৃশ্যটা আবার দেখি').click();
     await p.locator('main.lesson').waitFor();
     clean(p);
+    // Asked to, a story waits at the end of a step and says what the button will do.
+    const s = await lesson({ settings: { ...LITE, speed: 1.5, muted: true, stops: true } });
+    await ready(s);
+    await btn(s, 'পরের ধাপ চালান').waitFor({ timeout: 90000 });
+    assert.equal((await at(s)).scene, 'what', 'it did not go on by itself');
+    await btn(s, 'পরের ধাপ চালান').click();
+    await btn(s, 'থামান').waitFor();
+    assert.equal((await at(s)).scene, 'brain');
+    clean(s);
+    // Calm: the dots go to a step, and a looking step has one circle for each thing.
+    const c = await open('#/calm');
+    await btn(c, /^ধাপ ৪:/).click();
+    const found = c.locator('.tally button');
+    assert.equal(await found.count(), 5);
+    await found.first().click();
+    assert.equal(await found.first().getAttribute('aria-pressed'), 'true');
+    clean(c);
   },
   async quiet() {
     // The quick way out: one tap, an ordinary calendar, no sound, and no way back by the back button.
