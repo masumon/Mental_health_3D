@@ -720,6 +720,12 @@ for (const file of readdirSync(new URL('stories/', import.meta.url))) {
 }
 
 const pick = process.argv.slice(2);
+// A misspelt name must not look like a suite that passed.
+const unknown = pick.filter((n) => !suites[n]);
+if (unknown.length) {
+  console.log(`FAIL no such suite: ${unknown.join(', ')}. There are: ${Object.keys(suites).join(' ')}`);
+  process.exit(1);
+}
 const queue = Object.entries(suites).filter(([n]) => !pick.length || pick.includes(n));
 let failed = 0;
 // One suite at a time: 3D drawn without a graphics card needs the whole machine. To go faster, start a second run with other names.
