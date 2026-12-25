@@ -53,7 +53,7 @@ export default {
         },
         { text: 'পাশে থাকুন। ছোট ছোট কথা বলুন।', ev: ['mind-panic-help'], cue: back('pair', { poses: { hero: 'brace', near: 'toRight' } }) },
         {
-          text: 'বুকে চাপ, ব্যথা না কমলে, বা হাতে-চোয়ালে ছড়ালে ভয় ধরে নেবেন না। ৯৯৯।',
+          text: 'বুকে চাপ থাকলে, ব্যথা না কমলে, বা হাতে-চোয়ালে ছড়ালে শুধু ভয় ভাববেন না। ৯৯৯।',
           ev: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'],
           cue: { view: 'near', overlay: 'emergency' },
         },
@@ -220,7 +220,7 @@ export default {
           ev: ['nhs-alcohol-poisoning', 'bd-999'],
           cue: { view: 'near', overlay: 'emergency' },
         },
-        { text: 'বকাঝকা কাল। আজ শুধু প্রাণটা।', ev: [], cue: { view: 'wide' } },
+        { text: 'বকাঝকা কাল। আজ শুধু প্রাণটা বাঁচানো।', ev: [], cue: { view: 'wide' } },
       ],
     },
     {

@@ -322,7 +322,7 @@ export default {
           cue: { view: 'pair', stage: { glow: [] } },
         },
         { text: 'ফোনে কেউ নজর রাখতে পারে। দরকারে অন্য কারও ফোন থেকে কল করুন।', ev: ['ndah-plan', 'govuk-abuse'], cue: { view: 'empty' } },
-        { text: 'এই পাতা লুকাতে উপরের ক্যালেন্ডার চিহ্নে চাপ দিন। শুধু ক্যালেন্ডার থাকবে।', ev: [], cue: { view: 'table' } },
+        { text: 'এই পাতা লুকাতে ওপরের ক্যালেন্ডার চিহ্নে চাপ দিন। শুধু ক্যালেন্ডার থাকবে।', ev: [], cue: { view: 'table' } },
       ],
       interaction: {
         type: 'recognise',
@@ -333,7 +333,7 @@ export default {
           {
             text: 'আপন কেউ',
             cue: { view: 'pair', stage: { stretch: 0, poses: { hero: 'tellLeft', near: 'toRight' } } },
-            reply: 'এমন কাউকে, যিনি কথাটা ঘরে ফিরিয়ে নিয়ে যাবেন না।',
+            reply: 'এমন কাউকে বলুন, যিনি কথাটা ঘরে ফিরিয়ে নিয়ে যাবেন না।',
             evidence: ['who-lives-2014', 'ndah-plan'],
           },
           {
@@ -380,7 +380,7 @@ export default {
           cue: { view: 'door', stage: { glow: ['door'] } },
         },
         {
-          text: 'ভয়, না ঘুমানো বা মন ভার না কাটলে মনের ডাক্তারও দেখান। চিকিৎসা আছে।',
+          text: 'ভয়, ঘুমের কষ্ট বা মনের ভার না কাটলে মনের ডাক্তারও দেখান। চিকিৎসা আছে।',
           ev: ['who-lives-2014', 'who-vaw'],
           cue: { view: 'face', stage: { glow: [] } },
         },

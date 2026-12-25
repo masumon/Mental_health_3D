@@ -80,7 +80,7 @@ export default {
           cue: { view: 'hands', ease: 5, stage: { glow: ['pull', 'hold'], poses: { hero: 'tired', near: 'sit' } } },
         },
         {
-          text: 'একটা সরকারি জরিপের খবর, দেশে প্রায় ৮৩ লাখ মানুষ এতে জড়িয়ে। আপনি একা নন।',
+          text: 'এক সরকারি জরিপের খবর বলছে, দেশে প্রায় ৮৩ লাখ মানুষ এতে জড়িয়ে আছেন। আপনি একা নন।',
           ev: ['prothomalo-dnc-2025'],
           cue: { view: 'road', stage: { glow: ['hold'], mood: 0.6 } },
         },
@@ -381,7 +381,7 @@ export default {
           ev: ['nida-treatment'],
           cue: { view: 'near', stage: { glow: ['hold'], poses: { hero: 'tired', near: 'offerRight' } } },
         },
-        { text: 'একটা কথা পরিবারও জানুন। কিছুদিন ছাড়ার পর শরীর আর আগের মতো সয় না।', ev: ['nida-treatment'], cue: { view: 'hero' } },
+        { text: 'একটা কথা পরিবারেরও জানা দরকার। কিছুদিন ছেড়ে থাকার পর শরীর আর আগের মতো সইতে পারে না।', ev: ['nida-treatment'], cue: { view: 'hero' } },
         { text: 'তখন আবার নিলে মৃত্যুও হতে পারে।', ev: ['nida-treatment'], cue: { view: 'pair', ease: 5 } },
         {
           text: 'ডাকলে সাড়া নেই, শ্বাস ধীর বা বন্ধ, খিঁচুনি, ঠোঁট নীল। এখনই ৯৯৯।',
@@ -404,7 +404,7 @@ export default {
       setting: 'any',
       state: start('chamber', 'wide'),
       segments: [
-        { text: 'এখানে বিচার হয় না। কী নেন, কতদিন, খুলে বলুন।', ev: ['nhs-drug-help'], ...doctor, cue: { view: 'talk' } },
+        { text: 'এখানে বিচার হয় না। কী নেন, কত দিন, খুলে বলুন।', ev: ['nhs-drug-help'], ...doctor, cue: { view: 'talk' } },
         {
           text: 'চিকিৎসা আছে। কারও কাউন্সেলিং, কারও ওষুধও লাগে, আমার দেখাশোনায়।',
           ev: ['nida-treatment', 'nhs-drug-help'],
@@ -423,7 +423,7 @@ export default {
         },
         {
           id: 'cb-help-4b',
-          text: 'কিশোর বয়সে মস্তিষ্ক তখনও গড়ছে। তখন শুরু হলে আসক্তির ঝুঁকি বেশি।',
+          text: 'কিশোর বয়সে মস্তিষ্ক গড়ে ওঠা শেষ হয় না। তখন শুরু হলে আসক্তির ঝুঁকি বেশি।',
           ev: ['nida-teen-brain'],
           cue: { view: 'talk' },
         },

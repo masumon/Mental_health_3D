@@ -178,7 +178,7 @@ export default {
       setting: 'rural',
       state: start('tiffin', 'down', { away: quiet, stretch: 0, poses: { down: 'side', teacher: 'kneelCalm', mate: 'standing' } }),
       segments: [
-        { text: 'থামলে আস্তে এক পাশে কাত করুন। গলার বোতাম ঢিলে।', ev: ['nhs-seizure', 'cdc-seizure-aid'] },
+        { text: 'থামলে আস্তে এক পাশে কাত করুন। গলার বোতাম ঢিলা করে দিন।', ev: ['nhs-seizure', 'cdc-seizure-aid'] },
         { text: 'পুরো জ্ঞান না ফেরা পর্যন্ত পানিও নয়। পাশে থাকুন।', ev: ['nhs-seizure', 'cdc-seizure-aid'], cue: { view: 'side' } },
         {
           text: 'জীবনে প্রথমবার, পাঁচ মিনিটের বেশি, বা পরপর হলে এখনই ৯৯৯।',
@@ -208,7 +208,7 @@ export default {
         { text: 'জিনে ধরেছে! জুতাটা নাকে ধরো!', ev: [], ...by },
         { text: 'চাচা ওকে ভালোবাসেন বলেই ছুটে এসেছেন।', ev: [], cue: { view: 'crowd' } },
         {
-          text: 'চট্টগ্রামের এক হাসপাতালে দশ স্বজনের প্রায় ছয়জনও চামড়া শুঁকানোর কথাই বলেছিলেন।',
+          text: 'চট্টগ্রামের এক হাসপাতালে প্রতি দশ স্বজনের প্রায় ছয়জনই চামড়া শুঁকানোর কথা বলেছিলেন।',
           ev: ['ctg-seizure-attendants'],
           cue: { view: 'sandal', stage: { glow: ['sandal'] } },
         },
@@ -228,7 +228,7 @@ export default {
             text: 'আপনি কিছু বোঝেন না, সরেন!',
             fits: false,
             cue: { view: 'by', stage: { stretch: 0.9, poses: { by: 'wonder' } } },
-            reply: 'চাচা অপমান হলেন। পরের বারও তিনি জুতাই আনবেন।',
+            reply: 'চাচা অপমান বোধ করলেন। পরের বারও তিনি জুতাই আনবেন।',
             evidence: ['nhs-helping-others'],
           },
           {
@@ -330,17 +330,17 @@ export default {
         },
         { text: 'ঠিক ওষুধে দশজনের সাতজন পর্যন্ত খিঁচুনি ছাড়া থাকতে পারেন।', ev: ['who-epilepsy'], ...doctor, cue: moment('at-rest') },
         {
-          text: 'ভালো লাগলেও ডাক্তারকে না বলে ওষুধ বন্ধ নয়।',
+          text: 'ভালো লাগলেও ডাক্তারকে না বলে ওষুধ বন্ধ করবেন না।',
           ev: ['cdc-epilepsy-treatment'],
           cue: leave('pair', { poses: { hero: 'hear', near: 'offerRight' } }),
         },
         {
           id: 'ep-doctor-5b',
-          text: 'মৃগী নিয়েও মা হওয়া যায়। সন্তান চাইলে আগে ডাক্তারকে বলুন, ওষুধ নিজে বন্ধ নয়।',
+          text: 'মৃগী নিয়েও মা হওয়া যায়। সন্তান চাইলে আগে ডাক্তারকে বলুন। নিজে থেকে ওষুধ বন্ধ করবেন না।',
           ev: ['royalfree-epilepsy-pregnancy'],
           cue: { view: 'wide' },
         },
-        { text: 'দেশে এক জরিপে মৃগীর দশজনের প্রায় ছয়জনই চিকিৎসার বাইরে ছিলেন।', ev: ['epilepsy-bd-2020'], cue: { view: 'talk' } },
+        { text: 'দেশের এক জরিপে, মৃগী আছে এমন দশজনের প্রায় ছয়জনই চিকিৎসার বাইরে ছিলেন।', ev: ['epilepsy-bd-2020'], cue: { view: 'talk' } },
         { text: 'মৃগী ছাড়াও শরীর এভাবে কাঁপতে পারে। সেই গল্প রেহানার।', ev: ['epsoc-fds'], cue: { view: 'face' } },
         {
           text: 'স্নায়ুরোগ বিভাগ খুঁজুন। না জানলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।',
@@ -364,7 +364,7 @@ export default {
       segments: [
         { text: 'কেউ একজন মাঠে ওর মতো কেঁপে দেখাল।', ev: [] },
         { text: 'আমার সঙ্গে কেউ বসবে না।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['একা থাকি', 'আবার হলে?'] } } },
-        { text: 'মৃগী নিয়ে ভয় আর ভুল ধারণা বহু শতাব্দীর।', ev: ['who-epilepsy'], cue: { view: 'wide', stage: { thoughts: [] } } },
+        { text: 'মৃগী নিয়ে ভয় আর ভুল ধারণা বহু শতাব্দী পুরোনো।', ev: ['who-epilepsy'], cue: { view: 'wide', stage: { thoughts: [] } } },
         {
           text: 'আমি বসব। কী করতে হয়, এখন জানি।',
           ev: [],
@@ -424,7 +424,7 @@ export default {
     {
       id: 'q1',
       question: 'সামনে কারও খিঁচুনি হচ্ছে। আগে কোনটা?',
-      options: ['জুতা শুঁকানো', 'মাথার নিচে নরম কিছু দেওয়া', 'হাত পা চেপে ধরা'],
+      options: ['জুতা শুঁকানো', 'মাথার নিচে নরম কিছু দেওয়া', 'হাত-পা চেপে ধরা'],
       answer: 1,
       explain: 'মাথা বাঁচান, শক্ত জিনিস সরান, সময় দেখুন। মুখে কিছু নয়।',
       scene: 'ep-aid',

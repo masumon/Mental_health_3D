@@ -23,7 +23,7 @@ describe('a fit that people call possession', () => {
     expect(say.find((o) => o.text.includes('ধরে রাখো'))!.fits).toBe(false);
   });
   it('never judges the belief, and lets prayer and doctor go together', () => {
-    expect(said).toContain('দোয়া মনে শক্তি দেয়');
+    expect(said).toContain('দোয়া অনেকের মনে শক্তি দেয়');
     for (const w of ['কুসংস্কার', 'অন্ধবিশ্বাস', 'ভণ্ড', 'জিন বলে কিছু নেই']) expect(all).not.toContain(w);
   });
 });

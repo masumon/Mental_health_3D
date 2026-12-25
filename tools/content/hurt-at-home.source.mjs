@@ -347,7 +347,7 @@ export default {
           cue: { view: 'door', stage: { glow: [] } },
         },
         {
-          text: 'এই পাতা লুকাতে উপরের ক্যালেন্ডার চিহ্নে চাপ দিন। শুধু ক্যালেন্ডার থাকবে।',
+          text: 'এই পাতা লুকাতে ওপরের ক্যালেন্ডার চিহ্নে চাপ দিন। শুধু ক্যালেন্ডার থাকবে।',
           ev: [],
           cue: { view: 'wide', physiology: calm, ease: 8, stage: { stretch: 0.1, mood: 0, poses: { hero: 'sit' } } },
         },

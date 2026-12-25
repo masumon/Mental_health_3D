@@ -96,7 +96,7 @@ export default {
             evidence: ['ilae-pnes-voices', 'nhsscot-fds'],
           },
           {
-            text: 'হাত পা কাঁপে বা শক্ত হয়',
+            text: 'হাত-পা কাঁপে বা শক্ত হয়',
             cue: { view: 'hand', stage: { poses: { hero: 'strange' } } },
             reply: 'কারণ একাধিক হতে পারে, মৃগীও। তাই পরীক্ষা দরকার।',
             evidence: ['epsoc-fds', 'nhs-seizure'],
@@ -223,7 +223,7 @@ export default {
       segments: [
         { text: 'মা ইমাম সাহেবকে ডেকেছেন। এমন সময়ে অনেকেই আগে তাঁর কাছে যান।', ev: ['korail-2024', 'nimh-pathway-2025'] },
         { text: 'আমি দোয়া করছি। আপনারা ওকে হাসপাতালেও নিন।', ev: [], ...imam, cue: { view: 'yard' } },
-        { text: 'দোয়া মনে শক্তি দেয় অনেককে। চিকিৎসাও পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
+        { text: 'দোয়া অনেকের মনে শক্তি দেয়। চিকিৎসাও পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
         { text: 'বাঁধা, মারা, ধোঁয়া দেওয়া বা না খাইয়ে রাখা নয়। তাতে ক্ষতি হয়।', ev: ['epsoc-fds', 'hrw-shackling'], cue: { view: 'near' } },
         {
           text: 'শুধু ঝাড়ফুঁকে দেরি হলে মৃগীর মতো রোগও ধরা পড়ে না।',
@@ -355,7 +355,7 @@ export default {
           cue: { view: 'talk' },
         },
         { text: 'আপনি ভান করছেন না। আমি বিশ্বাস করি।', ev: ['epsoc-fds', 'ilae-pnes-voices'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'এতদিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
+        { text: 'এত দিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
         {
           text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।',
           ev: ['epsoc-fds', 'ninds-fnd'],

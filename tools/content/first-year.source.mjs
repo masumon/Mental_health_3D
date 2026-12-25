@@ -136,7 +136,7 @@ export default {
           {
             text: 'মাথা ধরে',
             cue: { view: 'face', stage: { glow: ['hot-head'], poses: { hero: 'press' } } },
-            reply: 'চাপে অনেকেরই হয়। ঘাড় আর কপাল একটু ঢিলে করুন। বারবার হলে ডাক্তার দেখান।',
+            reply: 'চাপে অনেকেরই হয়। ঘাড় আর কপাল একটু ঢিলা করুন। বারবার হলে ডাক্তার দেখান।',
             evidence: ['nhs-stress', 'apa-stress'],
           },
           {
@@ -148,7 +148,7 @@ export default {
           {
             text: 'চোখে পানি আসে',
             cue: { view: 'face', stage: { glow: ['hot-eyes'], poses: { hero: 'tired' } } },
-            reply: 'কান্না লুকাতে হবে না। যাকে ভরসা করেন, তাকে বলুন।',
+            reply: 'কান্না লুকাতে হবে না। যাঁকে ভরসা করেন, তাঁকে বলুন।',
             evidence: ['nhs-low-mood'],
           },
           {
@@ -232,7 +232,7 @@ export default {
             text: 'দাঁড়া, এখনই তোর শাশুড়িকে ধরছি!',
             fits: false,
             cue: { view: 'both', stage: { mood: 0.2, stretch: 0.8, thoughts: ['কেন যে বললাম'] } },
-            reply: 'রাগটা মায়ার। তবে আগে জেনে নিন, সে নিজে কী চায়।',
+            reply: 'রাগটা আসে মায়া থেকে। তবে আগে জেনে নিন, সে নিজে কী চায়।',
             evidence: ['nhs-helping-others', 'who-lives-2014'],
           },
           {
@@ -455,7 +455,7 @@ export default {
         { text: 'নতুন জায়গায় আপন মানুষ তৈরি হতে সময় লাগে। অনেকেই একটু একটু করে গড়েন।', ev: ['hruschka-2022'], cue: { view: 'team' } },
         { text: 'আজ সবাই একসঙ্গে খেতে বসেছে।', ev: [], cue: { view: 'table', stage: { glow: ['chalk', 'thala'] } } },
         {
-          text: 'সব কথা এক দিনে নয়। যাকে ভরসা করেন, আজ তাকে একটা কথা বলুন।',
+          text: 'সব কথা এক দিনে নয়। যাঁকে ভরসা করেন, আজ তাঁকে একটা কথা বলুন।',
           ev: ['nhs-loneliness', 'nhs-low-mood'],
           cue: { view: 'team', ease: 6 },
         },
