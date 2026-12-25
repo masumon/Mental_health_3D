@@ -14,7 +14,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url)),
   READY = join(ROOT, 'tools/voice/ready.txt');
 const GB = 1e9,
   MIN = 60_000,
-  ROUNDS = 25;
+  ROUNDS = 60;
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
 const say = (text) => {
@@ -99,10 +99,12 @@ async function voices(minutes) {
 }
 
 const RULES = `Unattended run by tools/auto-work.mjs; nobody is there to answer.
-- Do the first unticked row of "দ্রুত পথ" completely, tick it (☑ and the date) only when it is truly done, commit and push feature/work. Only one row.
+- Do the first unticked row of "দ্রুত পথ" completely, tick it (☑ and the date) only when it is truly done, commit and push feature/work. Skip no part of it.
+- Never sit and wait for a test: run the long suites in the background and write the next part of the same row meanwhile, as in "পরীক্ষা পেছনে, code সামনে" of the plan (no new build and no change under tests/e2e while a suite runs). When the row is done and this session is still short, begin the next row.
+- Spend few tokens: scripts and searches instead of whole files, one edit for many places, the touched suites once.
 - Never ask. Choose, and go on. What only the owner can judge or do goes as one line into docs/for-owner.md with the path of the picture or sound; never write that the owner agreed.
 - Money, accounts, accepting terms, release keys, publishing, main, a new recorded voice: leave them, one line in docs/for-owner.md.
-- The session ends with your last message, and what runs in the background dies with it: wait for every test, in calls of at most ten minutes, before you finish.
+- The session ends with your last message, and what runs in the background dies with it: before you finish, see the result of every test you started, waiting in calls of at most ten minutes.
 - One heavy job at a time. Stop the emulator and Gradle you started.
 - When a story's words are settled, add its id on a line of tools/voice/ready.txt. Do not run make.py yourself: the script does, between sessions.
 - Not finished: leave a clean commit and the "চলছে" line, and end.`;
@@ -150,15 +152,26 @@ for (let n = 1; n <= ROUNDS;) {
     if (existsSync(STOP)) continue;
   }
   if (!(await room(4, 120))) {
-    if (existsSync(STOP)) continue;
-    say('দুই ঘণ্টাতেও RAM বা CPU ফাঁকা হয়নি, তাই থামলাম।');
-    break;
+    if (!existsSync(STOP)) say('PC এখনো ব্যস্ত। থামিনি, ফাঁকা হলেই শুরু করব।');
+    continue;
   }
   const before = git('rev-parse', 'HEAD');
   say(`chat ${row.chat} শুরু: ${row.work.slice(0, 110)}`);
   const r = await run(
     claude(),
-    ['-p', '/next-step', '--append-system-prompt', RULES, '--permission-mode', 'auto', '--strict-mcp-config', '--output-format', 'json'],
+    [
+      '-p',
+      '/next-step',
+      '--append-system-prompt',
+      still
+        ? `${RULES}\n- The last ${still} sessions left no commit. Read the end of test-results/auto/sessions.txt, take a smaller piece or another way, and commit it.`
+        : RULES,
+      '--permission-mode',
+      'auto',
+      '--strict-mcp-config',
+      '--output-format',
+      'json',
+    ],
     240,
   );
   let end = {};
@@ -169,7 +182,7 @@ for (let n = 1; n <= ROUNDS;) {
   const said = String(end.result ?? r.text.slice(-1500));
   appendFileSync(join(OUT, 'sessions.txt'), `\n===== ${new Date().toLocaleString('sv')} chat ${row.chat}\n${said}\n`);
   if ((end.is_error || r.code) && /limit|overloaded|429|529/i.test(said)) {
-    if (++limited > 24) {
+    if (++limited > 336) {
       say('ব্যবহারের সীমা অনেকক্ষণেও খোলেনি, তাই থামলাম।');
       break;
     }
@@ -184,8 +197,12 @@ for (let n = 1; n <= ROUNDS;) {
   const moved = git('rev-parse', 'HEAD') !== before;
   still = moved ? 0 : still + 1;
   say(`chat ${row.chat} শেষ: ${moved ? git('log', '-1', '--format=%h %s') : 'নতুন কিছু জমা হয়নি'}`);
-  if (still === 2) {
-    say('পরপর দুবার কাজ এগোয়নি, তাই থামলাম। কারণ test-results/auto/sessions.txt-এ।');
+  if (still >= 5) {
+    say('পাঁচবারেও কাজ এগোয়নি, token বাঁচাতে থামলাম। কারণ test-results/auto/sessions.txt-এ।');
     break;
+  }
+  if (still >= 2) {
+    say('পরপর কাজ এগোয়নি। আধা ঘণ্টা পরে নতুন chat অন্য পথে চেষ্টা করবে।');
+    await wait(30 * MIN);
   }
 }
