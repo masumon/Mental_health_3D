@@ -117,7 +117,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
       />
       <p className="stage-tag">
         <b>{x.name}</b>
-        <span>সরল করা দৃশ্য</span>
+        <span>সরল করা ছবি</span>
       </p>
       <div className="over" ref={over}>
         {!asked ? (
@@ -210,7 +210,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                 </li>
               ))}
             </ol>
-            <div className="dock" role="group" aria-label="ধাপ নিয়ন্ত্রণ">
+            <div className="dock" role="group" aria-label="আগের ও পরের ধাপ">
               <button className="icon" onClick={() => go(at - 1)} disabled={at === 0} aria-label="আগের ধাপ">
                 <Icon name="prev" fill />
                 <small>আগের</small>

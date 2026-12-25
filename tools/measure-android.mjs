@@ -120,7 +120,7 @@ for (const quality of ['lite', 'high']) {
       await run('window.__engine.add("layers").then(() => true)');
       for (let i = 0; i < 2; i++) {
         await sleep(1500);
-        if (!(await press(`document.querySelector('[aria-label="বাইরের স্তর"]')`))) throw new Error('no layer button');
+        if (!(await press(`document.querySelector('[aria-label="আরও বাইরে"]')`))) throw new Error('no layer button');
       }
     }
     if (scene.state) {

@@ -130,7 +130,7 @@ export function LayerSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet title="স্তর" onClose={onClose}>
+    <Sheet title="ভেতরে দেখি" onClose={onClose}>
       {/* Layers of the whole body live on the body page; their file is not here. */}
       {LAYERS.filter((l) => PART.get(l.parts[0]!)?.asset !== 'layers').map((l) => {
         const modes = new Set(l.parts.map((id) => overrides[id] ?? parts[id] ?? 'hidden'));
@@ -152,11 +152,11 @@ export function LayerSheet({
         );
       })}
       <label className="range">
-        মস্তিষ্কের এক পাশ সরিয়ে ভেতর দেখুন
+        মস্তিষ্কের এক পাশ সরিয়ে ভেতরটা দেখুন
         <input type="range" min={0} max={1} step={0.05} value={cut} onChange={(e) => onCut(Number(e.target.value))} />
       </label>
       <button className="btn quiet" onClick={onReset}>
-        পাঠের সাজে ফিরুন
+        আগের মতো করি
       </button>
     </Sheet>
   );
@@ -250,7 +250,7 @@ function Tones() {
   }, []);
   return (
     <details className="tone">
-      <summary>হেডফোনে দুই কানে দুই সুর (পরীক্ষামূলক)</summary>
+      <summary>হেডফোনে দুই কানে দুই সুর (নতুন, সবার ভালো না-ও লাগতে পারে)</summary>
       <p>দুই কানে সামান্য আলাদা দুটো সুর বাজে। কারও শুনতে আরাম লাগে, কারও লাগে না। মন বা মস্তিষ্ক বদলে দেয়, এমন প্রমাণ পাকা নয়।</p>
       <p>
         আওয়াজ কম রাখুন। গাড়ি চালানো বা রাস্তা পার হওয়ার সময় শুনবেন না। খিঁচুনি, কানে ভোঁ ভোঁ বা শব্দে কষ্ট থাকলে আগে ডাক্তারকে জিজ্ঞেস করুন। খারাপ লাগলে
@@ -261,7 +261,7 @@ function Tones() {
           {on ? 'থামান' : 'হেডফোন পরে শুনুন'}
         </button>
       </div>
-      <p className="fine">১০ মিনিট পর নিজেই থামে। পাঠ শুরু হলেও থামে।</p>
+      <p className="fine">১০ মিনিট পর নিজেই থামে। গল্প শুরু হলেও থামে।</p>
     </details>
   );
 }
@@ -313,7 +313,7 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
           />
           <Choice
             name="textScale"
-            legend={easy ? 'লেখার আকার (বড় ও সহজে অন্তত আরও বড়)' : 'লেখার আকার'}
+            legend={easy ? 'লেখার আকার (“বড় ও সহজ” চালু, তাই অন্তত “আরও বড়”)' : 'লেখার আকার'}
             options={[
               { value: 1, label: 'সাধারণ' },
               { value: 1.15, label: 'বড়' },
@@ -368,15 +368,15 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
         <>
           <Choice
             name="quality"
-            legend="3D মান"
+            legend="ছবি কত পরিষ্কার"
             options={[
               { value: 'auto', label: 'নিজে বাছবে' },
-              { value: 'high', label: 'উঁচু' },
+              { value: 'high', label: 'খুব পরিষ্কার' },
               { value: 'lite', label: 'হালকা' },
-              { value: 'off', label: '3D ছাড়া' },
+              { value: 'off', label: 'শুধু ছবি' },
             ]}
           />
-          <p>পুরোনো ফোন, কম চার্জ বা ধীর ইন্টারনেটে "হালকা" বা "3D ছাড়া" বাছুন। তখন গল্প ছবি আর কণ্ঠ দিয়ে চলে, কিছু বাদ যায় না।</p>
+          <p>পুরোনো ফোন, কম চার্জ বা ধীর ইন্টারনেটে “হালকা” বা “শুধু ছবি” বাছুন। “শুধু ছবি” বাছলে গল্প থামা ছবি আর কণ্ঠ দিয়ে চলে। কিছু বাদ যায় না।</p>
           <p>একবার খোলা অংশ পরে ইন্টারনেট ছাড়াও চলে।</p>
         </>
       )}
@@ -425,14 +425,21 @@ function Own() {
   );
 }
 
+/** What is missing, in one line, and how to add it. In a story's sheet the second part waits in a fold. */
+export const NoVoice = () => (
+  <p>
+    <b>এই যন্ত্রে বাংলা কণ্ঠ পাওয়া যায়নি।</b> গল্প চলবে, কথাগুলো লেখায় আসবে।
+  </p>
+);
+export const AddVoice = () => (
+  <p>
+    Android ফোনে কণ্ঠ যোগ করতে Settings থেকে Text-to-speech output খুলুন। Google-এর engine-এর পাশের সেটিংসে Install voice data চাপুন, শেষে বাংলা
+    বাছুন। ফোনভেদে নামগুলো একটু আলাদা হতে পারে।
+  </p>
+);
 export const VoiceHelp = () => (
   <div className="note">
-    <p>
-      <b>এই যন্ত্রে বাংলা কণ্ঠ পাওয়া যায়নি।</b> পাঠটি সাবটাইটেলসহ ঠিকমতো চলবে।
-    </p>
-    <p>
-      Android ফোনে কণ্ঠ যোগ করতে: Settings, তারপর Text-to-speech output, Google-এর engine-এর পাশে সেটিংস, Install voice data, শেষে বাংলা
-      বাছুন। ফোনভেদে নামগুলো একটু আলাদা হতে পারে।
-    </p>
+    <NoVoice />
+    <AddVoice />
   </div>
 );

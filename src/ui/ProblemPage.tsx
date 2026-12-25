@@ -201,7 +201,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
       />
       <p className="stage-tag">
         <b>{title}</b>
-        <span>সরল করা দৃশ্য</span>
+        <span>সরল করা ছবি</span>
       </p>
       <div className="over" ref={over}>
         {!asked ? (
@@ -267,7 +267,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
                 </li>
               ))}
             </ol>
-            <div className="dock" role="group" aria-label="ধাপ নিয়ন্ত্রণ">
+            <div className="dock" role="group" aria-label="আগের ও পরের ধাপ">
               <button className="icon" onClick={() => go(-1)} disabled={at[0] === 0 && at[1] === 0} aria-label="আগের ধাপ">
                 <Icon name="prev" fill />
                 <small>আগের</small>

@@ -84,7 +84,7 @@ export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) 
       </button>
       {none && (
         <p className="fine" role="status">
-          এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি। কীভাবে যোগ করবেন, তা "শোনা" সেটিংসে আছে।
+          এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি। কীভাবে যোগ করবেন, তা “শোনা” সেটিংসে আছে।
         </p>
       )}
     </>

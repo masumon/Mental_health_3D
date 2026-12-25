@@ -765,6 +765,15 @@ i {
 .pairs > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+/* The rest of the story's own sheet, folded: a line between, and air only inside the open one. */
+.more-folds > details {
+  border-top: 1px solid var(--line);
+}
+.more-folds > details[open] {
+  display: grid;
+  gap: var(--g-m);
+  padding-bottom: var(--g-m);
+}
 
 /* A tile is one of the few main ways: a sign or a picture, a name, and at most one line. */
 .tiles {

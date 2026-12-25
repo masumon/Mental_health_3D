@@ -12,7 +12,7 @@ import { createVoices, onVoicesChanged } from '../narration/voices';
 import type { PlaceId } from '../stage/places/ids';
 import { SOUND } from '../stage/places/sound';
 import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
-import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, Toggle, VoiceHelp } from './common';
+import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, Toggle, AddVoice, NoVoice } from './common';
 import { loadProblems } from '../content/inside';
 import { choices } from './choices';
 import { Icon } from './icons';
@@ -53,8 +53,8 @@ export function LessonPage({ id, from }: { id: string; from?: string }) {
     return (
       <main className="page" tabIndex={-1}>
         <div role="alert">
-          <h1>পাঠটি আনা যায়নি</h1>
-          <p>ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>
+          <h1>গল্পটি আনা যায়নি</h1>
+          <p>ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>
           <button className="btn" onClick={() => setAttempt((n) => n + 1)}>
             আবার চেষ্টা
           </button>
@@ -64,7 +64,7 @@ export function LessonPage({ id, from }: { id: string; from?: string }) {
   if (!lesson)
     return (
       <main className="page" role="status">
-        <p>পাঠ আসছে…</p>
+        <p>গল্প আসছে…</p>
       </main>
     );
   return <Stage lesson={lesson} from={from} />;
@@ -94,7 +94,8 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [isolated, setIsolated] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Record<string, PartMode>>({});
   const [cut, setCut] = useState<number | null>(null);
-  const [sheet, setSheet] = useState<'more' | 'layers' | 'settings' | 'sources' | null>(null);
+  const [sheet, setSheet] = useState<'more' | 'layers' | 'settings' | null>(null);
+  const [cited, setCited] = useState(false);
   const [body, setBody] = useState<Partial<Physiology> | null>(null);
   const [cue, setCue] = useState<Cue | undefined>();
   const [found, setFound] = useState<'no' | 'yes' | 'wrong'>('no');
@@ -344,7 +345,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
       <div className="chapter" key={scene.id}>
         {begun && <h2>{scene.title}</h2>}
       </div>
-      <p className="stage-tag">সরল করা দৃশ্য</p>
+      <p className="stage-tag">সরল করা ছবি</p>
       {begun && !task && !part && (way || lit.length > 0) && (
         <div className="mini" style={{ '--above': `${inset + 8}px` } as CSSProperties}>
           {way ? (
@@ -387,7 +388,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               এখন এমন হচ্ছে? আগে শান্ত হই
             </a>
             {from && <ReviewNote />}
-            <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা বা কোনো দৃশ্য এড়িয়ে যাওয়া যায়।</small>
+            <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা বা কোনো ধাপ বাদ দেওয়া যায়।</small>
           </section>
         ) : (
           <>
@@ -446,7 +447,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                 )}
               </>
             )}
-            <ol className="steps" aria-label="পাঠের ধাপ">
+            <ol className="steps" aria-label="গল্পের ধাপ">
               {lesson.scenes.map((s, i) => (
                 <li key={s.id}>
                   <button
@@ -459,7 +460,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                 </li>
               ))}
             </ol>
-            <div className="dock" role="group" aria-label="পাঠ নিয়ন্ত্রণ">
+            <div className="dock" role="group" aria-label="গল্প চালানো ও থামানো">
               <button className="icon" onClick={previous} aria-label="আগের ধাপ">
                 <Icon name="prev" fill />
                 <small>আগের</small>
@@ -496,12 +497,12 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
         )}
       {sheet === 'more' && (
         <Sheet title="আরও" onClose={() => setSheet(null)}>
-          <a className="btn" href="#/calm">
-            <Icon name="leaf" />
-            একটু শান্ত হই
-          </a>
-          <div className="row">
-            <button className="btn quiet" onClick={toggleMute} aria-pressed={snap.muted}>
+          <div className="pairs four">
+            <a className="btn quiet" href="#/calm">
+              <Icon name="leaf" />
+              একটু শান্ত হই
+            </a>
+            <button className="btn quiet" onClick={toggleMute}>
               <Icon name={snap.muted ? 'mute' : 'volume'} />
               {snap.muted ? 'কণ্ঠ বন্ধ আছে' : 'কণ্ঠ চালু আছে'}
             </button>
@@ -520,63 +521,78 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               এই ধাপ আবার
             </button>
           </div>
-          {!voiceOk && <VoiceHelp />}
-          <fieldset className="seg">
-            <legend>কথার গতি</legend>
-            {SPEEDS.map((v) => (
-              <label key={v}>
-                <input type="radio" name="speed" checked={snap.speed === v} onChange={() => setSpeed(v)} />
-                <span>{v === 1 ? 'সাধারণ' : `${bn(v)}×`}</span>
+          {!voiceOk && <NoVoice />}
+          {/* One fold open at a time, so that the sheet never grows long in the middle of a story. */}
+          <div className="more-folds">
+            <details name="more">
+              <summary>কণ্ঠ ও গতি</summary>
+              {!voiceOk && <AddVoice />}
+              <fieldset className="seg">
+                <legend>কথার গতি</legend>
+                {SPEEDS.map((v) => (
+                  <label key={v}>
+                    <input type="radio" name="speed" checked={snap.speed === v} onChange={() => setSpeed(v)} />
+                    <span>{v === 1 ? 'সাধারণ' : `${bn(v)}×`}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <label className="range">
+                কণ্ঠের জোর
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.1}
+                  value={snap.muted ? 0 : snap.volume}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    updateSettings({ volume: v || 1, muted: v === 0 });
+                    if (v) {
+                      player.setVolume(v);
+                      player.setMuted(false);
+                    } else player.setMuted(true);
+                  }}
+                />
               </label>
-            ))}
-          </fieldset>
-          <Toggle name="stops" label="প্রতিটা ধাপের শেষে থামুক" />
-          <label className="range">
-            কণ্ঠের জোর
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.1}
-              value={snap.muted ? 0 : snap.volume}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                updateSettings({ volume: v || 1, muted: v === 0 });
-                if (v) {
-                  player.setVolume(v);
-                  player.setMuted(false);
-                } else player.setMuted(true);
-              }}
-            />
-          </label>
-          <fieldset className="seg">
-            <legend>দৃশ্যটা কাছে বা দূরে</legend>
-            <button className="btn quiet" onClick={() => engine.current?.zoomBy(0.8)} aria-label="কাছে আনুন">
-              <Icon name="plus" />
-            </button>
-            <button className="btn quiet" onClick={() => engine.current?.zoomBy(1.25)} aria-label="দূরে নিন">
-              <Icon name="minus" />
-            </button>
-            <button className="btn quiet" onClick={() => engine.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন">
-              <Icon name="reset" />
-            </button>
-            <button className="btn quiet" onClick={() => setSheet('layers')}>
-              <Icon name="layers" />
-              স্তর
-            </button>
-          </fieldset>
-          <SoundChoices />
-          <div className="row">
-            <button className="link" onClick={() => setSheet('sources')}>
-              এই ধাপের সূত্র
-            </button>
-            <button className="link" onClick={() => setSheet('settings')}>
-              সব সেটিংস
-            </button>
+              <Toggle name="stops" label="প্রতিটা ধাপের শেষে থামুক" />
+            </details>
+            <details name="more">
+              <summary>ছবি কাছে বা দূরে</summary>
+              <div className="pairs">
+                <button className="btn quiet" onClick={() => engine.current?.zoomBy(0.8)}>
+                  <Icon name="plus" />
+                  কাছে আনি
+                </button>
+                <button className="btn quiet" onClick={() => engine.current?.zoomBy(1.25)}>
+                  <Icon name="minus" />
+                  দূরে নিই
+                </button>
+                <button className="btn quiet" onClick={() => engine.current?.resetView()}>
+                  <Icon name="reset" />
+                  আগের মতো
+                </button>
+                <button className="btn quiet" onClick={() => setSheet('layers')}>
+                  <Icon name="layers" />
+                  ভেতরে দেখি
+                </button>
+              </div>
+            </details>
+            <details name="more">
+              <summary>পেছনের শব্দ</summary>
+              <SoundChoices />
+            </details>
+            <details name="more" onToggle={(e) => setCited(e.currentTarget.open)}>
+              <summary>এই ধাপের সূত্র</summary>
+              {/* The list is a large piece of its own: it is fetched when someone asks for it. */}
+              {cited && <SourceList ids={scene.segments.flatMap((g) => g.evidence)} />}
+              <p className="fine">
+                {scene.note} {lesson.disclaimer}
+              </p>
+            </details>
           </div>
-          <p className="fine">
-            {scene.note} {lesson.disclaimer}
-          </p>
+          <button className="link" onClick={() => setSheet('settings')}>
+            সব সেটিংস
+          </button>
         </Sheet>
       )}
       {sheet === 'layers' && (
@@ -594,11 +610,6 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
         />
       )}
       {sheet === 'settings' && <SettingsSheet voice={voiceOk} onClose={() => setSheet(null)} />}
-      {sheet === 'sources' && (
-        <Sheet title={`সূত্র: ${scene.title}`} onClose={() => setSheet(null)}>
-          <SourceList ids={scene.segments.flatMap((g) => g.evidence)} />
-        </Sheet>
-      )}
     </main>
   );
 }
@@ -709,7 +720,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
                   <p>
                     <b>{a === c.answer ? 'ঠিক।' : 'আরেকবার ভাবুন।'}</b> {c.explain}{' '}
                     <button className="link" onClick={() => onScene(c.scene)}>
-                      দৃশ্যটা আবার দেখি
+                      ওই ধাপটা আবার দেখি
                     </button>
                   </p>
                 )}

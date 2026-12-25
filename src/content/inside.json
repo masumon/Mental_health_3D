@@ -275,7 +275,7 @@
         "alarms": ["head", "stroke", "seizure"],
         "evidence": ["nhs-wales-headache"]
       },
-      "known": { "sure": "পেশির লম্বা টানের সঙ্গে মাথাব্যথার যোগ আছে।", "unsure": "কারণ শুধু টেনশন নয়। চোখ, ঘুম, মাইগ্রেন, ওষুধও হতে পারে।" }
+      "known": { "sure": "পেশি অনেকক্ষণ টান হয়ে থাকার সঙ্গে মাথাব্যথার যোগ আছে।", "unsure": "কারণ শুধু টেনশন নয়। চোখ, ঘুম, মাইগ্রেন, ওষুধও হতে পারে।" }
     },
     {
       "id": "foggy",
@@ -432,7 +432,7 @@
       "group": "head",
       "check": false,
       "steps": [
-        { "kind": "off", "text": "রাগ গিলে ফেলা, লম্বা টেনশন।", "moment": "a-thought", "evidence": ["nhs-tmd"] },
+        { "kind": "off", "text": "রাগ গিলে ফেলা, অনেক দিনের টেনশন।", "moment": "a-thought", "evidence": ["nhs-tmd"] },
         {
           "kind": "brain",
           "text": "মস্তিষ্ক ভাবল বিপদ। কয়েকটা জায়গা একসঙ্গে জেগে উঠল।",
@@ -1065,7 +1065,7 @@
       "group": "whole",
       "check": false,
       "steps": [
-        { "kind": "off", "text": "লম্বা চাপ, ভারী কাজ, কম ঘুম।", "moment": "a-thought", "evidence": ["apa-stress", "selim-2010"] },
+        { "kind": "off", "text": "অনেক দিনের চাপ, ভারী কাজ, কম ঘুম।", "moment": "a-thought", "evidence": ["apa-stress", "selim-2010"] },
         {
           "kind": "brain",
           "text": "কম ঘুম, ভয় আর মন খারাপে মস্তিষ্ক ব্যথার আওয়াজ বাড়াতে পারে।",
@@ -1132,7 +1132,7 @@
         { "kind": "feel", "text": "উঠতে ইচ্ছে করে না। একটু কাজেই শেষ।", "moment": "low-energy", "evidence": ["nhs-tiredness", "wahid-2021"] },
         {
           "kind": "shows",
-          "text": "বেশি শোন, কাজ ফেলে রাখেন, কম কথা বলেন।",
+          "text": "বেশি শুয়ে থাকেন, কাজ ফেলে রাখেন, কম কথা বলেন।",
           "moment": "low-energy",
           "evidence": ["nhs-depression-symptoms"]
         },
@@ -1556,7 +1556,7 @@
         "alarms": ["harm"],
         "evidence": ["nhs-ptsd", "nice-ptsd"]
       },
-      "known": { "sure": "ধাক্কার পরে সতর্ক থাকা চেনা সাড়া।", "unsure": "সবাইকে আগের ঘটনা থাকতে হবে, এমন নয়।" }
+      "known": { "sure": "ধাক্কার পরে সতর্ক থাকা চেনা সাড়া।", "unsure": "সবার বেলায় আগের কোনো ঘটনা থাকবেই, এমন নয়।" }
     },
     {
       "id": "tears",
@@ -1703,7 +1703,7 @@
         "evidence": ["nhs-helping-others"]
       },
       "doctor": { "first": "বেশির ভাগ দিন চললে, কাজ আটকালে ডাক্তার দেখান।", "alarms": ["harm"], "evidence": ["nhs-gad", "nice-gad-assess"] },
-      "known": { "sure": "লম্বা চিন্তায় শরীরও ক্লান্ত হয়।", "unsure": "বাস্তব সমস্যাও থাকে: অভাব, ঋণ, অসুখ। শুধু শ্বাসে তা মেটে না।" }
+      "known": { "sure": "অনেক দিন চিন্তায় থাকলে শরীরও ক্লান্ত হয়।", "unsure": "বাস্তব সমস্যাও থাকে: অভাব, ঋণ, অসুখ। শুধু শ্বাসে তা মেটে না।" }
     },
     {
       "id": "nightmare",
@@ -1862,7 +1862,7 @@
         { "kind": "brain", "text": "টানা চাপে শরীর সতর্ক থাকে। পেশিও শক্ত থাকে।", "moment": "on-guard", "evidence": ["apa-stress"] },
         {
           "kind": "messenger",
-          "text": "স্নায়ু ফাঁকে বার্তা ছাড়ে, ওপারে সাড়া জাগে।",
+          "text": "স্নায়ু ফাঁকে খবর ছাড়ে, ওপারে সাড়া জাগে।",
           "moment": "nerve-gap",
           "evidence": ["cleveland-neurotransmitters"]
         },
@@ -2059,7 +2059,7 @@
         "alarms": ["belly"],
         "evidence": ["nhsw-constipation", "nhsw-underactive-thyroid"]
       },
-      "known": { "sure": "চাপ, মন খারাপ আর কিছু ওষুধে পায়খানা কষতে পারে।", "unsure": "একজনের কেন হলো, অনেক সময় একটা কারণ দিয়ে বলা যায় না।" }
+      "known": { "sure": "চাপ, মন খারাপ আর কিছু ওষুধে পায়খানা কষা হতে পারে।", "unsure": "একজনের কেন হলো, অনেক সময় একটা কারণ দিয়ে বলা যায় না।" }
     },
     {
       "id": "period",
@@ -2659,7 +2659,7 @@
       "id": "pesticide",
       "name": "কীটনাশকের কাজ",
       "feels": "মাথাব্যথা, অস্থির, মন খারাপ, অনেক দিন ধরে।",
-      "why": "লম্বা সংস্পর্শের সঙ্গে যোগ দেখা গেছে, কারণ প্রমাণিত নয়।",
+      "why": "অনেক দিন এর কাছাকাছি থাকার সঙ্গে যোগ দেখা গেছে, কারণ প্রমাণিত নয়।",
       "asks": "কোন বিষ, কত দিন ছিটান, ডাক্তারকে বলুন।",
       "signs": ["flat", "worry-loop", "tight-head"],
       "moment": "low-energy",
@@ -2668,7 +2668,7 @@
     },
     {
       "id": "long-pain",
-      "name": "লম্বা দিনের ব্যথা",
+      "name": "অনেক দিনের ব্যথা",
       "feels": "ব্যথায় ঘুম নেই, মন ভেঙে যায়।",
       "why": "ব্যথা, ঘুম আর মন একে অন্যকে টানে।",
       "asks": "ব্যথা আর মন, দুটোর কথাই ডাক্তারকে বলুন।",
@@ -2768,7 +2768,7 @@
       "words": ["অনেক দিন ভালো নেই"],
       "group": "chain",
       "steps": [
-        { "kind": "off", "text": "হারানো, একা থাকা, লম্বা চাপ। কখনো কারণ মেলে না।", "moment": "a-thought", "evidence": ["who-depression"] },
+        { "kind": "off", "text": "হারানো, একা থাকা, অনেক দিনের চাপ। কখনো কারণ মেলে না।", "moment": "a-thought", "evidence": ["who-depression"] },
         { "kind": "brain", "text": "একটা জায়গা নয়, কয়েকটা জালের যোগাযোগ বদলায়।", "moment": "thinking-dims", "evidence": ["kaiser-2015"] },
         { "kind": "brain", "text": "কষ্টের স্মৃতি আগে মনে আসে।", "moment": "memory-rings", "evidence": ["kohler-2015"] },
         { "kind": "messenger", "text": "কারও কর্টিসল একটু বেশি থাকে, সবার নয়।", "moment": "cortisol", "evidence": ["stetler-miller-2011"] },
@@ -3314,7 +3314,7 @@
           "moment": "leaning-close",
           "evidence": ["nhs-depression-treatment"]
         },
-        { "kind": "messenger", "text": "ওষুধ স্নায়ুর বার্তার চলাচল বদলায়।", "moment": "a-thought", "evidence": ["nhs-depression-treatment"] },
+        { "kind": "messenger", "text": "ওষুধ স্নায়ুর খবরের চলাচল বদলায়।", "moment": "a-thought", "evidence": ["nhs-depression-treatment"] },
         {
           "kind": "time",
           "text": "বিষণ্নতার ওষুধে সাধারণত চার সপ্তাহের মধ্যে ফল বোঝা যায়।",

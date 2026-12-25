@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import emergency from '../../src/config/emergency.json';
@@ -456,5 +457,15 @@ describe('configuration', () => {
   it('dials the official emergency number', () => {
     expect(emergency.emergency.dial).toBe('999');
     for (const h of [emergency.emergency, ...emergency.helplines]) expect(SOURCE.has(h.evidence)).toBe(true);
+  });
+});
+
+describe('the language of the pages', () => {
+  it('has no mark left without a reason (tools/language.mjs)', () => {
+    const r = spawnSync(process.execPath, ['tools/language.mjs', 'pages', 'help', 'topics', 'body', 'inside', 'native'], {
+      encoding: 'utf8',
+    });
+    expect(r.stderr).toBe('');
+    expect(r.status, r.stdout).toBe(0);
   });
 });

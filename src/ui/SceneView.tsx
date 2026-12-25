@@ -198,7 +198,7 @@ export function SceneView(p: Props) {
         tabIndex={ready ? 0 : -1}
         role="application"
         hidden={phase === 'fallback'}
-        aria-label={`3D মডেল।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান, যোগ ও বিয়োগ দিয়ে কাছে বা দূরে আনুন, শূন্য দিয়ে আগের জায়গায় ফিরুন।`}
+        aria-label={`3D ছবি।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান। যোগ ও বিয়োগ দিয়ে কাছে আনুন বা দূরে নিন। শূন্য চাপলে আগের জায়গায় ফেরে।`}
       />
       <div ref={labels} className="labels" hidden={!ready} />
       {phase === 'loading' && (
@@ -207,7 +207,7 @@ export function SceneView(p: Props) {
           <div className="bar">
             <i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
           </div>
-          <p>দৃশ্য আসছে</p>
+          <p>ছবি আসছে</p>
           {slow && (
             <button className="btn quiet" onClick={() => setSkipped(true)}>
               ছবি দিয়ে দেখুন
@@ -217,7 +217,7 @@ export function SceneView(p: Props) {
       )}
       {phase === 'error' && (
         <div className="stage-msg" role="alert">
-          <p>3D দৃশ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
+          <p>3D ছবি আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা থামা ছবি দিয়ে গল্পটা চালিয়ে যান।</p>
           <div className="row">
             <button className="btn" onClick={retry}>
               আবার চেষ্টা
@@ -232,14 +232,14 @@ export function SceneView(p: Props) {
         <figure className="still">
           <img
             src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`}
-            alt={seen ? `স্থির ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের স্থির ছবি'}
+            alt={seen ? `থামা ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের থামা ছবি'}
           />
           <figcaption>
             {off
-              ? 'আপনি 3D বন্ধ রেখেছেন, তাই স্থির ছবি দেখানো হচ্ছে।'
+              ? '“শুধু ছবি” বাছা আছে, তাই থামা ছবি দেখা যাচ্ছে।'
               : skipped
                 ? 'ছবি দিয়ে চলছে।'
-                : 'এই যন্ত্রে 3D চলছে না, তাই স্থির ছবি দেখানো হচ্ছে।'}
+                : 'এই যন্ত্রে 3D চলছে না, তাই থামা ছবি দেখা যাচ্ছে।'}
             {!off && (
               <button className="link" onClick={retry}>
                 আবার 3D চেষ্টা
@@ -249,7 +249,7 @@ export function SceneView(p: Props) {
         </figure>
       )}
       {ready && p.tools !== false && (
-        <div className="tools" role="group" aria-label="3D নিয়ন্ত্রণ">
+        <div className="tools" role="group" aria-label="ছবি ঘোরানো, কাছে ও দূরে">
           <button onClick={() => e.current?.zoomBy(0.8)} aria-label="কাছে আনুন">
             <Icon name="plus" />
           </button>
@@ -259,11 +259,11 @@ export function SceneView(p: Props) {
           <button onClick={() => e.current?.rotateBy(Math.PI / 4, 0)} aria-label="ঘোরান">
             <Icon name="replay" />
           </button>
-          <button onClick={() => e.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন">
+          <button onClick={() => e.current?.resetView()} aria-label="আগের মতো">
             <Icon name="reset" />
           </button>
           {p.onLayers && (
-            <button onClick={p.onLayers} aria-label="স্তর বাছাই">
+            <button onClick={p.onLayers} aria-label="ভেতরে দেখি">
               <Icon name="layers" />
             </button>
           )}

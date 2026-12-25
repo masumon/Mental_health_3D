@@ -396,7 +396,7 @@ const P = {
     },
   },
   ocd: {
-    brain: ['second-look', '"বিপদ কেটে গেছে", এই সংকেত দুর্বল থাকতে পারে।', 'shephard-2021'],
+    brain: ['second-look', '“বিপদ কেটে গেছে”, এই সংকেত দুর্বল থাকতে পারে।', 'shephard-2021'],
     hormone: 'fast',
     signs: {
       'worry-loop': 'nhs-ocd-symptoms',

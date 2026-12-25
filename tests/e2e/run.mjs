@@ -44,6 +44,8 @@ const more = async (p) => {
   await btn(p, 'আরও').click();
   return p.locator('dialog');
 };
+/** Opens one fold of the story's sheet. */
+const fold = (d, name) => d.locator('summary', { hasText: name }).click();
 const shut = (p) => p.keyboard.press('Escape');
 const at = (p) =>
   p.locator('main.lesson').evaluate((m) => ({ scene: m.dataset.scene, segment: m.dataset.segment, status: m.dataset.status }));
@@ -84,6 +86,9 @@ const suites = {
     assert.equal((await at(p)).segment, 'what-1');
     assert.equal(await p.locator('.caption').count(), 1, 'without a voice the words are shown by themselves');
     d = await more(p);
+    assert.equal(await d.locator('.four > *').count(), 4, 'four things stand open, the rest is folded');
+    assert.equal(await d.locator('details[open]').count(), 0);
+    await fold(d, 'কণ্ঠ ও গতি');
     await d.locator('label', { hasText: '১.২৫×' }).click();
     await d.getByRole('button', { name: 'কথার লেখা' }).click();
     await shut(p);
@@ -91,10 +96,12 @@ const suites = {
     d = await more(p);
     await d.getByRole('button', { name: 'কথার লেখা' }).click();
     await d.getByRole('button', { name: /কণ্ঠ চালু/ }).click();
+    await fold(d, 'কণ্ঠ ও গতি');
     assert.equal(await d.getByLabel('কণ্ঠের জোর').inputValue(), '0');
     await d.getByLabel('কণ্ঠের জোর').fill('0.5');
     assert.equal(await d.getByRole('button', { name: /কণ্ঠ চালু/ }).count(), 1, 'moving the slider brings the voice back');
-    await d.getByRole('button', { name: 'এই ধাপের সূত্র' }).click();
+    await fold(d, 'এই ধাপের সূত্র');
+    assert.equal(await d.locator('details[open]').count(), 1, 'one fold at a time');
     await p.locator('dialog .sources li').first().waitFor(); // the list comes in a piece of its own
     await shut(p);
     assert.equal(await p.locator('dialog').count(), 0);
@@ -123,9 +130,10 @@ const suites = {
     const turned = await cam();
     assert.ok(Math.abs(turned.position[0] - start.position[0]) > 0.05, 'dragging turns the model');
     const d = await more(p);
-    await d.getByRole('button', { name: 'কাছে আনুন' }).click();
+    await fold(d, 'ছবি কাছে বা দূরে');
+    await d.getByRole('button', { name: 'কাছে আনি' }).click();
     assert.ok(dist(await cam()) < dist(turned) * 0.9, 'zoom in');
-    await d.getByRole('button', { name: 'আগের দৃশ্যে ফিরুন' }).click();
+    await d.getByRole('button', { name: 'আগের মতো' }).click();
     await shut(p);
     await until(p, (e) => !e.cameraState().moving);
     const back = await cam();
@@ -140,7 +148,9 @@ const suites = {
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'hidden', 'isolate hides the rest');
     await p.locator('.part .icon').last().click();
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'solid', 'closing brings the rest back');
-    await (await more(p)).getByRole('button', { name: 'স্তর' }).click();
+    const deep = await more(p);
+    await fold(deep, 'ছবি কাছে বা দূরে');
+    await deep.getByRole('button', { name: 'ভেতরে দেখি' }).click();
     await p.locator('dialog .seg', { hasText: 'হৃৎপিণ্ড' }).getByRole('radio', { name: /লুক/ }).check();
     assert.equal((await engine(p, (e) => e.partState('heart-ventricles'))).mode, 'hidden', 'a layer can be hidden');
     await shut(p);
@@ -198,7 +208,7 @@ const suites = {
         settings: { ...LITE, quality: 'off', captions: 'auto' },
         init: `(${init})(); (${(ms) => {
           const watch = new MutationObserver(() => {
-            const b = [...document.querySelectorAll('.intro button')][0];
+            const b = document.querySelector('.intro .btn.big');
             if (!b) return;
             watch.disconnect();
             if (ms < 0) requestAnimationFrame(() => b.click());
@@ -234,7 +244,7 @@ const suites = {
     const q = p.locator('.quiz').first();
     await q.locator('input').first().check();
     assert.equal(await q.locator('[data-state="right"]').count(), 1, 'an answer is explained');
-    await q.getByText('দৃশ্যটা আবার দেখি').click();
+    await q.getByText('ওই ধাপটা আবার দেখি').click();
     await p.locator('main.lesson').waitFor();
     clean(p);
     // Asked to, a story waits at the end of a step and says what the button will do.
@@ -407,25 +417,25 @@ const suites = {
     const asked = () => p.evaluate(() => performance.getEntriesByType('resource').filter((r) => r.name.includes('models/layers')).length);
     assert.equal(await asked(), 0, 'the layers are not fetched before they are asked for');
     // The second name on the sheet: a messenger is drawn on the same body and told in words.
-    await p.getByRole('tab', { name: 'বার্তা' }).click();
+    await p.getByRole('tab', { name: 'খবর' }).click();
     await btn(p, 'কর্টিসল').click();
     await p.locator('.sent').getByText('কোথা থেকে').waitFor();
     await until(p, (e) => e.state.paths.includes('cortisol-far') && e.state.parts.liver === 'solid');
     // The layers: their file comes only now, five stops from the skin to the bones, and a part tells its name.
-    await p.getByRole('tab', { name: 'স্তর' }).click();
+    await p.getByRole('tab', { name: 'ভেতরে' }).click();
     await until(p, (e) => e.parts.has('liver'));
     assert.equal(await asked(), 1);
     const shown = (id) => engine(p, (e, part) => e.state.parts[part] ?? 'hidden', id);
     assert.equal(await shown('liver'), 'solid');
-    await btn(p, 'ভেতরের স্তর').click();
+    await btn(p, 'আরও ভেতরে').click();
     assert.equal(await shown('leg-bones'), 'solid');
     for (const part of ['arteries-limbs', 'muscles-thigh', 'skin-whole']) {
       await p.waitForTimeout(500);
       if (part === 'arteries-limbs')
-        await btn(p, 'বাইরের স্তর')
+        await btn(p, 'আরও বাইরে')
           .click()
           .then(() => p.waitForTimeout(500));
-      await btn(p, 'বাইরের স্তর').click();
+      await btn(p, 'আরও বাইরে').click();
       assert.equal(await shown(part), 'solid', part);
       assert.notEqual(await shown('lungi'), 'hidden', 'the cloth is always there');
     }
@@ -463,7 +473,7 @@ const suites = {
       routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())),
       context: { serviceWorkers: 'block' },
     });
-    await p.getByText('3D দৃশ্য আনা যায়নি').waitFor();
+    await p.getByText('3D ছবি আনা যায়নি').waitFor();
     await btn(p, 'ছবি দিয়ে দেখুন').click();
     await p.waitForFunction(() => document.querySelector('.still img')?.naturalWidth > 0);
     block = false;
@@ -639,15 +649,19 @@ async function access(which) {
   if (which === 'lesson') {
     const l = await lesson({ context: { bypassCSP: true }, settings: { ...LITE, quality: 'off', textScale: 1.3 } });
     await check(l, 'player');
-    await more(l);
+    const m = await more(l);
     await check(l, 'more');
+    for (const name of ['কণ্ঠ ও গতি', 'ছবি কাছে বা দূরে', 'পেছনের শব্দ', 'এই ধাপের সূত্র']) {
+      await fold(m, name);
+      await check(l, `more, ${name}`);
+    }
     await btn(l, 'সব সেটিংস').click();
     await check(l, 'settings');
     await l.context().close();
     const e = await open('#/explore', { context: { bypassCSP: true } });
     await ready(e);
     await check(e, 'explore');
-    await btn(e, 'স্তর বাছাই').click();
+    await btn(e, 'ভেতরে দেখি').click();
     await check(e, 'layers');
   }
   if (which === 'worlds')

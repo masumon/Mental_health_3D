@@ -144,14 +144,14 @@ export function BodyPage() {
         onReady={() => setLive((n) => n + 1)}
         beats
       />
-      <p className="stage-tag">সরল করা দৃশ্য</p>
+      <p className="stage-tag">সরল করা ছবি</p>
       <section className="bodysheet" data-low={low} aria-label="শরীরের তথ্য">
         <div className="bodysheet-tabs" role="tablist">
           {(
             [
-              ['layer', 'স্তর'],
+              ['layer', 'ভেতরে'],
               ['feel', 'অনুভূতি'],
-              ['path', 'বার্তা'],
+              ['path', 'খবর'],
             ] as const
           ).map(([to, name]) => (
             <button key={to} role="tab" aria-selected={tab === to} onClick={() => (tab === to ? setLow(!low) : open(to))}>
@@ -176,14 +176,14 @@ export function BodyPage() {
           ) : (
             <>
               <div className="stops">
-                <button className="icon" onClick={() => setStop(stop - 1)} disabled={stop === 0} aria-label="বাইরের স্তর">
+                <button className="icon" onClick={() => setStop(stop - 1)} disabled={stop === 0} aria-label="আরও বাইরে">
                   <Icon name="prev" fill />
                 </button>
                 <p aria-live="polite">
                   <b>{depth.name}</b>
                   <span>{depth.say}</span>
                 </p>
-                <button className="icon" onClick={() => setStop(stop + 1)} disabled={stop === STOPS.length - 1} aria-label="ভেতরের স্তর">
+                <button className="icon" onClick={() => setStop(stop + 1)} disabled={stop === STOPS.length - 1} aria-label="আরও ভেতরে">
                   <Icon name="next" fill />
                 </button>
               </div>
@@ -194,18 +194,18 @@ export function BodyPage() {
                 max={STOPS.length - 1}
                 step={1}
                 value={stop}
-                aria-label="কোন স্তর"
+                aria-label="কত ভেতরে"
                 aria-valuetext={depth.name}
                 onChange={(e) => setStop(Number(e.target.value))}
               />
               {layers === 'wait' && (
                 <p className="fine" role="status">
-                  স্তরগুলো আসছে…
+                  ভেতরের ছবি আসছে…
                 </p>
               )}
               {layers === 'fail' && (
                 <p className="fine" role="alert">
-                  স্তরগুলো আসেনি।{' '}
+                  ভেতরের ছবি আসেনি।{' '}
                   <button className="link" onClick={fetchLayers}>
                     আবার চেষ্টা করি
                   </button>
@@ -229,7 +229,7 @@ export function BodyPage() {
               </details>
               <details>
                 <summary>নাম ধরে খুঁজি</summary>
-                <div className="signs" role="group" aria-label="এই স্তরের অংশ">
+                <div className="signs" role="group" aria-label="এখানে যা যা আছে">
                   {depth.solid.map((id) => (
                     <button key={id} onClick={() => setPicked(id)}>
                       {PART.get(id)!.name}
@@ -283,7 +283,7 @@ export function BodyPage() {
           </>
         ) : (
           <>
-            <div className="signs" role="group" aria-label="কোন বার্তা">
+            <div className="signs" role="group" aria-label="কোন খবর">
               {BODY.messengers.map((m) => (
                 <button key={m.id} aria-pressed={m === sent} onClick={() => setSent(m)}>
                   {m.name}

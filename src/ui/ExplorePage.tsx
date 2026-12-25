@@ -134,7 +134,7 @@ export function ExplorePage() {
             onSpeak={null}
           />
         ) : (
-          <p className="caption">আঙুল দিয়ে ঘোরান, দুই আঙুলে কাছে আনুন। যেকোনো অংশ স্পর্শ করলে তার পরিচয় পাবেন।</p>
+          <p className="caption">আঙুল দিয়ে ঘোরান, দুই আঙুলে কাছে আনুন। যেকোনো অংশ ছুঁলে তার নাম আর কাজ জানা যায়।</p>
         )}
         <div className="row">
           <button className="btn quiet" aria-pressed={excited} onClick={() => setExcited(!excited)}>
@@ -160,7 +160,7 @@ export function ExplorePage() {
             ))}
           </ul>
         </details>
-        <p className="fine">আসল মানব শরীরের তথ্য থেকে তৈরি আদর্শ মডেল। এটি কারও স্ক্যান নয়, এবং মানুষভেদে গঠন আলাদা হয়।</p>
+        <p className="fine">আসল মানুষের শরীরের তথ্য থেকে বানানো আদর্শ মডেল। এটি কারও স্ক্যান নয়। একেকজনের গড়ন একেক রকম।</p>
       </div>
       {sheet === 'layers' && (
         <LayerSheet

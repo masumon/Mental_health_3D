@@ -21,7 +21,7 @@ const rows = await Promise.all(
     await p.addInitScript(() => localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: 'lite', muted: true })));
     await p.goto(`${site.url}#/body`);
     await ready(p);
-    await p.getByRole('tab', { name: 'স্তর' }).click();
+    await p.getByRole('tab', { name: 'ভেতরে' }).click();
     await p.waitForFunction(() => window.__engine?.parts.has('liver'));
     await p.getByText('কার শরীর').first().click();
     await p.getByRole('button', { name: age, exact: true }).click();
