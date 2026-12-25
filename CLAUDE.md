@@ -6,6 +6,10 @@ Short 3D stories in Bengali about mind, brain and body, for people in Bangladesh
 
 **To work:** use the `next-step` skill (`/next-step`). It also answers "নির্দেশনা পড়ুন", "কাজ শুরু করুন" and "চালিয়ে যান". One piece a chat, then `/clear`.
 
+**No phone for now (25 December 2026):** use the Android emulator on this PC, never wait for a phone. Mark a step ◐ when only its real-phone lines are left; they wait in `docs/not-tested.md`, "ফোন হাতে এলে". Emulator numbers are not phone numbers.
+
+**Better is welcome (the owner, 25 December 2026):** without asking, use a better technology or plan than the one written, and fix or improve any gap, as long as the aim above holds. Show it is better (before and after), and write it into the plan and `docs/work-log.md`. "Never", zero cost and "Ask the owner first" below still hold; a new navigation or overall look is shown to the owner as pictures.
+
 ## Where things are
 
 | Need | Place |
@@ -25,7 +29,7 @@ PowerShell refuses `npm`: use `npm.cmd`. APK: `npm run build`, then in `android`
 
 ## Spend few tokens
 
-Search before reading, and read only the lines needed. Long output goes to `test-results/`; read the errors. No subagents, no new plugin or MCP server. Three failures on one thing: stop and explain.
+Search before reading, and read only the lines needed. Long output goes to `test-results/`; read the errors. No subagents, no new plugin or MCP server (a better free library is fine, with its licence noted). Three failures on one thing: stop and explain.
 
 ## Never
 
