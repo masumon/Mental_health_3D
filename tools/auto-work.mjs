@@ -105,6 +105,7 @@ const RULES = `Unattended run by tools/auto-work.mjs; nobody is there to answer.
 - Never sit and wait for a test: run the long suites in the background and write the next part of the same row meanwhile, as in "পরীক্ষা পেছনে, code সামনে" of the plan (no new build and no change under tests/e2e while a suite runs). When the row is done and this session is still short, begin the next row.
 - Spend few tokens: scripts and searches instead of whole files, one edit for many places, the touched suites once.
 - Never ask. Choose, and go on. What only the owner can judge or do goes as one line into docs/for-owner.md with the path of the picture or sound; never write that the owner agreed.
+- Real phone on hold (the owner, 25 December 2026): do not touch one, even if adb shows it, and never stop or wait for it. Skip its lines into docs/not-tested.md; a row with only those left is done: tick it and go on.
 - Money, accounts, accepting terms, release keys, publishing, main, a new recorded voice: leave them, one line in docs/for-owner.md.
 - The session ends with your last message, and what runs in the background dies with it: before you finish, see the result of every test you started, waiting in calls of at most ten minutes.
 - Memory: never under 3 GB free. At most two browser pages at once over all scripts together, one measuring script at a time, never beside the emulator or Gradle. Look at the free memory before each heavy job.

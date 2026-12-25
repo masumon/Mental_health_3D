@@ -16,6 +16,7 @@ import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
 import type { AssetId, EngineStats, PartMode, PartSpec, PathSpec, SceneState, Tier, ViewSpec } from './types';
 import { Governor, STEPS } from './governor';
+import { ROOM, RoomCache } from './roomCache';
 import { isTouch, keepSpeed, savedSpeed } from './speed';
 
 export interface EngineOptions {
@@ -75,6 +76,7 @@ export class AnatomyEngine {
   private stage: Stage | null = null;
   /** Corner shadows, focus and glow; only on devices that keep up. */
   private lens: Lens | null = null;
+  private readonly roomCache = new RoomCache();
   /** Someone in bed sinks into the mattress; this lets the anatomy be drawn over the bed once we look inside. */
   private overBed = new THREE.Mesh(
     new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)),
@@ -174,6 +176,8 @@ export class AnatomyEngine {
     // Words are drawn apart from the scene; lights count there too, or half the shaders would exist twice.
     key.layers.enable(OVERLAY);
     rim.layers.enable(OVERLAY);
+    key.layers.enable(ROOM);
+    rim.layers.enable(ROOM);
     // Lights ride with the camera so the lit side always faces the learner.
     this.camera.add(key, rim, key.target, rim.target);
     key.target.position.set(0, 0, -1);
@@ -788,7 +792,18 @@ export class AnatomyEngine {
       this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
       this.lens.focus = this.camera.position.distanceTo(this.controls.target);
       this.lens.render(this.scene, this.camera, this.shared.uTime.value);
-    } else this.renderer.render(this.scene, this.camera);
+    } else {
+      const room = !this.still && this.stage?.room;
+      if (room)
+        this.roomCache.render(this.renderer, this.scene, this.camera, room, [
+          ...this.stage!.lightNow(),
+          this.key.intensity,
+          this.rim.intensity,
+          this.scene.environmentIntensity,
+          (this.state?.stage?.inside ?? 0) > 0.02 ? 1 : 0,
+        ]);
+      else this.renderer.render(this.scene, this.camera);
+    }
     const size = this.o.canvas;
     this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion);
   }
@@ -998,6 +1013,7 @@ export class AnatomyEngine {
     for (const path of this.paths.values()) path.dispose();
     this.stage?.dispose();
     this.lens?.dispose();
+    this.roomCache.dispose();
     this.parts.clear();
     this.envTarget?.dispose();
     this.renderer.dispose();

@@ -9,6 +9,7 @@ import type { PlaceId } from './places/ids';
 import { EMPTY_STAGE, type StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
 import { OVERLAY } from '../engine/lens';
+import { ROOM } from '../engine/roomCache';
 import { isLying, isStanding, type PoseId } from './poses';
 
 export interface StageDrive {
@@ -102,6 +103,8 @@ export class Stage {
     c.far = 12;
     this.sun.layers.enable(OVERLAY);
     this.fill.layers.enable(OVERLAY);
+    this.sun.layers.enable(ROOM);
+    this.fill.layers.enable(ROOM);
     this.group.add(this.sun, this.sun.target, this.fill);
   }
 
@@ -589,6 +592,16 @@ export class Stage {
       }
     }
     return best;
+  }
+
+  /** The still part of the place in view may be kept as a picture. */
+  get room(): THREE.Object3D | null {
+    return this.current?.place.group ?? null;
+  }
+  /** Everything about the light of the place that a kept picture of it depends on. */
+  lightNow(): number[] {
+    const u = this.u;
+    return [u.uDim.value, u.uMood.value, u.uPale.value, this.sun.intensity, this.fill.intensity, this.air];
   }
 
   triangles() {
