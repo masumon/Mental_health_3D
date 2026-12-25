@@ -577,6 +577,10 @@ async function access(which) {
   const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
   const problems = [];
   const check = async (p, name) => {
+    // What opens fades in. Contrast is measured on what stays, so every movement that has an end is let finish.
+    await p.waitForFunction(() =>
+      document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity),
+    );
     await p.addScriptTag({ path: axe }).catch(async () => p.evaluate(await (await import('node:fs/promises')).readFile(axe, 'utf8')));
     const found = await p.evaluate(() =>
       window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }).then((r) =>

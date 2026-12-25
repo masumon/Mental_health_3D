@@ -59,6 +59,10 @@ describe('one design for every page', () => {
     for (const [, frames] of rest.matchAll(/@keyframes \w+ \{([\s\S]*?)\n\}/g))
       for (const [, what] of frames!.matchAll(/^\s+([\w-]+):/gm)) expect(['opacity', 'transform']).toContain(what);
   });
+  it('keeps the colour of danger for help and danger', () => {
+    for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/--help/.test(rule!)) expect(of).toMatch(/\.(sos|call|warn|urgent)\b|\.doors a:first-child|\.calm \.first/);
+  });
   it('gives the title of a page one size, or the larger one over a living picture', () => {
     for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))
       if (/\bh1\s*$/.test(of!) && /--t-/.test(rule!)) expect(rule, of).toMatch(/--t-(xxl|hero)/);

@@ -8,3 +8,4 @@
 - [ ] প্রকাশ, account, release key
 - [ ] গল্পের নতুন "আরও" ঘর আর শরীরের পাতার নতুন নাম (ভেতরে, অনুভূতি, খবর) দেখা: `test-results/pages/chat1.png`
 - [ ] পাতার লেখা বাংলাদেশের মুখের ভাষা লাগে কি না, পড়ে দেখা: `node tools/language.mjs pages --all`
+- [ ] তালিকা, লেখার মাপ, "পেছনে" বোতাম আর নড়াচড়া দেখা: আগে `test-results/pages/c2-before.webp`, পরে `test-results/pages/c2-after.webp` (রাতে: `c2-before-night.webp`, `c2-after-night.webp`)

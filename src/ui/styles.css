@@ -1686,6 +1686,9 @@ i {
   gap: var(--g-s);
   justify-content: center;
 }
+details > .spots + .spots {
+  margin-top: var(--g-s);
+}
 /* Five places under the body: three and two, never one alone. */
 .spots.five {
   display: grid;
@@ -2276,9 +2279,6 @@ input[type='range'] {
   color: var(--link);
   font-size: var(--t-l);
 }
-.hint {
-  color: var(--help);
-}
 .part header,
 .sheet header {
   display: flex;
@@ -2449,7 +2449,7 @@ input[type='range'] {
   box-shadow: inset 0 0 0 2px var(--link);
 }
 .quiz [data-state='wrong'] {
-  box-shadow: inset 0 0 0 2px var(--help);
+  box-shadow: inset 0 0 0 2px var(--dim);
 }
 dl {
   display: grid;

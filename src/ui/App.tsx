@@ -128,6 +128,7 @@ export function App() {
           <a
             className="brand"
             href={`#/${upOf(page, arg)}`}
+            aria-label="পেছনে"
             onClick={(e) => {
               if (!canGoBack()) return;
               e.preventDefault();
