@@ -16,6 +16,7 @@ export function Again({ lines, onLine }: { lines: Line[]; onLine?: (i: number) =
     <>
       <button className="hear" onClick={go} aria-label="আবার শুনুন">
         <Icon name="volume" />
+        শুনুন
       </button>
       {none && (
         <small className="fine" role="status">

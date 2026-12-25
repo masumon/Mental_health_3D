@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import near from '../content/near.json';
 import type { Topic } from '../content';
 import { SourceList } from './common';
 import { Icon } from './icons';
 import { Head, Listen } from './Listen';
 import { More, StoryCard, useShelf } from './lists';
-import { FEEL, NEAR, OPEN, seenIn, SPOTS } from './pick';
+import { FEEL, mixed, NEAR, OPEN, seenIn, SPOTS } from './pick';
+import { Nothing, Now, Places, usePlace } from './Places';
 
-/** The place last looked at, until the app is closed: coming back from a story finds the list as it was. */
-const last = { spot: 'chest' };
+const feltIn = (place: string) => FEEL.filter((t) => SPOTS.find((s) => s.id === place)!.of.includes(t.place!));
 
 /**
  * The way in without a name. For oneself: where in the body it is felt, then what it feels like. For someone beside another
@@ -16,12 +16,17 @@ const last = { spot: 'chest' };
  */
 export function FeelPage({ near: beside = false }: { near?: boolean }) {
   const key = beside ? 'near' : 'feel';
-  const [spot, setSpot] = useState(last.spot);
+  const { place, pick } = usePlace();
   const [now, setNow] = useState(-1);
-  const places = SPOTS.find((s) => s.id === spot)!.of;
-  const list = beside ? NEAR : FEEL.filter((t) => places.includes(t.place!));
-  const { shown, more } = useShelf(beside ? key : `${key}-${spot}`, list);
-  const words = (t: Topic) => (beside ? seenIn(t.id)!.sees : t.feels!.slice(0, 1));
+  const list = useMemo(() => {
+    if (beside) return NEAR;
+    if (!place) return mixed(SPOTS.map((s) => feltIn(s.id)));
+    const also = SPOTS.find((s) => s.id === place)!.also ?? {};
+    return [...FEEL.filter((t) => t.id in also), ...feltIn(place)];
+  }, [beside, place]);
+  const { shown, more } = useShelf(beside ? key : `${key}-${place}`, list);
+  const said = (t: Topic) => t.feels![SPOTS.find((s) => s.id === place)?.also?.[t.id] ?? 0]!;
+  const words = (t: Topic) => (beside ? seenIn(t.id)!.sees : [said(t)]);
   const title = beside ? near.title : 'কেমন লাগছে?';
   const lead = beside ? near.lead : 'যেটা মেলে, সেটা ছুঁন।';
   const lines = [
@@ -35,8 +40,8 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
         <h1>{title}</h1>
         <p className="lead line">{lead}</p>
       </Head>
-      <div className="nowrow">
-        {beside ? (
+      {beside ? (
+        <div className="nowrow">
           <a className="btn big first" href={`#/lesson/${main.id}/${main.beside}`}>
             <Icon name="together" />
             <span>
@@ -44,28 +49,16 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
               <i>পাশে থেকে কী করবেন</i>
             </span>
           </a>
-        ) : (
-          <a className="btn big first" href="#/calm">
-            <Icon name="leaf" />
-            <span>
-              <b>এখনই হচ্ছে?</b>
-              <i>আগে শান্ত হই</i>
-            </span>
+          <a className="urgent" href="#/help/danger">
+            <Icon name="emergency" />
+            জ্ঞান নেই, শ্বাসকষ্ট, বুকে ব্যথা হলে
           </a>
-        )}
-        <a className="urgent" href="#/help/danger">
-          <Icon name="emergency" />
-          {beside ? 'জ্ঞান নেই, শ্বাসকষ্ট, বুকে ব্যথা হলে' : 'বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে'}
-        </a>
-      </div>
-      {!beside && (
-        <div className="groups" role="group" aria-label="কোথায় টের পান">
-          {SPOTS.map((s) => (
-            <button key={s.id} aria-pressed={spot === s.id} onClick={() => setSpot((last.spot = s.id))}>
-              {s.name}
-            </button>
-          ))}
         </div>
+      ) : (
+        <>
+          <Now />
+          <Places place={place} pick={pick} />
+        </>
       )}
       <ul className="feels">
         {shown.map((t, i) => (
@@ -81,43 +74,30 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
         ))}
       </ul>
       <More onClick={more} />
-      <section aria-labelledby="none">
-        <h2 id="none">{beside ? 'কেউ অসুস্থ নয়, শুধু জানতে চাই' : 'কোনোটাই মেলে না?'}</h2>
-        <p>{beside ? 'মন আর শরীর কীভাবে কাজ করে, ঘুরে দেখতে পারেন।' : 'তাতেও ঠিক আছে। কষ্টের সব সময় নাম থাকে না।'}</p>
-        <p className="pairs">
-          {beside ? (
-            <>
-              <a className="btn quiet" href="#/body">
-                <Icon name="body" />
-                শরীরে ছুঁয়ে দেখি
-              </a>
-              <a className="btn quiet" href="#/topics">
-                <Icon name="book" />
-                সব গল্প
-              </a>
-            </>
-          ) : (
-            <>
-              <a className="btn quiet" href="#/inside">
-                <Icon name="body" />
-                শরীরের লক্ষণ থেকে বাছি
-              </a>
-              <a className="btn quiet" href="#/topics">
-                <Icon name="search" />
-                নিজের কথায় খুঁজি
-              </a>
-              <a className="btn quiet" href="#/topics/care">
-                <Icon name="together" />
-                সাহায্য নিতে দ্বিধা
-              </a>
-              <a className="btn quiet" href="#/help/talk">
-                <Icon name="talk" />
-                কারও সঙ্গে কথা বলি
-              </a>
-            </>
-          )}
-        </p>
-      </section>
+      {beside ? (
+        <section aria-labelledby="none">
+          <h2 id="none">কেউ অসুস্থ নয়, শুধু জানতে চাই</h2>
+          <p>মন আর শরীর কীভাবে কাজ করে, ঘুরে দেখতে পারেন।</p>
+          <p className="pairs">
+            <a className="btn quiet" href="#/body">
+              <Icon name="body" />
+              শরীরে ছুঁয়ে দেখি
+            </a>
+            <a className="btn quiet" href="#/topics">
+              <Icon name="book" />
+              সব গল্প
+            </a>
+          </p>
+        </section>
+      ) : (
+        <>
+          <a className="btn quiet wide" href="#/inside">
+            <Icon name="body" />
+            শরীরে কী হয়, দেখি
+          </a>
+          <Nothing />
+        </>
+      )}
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
       {beside && (
         <details>

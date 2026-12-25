@@ -16,10 +16,11 @@
   },
   "groups": [
     { "id": "head", "name": "মাথা" },
-    { "id": "breath", "name": "শ্বাস" },
+    { "id": "breath", "name": "শ্বাস, গলা" },
     { "id": "chest", "name": "বুক" },
     { "id": "belly", "name": "পেট" },
-    { "id": "shoulders", "name": "কাঁধ, হাত, ত্বক" },
+    { "id": "shoulders", "name": "কাঁধ, হাত" },
+    { "id": "whole", "name": "সারা শরীর" },
     { "id": "mind", "name": "মন" }
   ],
   "paths": [
@@ -340,7 +341,7 @@
       "id": "throat",
       "name": "গলায় কিছু আটকে আছে",
       "words": ["গলা চেপে আসে", "দলা পাকিয়ে আছে"],
-      "group": "head",
+      "group": "breath",
       "check": false,
       "steps": [
         { "kind": "off", "text": "কান্না বা কথা চেপে রাখা। টেনশন, ক্লান্তি।", "moment": "a-thought", "evidence": ["hey-globus"] },
@@ -1061,7 +1062,7 @@
       "id": "aches",
       "name": "ঘাড়, পিঠ, সারা শরীর ব্যথা",
       "words": ["গা হাত পা কামড়ায়", "মাজা ব্যথা"],
-      "group": "shoulders",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "লম্বা চাপ, ভারী কাজ, কম ঘুম।", "moment": "a-thought", "evidence": ["apa-stress", "selim-2010"] },
@@ -1116,7 +1117,7 @@
       "id": "tired",
       "name": "শরীর দুর্বল, শক্তি নেই",
       "words": ["শইলডা ভাইঙ্গা আসে", "পা চলে না"],
-      "group": "shoulders",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "কম ঘুম, চাপ, শোক, মন খারাপ।", "moment": "a-thought", "evidence": ["nhs-tiredness"] },
@@ -1166,7 +1167,7 @@
       "id": "blood-faint",
       "name": "রক্ত বা সুচ দেখলে মাথা ঘুরে পড়ি",
       "words": ["ইনজেকশনে অজ্ঞান"],
-      "group": "shoulders",
+      "group": "whole",
       "check": true,
       "steps": [
         { "kind": "off", "text": "রক্ত, সুচ বা কাটা জায়গা চোখে পড়ল।", "moment": "a-thought", "evidence": ["leicspart-needles"] },
@@ -1761,7 +1762,7 @@
       "id": "sweat",
       "name": "হঠাৎ ঘেমে যাই",
       "words": ["তালু ভিজে থাকে", "কপালে ঘাম আসে"],
-      "group": "shoulders",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "গরম নেই। তবু ভয় বা টেনশনে ঘাম।", "moment": "a-thought", "evidence": ["mind-anxiety-symptoms"] },
@@ -1811,7 +1812,7 @@
       "id": "goosebumps",
       "name": "গায়ে কাঁটা দেয়, শিউরে উঠি",
       "words": ["গা ছমছম করে", "লোম দাঁড়িয়ে যায়"],
-      "group": "shoulders",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "হঠাৎ ভয়, ঠান্ডা, রাগ। কখনো একটা গান।", "moment": "a-thought", "evidence": ["cleveland-goosebumps"] },
@@ -2239,7 +2240,7 @@
       "body": "woman",
       "name": "হঠাৎ গরমের ঢেউ, রাতে ঘাম",
       "words": ["গায়ে আগুন লাগে", "রাতে ভিজে উঠি"],
-      "group": "chest",
+      "group": "whole",
       "age": "adult",
       "check": false,
       "steps": [
@@ -2283,7 +2284,7 @@
       "id": "cold-slow",
       "name": "শীত লাগে, শরীর ধীর",
       "words": ["হাত-পা ঠান্ডা", "উঠলে মাথা ঘোরে"],
-      "group": "shoulders",
+      "group": "whole",
       "check": true,
       "steps": [
         { "kind": "off", "text": "অনেক দিন শরীর খাবার কম পাচ্ছে।", "moment": "a-thought", "evidence": ["nhs-eating"] },

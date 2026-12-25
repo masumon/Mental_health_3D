@@ -84,6 +84,7 @@ export function PartCard({
         {onSpeak && (
           <button className="hear" onClick={onSpeak} aria-label={`শুনুন: ${part.name}`}>
             <Icon name="volume" />
+            শুনুন
           </button>
         )}
         <button className="icon" onClick={onClose} aria-label="তথ্য বন্ধ করুন">

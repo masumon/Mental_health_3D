@@ -4,7 +4,7 @@ import { onVoicesChanged } from '../narration/voices';
 import { Icon } from './icons';
 import { getSettings, isReduced, updateSettings } from './settings';
 
-/** The top of a page: its title, at most one line under it, and beside them the one round button that reads the page aloud. */
+/** The top of a page: its title, at most one line under it, and beside them the one button that reads the page aloud. */
 export const Head = ({ children, listen, mid }: { children: ReactNode; listen?: ReactNode; mid?: boolean }) => (
   <div className={mid ? 'head mid' : 'head'}>
     <div>{children}</div>
@@ -78,8 +78,9 @@ export function Listen({ lines, onLine }: { lines: Line[]; onLine?: (i: number) 
   }, [key]);
   return (
     <>
-      <button className="hear" onClick={on ? stop : start} data-on={on} aria-label={on ? 'থামান' : 'শুনুন'}>
+      <button className="hear" onClick={on ? stop : start} data-on={on}>
         <Icon name={on ? 'pause' : 'volume'} />
+        {on ? 'থামান' : 'শুনুন'}
       </button>
       {none && (
         <p className="fine" role="status">

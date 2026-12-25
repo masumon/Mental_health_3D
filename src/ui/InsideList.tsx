@@ -1,31 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GROUPS, TOPICS } from '../content';
-import { loadProblems, type Inside, type InsideData } from '../content/inside';
+import { loadProblems, type Inside } from '../content/inside';
 import { Icon } from './icons';
 import { More, useShelf } from './lists';
 import { Head, Listen } from './Listen';
+import { mixed, SPOTS } from './pick';
+import { Nothing, Now, Places, usePlace } from './Places';
 import { useInside } from './useInside';
-
-/** The place last looked at, until the app is closed: coming back finds the list as it was. */
-let kept = '';
-
-/** The first of each place, then the second of each: the first six cards cover the whole body. */
-const mixed = ({ groups, signs }: InsideData) => {
-  const by = groups.map((g) => signs.filter((s) => s.group === g.id));
-  return signs.flatMap((_, i) => by.flatMap((of) => of[i] ?? []));
-};
 
 /** Every feeling in people's own words, then the ways through the body. `#/inside` */
 export function InsideList() {
   const { data, failed } = useInside();
-  const [group, setGroup] = useState(kept);
+  const { place, pick } = usePlace();
   const [now, setNow] = useState('');
-  const all = useMemo(() => (!data ? [] : group ? data.signs.filter((s) => s.group === group) : mixed(data)), [data, group]);
-  const { shown: signs, more } = useShelf(`inside-${group}`, all);
-  const pick = (id: string) => {
-    kept = id === group ? '' : id;
-    setGroup(kept);
-  };
+  const all = useMemo(() => {
+    const by = (id: string) => data?.signs.filter((s) => s.group === id) ?? [];
+    return place ? by(place) : mixed(SPOTS.map((s) => by(s.id)));
+  }, [data, place]);
+  const { shown: signs, more } = useShelf(`inside-${place}`, all);
   return (
     <main className="page list" tabIndex={-1}>
       <Head
@@ -41,36 +33,18 @@ export function InsideList() {
         <h1>আমার ভেতরে কী হচ্ছে?</h1>
         <p className="lead line">যেটা মেলে, সেটা ছুঁন।</p>
       </Head>
-      <div className="nowrow">
-        <a className="btn big first" href="#/calm">
-          <Icon name="leaf" />
-          <span>
-            <b>এখনই হচ্ছে?</b>
-            <i>আগে শান্ত হই</i>
-          </span>
-        </a>
-        <a className="urgent" href="#/help/danger">
-          <Icon name="emergency" />
-          বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
-        </a>
-      </div>
+      <Now />
+      <Places place={place} pick={pick} />
       {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
       {data && (
         <>
-          <div className="groups" role="group" aria-label="কোথায় লাগে">
-            {data.groups.map((g) => (
-              <button key={g.id} aria-pressed={g.id === group} onClick={() => pick(g.id)}>
-                {g.name}
-              </button>
-            ))}
-          </div>
           <Rows of={signs} stills={data.stills} now={now} />
           <More onClick={more} />
-          <a className="btn quiet wide" href="#/body">
-            <Icon name="body" />
-            শরীরে ছুঁয়ে দেখাই
+          <a className="btn quiet wide" href="#/feel">
+            <Icon name="book" />
+            আমার মতো কারও গল্প
           </a>
-          {!group && (
+          {!place && (
             <div className="folds">
               {data.paths.map((p) => (
                 <details key={p.id}>
@@ -83,6 +57,7 @@ export function InsideList() {
           )}
         </>
       )}
+      <Nothing />
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
       <p className="review">
         শরীরের ৩D: BodyParts3D, © The Database Center for Life Science; ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas। দুটোই CC BY 4.0,

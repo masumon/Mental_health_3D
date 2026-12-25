@@ -413,6 +413,9 @@ describe('catalogue', () => {
 });
 
 describe('choosing a story', () => {
+  it('asks for the same places, by the same names, whether the answer is a story or the body', () => {
+    expect(SPOTS.map(({ id, name }) => ({ id, name }))).toEqual((within as unknown as InsideData).groups);
+  });
   it('says on each card how long the lesson really is, and where in the body', () => {
     for (const t of OPEN) {
       const lesson = JSON.parse(readFileSync(`src/content/lessons/${t.id}.json`, 'utf8')) as { duration: number };
@@ -420,13 +423,15 @@ describe('choosing a story', () => {
       if (t.place) expect(PLACE[t.place], t.id).toBeTruthy();
     }
   });
-  // Stories about getting help are not felt in a part of the body; the page leads to their group by its own link.
+  // Stories about getting help are not felt in a part of the body; they have their own door on the first page and among the topics.
   it('has a story behind every place asked, and leaves none unreachable', () => {
     for (const spot of SPOTS)
       expect(
         FEEL.some((t) => spot.of.includes(t.place!)),
         spot.id,
       ).toBe(true);
+    for (const [id, i] of SPOTS.flatMap((s) => Object.entries(s.also ?? {})))
+      expect(FEEL.find((t) => t.id === id)?.feels?.[i], id).toBeTruthy();
     for (const t of FEEL.filter((t) => t.group !== 'care')) expect(SPOTS.filter((s) => s.of.includes(t.place!)).length, t.id).toBe(1);
   });
   it('has a picture for every group', () => {

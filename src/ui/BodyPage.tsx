@@ -97,7 +97,7 @@ export function BodyPage() {
     setAlone(false);
   }, [tab, stop, age, sex]);
   const { data } = useInside();
-  const signs = data?.signs.filter((s) => s.group === id) ?? [];
+  const signs = data?.signs.filter((s) => s.group === id || (id === 'shoulders' && s.group === 'whole')) ?? [];
   const story = TOPICS.find((t) => t.main)!.id;
   // While the voice speaks, only the line being said is shown. Without a voice, or after it, all three stay.
   const [spoken, setSpoken] = useState(false);

@@ -5,7 +5,7 @@ import { Icon } from './icons';
 import { Head, Listen } from './Listen';
 import { getPlace } from './place';
 import { seeWelcomeAgain } from './seen';
-import { WAYS, picture } from './ways';
+import { WAYS, picture, type Way } from './ways';
 
 const LINES = [
   'এখানে কোনো তাড়া নেই।',
@@ -36,7 +36,7 @@ export function Home() {
           <Head mid listen={<Listen lines={LINES} onLine={setNow} />}>
             <h1>এখানে কোনো তাড়া নেই</h1>
           </Head>
-          <p>এখন কেমন আছেন?</p>
+          <p>যেটা দরকার, ছুঁন।</p>
         </div>
         <div className="acts start">
           <a className="btn big first" href="#/calm" data-now={now === 1}>
@@ -71,40 +71,39 @@ export function Home() {
         <div className="page">
           <details className="home-more">
             <summary>আরও</summary>
-            <Today />
-            <ul className="ways">
-              {WAYS.map((w) => (
-                <li key={w.href}>
-                  <a href={w.href}>
-                    <img src={picture(w.still)} alt="" loading="lazy" />
-                    <span>
-                      <b>{w.title}</b>
-                      <i>{w.line}</i>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="pairs">
-              <a className="btn quiet" href="#/sources">
-                সূত্র ও প্রমাণ
-              </a>
-              <a className="btn quiet" href="#/about">
-                পরিচিতি ও লাইসেন্স
-              </a>
-              <a className="btn quiet" href="#/plan">
+            <section aria-labelledby="for-today">
+              <h2 id="for-today">আজকের জন্য</h2>
+              <Today />
+              <Pictures of={WAYS.today} />
+              <a className="btn quiet wide" href="#/plan">
                 আমার নিজের নোট
               </a>
-              <a className="btn quiet" href="#/poster">
-                দেয়ালে লাগানোর পাতা
-              </a>
-              <a className="btn quiet" href="#/adults">
+            </section>
+            <section aria-labelledby="to-look">
+              <h2 id="to-look">দেখি ও জানি</h2>
+              <Pictures of={WAYS.look} />
+              <a className="btn quiet wide" href="#/adults">
                 বড়দের কথা
               </a>
-              <button className="btn quiet" onClick={seeWelcomeAgain}>
-                শুরুর তিনটা কথা আবার
-              </button>
-            </p>
+            </section>
+            <section aria-labelledby="to-show">
+              <h2 id="to-show">দেখাই ও জানাই</h2>
+              <Pictures of={WAYS.show} />
+              <p className="pairs">
+                <a className="btn quiet" href="#/poster">
+                  দেয়ালে লাগানোর পাতা
+                </a>
+                <a className="btn quiet" href="#/sources">
+                  সূত্র ও প্রমাণ
+                </a>
+                <a className="btn quiet" href="#/about">
+                  পরিচিতি ও লাইসেন্স
+                </a>
+                <button className="btn quiet" onClick={seeWelcomeAgain}>
+                  শুরুর তিনটা কথা আবার
+                </button>
+              </p>
+            </section>
           </details>
           <ReviewNote />
           <footer className="foot">
@@ -115,6 +114,22 @@ export function Home() {
     </main>
   );
 }
+
+const Pictures = ({ of }: { of: Way[] }) => (
+  <ul className="ways even">
+    {of.map((w) => (
+      <li key={w.href}>
+        <a href={w.href}>
+          <img src={picture(w.still)} alt="" loading="lazy" />
+          <span>
+            <b>{w.title}</b>
+            <i>{w.line}</i>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+);
 
 const FACES = [
   {
@@ -152,8 +167,8 @@ function Today() {
   const [id, setId] = useState<string | null>(null);
   const face = FACES.find((f) => f.id === id);
   return (
-    <section className="today" aria-labelledby="today">
-      <h2 id="today">আজ কেমন আছেন?</h2>
+    <div className="today">
+      <h3 id="today">আজ কেমন আছেন?</h3>
       <div className="faces" role="group" aria-labelledby="today">
         {FACES.map((f) => (
           <button key={f.id} aria-pressed={f.id === id} onClick={() => setId(f.id === id ? null : f.id)}>
@@ -177,6 +192,6 @@ function Today() {
         )}
       </div>
       <p className="fine">যা ছুঁলেন, তা কোথাও রাখা হয় না।</p>
-    </section>
+    </div>
   );
 }
