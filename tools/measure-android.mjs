@@ -116,10 +116,10 @@ for (const quality of ['lite', 'high']) {
     const byText = (t) => `[...document.querySelectorAll('button')].find((b) => b.textContent.includes('${t}'))`;
     await sleep(500);
     if (scene.muscle) {
-      await press(byText('স্তর'));
+      if (!(await press(`document.querySelector('.bodysheet [role="tab"]')`))) throw new Error('no tabs on the body page');
       await run('window.__engine.add("layers").then(() => true)');
       for (let i = 0; i < 2; i++) {
-        await sleep(600);
+        await sleep(1500);
         if (!(await press(`document.querySelector('[aria-label="বাইরের স্তর"]')`))) throw new Error('no layer button');
       }
     }
