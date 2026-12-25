@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { PART, TOPICS, loadLesson } from '../content';
 import family from '../content/family.json';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, Physiology } from '../engine/types';
 import { LessonPlayer } from '../lesson/player';
-import { askState, placesOf, resolveState } from '../lesson/resolve';
+import { askState, insideNear, placesOf, resolveState } from '../lesson/resolve';
 import type { Cue, Lesson } from '../lesson/schema';
 import { hush, say } from '../narration/say';
 import { createVoices, onVoicesChanged } from '../narration/voices';
@@ -17,8 +18,10 @@ import { choices } from './choices';
 import { Icon } from './icons';
 import { Ask } from './Interactions';
 import { Listen } from './Listen';
+import { MiniBody } from './MiniBody';
 import { outlineOf } from './outline';
 import { keepPlace } from './place';
+import { REGIONS, regionsOf } from './regions';
 import { SceneView } from './SceneView';
 import { bn, getSettings, updateSettings, useSettings } from './settings';
 import { live } from './spoken';
@@ -95,8 +98,12 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [cue, setCue] = useState<Cue | undefined>();
   const [found, setFound] = useState<'no' | 'yes' | 'wrong'>('no');
   const [touched, setTouched] = useState<{ mark: string } | null>(null);
+  // Looking inside the person for a moment, without leaving the sentence.
+  const [peek, setPeek] = useState(false);
   const [intro, setIntro] = useState(-1);
   const title = useRef<HTMLHeadingElement>(null);
+  const [bar, setBar] = useState<Element | null>(null);
+  useEffect(() => setBar(document.querySelector('.top nav')), []);
   // A hand that shakes moves one step, not two, by button, key or question. Each way has its own guard, so a wrong press can be taken back at once.
   const [on] = useState(() => steady());
   const [back] = useState(() => steady());
@@ -108,7 +115,18 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const segment = scene.segments[snap.segment]!;
   const task = snap.status === 'interaction' ? scene.interaction : undefined;
   const base = useMemo(() => (task ? askState(scene, cue) : resolveState(scene, snap.segment)), [scene, snap.segment, task, cue]);
-  const state = useMemo(() => (body ? { ...base, physiology: { ...base.physiology, ...body }, ease: 2 } : base), [base, body]);
+  // The people are outside to begin with; a picture that is already inside needs no way in.
+  const way = useMemo(
+    () => (!task && base.stage && base.stage.inside < 0.5 ? insideNear(lesson, snap.scene, snap.segment) : undefined),
+    [lesson, base, task, snap.scene, snap.segment],
+  );
+  const state = useMemo(() => {
+    const s = body ? { ...base, physiology: { ...base.physiology, ...body }, ease: 2 } : base;
+    if (!peek || !way || !s.stage) return s;
+    const { view, parts, highlight, labels, paths, cut } = way;
+    return { ...s, view, parts, highlight, labels, paths, cut, stage: { ...s.stage, inside: 1, thoughts: [] } };
+  }, [base, body, peek, way]);
+  const lit = regionsOf(peek && way ? state : base);
   const places = useMemo(() => placesOf(lesson, lesson.scenes[snap.scene]!.state.stage?.place), [lesson]);
   const parts = useMemo(
     () =>
@@ -181,6 +199,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     setCue(undefined);
     setFound('no');
     setTouched(null);
+    setPeek(false);
     setSelected(null);
     setIsolated(null);
   }, [snap.scene]);
@@ -317,6 +336,21 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
         {begun && <h2>{scene.title}</h2>}
       </div>
       <p className="stage-tag">সরল করা দৃশ্য</p>
+      {begun && !task && !part && (way || lit.length > 0) && (
+        <div className="mini" style={{ '--above': `${inset + 8}px` } as CSSProperties}>
+          {way ? (
+            <button className="minibody" aria-pressed={peek} onClick={() => setPeek(!peek)}>
+              <MiniBody lit={lit} />
+              <small>{peek ? 'বাইরে আসুন' : 'ভেতরে দেখুন'}</small>
+              <span className="sr">{lit.map((r) => `, ${REGIONS[r]}`).join('')}</span>
+            </button>
+          ) : (
+            <span className="minibody" role="img" aria-label={`শরীরের কোথায়: ${lit.map((r) => REGIONS[r]).join(', ')}`}>
+              <MiniBody lit={lit} />
+            </span>
+          )}
+        </div>
+      )}
       <div className="over" ref={over} data-intro={!begun}>
         {!begun ? (
           <section className="intro">
@@ -411,10 +445,6 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               ))}
             </ol>
             <div className="dock" role="group" aria-label="পাঠ নিয়ন্ত্রণ">
-              <a className="icon" href="#/calm" aria-label="একটু শান্ত হই">
-                <Icon name="leaf" />
-                <small>শান্ত</small>
-              </a>
               <button className="icon" onClick={previous} aria-label="আগের ধাপ">
                 <Icon name="prev" fill />
                 <small>আগের</small>
@@ -435,16 +465,25 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                 <Icon name="next" fill />
                 <small>পরের</small>
               </button>
-              <button className="icon" onClick={() => setSheet('more')} aria-label="আরও">
-                <Icon name="more" />
-                <small>আরও</small>
-              </button>
             </div>
           </>
         )}
       </div>
+      {/* In the top bar, so that the row under the words holds only the three that move the story. */}
+      {begun &&
+        bar &&
+        createPortal(
+          <button className="icon dots" onClick={() => setSheet('more')} aria-label="আরও">
+            <Icon name="more" />
+          </button>,
+          bar,
+        )}
       {sheet === 'more' && (
         <Sheet title="আরও" onClose={() => setSheet(null)}>
+          <a className="btn" href="#/calm">
+            <Icon name="leaf" />
+            একটু শান্ত হই
+          </a>
           <div className="row">
             <button className="btn quiet" onClick={toggleMute} aria-pressed={snap.muted}>
               <Icon name={snap.muted ? 'mute' : 'volume'} />
@@ -661,16 +700,6 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
           );
         })}
       </details>
-      {beside.length > 0 && (
-        <details>
-          <summary>পাশে থাকলে কী বলবেন</summary>
-          <ul>
-            {beside.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
-          </ul>
-        </details>
-      )}
       {beside.length > 0 && (
         <details>
           <summary>পাশে থাকলে কী বলবেন</summary>

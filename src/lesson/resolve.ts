@@ -53,6 +53,22 @@ export function placesOf(lesson: Lesson, first?: PlaceId): PlaceId[] {
   return [...new Set(first ? [first, ...all] : all)];
 }
 
+/**
+ * The story's own look inside that stands nearest to this sentence, after it or before it: whoever asks to look inside
+ * sees what this story shows there, with its camera and its organs.
+ */
+export function insideNear(lesson: Lesson, scene: number, segment: number): ResolvedState | undefined {
+  const all = lesson.scenes.flatMap((s, i) => s.segments.map((_, j) => ({ s, i, j })));
+  const here = all.findIndex((x) => x.i === scene && x.j === segment);
+  for (let d = 0; d < all.length; d++)
+    for (const x of [all[here + d], all[here - d]]) {
+      if (!x) continue;
+      const picture = resolveState(x.s, x.j);
+      if ((picture.stage?.inside ?? 0) >= 0.5) return picture;
+    }
+  return undefined;
+}
+
 /** The picture while the learner is asked something. */
 export function askState(scene: LessonScene, picked: Cue | undefined): ResolvedState {
   let out = resolveState(scene, scene.segments.length - 1);

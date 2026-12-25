@@ -95,7 +95,7 @@ const suites = {
     await d.getByLabel('কণ্ঠের জোর').fill('0.5');
     assert.equal(await d.getByRole('button', { name: /কণ্ঠ চালু/ }).count(), 1, 'moving the slider brings the voice back');
     await d.getByRole('button', { name: 'এই ধাপের সূত্র' }).click();
-    assert.ok((await p.locator('dialog .sources li').count()) >= 1);
+    await p.locator('dialog .sources li').first().waitFor(); // the list comes in a piece of its own
     await shut(p);
     assert.equal(await p.locator('dialog').count(), 0);
     await btn(p, 'পরের ধাপ').click();
