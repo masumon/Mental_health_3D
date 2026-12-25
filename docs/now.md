@@ -4,7 +4,7 @@ The live board of this project. **Every agent and every developer reads this pag
 
 > **সংক্ষেপে:** কাজ শুরুর আগে এই পাতা পড়ুন। **ক্লাউড এজেন্টের পূর্ণাঙ্গ অডিট নির্দেশনা: [docs/cloud-audit-brief.md](cloud-audit-brief.md)**। নিচের "কে কী করছে" ছকে নিজের সারি লিখে push করুন, তারপর কাজ। শেষ হলে "শেষ করার আগে" তালিকা ধরে সব আপডেট করে নিজের সারি মুছুন। একসাথে কয়েকজন কাজ করলে কেউ অন্যের সারির ফাইলে হাত দেবেন না।
 >
-> **শেষ বাস্তবায়নের পরিকল্পনা, এখান থেকে কাজ ধরুন: [docs/implementation-plan.md](implementation-plan.md)**
+> **শেষ বাস্তবায়নের পরিকল্পনা, এখান থেকে কাজ ধরুন: [docs/plan.md](plan.md)**
 >
 > **PC-তে Claude Code: `/next-step` লিখলেই পরের কাজ শুরু হয় ([skill](../.agents/skills/next-step/SKILL.md)); এক chat-এ এক টুকরা, তারপর `/clear`।** ক্লাউড এজেন্টরা থেমে আছে, নিচের "Next" তালিকার **C** সারিও এখন PC-র; ক্রম পরিকল্পনার।
 >

@@ -1,7 +1,7 @@
 /**
  * Builds the web-ready anatomy GLBs from BodyParts3D 4.0 geometry.
  *
- * Usage: node tools/assets/build-assets.mjs <dir with atlas.json and body-*.bin> <dir with the HuBMAP .glb files> [brain|body]
+ * Usage: node tools/assets/build-assets.mjs <dir with atlas.json and body-*.bin> <dir with the HuBMAP .glb files> [brain|body|layers]
  *
  * Input buffers: github.com/ashemag/human-atlas public/models (BodyParts3D 4.0
  * repacked, CC BY 4.0). Every change made here is listed in docs/assets-and-licences.md.
@@ -17,6 +17,7 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { quantize, reorder } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { covered, lungi } from './cloth.mjs';
 import { chest, lungs, pupils, vessel, womb } from './reference.mjs';
 
 const src = process.argv[2];
@@ -48,7 +49,7 @@ function readPart(id) {
   };
 }
 
-function merge(parts, clipBelow) {
+function merge(parts, clipBelow, hidden) {
   const pos = [],
     nor = [],
     idx = [],
@@ -76,6 +77,7 @@ function merge(parts, clipBelow) {
         c = remap[m.idx[t + 2]];
       if (a === b || b === c || a === c) continue;
       if (clipBelow !== undefined && Math.min(pos[a * 3 + 1], pos[b * 3 + 1], pos[c * 3 + 1]) < clipBelow) continue;
+      if (hidden && [a, b, c].every((v) => hidden(pos[v * 3], pos[v * 3 + 1]))) continue;
       idx.push(a, b, c);
     }
   }
@@ -184,7 +186,7 @@ function bakeAO(m, occ, shade, dark) {
 }
 
 /** Meshes that come from the second source. Each returns { mesh, shade?(position) } in body metres. */
-const FROM = { lungs, womb };
+const FROM = { lungs, womb, lungi };
 const inPupil =
   ({ at, radius }) =>
   (p) =>
@@ -218,6 +220,7 @@ for (const [name, groups] of Object.entries(cfg.assets)) {
           merge(
             [...uniq.map(readPart), ...(g.join ? vessel(g.join.way, ...g.join.radius) : []), ...(g.pupil ? pupils(g.pupil) : [])],
             g.clipBelow,
+            g.underCloth && covered,
           ),
           g.inset,
         ),

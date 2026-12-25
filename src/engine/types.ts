@@ -2,7 +2,8 @@
 import type { StageState } from '../stage/state';
 
 export type PartMode = 'solid' | 'ghost' | 'hidden';
-export type AssetId = 'brain' | 'body';
+/** `layers` holds the whole skin, the limbs and the rest of the organs. It is fetched only when somebody looks at the body layer by layer. */
+export type AssetId = 'brain' | 'body' | 'layers';
 export type Tier = 'high' | 'lite';
 /** Organs drawn in code (forms.ts) until a model file holds them. */
 export type FormId =
@@ -54,6 +55,8 @@ export interface PathSpec {
   density: number;
   speed: number;
   width: number;
+  /** A hormone rides in the blood: a soft vessel with round drops, slow to come and slow to go. A nerve is a thin line with quick sparks. */
+  blood?: boolean;
 }
 
 export interface PartSpec {

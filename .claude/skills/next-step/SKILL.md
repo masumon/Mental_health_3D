@@ -1,6 +1,6 @@
 ---
 name: next-step
-description: Does the next unfinished piece of the app from docs/implementation-plan.md, end to end, with few tokens. Use when the owner writes /next-step, "নির্দেশনা পড়ুন", "কাজ শুরু করুন" or "চালিয়ে যান", or opens a new chat with nothing else.
+description: Does the next unfinished piece of the app from docs/plan.md, end to end, with few tokens. Use when the owner writes /next-step, "নির্দেশনা পড়ুন", "কাজ শুরু করুন" or "চালিয়ে যান", or opens a new chat with nothing else.
 ---
 
 # Next step
@@ -11,7 +11,7 @@ One chat does one piece. Answer the owner in short, plain Bengali.
 
 1. `git status --short`. If the owner has changes of their own, keep them and say so. Then `git switch feature/work` and `git pull --ff-only`.
 2. `npm ci` only if `node_modules` is missing or `package-lock.json` changed.
-3. In `docs/implementation-plan.md`, take the first row of the "অগ্রগতি" table marked ☐. Skip ☑ (done) and ◐ (only the real-phone lines are left; it counts as done for the steps that need it). Read any "চলছে" line under the table: it says where the last chat stopped.
+3. In `docs/plan.md`, take the first row of the "অগ্রগতি" table marked ☐. Skip ☑ (done) and ◐ (only the real-phone lines are left; it counts as done for the steps that need it). Read any "চলছে" line under the table: it says where the last chat stopped.
 4. Find that step's heading by line number (`^## `) and read **only that section**. If it names one more page, read only the part it names.
 5. Choose one numbered part of the step that fits one chat.
 6. **The owner's phone is away (25 December 2026): use the Android emulator on this PC, and never stop or wait for a phone.** If `adb devices` shows a real phone, first offer the owner the waiting lines in `docs/not-tested.md`, "ফোন হাতে এলে".
@@ -66,7 +66,8 @@ The owner said on 25 December 2026: use better technology or a better plan freel
 
 ## Spend few tokens
 
-- Search first, then read the lines you need. Do not read whole: `docs/implementation-plan.md`, `docs/now.md`, `docs/evidence-register.md`, `src/content/lessons/*.json`, `src/content/evidence.json`, `docs/voice/`, model files, `dist/`.
+- Search first, then read the lines you need. Tests: small ones while working, the big ones once at the end of a part (`docs/plan.md`, "কাজের নিয়ম"). Work that is not in the plan goes to its "পরামর্শ" table, not into the code.
+- Do not read whole: `docs/implementation-plan.md`, `docs/now.md`, `docs/evidence-register.md`, `src/content/lessons/*.json`, `src/content/evidence.json`, `docs/voice/`, model files, `dist/`.
 - Send long output to a file in `test-results/` and read only the errors or the last 40 lines.
 - No subagents, agent teams or background agents. At most four pictures a chat.
 - Do not repeat a check that passed when nothing it covers has changed.

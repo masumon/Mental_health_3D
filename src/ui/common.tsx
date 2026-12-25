@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import { LAYERS, type AnatomyPart } from '../content';
+import { LAYERS, PART, type AnatomyPart } from '../content';
 import type { PartMode } from '../engine/types';
 import { onTone, setTone } from '../world/ambient';
 import { holdBack } from './back';
@@ -131,7 +131,8 @@ export function LayerSheet({
 }) {
   return (
     <Sheet title="স্তর" onClose={onClose}>
-      {LAYERS.map((l) => {
+      {/* Layers of the whole body live on the body page; their file is not here. */}
+      {LAYERS.filter((l) => PART.get(l.parts[0]!)?.asset !== 'layers').map((l) => {
         const modes = new Set(l.parts.map((id) => overrides[id] ?? parts[id] ?? 'hidden'));
         return (
           <fieldset key={l.id} className="seg">

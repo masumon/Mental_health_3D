@@ -4,7 +4,10 @@ import { forAge, picture } from '../../src/body/picture.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../src/content/${name}.json`, import.meta.url), 'utf8'));
 const scenes = read('body-scenes');
-const PARTS = read('anatomy').parts.map((p) => p.id);
+// The parts of the `layers` file are hidden unless a moment names them, so a story does not have to list them.
+const PARTS = read('anatomy')
+  .parts.filter((p) => p.asset !== 'layers')
+  .map((p) => p.id);
 
 /** The cue that goes inside the person and shows one moment: `cue: moment('nerve-rush')`. `more` changes any of it. */
 export const moment = (id, { age = 'adult', stage = {}, ...more } = {}) => ({

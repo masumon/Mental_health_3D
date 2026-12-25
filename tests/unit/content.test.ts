@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import emergency from '../../src/config/emergency.json';
 import { DEVELOPER } from '../../src/config/developer';
 import { BODY, LAYERS, PART, PARTS, PATHS, TOPICS, VIEWS, moment } from '../../src/content';
+import { MORE, STOPS, stopParts, withLayers } from '../../src/content/bodyLayers';
 import { SOURCE, SOURCES } from '../../src/content/sources';
 import inside from '../../src/content/lessons/panic-inside.json';
 import { lessonSchema } from '../../src/lesson/schema';
@@ -351,6 +352,48 @@ describe('catalogue', () => {
     for (const s of SOURCES) expect(s.url, s.id).toMatch(/^https:\/\//);
     expect(LAYERS.flatMap((l) => l.parts).sort()).toEqual(PARTS.map((p) => p.id).sort());
   });
+  it('opens the body in five layers whose parts all exist, and never shows skin without cloth', () => {
+    const models = ['', '.lite'].map((tier) => {
+      const b = readFileSync(`public/models/layers${tier}.glb`);
+      return (JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString()).nodes as { name: string }[]).map((n) => n.name);
+    });
+    for (const names of models) expect(names).not.toContain('male-organs');
+    expect(STOPS).toHaveLength(5);
+    for (const s of STOPS) {
+      for (const id of [...s.solid, ...s.ghost]) expect(PART.has(id), `${s.id} ${id}`).toBe(true);
+      for (const id of s.paths)
+        expect(
+          PATHS.some((p) => p.id === id),
+          id,
+        ).toBe(true);
+      for (const man of [true, false]) {
+        const parts = stopParts(s, man);
+        expect(parts.lungi, 'cloth comes with the skin').toBe(parts['skin-whole']);
+        if (!man) expect(parts['skin-whole']).toBe('ghost');
+      }
+    }
+    for (const p of PARTS.filter((x) => x.asset === 'layers')) {
+      expect(p.info.length > 0 && p.evidence.length > 0 && p.anchors.length > 0, p.id).toBe(true);
+      expect(STOPS.some((s) => s.solid.includes(p.id)) || ['tongue', 'salivary-glands'].includes(p.id), `${p.id} is in a layer`).toBe(true);
+    }
+  });
+  it('adds sourced parts to a moment, with at most two kinds of route and the cloth beside the skin', () => {
+    for (const [id, m] of Object.entries(MORE)) {
+      expect(m.evidence.length && m.evidence.every((e) => SOURCES.some((s) => s.id === e)), id).toBeTruthy();
+      const s = withLayers(id, moment(id));
+      expect(s.view in VIEWS, s.view).toBe(true);
+      for (const p of Object.keys(s.parts)) expect(PART.has(p), p).toBe(true);
+      for (const p of s.paths)
+        expect(
+          PATHS.some((x) => x.id === p),
+          p,
+        ).toBe(true);
+      expect(s.paths.filter((p) => !p.endsWith('-far')).length).toBeLessThanOrEqual(2);
+      expect(s.parts['skin-whole'] === undefined || s.parts['skin-whole'] === 'hidden' || s.parts.lungi === s.parts['skin-whole']).toBe(
+        true,
+      );
+    }
+  });
   it('opens only lessons that exist, and keeps adult ones apart', () => {
     const open = TOPICS.filter((t) => /PROTOTYPE|PUBLISHED/.test(t.status)).map((t) => t.id);
     expect(open.sort(), 'every story is on the home page, and every open topic has a story').toEqual(LESSONS.map((l) => l.id).sort());
@@ -358,7 +401,7 @@ describe('catalogue', () => {
   });
   it('contains every anatomy part in all model files', () => {
     for (const tier of ['', '.lite'])
-      for (const asset of ['brain', 'body']) {
+      for (const asset of ['brain', 'body', 'layers']) {
         const b = readFileSync(`public/models/${asset}${tier}.glb`);
         const json = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
         const names = new Set(json.nodes.map((n: { name: string }) => n.name));

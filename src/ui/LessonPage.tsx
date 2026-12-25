@@ -84,6 +84,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const engine = useRef<AnatomyEngine | null>(null);
   const over = useRef<HTMLDivElement>(null);
   const [inset, setInset] = useState(0);
+  const [roof, setRoof] = useState(0);
   const [begun, setBegun] = useState(false);
   const [ready, setReady] = useState(false);
   // The story plays once the picture is there and the button was pressed, whichever comes first. Read from here, because
@@ -225,7 +226,10 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
     let t = 0;
     const see = new ResizeObserver(() => {
       clearTimeout(t);
-      t = window.setTimeout(() => setInset(Math.round(el.offsetHeight / 12) * 12), 120);
+      t = window.setTimeout(() => {
+        setInset(Math.round(el.offsetHeight / 12) * 12);
+        setRoof(Math.round(document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0));
+      }, 120);
     });
     see.observe(el);
     return () => {
@@ -323,6 +327,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
         casting={lesson.casting}
         outline={outline}
         inset={inset}
+        roof={roof}
         beats={begun}
         tools={false}
         onSelect={onSelect}

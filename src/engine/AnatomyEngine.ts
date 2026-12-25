@@ -95,6 +95,7 @@ export class AnatomyEngine {
   private placeId = '';
   private touchKey = '';
   private inset = 0;
+  private roof = 0;
   private tween: {
     fromT: THREE.Vector3;
     fromO: THREE.Spherical;
@@ -234,24 +235,10 @@ export class AnatomyEngine {
         report();
       }),
       ...assets.map(async (asset, i) => {
-        const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
-        const gltf = await loader.loadAsync(file, (e) => {
-          done[i] = e.total ? (e.loaded / e.total) * 0.9 : 0.4;
+        await this.fetchParts(loader, asset, (f) => {
+          done[i] = f * 0.9;
           report();
         });
-        if (this.disposed) return;
-        for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
-          const node = gltf.scene.getObjectByName(spec.id);
-          const found =
-            node &&
-            ((node as THREE.Mesh).isMesh
-              ? (node as THREE.Mesh)
-              : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
-          // A real mesh always wins over one drawn in code.
-          const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
-          if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
-          this.addPart(spec, source);
-        }
         done[i] = 1;
         report();
       }),
@@ -277,6 +264,43 @@ export class AnatomyEngine {
         if (this.state?.stage?.place === id) this.applyState(this.state, true);
       }
     })();
+  }
+
+  private async fetchParts(loader: GLTFLoader, asset: AssetId, onProgress?: (f: number) => void) {
+    const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
+    const gltf = await loader.loadAsync(file, (e) => onProgress?.(e.total ? e.loaded / e.total : 0.45));
+    if (this.disposed) return;
+    for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
+      const node = gltf.scene.getObjectByName(spec.id);
+      const found =
+        node &&
+        ((node as THREE.Mesh).isMesh
+          ? (node as THREE.Mesh)
+          : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
+      // A real mesh always wins over one drawn in code.
+      const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
+      if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
+      this.addPart(spec, source);
+    }
+  }
+
+  private readonly more = new Map<AssetId, Promise<void>>();
+  /** Brings one more model file to a body that is already on the screen. Asked twice, it is fetched once; after a failure it may be asked again. */
+  add(asset: AssetId): Promise<void> {
+    let job = this.more.get(asset);
+    if (!job) {
+      job = (async () => {
+        await this.fetchParts(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), asset);
+        if (this.disposed) return;
+        // The shaders are made before the parts are shown, so the picture does not stop when they come.
+        await this.renderer.compileAsync(this.scene, this.camera);
+        if (this.disposed) return;
+        this.refresh();
+      })();
+      this.more.set(asset, job);
+      job.catch(() => this.more.delete(asset));
+    }
+    return job;
   }
 
   /**
@@ -456,10 +480,14 @@ export class AnatomyEngine {
     this.dirty = true;
   }
 
-  /** Height at the bottom of the picture that words and buttons cover. The subject moves up by half of it. */
-  setInset(px: number) {
-    if (px === this.inset) return;
+  /**
+   * Height at the bottom of the picture that words and buttons cover. The subject moves up by half of it.
+   * `roof` is the bar over the top: nothing to touch may end up under it.
+   */
+  setInset(px: number, roof = this.roof) {
+    if (px === this.inset && roof === this.roof) return;
     this.inset = px;
+    this.roof = roof;
     this.offsetView();
     // The words came up over things to touch: frame them again for the room that is left.
     if (this.touchKey && this.viewId && !this.isolated) this.setView(this.viewId, false);
@@ -524,13 +552,15 @@ export class AnatomyEngine {
     const h = (this.o.canvas.parentElement ?? this.o.canvas).clientHeight || 1;
     // The words cover `inset` pixels at the bottom; the view offset already lifts the picture by half of that.
     const words = h > this.inset ? Math.min(0.8, this.inset / h) : 0;
+    // Half a finger below the bar, so that the whole finger lands on the picture.
+    const bar = Math.min(0.4, (2 * (this.roof + 24)) / h);
     return frameMarks(
       target,
       dir,
       at,
       fov,
       this.camera.aspect,
-      { side: 0.86, low: -0.92 + words, top: 0.9 - words },
+      { side: 0.86, low: -0.92 + words, top: 1 - Math.max(0.1, bar) - words },
       distance,
       FAR_FOR_TOUCH,
     );
@@ -553,6 +583,7 @@ export class AnatomyEngine {
       dir = new THREE.Vector3(...view.dir).applyQuaternion(this.body.quaternion);
     // From straight above, the head of a lying person belongs at the top of the picture.
     if (this.stage?.laid()) dir.z = Math.max(dir.z, 0.12 * Math.abs(dir.y));
+    this.controls.maxDistance = Math.max(FAR, this.fitDistance(view.radius, 30) * 1.02);
     this.moveTo(target, dir, view.radius, instant);
   }
 
@@ -640,7 +671,7 @@ export class AnatomyEngine {
       mesh.material.blending = opaque ? THREE.NoBlending : THREE.NormalBlending;
     }
     mesh.material.depthWrite = part.ghost < 0.5 && part.alpha > 0.5;
-    mesh.renderOrder = part.spec.id === 'skin' ? 12 : part.ghost > 0.5 ? 10 : 0;
+    mesh.renderOrder = part.spec.motion === 'skin' ? 12 : part.ghost > 0.5 ? 10 : 0;
     return moved;
   }
 
@@ -659,7 +690,8 @@ export class AnatomyEngine {
     const gap = this.drewAt === null ? null : now - this.drewAt;
     this.drewAt = now;
     if (gap === null) return;
-    if (gap > 1000) this.governor.settle(); // the app was away
+    if (gap > 1000)
+      this.governor.settle(); // the app was away
     else if (this.governor.frame(gap)) this.applyStep();
   };
 

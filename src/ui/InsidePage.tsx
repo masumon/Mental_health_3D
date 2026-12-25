@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AgeId } from '../body/picture.mjs';
 import { BODY, moment } from '../content';
+import { MORE, withLayers } from '../content/bodyLayers';
 import type { Cause, Inside, InsideData } from '../content/inside';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { SceneState } from '../engine/types';
@@ -11,7 +12,7 @@ import { Icon } from './icons';
 import { ProblemPage } from './ProblemPage';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
-import { useBody, useEnlarged, useInside, useSex } from './useInside';
+import { useBody, useEnlarged, useInside, useLayers, useSex } from './useInside';
 
 /** "What is happening inside me, and why": one feeling, told by the moving body in a few short steps. `#/body/<id>` */
 export const InsidePage = ({ id }: { id: string }) => (id.startsWith('of-') ? <ProblemPage id={id.slice(3)} /> : <Feeling id={id} />);
@@ -60,10 +61,12 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
   const frame = frames[at]!;
   const last = at === frames.length - 1;
   const shown = asked ? frame.moment : 'at-rest';
+  const [live, setLive] = useState(0);
+  const [layers] = useLayers(engine, asked && frames.some((f) => f.moment in MORE), live);
   const state = useMemo<SceneState>(() => {
-    const m = moment(shown, age);
+    const m = layers === 'here' ? withLayers(shown, moment(shown, age)) : moment(shown, age);
     return { ...m, view: seen(m.view) };
-  }, [shown, age, seen]);
+  }, [shown, age, seen, layers]);
   const alarms = (x.doctor?.alarms ?? []).filter((a) => a !== 'harm').map((a) => data.alarms[a]!.text);
   const harm = x.doctor?.alarms.includes('harm');
   const who = BODY.ages.find((a) => a.id === age)!;
@@ -109,6 +112,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
         inset={inset}
         onSelect={() => {}}
         engine={engine}
+        onReady={() => setLive((n) => n + 1)}
         beats
       />
       <p className="stage-tag">
@@ -296,7 +300,7 @@ function More({
       </section>
       <details>
         <summary>এই ধাপের সূত্র</summary>
-        <SourceList ids={[...evidence, ...m.evidence]} />
+        <SourceList ids={[...new Set([...evidence, ...m.evidence, ...x.steps.flatMap((s) => MORE[s.moment ?? '']?.evidence ?? [])])]} />
       </details>
       <details>
         <summary>বাকি সব সূত্র</summary>

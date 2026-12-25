@@ -7982,6 +7982,116 @@
       "url": "https://www.royalberkshire.nhs.uk/media/0ptda3ym/grounding-techniques-to-help-with-anxiety_apr26.pdf",
       "supports": "পা দিয়ে মাটিতে চাপ দিয়ে মাটিটা টের পাওয়া",
       "limits": "হাসপাতালের পাতা; নিজে করার কৌশল"
+    },
+    {
+      "id": "openstax-leg-bones",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 8.4 Bones of the Lower Limb",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+      "supports": "উরুর হাড় সবচেয়ে লম্বা ও শক্ত; পায়ের পাতার বাঁক ধাক্কা সামলায়",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-back-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.3 Axial Muscles of the Head, Neck, and Back",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "supports": "পিঠের পেশি মেরুদণ্ড সোজা করে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-trunk-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.4 Axial Muscles of the Abdominal Wall, and Thorax",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "supports": "পেটের পেশি শরীরের মাঝের অংশ বাঁকায় আর স্থির রাখে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-arm-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "supports": "বুক, বাহু ও হাতের পেশির কাজ",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-leg-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "supports": "কোমর, উরু ও পায়ের পেশির কাজ",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-pancreas",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+      "supports": "ইনসুলিন ও গ্লুকাগন; লিভার জমানো চিনি আবার গ্লুকোজ করে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-vessels",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels",
+      "supports": "ধমনি হৃৎপিণ্ড থেকে রক্ত নেয়; শিরার কপাট রক্ত হৃৎপিণ্ডের দিকে রাখে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-immune",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "supports": "প্লীহা রক্ত ছাঁকে; থাইমাসে রোগ ঠেকানোর কোষ বড় হয়, বয়ঃসন্ধির পর তা ছোট হতে থাকে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-mouth",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 23.3 The Mouth, Pharynx, and Esophagus",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus",
+      "supports": "জিভ, লালা, খাবারের নালি; চাপের সময় লালা কমে মুখ শুকায়",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-liver",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+      "supports": "লিভার পিত্ত বানায়, পিত্তথলি জমায়, অগ্ন্যাশয় হজমের রস দেয়",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-urine",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 25.2 Gross Anatomy of Urine Transport",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+      "supports": "কিডনির দুই নালি থেকে প্রস্রাব মূত্রথলিতে জমে",
+      "limits": "পাঠ্যবই"
     }
   ]
 }

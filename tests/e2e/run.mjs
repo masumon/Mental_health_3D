@@ -404,11 +404,35 @@ const suites = {
       if (tried.at(-1)) break;
     }
     assert.ok(tried.at(-1), `touching the model picks a place: ${tried}`);
+    const asked = () => p.evaluate(() => performance.getEntriesByType('resource').filter((r) => r.name.includes('models/layers')).length);
+    assert.equal(await asked(), 0, 'the layers are not fetched before they are asked for');
     // The second name on the sheet: a messenger is drawn on the same body and told in words.
     await p.getByRole('tab', { name: 'বার্তা' }).click();
     await btn(p, 'কর্টিসল').click();
     await p.locator('.sent').getByText('কোথা থেকে').waitFor();
-    await until(p, (e) => e.state.paths.includes('cortisol'));
+    await until(p, (e) => e.state.paths.includes('cortisol-far') && e.state.parts.liver === 'solid');
+    // The layers: their file comes only now, five stops from the skin to the bones, and a part tells its name.
+    await p.getByRole('tab', { name: 'স্তর' }).click();
+    await until(p, (e) => e.parts.has('liver'));
+    assert.equal(await asked(), 1);
+    const shown = (id) => engine(p, (e, part) => e.state.parts[part] ?? 'hidden', id);
+    assert.equal(await shown('liver'), 'solid');
+    await btn(p, 'ভেতরের স্তর').click();
+    assert.equal(await shown('leg-bones'), 'solid');
+    for (const part of ['arteries-limbs', 'muscles-thigh', 'skin-whole']) {
+      await p.waitForTimeout(500);
+      if (part === 'arteries-limbs')
+        await btn(p, 'বাইরের স্তর')
+          .click()
+          .then(() => p.waitForTimeout(500));
+      await btn(p, 'বাইরের স্তর').click();
+      assert.equal(await shown(part), 'solid', part);
+      assert.notEqual(await shown('lungi'), 'hidden', 'the cloth is always there');
+    }
+    await p.getByText('কার শরীর').first().click();
+    await btn(p, 'ছোটরা').click();
+    assert.equal(await shown('skin-whole'), 'ghost', 'a child is drawn like glass');
+    await btn(p, 'বড়রা').click();
     await p.getByRole('tab', { name: 'অনুভূতি' }).click();
     await p.locator('.then a[href^="#/lesson/"]').click();
     await p.locator('.intro').or(p.locator('.dock')).first().waitFor();

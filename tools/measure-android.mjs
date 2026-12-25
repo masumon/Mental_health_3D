@@ -1,5 +1,5 @@
 // Measures the 3D of the debug APK on the connected phone or emulator, so that two runs can be compared.
-// Needs: the app installed, adb. Run:  node tools/measure-android.mjs [seconds] [serial]
+// Needs: the app installed, adb. Run:  node tools/measure-android.mjs [seconds] [serial]   (ONLY=body,body/muscle for some scenes)
 // Writes test-results/measure-android.json. Numbers from an emulator are never phone numbers.
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -34,7 +34,13 @@ await line('panic-inside', (g) => g.id === 'in-onset-1');
 await line('panic-inside', (g) => g.id === 'in-avoid-3');
 await line('anger', (g) => g.id === 'an-line-1');
 await line('first-visit', (_, state) => state.stage?.place === 'chamber');
-scenes.push({ name: 'body', hash: '#/body' }, { name: 'body/pounding', hash: '#/body/pounding' });
+scenes.push(
+  { name: 'body', hash: '#/body' },
+  { name: 'body/pounding', hash: '#/body/pounding' },
+  { name: 'body/muscle', hash: '#/body', muscle: true },
+);
+const only = process.env.ONLY?.split(',');
+if (only) scenes.splice(0, scenes.length, ...scenes.filter((s) => only.includes(s.name)));
 await vite.close();
 
 adb('shell', 'am', 'force-stop', APP);
@@ -93,7 +99,9 @@ await mkdir(join(root, 'test-results'), { recursive: true });
 for (const quality of ['lite', 'high']) {
   for (const scene of scenes) {
     // A fresh page each time: the engine lowers its own resolution when slow, and that must not carry over.
-    await run(`localStorage.removeItem('mind3d.speed.v1'); localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: '${quality}', keep: false })); location.hash = '#/'; location.reload()`).catch(() => {});
+    await run(
+      `localStorage.removeItem('mind3d.speed.v1'); localStorage.setItem('mind3d.settings.v2', JSON.stringify({ quality: '${quality}', keep: false })); location.hash = '#/'; location.reload()`,
+    ).catch(() => {});
     await sleep(3000);
     const started = Date.now();
     await run(`location.hash = '${scene.hash}'`);
@@ -107,6 +115,14 @@ for (const quality of ['lite', 'high']) {
     const press = (finder) => run(`(() => { const b = ${finder}; b?.click(); return !!b; })()`);
     const byText = (t) => `[...document.querySelectorAll('button')].find((b) => b.textContent.includes('${t}'))`;
     await sleep(500);
+    if (scene.muscle) {
+      await press(byText('স্তর'));
+      await run('window.__engine.add("layers").then(() => true)');
+      for (let i = 0; i < 2; i++) {
+        await sleep(600);
+        if (!(await press(`document.querySelector('[aria-label="বাইরের স্তর"]')`))) throw new Error('no layer button');
+      }
+    }
     if (scene.state) {
       if (!(await press(byText('শুরু করি')))) throw new Error(`no start button on ${scene.hash}`);
       await sleep(1000);
@@ -138,7 +154,10 @@ for (const quality of ['lite', 'high']) {
     // One picture of each, to see that the scene asked for was really on the screen.
     const png = execFileSync(adbPath, [...(serial ? ['-s', serial] : []), 'exec-out', 'screencap', '-p'], { maxBuffer: 64 * 1024 * 1024 });
     await writeFile(join(root, `test-results/measure-${quality}-${scene.name.replace('/', '-')}.png`), png);
-    await writeFile(join(root, 'test-results/measure-android.json'), JSON.stringify({ date: new Date().toISOString(), seconds, device, results }, null, 2));
+    await writeFile(
+      join(root, 'test-results/measure-android.json'),
+      JSON.stringify({ date: new Date().toISOString(), seconds, device, results }, null, 2),
+    );
   }
 }
 ws.close();

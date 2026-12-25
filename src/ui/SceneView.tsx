@@ -30,6 +30,8 @@ interface Props {
   outline?: (place?: PlaceId) => ShapeId | undefined;
   /** Pixels at the bottom covered by words and buttons; the picture is composed above them. */
   inset?: number;
+  /** Pixels at the top covered by a bar; things to touch are kept below it. */
+  roof?: number;
   /** The drawn heart is heard while the picture is inside the body. */
   beats?: boolean;
   /** Buttons for turning the model by hand. A lesson keeps them in its menu. */
@@ -108,7 +110,7 @@ export function SceneView(p: Props) {
           },
         });
         engine.applyState(latest.current.state, true);
-        engine.setInset(latest.current.inset ?? 0);
+        engine.setInset(latest.current.inset ?? 0, latest.current.roof ?? 0);
         await engine.load(['brain', 'body'], latest.current.places, latest.current.casting);
         if (!live) return;
         const l = latest.current;
@@ -177,8 +179,8 @@ export function SceneView(p: Props) {
   }, [ready, reduced, e]);
 
   useEffect(() => {
-    if (ready) e.current?.setInset(p.inset ?? 0);
-  }, [ready, p.inset, e]);
+    if (ready) e.current?.setInset(p.inset ?? 0, p.roof ?? 0);
+  }, [ready, p.inset, p.roof, e]);
 
   const retry = useCallback(() => {
     setLost(false);

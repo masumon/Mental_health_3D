@@ -1639,6 +1639,8 @@ i {
 }
 .bodysheet {
   display: grid;
+  /* A row that scrolls sideways must keep its height when the sheet is full. */
+  grid-auto-rows: max-content;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 10px;
@@ -1694,6 +1696,12 @@ i {
   gap: 6px;
   text-align: left;
 }
+.sent p > svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+}
 .sent .key {
   display: flex;
   flex-wrap: wrap;
@@ -1706,6 +1714,27 @@ i {
   width: 12px;
   height: 12px;
   border-radius: 50%;
+}
+.stops {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.stops b,
+.stops span {
+  display: block;
+}
+.stops b {
+  font-size: 1.15rem;
+}
+.depth {
+  width: 100%;
+  min-height: var(--tap);
+  accent-color: var(--accent);
+}
+.bodysheet .part {
+  text-align: left;
 }
 @media (orientation: landscape) {
   .bodypage {

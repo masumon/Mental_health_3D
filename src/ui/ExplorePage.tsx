@@ -151,7 +151,7 @@ export function ExplorePage() {
         <details className="parts">
           <summary>সব অংশের তালিকা</summary>
           <ul>
-            {PARTS.map((p) => (
+            {PARTS.filter((p) => p.asset !== 'layers').map((p) => (
               <li key={p.id}>
                 <button className="link" onClick={() => select(p.id)}>
                   {p.name}

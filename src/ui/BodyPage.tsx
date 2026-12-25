@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import body from '../content/body.json';
-import { BODY, LAYERS, PATHS, TOPICS, moment } from '../content';
+import type { AgeId } from '../body/picture.mjs';
+import { shapeOf } from '../body/picture.mjs';
+import { BODY, LAYERS, PART, PATHS, TOPICS, moment } from '../content';
+import { MORE, STOPS, stopParts, withLayers } from '../content/bodyLayers';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, SceneState } from '../engine/types';
 import { hush, say } from '../narration/say';
-import { SourceList } from './common';
+import { PartCard, SourceList } from './common';
 import { Icon } from './icons';
 import { SceneView } from './SceneView';
 import { useSettings } from './settings';
-import { useInside } from './useInside';
+import { useBody, useInside, useLayers, useSex } from './useInside';
 
+type Tab = 'layer' | 'feel' | 'path';
 type Spot = (typeof body.spots)[number];
 const layer = (id: string) => LAYERS.find((l) => l.id === id)!.parts;
 const all = (mode: PartMode, ids: string[]) => Object.fromEntries(ids.map((id) => [id, mode]));
@@ -49,15 +53,49 @@ const near = (s: Spot): SceneState => {
 /** "Where does it hurt?" People point to a place on a living body; nobody has to know the name of a problem. */
 export function BodyPage() {
   const engine = useRef<AnatomyEngine | null>(null);
-  const [tab, setTab] = useState<'feel' | 'path'>('feel');
+  const [tab, setTab] = useState<Tab>('feel');
+  const [sent, setSent] = useState(BODY.messengers[0]!);
+  /** How deep the layers are open, and whose body it is. */
+  const [stop, setStop] = useState(3);
+  const [age, setAge] = useState<AgeId>('adult');
+  const [sex, setSex] = useSex();
+  const seen = useBody(age, sex);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [alone, setAlone] = useState(false);
+  /** The layers come in a file of their own, asked for only when this tab is opened. */
+  const [live, setLive] = useState(0);
+  const [layers, fetchLayers] = useLayers(engine, tab === 'layer' || (tab === 'path' && sent.moment in MORE), live);
   /** The sheet is folded down to its two names, so the body has the screen. */
   const [low, setLow] = useState(false);
-  const [sent, setSent] = useState(BODY.messengers[0]!);
   const [id, setId] = useState<string | null>(null);
   const [line, setLine] = useState(0);
   const { muted } = useSettings();
   const spot = body.spots.find((s) => s.id === id);
-  const state = useMemo(() => (tab === 'path' ? moment(sent.moment) : spot ? near(spot) : WHOLE), [tab, sent, spot]);
+  const depth = STOPS[stop]!;
+  const state = useMemo<SceneState>(() => {
+    const s: SceneState =
+      tab === 'layer'
+        ? {
+            ...moment('at-rest', age),
+            view: 'full',
+            highlight: [],
+            labels: [],
+            paths: depth.paths,
+            parts: stopParts(depth, !shapeOf(age, sex)),
+          }
+        : tab === 'path'
+          ? layers === 'here'
+            ? withLayers(sent.moment, moment(sent.moment, age))
+            : moment(sent.moment, age)
+          : spot
+            ? near(spot)
+            : WHOLE;
+    return { ...s, view: seen(s.view) };
+  }, [tab, sent, spot, depth, age, sex, seen, layers]);
+  useEffect(() => {
+    setPicked(null);
+    setAlone(false);
+  }, [tab, stop, age, sex]);
   const { data } = useInside();
   const signs = data?.signs.filter((s) => s.group === id) ?? [];
   const story = TOPICS.find((t) => t.main)!.id;
@@ -75,12 +113,17 @@ export function BodyPage() {
     return hush;
   }, [spot, muted, tab]);
   const touch = (part: string | null) => {
+    if (tab === 'layer') {
+      setPicked(part);
+      if (!part) setAlone(false);
+      return;
+    }
     const s = part && SPOT_OF.get(part);
     if (!s) return;
     setId(s);
     open('feel');
   };
-  const open = (to: 'feel' | 'path') => {
+  const open = (to: Tab) => {
     setTab(to);
     setLow(false);
   };
@@ -91,13 +134,14 @@ export function BodyPage() {
         state={state}
         motion
         speed={1}
-        selected={null}
-        isolated={null}
+        selected={picked}
+        isolated={alone ? picked : null}
         overrides={{}}
         cut={null}
         still={(tab === 'feel' && spot?.still) || 'what-1'}
         onSelect={touch}
         engine={engine}
+        onReady={() => setLive((n) => n + 1)}
         beats
       />
       <p className="stage-tag">সরল করা দৃশ্য</p>
@@ -105,6 +149,7 @@ export function BodyPage() {
         <div className="bodysheet-tabs" role="tablist">
           {(
             [
+              ['layer', 'স্তর'],
               ['feel', 'অনুভূতি'],
               ['path', 'বার্তা'],
             ] as const
@@ -114,7 +159,87 @@ export function BodyPage() {
             </button>
           ))}
         </div>
-        {tab === 'feel' ? (
+        {tab === 'layer' ? (
+          picked && PART.has(picked) ? (
+            <PartCard
+              part={PART.get(picked)!}
+              isolated={alone}
+              onIsolate={() => setAlone(!alone)}
+              onClose={() => {
+                setPicked(null);
+                setAlone(false);
+              }}
+              onSpeak={
+                muted ? null : () => say([{ id: `part-${picked}`, text: `${PART.get(picked)!.name}। ${PART.get(picked)!.info}` }], {})
+              }
+            />
+          ) : (
+            <>
+              <div className="stops">
+                <button className="icon" onClick={() => setStop(stop - 1)} disabled={stop === 0} aria-label="বাইরের স্তর">
+                  <Icon name="prev" fill />
+                </button>
+                <p aria-live="polite">
+                  <b>{depth.name}</b>
+                  <span>{depth.say}</span>
+                </p>
+                <button className="icon" onClick={() => setStop(stop + 1)} disabled={stop === STOPS.length - 1} aria-label="ভেতরের স্তর">
+                  <Icon name="next" fill />
+                </button>
+              </div>
+              <input
+                className="depth"
+                type="range"
+                min={0}
+                max={STOPS.length - 1}
+                step={1}
+                value={stop}
+                aria-label="কোন স্তর"
+                aria-valuetext={depth.name}
+                onChange={(e) => setStop(Number(e.target.value))}
+              />
+              {layers === 'wait' && (
+                <p className="fine" role="status">
+                  স্তরগুলো আসছে…
+                </p>
+              )}
+              {layers === 'fail' && (
+                <p className="fine" role="alert">
+                  স্তরগুলো আসেনি।{' '}
+                  <button className="link" onClick={fetchLayers}>
+                    আবার চেষ্টা করি
+                  </button>
+                </p>
+              )}
+              {depth.paths.length > 0 && <p className="fine">স্নায়ুর পথ আঁকা, বোঝানোর জন্য।</p>}
+              <details>
+                <summary>কার শরীর</summary>
+                <div className="spots ages" role="group" aria-label="কার শরীর">
+                  {BODY.ages.map((a) => (
+                    <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>
+                      {a.name}
+                    </button>
+                  ))}
+                  {age !== 'child' && (
+                    <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>
+                      নারী
+                    </button>
+                  )}
+                </div>
+              </details>
+              <details>
+                <summary>নাম ধরে খুঁজি</summary>
+                <div className="signs" role="group" aria-label="এই স্তরের অংশ">
+                  {depth.solid.map((id) => (
+                    <button key={id} onClick={() => setPicked(id)}>
+                      {PART.get(id)!.name}
+                    </button>
+                  ))}
+                </div>
+              </details>
+            </>
+          )
+        ) : tab === 'feel' ? (
           <>
             <div className="heard" aria-live="polite">
               {spot ? (spoken ? [spot.lines[line]!] : spot.lines).map((t) => <p key={t}>{t}</p>) : <p>{body.ask.text}</p>}
@@ -173,18 +298,19 @@ export function BodyPage() {
                 <b>কোথা থেকে:</b> {sent.from}
               </p>
               <p>
-                <b>কত দ্রুত:</b> {sent.speed}
+                <Icon name="clock" /> <b>কত দ্রুত:</b> {sent.speed}
               </p>
               <p>
                 <b>মনে রাখুন:</b> {sent.not}
               </p>
               <ul className="key">
-                {PATHS.filter((x) => state.paths.includes(x.id)).map((x) => (
+                {PATHS.filter((x) => state.paths.includes(x.id) && !x.id.endsWith('-far')).map((x) => (
                   <li key={x.id}>
                     <i style={{ background: x.color }} /> {x.name}
                   </li>
                 ))}
               </ul>
+              <p className="fine">সরু রেখায় দ্রুত আলো স্নায়ুর খবর। মোটা নালিতে গোল দানা রক্তের হরমোন।</p>
               <p className="fine">আঁকা পথ, বোঝানোর জন্য। আসল হরমোন চোখে দেখা যায় না।</p>
             </div>
           </>
@@ -192,7 +318,15 @@ export function BodyPage() {
         <details>
           <summary>এটা রোগ মাপে না</summary>
           <p>এটি শুধু শরীরের সাড়া দেখায়। কী হয়েছে, তা ডাক্তারই দেখে বলতে পারেন। কোথায় ছুঁলেন, সেটা কোথাও রাখা হয় না।</p>
-          <SourceList ids={tab === 'path' ? sent.evidence : (spot ? [spot] : body.spots).flatMap((s) => s.evidence)} />
+          <SourceList
+            ids={
+              tab === 'layer'
+                ? ['bodyparts3d']
+                : tab === 'path'
+                  ? [...new Set([...sent.evidence, ...(MORE[sent.moment]?.evidence ?? [])])]
+                  : (spot ? [spot] : body.spots).flatMap((s) => s.evidence)
+            }
+          />
         </details>
       </section>
     </main>

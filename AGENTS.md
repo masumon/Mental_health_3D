@@ -10,7 +10,7 @@ For any coding agent, and any person, who opens this repository. Read this page,
 
 ## When the owner says "নির্দেশনা পড়ুন"
 
-> **Since 25 December 2026** the order of work is [the implementation plan](docs/implementation-plan.md), and the short way through it is the [next-step](.agents/skills/next-step/SKILL.md) skill. Follow that skill; the older steps below hold where it is silent.
+> **Since 25 December 2026** the order of work is [the plan](docs/plan.md), with details in [the older plan](docs/implementation-plan.md), and the short way through it is the [next-step](.agents/skills/next-step/SKILL.md) skill. Follow that skill; the older steps below hold where it is silent.
 
 Those two words are the whole request. Do these steps without asking for a prompt. The same holds for "কাজ শুরু করুন", "চালিয়ে যান" or an empty new chat in this folder.
 
