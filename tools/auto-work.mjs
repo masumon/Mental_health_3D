@@ -129,6 +129,7 @@ rmSync(STOP, { force: true });
 
 let still = 0,
   limited = 0;
+await import('./auto-watch.mjs'); // each step of the session, in this window and in the log
 for (let n = 1; n <= ROUNDS;) {
   if (existsSync(STOP)) {
     say('থামতে বলা হয়েছে।');
