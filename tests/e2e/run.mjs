@@ -596,7 +596,12 @@ const suites = {
   // The bar on every kind of page: help and hide are always whole, whatever the width and the letters.
   async bar() {
     const problems = [];
-    for (const [width, easy, textScale] of [[390, true, 1], [320, false, 1.5], [320, true, 1.5], [360, false, 1]]) {
+    for (const [width, easy, textScale] of [
+      [390, true, 1],
+      [320, false, 1.5],
+      [320, true, 1.5],
+      [360, false, 1],
+    ]) {
       const settings = { quality: 'off', world: 'dawn', easy, textScale };
       const p = await open('#/about', { settings, context: { viewport: { width, height: 740 } } });
       for (const hash of ['#/', '#/calm', '#/topics', '#/practice', '#/body', '#/help']) {
@@ -618,7 +623,9 @@ const suites = {
         problems.push(...found.map((f) => `${width}px easy ${easy} letters ${textScale} ${hash}: ${f}`));
         // On a common phone the card of danger is whole on the first screen, and no larger than the way to calm.
         if (hash === '#/' && width === 360) {
-          const [card, calm, tabs] = await p.evaluate(() => ['.urgent', '.btn.first', '.tabs-bar'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
+          const [card, calm, tabs] = await p.evaluate(() =>
+            ['.urgent', '.btn.first', '.tabs-bar'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()),
+          );
           if (card.bottom > tabs.top) problems.push(`danger is ${Math.round(card.bottom - tabs.top)}px below the first screen`);
           if (card.height > calm.height + 1) problems.push('danger is larger than calm');
         }

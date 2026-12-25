@@ -84,9 +84,7 @@ export function TopicsPage({ open }: { open?: string }) {
           enterKeyHint="search"
         />
       </label>
-      {grave(text) && (
-        <Danger to="#/help/alone" sign="talk" title="আপনি একা নন" text="এখনই কারও সঙ্গে কথা বলা যায়।" />
-      )}
+      {grave(text) && <Danger to="#/help/alone" sign="talk" title="আপনি একা নন" text="এখনই কারও সঙ্গে কথা বলা যায়।" />}
       <p className="sr" role="status">
         {typed ? `${bn(list.length)}টি গল্প পাওয়া গেছে` : ''}
       </p>

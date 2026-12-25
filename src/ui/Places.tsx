@@ -31,7 +31,7 @@ export function Danger({
   to = '#/help/danger',
   sign = 'emergency',
   title = 'এখনই বিপদ?',
-  text = 'বুকে ব্যথা, শরীরের এক পাশ অবশ, জ্ঞান হারানো',
+  text = 'বুকে ব্যথা, শরীরের এক পাশ অবশ, জ্ঞান হারানো',
 }: {
   now?: boolean;
   to?: string;

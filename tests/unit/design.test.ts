@@ -46,7 +46,8 @@ describe('one design for every page', () => {
   });
   it('takes the room inside a box from the five gaps', () => {
     // Longer numbers keep a place free for something else that lies there; the safe edges and half a dot have their own sum.
-    const own = /padding: (104px 0 250px|var\(--g-s\) 90px 92px|calc\(\(var\(--tap\) - 4px\) \/ 2\) 0);|padding-inline: calc\(48px \+ 4\.5rem\);/;
+    const own =
+      /padding: (104px 0 250px|var\(--g-s\) 90px 92px|calc\(\(var\(--tap\) - 4px\) \/ 2\) 0);|padding-inline: calc\(48px \+ 4\.5rem\);/;
     const screen = rest.replace(readFileSync('src/ui/poster.css', 'utf8'), '');
     expect((screen.match(/\bpadding[a-z-]*: [^;]*\dpx[^;]*;/g) ?? []).filter((p) => !own.test(p))).toEqual([]);
   });

@@ -40,7 +40,8 @@ const look = () => {
   const short = (e) =>
     `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : ''} "${(e.getAttribute('aria-label') || e.innerText || e.closest('label')?.innerText || '').replace(/\s+/g, ' ').slice(0, 28)}"`;
   const top = [...document.querySelectorAll('dialog[open]')].pop() ?? document.body;
-  const seen = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !e.closest('.sr, .skip, [aria-hidden="true"], .label3d');
+  const seen = (e) =>
+    e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !e.closest('.sr, .skip, [aria-hidden="true"], .label3d');
   const wide = document.documentElement.scrollWidth - innerWidth;
   if (wide > 0) out.push(`sideways ${wide}px`);
   // Words: cut by a box that hides what does not fit, or past the edge of the screen.
@@ -57,9 +58,11 @@ const look = () => {
       if (/auto|scroll/.test(s.overflowX)) rolls = true;
       // Left out whole is a choice; cut in the middle is a fault.
       if (/hidden|clip/.test(s.overflowY) && (r.top >= box.bottom - 2 || r.bottom <= box.top + 2)) break;
-      if (/hidden|clip/.test(s.overflowX) && !rolls && (r.right > box.right + 2 || r.left < box.left - 2)) out.push(`cut across ${short(e)}`);
+      if (/hidden|clip/.test(s.overflowX) && !rolls && (r.right > box.right + 2 || r.left < box.left - 2))
+        out.push(`cut across ${short(e)}`);
       if (/auto|scroll/.test(s.overflowY)) break;
-      if (/hidden|clip/.test(s.overflowY) && b !== document.body && (r.bottom > box.bottom + 6 || r.top < box.top - 6)) out.push(`cut down ${short(e)}`);
+      if (/hidden|clip/.test(s.overflowY) && b !== document.body && (r.bottom > box.bottom + 6 || r.top < box.top - 6))
+        out.push(`cut down ${short(e)}`);
     }
     if (!rolls && (r.right > innerWidth + 1 || r.left < -1)) out.push(`past the edge ${short(e)}`);
   }
@@ -73,19 +76,32 @@ const look = () => {
     // A touch zone may be larger than what is drawn (::before, ::after): what counts is where the finger is answered.
     const mine = (x, y) => {
       const t = document.elementFromPoint(x, y);
-      return t && (hit.contains(t) || t.contains(hit) === false && t.closest('label') === hit);
+      return t && (hit.contains(t) || (t.contains(hit) === false && t.closest('label') === hit));
     };
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
     if (r.height < 47.5 && !inline && !(mine(cx, cy - 23) && mine(cx, cy + 23))) out.push(`low ${Math.round(r.height)}px ${short(e)}`);
     // The dots of a story or a practice are narrower; the arrows beside them do the same and are whole.
     // In the frame of the top bar 44 wide and 48 high is enough.
-    if (r.width < (e.closest('.top .set') ? 43.5 : 47.5) && !inline && !e.closest('.steps, .dots') && !(mine(cx - 23, cy) && mine(cx + 23, cy))) out.push(`narrow ${Math.round(r.width)}px ${short(e)}`);
+    if (
+      r.width < (e.closest('.top .set') ? 43.5 : 47.5) &&
+      !inline &&
+      !e.closest('.steps, .dots') &&
+      !(mine(cx - 23, cy) && mine(cx + 23, cy))
+    )
+      out.push(`narrow ${Math.round(r.width)}px ${short(e)}`);
     if (!e.disabled && !inline && !mine(cx, cy)) {
       const t = document.elementFromPoint(cx, cy);
       out.push(`covered ${short(e)} by ${t ? short(t) : 'the edge of the screen'}`);
     }
-    if (!(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.innerText?.trim() || e.closest('label')?.innerText.trim() || e.labels?.length || e.querySelector('img[alt]:not([alt=""])')))
+    if (!(
+      e.getAttribute('aria-label') ||
+      e.getAttribute('aria-labelledby') ||
+      e.innerText?.trim() ||
+      e.closest('label')?.innerText.trim() ||
+      e.labels?.length ||
+      e.querySelector('img[alt]:not([alt=""])')
+    ))
       out.push(`no name ${short(e)}`);
   }
   // Buttons that lie on one another.
@@ -109,8 +125,11 @@ const look = () => {
 const unfold = (p) => p.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
 const settle = (p, ms = 700) => p.waitForTimeout(ms);
 
-const PLAIN = `#/ #/feel #/near #/topics #/topics/care #/adults #/family #/family/tension #/plan #/poster #/explore #/body #/body/of-tension #/inside #/calm
-  #/practice #/practice/breath #/practice/muscle #/help #/help/danger #/help/talk #/help/doctor #/help/alone #/sources #/about #/calendar #/nowhere #/lesson/tension`.split(/\s+/);
+const PLAIN =
+  `#/ #/feel #/near #/topics #/topics/care #/adults #/family #/family/tension #/plan #/poster #/explore #/body #/body/of-tension #/inside #/calm
+  #/practice #/practice/breath #/practice/muscle #/help #/help/danger #/help/talk #/help/doctor #/help/alone #/sources #/about #/calendar #/nowhere #/lesson/tension`.split(
+    /\s+/,
+  );
 const button = (p, name) => p.getByRole('button', { name, exact: typeof name === 'string' });
 /** Pages that need a touch or two before they are there. */
 const DEEP = {
@@ -247,7 +266,11 @@ const NEVER = /পাগল(?! হয়ে যাচ্ছি)|মানিয�
 /** Several at once, each in a page of its own that is closed after it. */
 const each = async (list, look, n = 2) => {
   const left = [...list];
-  await Promise.all(Array.from({ length: n }, async () => { for (let x; (x = left.shift()) !== undefined;) await look(x); }));
+  await Promise.all(
+    Array.from({ length: n }, async () => {
+      for (let x; (x = left.shift()) !== undefined;) await look(x);
+    }),
+  );
 };
 /** Every page is opened once, and what roles 9, 11 and 12 ask of it is read together. */
 let read;
@@ -261,11 +284,16 @@ const facts = () =>
         const inSight = (e) => e.checkVisibility({ visibilityProperty: true }) && !e.closest('details:not([open])');
         return {
           h1: [...document.querySelectorAll('h1')].filter(inSight).length,
-          full: [...document.querySelectorAll('main .btn:not(.quiet, .glass, [aria-pressed]), main .call-card.main')].filter(inSight).map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 24)),
+          full: [...document.querySelectorAll('main .btn:not(.quiet, .glass, [aria-pressed]), main .call-card.main')]
+            .filter(inSight)
+            .map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 24)),
         };
       });
       await unfold(p);
-      const rest = await p.evaluate(() => ({ links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')), words: document.querySelector('main').innerText }));
+      const rest = await p.evaluate(() => ({
+        links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
+        words: document.querySelector('main').innerText,
+      }));
       all.set(hash, { ...seen, ...rest });
       await p.context().close();
     });
@@ -276,18 +304,38 @@ const ROLES = {
   async 1(bad) {
     // Words are turned into grey bars: only pictures, marks and places are left.
     const cover = (p) =>
-      p.addStyleTag({ content: '*:not(svg, svg *) { color: transparent !important; text-shadow: none !important; } ::placeholder { color: transparent !important; }' });
+      p.addStyleTag({
+        content:
+          '*:not(svg, svg *) { color: transparent !important; text-shadow: none !important; } ::placeholder { color: transparent !important; }',
+      });
     const p = await open('#/', { fresh: true });
-    for (const [page, hash] of [['welcome', ''], ['home', '#/'], ['topics', '#/topics'], ['help', '#/help'], ['danger', '#/help/danger'], ['calm', '#/calm'], ['story', '#/lesson/tension']]) {
+    for (const [page, hash] of [
+      ['welcome', ''],
+      ['home', '#/'],
+      ['topics', '#/topics'],
+      ['help', '#/help'],
+      ['danger', '#/help/danger'],
+      ['calm', '#/calm'],
+      ['story', '#/lesson/tension'],
+    ]) {
       const q = page === 'welcome' ? p : await open(hash);
       const bare = await q.evaluate(() =>
         [...document.querySelectorAll('main a[href], main button, .top a, .top button')]
-          .filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().top < innerHeight && !e.closest('details:not([open]), .dots'))
+          .filter(
+            (e) =>
+              e.checkVisibility({ visibilityProperty: true }) &&
+              e.getBoundingClientRect().top < innerHeight &&
+              !e.closest('details:not([open]), .dots'),
+          )
           .filter((e) => ![...e.querySelectorAll('svg, img, i')].some((x) => x.getBoundingClientRect().width > 0) && !e.closest('.pairs'))
           .map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 30)),
       );
       for (const b of bare) bad(page, `no picture on "${b}"`);
-      await q.locator('.hear').first().waitFor({ timeout: 5000 }).catch(() => {}); // a page that is still coming is not a silent one
+      await q
+        .locator('.hear')
+        .first()
+        .waitFor({ timeout: 5000 })
+        .catch(() => {}); // a page that is still coming is not a silent one
       if (page !== 'topics' && !(await q.locator('.hear').count())) bad(page, 'nothing to listen to');
       await cover(q).catch(() => {});
       await q.screenshot({ path: `test-results/roles/covered-${page}.png` });
@@ -321,7 +369,8 @@ const ROLES = {
     await tap(p, button(p, 'এবার দেখুন'));
     await tap(p, p.locator('a.door[href="#/topics"]'));
     await tap(p, p.locator('main .tiles a, main .ways a, main .feels a').first());
-    for (let n = 0; n < 3 && !(await at(p)).startsWith('#/lesson'); n++) await tap(p, p.locator('main .feels a, main .ways a, main .cards a, main .btn.first').first());
+    for (let n = 0; n < 3 && !(await at(p)).startsWith('#/lesson'); n++)
+      await tap(p, p.locator('main .feels a, main .ways a, main .cards a, main .btn.first').first());
     if (!(await at(p)).startsWith('#/lesson')) return bad('topics', `no story after five touches, at ${await at(p)}`);
     await tap(p, button(p, START));
     await ready(p);
@@ -340,14 +389,26 @@ const ROLES = {
       else if (n > 3) bad(hash, `${n} touches to come home`);
       await p.context().close();
     };
-    await each(PLAIN.filter((h) => !['#/', '#/calendar'].includes(h)), alone);
+    await each(
+      PLAIN.filter((h) => !['#/', '#/calendar'].includes(h)),
+      alone,
+    );
   },
   async 4(bad) {
-    for (const [name, o] of [['welcome', NEW], ['home', {}], ['home lying', { device: size(640, 360) }], ['home large', { settings: { textScale: 1.5, easy: true } }]]) {
+    for (const [name, o] of [
+      ['welcome', NEW],
+      ['home', {}],
+      ['home lying', { device: size(640, 360) }],
+      ['home large', { settings: { textScale: 1.5, easy: true } }],
+    ]) {
       const p = await open('#/', o);
       await settle(p, 1200);
       await tap(p, await largest(p));
-      if ((await at(p)) !== '#/calm') { bad(name, `the largest button leads to ${await at(p)}`); await p.context().close(); continue; }
+      if ((await at(p)) !== '#/calm') {
+        bad(name, `the largest button leads to ${await at(p)}`);
+        await p.context().close();
+        continue;
+      }
       await settle(p, 900);
       const next = button(p, 'পরেরটা');
       if (!(await inSight(p, next))) bad(`${name}, calm`, 'the next button is out of sight');
@@ -374,7 +435,8 @@ const ROLES = {
     await p.evaluate(() => {
       window.shown = [];
       new MutationObserver(() => {
-        for (const e of document.querySelectorAll('.over p, .over button')) if (!window.shown.includes(e.textContent)) window.shown.push(e.textContent);
+        for (const e of document.querySelectorAll('.over p, .over button'))
+          if (!window.shown.includes(e.textContent)) window.shown.push(e.textContent);
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     });
     await tap(p, button(p, START));
@@ -397,7 +459,8 @@ const ROLES = {
       for (const dx of [-12, 12]) {
         const p = await open(hash, o);
         await settle(p, 500);
-        const state = async () => (await at(p)) + (await p.locator('h1').first().innerText()) + (await p.locator('[aria-pressed=true]').count());
+        const state = async () =>
+          (await at(p)) + (await p.locator('h1').first().innerText()) + (await p.locator('[aria-pressed=true]').count());
         const before = await state();
         await tap(p, p.locator(find).first(), dx);
         const now = await at(p);
@@ -426,7 +489,13 @@ const ROLES = {
     if (!/ধাপ ২/.test(step)) bad('story', `two quick touches went to ${step}`);
     await s.context().close();
     // A trembling double touch on the way in must not press what appears under it.
-    for (const [find, want] of [['.btn.first', '#/calm'], ['.door >> nth=0', '#/body'], ['.door >> nth=1', '#/topics'], ['.door >> nth=2', '#/near'], ['.sos', '#/help']]) {
+    for (const [find, want] of [
+      ['.btn.first', '#/calm'],
+      ['.door >> nth=0', '#/body'],
+      ['.door >> nth=1', '#/topics'],
+      ['.door >> nth=2', '#/near'],
+      ['.sos', '#/help'],
+    ]) {
       const h = await open('#/', o);
       await settle(h, 500);
       await twice(h, h.locator(find).first());
@@ -453,7 +522,8 @@ const ROLES = {
       if (!(await p.locator('main.calendar').count())) bad(hash, 'the back button of the phone opens it again');
       await p.context().close();
     });
-    for (const [hash, f] of await facts()) for (const id of ADULT) if (f.links.some((l) => l.includes(id))) bad(hash, `shows the adults' topic ${id}`);
+    for (const [hash, f] of await facts())
+      for (const id of ADULT) if (f.links.some((l) => l.includes(id))) bad(hash, `shows the adults' topic ${id}`);
     const direct = await open('#/lesson/shame-cycle');
     if (!(await button(direct, /১৮ বা তার বেশি/).count())) bad('#/lesson/shame-cycle', 'opens without asking');
   },
@@ -472,7 +542,8 @@ const ROLES = {
     }
   },
   async 12(bad) {
-    for (const [hash, f] of await facts()) for (const l of f.words.split('\n').filter((w) => NEVER.test(w))) bad(hash, `says: ${l.slice(0, 90)}`);
+    for (const [hash, f] of await facts())
+      for (const l of f.words.split('\n').filter((w) => NEVER.test(w))) bad(hash, `says: ${l.slice(0, 90)}`);
   },
 };
 
@@ -500,6 +571,12 @@ async function roles() {
 const lines = await (what === 'role' ? roles() : fit());
 writeFileSync(`test-results/roles/${[what, ...pick].join('-').replace(/[#/ ]+/g, '_')}.txt`, lines.join('\n') + '\n');
 console.log(`${lines.length} found\n${lines.join('\n')}`);
-console.log(`slowest: ${took.sort((a, b) => b[0] - a[0]).slice(0, 5).map(([ms, n]) => `${n} ${Math.round(ms / 1000)} s`).join(', ')}`);
+console.log(
+  `slowest: ${took
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, 5)
+    .map(([ms, n]) => `${n} ${Math.round(ms / 1000)} s`)
+    .join(', ')}`,
+);
 await browser.close();
 site.close();

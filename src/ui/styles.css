@@ -50,10 +50,13 @@
   /* The least height of anything to touch. "Large and simple" makes it larger everywhere at once. */
   --tap: 48px;
 }
-/* Behind words over the water: one soft light from edge to edge. As a border picture it reaches past its box and makes no page wider. */
+/* Behind words over the water: one soft light from the bar down, from edge to edge. As a border picture it reaches past its box and makes no page wider. */
 :is(.arrive, .calm) .say,
-.help > :is(.head, .lead) {
-  border-image: linear-gradient(transparent, rgb(var(--veil) / 0.62) 24%, rgb(var(--veil) / 0.62) 76%, transparent) fill 0 / 0 / 0 100vw;
+.help > .head {
+  border-image: linear-gradient(rgb(var(--veil) / 0.66) 62%, transparent) fill 0 / 0 / 1rem 100vw 0;
+}
+.help > .head {
+  border-image-outset: 1rem 100vw 5rem;
 }
 [data-easy] {
   --tap: 64px;
@@ -141,7 +144,7 @@ body {
   flex-direction: column;
 }
 /* Never one word alone on the last line. */
-:is(.btn, .tile, .door, .feels, .insides, .doors, .ways, .urgent) :is(b, i),
+:is(.btn, .tile, .door, .feels, .insides, .doors, .ways) :is(b, i),
 .btn,
 summary,
 legend {
@@ -277,6 +280,10 @@ a.brand {
 }
 .top .set .icon {
   min-width: 44px;
+}
+/* Three dots are thin as a line; here they are as strong as the signs beside them. */
+.top .dots svg {
+  stroke-width: 3;
 }
 /* On or off is told by the ground and by the stroke through the sign, not by colour alone. */
 .top .tune[aria-pressed='true'] {
