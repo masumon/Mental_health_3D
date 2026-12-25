@@ -20,7 +20,7 @@
     "mitu": ["sofia", "aliya"],
     "moyna": ["aliya", "sofia"],
     "tuni": ["girl"],
-    "dadi": ["maya"],
+    "dadi": ["grandma"],
     "khala": ["maya"],
     "karim": ["bob", "sam"],
     "sohel": ["jon", "sam"],
@@ -41,7 +41,7 @@
     "labib": ["jon"],
     "himel": ["jon", "sam"],
     "sakib": ["jon", "sam"],
-    "chacha": ["sam", "bob"],
+    "chacha": ["grandpa"],
     "pahara": ["bob", "sam"],
     "shashuri": ["maya", "sofia"],
     "daktar": ["nina", "maya"],
@@ -112,6 +112,20 @@
       "tail": 0.25,
       "for": "a child speaking; the style comes from children and child_lines below"
     }
+  },
+  "samples_note": "Six kinds of voice for the owner to hear in one minute: who, then the voice and the lines. python tools/voice/make.py samples",
+  "samples": {
+    "woman": ["nina", "lo-body-5", "lo-help-4", "te-body-5"],
+    "man": ["omar", "in-body-3", "in-body-3a", "in-companion-6"],
+    "girl": ["girl", "cf-onset-3", "cf-gate-2", "cf-close-3"],
+    "boy": ["boy", "an-close-2", "om-morning-3", "om-close-6"],
+    "old-woman": ["grandma", "cg-close-2", "lo-help-6", "cg-list-5"],
+    "old-man": ["grandpa", "oa-onset-1", "lg-ask-4", "lg-ask-6"]
+  },
+  "elders_note": "The model has no old voice, so one is made from a grown reader: slower, a little lower, a little darker (child.py, older). No shaking is added. Not heard by the owner yet.",
+  "elders": {
+    "grandma": { "from": "maya", "search": [120, 420], "lower": 0.93, "formants": 0.97, "duration": 1.12 },
+    "grandpa": { "from": "bob", "search": [65, 300], "lower": 0.94, "formants": 0.97, "duration": 1.12 }
   },
   "children_note": "A child's voice is made from a grown reader of the model and then made smaller (child.py). No child was recorded. These numbers are the ones the owner heard and chose on 2026-12-23: Tuni for girls, Tutul for boys.",
   "children": {

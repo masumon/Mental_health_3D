@@ -440,6 +440,7 @@ export default {
       evidence: ['nhs-seizure'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'মস্তিষ্কের সংকেতের ঝড়, জিনের আছর নয়।', still: 'ep-brain-2' },
     { text: 'মাথার নিচে নরম কিছু। মুখে কিছু নয়।', still: 'ep-aid-3' },

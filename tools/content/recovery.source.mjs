@@ -313,6 +313,7 @@ export default {
       evidence: ['mind-return-work', 'evelina-school'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'ওঠানামা স্বাভাবিক।', still: 'rc-onset-4' },
     { text: 'আগাম লক্ষণ লিখে রাখুন।', still: 'rc-signs-2' },

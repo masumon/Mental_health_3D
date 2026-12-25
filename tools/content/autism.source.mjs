@@ -439,6 +439,7 @@ export default {
       evidence: ['nhs-autism', 'who-autism', 'autistica-causes'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'জেদ নয়। ভেতরে আর জায়গা নেই।', still: 'au-full-4' },
     { text: 'শিশুকে নয়, চারপাশটাকে বদলান।', still: 'au-calm-3' },

@@ -1,3 +1,4 @@
+import { examples } from '../../src/content/examples.json';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EVIDENCE_IDS, contrast, tokens } from './design.helpers';
@@ -82,9 +83,11 @@ describe('the small pictures', () => {
     const names = readFileSync('src/ui/icons.tsx', 'utf8')
       .match(/PicName = ([^;]+);/)![1]!
       .match(/\w+/g)!;
-    expect(files.sort()).toEqual(names.map((n) => `${n}.webp`).sort());
+    const likes = Object.keys(examples).map((n) => `like-${n}`);
+    expect(files.sort()).toEqual([...names, ...likes].map((n) => `${n}.webp`).sort());
     const sizes = files.map((f) => readFileSync(`public/icons/${f}`).length);
-    expect(Math.max(...sizes)).toBeLessThanOrEqual(6 * 1024);
+    // The familiar things of a story are shown larger than a sign, one at a time.
+    files.forEach((f, i) => expect(sizes[i], f).toBeLessThanOrEqual((f.startsWith('like-') ? 14 : 6) * 1024));
     expect(sizes.reduce((a, b) => a + b)).toBeLessThanOrEqual(150 * 1024);
   });
   it('shows what is on its way, or did not come, in one way on every page', () => {

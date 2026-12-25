@@ -578,6 +578,7 @@ export default {
       evidence: ['icon-crying'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'দোষ মায়ের নয়।', still: 'pp-why-6' },
     { text: 'আজ রাতে দুই ঘণ্টা আপনি বাচ্চা দেখুন।', still: 'pp-lamp-2' },

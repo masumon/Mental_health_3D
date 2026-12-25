@@ -468,6 +468,7 @@ export default {
       evidence: ['msd-dpdr'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'অচেনা লাগে, তবু আপনি এখানেই আছেন।', still: 'un-onset-3' },
     { text: 'পা মাটিতে। কিছু একটা ছুঁয়ে দেখুন।', still: 'un-ground-2' },

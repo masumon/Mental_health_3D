@@ -508,6 +508,7 @@ export default {
       evidence: ['huntley-2019', 'who-lives-2014', 'refuge-supporter'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'আপনি ছোট নন। আপনাকে ছোট করা হচ্ছে।', still: 'hm-small-4' },
     { text: 'পুরুষের সঙ্গেও নির্যাতন হয়।', still: 'hm-belief-1' },

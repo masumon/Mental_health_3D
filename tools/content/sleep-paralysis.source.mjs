@@ -448,6 +448,7 @@ export default {
       evidence: ['nhs-stroke', 'bd-999'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'মন জেগেছে, শরীর এখনো ঘুমে।', still: 'sl-switch-3' },
     { text: 'শ্বাস চলে। একটু পর নিজেই ছাড়ে।', still: 'sl-weight-4' },

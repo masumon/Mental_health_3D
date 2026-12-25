@@ -337,6 +337,7 @@ export default {
       evidence: ['iocdf-islam', 'imams-bd-2025'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'ঠাট্টা চিকিৎসার পথ আটকায়।', still: 'wh-onset-4' },
     { text: 'আগে শোনা, পরে উপদেশ।', still: 'wh-friend-3' },

@@ -1,4 +1,4 @@
-const P: Record<string, string> = {
+export const P: Record<string, string> = {
   play: 'M8 5.5v13l11-6.5z',
   pause: 'M8 5.5v13M16 5.5v13',
   next: 'M6 6l8 6-8 6zM18 6v12',

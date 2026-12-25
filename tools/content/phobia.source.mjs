@@ -499,6 +499,7 @@ export default {
       evidence: ['mind-phobia-friends'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'ভয়টা বিপদের চেয়ে বড়, কষ্টটা তবু সত্যি।', still: 'ph-mock-5' },
     { text: 'এড়ালে তখন স্বস্তি, পরে ভয় বাড়ে।', still: 'ph-avoid-3' },

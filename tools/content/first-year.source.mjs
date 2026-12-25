@@ -497,6 +497,7 @@ export default {
       evidence: ['nhs-abuse', 'bd-dv-act-2010', 'bd-109'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'নতুন জায়গায় ক্লান্তি দুর্বলতা নয়।', still: 'fy-mind-5' },
     { text: 'আগে শুনুন, পরে বলুন।', still: 'fy-call-3' },

@@ -1,7 +1,7 @@
 // The small pictures that stand for a thing or a place, and the app's own icon.  node tools/icons/build.mjs [name ...]
 // Drawn by tools/icons/draw.py in Blender 4.5 (BLENDER=<path> if it is elsewhere), about 20 seconds. Signs for an action stay lines, in src/ui/icons.tsx.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -30,15 +30,17 @@ const draw = (size, names) =>
     stdio: 'ignore',
   });
 
-const small = ['home', 'body', 'book', 'lily', 'well', 'soso', 'low'].filter((n) => !only.length || only.includes(n));
+// The familiar things (like-...) are named in src/content/examples.json and shown larger than a sign.
+const likes = Object.keys(JSON.parse(readFileSync('src/content/examples.json', 'utf8')).examples).map((n) => `like-${n}`);
+const small = ['home', 'body', 'book', 'lily', 'well', 'soso', 'low', ...likes].filter((n) => !only.length || only.includes(n));
 if (small.length) draw(288, small);
 for (const n of small) {
   const { size } = await sharp(join(work, `${n}.png`))
-    .resize(120, 120)
+    .resize(likes.includes(n) ? 192 : 120)
     .webp({ quality: 82, alphaQuality: 90, effort: 6 })
     .toFile(`public/icons/${n}.webp`);
   console.log(n, (size / 1024).toFixed(1), 'KB');
-  if (size > 6 * 1024) throw new Error(`${n} is over 6 KB`);
+  if (size > (likes.includes(n) ? 14 : 6) * 1024) throw new Error(`${n} is too heavy`);
 }
 
 if (!only.length || only.includes('app')) {

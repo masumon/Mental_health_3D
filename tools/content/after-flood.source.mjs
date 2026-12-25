@@ -411,6 +411,7 @@ export default {
       evidence: ['nhs111w-ptsd', 'koyra-2020'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'শরীর পুরোনো বিপদ মনে রাখে।', still: 'af-inside-1' },
     { text: 'দুর্যোগে পড়া কারও অপরাধ নয়।', still: 'af-belief-3' },

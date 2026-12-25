@@ -389,6 +389,7 @@ export default {
       evidence: ['nhs-antidepressant-stop'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'ভাবনা আর কাজ বদলালে মনও বদলায়।', still: 'th-cbt-5' },
     { text: 'ভয় কমে ছোট ধাপে, এড়িয়ে নয়।', still: 'th-ladder-3' },

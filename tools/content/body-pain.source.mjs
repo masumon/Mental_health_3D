@@ -494,6 +494,7 @@ export default {
       evidence: ['nhs-health-anxiety', 'cntw-health-anxiety'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'রিপোর্ট ভালো হলেও কষ্ট সত্যি।', still: 'bp-onset-4' },
     { text: 'আগে শরীর দেখান, বিপদচিহ্নে দেরি নয়।', still: 'bp-first-2' },

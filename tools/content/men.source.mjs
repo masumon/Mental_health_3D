@@ -446,6 +446,7 @@ export default {
       evidence: ['rcpsych-depression'],
     },
   ],
+  today: 2,
   summary: [
     { text: '"কিছু হয়নি" অনেক সময় একটা ভারী বস্তা।', still: 'mn-sack-2' },
     { text: 'রাগের নিচে মন খারাপ থাকতে পারে।', still: 'mn-father-4' },

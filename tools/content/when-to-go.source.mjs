@@ -287,6 +287,7 @@ export default {
       evidence: ['nhs-low-mood'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'দুই সপ্তাহ পেরোলে বা কাজ আটকালে ডাক্তার।', still: 'wg-signs-2' },
     { text: 'নতুন মা হঠাৎ এলোমেলো হলে আজই হাসপাতাল।', still: 'wg-mother-5' },

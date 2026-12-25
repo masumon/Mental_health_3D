@@ -419,6 +419,7 @@ export default {
       evidence: ['alzheimers-society-say'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'বইটা হারায়নি, তাড়ায় হাতে আসছে না।', still: 'me-library-4' },
     { text: 'একবারে একটা কাজ, বাকিটা কাগজে।', still: 'me-son-3' },

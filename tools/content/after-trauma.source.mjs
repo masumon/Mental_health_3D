@@ -541,6 +541,7 @@ export default {
       evidence: ['nhs111w-ptsd', 'nhs-ptsd'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'পুরোনো স্মৃতি তারিখ ছাড়া ফেরে।', still: 'at-time-3' },
     { text: 'এখনকার একটা জিনিস ধরুন, দেখুন, শুনুন।', still: 'at-now-4' },

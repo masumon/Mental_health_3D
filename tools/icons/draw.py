@@ -180,7 +180,125 @@ def face(colour, mouth):
     tube([(x, on(x, z) - .015, z) for x, z in pts], .05, dark)
 
 
+# ---- familiar things that stand for what an organ does (src/content/examples.json)
+
+def ring(at, r, thick, m, axis='y'):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=thick, major_segments=64, minor_segments=16, location=at, rotation={'y': (math.pi / 2, 0, 0), 'x': (0, math.pi / 2, 0), 'z': (0, 0, 0)}[axis])
+    return put(bpy.context.object, m)
+
+
+def rod(at, r, deep, m, axis='z', top=None):
+    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=r, radius2=r if top is None else top, depth=deep, location=at, rotation={'z': (0, 0, 0), 'y': (math.pi / 2, 0, 0), 'x': (0, math.pi / 2, 0)}[axis])
+    o = put(bpy.context.object, m)
+    b = o.modifiers.new('b', 'BEVEL'); b.width = min(.03, deep / 4); b.segments = 3; b.limit_method = 'ANGLE'
+    return o
+
+
+def arc(at, r, m, a0, a1, thick=.045):
+    tube([(at[0] + r * math.cos(a0 + (a1 - a0) * t / 12), at[1], at[2] + r * math.sin(a0 + (a1 - a0) * t / 12)) for t in range(13)], thick, m)
+
+
+def car():
+    paint, glass, dark, light, sound = mat('#c9584a', .3), mat('#bfe0e4', .15), mat('#2c3a3a', .6), mat('#ffd98a', .3), mat('#e9b85e', .4)
+    box((0, 0, .52), (2.3, 1.0, .44), paint, .14)
+    box((-.08, 0, .92), (1.24, .88, .46), paint, .17)
+    box((-.08, -.42, .92), (1.0, .08, .28), glass, .05)
+    box((-.10, -.45, .92), (.07, .06, .32), paint, .01)
+    for x in (-.70, .70):
+        rod((x, -.46, .30), .27, .2, dark, 'y'); rod((x, -.57, .30), .13, .04, mat('#d8dedc', .3), 'y')
+        rod((x, .46, .30), .27, .2, dark, 'y')
+    for x in (-1.14, 1.14): box((x, -.32, .58), (.08, .22, .14), light, .03)
+    # A cat has just landed on the roof.
+    fur = mat('#5b5148', .8)
+    ball((-.12, -.05, 1.32), (.25, .15, .17), fur); ball((-.36, -.09, 1.47), (.125, .115, .115), fur)
+    for s in (-1, 1): rod((-.36 + s * .065, -.09, 1.59), .045, .10, fur, 'z', .005)
+    tube([(.10, -.05, 1.34), (.30, -.05, 1.42), (.30, -.05, 1.62), (.40, -.05, 1.70)], .035, fur)
+    for x in (-.24, 0): tube([(x, -.12, 1.28), (x, -.14, 1.14)], .04, fur)
+    for r in (.22, .40): arc((1.10, -.1, 1.02), r, sound, -.25, 1.35)
+    for r in (.22, .40): arc((-1.10, -.1, 1.02), r, sound, math.pi - 1.35, math.pi + .25)
+
+
+def pot():
+    clay, metal, ash, steam = mat('#a9836a', .8), mat('#aab4b8', .25), mat('#4b4541', .9), mat('#e8f1f0', .6)
+    metal.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = .55
+    # The stove of earth, its mouth black: the fire is out.
+    rod((0, 0, .26), 1.02, .52, clay, 'z', .86)
+    ball((0, -.90, .24), (.34, .16, .22), ash)
+    prof = [(.0, .50), (.45, .50), (.80, .66), (.95, .95), (.86, 1.24), (.66, 1.40), (.70, 1.48), (.84, 1.52)]
+    def wall(u, v):
+        x = v * (len(prof) - 1); i = min(int(x), len(prof) - 2); t = x - i
+        r = prof[i][0] * (1 - t) + prof[i + 1][0] * t; z = prof[i][1] * (1 - t) + prof[i + 1][1] * t
+        return (r * math.sin(math.pi * u), -r * math.cos(math.pi * u), z)
+    cloth(wall, metal, 96, 42, .03).modifiers.new('s', 'SUBSURF')
+    lid = ball((0, 0, 1.52), (.84, .84, .16), metal)
+    rod((0, 0, 1.72), .10, .12, mat('#2c3a3a', .5))
+    for k, x in enumerate((-.42, 0, .42)):
+        z = 1.92 + (.10 if k == 1 else 0)
+        tube([(x + .10 * math.sin(t * 1.25 + k), -.1, z + t * .11) for t in range(8)], .045, steam)
+
+
+def phones():
+    wall, roof, line = mat('#f0dcb8'), (mat('#c0684c', .45), mat('#3f8272', .45)), mat('#e9b85e', .4)
+    dark, light = mat('#2c3a3a', .4), mat('#bfe0e4', .2)
+    for s, r in ((-1, roof[0]), (1, roof[1])):
+        x = s * .98
+        box((x, 0, .42), (.92, .8, .84), wall, .03)
+        for t in (-1, 1): cloth(lambda u, v, t=t: (x + t * v * .58, u * .52, 1.24 - v * .42), r, 8, 6, .06)
+        # A telephone in each window.
+        box((x, -.42, .46), (.46, .06, .58), dark, .07); box((x, -.455, .49), (.36, .03, .40), light, .03)
+    for z, s in ((1.52, 1), (1.78, -1)):
+        pts = [(-.80 + 1.6 * t / 12, -.1, z + .20 * math.sin(math.pi * t / 12)) for t in range(13)]
+        tube(pts, .05, line)
+        a = Vector(pts[-1] if s > 0 else pts[0]); b = Vector(pts[-2] if s > 0 else pts[1]); d = (a - b).normalized()
+        up = Vector((-d.z, 0, d.x))
+        for k in (-1, 1): tube([tuple(a + d * .04), tuple(a - d * .20 + up * .17 * k)], .05, line)
+
+
+def brake():
+    steel, grip, lever = mat('#c9d2d4', .25), mat('#3a4746', .7), mat('#e9b85e', .35)
+    steel.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = .5
+    tube([(-1.25, 0, .35), (-.6, 0, .52), (0, 0, .30), (.6, 0, .52), (1.25, 0, .35)], .075, steel)
+    rod((0, 0, -.05), .10, .7, steel)
+    for s in (-1, 1):
+        tube([(s * .78, 0, .485), (s * 1.02, 0, .425), (s * 1.30, 0, .345)], .135, grip)
+        tube([(s * .52, -.10, .46), (s * .70, -.34, .36), (s * 1.0, -.40, .26), (s * 1.26, -.42, .18)], .055, lever)
+        tube([(s * .50, -.06, .44), (s * .34, -.12, .05), (s * .08, -.10, -.30)], .025, mat('#2c3a3a', .5))
+    ball((0, -.13, .34), (.17, .10, .17), mat('#ffd98a', .3))
+
+
+def rickshaw():
+    hood, frame, seat, dark = mat('#c9584a', .5), mat('#3f8272', .35), mat('#e9b85e', .5), mat('#2c3a3a', .6)
+    for x, y in ((-.72, -.42), (-.72, .42), (.98, 0)):
+        ring((x, y, .42), .40, .045, dark); rod((x, y, .42), .06, .14, frame, 'y')
+        for k in range(6):
+            a = k * math.pi / 6; tube([(x - .38 * math.cos(a), y, .42 - .38 * math.sin(a)), (x + .38 * math.cos(a), y, .42 + .38 * math.sin(a))], .012, mat('#c9d2d4', .3))
+    box((-.66, 0, .80), (.62, .84, .16), seat, .05); box((-.95, 0, 1.06), (.12, .84, .44), seat, .05)
+    # The hood, open to the front, with its ribs.
+    def cover(u, v):
+        a = math.radians(188 - v * 118)
+        return (-.62 + .64 * math.cos(a), u * .46, 1.10 + .70 * math.sin(a))
+    cloth(cover, hood, 8, 32, .04)
+    for v in (0, .33, .66, 1): tube([(cover(-1, v)[0], u * .48, cover(-1, v)[2] + .02) for u in (-1, 0, 1)], .03, seat)
+    tube([(-.72, 0, .42), (.10, 0, .46), (.52, 0, .90)], .045, frame); tube([(.10, 0, .46), (.80, 0, .98)], .045, frame); tube([(.98, 0, .42), (.80, 0, 1.04)], .045, frame)
+    box((.42, 0, .98), (.30, .18, .08), dark, .03); tube([(.78, -.30, 1.10), (.80, 0, 1.06), (.78, .30, 1.10)], .035, dark)
+
+
+def wheel():
+    dark, steel, road = mat('#33413f', .5), mat('#c9d2d4', .3), mat('#ffd98a', .4)
+    ring((0, 0, 0), .92, .11, dark)
+    for a in (-.15, math.pi + .15, -math.pi / 2): tube([(.18 * math.cos(a), -.02, .18 * math.sin(a)), (.86 * math.cos(a), 0, .86 * math.sin(a))], .085, steel)
+    rod((0, -.04, 0), .27, .16, dark, 'y')
+    ball((0, -.13, 0), (.13, .05, .13), road)
+    skin, sleeve = mat('#a8714f', .5, .1, .2), mat('#4f9277', .7)
+    for s in (-1, 1):
+        a = math.pi / 2 - s * 1.05; x, z = .92 * math.cos(a), .92 * math.sin(a)
+        ball((x, -.07, z), (.19, .17, .21), skin)
+        for k in range(4): ball((x + s * (.05 - k * .012), -.19, z + .12 - k * .075), (.105, .06, .045), skin)
+        tube([(x + s * .10, .02, z - .12), (x + s * .26, .10, z - .62), (x + s * .20, .16, z - 1.02)], .15, sleeve)
+
+
 THINGS = {
+    'like-alarm': car, 'like-pot': pot, 'like-phone': phones, 'like-brake': brake, 'like-run': rickshaw, 'like-driver': wheel,
     'home': home, 'body': body, 'book': book, 'lily': lily,
     'well': lambda: face('#9ccfae', lambda t: -.44 + .20 * t * t),
     'soso': lambda: face('#efcb85', lambda t: -.34),
@@ -213,7 +331,7 @@ for name in only or THINGS:
         if o.parent is None and o is not root: o.parent = root
     root.scale = (k, k, k); root.location = -mid * k
     lights()
-    turn, rise = {'body': (0, 8), 'well': (-10, 8), 'soso': (-10, 8), 'low': (-10, 8), 'app': (0, 24), 'lily': (0, 30), 'book': (0, 42)}.get(name, (-24, 20))
+    turn, rise = {'body': (0, 8), 'well': (-10, 8), 'soso': (-10, 8), 'low': (-10, 8), 'app': (0, 24), 'lily': (0, 30), 'book': (0, 42), 'like-driver': (0, 6), 'like-phone': (0, 14), 'like-brake': (0, 28)}.get(name, (-24, 20))
     a, e = math.radians(turn), math.radians(rise)
     away = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera = cam

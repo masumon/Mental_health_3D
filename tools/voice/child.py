@@ -23,3 +23,20 @@ def shape(x, sr, how, mood):
     sound = parselmouth.Sound(x.astype(np.float64), sr)
     out = call(sound, "Change gender", lo, hi, how["formants"], how["pitch"][mood], 1.0, how["duration"])
     return out.values[0].astype(np.float32)
+
+
+def older(x, sr, how):
+    """An old person from a grown reader: slower, a little lower and a little darker. No shaking is put in: it would be a mask.
+    `how` is an entry of cast.json `elders`. With age people speak more slowly; the rest is kept slight, so that it stays a person."""
+    import numpy as np
+    try:
+        import parselmouth
+        from parselmouth.praat import call
+    except ImportError:
+        sys.exit("The old voices need one more free package: pip install -r tools/voice/requirements.txt")
+    lo, hi = how["search"]
+    sound = parselmouth.Sound(np.asarray(x, np.float64), sr)
+    f = sound.to_pitch(pitch_floor=lo, pitch_ceiling=hi).selected_array["frequency"]
+    mid = float(np.median(f[f > 0])) if (f > 0).any() else 0.0  # 0 leaves the pitch as it is
+    out = call(sound, "Change gender", lo, hi, how["formants"], mid * how["lower"], 1.0, how["duration"])
+    return out.values[0].astype(np.float32)

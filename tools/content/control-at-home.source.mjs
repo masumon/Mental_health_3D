@@ -462,6 +462,7 @@ export default {
       evidence: ['who-lives-2014', 'womensaid-talk', 'refuge-supporter'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'টাকা, ফোন, দরজা আটকানোও নির্যাতন।', still: 'co-signs-2' },
     { text: 'দোষ আপনার নয়। যে করে, দায় তার।', still: 'co-room-4' },

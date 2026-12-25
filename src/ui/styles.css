@@ -492,6 +492,32 @@ details[open] > summary::before {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+/* The end of a story: what was understood and one thing to do, side by side; the rest as plain lines. */
+.cards.two {
+  grid-template-columns: 1fr 1fr;
+}
+.cards.two h2 {
+  margin: 0;
+  font-size: var(--t-s);
+  line-height: var(--lh-row);
+  color: var(--dim);
+}
+.keep {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--g-s);
+}
+.keep li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--g-s);
+  align-items: center;
+  line-height: var(--lh-row);
+}
+.keep svg {
+  color: var(--dim);
+}
 .foot {
   font-size: var(--t-s);
   color: var(--dim);
@@ -1548,9 +1574,45 @@ i {
   bottom: var(--above);
   z-index: 2;
 }
+/* What stands beside the picture for one line: a familiar thing, or what the person wants. The small body keeps the other corner. */
+.beside {
+  position: absolute;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: var(--above);
+  z-index: 2;
+  margin: 0;
+  max-width: calc(100% - 110px);
+  display: flex;
+  align-items: center;
+  gap: var(--g-s);
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--r-m);
+  background: rgb(var(--shade) / 0.88);
+  color: var(--stage-text);
+  font: 600 var(--t-m)/var(--lh-row) var(--head);
+  animation: beside var(--slow) ease both;
+}
+.beside img {
+  width: 76px;
+  height: 76px;
+}
+.beside svg {
+  color: rgb(var(--spot));
+}
+.beside small {
+  display: block;
+  color: inherit;
+  font: 400 var(--t-xs)/var(--lh-row) var(--body);
+}
+@keyframes beside {
+  from {
+    opacity: 0;
+  }
+}
 /* Lying down, the words leave room at both sides, and above them there is none. */
 @media (orientation: landscape) and (max-height: 520px) {
-  .mini {
+  .mini,
+  .beside {
     bottom: max(10px, env(safe-area-inset-bottom));
   }
 }
@@ -1667,8 +1729,68 @@ i {
   font-size: var(--t-m);
   line-height: var(--lh-read);
 }
+.why {
+  display: grid;
+  gap: var(--g-s);
+  margin: 0;
+  padding: 12px 14px;
+  width: 100%;
+  border-radius: var(--r-m);
+  background: var(--surface-2);
+  text-align: start;
+}
+.why div {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  gap: var(--g-s);
+  align-items: baseline;
+}
+.why dt {
+  font-size: var(--t-s);
+  color: var(--dim);
+}
+.why dd {
+  margin: 0;
+  font-size: var(--t-m);
+  line-height: var(--lh-row);
+}
 .intro .btn {
   width: min(100%, 22rem);
+}
+/* On a short phone the way to begin, and the way to calm, are in sight without scrolling. */
+@media (max-height: 700px) {
+  .why {
+    gap: var(--g-xs);
+    padding: 8px 12px;
+  }
+  .why dd,
+  .intro p {
+    font-size: var(--t-s);
+    line-height: var(--lh-row);
+  }
+  .intro {
+    gap: var(--g-xs);
+    padding-bottom: 0;
+  }
+  .intro h2 {
+    font-size: var(--t-xl);
+  }
+  .intro > small {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .over > .intro {
+    width: min(100%, 44rem);
+  }
+  .why {
+    grid-template-columns: 3fr 3fr 1fr;
+  }
+  .why div {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--g-xs);
+  }
 }
 .over .caption {
   text-align: center;

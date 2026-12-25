@@ -17,7 +17,7 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
     assert.equal(seen, 'visible', `scene ${i} is drawn`);
   }
   for (const [at_, ask, pick, reply, next] of [
-    [2, 'আপনার কোথায় ধরে থাকে?', 'মাথা', /একবার ডাক্তার দেখান/, 'te-knot'],
+    [3, 'আপনার কোথায় ধরে থাকে?', 'মাথা', /একবার ডাক্তার দেখান/, 'te-night'],
     [5, 'আপনি মেয়ের জায়গায় হলে কী বলতেন?', 'তোমার পাশে একটু বসি?', /আগে পাশে বসা/, 'te-belief'],
     [7, 'কোন সুতাটা আগে ধরবেন?', 'কিস্তির টাকা', /আজকের কাজ একটাই/, 'te-walk'],
   ]) {

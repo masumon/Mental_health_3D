@@ -3,6 +3,7 @@
   python tools/voice/make.py get                      fetch the model once (about 1.7 GB)
   python tools/voice/make.py list                     what there is to say, by voice and tone
   python tools/voice/make.py try --voice nina         a few lines to listen to first; girl and boy are the children
+  python tools/voice/make.py samples                  a minute with all six kinds of voice, voice-build/samples/six.mp3
   python tools/voice/make.py make [--only low-mood]   speak every line; stop it any time, it goes on where it was
   python tools/voice/make.py redo lo-outside-3 ...    other takes of lines you did not like
   python tools/voice/make.py pack                     put the finished files into the app (only when cleared)
@@ -101,6 +102,9 @@ def for_the_ear(text):
 def reading(id_, voice, tone):
     """How a line is read: the model's voice, the style, how free, and for a child what makes the voice small."""
     t, child = CAST["tones"][tone], CAST["children"].get(voice)
+    old = CAST["elders"].get(voice)
+    if old:
+        return old["from"], t["style"], t["temp"], old, None
     if not child:
         return voice, t["style"], t["temp"], None, None
     mood = CAST["child_lines"].get(id_, "curious")
@@ -135,7 +139,7 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
     import numpy as np
     import soundfile as sf
     import polish
-    from child import shape
+    from child import older, shape
     from libra import Libra
     if not (MODEL / "onnx" / "talker.onnx").exists() and not (MODEL / "talker.onnx").exists():
         sys.exit("The model is not here yet: python tools/voice/make.py get")
@@ -160,7 +164,7 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
             if raw is None:
                 continue
             if child:
-                raw = shape(raw, tts.rate, child, mood)
+                raw = shape(raw, tts.rate, child, mood) if mood else older(raw, tts.rate, child)
             x = polish.clean(raw, tts.rate)
             bad, about = score(x, raw, tts.rate, said)
             if ears:
@@ -180,6 +184,25 @@ def speak(todo, takes, out, first_seed=1, ears=None, again=False):
         log.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{k}/{len(todo)} {id_} {voice} {tone} take {seed} {about['seconds']} s")
     return done
+
+
+def samples(all_, takes):
+    """One minute to listen to before thousands of lines are made: every kind of voice, two or three lines of the app each."""
+    import numpy as np
+    import soundfile as sf
+    by, out = {x[1]: x for x in all_}, OUT / "samples"
+    todo = [("six", f"{who}-{i}", by[id_][2], voice, by[id_][4]) for who, (voice, *ids) in CAST["samples"].items() for i, id_ in enumerate(ids, 1)]
+    speak(todo, takes, out)
+    parts, rate = [], None
+    for _, id_, *_ in todo:
+        file = out / "six" / f"{id_}.mp3"
+        if not file.exists():
+            sys.exit(f"{id_} was not made")
+        x, rate = sf.read(file, dtype="float32")
+        last = parts and not id_.endswith("-1")
+        parts += [np.zeros(int((0.3 if last else 1.2) * rate), np.float32), x]
+    sf.write(out / "six.mp3", np.concatenate(parts), rate, format="MP3", bitrate_mode="CONSTANT", compression_level=MP3_48)
+    print(f"{out / 'six.mp3'}: {sum(map(len, parts)) / rate:.0f} s, {', '.join(CAST['samples'])}")
 
 
 # libsndfile maps 0..1 onto the bit rates of the format; at 24 kHz they run from 160 down to 8 kbit/s.
@@ -236,7 +259,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("do", choices=["get", "list", "try", "make", "redo", "pack"])
+    p.add_argument("do", choices=["get", "list", "try", "samples", "make", "redo", "pack"])
     p.add_argument("ids", nargs="*", help="for redo: ids of lines")
     p.add_argument("--only", nargs="*", help="lessons, or calm, help, body")
     p.add_argument("--voice", help="for try: another voice, or girl, boy")
@@ -267,6 +290,10 @@ def main():
         print(f"{len(all_)} lines, {sum(len(x[2]) for x in all_)} letters")
         return
     ears = listener() if a.check else None
+    if a.do == "samples" or a.do == "make" and not (OUT / "samples" / "six.mp3").exists():
+        samples(list(lines()), a.takes)
+        if a.do == "samples":
+            return
     if a.do == "try":
         grown = ("calm-1-b", "calm-2-a", "calm-2-b", "help-danger-1", "help-alone-1", "help-alone-2", "breath-out")
         kids = ("cf-onset-3", "cf-cloud-2", "cf-close-3", "om-morning-3", "an-home-4", "om-close-6")  # Tuni, then Tutul

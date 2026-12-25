@@ -413,6 +413,7 @@ export default {
       evidence: ['healthy-respect-consent', 'unwomen-vaw-faq'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'চুপ থাকলে দূরত্ব বাড়ে। একটা কথা কমায়।', still: 'mh-talk-6' },
     { text: 'বীর্য বের হলে শরীর ক্ষয় হয় না।', still: 'mh-sign-4' },

@@ -516,6 +516,7 @@ export default {
       evidence: ['nhs-tiredness', 'owh-caregiver'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'জমে থাকা কাপগুলো হালিমার না পাওয়া সময়।', still: 'cg-onset-7' },
     { text: 'রাগ এলে সরে দাঁড়ান, তারপর কাউকে বলুন।', still: 'cg-snap-9' },

@@ -526,6 +526,7 @@ export default {
       evidence: ['nhs-baby-moves'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'ভয় পাওয়া মানে খারাপ মা হওয়া নয়।', still: 'pr-drops-6' },
     { text: 'ভয়টা মুখে বলুন।', still: 'pr-say-3' },

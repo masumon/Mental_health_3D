@@ -507,6 +507,7 @@ export default {
       evidence: ['emghs-family', 'nhs-gambling'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'হারানো টাকা তোলার তাড়াই ফাঁদ।', still: 'gm-onset-4' },
     { text: 'মাঝে মাঝে জেতা মনকে আটকে রাখে।', still: 'gm-brain-2' },

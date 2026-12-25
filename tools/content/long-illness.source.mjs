@@ -565,6 +565,7 @@ export default {
       evidence: ['ny-disability'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'মন যত গুটিয়ে যায়, শাটার তত নামে।', still: 'lg-onset-7' },
     { text: 'মন আর শরীর একে অন্যকে টানে, দুই দিকেই।', still: 'lg-loop-6' },

@@ -529,10 +529,11 @@ export default {
       evidence: ['bd-child-marriage-2017', 'bd-1098'],
     },
   ],
+  today: 2,
   summary: [
-    { text: 'দুই ঘরে একই ভেজা হাত।', still: 'bm-onset-4' },
+    { text: 'হাত ভেজে দুই ঘরেই। ভয় দুজনেরই।', still: 'bm-onset-4' },
     { text: 'একই প্রশ্ন, থালা ভরা পাথর।', still: 'bm-asked-5' },
-    { text: 'আগে পাঁচটা কথা।', still: 'bm-talk-3' },
+    { text: 'বিয়ের আগে পাঁচটা কথা বলুন।', still: 'bm-talk-3' },
     { text: 'সময় চাওয়া যায়, না-ও বলা যায়।', still: 'bm-mind-3' },
     { text: 'জোর করলে ১০৯, বিপদে ৯৯৯।', still: 'bm-help-5' },
   ],

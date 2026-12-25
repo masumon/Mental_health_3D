@@ -440,6 +440,7 @@ export default {
       evidence: ['esafety-sextortion', 'bd-cyber-2026'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'লজ্জা যত ভারী, চাকা তত জোরে ঘোরে।', still: 'sc-onset-7' },
     { text: 'দেখা মানেই রোগ নয়। অভ্যাস বদলানো যায়।', still: 'sc-belief-2' },

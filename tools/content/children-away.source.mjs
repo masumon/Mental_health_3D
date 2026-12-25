@@ -409,6 +409,7 @@ export default {
       evidence: ['nhs-helping-others'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'গরমের ঝলক, ভাঙা ঘুম সত্যি। দোষ নয়।', still: 'ca-heat-1' },
     { text: 'ফোনের সময়, হাঁটা, একটা দল।', still: 'ca-belief-4' },

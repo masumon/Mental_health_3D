@@ -1,7 +1,7 @@
 // Authoring source: Rahima's worries. The pictures carry the story and the voice explains.
 // Script outline: research topic T02. People and lines are composed examples, and the app says so.
 import { all, back, brain, calm, CORTEX, inner, into, outside, person, rising, start } from './shared.mjs';
-import { moment } from './body.mjs';
+import { leave, like, moment } from './body.mjs';
 
 const tense = { heartRate: 82, breathRate: 16, breathDepth: 0.4, tension: 0.35 };
 const shiuli = { voice: 'companion', who: 'near' };
@@ -13,13 +13,14 @@ const tight = { ...person, ...all(CORTEX, 'solid'), stomach: 'solid', adrenals: 
 export default {
   schemaVersion: '1.1.0',
   id: 'tension',
-  version: '0.6.0',
+  version: '0.7.0',
   title: 'টেনশন ও দুশ্চিন্তা',
   subtitle: 'রহিমার উঠান',
   audience: 'যাঁর মাথায় চিন্তা থামে না, আর যিনি তাঁর ঘরের মানুষ',
   ages: ['teen', 'adult', 'older'],
   contentNote: 'এখানে ঋণের চিন্তা, শরীরের কষ্ট আর না ঘুমানো রাত আছে। অস্বস্তি লাগলে থামুন, বা পরে আসুন। রহিমা বানানো চরিত্র।',
   objectives: ['দুশ্চিন্তা শরীর আর ঘুমকে কীভাবে ধরে', 'একটা একটা করে চিন্তার জট খোলা', 'কখন ডাক্তার দেখাবেন'],
+  want: { text: 'কিস্তিটা সময়ে দিতে', icon: 'calendar', at: 'te-onset-2' },
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।',
   scenes: [
     {
@@ -47,6 +48,36 @@ export default {
       ],
     },
     {
+      id: 'te-knot',
+      title: 'জট',
+      beat: 'thoughts',
+      lens: 'inside',
+      setting: 'rural',
+      state: start('uthan', 'knot', { ...alone, poses: { hero: 'awake' }, mood: 0.15 }, { physiology: tense }),
+      segments: [
+        { text: 'কিস্তির টাকাটা কোথায় পাব?', ev: ['wahid-2021', 'selim-2010'], ...inner, cue: { ease: 3, stage: { stretch: 0.32 } } },
+        { text: 'ছেলেটা ফোন ধরে না কেন?', ev: ['nhs-gad'], ...inner, cue: { view: 'face', stage: { stretch: 0.6 } } },
+        {
+          text: 'আমার যদি বড় অসুখ হয়?',
+          ev: ['nhs-gad'],
+          ...inner,
+          cue: { view: 'knot', physiology: rising, ease: 5, stage: { stretch: 0.85, mood: 0.3, poses: { hero: 'cramp' } } },
+        },
+        {
+          text: 'একটা সুতা টানলে আরেকটা জড়িয়ে যায়।',
+          ev: ['nhs-gad', 'nice-gad-assess'],
+          cue: { view: 'body', stage: { stretch: 1, poses: { hero: 'press' } } },
+        },
+        { text: 'থামতে বললেও থামে না।', ev: ['nice-gad-assess', 'nhs-gad'], cue: moment('fear-loop') },
+        {
+          id: 'te-knot-5b',
+          text: 'এটা দুর্বলতা নয়।',
+          ev: ['nice-gad-assess', 'nhs-gad'],
+          cue: leave('face', { stretch: 0.6 }, { physiology: tense }),
+        },
+      ],
+    },
+    {
       id: 'te-body',
       title: 'শরীর টের পায় আগে',
       beat: 'body',
@@ -67,20 +98,43 @@ export default {
         },
         { text: 'চলুন, ভেতরে দেখি।', ev: [], cue: into('person', tight, { glow: [] }) },
         {
-          text: 'মন বিপদ ভাবলে শরীর তৈরি হয়। পেশি শক্ত হয়, বুক একটু জোরে চলে।',
+          text: 'মন বিপদ ভাবলে মস্তিষ্ক শরীরকে তৈরি হতে বলে।',
           ev: ['apa-stress', 'openstax-ans'],
-          cue: { view: 'upper', paths: ['sympathetic', 'motor'] },
+          cue: { ...moment('alarm-brain'), physiology: tense },
         },
-        { text: 'বিপদ কেটে গেলে শরীর ঢিলা হয়। চিন্তা না থামলে সেই টান থেকে যায়।', ev: ['apa-stress'], cue: { view: 'torso' } },
+        {
+          id: 'te-body-5a',
+          text: 'স্নায়ু বেয়ে ডাক যায়। বুক একটু জোরে চলে।',
+          ev: ['apa-stress', 'openstax-ans'],
+          cue: { ...moment('nerve-rush'), physiology: rising },
+        },
+        {
+          id: 'te-body-5b',
+          text: 'ঘাড় আর কাঁধের পেশি শক্ত হয়ে থাকে।',
+          ev: ['apa-stress'],
+          cue: { ...moment('muscles-tight'), physiology: rising },
+        },
+        {
+          id: 'te-body-5c',
+          text: 'পেটও অস্থির হয়।',
+          ev: ['apa-stress', 'konturek-2011'],
+          cue: { ...moment('belly-knot'), physiology: tense },
+        },
+        {
+          text: 'বিপদ কেটে গেলে শরীর ঢিলা হয়। চিন্তা না থামলে সেই টান থেকে যায়।',
+          ev: ['apa-stress'],
+          cue: { ...moment('cortisol'), physiology: tense },
+        },
+        { id: 'te-body-6b', ...like('pot') },
         {
           text: 'এই কষ্ট বানানো নয়।',
           ev: ['hossain-2025', 'apa-stress'],
-          cue: back('face', { poses: { hero: 'press' }, glow: ['hot-head'] }),
+          cue: leave('face', { glow: ['hot-belly'] }, { physiology: tense }),
         },
         {
           text: 'হঠাৎ প্রচণ্ড মাথাব্যথা, শরীরের এক পাশ অবশ, বা কথা জড়িয়ে গেলে দেরি নয়। ৯৯৯ নম্বরে ফোন করুন।',
           ev: ['nhs-wales-headache', 'nhs-stroke', 'bd-999'],
-          cue: { overlay: 'emergency' },
+          cue: { overlay: 'emergency', stage: { poses: { hero: 'press' }, glow: ['hot-head'] } },
         },
       ],
       interaction: {
@@ -116,38 +170,8 @@ export default {
       },
     },
     {
-      id: 'te-knot',
-      title: 'জট',
-      beat: 'thoughts',
-      lens: 'inside',
-      setting: 'rural',
-      state: start('uthan', 'knot', { ...alone, poses: { hero: 'awake' }, mood: 0.15 }, { physiology: tense }),
-      segments: [
-        { text: 'কিস্তির টাকাটা কোথায় পাব?', ev: ['wahid-2021', 'selim-2010'], ...inner, cue: { ease: 3, stage: { stretch: 0.32 } } },
-        { text: 'ছেলেটা ফোন ধরে না কেন?', ev: ['nhs-gad'], ...inner, cue: { view: 'face', stage: { stretch: 0.6 } } },
-        {
-          text: 'আমার যদি বড় অসুখ হয়?',
-          ev: ['nhs-gad'],
-          ...inner,
-          cue: { view: 'knot', physiology: rising, ease: 5, stage: { stretch: 0.85, mood: 0.3, poses: { hero: 'cramp' } } },
-        },
-        {
-          text: 'একটা সুতা টানলে আরেকটা জড়িয়ে যায়।',
-          ev: ['nhs-gad', 'nice-gad-assess'],
-          cue: { view: 'body', stage: { stretch: 1, poses: { hero: 'press' } } },
-        },
-        { text: 'থামতে বললেও থামে না।', ev: ['nice-gad-assess', 'nhs-gad'], cue: moment('fear-loop') },
-        {
-          id: 'te-knot-5b',
-          text: 'এটা দুর্বলতা নয়।',
-          ev: ['nice-gad-assess', 'nhs-gad'],
-          cue: { ...back('face', { poses: { hero: 'tired' }, stretch: 0.6 }), labels: [], narrow: 0, physiology: tense },
-        },
-      ],
-    },
-    {
       id: 'te-night',
-      title: 'রাতের পাহারাদার',
+      title: 'রাত দুইটা',
       beat: 'clear-thinking',
       lens: 'inside',
       setting: 'rural',
@@ -155,7 +179,7 @@ export default {
       segments: [
         { text: 'রাত দুইটা। সবাই ঘুমে। রহিমা জেগে।', ev: ['nhs-gad', 'wahid-2021'] },
         {
-          text: 'মাথার ভেতরেও যেন একজন পাহারাদার আছে। তার কাজ বিপদ খোঁজা।',
+          text: 'বাইরে পাহারাদার হাঁটেন। রহিমার মাথাও জেগে জেগে বিপদ খোঁজে।',
           ev: ['richards-2020'],
           cue: { view: 'watch', stage: { away: [] } },
         },
@@ -164,16 +188,26 @@ export default {
         {
           text: 'দুশ্চিন্তায় বিপদ খোঁজার পথগুলো বেশি সজাগ থাকে। শুয়ে থাকলেও শরীর পুরো বিশ্রাম পায় না।',
           ev: ['richards-2020'],
-          cue: { ...into('network', brain, { glow: [] }), cut: 1, paths: ['threat-network'], highlight: ['amygdala', 'insula'] },
+          cue: { ...moment('wide-awake', { stage: { glow: [] } }), physiology: rising },
         },
-        { text: 'ঘুম না হলে পরদিন সে আরও সহজে চমকায়।', ev: ['goldstein-2013', 'richards-2020'], cue: { view: 'brain' } },
         {
-          text: 'সে খারাপ নয়। সে শুধু ক্লান্ত।',
+          text: 'ঘুম না হলে পরদিন মানুষ আরও সহজে চমকায়।',
+          ev: ['goldstein-2013', 'richards-2020'],
+          cue: { ...moment('thinking-dims'), physiology: tense, narrow: 0 },
+        },
+        {
+          id: 'te-night-6b',
+          text: 'চিন্তায় ঘুম কমে। কম ঘুমে চিন্তা আরও বাড়ে।',
           ev: ['richards-2020'],
-          cue: { ...back('watch', { poses: { guard: 'sit' } }), physiology: tense },
+          cue: { ...moment('body-watched'), physiology: tense },
+        },
+        {
+          text: 'এটা রহিমার দোষ নয়। শরীর আর মন শুধু ক্লান্ত।',
+          ev: ['richards-2020'],
+          cue: leave('watch', { poses: { guard: 'sit' } }, { physiology: tense }),
         },
       ],
-      note: 'পাহারাদার একটা উপমা। ভয় মস্তিষ্কের একটা মাত্র জায়গা থেকে আসে না।',
+      note: 'ভয় মস্তিষ্কের একটা মাত্র জায়গা থেকে আসে না।',
     },
     {
       id: 'te-outside',
@@ -190,12 +224,12 @@ export default {
           ev: ['wahid-2021'],
           cue: { view: 'three', stage: { stretch: 1, mood: 0.2 } },
         },
-        { text: 'প্রেশার চেহারা দেখে বোঝা যায় না। মেপে জানতে হয়।', ev: ['nhs-high-bp'], cue: { view: 'pair', stage: { stretch: 0 } } },
+        { text: 'প্রেশার চেহারা দেখে বোঝা যায় না। মেপে জানতে হয়।', ev: ['nhs-high-bp'], cue: moment('blood-flow', { physiology: tense }) },
         {
           id: 'te-outside-5',
-          text: '"এত চিন্তা কোরো না" বলে লাভ হয় না। পাশে বসে শুনুন।',
+          text: '“এত চিন্তা কোরো না” বলে লাভ হয় না। পাশে বসে শুনুন।',
           ev: ['nice-gad-assess', 'nhs-helping-others'],
-          cue: { view: 'near' },
+          cue: leave('near', { stretch: 0.6 }, { physiology: tense }),
         },
       ],
       interaction: {
@@ -257,25 +291,25 @@ export default {
         {
           text: 'শুধু মাথাব্যথার বড়ি খেয়ে গেলে আসল কষ্টটা থেকে যায়। বেশি বড়িতে মাথাও ধরে।',
           ev: ['nhs-wales-headache'],
-          cue: { view: 'body', stage: { place: 'uthan', away: [], poses: { hero: 'press' }, glow: ['hot-head'] } },
+          cue: moment('head-tight', { physiology: tense, stage: { place: 'uthan', away: [], poses: { hero: 'press' } } }),
         },
         {
           id: 'te-belief-4b',
           text: 'জর্দা, গুল বা সিগারেটে একটু আরাম লাগে।',
           ev: ['nhs-smoking-stress', 'cdc-smokeless', 'medline-nicotine', 'bd-smokeless-2016'],
-          cue: { view: 'by', stage: { glow: [] } },
+          cue: leave('by', { glow: [], poses: { hero: 'toLeft' } }),
         },
         {
           id: 'te-belief-4d',
           text: 'নেশাটা নামলেই অস্থিরতা ফিরে আসে।',
           ev: ['nhs-smoking-stress', 'cdc-smokeless', 'medline-nicotine', 'bd-smokeless-2016'],
-          cue: moment('pull', { stage: { poses: { hero: 'sit' } } }),
+          cue: moment('pull'),
         },
         {
           id: 'te-belief-4c',
           text: 'ছাড়তে পারলে দুশ্চিন্তা কমে বলেই দেখা গেছে। মনের ওষুধ চললে আগে ডাক্তারকে জানান।',
           ev: ['nhs-stopping-smoking'],
-          cue: { ...back('pair', { poses: { hero: 'toLeft' } }), labels: [], narrow: 0, physiology: calm },
+          cue: moment('settled', { physiology: calm }),
         },
       ],
     },
@@ -325,7 +359,7 @@ export default {
           {
             text: 'ছেলের ফোন',
             cue: { view: 'knot', stage: { stretch: 0.7, glow: ['thread-son'], poses: { hero: 'sit' } } },
-            reply: 'এখন একটা বার্তা, আর সন্ধ্যায় আবার ফোন। মাঝের সময়টুকু আপনার।',
+            reply: 'এখন একটা মেসেজ, আর সন্ধ্যায় আবার ফোন। মাঝের সময়টুকু আপনার।',
             evidence: ['nhs-worries'],
           },
           {
@@ -347,11 +381,11 @@ export default {
       segments: [
         { text: 'রোজ একটু হাঁটলে দুশ্চিন্তা কিছুটা কমতে পারে।', ev: ['who-anxiety', 'nhs-gad'] },
         { text: 'কথা বলতে বলতে হাঁটলে আরও ভালো। মনের কথাটা বের হয়।', ev: ['nhs-gad'], cue: { view: 'side' } },
-        { text: 'ঘুম আর খাওয়ার সময়টা রোজ এক রাখার চেষ্টা করুন। চা একটু কমান।', ev: ['who-anxiety', 'nhs-gad'], cue: { view: 'feet' } },
+        { text: 'রোজ একই সময়ে ঘুমান, একই সময়ে খান। চা একটু কমান।', ev: ['who-anxiety', 'nhs-gad'], cue: moment('day-light') },
         {
           text: 'নিজে নিজে ঘুমের বড়ি শুরু করবেন না, অভ্যাস হয়ে যেতে পারে। রোজ খেলে হঠাৎ বন্ধও নয়। আগে ডাক্তারকে বলুন।',
           ev: ['who-anxiety', 'nhs-diazepam'],
-          cue: { view: 'face' },
+          cue: leave('face'),
         },
         { text: 'অনেকখানি পথ। আজ শুধু এটুকু।', ev: [], cue: { view: 'away' } },
       ],
@@ -366,34 +400,45 @@ export default {
       segments: [
         null,
         {
-          text: 'আগে প্রেশার মাপি। শরীরের অন্য কারণ আছে কি না, সেটাও দেখি।',
+          text: 'আগে প্রেশার মাপি।',
           ev: ['nhs-high-bp', 'nice-cg113-public'],
           ...doctor,
           cue: { view: 'talk', stage: { glow: ['pressure'] } },
         },
         {
+          id: 'te-help-2b',
+          text: 'শরীরের অন্য কোনো কারণ আছে কি না, সেটাও দেখি।',
+          ev: ['nhs-high-bp', 'nice-cg113-public'],
+          ...doctor,
+          cue: moment('thyroid', { stage: { glow: [] } }),
+        },
+        {
           text: 'এতটা দুশ্চিন্তারও চিকিৎসা আছে। আপনার দোষ নয়।',
           ev: ['who-anxiety', 'nhs-gad'],
           ...doctor,
-          cue: { view: 'doctor', stage: { glow: [] } },
+          cue: leave('doctor'),
         },
-        { text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ওষুধও, ডাক্তারের পরামর্শে।', ev: ['who-anxiety', 'nhs-gad'], cue: { view: 'pair' } },
+        {
+          text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ওষুধও, ডাক্তারের পরামর্শে।',
+          ev: ['who-anxiety', 'nhs-gad'],
+          cue: moment('second-look', { physiology: calm }),
+        },
         {
           id: 'te-help-4b',
-          text: 'এই দুশ্চিন্তা মাস, এমনকি বছর ধরেও চলতে পারে। ঠিক সাহায্য পেলে সামলানো যায়।',
+          text: 'এই দুশ্চিন্তা মাসের পর মাস, বছরও চলতে পারে। ঠিক সাহায্য পেলে সামলানো যায়।',
           ev: ['nimh-gad'],
-          cue: { view: 'face' },
+          cue: leave('face'),
         },
         {
           text: 'প্রায় রোজ দুশ্চিন্তা, ঘুম বা কাজ নষ্ট, শরীরের কষ্ট ফিরে ফিরে আসা। এমন হলে দেরি নয়।',
           ev: ['nhs-gad', 'nice-gad-assess'],
-          cue: { view: 'body', stage: { place: 'uthan', away: ['near', 'by'], poses: { hero: 'press' }, glow: ['hot-head'] } },
+          cue: moment('on-guard', { physiology: tense }),
         },
         {
           id: 'te-help-5b',
           text: 'ছোটরা এটা বলে বোঝাতে পারে না। খিটখিটে হয়, কাঁদে, কাছ ছাড়তে চায় না, ঘুম ভাঙে।',
           ev: ['nhs-child-anxiety'],
-          cue: { view: 'talk', stage: { place: 'chamber', away: [], glow: [] } },
+          cue: leave('talk'),
         },
         {
           text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',
@@ -461,6 +506,7 @@ export default {
       evidence: ['nhs-high-bp'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'মাথা, ঘাড়, পেটের কষ্টটা সত্যি।', still: 'te-body-1' },
     { text: 'একটা সুতা ধরুন। আজ, না কাল?', still: 'te-thread-2' },
@@ -496,6 +542,11 @@ export default {
       version: '0.6.0',
       date: '2026-12-24',
       note: 'জট, ভুল ধারণা ও ডাক্তারের দৃশ্য পালিশ: বাইরে, ভেতরে, আবার মানুষের মুখে। নতুন তথ্য নেই। ফোনে দেখা হয়নি, বিশেষজ্ঞ দেখেননি।',
+    },
+    {
+      version: '0.7.0',
+      date: '2026-12-25',
+      note: 'আট ধাপের ক্রম, ভেতরে বেশি সময়, একটা চেনা উদাহরণ, সে কী চায়; মুখের ভাষায় কয়েকটা লাইন। বিশেষজ্ঞ দেখেননি।',
     },
   ],
 };

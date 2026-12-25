@@ -439,6 +439,7 @@ export default {
       evidence: ['who-depression', 'nhs-low-mood'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'এই কষ্ট সত্যি। শরীরেও লাগে।', still: 'br-body-2' },
     { text: 'পাতাটা কিছুদিন চোখের আড়ালে।', still: 'br-cards-3' },

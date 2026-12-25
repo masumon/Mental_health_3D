@@ -459,6 +459,7 @@ export default {
       evidence: ['nhs-iron-anaemia', 'nhsw-underactive-thyroid', 'nhs-wales-headache'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'টাকা এলেও একা লাগতে পারে। এটা ঢং নয়।', still: 'wl-onset-4' },
     { text: 'রোজ ফোনের একটা সময় ঠিক করুন।', still: 'wl-night-3' },

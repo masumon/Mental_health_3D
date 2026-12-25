@@ -474,6 +474,7 @@ export default {
       evidence: ['nimh-eating', 'nhs-eating'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'শরীর নিয়ে একটা কথাও ভার হয়ে জমে।', still: 'fb-onset-6' },
     { text: 'শখ বা জেদ নয়। চিকিৎসা আছে।', still: 'fb-belief-4' },

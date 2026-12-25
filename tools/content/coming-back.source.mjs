@@ -513,6 +513,7 @@ export default {
       evidence: ['bd-999', 'frank-emergency'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'আটকে পড়া চরিত্রের দোষ নয়।', still: 'cb-inside-4' },
     { text: 'হঠাৎ একা নয়, ডাক্তারের সঙ্গে ছাড়ুন।', still: 'cb-body-5' },

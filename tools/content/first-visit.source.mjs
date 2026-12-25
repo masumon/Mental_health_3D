@@ -359,6 +359,7 @@ export default {
       evidence: ['ranzcp-first-visit'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'না বুঝলে সাধারণ ডাক্তার দিয়ে শুরু।', still: 'fv-who-5' },
     { text: 'তৈরি না থাকলে সব বলতে হয় না।', still: 'fv-room-4' },

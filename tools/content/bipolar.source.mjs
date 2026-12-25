@@ -503,6 +503,7 @@ export default {
       evidence: ['mind-bipolar-friends', 'star-bipolar-2023'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'মন পাঁচে বা শূন্যে আটকে যেতে পারে।', still: 'bi-onset-6' },
     { text: 'আগে টের পায় পাশের মানুষ।', still: 'bi-beside-2' },

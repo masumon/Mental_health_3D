@@ -469,6 +469,7 @@ export default {
       evidence: ['epsoc-fds', 'epilepsy-bd-2020'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'তার ঠিক আছে, আলোটা কিছুক্ষণ নেই।', still: 'jf-load-2' },
     { text: 'ভান নয়। কষ্টটা সত্যি।', still: 'jf-outside-5' },

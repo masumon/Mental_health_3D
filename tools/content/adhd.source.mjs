@@ -451,6 +451,7 @@ export default {
       evidence: ['nimh-adhd', 'cdc-adhd-about'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'মন ছুটে যায়। আলসেমি নয়।', still: 'ad-onset-5' },
     { text: 'একবারে একটা ছোট কাজ।', still: 'ad-tether-2' },

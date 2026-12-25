@@ -104,21 +104,9 @@
       "src": "voice/panic-inside/in-onset-6.mp3",
       "seconds": 3.64
     },
-    "in-onset-7": {
-      "src": "voice/panic-inside/in-onset-7.mp3",
-      "seconds": 11.51
-    },
-    "in-body-1": {
-      "src": "voice/panic-inside/in-body-1.mp3",
-      "seconds": 3.47
-    },
     "in-body-2": {
       "src": "voice/panic-inside/in-body-2.mp3",
       "seconds": 5.25
-    },
-    "in-body-3": {
-      "src": "voice/panic-inside/in-body-3.mp3",
-      "seconds": 6.08
     },
     "in-body-4": {
       "src": "voice/panic-inside/in-body-4.mp3",
@@ -208,10 +196,6 @@
       "src": "voice/panic-inside/in-thinking-3.mp3",
       "seconds": 6.14
     },
-    "in-thinking-4": {
-      "src": "voice/panic-inside/in-thinking-4.mp3",
-      "seconds": 7.6
-    },
     "in-companion-1": {
       "src": "voice/panic-inside/in-companion-1.mp3",
       "seconds": 2.2
@@ -235,10 +219,6 @@
     "in-companion-6": {
       "src": "voice/panic-inside/in-companion-6.mp3",
       "seconds": 5.87
-    },
-    "in-companion-7": {
-      "src": "voice/panic-inside/in-companion-7.mp3",
-      "seconds": 7.89
     },
     "in-companion-ask": {
       "src": "voice/panic-inside/in-companion-ask.mp3",
@@ -398,7 +378,7 @@
     },
     "in-close-1": {
       "src": "voice/panic-inside/in-close-1.mp3",
-      "seconds": 5.0
+      "seconds": 5
     },
     "in-close-2": {
       "src": "voice/panic-inside/in-close-2.mp3",

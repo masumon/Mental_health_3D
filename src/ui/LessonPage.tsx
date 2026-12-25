@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { PART, TOPICS, loadLesson } from '../content';
+import { examples } from '../content/examples.json';
 import family from '../content/family.json';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { PartMode, Physiology } from '../engine/types';
@@ -364,6 +365,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
           )}
         </div>
       )}
+      {begun && !task && !part && <Beside lesson={lesson} line={segment} above={inset + 8} />}
       <div className="over" ref={over} data-intro={!begun}>
         {!begun ? (
           <section className="intro">
@@ -373,6 +375,8 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                 <Listen
                   lines={[
                     { id: `ui-${lesson.id}-sub`, text: lesson.subtitle },
+                    { id: `ui-${lesson.id}-for`, text: `কার জন্য: ${lesson.audience}।` },
+                    { id: `ui-${lesson.id}-why`, text: `কী বুঝবেন: ${lesson.objectives[0]}।` },
                     { id: `ui-${lesson.id}-note`, text: lesson.contentNote },
                     { id: 'ui-start', text: from ? 'এখান থেকে দেখি' : 'শুরু করি' },
                   ]}
@@ -382,8 +386,23 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
             >
               <h2 data-now={intro === 0}>{lesson.subtitle}</h2>
             </Head>
-            <p data-now={intro === 1}>{lesson.contentNote}</p>
-            <button className="btn big" onClick={start} data-now={intro === 2}>
+            {/* Who it is for, what it shows, how long: taken from what the story already says of itself. */}
+            <dl className="why">
+              <div data-now={intro === 1}>
+                <dt>কার জন্য</dt>
+                <dd>{lesson.audience}</dd>
+              </div>
+              <div data-now={intro === 2}>
+                <dt>কী বুঝবেন</dt>
+                <dd>{lesson.objectives[0]}</dd>
+              </div>
+              <div>
+                <dt>সময়</dt>
+                <dd>{bn(Math.round(lesson.duration / 60))} মিনিট</dd>
+              </div>
+            </dl>
+            <p data-now={intro === 3}>{lesson.contentNote}</p>
+            <button className="btn big" onClick={start} data-now={intro === 4}>
               <Icon name="play" fill /> {from ? 'এখান থেকে দেখি' : 'শুরু করি'}
             </button>
             <a className="before" href="#/calm">
@@ -391,7 +410,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
               এখন এমন হচ্ছে? আগে শান্ত হই
             </a>
             {from && <ReviewNote />}
-            <small>{bn(Math.round(lesson.duration / 60))} মিনিট। যেকোনো সময় থামা বা কোনো ধাপ বাদ দেওয়া যায়।</small>
+            <small>যেকোনো সময় থামা বা কোনো ধাপ বাদ দেওয়া যায়।</small>
           </section>
         ) : (
           <>
@@ -617,6 +636,26 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   );
 }
 
+/** Beside the picture, for as long as the line lasts: a familiar thing that stands for the organ, or what the person wants. */
+function Beside({ lesson, line, above }: { lesson: Lesson; line: Lesson['scenes'][number]['segments'][number]; above: number }) {
+  const like = line.example ? examples[line.example as keyof typeof examples] : undefined;
+  const want = lesson.want?.at === line.id ? lesson.want : undefined;
+  if (!like && !want) return null;
+  return (
+    <figure className="beside" key={line.id} style={{ '--above': `${above}px` } as CSSProperties}>
+      {like ? (
+        <img src={`${import.meta.env.BASE_URL}icons/like-${line.example}.webp`} width="96" height="96" alt="" />
+      ) : (
+        <Icon name={want!.icon} />
+      )}
+      <figcaption>
+        <small>{like ? 'চেনা উদাহরণ' : 'সে চায়'}</small>
+        {like ? like.name : want!.text}
+      </figcaption>
+    </figure>
+  );
+}
+
 type Door = { to: string; icon?: string; say: string };
 function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => void }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -658,9 +697,19 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
   ];
   const beside = lesson.scenes.filter((s) => s.beat === 'companion').flatMap((s) => s.segments.map((g) => g.text));
   const said = lesson.summary.length + 2;
-  const lines = ['আজ এটুকুই যথেষ্ট', ...lesson.summary.map((s) => s.text), 'আপনি একা নন। সাহায্য আছে।', ...doors.map((d) => d.say)].map(
-    (text, i) => ({ id: `ui-end-${lesson.id}-${i}`, text }),
-  );
+  // One thing understood, one thing to do. The rest is there to keep, and asks for nothing.
+  const two = [
+    { ...lesson.summary[0]!, head: 'যা বুঝলাম' },
+    { ...lesson.summary[lesson.today]!, head: 'এবার একটা কাজ' },
+  ];
+  const keep = lesson.summary.filter((_, i) => i > 0 && i !== lesson.today);
+  const lines = [
+    'আজ এটুকুই যথেষ্ট',
+    ...two.map((s) => `${s.head}: ${s.text}`),
+    ...keep.map((s) => s.text),
+    'আপনি একা নন। সাহায্য আছে।',
+    ...doors.map((d) => d.say),
+  ].map((text, i) => ({ id: `ui-end-${lesson.id}-${i}`, text }));
   return (
     <main className="page end" tabIndex={-1}>
       <Head listen={<Listen lines={lines} onLine={setNow} />}>
@@ -668,14 +717,25 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
           আজ এটুকুই যথেষ্ট
         </h1>
       </Head>
-      <ul className="cards">
-        {lesson.summary.map((s, i) => (
-          <li key={s.text} data-now={now === i + 1}>
+      <ul className="cards two">
+        {two.map((s, i) => (
+          <li key={s.head} data-now={now === i + 1}>
             <img src={`${import.meta.env.BASE_URL}fallback/${s.still}.webp`} alt="" loading="lazy" />
+            <h2>{s.head}</h2>
             <span>{s.text}</span>
           </li>
         ))}
       </ul>
+      {keep.length > 0 && (
+        <ul className="keep" aria-label="মনে রাখার কথা">
+          {keep.map((s, i) => (
+            <li key={s.text} data-now={now === i + 3}>
+              <Icon name="check" />
+              {s.text}
+            </li>
+          ))}
+        </ul>
+      )}
       <section className="then-what" aria-labelledby="then">
         <h2 id="then">আপনি একা নন। সাহায্য আছে।</h2>
         <ul className="tiles">

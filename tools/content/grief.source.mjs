@@ -551,6 +551,7 @@ export default {
       evidence: ['cruse-children'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'শোক ঢেউয়ের মতো। ঠিক বা ভুল নিয়ম নেই।', still: 'gr-body-5' },
     { text: 'হাসলে ভুলে যাওয়া হয় না।', still: 'gr-child-2' },

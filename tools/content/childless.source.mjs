@@ -478,6 +478,7 @@ export default {
       evidence: ['nhs-helping-others'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'না-পাওয়ার শোকও সত্যিকারের শোক।', still: 'ch-kantha-4' },
     { text: 'দোষ একা বউয়ের নয়। পরীক্ষা দুজনের।', still: 'ch-help-3' },

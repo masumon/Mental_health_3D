@@ -1,6 +1,7 @@
 // Authoring source: two people, one day of heat, one pot. The pictures carry the story and the voice explains.
 // Script outline: research topic T27. People and lines are composed examples, and the app says so.
 import { back, brain, calm, inner, into, lungs, person, rising, start } from './shared.mjs';
+import { leave, like, moment } from './body.mjs';
 
 const warm = { heartRate: 88, breathRate: 17, breathDepth: 0.4, tension: 0.4 };
 const me = { voice: 'other', who: 'hero' };
@@ -13,13 +14,14 @@ const doctor = { voice: 'other', who: 'doctor' };
 export default {
   schemaVersion: '1.1.0',
   id: 'anger',
-  version: '0.4.0',
+  version: '0.5.0',
   title: 'কাজের চাপ ও রাগ',
   subtitle: 'সারা দিনের আঁচ',
-  audience: 'যাঁর রাগ কাজের জায়গায় জমে আর ঘরে ফেটে পড়ে, আর যাঁরা তাঁর সঙ্গে থাকেন বা কাজ করেন',
+  audience: 'যাঁর রাগ কাজে জমে, ঘরে ফাটে, আর যাঁরা তাঁর সঙ্গে থাকেন বা কাজ করেন',
   ages: ['adult', 'older'],
   contentNote: 'এখানে কাজের জায়গায় অপমান, বাসে হয়রানি, বেতন না পাওয়া আর ঘরে চিৎকারের কথা আছে। কেউ কাউকে মারে না। সবাই বানানো চরিত্র।',
   objectives: ['রাগ শরীরে কীভাবে ওঠে, আর কেন ভুল জায়গায় পড়ে', 'আঁচ কমানোর চারটা ছোট কাজ', 'কখন রাগের জন্য সাহায্য নেওয়া দরকার'],
+  want: { text: 'চাকরিটা রাখতে', icon: 'work', at: 'an-line-1' },
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।',
   scenes: [
     {
@@ -46,15 +48,20 @@ export default {
         {
           text: 'মুখ গরম। শরীর শক্ত। তবু হাত চলছে।',
           ev: ['nhs-anger'],
-          cue: { view: 'face', physiology: warm, stage: { glow: ['hot-face'] } },
+          cue: moment('muscles-tight', { physiology: warm }),
         },
-        { text: 'কিছু বললে চাকরিটা যাবে।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['চুপ থাক', 'চাকরি যাবে'] } } },
+        {
+          text: 'কিছু বললে চাকরিটা যাবে।',
+          ev: [],
+          ...inner,
+          cue: leave('face', { glow: ['hot-face'], thoughts: ['চুপ থাক', 'চাকরি যাবে'] }, { physiology: warm }),
+        },
       ],
     },
     {
       id: 'an-road',
       title: 'বাড়ি ফেরার বাস',
-      beat: 'body',
+      beat: 'onset',
       lens: 'inside',
       setting: 'urban',
       state: start('bus', 'wide', { stretch: 0.2, poses: { hero: 'tired', near: 'toRight' } }, { physiology: warm }),
@@ -70,7 +77,7 @@ export default {
         {
           text: 'বুক দ্রুত চলে। মুঠো শক্ত। শরীর তৈরি, অথচ করার কিছু নেই।',
           ev: ['nhs-anger', 'openstax-ans'],
-          cue: { view: 'chest', physiology: rising },
+          cue: { ...moment('anger-rises'), physiology: rising },
         },
       ],
     },
@@ -94,7 +101,7 @@ export default {
         {
           text: 'কাজ হারানোর ভয়, বেতন না পাওয়া, অপমান। এসব মনের ওপর সত্যিকারের চাপ।',
           ev: ['who-work'],
-          cue: { view: 'road', stage: { thoughts: [] } },
+          cue: moment('on-guard', { physiology: warm }),
         },
       ],
     },
@@ -160,7 +167,7 @@ export default {
     {
       id: 'an-home',
       title: 'একটা গ্লাস পড়ল',
-      beat: 'aftermath',
+      beat: 'urge',
       lens: 'outside',
       setting: 'any',
       state: start('chulo', 'two', { stretch: 0.5, poses: { hero: 'rooted', child: 'free' } }, { physiology: rising }),
@@ -190,7 +197,7 @@ export default {
     {
       id: 'an-brain',
       title: 'শরীরে রাগ কীভাবে ওঠে',
-      beat: 'clear-thinking',
+      beat: 'body',
       lens: 'inside',
       setting: 'any',
       state: start('chulo', 'face', { stretch: 0.8, poses: { hero: 'rooted' }, glow: ['hot-face'] }, { physiology: rising }),
@@ -198,51 +205,47 @@ export default {
         {
           text: 'অপমান বা বিপদ টের পেলে মস্তিষ্ক সংকেত পাঠায়।',
           ev: ['ninds-brain', 'openstax-ans'],
-          cue: { ...into('network', brain, { stretch: 0 }), cut: 1, highlight: ['amygdala', 'hypothalamus'], paths: ['threat-network'] },
+          cue: { ...moment('alarm-brain', { stage: { stretch: 0, glow: [] } }), physiology: rising },
         },
         {
           text: 'কিডনির ওপরের দুই গ্রন্থি অ্যাড্রিনালিন ছাড়ে।',
           ev: ['openstax-adrenal'],
-          cue: {
-            ...into('adrenal', { ...person, adrenals: 'solid' }, { glow: [], stretch: 0 }),
-            cut: 0,
-            highlight: ['adrenals'],
-            paths: ['adrenaline'],
-            physiology: rising,
-          },
+          cue: { ...moment('adrenaline'), physiology: rising },
         },
         {
-          text: 'হৃদয় দ্রুত চলে, পেশি শক্ত হয়।',
+          text: 'বুক দ্রুত চলে, পেশি শক্ত হয়।',
           ev: ['openstax-ans', 'nhs-anger'],
-          cue: { view: 'heart', highlight: [], paths: ['sympathetic'] },
+          cue: { ...moment('anger-rises'), physiology: rising },
         },
         {
           id: 'an-brain-3b',
           text: 'তাই মুঠো বাঁধে, গলা চড়ে।',
           ev: ['openstax-ans', 'nhs-anger'],
-          cue: { ...back('two', { stretch: 0.8, poses: { hero: 'rooted' } }), physiology: rising },
+          cue: leave('two', { stretch: 0.8 }, { physiology: rising }),
         },
+        {
+          id: 'an-brain-3c',
+          text: 'কর্টিসলও আসতে পারে। সেটা আসে ধীরে, থাকে আরও কিছুক্ষণ।',
+          ev: ['dickerson-kemeny-2004', 'statpearls-stress'],
+          cue: moment('cortisol', { physiology: rising, stage: { stretch: 0 } }),
+        },
+        { id: 'an-brain-3d', ...like('pot') },
         {
           text: 'থেমে ভাবতে মস্তিষ্কের সামনের দিক লাগে।',
           ev: ['ninds-brain', 'mind-anger'],
-          cue: { ...into('brain', brain, { stretch: 0 }), cut: 0, highlight: ['prefrontal'], paths: [] },
+          cue: { ...moment('a-thought', { view: 'brain' }), highlight: ['prefrontal'], physiology: rising },
         },
-        {
-          id: 'an-brain-4b',
-          text: 'তাকে একটু সময় দিন।',
-          ev: ['mind-anger'],
-          cue: { ...back('face', { stretch: 0.6, poses: { hero: 'footing' } }), physiology: warm },
-        },
+        { id: 'an-brain-4b', text: 'তাকে একটু সময় দিন।', ev: ['mind-anger'], cue: { ...moment('second-look'), physiology: warm } },
         {
           text: 'ধীর শ্বাসে শরীর নামতে থাকে।',
           ev: ['nhs-anger'],
-          cue: { ...into('breathing', lungs, { stretch: 0 }), cut: 0, highlight: ['diaphragm'], paths: [], physiology: calm, ease: 8 },
+          cue: { ...moment('slow-breath'), physiology: calm, ease: 8 },
         },
         {
           id: 'an-brain-5b',
           text: 'গবেষণাতেও চাপ কিছুটা কমতে দেখা গেছে।',
           ev: ['fincham-2023'],
-          cue: { ...back('face', { stretch: 0.3, poses: { hero: 'free' } }), physiology: calm, ease: 6 },
+          cue: moment('settled', { view: 'heart', physiology: calm, ease: 6 }),
         },
       ],
       interaction: {
@@ -281,12 +284,12 @@ export default {
         {
           text: 'শরীর শান্ত করলে কমে। দেড়শোর বেশি গবেষণা মিলিয়ে তা-ই দেখা গেছে।',
           ev: ['osu-anger'],
-          cue: { view: 'pot', stage: { stretch: 0.4 } },
+          cue: moment('settled', { stage: { stretch: 0, glow: [] } }),
         },
         {
           text: 'নেশা দিয়ে রাগ নামাবেন না। রাগের মাথায় মেসেজও পাঠাবেন না।',
           ev: ['nhs-anger', 'mind-anger'],
-          cue: { view: 'face', stage: { glow: [] } },
+          cue: leave('face', { stretch: 0.4 }, { physiology: calm }),
         },
       ],
       interaction: {
@@ -321,7 +324,7 @@ export default {
           {
             mark: 'near',
             name: 'একটা কথা',
-            reply: '"আমার রাগ হচ্ছে।" দোষ দেওয়া নয়, জানিয়ে দেওয়া।',
+            reply: '“আমার রাগ হচ্ছে।” দোষ দেওয়া নয়, জানিয়ে দেওয়া।',
             evidence: ['mind-anger'],
             cue: { view: 'touch' },
           },
@@ -346,17 +349,19 @@ export default {
         {
           text: 'কাজ একই আছে। তবু শিউলি এখন একা নয়।',
           ev: [],
-          cue: { view: 'face', physiology: calm, ease: 8, stage: { mood: 0, stretch: 0.4, glow: [] } },
+          cue: moment('vagus-heart', { physiology: calm, ease: 8, stage: { mood: 0, glow: [] } }),
         },
         {
+          id: 'an-work-5',
+          text: 'মিরপুরের এক গবেষণায়, সুপারভাইজার পাশে থাকলে শ্রমিকেরা শরীর খারাপের কথা কম বলেছেন।',
+          ev: ['dreher-2022'],
+          cue: moment('at-rest', { stage: { glow: [] } }),
+        },
+        {
+          id: 'an-work-4',
           text: 'সব ভার শ্রমিকের ওপর নয়। লক্ষ্য, বিশ্রাম আর ব্যবহার ঠিক করা মালিকের কাজ।',
           ev: ['who-work'],
-          cue: { view: 'board', stage: { glow: ['board'] } },
-        },
-        {
-          text: 'মিরপুরের গবেষণায় সুপারভাইজার পাশে থাকলে শরীর খারাপের কথা কম শোনা গেছে।',
-          ev: ['dreher-2022'],
-          cue: { view: 'line', stage: { glow: [] } },
+          cue: leave('board', { stretch: 0.4, glow: ['board'] }),
         },
       ],
       interaction: {
@@ -401,38 +406,43 @@ export default {
           text: 'ছোটবেলায় যা দেখেছেন, তার ছাপ থাকে। তবু নতুন করে শেখা যায়।',
           ev: ['mind-anger-causes', 'nhs-anger'],
           ...doctor,
-          cue: { view: 'doctor' },
+          cue: moment('memory-rings', { physiology: calm }),
         },
-        { text: 'রাগের জন্যও সাহায্য আছে। কথা বলে, অনুশীলন করে শেখা।', ev: ['nhs-anger'], ...doctor, cue: { view: 'talk' } },
+        {
+          text: 'রাগের জন্যও সাহায্য আছে। কথা বলে, অনুশীলন করে শেখা যায়।',
+          ev: ['nhs-anger'],
+          ...doctor,
+          cue: moment('second-look', { physiology: calm }),
+        },
         {
           id: 'an-help-3b',
-          text: 'ছোট কেউ রোজ রেগে ওঠে, কথা মানে না, জিনিস ভাঙে? আগে দেখুন, ওর সঙ্গে কী ঘটেছে।',
+          text: 'ছোট কেউ রোজ রেগে যায়, জিনিস ভাঙে? আগে দেখুন, ওর সঙ্গে কী ঘটেছে।',
           ev: ['cdc-child-behaviour'],
           ...doctor,
-          cue: { view: 'doctor' },
+          cue: leave('doctor'),
         },
         {
           id: 'an-help-3c',
-          text: 'মারধর দেখলে বা সইলে এমন হওয়ার ঝুঁকি বাড়ে। ওকে আগেভাগে ডাক্তার দেখানো ভালো।',
+          text: 'মারধর দেখলে বা সইলে এর ঝুঁকি বাড়ে। আগেভাগে ডাক্তার দেখান।',
           ev: ['cdc-child-behaviour'],
           ...doctor,
           cue: { view: 'talk' },
         },
         {
-          text: 'কাউকে আঘাত করলে, বা করার ভয় হলে, আজই। একবারও কম নয়।',
+          text: 'একবারও কাউকে আঘাত করলে, বা করার ভয় হলে আজই সাহায্য নিন।',
           ev: ['nhs-anger', 'mind-anger'],
           cue: { view: 'face', stage: { poses: { hero: 'ashamed' } } },
         },
         {
           id: 'an-help-3d',
-          text: 'রাগ এভাবে চলতে থাকলে সম্পর্ক, কাজ, নিজের মন, সবখানেই ছাপ পড়তে পারে।',
+          text: 'রাগ জমতে থাকলে ছাপ পড়তে পারে সম্পর্কে, কাজে, নিজের মনেও।',
           ev: ['nhsinform-anger'],
-          cue: { view: 'pair', stage: { poses: { hero: 'ashamed', near: 'toRight' } } },
+          cue: moment('anger-rises', { physiology: warm, stage: { poses: { hero: 'ashamed', near: 'toRight' } } }),
         },
         {
           text: 'ঘরে কেউ আপনাকে ভয় পেয়ে চললে, সেটা শুধু রাগ নয়। সেটা নির্যাতন হতে পারে।',
           ev: ['nhs-abuse', 'who-vaw'],
-          cue: { view: 'talk', stage: { mood: 0.15, poses: { hero: 'tired', near: 'tired' } } },
+          cue: leave('talk', { mood: 0.15 }, { physiology: warm }),
         },
         {
           text: 'কেউ এখন বিপদে থাকলে, বা বুকে হঠাৎ জোর ব্যথা হলে, ৯৯৯।',
@@ -513,6 +523,7 @@ export default {
       evidence: ['who-corporal', 'nspcc-emotional'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'রাগ সারা দিন জমে, ছোট কথায় ফাটে।', still: 'an-pot-2' },
     { text: 'রাগ হওয়া দোষ নয়, আঘাত করা দোষ।', still: 'an-home-5' },
@@ -543,6 +554,11 @@ export default {
       version: '0.4.0',
       date: '2026-12-24',
       note: 'ছবি পালিশ, নতুন কথা নয়: an-pot, an-brain, an-help। রাগ এখন বাইরে, ভেতরে, আবার মুখে ফেরে; ডাক্তারের ঘরে একই ছবি পাঁচবার নেই। ছবি তুলে দেখা হয়েছে, বিশেষজ্ঞ দেখেননি।',
+    },
+    {
+      version: '0.5.0',
+      date: '2026-12-25',
+      note: 'আট ধাপের ক্রম, ভেতরে বেশি সময়, একটা চেনা উদাহরণ, সে কী চায়; মুখের ভাষায় কয়েকটা লাইন। বিশেষজ্ঞ দেখেননি।',
     },
   ],
 };

@@ -422,6 +422,7 @@ export default {
       evidence: ['nca-sextortion'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'টান মানেই সুখ নয়, এটা চাওয়ার তাগিদ।', still: 'tn-brain-3' },
     { text: 'উত্তর নেই মানে শুধু উত্তর নেই।', still: 'tn-path-7' },

@@ -327,6 +327,7 @@ export default {
       evidence: ['nhs-worries'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'শ্বাস: ছোট, নরম, ধীরে ছাড়া।', still: 'pc-breath-4' },
     { text: 'পেশি: শক্ত, তারপর ঢিলা।', still: 'pc-muscle-2' },

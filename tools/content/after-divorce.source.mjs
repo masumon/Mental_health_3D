@@ -495,6 +495,7 @@ export default {
       evidence: ['nhs-helping-others'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'সংসার ভাঙলেও শোক হয়। শরীরও সাড়া দেয়।', still: 'tl-half-3' },
     { text: 'সন্তানকে বারবার বলুন: তোমার দোষ নেই।', still: 'tl-child-3' },

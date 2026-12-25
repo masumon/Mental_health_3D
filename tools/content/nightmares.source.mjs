@@ -450,6 +450,7 @@ export default {
       evidence: ['nhs-nightmares'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'ভয়টা সত্যি, সিঁড়িটা নয়।', still: 'dr-onset-2' },
     { text: 'আগে আলো, তারপর ধীর শ্বাস।', still: 'dr-outside-4' },

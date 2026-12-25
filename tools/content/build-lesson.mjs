@@ -17,7 +17,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
         extra = 0;
       const segments = scene.segments.flatMap((line, i) => {
         if (!line) return [];
-        const { text, ev, cue, voice, who, id = `${scene.id}-${i + 1 - extra}` } = line;
+        const { text, ev, cue, voice, who, example, id = `${scene.id}-${i + 1 - extra}` } = line;
         if (line.id) extra++;
         const start = t;
         t = round(t + Math.max(3, [...text].length / 11 + 1.1));
@@ -30,6 +30,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.source.mjs'))) {
           ...(cue ? { cue } : {}),
           ...(voice ? { voice } : {}),
           ...(who ? { who } : {}),
+          ...(example ? { example } : {}),
           audio: null,
         };
       });

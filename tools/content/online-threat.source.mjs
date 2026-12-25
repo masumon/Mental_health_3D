@@ -502,6 +502,7 @@ export default {
       evidence: ['unicef-sextortion', 'ceop-blackmail'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'তোমার দোষ না।', still: 'ot-told-4' },
     { text: 'টাকা নয়, উত্তর নয়। প্রমাণ রাখো।', still: 'ot-wind-3' },

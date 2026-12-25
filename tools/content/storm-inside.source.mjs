@@ -456,6 +456,7 @@ export default {
       evidence: ['mind-friends-limits'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'রাগের নিচে কী আছে? নামটা বলুন।', still: 'ji-hands-3' },
     { text: 'এখন পাঠাবেন না। শান্ত হলে পড়ুন।', still: 'ji-hands-1' },

@@ -498,6 +498,7 @@ export default {
       evidence: ['usu-inlaws'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'চুপ থাকা বা রাগের পেছনে কষ্ট থাকতে পারে।', still: 'aj-outside-5' },
     { text: 'কষ্ট কারণ বোঝায়, আঘাতের অনুমতি দেয় না।', still: 'aj-snap-8' },

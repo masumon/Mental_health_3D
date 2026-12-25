@@ -502,6 +502,7 @@ export default {
       evidence: ['alz-talk'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'একই গল্প মানে, কেউ শুনুক।', still: 'oa-onset-2' },
     { text: 'মন খারাপ বয়সের নিয়ম নয়। চিকিৎসা আছে।', still: 'oa-belief-2' },

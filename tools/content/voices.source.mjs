@@ -505,6 +505,7 @@ export default {
       evidence: ['nhs-psychosis', 'nimh-schizophrenia'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'তার কাছে শব্দটা সত্যি। এটা ভান নয়।', still: 'vo-sounds-6' },
     { text: 'তর্ক নয়, শিকল নয়। নাম ধরে ডাকুন।', still: 'vo-sister-2' },

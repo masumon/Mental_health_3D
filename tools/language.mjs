@@ -133,7 +133,8 @@ async function fromStory(id) {
   const walk = (v) => {
     if (typeof v === 'string') {
       if (BN.test(v)) rows.push({ where: `${file}:${code.findIndex((l) => l.includes(v)) + 1}`, text: v });
-    } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!/^(ev|evidence|en|stage)$/.test(k)) walk(x);
+    } else if (v && typeof v === 'object')
+      for (const [k, x] of Object.entries(v)) if (!/^(ev|evidence|en|stage|icon|revisions)$/.test(k)) walk(x);
   };
   walk(s);
   return rows;
@@ -166,18 +167,24 @@ const get = (p) =>
       : Promise.reject(new Error(`${p}: ${Object.keys(PARTS).join(', ')}, or a story's id`));
 if (part) {
   let found = 0;
+  const kinds = new Set();
   for (const p of [part, ...rest]) {
     let last = '';
     for (const { where, text, kind } of await get(p)) {
       const m = marks(text, where, kind);
       if (m.length) found++;
+      for (const x of m) kinds.add(x.replace(/ \(.*/, ''));
       if (!all && !m.length) continue;
       const [file, line] = where.split(/:(?=\d+$)/);
       if (file !== last) console.log(`\n${(last = file)}`);
       console.log(`${line}\t${text}${m.length ? `   ◄ ${m.join(' · ')}` : ''}`);
     }
   }
-  console.log(`\n${MARKS.map(([name, , say]) => `${name}: ${say}`).join('\n')}\n\n${found} marked`);
+  console.log(
+    `\n${MARKS.filter(([name]) => kinds.has(name))
+      .map(([name, , say]) => `${name}: ${say}`)
+      .join('\n')}\n\n${found} marked`,
+  );
   // The unit tests hold the pages to none.
   if (found && !all) process.exitCode = 1;
 } else {
