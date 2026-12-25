@@ -209,7 +209,7 @@ export const PLACE_TONE = /* glsl */ `
   { float g = dot(gl_FragColor.rgb, vec3(.3,.59,.11));
     gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(g), uGrey, .35) * .62, uMood * .8);
     gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.62,.645,.66) * (.30 + .86 * g), uPale * .9);
-    gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrey * (.55 + .7 * g), uDim); }`;
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrey * (.8 + .22 * g), uDim); }`;
 
 const MATTER_HEAD = /* glsl */ `
   uniform float uDim, uMood, uPale, uGrain; uniform vec3 uGrey; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;

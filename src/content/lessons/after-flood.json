@@ -1115,7 +1115,7 @@
       "cdc-children-disaster"
      ],
      "cue": {
-      "view": "wash",
+      "view": "pair",
       "stage": {
        "stare": 0
       }

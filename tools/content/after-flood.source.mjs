@@ -179,7 +179,7 @@ export default {
         {
           text: 'ছোটরা অন্যভাবে দেখায়। মায়ের আঁচল ছাড়ে না, বিছানা ভেজায়।',
           ev: ['cdc-children-disaster'],
-          cue: { view: 'wash', stage: { stare: 0 } },
+          cue: { view: 'pair', stage: { stare: 0 } },
         },
         {
           text: 'কিশোর চুপ হয়ে যায়, বন্ধুদের এড়ায়।',

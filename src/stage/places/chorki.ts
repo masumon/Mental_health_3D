@@ -207,7 +207,7 @@ export const chorki: PlaceMaker = (o) => {
       dadi: { target: [1.24, 1.06, 0.06], dir: [-0.42, 0.04, 1], radius: 0.3, fov: 38 },
       // Over his shoulder, up at the people who look down.
       crowd: { target: [0.92, 1.3, 0.72], dir: [-0.8, -0.12, -0.62], radius: 0.6, fov: 50 },
-      by: { target: [0.84, 1.38, 0.3], dir: [-0.86, -0.04, 0.5], radius: 0.36, fov: 40 },
+      by: { target: [0.84, 1.28, 0.3], dir: [-0.86, -0.04, 0.5], radius: 0.5, fov: 40 },
       three: { target: [0.42, 0.98, 0.12], dir: [0.02, 0.12, 1], radius: 0.82, fov: 50, tall: [0.42, 1.0, 0.12] },
       from: { target: [0.02, 0.9, 0.04], dir: [1, 0.3, 0.7], radius: 0.6, fov: 44 },
       touch: { target: [0.1, 1.05, -0.02], dir: [0.34, 0.1, 1], radius: 0.74, fov: 50, tall: [0.06, 1.06, -0.02] },

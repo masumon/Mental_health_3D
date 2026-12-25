@@ -445,7 +445,7 @@ export const badh: PlaceMaker = ({ high, u }) => {
       hero: { target: [0.02, 0.92, 0.1], dir: [0.3, 0.06, 1], radius: 0.6, fov: 42 },
       face: { target: [0.02, 1.13, 0.06], dir: [0.4, 0.02, 1], radius: 0.25, fov: 34 },
       pair: { target: [0.62, 0.94, 0.05], dir: [-0.12, 0.07, 1], radius: 0.84, fov: 44, tall: [0.63, 0.96, 0.05] },
-      near: { target: [1.24, 1.12, 0.05], dir: [-0.12, 0.02, 1], radius: 0.28, fov: 36 },
+      near: { target: [1.24, 1.06, 0.05], dir: [-0.12, 0.02, 1], radius: 0.4, fov: 36 },
       by: { target: [1.56, 1.36, 0.98], dir: [-1, 0.02, 0.5], radius: 0.36, fov: 38 },
       three: { target: [0.75, 1.02, 0.4], dir: [-0.36, 0.1, 1], radius: 1.08, fov: 48, tall: [0.9, 1.05, 0.45] },
       bell: { target: [BELL[0], BELL[1] + 0.06, BELL[2]], dir: [-0.2, -0.16, 1], radius: 0.3, fov: 36 },

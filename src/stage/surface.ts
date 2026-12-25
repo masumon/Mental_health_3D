@@ -201,7 +201,7 @@ const HAIR_COLOR = /* glsl */ `#include <color_fragment>
     float e = (vPart.y - .51) / .49, x = vPart.x * 640., w = fwidth(x);
     float s = strands(x * 1.6) * .6 + strands(x * .53 + 9.) * .4;
     // Hair begins thin and grows dense: single hairs first, and no hard line where they start.
-    cover = clamp((e - s * .8 * clamp(2.6 - w, .5, 1.) + .1) / (.16 + fwidth(e) * 1.5), 0., 1.) * mix(.5, 1., smoothstep(.05, .5, e));
+    cover = clamp((e - s * .5 * clamp(2.6 - w, .5, 1.) + .1) / (.34 + fwidth(e) * 1.5), 0., 1.) * mix(.6, 1., smoothstep(.05, .5, e));
     fine = mix(1., .62 + .76 * strands(x * 1.7 + 4.), clamp(1.6 - w, 0., 1.));
   }
   diffuseColor.rgb *= fine;

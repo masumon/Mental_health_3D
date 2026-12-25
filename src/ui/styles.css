@@ -1816,10 +1816,9 @@ i {
   position: absolute;
   left: max(14px, env(safe-area-inset-left));
   top: calc(max(6px, env(safe-area-inset-top)) + 54px);
-  background: none;
+  background: rgb(var(--shade) / 0.6);
   font-size: var(--t-xs);
-  opacity: 0.82;
-  padding: 0;
+  padding: 0 var(--g-s);
   text-shadow: 0 1px 3px rgb(var(--shade));
 }
 .over {
@@ -2512,6 +2511,16 @@ details > .spots + .spots {
   background: var(--soft);
   color: var(--text);
   font-weight: 600;
+}
+
+/* Over the picture the four steps of fear stand on their own dark ground, in any light. */
+.over .loop li {
+  background: rgb(var(--shade) / 0.8);
+  color: var(--stage-text);
+}
+.over .loop li[aria-current] {
+  background: rgb(var(--mint));
+  color: rgb(var(--shade));
 }
 .over .dock .icon {
   padding: var(--g-xs) var(--g-xs);

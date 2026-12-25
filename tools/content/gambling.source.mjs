@@ -204,7 +204,7 @@ export default {
       ),
       segments: [
         { text: 'খেলার টাকা এসেছে ধার থেকে। আজ কিস্তির দিন।', ev: ['rcpsych-gambling'], cue: { ease: 5 } },
-        { text: 'একই সময়ে, একই টোকা।', ev: [], cue: { stage: { stretch: 0.6, glow: ['bare', 'knock'], poses: { hero: 'startle' } } } },
+        { text: 'একই সময়ে, একই টোকা।', ev: [], cue: { view: 'hero', stage: { stretch: 0.6, glow: ['bare', 'knock'], poses: { hero: 'startle' } } } },
         {
           text: 'টোকা পড়ার আগেই শ্বাস আটকে যায়।',
           ev: ['openstax-ans', 'nhs-stress'],

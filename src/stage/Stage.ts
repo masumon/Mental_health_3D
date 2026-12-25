@@ -199,10 +199,10 @@ export class Stage {
       const m = (o as THREE.Mesh).material as THREE.Material | undefined;
       if (m && !Array.isArray(m)) m.forceSinglePass = true;
     });
-    if (b.laid)
-      root.traverse((o) => {
-        if ((o as THREE.Group).isGroup) o.renderOrder = -1;
-      });
+    // A place is drawn before the body, so that looking inside can wipe the room's depth away between them.
+    root.traverse((o) => {
+      if ((o as THREE.Group).isGroup) o.renderOrder = -1;
+    });
     // The page was left while this room was on its way: what was made for it is let go, not kept in memory.
     if (this.gone) {
       this.group.remove(root);

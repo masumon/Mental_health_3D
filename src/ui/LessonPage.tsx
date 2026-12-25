@@ -90,6 +90,9 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   const [inset, setInset] = useState(0);
   const [roof, setRoof] = useState(0);
   const [begun, setBegun] = useState(false);
+  // Stopping is welcomed once in a story; the next times the picture is left alone.
+  const [rested, setRested] = useState(false);
+  const stopped = useRef(false);
   const [ready, setReady] = useState(false);
   // The story plays once the picture is there and the button was pressed, whichever comes first. Read from here, because
   // a quick finger can press between the two before the page is drawn again, and each would then wait for the other.
@@ -216,6 +219,12 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
   useEffect(() => {
     if (begun && !lesson.sensitive) keepPlace({ lesson: lesson.id, scene: scene.id });
   }, [begun, scene]);
+  useEffect(() => {
+    // Before the picture is there the story waits without having been stopped.
+    if (!begun || !ready) return;
+    if (snap.status === 'paused') stopped.current = true;
+    else if (snap.status === 'playing' && stopped.current) setRested(true);
+  }, [begun, ready, snap.status]);
   // Closing a part, or moving on, also ends the reading of that part.
   useEffect(
     () => () => {
@@ -462,7 +471,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                     {segment.text}
                   </p>
                 )}
-                {snap.status === 'paused' && ready && (
+                {snap.status === 'paused' && ready && !rested && (
                   <p className="rest">
                     <span>থেমে থাকাও ঠিক আছে।</span> <a href="#/calm">একটু শান্ত হই</a> <a href="#/">আজ এটুকুই</a>
                   </p>

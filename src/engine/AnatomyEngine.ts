@@ -77,8 +77,8 @@ export class AnatomyEngine {
   /** Corner shadows, focus and glow; only on devices that keep up. */
   private lens: Lens | null = null;
   private readonly roomCache = new RoomCache();
-  /** Someone in bed sinks into the mattress; this lets the anatomy be drawn over the bed once we look inside. */
-  private overBed = new THREE.Mesh(
+  /** Drawn between the room and the body: once we look inside, no table, book or mattress stays in front of it. */
+  private overRoom = new THREE.Mesh(
     new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)),
     new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }),
   );
@@ -184,11 +184,11 @@ export class AnatomyEngine {
     this.camera.add(key, rim, key.target, rim.target);
     key.target.position.set(0, 0, -1);
     rim.target.position.set(0, 0, -1);
-    this.scene.add(this.camera, this.body, this.overBed);
-    this.overBed.visible = false;
-    this.overBed.frustumCulled = false;
-    this.overBed.renderOrder = -1;
-    this.overBed.onBeforeRender = (r) => r.clearDepth();
+    this.scene.add(this.camera, this.body, this.overRoom);
+    this.overRoom.visible = false;
+    this.overRoom.frustumCulled = false;
+    this.overRoom.renderOrder = -1;
+    this.overRoom.onBeforeRender = (r) => r.clearDepth();
 
     this.controls = new OrbitControls(this.camera, o.canvas);
     this.controls.enableDamping = !this.reduced;
@@ -755,7 +755,7 @@ export class AnatomyEngine {
       this.key.intensity = 2.1 * (1 - 0.78 * away) * air;
       this.rim.intensity = 1.3 * (1 - 0.8 * away) * air;
       this.scene.environmentIntensity = 0.55 * (1 - 0.68 * away) * air;
-      this.overBed.visible = this.stage.laid() && (this.state?.stage?.inside ?? 0) > 0.02;
+      this.overRoom.visible = on && (this.state?.stage?.inside ?? 0) > 0.02;
       active = active || on;
     }
 
@@ -808,7 +808,7 @@ export class AnatomyEngine {
       else this.renderer.render(this.scene, this.camera);
     }
     const size = this.o.canvas;
-    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion);
+    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion, this.inset);
   }
 
   /** Stops live playback and draws one exact moment of a state. Used to make the still images. */

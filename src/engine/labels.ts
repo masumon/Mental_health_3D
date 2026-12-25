@@ -55,7 +55,7 @@ export class LabelLayer {
   }
 
   /** Places labels in two side columns ordered by height, so they never cover each other. */
-  layout(camera: THREE.Camera, width: number, height: number, turn: THREE.Quaternion) {
+  layout(camera: THREE.Camera, width: number, height: number, turn: THREE.Quaternion, under = 0) {
     const rows: { item: LabelItem; x: number; y: number; w: number; h: number }[] = [];
     for (const item of this.items.values()) {
       if (!item.shown) continue;
@@ -75,8 +75,8 @@ export class LabelLayer {
     }
     rows.sort((a, b) => a.x - b.x);
     const half = Math.ceil(rows.length / 2);
-    this.column(rows.slice(0, half), 'left', width, height);
-    this.column(rows.slice(half), 'right', width, height);
+    this.column(rows.slice(0, half), 'left', width, height - under);
+    this.column(rows.slice(half), 'right', width, height - under);
   }
 
   private column(

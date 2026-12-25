@@ -6,6 +6,7 @@ import { readdirSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { insideCheck } from './inside.mjs';
 import { DESKTOP, PHONE, launch, ready, root, serve } from './lib.mjs';
 
 const site = await serve();
@@ -81,6 +82,9 @@ const suites = {
     assert.deepEqual(await at(p), held, 'pause holds the position');
     assert.equal(held.status, 'paused');
     assert.equal(await p.getByText('থেমে থাকাও ঠিক আছে').count(), 1, 'stopping is welcomed');
+    await btn(p, 'চালান').click();
+    await btn(p, 'থামান').click();
+    assert.equal(await p.getByText('থেমে থাকাও ঠিক আছে').count(), 0, 'welcomed once in a story, not at every pause');
     let d = await more(p);
     await d.getByRole('button', { name: 'এই ধাপ আবার' }).click();
     assert.equal((await at(p)).segment, 'what-1');
@@ -467,6 +471,8 @@ const suites = {
     clean(p);
   },
   async inside() {
+    // Looking inside, nothing of the room stands in front of the body: the sewing machine once covered the whole chest.
+    assert.deepEqual(await insideCheck(browser, site.url, ['anger', 'tension', 'exam-bullying']), []);
     const p = await open('#/inside', { settings: { ...LITE, muted: true } });
     await p.locator('.insides a[href="#/body/dizzy"]').click();
     // A sign that can also be an emergency asks about that before it explains anything.
