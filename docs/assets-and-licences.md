@@ -14,7 +14,7 @@ The credits people see are in the app under "পরিচিতি" and in [NOTI
 | Places, water, boat, plants | code | this project | owner's | yes | in use |
 | River, rain, birds, night, music, heartbeat | code | this project | owner's | yes | in use |
 | Fonts | npm packages | Noto Sans Bengali, Baloo Da 2 | OFL 1.1 | yes | in use |
-| App icon (a water lily), the small pictures for things and places, and the familiar things of a story (`like-*`) | `public/icons/`, `icon-*.png`, `android/app/src/main/res/mipmap-*` | drawn by this repository's own code in Blender (`tools/icons`); the brain and heart in `body.webp` are the BodyParts3D parts above | the project's own; `body.webp` CC BY 4.0 | yes | in use |
+| App icon (a water lily), the small pictures for things and places, and the familiar things of a story (`like-*`) | `public/icons/`, `icon-*.png`, `android/app/src/main/res/mipmap-*` | drawn by this repository's own code in Blender (`tools/icons`); the brain and heart in `body.webp` and the heart in `heart.webp` are the BodyParts3D parts above | the project's own; `body.webp` and `heart.webp` CC BY 4.0 | yes | in use |
 | The stand-in picture | `public/still.svg` | drawn in this repository as SVG code (commit 6786fcbe) | the project's own | yes | in use |
 | Libraries | npm packages | React, Three.js, three-mesh-bvh, Zod | MIT | yes | in use |
 
