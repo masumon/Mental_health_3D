@@ -88,7 +88,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
               </span>
             </button>
             <button className="btn glass wide" onClick={leave}>
-              বাদ দিই
+              <Icon name="next" /> বাদ দিই
             </button>
           </div>
         )}
@@ -126,7 +126,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
               এটাই ভালো
             </button>
             <button className="btn glass wide" onClick={leave}>
-              বাদ দিই
+              <Icon name="next" /> বাদ দিই
             </button>
           </div>
         )}

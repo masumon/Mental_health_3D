@@ -239,15 +239,21 @@ main:focus {
   min-height: var(--tap);
   min-width: 0;
 }
-.brand span,
-span.brand {
+/* Words that do not fit are left out whole, never cut in the middle: they wrap to a second line, which is out of sight. The arrow stays. */
+.brand {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  height: var(--tap);
   overflow: hidden;
-  text-overflow: ellipsis;
-  min-height: 0;
 }
-span.brand {
-  display: block;
-  line-height: var(--lh-row);
+a.brand {
+  flex-shrink: 0;
+  max-width: 50%;
+}
+.brand > svg,
+span.brand::before {
+  content: '';
+  min-height: var(--tap);
 }
 .top nav {
   flex: none;
@@ -322,7 +328,8 @@ span.brand {
   color: var(--link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  min-height: 44px;
+  min-width: var(--tap);
+  min-height: var(--tap);
   padding: 4px 6px;
   text-align: start;
 }
@@ -412,10 +419,14 @@ details[open] > summary::before {
 }
 .ways a {
   position: relative;
-  display: block;
+  /* The words stand in the box. */
+  display: flex;
+  align-items: flex-end;
   aspect-ratio: 1;
   border-radius: var(--r-l);
   overflow: hidden;
+  /* A box that only clips still grows with its words; one that hides keeps to the square. */
+  overflow: clip;
   text-decoration: none;
   color: var(--stage-text);
   background: var(--pic);
@@ -428,8 +439,9 @@ details[open] > summary::before {
   object-fit: cover;
 }
 .ways a > span {
-  position: absolute;
-  inset: auto 0 0;
+  position: relative;
+  flex: 1;
+  min-width: 0;
   padding: 40px 14px 12px;
   line-height: var(--lh-row);
   background: linear-gradient(transparent, rgb(var(--shade) / 0.86) 46%);
@@ -1381,7 +1393,7 @@ i {
 .cal-grid > * {
   display: grid;
   place-items: center;
-  min-height: 46px;
+  min-height: var(--tap);
 }
 .cal-grid b {
   color: var(--dim);
@@ -1394,7 +1406,7 @@ i {
   color: var(--on-accent);
   font-weight: 600;
   aspect-ratio: 1;
-  min-height: 46px;
+  min-height: var(--tap);
   justify-self: center;
 }
 
@@ -1501,6 +1513,26 @@ i {
   box-shadow: 0 0 0 1px var(--accent);
 }
 .calm .dots [aria-current] i {
+  width: 26px;
+  background: var(--accent);
+}
+/* A practice only shows where it is: these marks are not touched. */
+.calm ol.dots {
+  width: auto;
+  list-style: none;
+  padding: 0;
+  gap: var(--g-s);
+  align-items: center;
+  height: var(--g-xl);
+}
+.calm ol.dots li {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-s);
+  background: rgb(var(--veil) / 0.9);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.calm ol.dots li[aria-current] {
   width: 26px;
   background: var(--accent);
 }
@@ -2053,7 +2085,7 @@ details > .spots + .spots {
 .rest a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 0 8px;
 }
 .over .btn.call {
@@ -2430,7 +2462,7 @@ details > .spots + .spots {
 }
 input[type='range'] {
   accent-color: var(--link);
-  min-height: 44px;
+  min-height: var(--tap);
 }
 .ask,
 .part {
@@ -2745,12 +2777,16 @@ dd {
   .top .brand {
     font-size: var(--t-s);
   }
-  .top .brand small,
-  .top .sos svg {
+  .top .brand small {
     display: none;
   }
+  .top nav {
+    gap: var(--g-xs);
+  }
+  /* The phone stays beside the word: whoever cannot read looks for it. */
   .top .sos {
-    padding-inline: 13px;
+    gap: var(--g-xs);
+    padding-inline: 10px;
   }
 }
 @media (min-width: 800px) and (min-height: 480px) {
@@ -2924,4 +2960,66 @@ details[open] > :not(summary) {
 }
 .over .caption {
   text-shadow: 0 2px 12px rgb(var(--shade) / 0.65);
+}
+
+/* A small phone lying down has a third of the height left. The two bars become one row each, and the first thing to touch is seen without scrolling. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .top {
+    padding-block: 2px;
+    min-height: 0;
+  }
+  .tabs-bar ~ #view {
+    --tabs: calc(52px + env(safe-area-inset-bottom));
+  }
+  .tabs-bar {
+    padding-block: 2px max(2px, env(safe-area-inset-bottom));
+  }
+  .tabs-bar a {
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--g-s);
+    min-height: 48px;
+  }
+  .tabs-bar img {
+    width: 26px;
+    height: 26px;
+  }
+  .calm .say {
+    min-height: 0;
+    padding-block: 0 6px;
+    gap: var(--g-xs);
+  }
+  .calm :is(.say h1, .guide) {
+    font-size: var(--t-xl);
+  }
+  .calm .first {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: var(--g-s);
+    padding-top: 0;
+  }
+  .calm .acts {
+    width: min(100%, 34rem);
+  }
+  .calm .btn {
+    min-height: var(--tap);
+  }
+  .arrive .say {
+    gap: var(--g-xs);
+  }
+  /* The small body has the right side; the words and the steps keep clear of it on both. */
+  .mini ~ .over {
+    padding-inline: calc(48px + 4.5rem);
+  }
+  .beside {
+    top: 58px;
+    bottom: auto;
+  }
+  .lesson .stage-tag {
+    top: 14px;
+    left: 68px;
+  }
 }

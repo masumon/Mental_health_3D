@@ -229,7 +229,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
               <a className="btn call" href="tel:999">
                 <Icon name="phone" /> ৯৯৯
               </a>
-              <button className="btn" onClick={() => setAsked(true)}>
+              <button className="btn glass" onClick={() => setAsked(true)}>
                 এমন কিছু নেই, দেখি
               </button>
             </div>

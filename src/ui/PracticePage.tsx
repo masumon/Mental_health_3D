@@ -140,7 +140,7 @@ function Guided({ set }: { set: Practice }) {
               আগেরটা
             </button>
             <button className="btn" onClick={() => to(i + 1)}>
-              পরেরটা
+              পরেরটা <Icon name="next" fill />
             </button>
           </div>
         )}

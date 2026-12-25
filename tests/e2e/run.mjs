@@ -631,17 +631,17 @@ async function access(which) {
     problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
   };
   const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
-  // Three at a time: each page is looked at in a context of its own, so none can touch another.
-  const three = async (list, look) => {
+  // Two at a time, for the memory of this PC: each page is looked at in a context of its own, so none can touch another.
+  const some = async (list, look) => {
     const left = [...list];
     await Promise.all(
-      [1, 2, 3].map(async () => {
+      [1, 2].map(async () => {
         for (let hash; (hash = left.shift());) await look(hash);
       }),
     );
   };
   if (which === 'pages')
-    await three(
+    await some(
       [
         '#/',
         '#/calm',

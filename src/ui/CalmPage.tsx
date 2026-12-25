@@ -3,6 +3,7 @@ import calm from '../content/calm.json';
 import { hush, say } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
+import { Icon } from './icons';
 import { Head } from './Listen';
 import { SourceList } from './common';
 import { getPlace } from './place';
@@ -54,7 +55,10 @@ export function CalmPage() {
       <div className="acts">
         {i === 0 && (
           <p className="first">
-            বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে <a href="#/help/danger">আগে জরুরি সাহায্য</a>
+            বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে {' '}
+            <a href="#/help/danger">
+              <Icon name="emergency" /> আগে জরুরি সাহায্য
+            </a>
           </p>
         )}
         <div className="dots" role="group" aria-label={`ধাপ ${bn(i + 1)}, মোট ${bn(STEPS.length)}`}>
@@ -87,7 +91,7 @@ export function CalmPage() {
               </button>
             )}
             <button className="btn" onClick={() => to(i + 1)}>
-              পরেরটা
+              পরেরটা <Icon name="next" fill />
             </button>
           </div>
         )}

@@ -19,7 +19,7 @@ await Promise.all(
   Array.from({ length: j }, async () => {
     for (let s; (s = queue.shift());) {
       // The PC is somebody's desk: with little memory left the next suite waits, two minutes at most.
-      for (let i = 0; i < 60 && freemem() < 4e9; i++) await new Promise((ok) => setTimeout(ok, 2000));
+      for (let i = 0; i < 60 && freemem() < 3e9; i++) await new Promise((ok) => setTimeout(ok, 2000));
       const r = await run(s);
       if (r.code) bad.push(r);
       else console.log(`ok      ${s}`);
