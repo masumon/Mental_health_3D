@@ -36,6 +36,7 @@ public final class MainActivity extends Activity {
   private FrameLayout root;
   private WebView web;
   private View cover;
+  private Runnable bars;
   private Voice voice;
 
   @Override
@@ -143,9 +144,13 @@ public final class MainActivity extends Activity {
     root.postDelayed(this::uncover, 6000);
   }
 
-  /** The page has chosen its light: once that is drawn, the opening picture goes. */
-  void drawn() {
-    if (cover == null || web == null) return;
+  /** The page has chosen its light. Once that is drawn, the opening picture goes, and only then do the phone's bars take the colour. */
+  void whenOpen(Runnable paint) {
+    if (cover == null || web == null) {
+      paint.run();
+      return;
+    }
+    bars = paint;
     final WebView now = web;
     now.postDelayed(() -> {
       if (now != web) return;
@@ -162,6 +167,8 @@ public final class MainActivity extends Activity {
     final View old = cover;
     if (old == null) return;
     cover = null;
+    if (bars != null) bars.run();
+    bars = null;
     old.animate().alpha(0).setDuration(600).withEndAction(() -> root.removeView(old));
   }
 

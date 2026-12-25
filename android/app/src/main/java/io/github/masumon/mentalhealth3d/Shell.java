@@ -24,8 +24,7 @@ final class Shell {
     activity.runOnUiThread(new Runnable() {
       @Override
       public void run() {
-        paint(c);
-        activity.drawn();
+        activity.whenOpen(() -> paint(c));
       }
     });
   }
