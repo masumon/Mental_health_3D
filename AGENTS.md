@@ -62,6 +62,7 @@ Claude Code reads the same files from `.claude/skills`. After changing a skill i
 |---|---|
 | [vision](docs/vision.md) (Bengali) | what the owner wants, in his own words, and what we understood by it |
 | [final result](docs/final-result.md) (Bengali) | what the finished app is, screen by screen, how to get it on a PC and a phone, how to know it is finished |
+| [the final plan of every page, button, colour, sound and movement](docs/ui-plan.md) | read the part for the page you change |
 | [where each thing goes on a screen, and why](docs/ux-psychology.md) | the psychology behind every button, card and page |
 | [design for everyone](docs/design-for-everyone.md) | someone who cannot read, a child, an older person, a helper |
 | [design system](docs/design-system.md) | colour, type, shape, movement, web and Android |

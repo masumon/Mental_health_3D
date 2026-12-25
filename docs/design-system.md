@@ -1,5 +1,7 @@
 # Design system
 
+> **From 25 December 2026 the final page-by-page plan is [ui-plan.md](ui-plan.md).** Where sizes, places or words differ, that page is right; the reasons and sources here still hold.
+
 **Feeling.** A quiet place that is not in a hurry. Nothing blinks, shouts, counts or rewards.
 
 Where each thing goes and why: [ux-psychology](ux-psychology.md). What changes for a person who cannot read, a child, an older person, a helper: [design for everyone](design-for-everyone.md). This page holds the values.
