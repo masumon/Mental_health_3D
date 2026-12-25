@@ -173,7 +173,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                 )}
                 {frame.kind === 'doctor' && harm && (
                   <a className="btn" href="#/help/alone">
-                    <Icon name="together" /> একা থাকবেন না
+                    <Pic name="together" /> একা থাকবেন না
                   </a>
                 )}
                 {last && (

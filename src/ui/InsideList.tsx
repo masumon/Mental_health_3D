@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GROUPS, TOPICS } from '../content';
 import { loadProblems, type Inside } from '../content/inside';
-import { Icon } from './icons';
+import { Pic } from './icons';
 import { More, useShelf } from './lists';
 import { Head, Listen } from './Listen';
 import { mixed, SPOTS } from './pick';
@@ -44,7 +44,7 @@ export function InsideList() {
           <Rows of={signs} now={now} />
           <More onClick={more} />
           <a className="btn quiet wide" href="#/feel">
-            <Icon name="book" />
+            <Pic name="book" />
             আমার মতো কারও গল্প
           </a>
           {!place && (

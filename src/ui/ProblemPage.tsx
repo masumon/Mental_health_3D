@@ -247,7 +247,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
               <div className="then">
                 {harm && (
                   <a className="btn" href="#/help/alone">
-                    <Icon name="together" /> একা থাকবেন না
+                    <Pic name="together" /> একা থাকবেন না
                   </a>
                 )}
                 <a className="btn" href={`#/lesson/${problem.id}`}>

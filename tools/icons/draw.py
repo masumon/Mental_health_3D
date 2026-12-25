@@ -137,22 +137,27 @@ def lily(pad=True):
         tube([(math.cos(a) * r * .6, math.sin(a) * r * .6, .2), (math.cos(a) * r, math.sin(a) * r, .62 - r * .4)], .03, gold)
 
 
-def body():
-    """A figure with no face, so that it is nobody and everybody, with the app's own brain and heart in it."""
-    skin = mat('#4f9a8a', .45, .2)
-    ball((0, .1, 1.02), (.50, .46, .60), skin)
-    tube([(0, .14, .75), (0, .14, .1)], .20, skin)
+def figure(skin, dress, x=0, y=0, k=1.0):
+    """Head, neck, shoulders and chest of somebody with no face, at x and y, k times the size."""
+    ball((x, y + .1 * k, 1.02 * k), (.50 * k, .46 * k, .60 * k), skin)
+    tube([(x, y + .14 * k, .75 * k), (x, y + .14 * k, .1 * k)], .20 * k, skin)
     # Shoulders and chest: rings from the neck down.
     rings = [(.20, .19, .36), (.30, .22, .22), (.72, .30, .10), (.98, .36, -.12), (1.06, .38, -.42), (1.02, .38, -.80), (.98, .37, -1.0)]
     def chest(u, v):
-        x = v * (len(rings) - 1); i = min(int(x), len(rings) - 2); t = x - i
+        q = v * (len(rings) - 1); i = min(int(q), len(rings) - 2); t = q - i
         a, b, c, d = (rings[max(0, min(len(rings) - 1, i + j))] for j in (-1, 0, 1, 2))
         # A smooth line through all the rings.
-        w, d, z = (.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t ** 2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3) for k in range(3))
+        w, d, z = (.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t ** 2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in range(3))
         a = math.pi * u
         c, n = math.cos(a), math.sin(a)
-        return (w * math.copysign(abs(n) ** .8, n), .14 - d * math.copysign(abs(c) ** .8, c), z)
-    cloth(chest, skin, 96, 48, 0).modifiers.new('s', 'SUBSURF')
+        return (x + k * w * math.copysign(abs(n) ** .8, n), y + k * (.14 - d * math.copysign(abs(c) ** .8, c)), k * z)
+    cloth(chest, dress, 96, 48, 0).modifiers.new('s', 'SUBSURF')
+
+
+def body():
+    """A figure with no face, so that it is nobody and everybody, with the app's own brain and heart in it."""
+    skin = mat('#4f9a8a', .45, .2)
+    figure(skin, skin)
     for f in ('body', 'brain'): bpy.ops.import_scene.gltf(filepath=os.path.join(src, f + '.glb'))
     heart = {'heart-ventricles': mat('#d9534a', .4), 'heart-atria': mat('#c4453f', .4)}
     brain = {'prefrontal', 'motor-sensory', 'parietal', 'temporal', 'occipital', 'cerebellum'}
@@ -169,6 +174,86 @@ def body():
             o.parent = None; o.matrix_world.identity(); o['mine'] = 1
     for o in list(bpy.context.scene.objects):
         if o.type == 'EMPTY' or (o.type == 'MESH' and not o.get('mine') and o.data.materials[:1] != [skin]): bpy.data.objects.remove(o)
+
+
+def heart():
+    """The app's own heart, with its great vessels cut short."""
+    bpy.ops.import_scene.gltf(filepath=os.path.join(src, 'body.glb'))
+    parts = {'heart-ventricles': mat('#d9534a', .35, 0, .1), 'heart-atria': mat('#b8403c', .4), 'great-arteries': mat('#e0705f', .4), 'pulmonary-arteries': mat('#5f86b8', .4), 'great-veins': mat('#54779f', .4), 'coronary-arteries': mat('#f0a08c', .4)}
+    got = {o: o.name.split('.')[0] for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.split('.')[0] in parts}
+    pts = [o.matrix_world @ v.co for o, n in got.items() if n == 'heart-ventricles' or n == 'heart-atria' for v in o.data.vertices]
+    lo = Vector(min(p[i] for p in pts) for i in range(3)); hi = Vector(max(p[i] for p in pts) for i in range(3)); mid = (lo + hi) / 2; tall = hi.z - lo.z
+    import bmesh
+    for o, n in got.items():
+        put(o, parts[n])
+        me = bmesh.new(); me.from_mesh(o.data)
+        for v in me.verts: v.co = (o.matrix_world @ v.co - mid) / tall
+        half = (hi - lo) / 2 / tall
+        for at, no in (((0, 0, .5 + .34), (0, 0, 1)), ((0, 0, -half.z), (0, 0, -1)), ((half.x, 0, 0), (1, 0, 0)), ((-half.x, 0, 0), (-1, 0, 0))):
+            bmesh.ops.bisect_plane(me, geom=me.verts[:] + me.edges[:] + me.faces[:], plane_co=at, plane_no=no, clear_outer=n not in ('heart-ventricles', 'heart-atria'))
+        me.to_mesh(o.data); me.free()
+        o.parent = None; o.matrix_world.identity()
+        t = o.modifiers.new('t', 'SOLIDIFY'); t.thickness = .012
+    for o in list(bpy.context.scene.objects):
+        if o not in got: bpy.data.objects.remove(o)
+
+
+def together():
+    """Two people side by side, one a little nearer."""
+    figure(mat('#c98a63', .5, .1, .1), mat('#e0a24e', .6, .2), .62, .5, .94)
+    figure(mat('#b87850', .5, .1, .1), mat('#3f8f80', .6, .2), -.55, -.25)
+
+
+def doctor():
+    """A white coat and a stethoscope."""
+    figure(mat('#b87850', .5, .1, .1), mat('#f4f3ee', .6, .2))
+    dark, tin = mat('#2f6f78', .35), mat('#c9d2d6', .25)
+    tube([(-.27, .1, .30), (-.33, -.20, .12), (-.27, -.32, -.18), (-.08, -.40, -.42), (0, -.42, -.50)], .055, dark)
+    tube([(.27, .1, .30), (.33, -.20, .12), (.27, -.32, -.18), (.08, -.40, -.42), (0, -.42, -.50)], .055, dark)
+    tube([(0, -.42, -.48), (.02, -.44, -.66), (.22, -.44, -.78), (.40, -.42, -.62)], .055, dark)
+    rod((.42, -.44, -.52), .17, .10, tin, 'y')
+    rod((.42, -.50, -.52), .11, .04, dark, 'y')
+
+
+def bubble(at, w, h, m, tail):
+    x, y, z = at
+    box(at, (w, .30, h), m, .14)
+    me = bpy.data.meshes.new('t'); s = tail
+    me.from_pydata([(x + s * w * .10, y - .13, z - h * .42), (x + s * w * .34, y - .13, z - h * .42), (x + s * w * .36, y - .05, z - h * .82), (x + s * w * .10, y + .13, z - h * .42), (x + s * w * .34, y + .13, z - h * .42)], [], [(0, 1, 2), (3, 4, 2), (0, 2, 3), (1, 4, 2), (0, 3, 4, 1)])
+    o = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(o); put(o, m, False)
+
+
+def talk():
+    """Two people's words."""
+    bubble((.38, .25, .42), 1.45, .95, mat('#e9b85e', .45), 1)
+    bubble((-.32, -.25, -.20), 1.55, 1.0, mat('#3f8f80', .4), -1)
+    for x in (-.70, -.32, .06): ball((x, -.41, -.20), (.10, .05, .10), mat('#fbf3e0', .5))
+
+
+def phone():
+    """A telephone in the hand: the handset everyone knows from the sign."""
+    m = mat('#3f8f80', .35)
+    tube([(-.86, 0, .10), (-.70, 0, .46), (-.30, 0, .64), (.30, 0, .64), (.70, 0, .46), (.86, 0, .10)], .20, m)
+    for s in (-1, 1):
+        rod((s * .80, 0, .02), .34, .34, m)
+        rod((s * .80, 0, -.18), .28, .10, mat('#24474b', .5))
+    # Turned the way the sign for a call is.
+    bpy.context.view_layer.update()
+    turn = bpy.data.objects.new('turn', None); bpy.context.collection.objects.link(turn)
+    for o in list(bpy.context.scene.objects):
+        if o is not turn: o.parent = turn
+    turn.rotation_euler = (0, math.radians(-125), 0)
+
+
+def calendar():
+    paper, red, tin = mat('#fbf3e0', .7), mat('#c0684c', .45), mat('#6f7f86', .3)
+    box((0, 0, 0), (1.8, .28, 1.75), paper, .08)
+    box((0, -.02, .66), (1.84, .32, .46), red, .08)
+    for x in (-.48, .48): ring((x, -.02, .90), .15, .045, tin, 'x')
+    for j in range(3):
+        for i in range(4):
+            on = (i, j) == (2, 1)
+            box((-.60 + i * .40, -.15, .22 - j * .36), (.28 if on else .22, .06, .26 if on else .20), mat('#3f8f80' if on else '#c9bda3', .5), .03)
 
 
 def face(colour, mouth):
@@ -299,6 +384,7 @@ def wheel():
 
 THINGS = {
     'like-alarm': car, 'like-pot': pot, 'like-phone': phones, 'like-brake': brake, 'like-run': rickshaw, 'like-driver': wheel,
+    'heart': heart, 'together': together, 'doctor': doctor, 'talk': talk, 'phone': phone, 'calendar': calendar,
     'home': home, 'body': body, 'book': book, 'lily': lily,
     'well': lambda: face('#9ccfae', lambda t: -.44 + .20 * t * t),
     'soso': lambda: face('#efcb85', lambda t: -.34),
@@ -331,7 +417,7 @@ for name in only or THINGS:
         if o.parent is None and o is not root: o.parent = root
     root.scale = (k, k, k); root.location = -mid * k
     lights()
-    turn, rise = {'body': (0, 8), 'well': (-10, 8), 'soso': (-10, 8), 'low': (-10, 8), 'app': (0, 24), 'lily': (0, 30), 'book': (0, 42), 'like-driver': (0, 6), 'like-phone': (0, 14), 'like-brake': (0, 28)}.get(name, (-24, 20))
+    turn, rise = {'body': (0, 8), 'heart': (0, 6), 'together': (0, 8), 'doctor': (0, 6), 'talk': (-14, 12), 'phone': (-10, 10), 'calendar': (-18, 12), 'well': (-10, 8), 'soso': (-10, 8), 'low': (-10, 8), 'app': (0, 24), 'lily': (0, 30), 'book': (0, 42), 'like-driver': (0, 6), 'like-phone': (0, 14), 'like-brake': (0, 28)}.get(name, (-24, 20))
     a, e = math.radians(turn), math.radians(rise)
     away = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera = cam

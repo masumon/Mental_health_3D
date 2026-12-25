@@ -214,7 +214,7 @@ export default {
         cue: { view: 'crowd', stage: { away: stared, stretch: 0.8 } },
         options: [
           {
-            text: '"একটা চড় দিলেই চুপ করবে।"',
+            text: '“একটা চড় দিলেই চুপ করবে।”',
             fits: false,
             cue: { view: 'body', stage: { away: seat, stretch: 1 } },
             reply: 'ভয় যোগ হলে ভেতরটা আরও ভরে যায়। মারা কোনো সাহায্য নয়।',
@@ -235,7 +235,7 @@ export default {
             evidence: ['nas-meltdown'],
           },
           {
-            text: '"আপা, কিছু লাগবে?" নিচু গলায়',
+            text: '“আপা, কিছু লাগবে?” নিচু গলায়',
             fits: true,
             cue: { view: 'near', stage: { away: seat, stretch: 0.5, poses: { near: 'shrug' } } },
             reply: 'মা জানেন কী লাগবে। জিজ্ঞেস করাটাই ভরসা।',
@@ -415,7 +415,7 @@ export default {
     {
       term: 'মেল্টডাউন',
       en: 'Meltdown',
-      meaning: 'চারপাশের চাপ আর সইতে না পেরে নিজের ওপর নিয়ন্ত্রণ কিছুক্ষণের জন্য হারিয়ে ফেলা। জেদ বা দুষ্টুমি নয়।',
+      meaning: 'চারপাশের চাপ আর সইতে না পেরে কিছুক্ষণ নিজেকে সামলাতে না পারা। জেদ বা দুষ্টুমি নয়।',
       evidence: ['nas-meltdown', 'meltdown-2023'],
     },
   ],

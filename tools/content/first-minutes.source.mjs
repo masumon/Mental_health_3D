@@ -127,7 +127,7 @@ export default {
         { text: 'রাকিব বলছে, দেয়ালের ওপাশে কারা তার কথা বলছে।', ev: [], cue: { view: 'chest' } },
         { text: 'সে ভান করছে না। তার কাছে এটা সত্যি।', ev: ['mind-psychosis-help'], cue: { view: 'pair' } },
         {
-          text: 'তর্ক করবেন না। "হ্যাঁ, আমিও শুনি"ও বলবেন না।',
+          text: 'তর্ক করবেন না। “হ্যাঁ, আমিও শুনি”ও বলবেন না।',
           ev: ['mind-psychosis-help', 'rethink-behaviour'],
           cue: { view: 'door', stage: { poses: { near: 'hear' } } },
         },
@@ -136,7 +136,7 @@ export default {
       ],
       interaction: {
         type: 'say',
-        prompt: 'সে জিজ্ঞেস করল, "শুনছ না তুমি?"',
+        prompt: 'সে জিজ্ঞেস করল, “শুনছ না তুমি?”',
         options: [
           {
             text: 'আমি শুনছি না। তবে তোমার ভয় লাগছে, বুঝছি।',
@@ -195,7 +195,7 @@ export default {
           ...rafi,
           cue: { view: 'near', stage: { stretch: 0.4, poses: { near: 'offerRight' } } },
         },
-        { text: '"কাঁদিস না", "অন্যদের কষ্ট আরও বেশি", এসব এখন নয়।', ev: ['who-pfa-2014'], cue: { view: 'face' } },
+        { text: '“কাঁদিস না”, “অন্যদের কষ্ট আরও বেশি”, এসব এখন নয়।', ev: ['who-pfa-2014'], cue: { view: 'face' } },
         {
           text: 'পানি দিন। কাকে ডাকলে তার ভালো লাগবে, জিজ্ঞেস করুন।',
           ev: ['who-pfa-2014'],
@@ -211,7 +211,7 @@ export default {
       setting: 'urban',
       state: start('ghor', 'wide', { away: ['by'], poses: { hero: 'side', near: 'sit' } }),
       segments: [
-        { text: 'মদ বা অন্য নেশায় বেহুঁশ মানুষকে "ঘুমাক" বলে একা রাখবেন না।', ev: ['nhs-alcohol-poisoning'] },
+        { text: 'মদ বা অন্য নেশায় বেহুঁশ মানুষকে “ঘুমাক” বলে একা রাখবেন না।', ev: ['nhs-alcohol-poisoning'] },
         { text: 'জেগে থাকলে বসিয়ে রাখুন। না জাগলে কাত করে শোয়ান।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'sleep' } },
         { text: 'শ্বাস চলছে কি না, বারবার দেখুন।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'cheek' } },
         { text: 'বমি করানো, ঠান্ডা পানিতে গোসল, কফি: কোনোটাই নয়।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'pair' } },

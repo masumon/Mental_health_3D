@@ -134,10 +134,10 @@ export default {
           ev: ['gho-urges'],
           cue: { view: 'wide', stage: { stretch: 0.5, mood: 0.1 } },
         },
-        { text: 'একটু থামলে টানটা নেমে যাওয়ার সময় পায়। "এটা টান, হুকুম নয়।"', ev: ['buhle-2014', 'gho-urges'], cue: moment('second-look') },
+        { text: 'একটু থামলে টানটা নেমে যাওয়ার সময় পায়। “এটা টান, হুকুম নয়।”', ev: ['buhle-2014', 'gho-urges'], cue: moment('second-look') },
         { text: 'এই থামাটা বারবার করে শেখা যায়।', ev: ['gho-urges'], cue: leave('low', { glow: ['alone'], stretch: 0.3, mood: 0 }) },
       ],
-      note: 'সরল করা ছবি। ডোপামিন "আনন্দের হরমোন" নয়, আর এ অভ্যাস নিয়ে গবেষণা এখনো চলছে। ঢেউয়ের কথাটা জুয়ার টান নিয়ে লেখা পাতা থেকে নেওয়া।',
+      note: 'সরল করা ছবি। ডোপামিন “আনন্দের হরমোন” নয়, আর এ অভ্যাস নিয়ে গবেষণা এখনো চলছে। ঢেউয়ের কথাটা জুয়ার টান নিয়ে লেখা পাতা থেকে নেওয়া।',
     },
     {
       id: 'sc-outside',
@@ -262,7 +262,7 @@ export default {
       setting: 'any',
       state: start('chokro', 'window', { ...empty, stretch: 0.6, mood: 0.25 }, { physiology: low }),
       segments: [
-        { text: 'আরেকটা কথা। কেউ যদি বলে, "টাকা দে, নইলে ছবি ছড়াব"?', ev: ['esafety-sextortion'], cue: { physiology: rising } },
+        { text: 'আরেকটা কথা। কেউ যদি বলে, “টাকা দে, নইলে ছবি ছড়াব”?', ev: ['esafety-sextortion'], cue: { physiology: rising } },
         {
           text: 'দোষটা তার। আপনার নয়।',
           ev: ['esafety-sextortion'],

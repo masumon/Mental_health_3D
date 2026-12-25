@@ -8,7 +8,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   assert.equal(await p.locator('.steps button').count(), 10);
   for (const [at_, ask, pick, reply, next] of [
     [4, 'এমন ভয় আপনার কিসে?', 'কুকুর বা অন্য প্রাণী', /১৫ মিনিট সাবান-পানিতে/, 'ph-mock'],
-    [8, 'বন্ধু বলল, "আমি লিফটে উঠতে পারি না।" আপনি কী বলবেন?', 'কী করলে তোমার সুবিধা হয়?', /জিজ্ঞেস করাটাই সম্মান/, 'ph-ladder'],
+    [8, 'বন্ধু বলল, “আমি লিফটে উঠতে পারি না।” আপনি কী বলবেন?', 'কী করলে তোমার সুবিধা হয়?', /জিজ্ঞেস করাটাই সম্মান/, 'ph-ladder'],
   ]) {
     await step(p, at_);
     await p.getByText(ask).waitFor({ timeout: 240000 });

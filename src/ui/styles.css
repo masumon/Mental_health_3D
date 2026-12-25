@@ -852,6 +852,11 @@ i {
   background: var(--surface);
   height: 100%;
 }
+.tile .pic-sign {
+  width: 40px;
+  height: 40px;
+  margin: -4px 0;
+}
 .tile svg {
   width: 32px;
   height: 32px;
@@ -1245,6 +1250,11 @@ i {
 .doors b {
   font: 600 var(--t-xl)/var(--lh-head) var(--head);
 }
+.doors .pic-sign {
+  width: 48px;
+  height: 48px;
+  margin: -4px;
+}
 .doors svg {
   width: 40px;
   height: 40px;
@@ -1299,6 +1309,11 @@ i {
 .call-card.main {
   background: var(--accent);
   color: var(--on-accent);
+}
+:is(.call-card, .calls .spot) .pic-sign {
+  width: 40px;
+  height: 40px;
+  margin: -4px;
 }
 .call-card svg {
   width: 30px;

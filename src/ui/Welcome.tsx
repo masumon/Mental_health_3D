@@ -134,7 +134,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
           <div className="acts">
             <ul className="card wide plain">
               <li>
-                <Icon name="calendar" />
+                <Pic name="calendar" />
                 <span>{STEPS[2]![1]}</span>
               </li>
               <li>

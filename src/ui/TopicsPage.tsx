@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GROUPS, type Topic } from '../content';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { More, Stories, useShelf } from './lists';
 import { Head, Listen } from './Listen';
 import { ADULT, faceOf, find, FOR_ALL, grave, groupsOf, isOpen } from './pick';
@@ -108,7 +108,7 @@ export function TopicsPage({ open }: { open?: string }) {
       )}
       <p className="pairs">
         <a className="btn quiet" href="#/feel">
-          <Icon name="heart" />
+          <Pic name="heart" />
           কোনটা জানি না
         </a>
         {ADULT.length > 0 && (

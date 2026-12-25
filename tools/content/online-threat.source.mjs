@@ -43,7 +43,7 @@ export default {
         { text: 'রাত দশটা। লিনার পড়া প্রায় শেষ।', ev: [], cue: { ease: 5 } },
         { text: 'ফোনে একটা বার্তা আসে। অচেনা নাম।', ev: [], cue: { view: 'hand', stage: { poses: { hero: 'phone' } } } },
         {
-          text: '"তোমার একটা ছবি আমার কাছে আছে। কথা না শুনলে সবাই দেখবে।"',
+          text: '“তোমার একটা ছবি আমার কাছে আছে। কথা না শুনলে সবাই দেখবে।”',
           ev: [],
           cue: { view: 'face', ease: 6, physiology: fear, stage: { poses: { hero: 'startle' }, glow: ['hush'], mood: 0.2 } },
         },
@@ -187,10 +187,10 @@ export default {
       setting: 'urban',
       state: start('janala', 'wide', { ...alone, poses: { hero: 'wipe' }, glow: ['pay'], mood: 0.35, pale: 0.2 }, { physiology: fear }),
       segments: [
-        { text: 'প্রথম দমকা। "এখনই টাকা দাও।"', ev: [], cue: { ease: 3 } },
-        { text: 'দ্বিতীয় দমকা। "কাউকে বললে শেষ।"', ev: [], cue: { view: 'window', stage: { glow: ['pay', 'hush'], mood: 0.45 } } },
+        { text: 'প্রথম দমকা। “এখনই টাকা দাও।”', ev: [], cue: { ease: 3 } },
+        { text: 'দ্বিতীয় দমকা। “কাউকে বললে শেষ।”', ev: [], cue: { view: 'window', stage: { glow: ['pay', 'hush'], mood: 0.45 } } },
         {
-          text: 'তৃতীয়টা আসে নিজের ভেতর থেকে। "সব মুছে ফেলি। যেন কিছু হয়নি।"',
+          text: 'তৃতীয়টা আসে নিজের ভেতর থেকে। “সব মুছে ফেলি। যেন কিছু হয়নি।”',
           ev: [],
           cue: { view: 'wide', stage: { glow: ['pay', 'hush', 'erase'], mood: 0.5 } },
         },
@@ -254,7 +254,7 @@ export default {
           cue: { view: 'face', ease: 6, stage: { poses: { hero: 'wipe' }, glow: ['hush'], mood: 0.3 } },
         },
         {
-          text: 'লোকেও বলে, "ছবি দিয়েছে কেন? দোষ তো মেয়েরই।"',
+          text: 'লোকেও বলে, “ছবি দিয়েছে কেন? দোষ তো মেয়েরই।”',
           ev: [],
           cue: { view: 'window', stage: { glow: ['hush', 'pay'], mood: 0.4 } },
         },
@@ -352,7 +352,7 @@ export default {
         { physiology: calm },
       ),
       segments: [
-        { text: 'মা-ও শোনেন। "বকব ভেবেছিলি? আমিই ভুল বুঝেছি।"', ev: [], cue: { view: 'mother' } },
+        { text: 'মা-ও শোনেন। “বকব ভেবেছিলি? আমিই ভুল বুঝেছি।”', ev: [], cue: { view: 'mother' } },
         {
           text: 'আগে প্রমাণ রাখা: বার্তা, নাম, সময়। তারপর ব্লক।',
           ev: ['nca-sextortion', 'esafety-sextortion'],
@@ -364,7 +364,7 @@ export default {
           cue: { view: 'pair' },
         },
         {
-          text: 'আঠারোর আগে তোলা ছবি হলে "টেক ইট ডাউন"। ছবি না পাঠিয়েই কিছু অ্যাপে তা আটকাতে বলা যায়।',
+          text: 'আঠারোর আগে তোলা ছবি হলে “টেক ইট ডাউন”। ছবি না পাঠিয়েই কিছু অ্যাপে তা আটকাতে বলা যায়।',
           ev: ['takeitdown-faq'],
           cue: { view: 'sister' },
         },

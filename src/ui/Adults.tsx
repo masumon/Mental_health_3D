@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react';
 import emergency from '../config/emergency.json';
-import { Icon } from './icons';
+import { Pic } from './icons';
 import { Stories } from './lists';
 import { Head, Listen } from './Listen';
 import type { Topic } from '../content';
@@ -61,7 +61,7 @@ export function AdultDoor({ children }: { children: ReactNode }) {
           <ul className="calls">
             <li>
               <a className="call-card" href={`tel:${child.dial}`}>
-                <Icon name="phone" />
+                <Pic name="phone" />
                 <span>
                   <b>{child.number}</b>
                   <span>{child.name}</span>

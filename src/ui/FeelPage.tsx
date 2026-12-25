@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import near from '../content/near.json';
 import type { Topic } from '../content';
 import { SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { More, StoryCard, useShelf } from './lists';
 import { FEEL, mixed, NEAR, OPEN, seenIn, SPOTS } from './pick';
@@ -43,7 +43,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
       {beside ? (
         <div className="nowrow">
           <a className="btn big first" href={`#/lesson/${main.id}/${main.beside}`}>
-            <Icon name="together" />
+            <Pic name="together" />
             <span>
               <b>এখনই তার খুব খারাপ লাগছে</b>
               <i>পাশে থেকে কী করবেন</i>
@@ -80,11 +80,11 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
           <p>মন আর শরীর কীভাবে কাজ করে, ঘুরে দেখতে পারেন।</p>
           <p className="pairs">
             <a className="btn quiet" href="#/body">
-              <Icon name="body" />
+              <Pic name="body" />
               শরীরে ছুঁয়ে দেখি
             </a>
             <a className="btn quiet" href="#/topics">
-              <Icon name="book" />
+              <Pic name="book" />
               সব গল্প
             </a>
           </p>
@@ -92,7 +92,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
       ) : (
         <>
           <a className="btn quiet wide" href="#/inside">
-            <Icon name="body" />
+            <Pic name="body" />
             শরীরে কী হয়, দেখি
           </a>
           <Nothing />

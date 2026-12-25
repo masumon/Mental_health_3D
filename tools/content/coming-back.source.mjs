@@ -187,7 +187,7 @@ export default {
         },
         { text: 'না পেলে অস্থিরতার জায়গাটা জেগে ওঠে।', ev: ['nida-brain'], cue: moment('alarm-brain') },
         {
-          text: 'আর সামনের অংশ, যে বলে "থামো", তার জোর কমে যায়।',
+          text: 'আর সামনের অংশ, যে বলে “থামো”, তার জোর কমে যায়।',
           ev: ['nida-brain', 'nida-misuse'],
           cue: moment('thinking-dims', { highlight: ['prefrontal'], labels: ['prefrontal'] }),
         },

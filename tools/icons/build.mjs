@@ -32,7 +32,7 @@ const draw = (size, names) =>
 
 // The familiar things (like-...) are named in src/content/examples.json and shown larger than a sign.
 const likes = Object.keys(JSON.parse(readFileSync('src/content/examples.json', 'utf8')).examples).map((n) => `like-${n}`);
-const small = ['home', 'body', 'book', 'lily', 'well', 'soso', 'low', ...likes].filter((n) => !only.length || only.includes(n));
+const small = ['home', 'body', 'book', 'heart', 'together', 'doctor', 'talk', 'phone', 'calendar', 'lily', 'well', 'soso', 'low', ...likes].filter((n) => !only.length || only.includes(n));
 if (small.length) draw(288, small);
 for (const n of small) {
   const { size } = await sharp(join(work, `${n}.png`))

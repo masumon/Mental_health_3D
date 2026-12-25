@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import family from '../content/family.json';
 import { holdBack } from './back';
 import { SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { Head, Listen } from './Listen';
 import { FEEL } from './pick';
 
@@ -97,7 +97,7 @@ export function FamilyPage({ id }: { id?: string }) {
       </p>
       {topic && (
         <a className="btn quiet" href={`#/lesson/${topic.id}`}>
-          <Icon name="together" />
+          <Pic name="together" />
           গল্পটা একসঙ্গে দেখি
         </a>
       )}

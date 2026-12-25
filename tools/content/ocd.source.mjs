@@ -143,7 +143,7 @@ export default {
       segments: [
         { text: 'তুই তো একটু বেশিই পরিষ্কার!', ev: [], ...waiting, cue: { view: 'mate' } },
         { text: 'সবাই হাসে। কেউ কাঁটাটা দেখে না।', ev: ['mind-ocd-friends'], cue: { view: 'wide', stage: { stretch: 0.7, mood: 0.15 } } },
-        { id: 'oc-outside-2b', text: 'ঠাট্টা নয়। জিজ্ঞেস করুন, "ভেতরে কী চলছে?" তারপর শুনুন।', ev: ['mind-ocd-friends'], cue: { view: 'door' } },
+        { id: 'oc-outside-2b', text: 'ঠাট্টা নয়। জিজ্ঞেস করুন, “ভেতরে কী চলছে?” তারপর শুনুন।', ev: ['mind-ocd-friends'], cue: { view: 'door' } },
         { text: 'নাঈম পরিষ্কার থাকতে ভালোবাসে বলে ধোয় না। ভয়টা থামাতে ধোয়।', ev: ['nhs-ocd-symptoms'], cue: { view: 'hands' } },
         {
           text: 'লজ্জায় সে কাউকে বলেও না।',

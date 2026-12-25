@@ -35,7 +35,7 @@ export default async ({ LITE, lesson, at, btn, engine, until, step, clean, ready
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();
-  for (const [mark, name] of Object.entries({ wick: 'নাম দিন: "আমি ভয় পেয়েছি"', jug: 'সরে গিয়ে পানি খান', phone: 'এখন পাঠাব না' })) {
+  for (const [mark, name] of Object.entries({ wick: 'নাম দিন: “আমি ভয় পেয়েছি”', jug: 'সরে গিয়ে পানি খান', phone: 'এখন পাঠাব না' })) {
     if (mark === 'wick') {
       const spot = await engine(p, (e, m) => e.screenPoint(m), mark);
       assert.ok(

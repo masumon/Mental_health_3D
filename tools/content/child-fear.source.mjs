@@ -67,7 +67,7 @@ export default {
         { text: 'বুকের ভেতর যেন ছোট্ট একটা পাখি ডানা ঝাপটায়।', ev: ['openstax-ans', 'nhs-palpitations'] },
         { text: 'ভয় পেলে শরীর দৌড়ানোর জন্য তৈরি হয়।', ev: ['openstax-ans'], cue: { view: 'face' } },
         {
-          text: 'রক্তে মেশে অ্যাড্রিনালিন নামের এক বার্তা।',
+          text: 'রক্তে মেশে অ্যাড্রিনালিন। খবর নিয়ে ছোটে সে।',
           ev: ['openstax-adrenal'],
           cue: { view: 'chest', stage: { glow: [], stretch: 0.3, poses: { hero: 'sit' } } },
         },
@@ -542,7 +542,7 @@ export default {
     {
       term: 'চিন্তার বাক্স',
       en: 'Worry box',
-      meaning: 'একটা বাক্স, যেখানে শিশু তার ভয় বা চিন্তা এঁকে বা লিখে রাখে, পরে বড় কারও সঙ্গে দেখে।',
+      meaning: 'একটা বাক্স। শিশু তার ভয় বা চিন্তা এঁকে বা লিখে সেখানে রাখে, পরে বড় কারও সঙ্গে দেখে।',
       evidence: ['nhs-child-anxiety'],
     },
     {

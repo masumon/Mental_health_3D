@@ -170,7 +170,7 @@ export default {
         },
         { text: 'কখন মিলবে জানা নেই, তাই আশাটা নেভে না। অল্পের জন্য হারলেও জ্বলে ওঠে।', ev: ['brevers-2013'], cue: {} },
         {
-          text: 'তখন সামনের অংশের "থামো" কথাটা চাপা পড়ে।',
+          text: 'তখন সামনের অংশের “থামো” কথাটা চাপা পড়ে।',
           ev: ['brevers-2013'],
           cue: { highlight: ['prefrontal'], labels: ['prefrontal'] },
         },
@@ -392,7 +392,7 @@ export default {
           {
             mark: 'counsel',
             name: 'কাউন্সেলিং',
-            reply: 'কথার চিকিৎসায় "আর একবার" ভাবনাটা চিনতে শেখা যায়।',
+            reply: 'কথার চিকিৎসায় “আর একবার” ভাবনাটা চিনতে শেখা যায়।',
             evidence: ['rcpsych-gambling', 'nhs-gambling'],
           },
         ],

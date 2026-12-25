@@ -123,7 +123,7 @@ export default {
         { text: 'তিরিশ জোড়া চোখ। মাথা এটাকেই বিপদ ধরে নিল।', ev: ['nhs-social-anxiety'] },
         { text: 'ভেতরের পাহারা জেগে ওঠে।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', teen) },
         {
-          text: 'তখন গুছিয়ে ভাবা কঠিন হয়। জানা লাইনও মনে না আসতে পারে।',
+          text: 'তখন গুছিয়ে ভাবা কঠিন হয়। জানা লাইনও হারিয়ে যেতে পারে।',
           ev: [...sourcesOf('thinking-dims'), 'shields-2017'],
           cue: moment('thinking-dims', teen),
         },
@@ -357,7 +357,7 @@ export default {
           cue: { view: 'heads', ease: 5, stage: { ...three, stretch: 0.35, stare: 0.6 } },
         },
         {
-          text: 'একটা ধাপে আরাম এলে তবেই পরেরটা। কারও গতি এক নয়।',
+          text: 'একটা ধাপ সহজ লাগলে তবেই পরেরটা। কারও গতি এক নয়।',
           ev: ['nhs-social-anxiety'],
           cue: moment('second-look', { ...teen, stage: { ...three, stretch: 0.15 } }),
         },
@@ -458,13 +458,13 @@ export default {
     {
       term: 'সামাজিক ভয়',
       en: 'Social anxiety',
-      meaning: 'মানুষের সামনে কথা বলা, খাওয়া বা দাঁড়ানো নিয়ে এমন ভয়, যা অনেক দিন থাকে আর জীবন আটকে দেয়। শুধু লাজুক স্বভাব নয়।',
+      meaning: 'মানুষের সামনে কথা বলা, খাওয়া বা দাঁড়ানো নিয়ে ভয়। অনেক দিন থাকে, জীবন আটকে দেয়। শুধু লাজুক স্বভাব নয়।',
       evidence: ['nhs-social-anxiety'],
     },
     {
       term: 'ধাপে ধাপে মুখোমুখি হওয়া',
       en: 'Step by step exposure',
-      meaning: 'ভয়ের কাজটাকে ছোট ভাগে ভেঙে সবচেয়ে সহজটা দিয়ে শুরু করা, আরাম এলে পরের ধাপে যাওয়া।',
+      meaning: 'ভয়ের কাজটাকে ছোট ভাগে ভেঙে সবচেয়ে সহজটা দিয়ে শুরু করা, সহজ লাগলে পরের ধাপে যাওয়া।',
       evidence: ['nice-cg159-young', 'nhs-social-anxiety'],
     },
   ],

@@ -52,7 +52,7 @@ export default {
           cue: { view: 'face', physiology: held, ease: 2, stage: { stretch: 0.4, mood: 0.2, poses: { hero: 'brace' } } },
         },
         {
-          text: 'রোজ একটা কথা শোনেন, "তোমাকে দিয়ে কিছু হবে না।"',
+          text: 'রোজ একটা কথা শোনেন, “তোমাকে দিয়ে কিছু হবে না।”',
           ev: ['mayo-men-abuse'],
           cue: { view: 'small', ease: 6, stage: { stretch: 0.65 } },
         },
@@ -170,7 +170,7 @@ export default {
           {
             mark: 'toy',
             name: 'ছেলের খেলনা',
-            reply: '"কাউকে বললে ছেলেকে আর পাবে না।" এই ভয়েও অনেক পুরুষ চুপ থাকেন।',
+            reply: '“কাউকে বললে ছেলেকে আর পাবে না।” এই ভয়েও অনেক পুরুষ চুপ থাকেন।',
             evidence: ['huntley-2019'],
             cue: { view: 'toy' },
           },
@@ -236,7 +236,7 @@ export default {
           {
             text: 'ফোন এলেই চমকে ওঠেন',
             cue: { view: 'face', stage: { poses: { hero: 'startle' } } },
-            reply: 'একা পেলে আস্তে বলুন, "বাসায় সব ঠিক আছে তো?" ফোনে লিখবেন না, অন্য কেউ পড়তে পারে।',
+            reply: 'একা পেলে আস্তে বলুন, “বাসায় সব ঠিক আছে তো?” ফোনে লিখবেন না, অন্য কেউ পড়তে পারে।',
             evidence: ['govuk-abuse', 'nhs-abuse', 'who-lives-2014'],
           },
           {
@@ -254,7 +254,7 @@ export default {
           {
             text: 'সবার সামনে ছোট করা হয়',
             cue: { view: 'trio', stage: { poses: { hero: 'tired' } } },
-            reply: 'এটা ঠাট্টা নয়, নির্যাতনের চিহ্ন হতে পারে। পরে একা পেলে বলুন, "আপনার দোষ নয়। আমি শুনছি।"',
+            reply: 'এটা ঠাট্টা নয়, নির্যাতনের চিহ্ন হতে পারে। পরে একা পেলে বলুন, “আপনার দোষ নয়। আমি শুনছি।”',
             evidence: ['mayo-men-abuse', 'refuge-supporter'],
           },
         ],

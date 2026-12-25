@@ -53,7 +53,7 @@ export const Nothing = () => (
         খুঁজি
       </a>
       <a className="btn quiet" href="#/help/talk">
-        <Icon name="talk" />
+        <Pic name="talk" />
         কথা বলি
       </a>
     </p>

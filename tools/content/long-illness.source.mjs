@@ -129,7 +129,7 @@ export default {
     },
     {
       id: 'lg-thoughts',
-      title: '"ভালো আছি"',
+      title: '“ভালো আছি”',
       beat: 'thoughts',
       lens: 'inside',
       setting: 'urban',
@@ -258,7 +258,7 @@ export default {
             text: 'সাহায্য লাগবে? কীভাবে করব?',
             fits: true,
             cue: { view: 'shutter', stage: { stretch: 0.4 } },
-            reply: 'আগে জিজ্ঞেস, তারপর তিনি যেভাবে বলেন। "না" বললেও ঠিক আছে।',
+            reply: 'আগে জিজ্ঞেস, তারপর তিনি যেভাবে বলেন। “না” বললেও ঠিক আছে।',
             evidence: ['ny-disability'],
           },
           {
@@ -391,7 +391,7 @@ export default {
         note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
         options: [
           {
-            text: 'সবাইকে বলি, "ভালো আছি"',
+            text: 'সবাইকে বলি, “ভালো আছি”',
             cue: { view: 'face' },
             reply: 'কষ্ট না দিতে অনেকেই লুকান। আজ একজনকে সত্যিটা বলুন।',
             evidence: ['rcpsych-physical'],
@@ -411,7 +411,7 @@ export default {
           {
             text: 'আমার নয়, চেনা কারও',
             cue: { view: 'pair' },
-            reply: 'শরীরের কথার পরে থামুন। জিজ্ঞেস করুন, "আর তুমি কেমন আছ?"',
+            reply: 'শরীরের কথার পরে থামুন। জিজ্ঞেস করুন, “আর তুমি কেমন আছ?”',
             evidence: ['nhs-helping-others', 'rcpsych-physical'],
           },
         ],

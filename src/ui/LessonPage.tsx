@@ -16,7 +16,7 @@ import { duckAmbient, setPlaceSound, setTone } from '../world/ambient';
 import { LayerSheet, PartCard, ReviewNote, SettingsSheet, Sheet, SoundChoices, SourceList, Toggle, AddVoice, NoVoice } from './common';
 import { loadProblems } from '../content/inside';
 import { choices } from './choices';
-import { Icon, Pic } from './icons';
+import { Icon, Pic, Sign } from './icons';
 import { Ask } from './Interactions';
 import { Head, Listen } from './Listen';
 import { MiniBody } from './MiniBody';
@@ -742,7 +742,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
           {doors.map((d, i) => (
             <li key={d.to}>
               <a className="tile" href={d.to} data-now={now === said + i}>
-                {d.icon ? <Icon name={d.icon} /> : <Pic name="lily" />}
+                {d.icon ? <Sign name={d.icon} /> : <Pic name="lily" />}
                 <b>{d.say}</b>
               </a>
             </li>
@@ -755,7 +755,7 @@ function End({ lesson, onScene }: { lesson: Lesson; onScene: (id: string) => voi
           </button>
           {inside && (
             <a className="btn quiet" href={`#/body/of-${lesson.id}`}>
-              <Icon name="body" />
+              <Pic name="body" />
               শরীরে কী হয়
             </a>
           )}

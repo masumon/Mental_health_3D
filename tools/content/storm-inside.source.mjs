@@ -48,7 +48,7 @@ export default {
           cue: { view: 'yard', ease: 3, physiology: surge, stage: { poses: { hero: 'startle' }, glow: [], stretch: 0.85 } },
         },
         {
-          text: 'অন্যের কাছে যা একটু দেরি, তার কাছে তা "আমাকে ফেলে গেছে"।',
+          text: 'অন্যের কাছে যা একটু দেরি, তার কাছে তা “আমাকে ফেলে গেছে”।',
           ev: ['nhs-mood-swings-empty'],
           cue: { view: 'face', ease: 6, stage: { poses: { hero: 'phone' }, stretch: 0.85, mood: 0.2 } },
         },
@@ -141,7 +141,7 @@ export default {
           cue: { view: 'yard', ease: 6, stage: { ...alone, poses: { hero: 'startle' }, stretch: 0.8, mood: 0.3 } },
         },
         {
-          text: 'পাড়ায় বলে, "মাথা গরম। নাটক করে।" নাটক নয়। কষ্টটা তার কাছে পুরো সত্যি।',
+          text: 'পাড়ায় বলে, “মাথা গরম। নাটক করে।” নাটক নয়। কষ্টটা তার কাছে পুরো সত্যি।',
           ev: ['camhs-regulation'],
           cue: { view: 'face', ease: 6, stage: { poses: { hero: 'wipe' }, stretch: 0.6 } },
         },
@@ -209,7 +209,7 @@ export default {
       setting: 'rural',
       state: start('jhor', 'hand', { ...alone, poses: { hero: 'phone' }, stretch: 0.6, mood: 0.2 }, { physiology: surge }),
       segments: [
-        { text: 'মেঘ আবার জমে। বার্তা লেখা হয়ে গেছে: "জীবনেও আর কথা বলবি না।"', ev: [], cue: { stage: { stretch: 0.8 } } },
+        { text: 'মেঘ আবার জমে। বার্তা লেখা হয়ে গেছে: “জীবনেও আর কথা বলবি না।”', ev: [], cue: { stage: { stretch: 0.8 } } },
         { text: 'একটা চাপ দিলেই চলে যাবে। বার্তাটাও, বন্ধুটাও।', ev: [], cue: { view: 'yard', ease: 4, stage: { stretch: 1, mood: 0.35 } } },
         {
           text: 'ঝড়কে হুকুম দেওয়া যায় না। হাতকে দেওয়া যায়।',
@@ -227,7 +227,7 @@ export default {
         spots: [
           {
             mark: 'wick',
-            name: 'নাম দিন: "আমি ভয় পেয়েছি"',
+            name: 'নাম দিন: “আমি ভয় পেয়েছি”',
             reply: 'রাগের নিচে অনেক সময় ভয় থাকে। ছোট এক গবেষণায় অনুভূতির নাম বললে কষ্ট একটু কমেছে।',
             evidence: ['burklund-2014', 'camhs-regulation'],
             cue: { view: 'lamp', stage: { glow: ['lamp', 'wet'] } },
@@ -372,7 +372,7 @@ export default {
         { text: 'কী হলে মেঘ জমে? কারও দেরি, কারও চুপ থাকা। দুজনে মিলে লিখে রাখে।', ev: ['mind-friends-limits'], cue: { view: 'near' } },
         { text: 'একটা ইশারাও ঠিক হয়। বাতির আলো কমালে মানে, এখন কথা নয়, একটু পরে।', ev: [], cue: { view: 'lamp', ease: 6 } },
         {
-          text: 'ছোটদের ঝড়েও আগে নাম দিন, "তুমি খুব রেগে গেছ"। আঁকতেও দেওয়া যায়। তারপর নিয়মের কথা।',
+          text: 'ছোটদের ঝড়েও আগে নাম দিন, “তুমি খুব রেগে গেছ”। আঁকতেও দেওয়া যায়। তারপর নিয়মের কথা।',
           ev: ['nhs-child-anger'],
           cue: { view: 'wide', ease: 6 },
         },

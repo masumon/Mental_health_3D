@@ -6,7 +6,7 @@ import { hush, say } from '../narration/say';
 import { Again } from './Again';
 import { Head } from './Listen';
 import { SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Pic, Sign } from './icons';
 import { bn } from './settings';
 
 const E = emergency.emergency;
@@ -34,7 +34,7 @@ const Call = ({
 }) => (
   <li data-now={now}>
     <a className={main ? 'call-card main' : 'call-card'} href={`tel:${dial}`}>
-      <Icon name="phone" />
+      {main ? <Icon name="phone" /> : <Pic name="phone" />}
       <span>
         <b>{number}</b>
         <span>{name}</span>
@@ -93,7 +93,7 @@ export function HelpPage({ door }: { door?: string }) {
         <nav className="doors" aria-label="কোন সাহায্য">
           {ASKS.map((a, i) => (
             <a key={a.href} href={a.href} data-now={line === i + 1}>
-              <Icon name={a.icon} />
+              <Sign name={a.icon} />
               <b>{a.text}</b>
             </a>
           ))}
@@ -123,7 +123,7 @@ export function HelpPage({ door }: { door?: string }) {
         {at === 'doctor' &&
           emergency.places.map((p) => (
             <li key={p.name} className="spot">
-              <Icon name="doctor" />
+              <Pic name="doctor" />
               <p>
                 <b>{p.name}</b>
                 <span>{p.detail}</span>
@@ -136,7 +136,7 @@ export function HelpPage({ door }: { door?: string }) {
             .map((h) => <Call key={h.dial} {...h} detail={DOORS.alone.child} />)}
         {at === 'alone' && (
           <li className="spot">
-            <Icon name="doctor" />
+            <Pic name="doctor" />
             <p>
               <b>{DOORS.alone.place.name}</b>
               <span>{DOORS.alone.place.detail}</span>

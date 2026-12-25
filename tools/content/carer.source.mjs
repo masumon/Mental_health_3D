@@ -171,7 +171,7 @@ export default {
       interaction: {
         type: 'settle',
         prompt: 'হালিমার সঙ্গে শ্বাস ধীরে ছাড়ুন। রাগ নামার সময় দিন।',
-        done: 'রাগটা নামল। এবার মায়ের কাছে গিয়ে বলা যায়, "মা, পানি আনি?"',
+        done: 'রাগটা নামল। এবার মায়ের কাছে গিয়ে বলা যায়, “মা, পানি আনি?”',
         rates: [104, 96, 88, 80, 74],
         note: 'মাথা ঘুরলে থামুন। স্পন্দনের সংখ্যাগুলো উদাহরণ।',
         cue: { view: 'body', stage: { stretch: 0.8, thoughts: [], poses: { hero: 'loosen', mother: 'abed' } } },
@@ -197,7 +197,7 @@ export default {
           cue: { view: 'by', stage: { stretch: 1, poses: { by: 'standing', hero: 'toLeft' } } },
         },
         {
-          text: 'মাথাব্যথা, খিটখিটে লাগা, ঘুম কম। সবই নিজের খাতায় "পরে"।',
+          text: 'মাথাব্যথা, খিটখিটে লাগা, ঘুম কম। সবই নিজের খাতায় “পরে”।',
           ev: ['owh-caregiver'],
           cue: { view: 'face', stage: { stretch: 1, thoughts: ['পরে দেখাব'] } },
         },
@@ -227,7 +227,7 @@ export default {
         { text: 'সেবা যাঁদের চাকরি, তাঁরাও মানুষ। নার্স লুবনার সকাল।', ev: [], cue: { ease: 4 } },
         { text: 'চল্লিশ নম্বর রোগী। চল্লিশ নম্বর হাসি।', ev: [], cue: { view: 'number' } },
         { text: 'কেমন আছেন চাচা? ব্যথা কমেছে?', ev: [], ...nurse, cue: { view: 'pair' } },
-        { text: 'ফোনে মেয়ে লিখেছে, "মা, কখন আসবে?"', ev: [], cue: { view: 'phone' } },
+        { text: 'ফোনে মেয়ে লিখেছে, “মা, কখন আসবে?”', ev: [], cue: { view: 'phone' } },
         {
           text: 'উত্তর দেওয়ার মতো আর কিছু বাকি নেই।',
           ev: [],
@@ -244,7 +244,7 @@ export default {
           ev: ['bmjopen-hcw-2024'],
           cue: leave('row', { poses: { nurse: 'stayRight' } }, { ease: 5 }),
         },
-        { text: 'শুধু "মন শক্ত করুন" যথেষ্ট নয়। কাজের চাপ কমানো হাসপাতালেরও দায়িত্ব।', ev: ['who-work'], cue: { view: 'pair', ease: 5 } },
+        { text: 'শুধু “মন শক্ত করুন” যথেষ্ট নয়। কাজের চাপ কমানো হাসপাতালেরও দায়িত্ব।', ev: ['who-work'], cue: { view: 'pair', ease: 5 } },
       ],
       note: '২০২১ সালের অনলাইন জরিপ, ইংরেজি প্রশ্নে। করোনার আগে কত ছিল, জানা নেই।',
     },
@@ -318,7 +318,7 @@ export default {
           {
             text: 'আমার নয়, চেনা কারও',
             cue: { view: 'wide' },
-            reply: 'জিজ্ঞেস করুন, "তুমি কেমন আছ?" তারপর একটা কাজ নিয়ে নিন।',
+            reply: 'জিজ্ঞেস করুন, “তুমি কেমন আছ?” তারপর একটা কাজ নিয়ে নিন।',
             evidence: ['nhs-helping-others', 'alz-carers'],
           },
         ],
@@ -339,12 +339,12 @@ export default {
         { text: 'হালিমা এক দিনের সব কাজ লিখল। মালেক গুনতে গুনতে থেমে গেল।', ev: [], cue: { ease: 4 } },
         { text: 'এত কিছু? আমি তো জানতামই না।', ev: [], ...brother, cue: { view: 'near' } },
         {
-          text: '"কিছু লাগলে বোলো" নয়। কে কোন কাজটা নেবে, নাম ধরে ঠিক করুন।',
+          text: '“কিছু লাগলে বোলো” নয়। কে কোন কাজটা নেবে, নাম ধরে ঠিক করুন।',
           ev: ['alz-carers', 'medline-caregiver'],
           cue: { view: 'three' },
         },
         { text: 'মা, তোমার কোনটা কেমন চাই?', ev: [], ...carer, cue: { view: 'pair', stage: { stretch: 1, poses: { hero: 'toRight' } } } },
-        { text: 'গোসলটা তুই দিস। ওষুধটা মালেক আনুক।', ev: [], ...mother, cue: { view: 'mother' } },
+        { text: 'গোসলটা তুই করাস। ওষুধটা মালেক আনুক।', ev: [], ...mother, cue: { view: 'mother' } },
       ],
       interaction: {
         type: 'touch',
@@ -454,7 +454,7 @@ export default {
         poses: { hero: 'sit', mother: 'abed' },
       }),
       segments: [
-        { text: 'মা এখনও অসুস্থ। কাজও শেষ হয়নি।', ev: [], cue: { ease: 4 } },
+        { text: 'মা এখনো অসুস্থ। কাজও শেষ হয়নি।', ev: [], cue: { ease: 4 } },
         { text: 'তোর চা খা আগে, মা। আমি একটু পরে ডাকব।', ev: [], ...mother, cue: { view: 'mother' } },
         { text: 'আজ চা-টা গরম।', ev: [], ...inner, cue: { view: 'tea', ease: 4 } },
         {
@@ -463,7 +463,7 @@ export default {
           cue: { view: 'pair', stage: { stretch: 0.1, glow: ['tea'], poses: { hero: 'toRight' } } },
         },
         { text: 'কোথায় যাবেন না জানলে স্বাস্থ্য বাতায়ন, ১৬২৬৩।', ev: ['bd-16263'] },
-        { text: 'আজ একজন সেবাকারীকে জিজ্ঞেস করুন, "তুমি কেমন আছ?"', ev: ['nhs-helping-others'], cue: { view: 'wide', ease: 5 } },
+        { text: 'আজ একজন সেবাকারীকে জিজ্ঞেস করুন, “তুমি কেমন আছ?”', ev: ['nhs-helping-others'], cue: { view: 'wide', ease: 5 } },
       ],
     },
   ],
@@ -500,7 +500,7 @@ export default {
     {
       id: 'q2',
       question: 'কোন কথাটা সেবাকারীর একটা কাজ সত্যিই কমায়?',
-      options: ['"কিছু লাগলে বোলো।"', '"তুমি কত মহান!"', '"শুক্রবারের রাতটা আমি থাকব।"'],
+      options: ['“কিছু লাগলে বোলো।”', '“তুমি কত মহান!”', '“শুক্রবারের রাতটা আমি থাকব।”'],
       answer: 2,
       explain: 'নির্দিষ্ট কাজ, নির্দিষ্ট দিন। তাহলে তাঁকে আর চাইতে হয় না।',
       scene: 'cg-one-night',
