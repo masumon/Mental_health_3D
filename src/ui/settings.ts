@@ -37,7 +37,7 @@ const KEY = 'mind3d.settings.v2';
 const defaults: Settings = {
   world: 'auto',
   light: 1,
-  sound: true,
+  sound: false,
   nature: 'auto',
   natureLevel: 0.5,
   music: true,

@@ -48,7 +48,7 @@ export type PicName = 'home' | 'body' | 'book' | 'heart' | 'together' | 'doctor'
 export const Pic = ({ name }: { name: PicName }) => (
   <img className="pic-sign" src={`${import.meta.env.BASE_URL}icons/${name}.webp`} width="28" height="28" alt="" />
 );
-const THINGS = ['together', 'doctor', 'talk'];
+const THINGS = ['together', 'doctor', 'talk', 'body', 'book', 'heart', 'phone', 'calendar', 'low', 'well', 'soso', 'lily', 'home'];
 /** Where a list names its signs: a picture for a person or a talk, a line sign for the rest. */
 export const Sign = ({ name }: { name: string }) => (THINGS.includes(name) ? <Pic name={name as PicName} /> : <Icon name={name} />);
 export const Icon = ({ name, fill = false }: { name: string; fill?: boolean }) => (
