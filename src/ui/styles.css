@@ -836,6 +836,35 @@ i {
   color: var(--dim);
   font-size: 0.96rem;
 }
+.feels small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.feels small span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.feels small svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.feels [data-now='true'] small,
+.feels [data-now='true'] {
+  color: var(--text);
+}
+.pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn.wide {
+  width: 100%;
+  justify-content: center;
+}
 .feels [data-now='true'] {
   box-shadow: 0 0 0 3px var(--accent);
   background: var(--soft);

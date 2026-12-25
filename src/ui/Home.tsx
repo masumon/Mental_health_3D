@@ -18,7 +18,7 @@ const LINES = [
 
 const DOORS = [
   { href: '#/body', still: 'what-1', title: 'শরীরে কী হচ্ছে', line: 'ঘুরিয়ে, ছুঁয়ে দেখুন' },
-  { href: '#/feel', still: 'te-knot-4', title: 'আমার মতো কেউ', line: 'ভেতর থেকে দেখা' },
+  { href: '#/topics', still: 'te-knot-4', title: 'আমার মতো কেউ', line: 'ভেতর থেকে দেখা' },
   { href: '#/near', still: 'in-companion-4', title: 'পাশের মানুষের জন্য', line: 'তাকে বুঝতে চাই' },
 ];
 

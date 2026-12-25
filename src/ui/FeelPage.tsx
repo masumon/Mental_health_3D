@@ -4,44 +4,36 @@ import type { Topic } from '../content';
 import { SourceList } from './common';
 import { Icon } from './icons';
 import { Listen } from './Listen';
-import { Groups } from './lists';
-import { FEEL, NEAR, OPEN, seenIn } from './pick';
-import { picture } from './ways';
+import { More, StoryCard, useShelf } from './lists';
+import { FEEL, NEAR, OPEN, seenIn, SPOTS } from './pick';
 
-/** The group last looked at, until the app is closed: coming back from a story finds the list as it was. */
-const last = { feel: '', near: '' };
+/** The place last looked at, until the app is closed: coming back from a story finds the list as it was. */
+const last = { spot: 'chest' };
 
 /**
- * The way in without a name. For oneself: what it feels like. For someone beside another person (`near`): what can be seen.
- * No illness is named here, because a name frightens some people and most do not know it.
+ * The way in without a name. For oneself: where in the body it is felt, then what it feels like. For someone beside another
+ * person (`near`): what can be seen. No illness is named here, because a name frightens some people and most do not know it.
  */
 export function FeelPage({ near: beside = false }: { near?: boolean }) {
   const key = beside ? 'near' : 'feel';
-  const [group, setGroup] = useState(last[key]);
+  const [spot, setSpot] = useState(last.spot);
   const [now, setNow] = useState(-1);
-  const all = beside ? NEAR : FEEL;
-  const list = all.filter((t) => !group || t.group === group);
-  const words = (t: Topic) => (beside ? seenIn(t.id)!.sees : t.feels!);
+  const places = SPOTS.find((s) => s.id === spot)!.of;
+  const list = beside ? NEAR : FEEL.filter((t) => places.includes(t.place!));
+  const { shown, more } = useShelf(beside ? key : `${key}-${spot}`, list);
+  const words = (t: Topic) => (beside ? seenIn(t.id)!.sees : t.feels!.slice(0, 1));
   const title = beside ? near.title : 'কেমন লাগছে?';
-  const lead = beside ? near.lead : 'যেটা মেলে, সেটা ছুঁন। ভেতরে কী হচ্ছে, কেন হচ্ছে, দেখা যাবে।';
+  const lead = beside ? near.lead : 'যেটা মেলে, সেটা ছুঁন।';
   const lines = [
     { id: `ui-${key}-0`, text: `${title} ${lead}` },
-    ...list.map((t) => ({ id: `ui-${key}-${t.id}`, text: `${words(t).join('। ')}।` })),
+    ...shown.map((t) => ({ id: `ui-${key}-${t.id}`, text: `${words(t).join('। ')}।` })),
   ];
   const main = OPEN.find((t) => t.main)!;
   return (
     <main className="page list" tabIndex={-1}>
       <h1>{title}</h1>
       <p className="lead line">{lead}</p>
-      <div className="row">
-        <Listen lines={lines} onLine={setNow} />
-        {!beside && (
-          <a className="btn quiet" href="#/topics">
-            <Icon name="book" />
-            সব বিষয়
-          </a>
-        )}
-      </div>
+      <Listen lines={lines} onLine={setNow} />
       <div className="nowrow">
         {beside ? (
           <a className="btn big first" href={`#/lesson/${main.id}/${main.beside}`}>
@@ -66,54 +58,63 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
         </a>
       </div>
       {!beside && (
-        <p className="row">
-          <a className="btn quiet" href="#/inside">
-            <Icon name="body" />
-            শরীরের লক্ষণ ধরে দেখি, কেন হয়
-          </a>
-        </p>
+        <div className="groups" role="group" aria-label="কোথায় টের পান">
+          {SPOTS.map((s) => (
+            <button key={s.id} aria-pressed={spot === s.id} onClick={() => setSpot((last.spot = s.id))}>
+              {s.name}
+            </button>
+          ))}
+        </div>
       )}
-      <Groups
-        of={all}
-        at={group}
-        onPick={(id) => {
-          last[key] = id;
-          setGroup(id);
-        }}
-      />
       <ul className="feels">
-        {list.map((t, i) => (
-          <li key={t.id}>
-            <a href={`#/lesson/${t.id}`} data-now={now === i + 1}>
-              <img src={picture(beside ? seenIn(t.id)!.still : t.still!)} alt="" loading="lazy" />
-              <span>
-                {words(t).map((w) => (
-                  <b key={w}>{beside ? w : `“${w}”`}</b>
-                ))}
-                {beside && <i>{seenIn(t.id)!.taken}</i>}
-              </span>
-            </a>
-          </li>
+        {shown.map((t, i) => (
+          <StoryCard
+            key={t.id}
+            t={t}
+            say={beside ? words(t) : words(t).map((w) => `“${w}”`)}
+            under={beside ? seenIn(t.id)!.taken : undefined}
+            still={beside ? seenIn(t.id)!.still : t.still}
+            where={false}
+            now={now === i + 1}
+          />
         ))}
       </ul>
+      <More onClick={more} />
       <section aria-labelledby="none">
-        <h2 id="none">{beside ? 'কেউ অসুস্থ নয়, শুধু জানতে চাই' : 'কোনোটাই মেলে না'}</h2>
+        <h2 id="none">{beside ? 'কেউ অসুস্থ নয়, শুধু জানতে চাই' : 'কোনোটাই মেলে না?'}</h2>
         <p>{beside ? 'মন আর শরীর কীভাবে কাজ করে, ঘুরে দেখতে পারেন।' : 'তাতেও ঠিক আছে। কষ্টের সব সময় নাম থাকে না।'}</p>
-        <p className="row">
-          <a className="btn quiet" href="#/body">
-            <Icon name="body" />
-            শরীরে ছুঁয়ে দেখি
-          </a>
-          {!beside && (
-            <a className="btn quiet" href="#/help/talk">
-              <Icon name="talk" />
-              কারও সঙ্গে কথা বলি
-            </a>
+        <p className="pairs">
+          {beside ? (
+            <>
+              <a className="btn quiet" href="#/body">
+                <Icon name="body" />
+                শরীরে ছুঁয়ে দেখি
+              </a>
+              <a className="btn quiet" href="#/topics">
+                <Icon name="book" />
+                সব গল্প
+              </a>
+            </>
+          ) : (
+            <>
+              <a className="btn quiet" href="#/inside">
+                <Icon name="body" />
+                শরীরের লক্ষণ থেকে বাছি
+              </a>
+              <a className="btn quiet" href="#/topics">
+                <Icon name="search" />
+                নিজের কথায় খুঁজি
+              </a>
+              <a className="btn quiet" href="#/topics/care">
+                <Icon name="together" />
+                সাহায্য নিতে দ্বিধা
+              </a>
+              <a className="btn quiet" href="#/help/talk">
+                <Icon name="talk" />
+                কারও সঙ্গে কথা বলি
+              </a>
+            </>
           )}
-          <a className="btn quiet" href="#/topics">
-            <Icon name="book" />
-            সব বিষয়
-          </a>
         </p>
       </section>
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>

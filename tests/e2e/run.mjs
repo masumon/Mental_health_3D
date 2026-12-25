@@ -296,8 +296,13 @@ const suites = {
     await btn(p, 'এবার দেখি').click();
     // By feeling, with nothing named; and the back button of the phone closes a sheet first.
     await p.getByRole('link', { name: /আমার মতো কেউ/ }).click();
+    await p.locator('.tiles a').first().waitFor();
+    assert.equal(await p.locator('.tiles a').count(), 8);
+    await p.getByRole('link', { name: 'কোনটা জানি না' }).click();
     await p.locator('.feels a').first().waitFor();
-    assert.ok((await p.locator('.feels a').count()) > 5);
+    assert.equal(await p.locator('.feels a').count(), 6);
+    await btn(p, 'আরও দেখি').click();
+    assert.ok((await p.locator('.feels a').count()) > 6);
     await btn(p, 'আরামের সেটিংস').click();
     await p.locator('dialog').waitFor();
     await p.goBack();
@@ -306,7 +311,9 @@ const suites = {
     // A word people really use finds a story. A word nobody knows offers another way instead of an empty page.
     await p.goto(`${site.url}#/topics`);
     await p.getByRole('searchbox').fill('জিন');
-    await p.locator('.ways a').first().waitFor();
+    await p.locator('.feels a').first().waitFor();
+    await p.getByRole('searchbox').fill('আর বাঁচতে ইচ্ছে করে না');
+    await p.getByRole('link', { name: /আপনি একা নন/ }).waitFor();
     await p.getByRole('searchbox').fill('ক্ষক্ষক্ষ');
     await p.getByRole('heading', { name: 'এই নামে কিছু পাওয়া গেল না' }).waitFor();
     // The door for adults asks. Someone younger is shown what is open to them, and nothing about it is stored.

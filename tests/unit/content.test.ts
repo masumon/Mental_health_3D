@@ -17,6 +17,7 @@ import type { InsideData } from '../../src/content/inside';
 import { framesOf } from '../../src/ui/frames';
 import practice from '../../src/content/practice.json';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
+import { faceOf, FEEL, FOR_ALL, grave, groupsOf, OPEN, PLACE, SPOTS } from '../../src/ui/pick';
 
 /** Source text with every indented line joined to the one before, so that a search does not depend on where the formatter breaks a line. */
 const source = (path: string) => readFileSync(path, 'utf8').replace(/\n[ \t]+/g, ' ');
@@ -365,6 +366,34 @@ describe('catalogue', () => {
         for (const p of PARTS.filter((x) => x.asset === asset && !x.form)) expect(names.has(p.id), `${asset}${tier} ${p.id}`).toBe(true);
         expect(b.length).toBeLessThan(1_000_000);
       }
+  });
+});
+
+describe('choosing a story', () => {
+  it('says on each card how long the lesson really is, and where in the body', () => {
+    for (const t of OPEN) {
+      const lesson = JSON.parse(readFileSync(`src/content/lessons/${t.id}.json`, 'utf8')) as { duration: number };
+      expect(t.min, t.id).toBe(Math.max(1, Math.round(lesson.duration / 60)));
+      if (t.place) expect(PLACE[t.place], t.id).toBeTruthy();
+    }
+  });
+  // Stories about getting help are not felt in a part of the body; the page leads to their group by its own link.
+  it('has a story behind every place asked, and leaves none unreachable', () => {
+    for (const spot of SPOTS)
+      expect(
+        FEEL.some((t) => spot.of.includes(t.place!)),
+        spot.id,
+      ).toBe(true);
+    for (const t of FEEL.filter((t) => t.group !== 'care')) expect(SPOTS.filter((s) => s.of.includes(t.place!)).length, t.id).toBe(1);
+  });
+  it('has a picture for every group', () => {
+    expect(groupsOf(FOR_ALL)).toHaveLength(8);
+    for (const g of groupsOf(FOR_ALL)) expect(faceOf(g.id), g.id).toBeTruthy();
+  });
+  it('puts people before stories when the words are about dying', () => {
+    for (const said of ['আমি মরে যেতে চাই', 'বাঁচতে ইচ্ছে করে না', 'আত্মহত্যা', 'সব শেষ করে দেব', 'suicide'])
+      expect(grave(said), said).toBe(true);
+    for (const said of ['ঘুম আসে না', 'মাথা গরম', 'বাচ্চা কথা শোনে না', '']) expect(grave(said), said).toBe(false);
   });
 });
 

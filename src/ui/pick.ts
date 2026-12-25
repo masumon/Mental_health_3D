@@ -11,6 +11,39 @@ export const OPEN = FOR_ALL.filter(isOpen);
 export const LATER = FOR_ALL.filter((t) => !isOpen(t));
 export const FEEL = OPEN.filter((t) => t.feels?.length);
 
+/** The body parts a story can be felt in, as said on its card. */
+export const PLACE: Record<string, string> = {
+  head: 'মাথায়',
+  face: 'মুখে',
+  neck: 'ঘাড়ে, গলায়',
+  chest: 'বুকে',
+  belly: 'পেটে',
+  back: 'পিঠে',
+  hands: 'হাতে',
+  whole: 'সারা শরীরে',
+};
+/** The five places asked on the feelings page, and which story places each one covers. */
+export const SPOTS = [
+  { id: 'head', name: 'মাথায়', of: ['head', 'face'] },
+  { id: 'chest', name: 'বুকে, গলায়', of: ['chest', 'neck'] },
+  { id: 'belly', name: 'পেটে', of: ['belly'] },
+  { id: 'hands', name: 'হাতে', of: ['hands'] },
+  { id: 'whole', name: 'সারা শরীরে', of: ['whole', 'back'] },
+];
+/** The story whose picture stands for its group. A group not named here shows its first story that has a picture. */
+const FACE: Record<string, string> = {
+  mind: 'low-mood',
+  home: 'postpartum',
+  work: 'men',
+  young: 'child-fear',
+  loss: 'old-age',
+  mistaken: 'voices',
+};
+export const faceOf = (group: string) => {
+  const mine = OPEN.filter((t) => t.group === group && t.still);
+  return (mine.find((t) => t.id === FACE[group]) ?? mine[0])?.still;
+};
+
 export interface Seen {
   sees: string[];
   taken: string;
@@ -56,3 +89,7 @@ export function find(text: string, list: Topic[] = FOR_ALL): Topic[] {
       })
     : list;
 }
+
+/** Words of someone who may be in danger: people come before stories. Read after `fold`, so that spellings count as one. */
+const GRAVE = /(^| )(মর(ে|ত|ব|া|ন|ি)|বাচ(ত|ব|া|ি)|আত্মহ|সেস কর|সুইসাইড|suicide)/;
+export const grave = (text: string) => GRAVE.test(fold(text));

@@ -107,8 +107,8 @@ export function App() {
         ) : (
           <a
             className="brand"
-            href={help && arg ? '#/help' : '#/'}
-            aria-label={`${site.shortName}: ${help && arg ? 'সাহায্যের পাতা' : 'শুরুর পাতা'}`}
+            href={help && arg ? '#/help' : page === 'topics' && arg ? '#/topics' : '#/'}
+            aria-label={`${site.shortName}: ${help && arg ? 'সাহায্যের পাতা' : page === 'topics' && arg ? 'গল্পের পাতা' : 'শুরুর পাতা'}`}
           >
             <Icon name="back" />
             <span>{site.shortName}</span>
@@ -210,7 +210,7 @@ export function App() {
 const TABS = [
   ['', 'home', 'শুরু'],
   ['body', 'body', 'শরীর'],
-  ['feel', 'book', 'গল্প'],
+  ['topics', 'book', 'গল্প'],
   ['calm', 'leaf', 'শান্ত হই'],
 ] as const;
 /** Which of the four a page belongs to. Every page not named here belongs to the start; help belongs to none. */
@@ -218,9 +218,9 @@ const UNDER: Record<string, string | null> = {
   body: 'body',
   inside: 'body',
   explore: 'body',
-  feel: 'feel',
-  topics: 'feel',
-  adults: 'feel',
+  feel: 'topics',
+  topics: 'topics',
+  adults: 'topics',
   calm: 'calm',
   practice: 'calm',
   plan: 'calm',
