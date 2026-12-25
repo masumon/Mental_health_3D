@@ -28,7 +28,7 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
   await answer(9, 'আপনার চেনা কোনো শিশুর কি এমন হয়?', 'শব্দের শুরুতে আটকায়', 'শেষ করে দেবেন না। নিজে ধীরে কথা বলুন।');
   const marks = { card: 'পানির কার্ড', nod: 'মাথা নাড়া', whisper: 'বন্ধুর কানে', alone: 'ফাঁকা ক্লাস' };
   await step(p, 8);
-  await p.getByText('কোন ধাপে কোন পাখি নামে? একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
+  await p.getByText('কোন ধাপে কোন পাখি নামে? একে একে স্পর্শ করুন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

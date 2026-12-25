@@ -4,8 +4,8 @@ import { hush, say } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
 import { SourceList } from './common';
-import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Icon, Pic, Sign } from './icons';
+import { Head, Listen } from './Listen';
 import { bn, useSettings } from './settings';
 import { live } from './spoken';
 import { steady } from './twice';
@@ -42,29 +42,30 @@ function Choose() {
   const [now, setNow] = useState(-1);
   return (
     <main className="help" tabIndex={-1}>
-      <h1>{practice.title}</h1>
+      <Head mid listen={<Listen lines={LIST} onLine={setNow} />}>
+        <h1>{practice.title}</h1>
+      </Head>
       <p className="lead">
         <span>{practice.lead}</span>
       </p>
-      <Listen lines={LIST} onLine={setNow} />
       <nav className="doors soft" aria-label={practice.title}>
         <a href="#/calm" data-now={now === 1}>
-          <Icon name="leaf" />
+          <Pic name="lily" />
           <b>{FLOWER}</b>
         </a>
         {SETS.map((s, i) => (
           <a key={s.id} data-now={now === i + 2} href={`#/practice/${s.id}`}>
-            <Icon name={s.icon} />
+            <Sign name={s.icon} />
             <b>{s.title}</b>
           </a>
         ))}
       </nav>
-      <div className="row">
+      <div className="pairs">
         <a className="btn glass" href="#/lesson/practice">
-          গল্পে দেখি, কোনটা কীভাবে
+          গল্পে দেখুন, কোনটা কীভাবে
         </a>
-        <a className="btn quiet" href="#/plan">
-          নিজের নোট লিখি
+        <a className="btn glass" href="#/plan">
+          নিজের নোট লিখুন
         </a>
       </div>
       <About ids={[...practice.evidence, ...SETS.flatMap((s) => s.steps.flatMap((x) => x.evidence))]} />
@@ -102,13 +103,14 @@ function Guided({ set }: { set: Practice }) {
         <Squeeze key={step.id} step={step} />
       ) : (
         <div className="say" aria-live={live()}>
-          <h1 className="rise" key={`${step.id}-a`}>
-            {step.text}
-          </h1>
+          <Head mid listen={<Again lines={lines} />}>
+            <h1 className="rise" key={`${step.id}-a`}>
+              {step.text}
+            </h1>
+          </Head>
           <p className="rise" key={`${step.id}-b`}>
             {step.more}
           </p>
-          <Again lines={lines} />
         </div>
       )}
       <div className="acts">
@@ -138,7 +140,7 @@ function Guided({ set }: { set: Practice }) {
               আগেরটা
             </button>
             <button className="btn" onClick={() => to(i + 1)}>
-              পরেরটা
+              পরেরটা <Icon name="next" fill />
             </button>
           </div>
         )}
@@ -180,7 +182,7 @@ function Squeeze({ step }: { step: Step }) {
             setPhase(phase ? '' : 'hold');
           }}
         >
-          {phase ? 'থামান' : 'একবার করি'}
+          {phase ? 'থামান' : 'একবার করুন'}
         </button>
       </div>
     </div>

@@ -17,7 +17,7 @@ export default {
   schemaVersion: '1.1.0',
   id: 'jinn-or-fit',
   version: '0.2.0',
-  title: '"জিনে ধরা" ও খিঁচুনির মতো কাঁপা',
+  title: '“জিনে ধরা” ও খিঁচুনির মতো কাঁপা',
   subtitle: 'রেহানার উঠানের বাতি',
   audience: 'যাঁর হঠাৎ জ্ঞান হারানোর মতো হয় বা শরীর কাঁপে, আর যিনি পাশে দাঁড়িয়ে ভয় পান',
   ages: ['teen', 'adult', 'older'],
@@ -87,7 +87,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'সব শুনি, সাড়া দিতে পারি না',
@@ -96,7 +96,7 @@ export default {
             evidence: ['ilae-pnes-voices', 'nhsscot-fds'],
           },
           {
-            text: 'হাত পা কাঁপে বা শক্ত হয়',
+            text: 'হাত-পা কাঁপে বা শক্ত হয়',
             cue: { view: 'hand', stage: { poses: { hero: 'strange' } } },
             reply: 'কারণ একাধিক হতে পারে, মৃগীও। তাই পরীক্ষা দরকার।',
             evidence: ['epsoc-fds', 'nhs-seizure'],
@@ -223,7 +223,7 @@ export default {
       segments: [
         { text: 'মা ইমাম সাহেবকে ডেকেছেন। এমন সময়ে অনেকেই আগে তাঁর কাছে যান।', ev: ['korail-2024', 'nimh-pathway-2025'] },
         { text: 'আমি দোয়া করছি। আপনারা ওকে হাসপাতালেও নিন।', ev: [], ...imam, cue: { view: 'yard' } },
-        { text: 'দোয়া মনে শক্তি দেয় অনেককে। চিকিৎসাও পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
+        { text: 'দোয়া অনেকের মনে শক্তি দেয়। চিকিৎসাও পাশে পাশে চলুক।', ev: ['korail-2024'], cue: { view: 'aid' } },
         { text: 'বাঁধা, মারা, ধোঁয়া দেওয়া বা না খাইয়ে রাখা নয়। তাতে ক্ষতি হয়।', ev: ['epsoc-fds', 'hrw-shackling'], cue: { view: 'near' } },
         {
           text: 'শুধু ঝাড়ফুঁকে দেরি হলে মৃগীর মতো রোগও ধরা পড়ে না।',
@@ -281,7 +281,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'রেহানাকে নিরাপদ রাখুন। একে একে ছুঁয়ে দিন।',
+        prompt: 'রেহানাকে নিরাপদ রাখুন। একে একে স্পর্শ করুন।',
         note: 'যা যা হাতের কাছে আছে, তা দিয়েই হয়।',
         done: 'বাতিটা আস্তে আস্তে ফিরছে। রেহানা একা নয়।',
         cue: { view: 'aid', stage: { stretch: 0, poses: { near: 'toLeft' } } },
@@ -355,9 +355,9 @@ export default {
           cue: { view: 'talk' },
         },
         { text: 'আপনি ভান করছেন না। আমি বিশ্বাস করি।', ev: ['epsoc-fds', 'ilae-pnes-voices'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'এতদিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
+        { text: 'এত দিনে কেউ বলল।', ev: ['ilae-pnes-voices'], ...inner, cue: { view: 'face' } },
         {
-          text: 'মৃগী না হলে কথা বলে চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।',
+          text: 'মৃগী না হলে কথা বলার চিকিৎসা আছে। চাপগুলো চেনা যায়, আগাম টের পাওয়া যায়।',
           ev: ['epsoc-fds', 'ninds-fnd'],
           cue: moment('own-brake'),
         },
@@ -402,7 +402,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'লাইনে কী কী ঝুলছে? ছুঁয়ে নামিয়ে দিন।',
+        prompt: 'লাইনে কী কী ঝুলছে? স্পর্শ করে নামিয়ে দিন।',
         note: 'কথা বললেই সব মিটে যায় না। তবে একা বইতে হয় না।',
         done: 'বাতি জ্বলছে। তার আগেও ঠিক ছিল।',
         cue: { view: 'wires', physiology: calm, parts: outside, stage: { stretch: 0, poses: { hero: 'toLeft', near: 'toRight' } } },
@@ -469,6 +469,7 @@ export default {
       evidence: ['epsoc-fds', 'epilepsy-bd-2020'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'তার ঠিক আছে, আলোটা কিছুক্ষণ নেই।', still: 'jf-load-2' },
     { text: 'ভান নয়। কষ্টটা সত্যি।', still: 'jf-outside-5' },
@@ -497,7 +498,7 @@ export default {
     {
       version: '0.2.0',
       date: '2026-12-24',
-      note: 'বুক, চাপের হরমোন আর গলার দলা ভেতর থেকে দেখা যায়। "কাকে বলি?" নতুন লাইন। কোনো বিশেষজ্ঞ দেখেননি।',
+      note: 'বুক, চাপের হরমোন আর গলার দলা ভেতর থেকে দেখা যায়। “কাকে বলি?” নতুন লাইন। কোনো বিশেষজ্ঞ দেখেননি।',
     },
   ],
 };

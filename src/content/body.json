@@ -3,7 +3,7 @@
   "note": "Someone who cannot name what is wrong can still point to where it is felt. No spot names an illness. REVIEW REQUIRED.",
   "ask": {
     "id": "where-ask",
-    "text": "কোথায় কষ্ট হচ্ছে? শরীরে ছুঁয়ে দেখান।"
+    "text": "কোথায় কষ্ট হচ্ছে? শরীরে স্পর্শ করে দেখান।"
   },
   "spots": [
     {

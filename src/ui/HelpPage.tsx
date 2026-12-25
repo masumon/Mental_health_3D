@@ -4,8 +4,9 @@ import emergency from '../config/emergency.json';
 import help from '../content/help.json';
 import { hush, say } from '../narration/say';
 import { Again } from './Again';
+import { Head } from './Listen';
 import { SourceList } from './common';
-import { Icon } from './icons';
+import { Icon, Pic, Sign } from './icons';
 import { bn } from './settings';
 
 const E = emergency.emergency;
@@ -33,7 +34,7 @@ const Call = ({
 }) => (
   <li data-now={now}>
     <a className={main ? 'call-card main' : 'call-card'} href={`tel:${dial}`}>
-      <Icon name="phone" />
+      {main ? <Icon name="phone" /> : <Pic name="phone" />}
       <span>
         <b>{number}</b>
         <span>{name}</span>
@@ -86,12 +87,13 @@ export function HelpPage({ door }: { door?: string }) {
   if (!at)
     return (
       <main className="help" tabIndex={-1}>
-        <h1>{help.ask.text}</h1>
-        <Again lines={lines} onLine={setLine} />
+        <Head mid listen={<Again lines={lines} onLine={setLine} />}>
+          <h1>{help.ask.text}</h1>
+        </Head>
         <nav className="doors" aria-label="কোন সাহায্য">
           {ASKS.map((a, i) => (
             <a key={a.href} href={a.href} data-now={line === i + 1}>
-              <Icon name={a.icon} />
+              <Sign name={a.icon} />
               <b>{a.text}</b>
             </a>
           ))}
@@ -100,8 +102,9 @@ export function HelpPage({ door }: { door?: string }) {
     );
   return (
     <main className="help" tabIndex={-1} data-door={at}>
-      <h1>{DOORS[at].title}</h1>
-      <Again lines={lines} onLine={setLine} />
+      <Head mid listen={<Again lines={lines} onLine={setLine} />}>
+        <h1>{DOORS[at].title}</h1>
+      </Head>
       {at === 'alone' && (
         <p className="lead">
           {texts.slice(1).map((t, i) => (
@@ -120,7 +123,7 @@ export function HelpPage({ door }: { door?: string }) {
         {at === 'doctor' &&
           emergency.places.map((p) => (
             <li key={p.name} className="spot">
-              <Icon name="doctor" />
+              <Pic name="doctor" />
               <p>
                 <b>{p.name}</b>
                 <span>{p.detail}</span>
@@ -133,7 +136,7 @@ export function HelpPage({ door }: { door?: string }) {
             .map((h) => <Call key={h.dial} {...h} detail={DOORS.alone.child} />)}
         {at === 'alone' && (
           <li className="spot">
-            <Icon name="doctor" />
+            <Pic name="doctor" />
             <p>
               <b>{DOORS.alone.place.name}</b>
               <span>{DOORS.alone.place.detail}</span>
@@ -174,12 +177,12 @@ export function HelpPage({ door }: { door?: string }) {
       )}
       {at === 'danger' && (
         <a className="btn glass" href="#/lesson/first-minutes">
-          পাশের মানুষ কী করবেন, দেখি
+          পাশের মানুষ কী করবেন, দেখুন
         </a>
       )}
       {at === 'doctor' && (
         <a className="btn glass" href="#/lesson/first-visit">
-          প্রথম দিন কী হয়, দেখি
+          প্রথম দিন কী হয়, দেখুন
         </a>
       )}
       {at === 'talk' && (
@@ -188,7 +191,7 @@ export function HelpPage({ door }: { door?: string }) {
         </a>
       )}
       <details className="tiny">
-        <summary>নম্বরগুলো কোথা থেকে</summary>
+        <summary>নম্বরগুলোর সূত্র</summary>
         <p>
           প্রতিটি নম্বর {bn(emergency.verified.split('-').reverse().join('-'))} তারিখে মূল পাতায় মিলিয়ে দেখা হয়েছে। এই অ্যাপ কাউকে খবর পাঠায় না।
         </p>

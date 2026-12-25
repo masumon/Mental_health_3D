@@ -6,6 +6,8 @@ import { readdirSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { blankCheck } from './blank.mjs';
+import { insideCheck } from './inside.mjs';
 import { DESKTOP, PHONE, launch, ready, root, serve } from './lib.mjs';
 
 const site = await serve();
@@ -33,7 +35,7 @@ async function open(hash, { settings = LITE, device = PHONE, context = {}, init,
   await page.goto(site.url + hash);
   return page;
 }
-const START = /শুরু করি|এখান থেকে দেখি/;
+const START = /শুরু করুন|এখান থেকে দেখুন/;
 const lesson = async (o = {}) => {
   const p = await open(`#/lesson/${o.id ?? 'panic-attack'}`, o);
   if (o.adult) await btn(p, '১৮ বা তার বেশি').click();
@@ -44,6 +46,8 @@ const more = async (p) => {
   await btn(p, 'আরও').click();
   return p.locator('dialog');
 };
+/** Opens one fold of the story's sheet. */
+const fold = (d, name) => d.locator('summary', { hasText: name }).click();
 const shut = (p) => p.keyboard.press('Escape');
 const at = (p) =>
   p.locator('main.lesson').evaluate((m) => ({ scene: m.dataset.scene, segment: m.dataset.segment, status: m.dataset.status }));
@@ -79,11 +83,17 @@ const suites = {
     assert.deepEqual(await at(p), held, 'pause holds the position');
     assert.equal(held.status, 'paused');
     assert.equal(await p.getByText('থেমে থাকাও ঠিক আছে').count(), 1, 'stopping is welcomed');
+    await btn(p, 'চালান').click();
+    await btn(p, 'থামান').click();
+    assert.equal(await p.getByText('থেমে থাকাও ঠিক আছে').count(), 0, 'welcomed once in a story, not at every pause');
     let d = await more(p);
     await d.getByRole('button', { name: 'এই ধাপ আবার' }).click();
     assert.equal((await at(p)).segment, 'what-1');
     assert.equal(await p.locator('.caption').count(), 1, 'without a voice the words are shown by themselves');
     d = await more(p);
+    assert.equal(await d.locator('.four > *').count(), 4, 'four things stand open, the rest is folded');
+    assert.equal(await d.locator('details[open]').count(), 0);
+    await fold(d, 'কণ্ঠ ও গতি');
     await d.locator('label', { hasText: '১.২৫×' }).click();
     await d.getByRole('button', { name: 'কথার লেখা' }).click();
     await shut(p);
@@ -91,11 +101,13 @@ const suites = {
     d = await more(p);
     await d.getByRole('button', { name: 'কথার লেখা' }).click();
     await d.getByRole('button', { name: /কণ্ঠ চালু/ }).click();
+    await fold(d, 'কণ্ঠ ও গতি');
     assert.equal(await d.getByLabel('কণ্ঠের জোর').inputValue(), '0');
     await d.getByLabel('কণ্ঠের জোর').fill('0.5');
     assert.equal(await d.getByRole('button', { name: /কণ্ঠ চালু/ }).count(), 1, 'moving the slider brings the voice back');
-    await d.getByRole('button', { name: 'এই ধাপের সূত্র' }).click();
-    assert.ok((await p.locator('dialog .sources li').count()) >= 1);
+    await fold(d, 'এই ধাপের সূত্র');
+    assert.equal(await d.locator('details[open]').count(), 1, 'one fold at a time');
+    await p.locator('dialog .sources li').first().waitFor(); // the list comes in a piece of its own
     await shut(p);
     assert.equal(await p.locator('dialog').count(), 0);
     await btn(p, 'পরের ধাপ').click();
@@ -123,9 +135,10 @@ const suites = {
     const turned = await cam();
     assert.ok(Math.abs(turned.position[0] - start.position[0]) > 0.05, 'dragging turns the model');
     const d = await more(p);
+    await fold(d, 'ছবি কাছে বা দূরে');
     await d.getByRole('button', { name: 'কাছে আনুন' }).click();
     assert.ok(dist(await cam()) < dist(turned) * 0.9, 'zoom in');
-    await d.getByRole('button', { name: 'আগের দৃশ্যে ফিরুন' }).click();
+    await d.getByRole('button', { name: 'শুরুর অবস্থায়' }).click();
     await shut(p);
     await until(p, (e) => !e.cameraState().moving);
     const back = await cam();
@@ -140,7 +153,9 @@ const suites = {
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'hidden', 'isolate hides the rest');
     await p.locator('.part .icon').last().click();
     assert.equal((await engine(p, (e) => e.partState('kidneys'))).mode, 'solid', 'closing brings the rest back');
-    await (await more(p)).getByRole('button', { name: 'স্তর' }).click();
+    const deep = await more(p);
+    await fold(deep, 'ছবি কাছে বা দূরে');
+    await deep.getByRole('button', { name: 'ভেতরে দেখুন' }).click();
     await p.locator('dialog .seg', { hasText: 'হৃৎপিণ্ড' }).getByRole('radio', { name: /লুক/ }).check();
     assert.equal((await engine(p, (e) => e.partState('heart-ventricles'))).mode, 'hidden', 'a layer can be hidden');
     await shut(p);
@@ -198,7 +213,7 @@ const suites = {
         settings: { ...LITE, quality: 'off', captions: 'auto' },
         init: `(${init})(); (${(ms) => {
           const watch = new MutationObserver(() => {
-            const b = [...document.querySelectorAll('.intro button')][0];
+            const b = document.querySelector('.intro .btn.big');
             if (!b) return;
             watch.disconnect();
             if (ms < 0) requestAnimationFrame(() => b.click());
@@ -226,15 +241,34 @@ const suites = {
     await btn(p, 'থামান').click();
     await step(p, 11);
     await p.locator('a.call[href="tel:999"]').waitFor({ timeout: 30000 });
+    // A robot can answer, pause, jump and press within the time the app takes for one shaking touch (ui/twice.ts). A person cannot.
+    await p.waitForTimeout(500);
     await btn(p, 'পরের ধাপ').click();
     await p.getByRole('heading', { name: 'আজ এটুকুই যথেষ্ট' }).waitFor();
     await p.getByText('কতটা বুঝলাম').click();
     const q = p.locator('.quiz').first();
     await q.locator('input').first().check();
     assert.equal(await q.locator('[data-state="right"]').count(), 1, 'an answer is explained');
-    await q.getByText('দৃশ্যটা আবার দেখি').click();
+    await q.getByText('ওই ধাপটা আবার দেখুন').click();
     await p.locator('main.lesson').waitFor();
     clean(p);
+    // Asked to, a story waits at the end of a step and says what the button will do.
+    const s = await lesson({ settings: { ...LITE, speed: 1.5, muted: true, stops: true } });
+    await ready(s);
+    await btn(s, 'পরের ধাপ চালান').waitFor({ timeout: 90000 });
+    assert.equal((await at(s)).scene, 'what', 'it did not go on by itself');
+    await btn(s, 'পরের ধাপ চালান').click();
+    await btn(s, 'থামান').waitFor();
+    assert.equal((await at(s)).scene, 'brain');
+    clean(s);
+    // Calm: the dots go to a step, and a looking step has one circle for each thing.
+    const c = await open('#/calm');
+    await btn(c, /^ধাপ ৪:/).click();
+    const found = c.locator('.tally button');
+    assert.equal(await found.count(), 5);
+    await found.first().click();
+    assert.equal(await found.first().getAttribute('aria-pressed'), 'true');
+    clean(c);
   },
   async quiet() {
     // The quick way out: one tap, an ordinary calendar, no sound, and no way back by the back button.
@@ -253,7 +287,7 @@ const suites = {
     await p.getByRole('heading', { name: 'কথা বলুন' }).waitFor();
     // Someone who wants to stand by a friend sees what can be seen from outside, and is led to the friend's scene.
     await p.goto(`${site.url}#/`);
-    await p.getByRole('link', { name: 'আমি পাশে আছি' }).click();
+    await p.getByRole('link', { name: /পাশের মানুষের জন্য/ }).click();
     await p.locator('.feels a').first().waitFor();
     await p.getByRole('link', { name: /এখনই তার খুব খারাপ লাগছে/ }).click();
     await btn(p, START).waitFor();
@@ -274,10 +308,10 @@ const suites = {
     await p.goto(`${site.url}#/practice`);
     await p.getByRole('link', { name: 'শরীর ঢিলা করা' }).click();
     await btn(p, 'পরেরটা').click();
-    await btn(p, 'একবার করি').click();
+    await btn(p, 'একবার করুন').click();
     await p.locator('.guide', { hasText: 'এবার ছেড়ে দিন' }).waitFor({ timeout: 9000 });
     await btn(p, 'থামান').click();
-    await btn(p, 'একবার করি').waitFor();
+    await btn(p, 'একবার করুন').waitFor();
     clean(p);
   },
   async ways() {
@@ -289,24 +323,40 @@ const suites = {
       }
     };
     const p = await open('#/', { init });
-    await btn(p, 'চুপচাপ দেখি').click();
+    await btn(p, 'চুপচাপ দেখুন').click();
     await btn(p, 'বড় ও সহজ').click();
     assert.equal(await p.evaluate(() => document.documentElement.hasAttribute('data-easy')), true);
     await btn(p, 'এটাই ভালো').click();
-    await btn(p, 'এবার দেখি').click();
+    await btn(p, 'এবার দেখুন').click();
     // By feeling, with nothing named; and the back button of the phone closes a sheet first.
-    await p.getByRole('link', { name: /কেমন লাগছে\?/ }).click();
+    await p.getByRole('link', { name: /আমার মতো কেউ/ }).click();
+    await p.locator('.tiles a').first().waitFor();
+    assert.equal(await p.locator('.tiles a').count(), 8);
+    await p.getByRole('link', { name: 'কোনটা জানি না' }).click();
     await p.locator('.feels a').first().waitFor();
-    assert.ok((await p.locator('.feels a').count()) > 5);
+    assert.equal(await p.locator('.feels a').count(), 6);
+    await btn(p, 'আরও দেখুন').click();
+    assert.ok((await p.locator('.feels a').count()) > 6);
     await btn(p, 'আরামের সেটিংস').click();
     await p.locator('dialog').waitFor();
     await p.goBack();
     await p.locator('dialog').waitFor({ state: 'detached' });
     assert.match(p.url(), /#\/feel$/, 'back closed the sheet and stayed on the page');
+    // The back button at the top goes to the page before, as the phone's own does; with nothing behind, to the step above.
+    await p.getByRole('link', { name: 'পেছনে' }).click();
+    await p.waitForURL(/#\/topics$/);
+    await p.getByRole('link', { name: 'পেছনে' }).click();
+    await p.waitForURL(/#\/$/);
+    const alone = await open('#/practice/breath');
+    await alone.getByRole('link', { name: 'পেছনে' }).click();
+    await alone.waitForURL(/#\/practice$/);
+    clean(alone);
     // A word people really use finds a story. A word nobody knows offers another way instead of an empty page.
     await p.goto(`${site.url}#/topics`);
     await p.getByRole('searchbox').fill('জিন');
-    await p.locator('.ways a').first().waitFor();
+    await p.locator('.feels a').first().waitFor();
+    await p.getByRole('searchbox').fill('আর বাঁচতে ইচ্ছে করে না');
+    await p.getByRole('link', { name: /আপনি একা নন/ }).waitFor();
     await p.getByRole('searchbox').fill('ক্ষক্ষক্ষ');
     await p.getByRole('heading', { name: 'এই নামে কিছু পাওয়া গেল না' }).waitFor();
     // The door for adults asks. Someone younger is shown what is open to them, and nothing about it is stored.
@@ -334,6 +384,13 @@ const suites = {
     // Nothing plays before a touch. The headphone tone never starts by itself and stops in a lesson.
     const init = () => {
       window.ctxs = [];
+      window.cuts = [];
+      const make = BaseAudioContext.prototype.createBiquadFilter;
+      BaseAudioContext.prototype.createBiquadFilter = function () {
+        const f = make.call(this);
+        window.cuts.push(f);
+        return f;
+      };
       const A = window.AudioContext;
       window.AudioContext = class extends A {
         constructor(...a) {
@@ -348,6 +405,8 @@ const suites = {
     assert.equal(await p.evaluate(() => window.ctxs.filter((c) => c.state === 'running').length), 0, 'silent until touched');
     await p.locator('h1').click();
     await p.waitForFunction(() => window.ctxs.some((c) => c.state === 'running'));
+    // Place and tune are cut below what a small speaker can sound, or it rattles.
+    await p.waitForFunction(() => window.cuts.some((f) => f.type === 'highpass' && f.frequency.value >= 180));
     await btn(p, /শব্দ/).first().click();
     clean(p);
   },
@@ -378,17 +437,49 @@ const suites = {
       if (tried.at(-1)) break;
     }
     assert.ok(tried.at(-1), `touching the model picks a place: ${tried}`);
+    const asked = () => p.evaluate(() => performance.getEntriesByType('resource').filter((r) => r.name.includes('models/layers')).length);
+    assert.equal(await asked(), 0, 'the layers are not fetched before they are asked for');
+    // The second name on the sheet: a messenger is drawn on the same body and told in words.
+    await p.getByRole('tab', { name: 'খবর' }).click();
+    await btn(p, 'কর্টিসল').click();
+    await p.locator('.sent').getByText('কোথা থেকে').waitFor();
+    await until(p, (e) => e.state.paths.includes('cortisol-far') && e.state.parts.liver === 'solid');
+    // The layers: their file comes only now, five stops from the skin to the bones, and a part tells its name.
+    await p.getByRole('tab', { name: 'ভেতরে' }).click();
+    await until(p, (e) => e.parts.has('liver'));
+    assert.equal(await asked(), 1);
+    const shown = (id) => engine(p, (e, part) => e.state.parts[part] ?? 'hidden', id);
+    assert.equal(await shown('liver'), 'solid');
+    await btn(p, 'আরও ভেতরে').click();
+    assert.equal(await shown('leg-bones'), 'solid');
+    for (const part of ['arteries-limbs', 'muscles-thigh', 'skin-whole']) {
+      await p.waitForTimeout(500);
+      if (part === 'arteries-limbs')
+        await btn(p, 'আরও বাইরে')
+          .click()
+          .then(() => p.waitForTimeout(500));
+      await btn(p, 'আরও বাইরে').click();
+      assert.equal(await shown(part), 'solid', part);
+      assert.notEqual(await shown('lungi'), 'hidden', 'the cloth is always there');
+    }
+    await p.getByText('কার শরীর').first().click();
+    await btn(p, 'ছোটরা').click();
+    assert.equal(await shown('skin-whole'), 'ghost', 'a child is drawn like glass');
+    await btn(p, 'বড়রা').click();
+    await p.getByRole('tab', { name: 'অনুভূতি' }).click();
     await p.locator('.then a[href^="#/lesson/"]').click();
     await p.locator('.intro').or(p.locator('.dock')).first().waitFor();
     clean(p);
   },
   async inside() {
+    // Looking inside, nothing of the room stands in front of the body: the sewing machine once covered the whole chest.
+    assert.deepEqual(await insideCheck(browser, site.url, ['anger', 'tension', 'exam-bullying']), []);
     const p = await open('#/inside', { settings: { ...LITE, muted: true } });
     await p.locator('.insides a[href="#/body/dizzy"]').click();
     // A sign that can also be an emergency asks about that before it explains anything.
     await p.locator('main[data-sign="dizzy"][data-step="check"] .alarms li').first().waitFor();
     assert.equal(await p.locator('.then a[href="tel:999"]').count(), 1);
-    await btn(p, 'এমন কিছু নেই, দেখি').click();
+    await btn(p, 'এমন কিছু নেই, দেখান').click();
     await ready(p);
     const seen = [];
     for (let i = 0; i < 20; i++) {
@@ -407,7 +498,7 @@ const suites = {
       routes: (page) => page.route('**/*.glb', (r) => (block ? r.abort() : r.continue())),
       context: { serviceWorkers: 'block' },
     });
-    await p.getByText('3D দৃশ্য আনা যায়নি').waitFor();
+    await p.getByText('3D ছবি আনা যায়নি').waitFor();
     await btn(p, 'ছবি দিয়ে দেখুন').click();
     await p.waitForFunction(() => document.querySelector('.still img')?.naturalWidth > 0);
     block = false;
@@ -415,6 +506,30 @@ const suites = {
     await ready(p);
     clean(p, ['3D scene failed', 'Failed to load resource']);
     await p.context().close();
+
+    // Words that do not come: the page stays whole, says so softly, and brings them when asked again.
+    let away = true;
+    const w = await open('#/inside', {
+      context: { serviceWorkers: 'block' },
+      routes: (page) => page.route(/assets\/(inside|sources|panic-attack)-[^/]*\.js/, (r) => (away ? r.abort() : r.continue())),
+    });
+    await w.locator('.missing').waitFor();
+    assert.equal(await w.locator('.coming').count(), 0, 'nothing pretends to be on its way');
+    assert.equal(await w.locator('.sos').count(), 1);
+    await w.evaluate(() => (location.hash = '#/lesson/panic-attack'));
+    await w.getByText('গল্পটা আসেনি').waitFor();
+    await w.evaluate(() => (location.hash = '#/sources'));
+    await w.getByText('এই পাতাটা খোলা গেল না').or(w.locator('.missing')).first().waitFor();
+    assert.equal(await w.locator('.sos').count(), 1, 'help stays when a page breaks');
+    assert.equal(await w.locator('.tabs-bar a').count(), 4);
+    away = false;
+    await btn(w, 'আবার চেষ্টা').click();
+    await w.locator('.folds summary').first().waitFor();
+    await w.evaluate(() => (location.hash = '#/inside'));
+    await w.locator('.insides a').first().waitFor();
+    await w.evaluate(() => (location.hash = '#/no-such-page'));
+    await w.getByText('এই পাতাটা নেই').waitFor();
+    await w.context().close();
 
     // A slow line, and a jump to a chapter whose place has not come yet: when it comes, the camera must look where that place wants it.
     let hold = true;
@@ -494,6 +609,109 @@ const suites = {
     assert.ok(a.equals(b), 'nothing moves inside a sentence');
     clean(p);
   },
+  // The bar on every kind of page: help and hide are always whole, whatever the width and the letters.
+  async bar() {
+    const problems = [];
+    for (const [width, easy, textScale] of [
+      [390, true, 1],
+      [320, false, 1.5],
+      [320, true, 1.5],
+      [360, false, 1],
+    ]) {
+      const settings = { quality: 'off', world: 'dawn', easy, textScale };
+      const p = await open('#/about', { settings, context: { viewport: { width, height: 740 } } });
+      for (const hash of ['#/', '#/calm', '#/topics', '#/practice', '#/body', '#/help']) {
+        await p.evaluate((h) => (location.hash = h), hash);
+        await p.waitForTimeout(400);
+        const found = await p.evaluate((help) => {
+          const bar = document.querySelector('.top');
+          const seen = [...bar.querySelectorAll('a, button')].filter((e) => e.checkVisibility());
+          const cut = seen.filter((e) => {
+            const r = e.getBoundingClientRect();
+            return r.left < 0 || r.right > innerWidth || r.width < 43.5 || r.height < 47.5;
+          });
+          const out = cut.map((e) => `cut or small: ${e.getAttribute('aria-label') ?? e.textContent}`);
+          if (!seen.some((e) => e.getAttribute('aria-label') === 'পাতা লুকান')) out.push('no way to hide');
+          if (!help && !seen.some((e) => e.matches('.sos'))) out.push('no help');
+          if (document.documentElement.scrollWidth > innerWidth) out.push('wider than the screen');
+          return out;
+        }, hash === '#/help');
+        problems.push(...found.map((f) => `${width}px easy ${easy} letters ${textScale} ${hash}: ${f}`));
+        // On a common phone the card of danger is whole on the first screen, and no larger than the way to calm.
+        if (hash === '#/' && width === 360) {
+          const [card, calm, tabs] = await p.evaluate(() =>
+            ['.urgent', '.btn.first', '.tabs-bar'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()),
+          );
+          if (card.bottom > tabs.top) problems.push(`danger is ${Math.round(card.bottom - tabs.top)}px below the first screen`);
+          if (card.height > calm.height + 1) problems.push('danger is larger than calm');
+        }
+      }
+      await p.context().close();
+    }
+    assert.deepEqual(problems, []);
+  },
+  // The page faults of ui-audit.md that could come back: white on white, a small link, a list a thousand screens long, the way back.
+  async repairs() {
+    // On a tall phone these three once opened on a bare wall.
+    assert.deepEqual(await blankCheck(browser, site.url, ['breakup', 'online-threat', 'after-divorce', 'exam-bullying', 'hurt-at-home']), []);
+    const p = await open('#/body/dizzy', { settings: { ...LITE, muted: true } });
+    const [ink, ground] = await p.locator('.then .btn.glass').evaluate((e) =>
+      [getComputedStyle(e).color, getComputedStyle(e).backgroundColor].map((c) =>
+        c
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .reduce((a, b) => a + Number(b), 0),
+      ),
+    );
+    assert.ok(ink > 600 && ground < 200, `light words on a dark button, got ${ink} on ${ground}`);
+
+    await p.goto(`${site.url}#/about`);
+    await p.locator('a.tap').first().waitFor();
+    for (const a of await p.locator('a.tap').all()) assert.ok((await a.boundingBox()).height >= 47.5);
+
+    await p.goto(`${site.url}#/sources`);
+    await p.locator('.folds summary').first().waitFor();
+    assert.ok((await p.evaluate(() => document.querySelectorAll('.sources li').length)) === 0, 'nothing is drawn until asked');
+    await p.locator('.folds summary').first().click();
+    await p.locator('.folds .sources li').first().waitFor();
+    await p.locator('.find input').fill('NHS');
+    await p.locator('.sources li').first().waitFor();
+    assert.ok((await p.locator('.sources li').count()) <= 20);
+
+    await p.goto(`${site.url}#/practice`);
+    await p.locator('.pic-sign').first().waitFor();
+    assert.equal(await p.locator('main li a svg:empty, main li a svg:not(:has(*))').count(), 0, 'a sign that draws nothing');
+
+    const tip = p.locator('.cal-tip');
+    await btn(p, 'পাতা লুকান').click();
+    await tip.waitFor();
+    await p.locator('[aria-current="date"]').click({ clickCount: 2 });
+    await btn(p, 'পাতা লুকান').click();
+    await p.locator('.cal-grid').waitFor();
+    assert.equal(await tip.count(), 0, 'the way back is written the first time only');
+    clean(p);
+    await p.context().close();
+
+    const l = await open('#/', { settings: LITE, device: { ...PHONE, viewport: { width: 780, height: 360 } } });
+    const tabs = await l.locator('.tabs-bar').boundingBox();
+    assert.ok(tabs.x === 0 && tabs.width < 100 && tabs.height > 250, 'lying down, the four places stand at the side');
+    await btn(l, 'আরামের সেটিংস').click();
+    const tops = await l.locator('.sheet .tabs button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
+    assert.deepEqual([tops[0] === tops[1], tops[2] === tops[3], tops[1] < tops[2]], [true, true, true]);
+    clean(l);
+
+    // Where nothing may move, the name of a new place never stays over the picture.
+    const q = await open('#/lesson/anger', { settings: { ...LITE, muted: true, motion: 'reduced' } });
+    await btn(q, /শুরু করুন|এখান থেকে দেখুন/).click();
+    await q.locator('.chapter h2').waitFor({ state: 'attached' });
+    assert.deepEqual(
+      await q
+        .locator('.chapter')
+        .evaluate((e) => [getComputedStyle(e, '::before').opacity, getComputedStyle(e.querySelector('h2')).opacity]),
+      ['0', '0'],
+    );
+    clean(q);
+  },
   access: () => access('pages'),
   accessLesson: () => access('lesson'),
   accessWorlds: () => access('worlds'),
@@ -502,6 +720,10 @@ async function access(which) {
   const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
   const problems = [];
   const check = async (p, name) => {
+    // What opens fades in. Contrast is measured on what stays, so every movement that has an end is let finish.
+    await p.waitForFunction(() =>
+      document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity),
+    );
     await p.addScriptTag({ path: axe }).catch(async () => p.evaluate(await (await import('node:fs/promises')).readFile(axe, 'utf8')));
     const found = await p.evaluate(() =>
       window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }).then((r) =>
@@ -528,58 +750,74 @@ async function access(which) {
     problems.push(...new Set(small.map((s) => `${name} small target ${s}`)));
   };
   const NARROW = { ...PHONE, viewport: { width: 320, height: 640 } };
+  // Two at a time, for the memory of this PC: each page is looked at in a context of its own, so none can touch another.
+  const some = async (list, look) => {
+    const left = [...list];
+    await Promise.all(
+      [1, 2].map(async () => {
+        for (let hash; (hash = left.shift());) await look(hash);
+      }),
+    );
+  };
   if (which === 'pages')
-    for (const hash of [
-      '#/',
-      '#/calm',
-      '#/practice',
-      '#/practice/muscle',
-      '#/topics/care',
-      '#/body',
-      '#/help',
-      '#/help/danger',
-      '#/help/talk',
-      '#/help/doctor',
-      '#/help/alone',
-      '#/calendar',
-      '#/feel',
-      '#/near',
-      '#/topics',
-      '#/adults',
-      '#/family',
-      '#/poster',
-      '#/sources',
-      '#/about',
-      '#/nowhere',
-      ...STORIES.map((id) => `#/lesson/${id}`),
-    ]) {
-      const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
-      await p
-        .locator('main')
-        .waitFor()
-        .catch(() => {
-          throw new Error(`${hash} has no page: ${p.errors}`);
-        });
-      await check(p, hash);
-      if (hash === '#/') {
-        await p.keyboard.press('Tab');
-        assert.match(await p.evaluate(() => document.activeElement.textContent), /মূল অংশে যান/);
-      }
-      clean(p, hash === '#/nowhere' ? [] : []);
-      await p.context().close();
-    }
+    await some(
+      [
+        '#/',
+        '#/calm',
+        '#/practice',
+        '#/practice/muscle',
+        '#/topics/care',
+        '#/body',
+        '#/help',
+        '#/help/danger',
+        '#/help/talk',
+        '#/help/doctor',
+        '#/help/alone',
+        '#/calendar',
+        '#/feel',
+        '#/near',
+        '#/topics',
+        '#/adults',
+        '#/family',
+        '#/poster',
+        '#/sources',
+        '#/about',
+        '#/nowhere',
+        ...STORIES.map((id) => `#/lesson/${id}`),
+      ],
+      async (hash) => {
+        const p = await open(hash, { context: { bypassCSP: true }, device: NARROW, settings: { ...LITE, textScale: 1.5 } });
+        await p
+          .locator('main')
+          .waitFor()
+          .catch(() => {
+            throw new Error(`${hash} has no page: ${p.errors}`);
+          });
+        await check(p, hash);
+        if (hash === '#/') {
+          await p.keyboard.press('Tab');
+          assert.match(await p.evaluate(() => document.activeElement.textContent), /মূল অংশে যান/);
+        }
+        clean(p, hash === '#/nowhere' ? [] : []);
+        await p.context().close();
+      },
+    );
   if (which === 'lesson') {
     const l = await lesson({ context: { bypassCSP: true }, settings: { ...LITE, quality: 'off', textScale: 1.3 } });
     await check(l, 'player');
-    await more(l);
+    const m = await more(l);
     await check(l, 'more');
+    for (const name of ['কণ্ঠ ও গতি', 'ছবি কাছে বা দূরে', 'পেছনের শব্দ', 'এই ধাপের সূত্র']) {
+      await fold(m, name);
+      await check(l, `more, ${name}`);
+    }
     await btn(l, 'সব সেটিংস').click();
     await check(l, 'settings');
     await l.context().close();
     const e = await open('#/explore', { context: { bypassCSP: true } });
     await ready(e);
     await check(e, 'explore');
-    await btn(e, 'স্তর বাছাই').click();
+    await btn(e, 'ভেতরে দেখুন').click();
     await check(e, 'layers');
   }
   if (which === 'worlds')
@@ -601,6 +839,12 @@ for (const file of readdirSync(new URL('stories/', import.meta.url))) {
 }
 
 const pick = process.argv.slice(2);
+// A misspelt name must not look like a suite that passed.
+const unknown = pick.filter((n) => !suites[n]);
+if (unknown.length) {
+  console.log(`FAIL no such suite: ${unknown.join(', ')}. There are: ${Object.keys(suites).join(' ')}`);
+  process.exit(1);
+}
 const queue = Object.entries(suites).filter(([n]) => !pick.length || pick.includes(n));
 let failed = 0;
 // One suite at a time: 3D drawn without a graphics card needs the whole machine. To go faster, start a second run with other names.

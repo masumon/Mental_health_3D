@@ -4,6 +4,35 @@ The honest list. The code is written on a machine without a graphics card, a spe
 
 When something passes, write the date, device and commit beside it. When it fails, fix it or open an issue and link it.
 
+## ফোন হাতে এলে
+
+- **সারি ক৬ (ui-audit ৫৯, ৬০):** আসল ফোনে সিস্টেমের অক্ষর বড় রেখে নতুন করে বসালে অ্যাপ বড় অক্ষরে খোলে কি না, তাতে গল্প ও শরীরের পাতার কিছু ঢাকা পড়ে কি না; ছোট করা (minify) release build আসল ফোনে (release key মালিকের)
+
+- সারি ক৪: ভেতরে দেখার ছবিতে ঘরের জিনিস সামনে না থাকা, আসল ফোনের GPU-তে (PC-র Chrome-এ ১৭৫ দেখায় পাস)
+
+- **ক৩ (২৫ ডিসেম্বর):** ধীর চার দৃশ্য আর low-mood-এর fps (লক্ষ্য ৩০); গল্প খোলার সময় আর সবচেয়ে লম্বা আটকে থাকা; ঘরের ধরে রাখা ছবিতে ঝিলিক বা মানুষের কিনারায় খুঁত; ঘরের নতুন noise আগের মতো দেখায় কি না (Adreno); শব্দ "জের জের" গেল কি না
+
+- **সারি ক২ (ui-audit ৫, ৩০, ৩১):** শুরুর পাতা scroll (এখন scroll-এর সময় পেছনের 3D থামে; PC-তে আগে-পরে দুটোই ১৭ ms, তাই PC-তে প্রমাণ হয় না)। `#/explore`, `#/body`, `#/calm` খোলার সবচেয়ে লম্বা আটকে থাকা (লক্ষ্য ≤ ১০০, ≤ ৫০ ms); PC-তে CPU চার ভাগে explore ৬০০–১,০০০, body ৫০০, calm ৩৫০ ms, বেশির ভাগ GPU-র কাজ। React-এর ভেতরে পাতা মাপা বন্ধ (`Bar.tsx`), ফোনে প্রভাব মাপা হয়নি। অনুপস্থিত: নতুন সেটিংস, শোয়ানো পাশের bar, `field-sizing` আসল WebView-এ
+মালিকের ফোন কাছে নেই (২৫ ডিসেম্বর ২০২৬), তাই [পরিকল্পনার](implementation-plan.md#অগ্রগতি) এই লাইনগুলো জমা থাকছে; বাকি কাজ ইমুলেটরে চলছে। ফোন এলে এক বসায় ওপর থেকে নিচে, যে ধাপের কাজ হয়ে গেছে শুধু সেগুলো। পাস হলে তারিখ, ফোনের model আর commit লিখুন; এক ধাপের সব লাইন পাস হলে ছকে ◐ থেকে ☑।
+
+- [ ] **ধাপ ০:** ছয় দৃশ্য, দুই মানে, প্রতিটা ৬০ সেকেন্ড: ১২টা fps, আর প্রথম ছবি আসতে কত সেকেন্ড
+- [ ] **ধাপ ০:** টানা গল্পে ব্যাটারি কত কমে (USB খুলে মাপতে হবে)। **গরম হওয়া: পাস**, ২৬ ডিসেম্বর ২০২৬, vivo V2317, Android 15, commit 88de94b8: ৪৮ মিনিট টানা গল্পে ২৬.৯ থেকে ২৮.৭ °C, Android-এর গরমের সতর্কতা ০, শেষের দিকেও গতি পড়েনি (USB লাগানো, ঘরের ভেতর)
+- [ ] **ধাপ ১:** একই ছয় দৃশ্যে অন্তত ৩০ fps, বা কোনটা পারেনি আর কেন; দৃশ্য খোলার পরে ২০০ ms-এর বেশি আটকানো নেই
+- [ ] **ধাপ ৩:** নিচের bar আঙুলে আর TalkBack-এ; শোয়ানো ফোনে শরীরের পাতা; শরীরের পাতার tab ("অনুভূতি", "ভেতরে", "খবর") আর ঘোরানোর বোতাম TalkBack-এ; "খবর" tab-এর কথা পড়ে শোনানো হয় না
+- [ ] **ধাপ ৩:** ফোনের কণ্ঠে "প্রতিটা ধাপের শেষে থামুক" চালু রেখে একটা গল্প; শান্ত হই-এর আট দাগ আর গোল ঘর আঙুলে আর TalkBack-এ
+- [ ] **আসল মানুষ দিয়ে পরীক্ষা হয়নি** (মালিক ২৫ ডিসেম্বর ২০২৬-এ ঠিক করেছেন, বদলে agent ১২ ভূমিকায় চালাবে আর তিনি review দেবেন, [ui-plan.md](ui-plan.md) ৭; তাতে এই লাইন টিক হয় না)। যা দেখার ছিল: তিনজন মানুষ (একজন বয়স্ক, একজন কম পড়তে পারেন), না বলে দিলে ৩০ সেকেন্ডে "শান্ত হই" আর একটা গল্প খুঁজে পান কি না
+- [ ] **ধাপ ২:** ফোনে কোন বাংলা কণ্ঠ বাছা হলো তা log-এ; মালিক কানে শুনে তিনটার একটা বাছেন; কথার সময় হৃৎস্পন্দন অর্ধেকে নামানো ঠিক শোনায় কি না
+- [ ] **ধাপ ৪:** `lite` মানে পেশির থামে ৩০ fps; অঙ্গে আঙুলের ছোঁয়া ঠিক জায়গায় লাগে; "ভেতরে" প্রথমবার ছুঁলে কত সেকেন্ডে আসে; TalkBack-এ স্তরের দাগ আর তীর
+- [ ] **ধাপ ৬:** `panic-inside` টানা অন্তত ৩০ fps, আর ১৫ মিনিট পরেও গরমে fps পড়ে না; আঁকা ঘরের ছবি বা ভিডিও আটকায় না
+- [ ] **দ্রুত পথ ৩:** শাপলার আইকন (গোল, চারকোনা, আর Android-এর রং-মেলানো রূপ), খোলার পর্দা থেকে পাতায় মসৃণ আসা, আর ফোনের দিন-রাত বদলালে অ্যাপের রং
+- [ ] **দ্রুত পথ ৪:** `panic-inside`, `low-mood`, `anger`, `tension` শব্দসহ পুরো দেখা; শরীরের পাশের চেনা উদাহরণের ছবি আর শুরুর তিন লাইনের কার্ড ছোট পর্দায়, আঙুলে আর TalkBack-এ
+- [ ] **ধাপ ৮:** প্রতি ১০ গল্পের APK ফোনে মাপা, মালিককে দেখানো
+- শুরুর নতুন পাতা (ধাপ ৩.২): ইমুলেটরে (Pixel_6, Android 15, ২০২৬-১২-২৫) TalkBack দিয়ে শুরু থেকে গল্প চলে; "আরও" ভাঁজ আর আসল ফোন বাকি, কানে শোনা হয়নি।
+- [ ] **ভাগ ২, নম্বর ৩:** "শুনুন" / "থামান" বোতাম, শুরুর "আরও"-র তিন দল আর অনুভূতির দুই পাতার সাত জায়গা TalkBack-এ; গল্পের "আরও" ঘরের চার ভাঁজও
+- [ ] **ভাগ ২, নম্বর ৪–৬:** "পেছনে", "পুরুষ" / "নারী" আর "আরও দেখি" TalkBack-এ; sheet খোলার নড়াচড়া ফোনে মসৃণ কি না
+- [ ] **ধাপ ৩.৩:** আট ছবির ঘর আর "কেমন লাগছে" TalkBack দিয়ে চালানো; "শুনুন" কানে শোনা
+- [ ] **ধাপ ৩.৫:** গল্প চলার সময় ছোট শরীর আঙুলে আর TalkBack-এ; "ভেতরে দেখুন" ছুঁলে ফোনে আটকায় কি না। শুধু ব্রাউজারে দেখা, ইমুলেটরেও নয়
+
 ## Do this first, on the PC
 
 ```powershell
@@ -18,7 +47,7 @@ Then tell the coding agent "নির্দেশনা পড়ুন": it sta
 
 > Read AGENTS.md and docs/not-tested.md. Then open test-results/check.txt and fix what it shows, one cause at a time, with the smallest change. Do not skip or weaken a test. Run `npm run check -- quick` after each fix. When it is clean, go through "Not looked at" with me and update docs/not-tested.md.
 
-**Pictures that are missing now**: 3129 of them (`adhd` all 51, `after-divorce` all 53, `after-flood` all 50, `after-trauma` all 60, `all-eyes` all 56, `anger` all 58, `attraction` all 64, `autism` all 46, `before-marriage` 14, `bipolar` all 53, `body-pain` all 50, `breakup` all 56, `carer` all 67, `caught-between` all 59, `child-away` all 62, `child-bride` all 60, `child-fear` all 76, `childless` all 56, `children-away` all 52, `coming-back` all 54, `control-at-home` 3, `epilepsy` all 55, `exam-bullying` all 57, `first-minutes` all 56, `first-visit` all 49, `first-year` all 55, `food-and-body` all 54, `gambling` all 56, `grief` all 60, `hurt-at-home` all 55, `jinn-or-fit` all 45, `long-illness` all 69, `low-mood` 43, `marriage-health` all 65, `memory` all 55, `men` all 56, `nightmares` all 54, `ocd` all 57, `old-age` all 66, `one-more` all 59, `online-threat` all 56, `panic-inside` 7, `phobia` all 59, `postpartum` all 59, `practice` all 42, `pregnancy` all 61, `quiet-child` all 58, `recovery` all 38, `shame-cycle` all 63, `sleep-paralysis` 3, `slow-learning` all 57, `storm-inside` all 50, `tension` 6, `therapies` all 49, `two-homes` all 63, `two-mirrors` all 64, `unreality` 6, `voices` all 69, `when-to-go` all 43, `who-helps` all 44, `wife-left-home` all 66). The app does not break without them: where 3D cannot run it shows a quiet drawing (`public/still.svg`) instead. Two tests do ask for every picture, so they fail until `npm run stills -- --missing` has been run.
+**Still pictures:** all 3,637 were drawn again on 2026-12-25 at 512 px (`npm run stills -- --old` takes up a stopped run). One line of each of the 634 scenes was looked at; the other lines, and any of them on a real phone, were not.
 
 ## What was checked, and when
 

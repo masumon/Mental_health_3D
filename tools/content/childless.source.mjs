@@ -43,7 +43,7 @@ export default {
         },
         { text: 'কী গো, সুখবর কবে?', ev: [], ...aunt, cue: { view: 'three', stage: { glow: [], poses: { hero: 'toLeft' } } } },
         {
-          text: 'একটা প্রশ্ন। কাঁথার একটা সুতোয় টান।',
+          text: 'একটা প্রশ্ন। কাঁথার একটা সুতায় টান।',
           ev: [],
           cue: { view: 'ask', physiology: pulled, ease: 3, stage: { glow: ['tug-ask'], mood: 0.2, poses: { hero: 'hold' } } },
         },
@@ -181,7 +181,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কোনটা চেনা লাগে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'নিজেকে দোষ দেওয়া',
@@ -229,9 +229,9 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'টান পড়া তিনটা সুতো একটা একটা করে ছুঁয়ে দিন।',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
-        done: 'সুতো আলগা হলো। কাঁথাটা ছেঁড়েনি।',
+        prompt: 'টান পড়া তিনটা সুতা একটা একটা করে স্পর্শ করুন।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
+        done: 'সুতা আলগা হলো। কাঁথাটা ছেঁড়েনি।',
         cue: { view: 'tugs', stage: { poses: { hero: 'hold', near: 'tired' }, glow: [] } },
         from: { stretch: 0.9, mood: 0.45, pale: 0.5 },
         spots: [
@@ -276,7 +276,7 @@ export default {
         },
         { text: 'সন্তান না হওয়া অশুভ কিছু নয়। এটা শরীরের একটা সমস্যা।', ev: ['who-infertility'], cue: { view: 'face' } },
         {
-          text: 'সুখবরের কথা নয়। জিজ্ঞেস করুন, "কেমন আছ?" তারপর শুনুন।',
+          text: 'সুখবরের কথা নয়। জিজ্ঞেস করুন, “কেমন আছ?” তারপর শুনুন।',
           ev: ['nhs-helping-others'],
           cue: { view: 'three', stage: { poses: { hero: 'toLeft' } } },
         },
@@ -291,7 +291,7 @@ export default {
       setting: 'urban',
       state: start('akika', 'by', { poses: { hero: 'toLeft' }, mood: 0.15 }, { physiology: heavy }),
       segments: [
-        { text: 'নজর লেগেছে। ঝাড়ফুঁক করাও। নাহলে আরেকটা বিয়ে।', ev: [], ...aunt, cue: { stage: { glow: ['tug-blame'] } } },
+        { text: 'নজর লেগেছে। ঝাড়ফুঁক করাও। না হলে আরেকটা বিয়ে।', ev: [], ...aunt, cue: { stage: { glow: ['tug-blame'] } } },
         {
           text: 'দোয়া করুন, মন চাইলে। সঙ্গে দুজনের পরীক্ষাও লাগবে।',
           ev: ['nhs-infertility-tests'],
@@ -478,6 +478,7 @@ export default {
       evidence: ['nhs-helping-others'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'না-পাওয়ার শোকও সত্যিকারের শোক।', still: 'ch-kantha-4' },
     { text: 'দোষ একা বউয়ের নয়। পরীক্ষা দুজনের।', still: 'ch-help-3' },

@@ -1,6 +1,6 @@
 ---
 name: make-person
-description: Builds or improves a 3D person: a true child or teenager's body, face, hands, clothes, hair, expressions. Use for jobs 3, 4 and 7 of the work list, src/stage/young.ts, or tools/people.
+description: 'Builds or improves a 3D person: a true child or teenager''s body, face, hands, clothes, hair, expressions. Use for jobs 3, 4 and 7 of the work list, src/stage/young.ts, or tools/people.'
 ---
 
 # Make a person

@@ -32,7 +32,7 @@ describe('the storm in Sabbir', () => {
   });
   it('lets the viewer hold the hand, not the feeling: name it, step away, do not send now', () => {
     expect(said).toContain('ঝড়কে হুকুম দেওয়া যায় না। হাতকে দেওয়া যায়।');
-    expect(spots.map((s) => s.name)).toEqual(['নাম দিন: "আমি ভয় পেয়েছি"', 'সরে গিয়ে পানি খান', 'এখন পাঠাব না']);
+    expect(spots.map((s) => s.name)).toEqual(['নাম দিন: “আমি ভয় পেয়েছি”', 'সরে গিয়ে পানি খান', 'এখন পাঠাব না']);
   });
   it('takes the pain as real and still does not excuse the shouting', () => {
     expect(lines.find((g) => g.text.includes('দুটোই সত্যি'))).toMatchObject({ who: 'near' });

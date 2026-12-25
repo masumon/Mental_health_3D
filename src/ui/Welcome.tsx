@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { hush, say } from '../narration/say';
 import { Choice } from './common';
-import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Icon, Pic } from './icons';
+import { Head, Listen } from './Listen';
 import { markSeen } from './seen';
 import { updateSettings, useSettings } from './settings';
 
@@ -11,8 +11,8 @@ const STEPS = [
   ['কীভাবে দেখতে আরাম লাগে?', 'বড় ও সহজ বাছলে লেখা আর বোতাম বড় হয়, আর পাতাগুলো নিজেই পড়ে শোনায়।'],
   [
     'এটা শুধু আপনার জন্য।',
-    'কেউ কাছে এলে ওপরের ক্যালেন্ডার চিহ্ন ছুঁন। পাতাটা সাধারণ ক্যালেন্ডার হয়ে যাবে।',
-    'ফিরতে চাইলে আজকের তারিখে পরপর দুবার ছুঁন।',
+    'কেউ কাছে এলে ওপরের ক্যালেন্ডার চিহ্ন স্পর্শ করুন। পাতাটা সাধারণ ক্যালেন্ডার হয়ে যাবে।',
+    'ফিরতে চাইলে আজকের তারিখে পরপর দুবার স্পর্শ করুন।',
     'কী দেখলেন, তা এই ফোন থেকে কোথাও যায় না। কোনো অ্যাকাউন্টও লাগে না।',
   ],
 ];
@@ -20,7 +20,7 @@ const STEPS = [
 /** The first page waits in silence. Whoever cannot read touches "listen", and hears which button is which. */
 const FIRST = [
   ...STEPS[0]!,
-  'এখন অস্থির লাগলে এই বোতামটি ছুঁন।',
+  'এখন অস্থির লাগলে এই বোতামটি স্পর্শ করুন।',
   'গল্প কণ্ঠসহ দেখতে চাইলে এটি।',
   'চুপচাপ দেখতে চাইলে এটি। তখন কথাগুলো লেখা থাকে।',
 ].map((text, i) => ({ id: `ui-welcome-1-${i + 1}`, text }));
@@ -60,16 +60,17 @@ export function Welcome({ onDone }: { onDone: () => void }) {
     <main className="home welcome" tabIndex={-1}>
       <section className="arrive">
         <div className="say">
-          <h1 ref={head} tabIndex={-1}>
-            {STEPS[at]![0]!.replace(/।$/, '')}
-          </h1>
+          <Head mid listen={at === 0 && <Listen lines={FIRST} onLine={setNow} />}>
+            <h1 ref={head} tabIndex={-1}>
+              {STEPS[at]![0]!.replace(/।$/, '')}
+            </h1>
+          </Head>
           {at < 2 && <p>{STEPS[at]![1]}</p>}
-          {at === 0 && <Listen lines={FIRST} onLine={setNow} />}
         </div>
         {at === 0 && (
           <div className="acts">
             <a className="btn big first" href="#/calm" data-now={now === 2} onClick={leave}>
-              <Icon name="leaf" />
+              <Pic name="lily" />
               <span>
                 <b>এখন অস্থির লাগছে</b>
               </span>
@@ -77,17 +78,17 @@ export function Welcome({ onDone }: { onDone: () => void }) {
             <button className="tile" data-now={now === 3} onClick={() => start(false)}>
               <Icon name="volume" />
               <span>
-                <b>কণ্ঠসহ দেখি</b>
+                <b>কণ্ঠসহ দেখুন</b>
               </span>
             </button>
             <button className="tile" data-now={now === 4} onClick={() => start(true)}>
               <Icon name="mute" />
               <span>
-                <b>চুপচাপ দেখি</b>
+                <b>চুপচাপ দেখুন</b>
               </span>
             </button>
             <button className="btn glass wide" onClick={leave}>
-              বাদ দিই
+              <Icon name="next" /> বাদ দিই
             </button>
           </div>
         )}
@@ -125,7 +126,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
               এটাই ভালো
             </button>
             <button className="btn glass wide" onClick={leave}>
-              বাদ দিই
+              <Icon name="next" /> বাদ দিই
             </button>
           </div>
         )}
@@ -133,7 +134,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
           <div className="acts">
             <ul className="card wide plain">
               <li>
-                <Icon name="calendar" />
+                <Pic name="calendar" />
                 <span>{STEPS[2]![1]}</span>
               </li>
               <li>
@@ -142,11 +143,14 @@ export function Welcome({ onDone }: { onDone: () => void }) {
               </li>
               <li>
                 <Icon name="eye" />
-                <span>{STEPS[2]![3]} তবে ব্রাউজারের নিজের ইতিহাস থেকে যায়, সেটা ব্রাউজারে মুছতে হয়।</span>
+                <span>
+                  {STEPS[2]![3]}
+                  {!window.MindVoice && ' তবে ব্রাউজারের নিজের ইতিহাস থেকে যায়, সেটা ব্রাউজারে মুছতে হয়।'}
+                </span>
               </li>
             </ul>
             <button className="btn big wide" onClick={leave}>
-              এবার দেখি
+              এবার দেখুন
             </button>
           </div>
         )}

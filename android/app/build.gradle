@@ -32,6 +32,13 @@ android {
         buildTypes.release.signingConfig = signingConfigs.release
     }
 
+    // The release build is made small. The rules keep what only the page or Android calls by name.
+    buildTypes.release {
+        minifyEnabled = true
+        shrinkResources = true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

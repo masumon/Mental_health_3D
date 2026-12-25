@@ -11,7 +11,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
   await p.locator('.ask').getByRole('button', { name: 'মাকে একটা ফোন করি' }).click();
   await p.getByText('কাঁধ নামল').waitFor();
   await step(p, 7);
-  await p.getByText('ইউসুফের জিনিসগুলো ছুঁয়ে দিন').waitFor({ timeout: 240000 });
+  await p.getByText('ইউসুফের জিনিসগুলো স্পর্শ করুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

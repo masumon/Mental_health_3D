@@ -9,6 +9,7 @@ import type { PlaceId } from './places/ids';
 import { EMPTY_STAGE, type StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
 import { OVERLAY } from '../engine/lens';
+import { ROOM } from '../engine/roomCache';
 import { isLying, isStanding, type PoseId } from './poses';
 
 export interface StageDrive {
@@ -63,6 +64,9 @@ interface Thought {
   text: string;
 }
 
+/** The camera keeps this far, in metres, from a wall behind it. */
+const WALL_ROOM = 0.14;
+
 export class Stage {
   readonly group = new THREE.Group();
   private readonly places = new Map<PlaceId, Built>();
@@ -102,6 +106,8 @@ export class Stage {
     c.far = 12;
     this.sun.layers.enable(OVERLAY);
     this.fill.layers.enable(OVERLAY);
+    this.sun.layers.enable(ROOM);
+    this.fill.layers.enable(ROOM);
     this.group.add(this.sun, this.sun.target, this.fill);
   }
 
@@ -130,6 +136,7 @@ export class Stage {
   private async build(id: PlaceId, casting: Partial<Record<PlaceId, Casting>>, pictures: FacePictures, onStep?: () => void): Promise<void> {
     const place = PLACES[id]({ high: this.o.high, u: this.u });
     partLeaves(place.group);
+    await new Promise((go) => setTimeout(go));
     const parts = casting[id] ?? {};
     const cast = place.cast
       .filter((c) => (this.o.high || !c.extra) && parts[c.id] !== null)
@@ -195,10 +202,10 @@ export class Stage {
       const m = (o as THREE.Mesh).material as THREE.Material | undefined;
       if (m && !Array.isArray(m)) m.forceSinglePass = true;
     });
-    if (b.laid)
-      root.traverse((o) => {
-        if ((o as THREE.Group).isGroup) o.renderOrder = -1;
-      });
+    // A place is drawn before the body, so that looking inside can wipe the room's depth away between them.
+    root.traverse((o) => {
+      if ((o as THREE.Group).isGroup) o.renderOrder = -1;
+    });
     // The page was left while this room was on its way: what was made for it is let go, not kept in memory.
     if (this.gone) {
       this.group.remove(root);
@@ -240,7 +247,7 @@ export class Stage {
     return this.current?.place.shots;
   }
   /** A shot in the coordinates of the anatomy scene, or null when the id is not one. */
-  shot(id: string, place?: PlaceId, tall = false): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number } | null {
+  shot(id: string, place?: PlaceId, tall = false): { target: THREE.Vector3; dir: THREE.Vector3; radius: number; fov: number; deep: boolean } | null {
     const b = place ? this.places.get(place) : this.current;
     const s = b?.place.shots[id];
     if (!b || !s) return null;
@@ -249,7 +256,41 @@ export class Stage {
       dir: new THREE.Vector3(...s.dir),
       radius: s.radius * STAGE_SCALE,
       fov: s.fov ?? 30,
+      deep: s.deep ?? false,
     };
+  }
+
+  /**
+   * How far the camera may stand from `target` along `dir` and still be in the room. On a tall screen a shot steps back,
+   * and a few centimetres too many put it behind the near wall: the picture is then nothing but plaster.
+   * A wall is what three rays side by side all meet, near the camera's end; a thing somebody holds is not.
+   */
+  indoors(target: THREE.Vector3, dir: THREE.Vector3, distance: number): number {
+    const b = this.current;
+    if (!b) return distance;
+    const figures = new Set<THREE.Object3D>([...b.people.values()].map((p) => p.figure.root));
+    const solid: THREE.Mesh[] = [];
+    const walk = (o: THREE.Object3D) => {
+      if (figures.has(o) || !o.visible) return;
+      const m = o as THREE.Mesh;
+      if (m.isMesh && !(m as unknown as THREE.SkinnedMesh).isSkinnedMesh && !(m.material as THREE.Material).transparent) solid.push(m);
+      o.children.forEach(walk);
+    };
+    walk(b.root);
+    b.root.updateWorldMatrix(true, true);
+    const d = dir.clone().normalize(),
+      side = new THREE.Vector3(d.z, 0, -d.x).normalize().multiplyScalar(0.3),
+      ray = new THREE.Raycaster();
+    ray.near = distance * 0.7;
+    ray.far = distance + WALL_ROOM;
+    let near = Infinity;
+    for (const k of [0, -1, 1]) {
+      ray.set(target.clone().addScaledVector(side, k), d);
+      const hit = ray.intersectObjects(solid, false)[0];
+      if (!hit) return distance;
+      near = Math.min(near, hit.distance);
+    }
+    return near - WALL_ROOM;
   }
 
   apply(state: StageState | null, instant: boolean) {
@@ -462,6 +503,16 @@ export class Stage {
     if (instant) for (const t of this.thoughts) t.sprite.visible = words.includes(t.text);
   }
 
+  private readonly frustum = new THREE.Frustum();
+  private readonly view = new THREE.Matrix4();
+  private readonly ball = new THREE.Sphere(new THREE.Vector3(), 1.6);
+  private inPicture(root: THREE.Object3D, camera: THREE.Camera): boolean {
+    this.view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    this.frustum.setFromProjectionMatrix(this.view);
+    root.getWorldPosition(this.ball.center).y += 0.8;
+    return this.frustum.intersectsSphere(this.ball);
+  }
+
   /** Returns whether anything is on stage. */
   update(dt: number, d: StageDrive, moving: boolean, instant: boolean): boolean {
     const b = this.current,
@@ -487,6 +538,9 @@ export class Stage {
     for (const { figure, spec } of b.people.values()) {
       figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
       if (!figure.root.visible) continue;
+      // Someone wholly outside the picture is not posed: nobody sees it, and a phone has less to do.
+      // The ball round them is generous (arms out, lying down, an inward-turned warp), so nobody is left half still.
+      if (!instant && !this.inPicture(figure.root, d.camera)) continue;
       figure.detail(this.tall(figure.root, d.camera));
       const hero = spec.id === b.place.hero;
       figure.update(instant ? 10 : dt, {
@@ -529,6 +583,16 @@ export class Stage {
     // Words start below the buttons and the note at the top of the screen.
     const v = cam.view?.enabled ? cam.view : null,
       high = v ? Math.min(tall ? 0.62 : 0.5, 1 - (2 * (v.offsetY + 146)) / v.fullHeight) : tall ? 0.6 : 0.5;
+    // A word is never over the face: one that would be goes above the hair, or under the chin when there is no room there.
+    const face = { x: (2 * head.x) / (view * cam.aspect), y: (2 * head.y) / view },
+      r = (0.15 * STAGE_SCALE * 2) / view;
+    const beside = (x: number, y: number, w: number, h: number, slot: number) => {
+      const hw = w / (view * cam.aspect),
+        hh = h / view;
+      if (Math.abs(x - face.x) > hw + r / cam.aspect || Math.abs(y - face.y) > hh + r) return y;
+      const above = face.y + r + hh + 0.02;
+      return above <= high + 0.02 && slot < 2 ? above : face.y - r * 1.25 - hh - 0.02 - (slot >> 1) * hh * 2.4;
+    };
     for (const th of this.thoughts) {
       const i = s.thoughts.indexOf(th.text);
       th.now = k(th.now, i >= 0 ? 1 : 0, 2.2);
@@ -543,7 +607,7 @@ export class Stage {
         h = Math.min(view * (tall ? 0.056 : 0.1), (view * cam.aspect * 0.86) / ratio);
       const edge = 0.95 - (h * ratio) / (view * cam.aspect);
       const x = THREE.MathUtils.clamp(side * (tall ? 0.5 : 0.62) + sway * 0.03, -edge, edge),
-        y = high - slot * (tall ? 0.15 : 0.24) + Math.sin(t * 1.1 + slot) * 0.015;
+        y = beside(x, high - slot * (tall ? 0.15 : 0.24), ratio * h, h, slot) + Math.sin(t * 1.1 + slot) * 0.015;
       this.group.worldToLocal(th.sprite.position.set((x * view * cam.aspect) / 2, (y * view) / 2, -depth).applyMatrix4(cam.matrixWorld));
       const size = (h / STAGE_SCALE) * (0.94 + 0.06 * d.beat);
       th.sprite.scale.set(size * ratio, size, 1);
@@ -576,6 +640,16 @@ export class Stage {
       }
     }
     return best;
+  }
+
+  /** The still part of the place in view may be kept as a picture. */
+  get room(): THREE.Object3D | null {
+    return this.current?.place.group ?? null;
+  }
+  /** Everything about the light of the place that a kept picture of it depends on. */
+  lightNow(): number[] {
+    const u = this.u;
+    return [u.uDim.value, u.uMood.value, u.uPale.value, this.sun.intensity, this.fill.intensity, this.air];
   }
 
   triangles() {
@@ -650,7 +724,7 @@ function haloTexture() {
 function wordTexture(text: string) {
   const c = document.createElement('canvas'),
     g = c.getContext('2d')!,
-    font = '600 64px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+    font = '600 64px "Hind Siliguri", sans-serif';
   g.font = font;
   c.width = Math.ceil(g.measureText(text).width) + 72;
   c.height = 124;

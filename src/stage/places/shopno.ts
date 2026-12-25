@@ -611,7 +611,7 @@ function examPage() {
   g.lineTo(34, 290);
   g.stroke();
   g.fillStyle = '#4b4a66';
-  g.font = '600 20px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+  g.font = '600 20px "Hind Siliguri", sans-serif';
   g.textAlign = 'center';
   g.fillText('বার্ষিক পরীক্ষা', 116, 30);
   for (let i = 0; i < 13; i++) {
@@ -652,7 +652,7 @@ function clockFace() {
   g.arc(128, 128, 110, 0, 7);
   g.fill();
   g.fillStyle = '#4a3a33';
-  g.font = '600 26px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+  g.font = '600 26px "Hind Siliguri", sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   ['১২', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০', '১১'].forEach((n, i) => {

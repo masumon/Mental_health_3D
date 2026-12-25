@@ -3,8 +3,12 @@ import { readFileSync } from 'node:fs';
 import { forAge, picture } from '../../src/body/picture.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../src/content/${name}.json`, import.meta.url), 'utf8'));
-const scenes = read('body-scenes');
-const PARTS = read('anatomy').parts.map((p) => p.id);
+const scenes = read('body-scenes'),
+  { examples } = read('examples');
+// The parts of the `layers` file are hidden unless a moment names them, so a story does not have to list them.
+const PARTS = read('anatomy')
+  .parts.filter((p) => p.asset !== 'layers')
+  .map((p) => p.id);
 
 /** The cue that goes inside the person and shows one moment: `cue: moment('nerve-rush')`. `more` changes any of it. */
 export const moment = (id, { age = 'adult', stage = {}, ...more } = {}) => ({
@@ -31,6 +35,15 @@ export const leave = (view, stage = {}, { age = 'adult', body = 'rest', ...more 
   stage: { inside: 0, ...stage },
 });
 export const MOMENTS = Object.keys(scenes.moments);
+/**
+ * The familiar thing that stands for one organ, the same in every story: `{ id: 'te-body-6b', ...like('pot') }`.
+ * It explains and proves nothing; its sources are those of the bodily side. One story uses one. src/content/examples.json.
+ */
+export const like = (id) => {
+  const x = examples[id];
+  if (!x) throw new Error(`Unknown example: ${id}`);
+  return { text: x.text, ev: [...x.evidence], example: id };
+};
 
 const inside = read('inside');
 const steps =

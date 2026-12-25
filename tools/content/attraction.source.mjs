@@ -19,11 +19,11 @@ export default {
   subtitle: 'একটা টুং শব্দের পথ',
   audience: 'যাঁর মন সারাক্ষণ একজনের মেসেজের দিকে পড়ে থাকে, আর তাঁর বন্ধু ও বাড়ির মানুষ',
   ages: ['adult'],
-  contentNote: 'এখানে কাউকে ভালো লাগা, উত্তর না পাওয়া, "না" শোনা আর ছবি নিয়ে ভয় দেখানোর কথা আছে। কোনো ঘনিষ্ঠ দৃশ্য নেই। সবাই বানানো চরিত্র।',
+  contentNote: 'এখানে কাউকে ভালো লাগা, উত্তর না পাওয়া, “না” শোনা আর ছবি নিয়ে ভয় দেখানোর কথা আছে। কোনো ঘনিষ্ঠ দৃশ্য নেই। সবাই বানানো চরিত্র।',
   objectives: [
     'মেসেজের জন্য টান শরীর আর মস্তিষ্কে কীভাবে ওঠে',
     'নিজের ঘুম, খাওয়া, কাজ আর বন্ধু ধরে রাখার চারটা জায়গা',
-    '"না" মানা, আর কখন সাহায্য চাইতে হয়',
+    '“না” মানা, আর কখন সাহায্য চাইতে হয়',
   ],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।',
   scenes: [
@@ -97,7 +97,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'উত্তর না এলে আপনি কী করেন?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'বারবার ফোন দেখি',
@@ -150,7 +150,7 @@ export default {
       interaction: {
         type: 'find',
         target: 'striatum',
-        prompt: 'চাওয়ার টান জাগে কোথায়? ছুঁয়ে দেখুন।',
+        prompt: 'চাওয়ার টান জাগে কোথায়? স্পর্শ করে দেখুন।',
         success: 'এটা স্ট্রায়াটাম। টান জাগায়, আপনাকে চালায় না। থামার অংশটাও আপনার মাথায় আছে।',
         cue: moment('pull'),
       },
@@ -228,7 +228,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'চারটা আলো নিভে আছে। ছুঁয়ে জ্বালান।',
+        prompt: 'চারটা আলো নিভে আছে। স্পর্শ করে জ্বালান।',
         note: 'এটা শুধু অভ্যাসগুলো দেখানো। আপনার মন মাপা হচ্ছে না।',
         done: 'মেসেজের আলোটা আছে। এখন আপনার নিজের আলোও আছে।',
         cue: { view: 'touch', stage: { poses: { hero: 'sit' } } },
@@ -267,7 +267,7 @@ export default {
     },
     {
       id: 'tn-respect',
-      title: 'একটা "না"',
+      title: 'একটা “না”',
       beat: 'companion',
       lens: 'outside',
       setting: 'urban',
@@ -286,7 +286,7 @@ export default {
           cue: { view: 'wide', physiology: uneasy, stage: { stretch: 0.05, mood: 0.25, poses: { hero: 'rooted' } } },
         },
         {
-          text: 'কষ্ট, রাগ, সবই আসতে পারে। তবু "না" মানে না।',
+          text: 'কষ্ট, রাগ, সবই আসতে পারে। তবু “না” মানে না।',
           ev: ['headspace-breakup', 'brook-consent'],
           cue: { view: 'face', stage: { glow: ['hot-face'] } },
         },
@@ -312,7 +312,7 @@ export default {
             text: 'কেন না? একটা সুযোগ দিতেই হবে!',
             fits: false,
             cue: { view: 'near', stage: { stretch: 0, mood: 0.4, poses: { hero: 'heed', near: 'rooted' } } },
-            reply: 'চাপে বলা "হ্যাঁ" আসলে হ্যাঁ নয়। সামনের জন ভয়ও পেতে পারে।',
+            reply: 'চাপে বলা “হ্যাঁ” আসলে হ্যাঁ নয়। সামনের জন ভয়ও পেতে পারে।',
             evidence: ['brook-consent'],
           },
           {
@@ -333,7 +333,7 @@ export default {
       setting: 'urban',
       state: start('chamber', 'wide', { poses: { hero: 'sit', near: 'toRight', doctor: 'listen' } }),
       segments: [
-        { text: 'দুই সপ্তাহের বেশি মন খারাপ, রোজের কাজ আটকে আছে? ডাক্তার দেখান।', ev: ['nhs-low-mood'], cue: { ease: 4 } },
+        { text: 'দুই সপ্তাহের বেশি মন খারাপ, রোজকার কাজ আটকে আছে? ডাক্তার দেখান।', ev: ['nhs-low-mood'], cue: { ease: 4 } },
         { text: 'আপনি দুর্বল নন। কবে থেকে এমন, একটু বলুন।', ev: [], ...doctor, cue: { view: 'doctor' } },
         { text: 'কেউ ছবি ছড়ানোর ভয় দেখালে টাকা দেবেন না।', ev: ['nca-sextortion'], cue: { view: 'talk' } },
         { text: 'যোগাযোগ বন্ধ করুন। মেসেজ মুছবেন না, ওগুলো প্রমাণ।', ev: ['nca-sextortion'], cue: { view: 'talk' } },
@@ -398,7 +398,7 @@ export default {
     {
       term: 'সম্মতি',
       en: 'Consent',
-      meaning: 'চাপ বা ভয় ছাড়া নিজে থেকে বলা "হ্যাঁ"। চুপ থাকা মানে হ্যাঁ নয়, আর মন যেকোনো সময় বদলানো যায়।',
+      meaning: 'চাপ বা ভয় ছাড়া নিজে থেকে বলা “হ্যাঁ”। চুপ থাকা মানে হ্যাঁ নয়, আর মন যেকোনো সময় বদলানো যায়।',
       evidence: ['brook-consent'],
     },
   ],
@@ -422,11 +422,12 @@ export default {
       evidence: ['nca-sextortion'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'টান মানেই সুখ নয়, এটা চাওয়ার তাগিদ।', still: 'tn-brain-3' },
     { text: 'উত্তর নেই মানে শুধু উত্তর নেই।', still: 'tn-path-7' },
     { text: 'নিজের চারটা আলো জ্বালিয়ে রাখুন।', still: 'tn-close-5' },
-    { text: '"না" মানে না। ছবির হুমকিতে টাকা নয়।', still: 'tn-respect-4' },
+    { text: '“না” মানে না। ছবির হুমকিতে টাকা নয়।', still: 'tn-respect-4' },
   ],
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',

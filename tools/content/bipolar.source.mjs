@@ -102,7 +102,7 @@ export default {
           cue: { ...into('brain', brain, { ...watched, ...up }), highlight: ['prefrontal'], labels: ['prefrontal'] },
         },
         {
-          text: 'এটা চরিত্রের দোষ নয়। কেন হয়, পুরোটা এখনও জানা যায়নি।',
+          text: 'এটা চরিত্রের দোষ নয়। কেন হয়, পুরোটা এখনো জানা যায়নি।',
           ev: ['nhs-bipolar'],
           cue: { ...back('wide', { ...watched, ...up, poses: { hero: 'write', mate: 'tired' } }), labels: [] },
         },
@@ -110,7 +110,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার বা কাছের কারও কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'কয়েক রাত প্রায় না ঘুমিয়েও শক্তি কমে না',
@@ -164,7 +164,7 @@ export default {
           cue: { view: 'back', stage: { ...up, stretch: 0.8, poses: { hero: 'startle' }, thoughts: ['সবাই আমাকে দেখছে'] } },
         },
         {
-          text: 'আনন্দটা কখন চলে গেছে। আছে শুধু ঝড়।',
+          text: 'আনন্দটা কখন যে চলে গেছে! আছে শুধু ঝড়।',
           ev: [],
           cue: { view: 'face', ease: 5, stage: { poses: { hero: 'storm' }, thoughts: ['থামছে না'] } },
         },
@@ -392,7 +392,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'রেগুলেটর আবার উঠছে। ঘরের পাঁচটা জিনিস ছুঁয়ে দিন।',
+        prompt: 'রেগুলেটর আবার উঠছে। ঘরের পাঁচটা জিনিস স্পর্শ করুন।',
         note: 'এগুলো চিকিৎসার সঙ্গী, চিকিৎসার বদলে নয়।',
         done: 'পাখা আবার তিনে। একটা জিনিসে নয়, সব মিলিয়ে।',
         cue: { view: 'steady', stage: { ...beside, glow: ['dial-3'], poses: { hero: 'listen', near: 'toRight' } } },
@@ -401,7 +401,7 @@ export default {
           {
             mark: 'lamp',
             name: 'আলো নেভানো',
-            reply: 'রোজ একই সময়ে ঘুম, একই সময়ে ওঠা। রাতজাগা যত কম, তত ভালো।',
+            reply: 'রোজ একই সময়ে ঘুম, একই সময়ে ওঠা। রাত জাগা যত কম, তত ভালো।',
             evidence: ['nhs-bipolar-living'],
             cue: { view: 'steady' },
           },
@@ -503,6 +503,7 @@ export default {
       evidence: ['mind-bipolar-friends', 'star-bipolar-2023'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'মন পাঁচে বা শূন্যে আটকে যেতে পারে।', still: 'bi-onset-6' },
     { text: 'আগে টের পায় পাশের মানুষ।', still: 'bi-beside-2' },
@@ -513,7 +514,7 @@ export default {
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
     'কোনো ওষুধের নাম নেই, কাউকে শুরু বা বন্ধ করতে বলা হয়নি।',
     'বাঁচতে ইচ্ছে না করার কথা একবার আসে, কোনো উপায় বলা বা দেখানো হয়নি।',
-    'বিশেষজ্ঞ আগে দেখবেন: উঁচু সময়টা লোভনীয় দেখাচ্ছে কি না, আর রেগুলেটরের উপমাটা ভুল ধারণা দেয় কি না।',
+    'বিশেষজ্ঞ আগে দেখবেন, উঁচু সময়টা লোভনীয় দেখাচ্ছে কি না। আরও দেখবেন, রেগুলেটরের উপমাটা ভুল ধারণা দেয় কি না।',
   ],
   review: {
     clinical: 'REVIEW REQUIRED',

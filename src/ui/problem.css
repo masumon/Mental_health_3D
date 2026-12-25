@@ -5,7 +5,7 @@
   justify-content: flex-start;
   overflow-x: auto;
   scrollbar-width: none;
-  padding-inline: 12px;
+  padding-inline: var(--g-m);
   margin-inline: -12px;
 }
 .spots.in-row::-webkit-scrollbar {
@@ -25,13 +25,14 @@
   padding: 0;
   margin: 8px 0;
   display: grid;
-  gap: 8px;
+  gap: var(--g-s);
 }
 .problems a {
   display: block;
   min-height: 48px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: rgb(127 127 127 / 0.12);
+  padding: var(--g-m) var(--g-l);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
   font-weight: 600;
 }

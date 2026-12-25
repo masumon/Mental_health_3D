@@ -1,6 +1,7 @@
 // Authoring source: two homes, one feeling. Jamila in a village yard, Imran in a rented room, and a bicycle wheel between them.
 // Script outline: research topic T04. People and lines are composed examples, and the app says so.
 import { HEART, all, back, brain, calm, chest, inner, into, lungs, person, start, through } from './shared.mjs';
+import { leave, like, moment } from './body.mjs';
 
 const dadi = { voice: 'other', who: 'by' };
 const rafi = { voice: 'companion', who: 'near' };
@@ -28,7 +29,7 @@ const at = (view, stage, rest = {}) => {
 export default {
   schemaVersion: '1.1.0',
   id: 'low-mood',
-  version: '0.4.0',
+  version: '0.5.0',
   title: 'মন খারাপ থেকে বিষণ্নতা',
   subtitle: 'দুটো ঘর, একই ভার',
   audience: 'যাঁর কিছুই আর ভালো লাগে না, আর যিনি তাঁর পাশে থাকেন',
@@ -36,6 +37,7 @@ export default {
   contentNote:
     'এখানে মন খুব খারাপ থাকার কথা আছে, আর শেষের দিকে মরে যাওয়ার চিন্তার কথাও একবার আসে। ভার লাগলে থামুন। জমিলা ও ইমরান বানানো চরিত্র।',
   objectives: ['বিষণ্নতায় মন আর শরীরে কী হয়', 'কেন এটা কারও একার দোষ নয়', 'ছোট কোন কাজটা দিয়ে শুরু করা যায়', 'কখন ডাক্তার দেখাবেন'],
+  want: { text: 'বন্ধুর ফোন ধরতে', icon: 'phone', at: 'lo-onset-5' },
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।',
   scenes: [
     {
@@ -68,6 +70,49 @@ export default {
       ],
     },
     {
+      id: 'lo-thoughts',
+      title: 'মাথার ভেতরের কথা',
+      beat: 'thoughts',
+      lens: 'inside',
+      setting: 'any',
+      state: at('wide', { ...wall, mood: 0.5 }),
+      segments: [
+        { text: 'আমি একটা বোঝা।', ev: [], ...inner, cue: { view: 'sad', ease: 5 } },
+        {
+          text: 'আমাকে দিয়ে কিছু হবে না।',
+          ev: [],
+          ...inner,
+          cue: { view: 'face', ease: 5, stage: { thoughts: ['আমি একটা বোঝা', 'কিছু হবে না'] } },
+        },
+        {
+          text: 'জমিলার মাথাতেও একই কথা ঘোরে।',
+          ev: [],
+          cue: { view: 'knot', stage: { ...yard, mood: 0.75, thoughts: ['আমি একটা বোঝা'] } },
+        },
+        {
+          text: 'মন এত নেমে গেলে মাথা নিজের দোষটাই বেশি দেখে।',
+          ev: ['who-depression', 'nhs-depression-symptoms', 'kaiser-2015'],
+          cue: { ...into('brain', brain, { ...yard, mood: 0.4 }), highlight: ['prefrontal', 'parietal', 'temporal'], ease: 5 },
+        },
+        {
+          text: 'কথাগুলো সত্যি মনে হয়। কিন্তু এগুলো মন খারাপের কথা, মানুষটার পরিচয় নয়।',
+          ev: ['who-mhgap-dep', 'rcpsych-depression'],
+          cue: moment('a-thought', { physiology: slow, stage: { ...yard, mood: 0.4 } }),
+        },
+        {
+          text: 'এক-দুই দিন মন খারাপ থাকা কিন্তু রোগ নয়। সবারই হয়, আবার হালকাও হয়ে আসে।',
+          ev: ['nhs-low-mood'],
+          cue: leave('three', { away: [], mood: 0.1, poses: { near: 'toRight', by: 'standing' } }, { ease: 6 }),
+        },
+        {
+          id: 'lo-thoughts-6b',
+          text: 'বড় বদলের পর কিছুদিন কষ্ট পাওয়াও রোগ না-ও হতে পারে। তবু একা থাকবেন না।',
+          ev: ['nhs-low-mood'],
+          cue: { view: 'pair', ease: 5, stage: { poses: { hero: 'toLeft', near: 'offerRight', by: 'standing' } } },
+        },
+      ],
+    },
+    {
       id: 'lo-body',
       title: 'শরীরও ভারী',
       beat: 'body',
@@ -76,26 +121,52 @@ export default {
       state: at('bed', { ...bed, mood: 0.45 }),
       segments: [
         { text: 'বিকেল হয়ে গেল। হাত-পা যেন ভেজা বস্তা।', ev: ['nhs-depression-symptoms'] },
-        { text: 'থালা পড়ে আছে।', ev: ['nhs-depression-symptoms'], cue: { view: 'plates' } },
+        { text: 'থালা তেমনই পড়ে আছে।', ev: ['nhs-depression-symptoms'], cue: { view: 'plates' } },
+        {
+          id: 'lo-body-2a',
+          text: 'মস্তিষ্কে কোনো একটা জায়গার দোষ নয়। অনেক জায়গার যোগাযোগে বদল দেখা যায়।',
+          ev: ['kaiser-2015'],
+          cue: {
+            ...into('brain', { ...through, cingulate: 'solid', hippocampus: 'solid' }, { glow: [] }),
+            highlight: ['prefrontal', 'parietal', 'cingulate', 'amygdala'],
+            labels: ['prefrontal', 'cingulate', 'amygdala'],
+            ease: 4,
+          },
+        },
+        {
+          id: 'lo-body-2c',
+          text: 'মস্তিষ্ক আর শরীর সারাক্ষণ খবর দেওয়া-নেওয়া করে।',
+          ev: ['openstax-ans', 'konturek-2011'],
+          cue: { ...into('person', joined), highlight: [], labels: [], paths: ['vagus', 'body-to-brain'], ease: 5 },
+        },
+        { id: 'lo-body-2d', ...like('phone'), cue: moment('belly-knot', { physiology: slow }) },
         {
           id: 'lo-body-2b',
           text: 'কারও খিদে কমে, কারও আবার বাড়ে।',
           ev: ['who-depression', 'nhs-depression-symptoms'],
-          cue: { ...into('torso', belly, { ...yard, mood: 0.4 }), highlight: ['stomach'], labels: ['stomach'] },
+          cue: { ...into('torso', belly, { ...yard, mood: 0.4 }), highlight: ['stomach'], labels: ['stomach'], paths: [] },
         },
         {
+          id: 'lo-body-2e',
+          text: 'হাত-পা চলে ধীরে। ছোট কাজও ভারী লাগে।',
+          ev: ['nhs-depression-symptoms', 'nhs-tiredness'],
+          cue: moment('low-energy'),
+        },
+        {
+          id: 'lo-body-3',
           text: 'জমিলার ঘুম ভাঙে রাত থাকতে।',
           ev: ['nhs-depression-symptoms', 'selim-2010'],
-          cue: { ...back('watch', { ...night }), labels: [], ease: 5 },
+          cue: leave('watch', { ...night }, { physiology: slow, ease: 5 }),
         },
         {
           id: 'lo-body-3b',
-          text: 'আর আসে না।',
+          text: 'তারপর আর ঘুম আসে না।',
           ev: ['nhs-depression-symptoms', 'selim-2010'],
           cue: { ...into('person', { ...person, airways: 'ghost' }, { ...night }), highlight: ['prefrontal', 'parietal'], ease: 5 },
         },
         {
-          text: 'দিনে মাথা আর ঘাড় ব্যথা।',
+          id: 'lo-body-4',
+          text: 'দিনে মাথা আর ঘাড় ব্যথা করে।',
           ev: ['nhs-depression-symptoms', 'selim-2010'],
           cue: { ...back('body', { ...yard, mood: 0.65, poses: { hero: 'neck' } }) },
         },
@@ -106,7 +177,8 @@ export default {
           cue: { ...into('shoulders', aching, { ...yard, mood: 0.4, poses: { hero: 'neck' } }), highlight: ['neck-shoulder-muscles'] },
         },
         {
-          text: 'মন আর শরীর আলাদা দুটো ঘর নয়। একটার ভার আরেকটায় নামে।',
+          id: 'lo-body-5',
+          text: 'মনের ভার শরীরে নামে। শরীরের ভার মনেও।',
           ev: ['who-depression'],
           cue: {
             ...into('person', joined, { ...yard, mood: 0.4, poses: { hero: 'low' } }),
@@ -119,7 +191,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কি এমন লাগে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'রাত থাকতে ঘুম ভেঙে যায়',
@@ -149,54 +221,6 @@ export default {
       },
     },
     {
-      id: 'lo-thoughts',
-      title: 'মাথার ভেতরের কথা',
-      beat: 'thoughts',
-      lens: 'inside',
-      setting: 'any',
-      state: at('wide', { ...wall, mood: 0.5 }),
-      segments: [
-        { text: 'আমি একটা বোঝা।', ev: [], ...inner, cue: { view: 'sad', ease: 5 } },
-        {
-          text: 'আমাকে দিয়ে কিছু হবে না।',
-          ev: [],
-          ...inner,
-          cue: { view: 'face', ease: 5, stage: { thoughts: ['আমি একটা বোঝা', 'কিছু হবে না'] } },
-        },
-        {
-          text: 'জমিলার মাথাতেও একই কথা ঘোরে।',
-          ev: [],
-          cue: { view: 'knot', stage: { ...yard, mood: 0.75, thoughts: ['আমি একটা বোঝা'] } },
-        },
-        {
-          text: 'মন এত নেমে গেলে মাথা নিজের দোষটাই বেশি দেখে।',
-          ev: ['who-depression', 'nhs-depression-symptoms', 'kaiser-2015'],
-          cue: { ...into('brain', brain, { ...yard, mood: 0.4 }), highlight: ['prefrontal', 'parietal', 'temporal'], ease: 5 },
-        },
-        {
-          text: 'কথাগুলো সত্যি মনে হয়। কিন্তু এগুলো মন খারাপের কথা, মানুষটার পরিচয় নয়।',
-          ev: ['who-mhgap-dep', 'rcpsych-depression'],
-          cue: { ...back('face', { ...yard, mood: 0.45, poses: { hero: 'awake' } }), ease: 6 },
-        },
-        {
-          text: 'এক-দুই দিন মন খারাপ থাকা কিন্তু রোগ নয়। সবারই হয়, আবার হালকাও হয়ে আসে।',
-          ev: ['nhs-low-mood'],
-          cue: {
-            view: 'three',
-            physiology: calm,
-            ease: 6,
-            stage: { away: [], mood: 0.1, poses: { hero: 'stir', near: 'toRight', by: 'standing' } },
-          },
-        },
-        {
-          id: 'lo-thoughts-6b',
-          text: 'জীবনে বড় বদলের পর কিছুদিন কষ্ট পাওয়াও রোগ না-ও হতে পারে। তবু একা থাকার দরকার নেই।',
-          ev: ['nhs-low-mood'],
-          cue: { view: 'pair', ease: 5, stage: { poses: { hero: 'toLeft', near: 'offerRight', by: 'standing' } } },
-        },
-      ],
-    },
-    {
       id: 'lo-wheel',
       title: 'যে চাকা নিজেই ঘোরে',
       beat: 'clear-thinking',
@@ -208,33 +232,24 @@ export default {
         {
           text: 'ঘুম কম হলে শরীর ভারী হয়।',
           ev: ['nhs-insomnia'],
-          cue: { view: 'wheel', ease: 4, stage: { stretch: 0.3, glow: ['ghum', 'shorir'] } },
+          cue: moment('wide-awake', { physiology: slow, stage: { stretch: 0.3, glow: ['ghum', 'shorir'] } }),
         },
         {
           text: 'তখন পুরোনো কষ্টের স্মৃতি আসে, রোজকার চাপও বেশি লাগে।',
           ev: ['kohler-2015', 'who-mhgap-dep'],
-          cue: { stage: { stretch: 0.5, glow: ['smriti', 'chap'] } },
+          cue: moment('memory-rings', { physiology: slow, stage: { stretch: 0.5, glow: ['smriti', 'chap'] } }),
         },
         {
           text: 'মানুষ একা থাকতে চায়। আর একা থাকলে মন আরও নামে।',
           ev: ['who-mhgap-dep', 'southwark-ba'],
-          cue: { stage: { stretch: 0.7, glow: ['eka'] } },
+          cue: leave('wheel', { stretch: 0.7, glow: ['eka'] }, { physiology: slow }),
         },
         { text: 'একটা টানে আরেকটাকে। চাকা ঘুরতেই থাকে।', ev: ['southwark-ba'], cue: { stage: { stretch: 1, glow: ['chaka'] } } },
-        {
-          text: 'মস্তিষ্কেও কোনো একটা জায়গার দোষ নয়। অনেক জায়গার যোগাযোগে বদল দেখা যায়।',
-          ev: ['kaiser-2015'],
-          cue: {
-            ...into('brain', { ...through, cingulate: 'solid', hippocampus: 'solid' }, { ...yard, mood: 0.2, glow: [] }),
-            highlight: ['prefrontal', 'parietal', 'cingulate', 'amygdala'],
-            labels: ['prefrontal', 'cingulate', 'amygdala'],
-            ease: 4,
-          },
-        },
+        null,
         {
           text: 'শরীর, মন আর জীবনের চাপ মিলেই এমন হয়। এটা কারও দোষ নয়।',
           ev: ['who-depression', 'who-mhgap-dep'],
-          cue: { ...back('cycle', { ...wall, mood: 0.2, stretch: 0.6, glow: ['chaka'] }), labels: [] },
+          cue: { ...into('person', joined, { glow: [] }), highlight: [], labels: [], paths: ['vagus', 'body-to-brain'], ease: 5 },
         },
       ],
       note: 'চাকাটা একটা উপমা। সবার বেলায় এই পাঁচটাই থাকে না, আরও কিছুও থাকতে পারে।',
@@ -266,7 +281,7 @@ export default {
         {
           text: 'অলসও নয়, অহংকারীও নয়। মানুষটা একটা ভার টানছে, যা চোখে পড়ে না।',
           ev: ['who-mhgap-dep', 'rcpsych-depression'],
-          cue: { view: 'sad', ease: 5, stage: { ...wall, mood: 0.4 } },
+          cue: moment('low-energy', { stage: { ...wall, mood: 0.4 } }),
         },
       ],
     },
@@ -283,7 +298,7 @@ export default {
         { text: 'এক ঘর শহরে। ভার একই।', ev: ['who-depression'], cue: { view: 'wide', ease: 4, stage: { ...wall, mood: 0.45 } } },
         { text: 'বিষণ্নতা যে কারও হতে পারে। টাকা দেখে আসে না।', ev: ['who-depression'], cue: { view: 'face' } },
         { text: 'কাজ হারানো, আপনজন হারানো, বড় কোনো আঘাত: এতে ঝুঁকি বাড়ে।', ev: ['who-depression'], cue: { view: 'sad' } },
-        { text: 'কোনো কোনো গ্রামে মানুষ একে বলে "চিন্তা রোগ"।', ev: ['selim-2010'], cue: { view: 'knot', stage: { ...yard, mood: 0.45 } } },
+        { text: 'কোনো কোনো গ্রামে মানুষ একে বলে “চিন্তা রোগ”।', ev: ['selim-2010'], cue: { view: 'knot', stage: { ...yard, mood: 0.45 } } },
         {
           text: 'নাম যা-ই হোক, কষ্টটা সত্যি। আর এর চিকিৎসা আছে।',
           ev: ['who-depression'],
@@ -366,9 +381,9 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'একটা করে কাগজ ছুঁয়ে দিন। যেটা সহজ লাগে, সেটা দিয়েই শুরু।',
+        prompt: 'একটা করে কাগজ স্পর্শ করুন। যেটা সহজ লাগে, সেটা দিয়েই শুরু।',
         note: 'জীবনে পাঁচটা একসঙ্গে নয়, একটা দিয়েই শুরু। খুব ভারী লাগলে একা চেষ্টা না করে ডাক্তারকে বলুন।',
-        done: 'চাকা ধীর হয়ে এল। শুরু হয়েছিল একটা ছোঁয়া থেকে।',
+        done: 'চাকা ধীর হয়ে এল। শুরু হয়েছিল একটা স্পর্শ থেকে।',
         cue: { view: 'wheel', stage: { ...dawn } },
         from: { stretch: 0.9, mood: 0.4 },
         spots: [
@@ -418,11 +433,11 @@ export default {
       setting: 'rural',
       state: at('wide', { place: 'chamber', poses: { hero: 'low', near: 'toRight', doctor: 'listen' } }, { physiology: calm }),
       segments: [
-        { text: 'প্রায় রোজ, দিনের বেশির ভাগ সময় মন খারাপ বা আগ্রহ নেই?', ev: ['who-depression'] },
+        { text: 'প্রায় রোজ, দিনের বেশির ভাগ সময় মন খারাপ? কিছুতেই আগ্রহ নেই?', ev: ['who-depression'], cue: moment('little-pull') },
         {
           text: 'দুই সপ্তাহ বা তার বেশি এমন চললে ডাক্তার দেখান। বেশি ভারী লাগলে আগেই।',
           ev: ['who-depression', 'nhs-low-mood'],
-          cue: { view: 'face' },
+          cue: leave('face'),
         },
         {
           id: 'lo-help-2b',
@@ -430,13 +445,13 @@ export default {
           ev: ['nhs-child-depression'],
           cue: { view: 'talk' },
         },
-        { text: 'শরীরে অন্য কোনো কারণ আছে কি না, সেটাও দেখব।', ev: ['nhs-low-mood'], ...doctor, cue: { view: 'doctor' } },
-        { text: 'কথা বলে করার চিকিৎসা আছে। অনেকের তাতে কষ্ট কমে।', ev: ['who-depression'], cue: { view: 'talk' } },
+        { text: 'শরীরে অন্য কোনো কারণ আছে কি না, সেটাও দেখব।', ev: ['nhs-low-mood'], ...doctor, cue: moment('thyroid') },
+        { text: 'কথা বলে চিকিৎসা হয়। অনেকের তাতে কষ্ট কমে।', ev: ['who-depression'], cue: moment('second-look', { physiology: calm }) },
         {
           text: 'ওষুধ সবার লাগে না। ডাক্তার দিলে নিয়ম মেনে খাবেন, হঠাৎ বন্ধ করবেন না।',
           ev: ['who-depression', 'nhs-antidepressant-stop'],
           ...doctor,
-          cue: { view: 'doctor' },
+          cue: leave('doctor'),
         },
         {
           id: 'lo-help-5b',
@@ -472,7 +487,13 @@ export default {
       state: at('room', { ...sun, mood: 0.2, glow: [] }, { physiology: calm }),
       segments: [
         { text: 'আজ ইমরান বিছানা ছেড়ে পাঁচ মিনিট রোদে বসল।', ev: [] },
-        { text: 'সাইকেলের ধুলো মুছল। শুধু পেছনের দিকটা।', ev: [], cue: { view: 'sun', ease: 6, stage: { ...sun, mood: 0.12 } } },
+        {
+          id: 'lo-close-1b',
+          text: 'আলো চোখ দিয়ে ঢুকে ভেতরের ঘড়িকে জানায়, এখন দিন।',
+          ev: ['nhlbi-sleep-cycle', 'statpearls-melatonin'],
+          cue: moment('day-light'),
+        },
+        { text: 'সাইকেলের ধুলো মুছল। শুধু পেছনটা।', ev: [], cue: leave('sun', { ...sun, mood: 0.12 }, { ease: 6 }) },
         { text: 'তারপর একটা ফোন ধরল।', ev: [], cue: { view: 'lit', ease: 5, stage: { ...sun, mood: 0.08, poses: { sun: 'call' } } } },
         {
           text: 'জমিলার উঠানেও রং ফিরছে, একটু একটু করে।',
@@ -510,7 +531,7 @@ export default {
     {
       term: 'বিষণ্নতা',
       en: 'Depression',
-      meaning: 'দুই সপ্তাহ বা তার বেশি, প্রায় রোজ, দিনের বেশির ভাগ সময় মন খারাপ থাকা বা কিছুতে আগ্রহ না পাওয়া।',
+      meaning: 'প্রায় রোজ, দিনের বেশির ভাগ সময় মন খারাপ থাকা বা আগ্রহ না পাওয়া। চলে দুই সপ্তাহ বা তার বেশি।',
       evidence: ['who-depression'],
     },
     {
@@ -524,7 +545,7 @@ export default {
     {
       id: 'q1',
       question: 'মন খুব নেমে গেলে কীভাবে শুরু করা যায়?',
-      options: ['সব কাজ একদিনে সেরে', 'সহজ একটা ছোট কাজ দিয়ে', 'মন ভালো হওয়ার অপেক্ষায় থেকে'],
+      options: ['সব কাজ এক দিনে সেরে', 'সহজ একটা ছোট কাজ দিয়ে', 'মন ভালো হওয়ার অপেক্ষায় থেকে'],
       answer: 1,
       explain: 'ছোট একটা কাজেও চাকার টান একটু কমে।',
       scene: 'lo-act',
@@ -540,9 +561,10 @@ export default {
       evidence: ['who-depression', 'nhs-low-mood'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'এটা অলসতা নয়, কারও দোষও নয়।', still: 'lo-onset-2' },
-    { text: 'একটা ছোট কাজে চাকার টান কমে।', still: 'lo-wheel-5' },
+    { text: 'একটা ছোট কাজ দিয়ে শুরু করুন।', still: 'lo-act-2' },
     { text: 'উপদেশ নয়, পাশে বসা।', still: 'lo-beside-3' },
     { text: 'দুই সপ্তাহ চললে ডাক্তার দেখান।', still: 'lo-help-3' },
   ],
@@ -573,6 +595,11 @@ export default {
       version: '0.4.0',
       date: '2026-12-24',
       note: 'তিন দৃশ্যে বাইরে আর ভেতর একসঙ্গে: শরীর, চিন্তা, শেষ। শেষের ফোনের দৃশ্য থেকে রেলিং সরানো। বিশেষজ্ঞ দেখেননি।',
+    },
+    {
+      version: '0.5.0',
+      date: '2026-12-25',
+      note: 'আট ধাপের ক্রম, ভেতরে বেশি সময়, একটা চেনা উদাহরণ, সে কী চায়; মুখের ভাষায় কয়েকটা লাইন। বিশেষজ্ঞ দেখেননি।',
     },
   ],
 };

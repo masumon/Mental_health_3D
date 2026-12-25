@@ -70,7 +70,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'একটা একটা সুতা ছুঁয়ে দেখুন',
+        prompt: 'একটা একটা সুতা স্পর্শ করে দেখুন',
         done: 'একটা ঢিলা হলে বাকিগুলোও ঢিলা হয়।',
         note: 'এটা উপমা। আসলে সময় লাগে, আর বাড়িতে চর্চা লাগে।',
         cue: { view: 'table' },
@@ -121,7 +121,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'দোকানে যাওয়ার ভয়। একটা একটা ধাপ ছুঁয়ে নামুন',
+        prompt: 'দোকানে যাওয়ার ভয়। একটা একটা ধাপ স্পর্শ করে নামুন',
         done: 'পাঁচ দিনে নয়, নিজের গতিতে।',
         note: 'ঘাটের ধাপ একটা উপমা।',
         cue: { view: 'steps' },
@@ -250,7 +250,7 @@ export default {
           cue: { view: 'doctor' },
         },
         {
-          text: 'শুরুর পরে মরে যাওয়ার ভাবনা এলে তখনই ডাক্তারকে বলুন। একা থাকবেন না। বিপদ মনে হলে ৯৯৯।',
+          text: 'ওষুধ শুরুর পরে মরে যাওয়ার ভাবনা এলে তখনই ডাক্তারকে বলুন। একা থাকবেন না। বিপদ মনে হলে ৯৯৯।',
           ev: ['rcpsych-antidepressants', 'nhs-suicidal-thoughts', 'bd-999'],
           cue: { view: 'talk', overlay: 'alone' },
         },
@@ -265,14 +265,14 @@ export default {
       state: start('bela', 'table', { poses: { hero: 'tired', near: 'toRight' } }, { physiology: low }),
       segments: [
         { text: 'ভালো লাগছে, তাই নিজে নিজে বন্ধ। এটা বিপদ ডাকে।', ev: ['nhs-antidepressant-stop', 'rcpsych-antidepressants'] },
-        { text: 'থামাতে চাইলে ডাক্তারের সঙ্গে, ধীরে।', ev: ['rcpsych-antidepressants', 'nhs-diazepam'], cue: { view: 'pair' } },
+        { text: 'থামাতে চাইলে ডাক্তারের সঙ্গে কথা বলে, ধীরে।', ev: ['rcpsych-antidepressants', 'nhs-diazepam'], cue: { view: 'pair' } },
         { text: 'নিজের ওষুধ অন্যকে দেওয়া, অন্যেরটা খাওয়া। দুটোই নয়।', ev: ['hpra-medicines'], cue: { view: 'near' } },
         { text: 'দোকান থেকে ঘুমের ওষুধ কিনে খাওয়া নয়। অভ্যাস হয়ে যেতে পারে।', ev: ['nhs-insomnia', 'nhs-diazepam'], cue: { view: 'face' } },
-        { text: 'লুকিয়ে খাবারে মেশানো নয়। বুঝিয়ে, মত নিয়ে।', ev: ['bd-mha-2018'], cue: { view: 'three', physiology: calm, ease: 8 } },
+        { text: 'লুকিয়ে খাবারে মেশানো নয়। বুঝিয়ে বলুন, মত নিন।', ev: ['bd-mha-2018'], cue: { view: 'three', physiology: calm, ease: 8 } },
       ],
       interaction: {
         type: 'say',
-        prompt: '"এখন তো ভালো আছি, ওষুধটা আর খাব না।" কী বলবেন?',
+        prompt: '“এখন তো ভালো আছি, ওষুধটা আর খাব না।” কী বলবেন?',
         options: [
           {
             text: 'ভালো আছ, খুব ভালো কথা। চলো, ডাক্তারকে জিজ্ঞেস করে নিই।',
@@ -285,7 +285,7 @@ export default {
             text: 'ঠিকই, এত ওষুধ ভালো নয়। বন্ধ করে দাও।',
             fits: false,
             cue: { view: 'face', stage: { mood: 0.2 } },
-            reply: 'হঠাৎ বন্ধে শরীর খারাপ হতে পারে, কষ্টও ফিরতে পারে।',
+            reply: 'হঠাৎ বন্ধ করলে শরীর খারাপ হতে পারে, কষ্টও ফিরতে পারে।',
             evidence: ['nhs-antidepressant-stop', 'rcpsych-antidepressants'],
           },
         ],
@@ -325,7 +325,7 @@ export default {
     },
     {
       id: 'th-close',
-      title: 'জট একদিনে খোলে না',
+      title: 'জট এক দিনে খোলে না',
       beat: 'hope',
       lens: 'inside',
       setting: 'urban',
@@ -333,11 +333,11 @@ export default {
       segments: [
         { text: 'কথা, চর্চা, ওষুধ। কখনো একটা, কখনো একসঙ্গে।', ev: ['rcpsych-antidepressants', 'nhs-ptsd-treatment'] },
         {
-          text: 'কথার চিকিৎসায় বেশির ভাগ মানুষ কিছু না কিছু উপকার পান।',
+          text: 'কথা বলার চিকিৎসায় বেশির ভাগ মানুষ কিছু না কিছু উপকার পান।',
           ev: ['nhs-ptsd-treatment', 'who-mental-disorders', 'apa-what-psychotherapy'],
           cue: { view: 'wide', stage: { stretch: 0 } },
         },
-        { text: 'আজ শুধু একটা মাথা ধরুন।', ev: [], cue: { view: 'hands' } },
+        { text: 'আজ শুধু সুতার একটা মাথা ধরুন।', ev: [], cue: { view: 'hands' } },
       ],
     },
   ],
@@ -389,6 +389,7 @@ export default {
       evidence: ['nhs-antidepressant-stop'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'ভাবনা আর কাজ বদলালে মনও বদলায়।', still: 'th-cbt-5' },
     { text: 'ভয় কমে ছোট ধাপে, এড়িয়ে নয়।', still: 'th-ladder-3' },

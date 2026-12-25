@@ -14,10 +14,15 @@ export function Again({ lines, onLine }: { lines: Line[]; onLine?: (i: number) =
   };
   return (
     <>
-      <button className="again" onClick={go} aria-label="আবার শুনুন">
+      <button className="hear" onClick={go} aria-label="আবার শুনুন">
         <Icon name="volume" />
+        শুনুন
       </button>
-      {none && <small role="status">এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি।</small>}
+      {none && (
+        <small className="fine" role="status">
+          এই ফোনে বাংলা কণ্ঠ পাওয়া যায়নি।
+        </small>
+      )}
     </>
   );
 }

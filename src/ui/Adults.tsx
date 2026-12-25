@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useState, type ReactNode } from 'react';
 import emergency from '../config/emergency.json';
-import { Icon } from './icons';
+import { Pic } from './icons';
 import { Stories } from './lists';
-import { Listen } from './Listen';
+import { Head, Listen } from './Listen';
 import type { Topic } from '../content';
 import { ADULT, isOpen, OPEN } from './pick';
 
@@ -15,17 +15,24 @@ const ASK = ['আপনার বয়স কত? সামনের কথা�
 }));
 
 /** A list that can also be heard: each story is named and lit in turn. */
-function Aloud({ of, say, id }: { of: Topic[]; say: string; id: string }) {
+function Aloud({ of, title, lead, id }: { of: Topic[]; title: string; lead: string; id: string }) {
   const [now, setNow] = useState(-1);
   return (
     <>
-      <Listen
-        lines={[
-          { id: `ui-${id}-0`, text: say },
-          ...of.filter(isOpen).map((t) => ({ id: `ui-topic-${t.id}`, text: `${t.title}। ${t.line}` })),
-        ]}
-        onLine={setNow}
-      />
+      <Head
+        listen={
+          <Listen
+            lines={[
+              { id: `ui-${id}-0`, text: `${title}। ${lead}` },
+              ...of.filter(isOpen).map((t) => ({ id: `ui-topic-${t.id}`, text: `${t.title}। ${t.line}` })),
+            ]}
+            onLine={setNow}
+          />
+        }
+      >
+        <h1>{title}</h1>
+        <p className="lead">{lead}</p>
+      </Head>
       <Stories of={of} now={now - 1} />
     </>
   );
@@ -40,7 +47,7 @@ export function AdultDoor({ children }: { children: ReactNode }) {
   };
   const [now, setNow] = useState(-1);
   // A story typed in by its address brings a dark stage with it. The question before it is an ordinary page.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (is !== 'adult') document.documentElement.dataset.place = 'page';
   }, [is]);
   if (is === 'adult') return <>{children}</>;
@@ -49,14 +56,12 @@ export function AdultDoor({ children }: { children: ReactNode }) {
     const young = OPEN.filter((t) => t.group === 'young' || (t.group === 'mind' && t.feels));
     return (
       <main className="page list" tabIndex={-1}>
-        <h1>এই অংশটা বড়দের</h1>
-        <p className="lead">এগুলো আপনার জন্য খোলা আছে।</p>
-        <Aloud of={young} say="এই অংশটা বড়দের। এগুলো আপনার জন্য খোলা আছে।" id="young" />
+        <Aloud of={young} title="এই অংশটা বড়দের" lead="এগুলো আপনার জন্য খোলা আছে।" id="young" />
         {child && (
           <ul className="calls">
             <li>
               <a className="call-card" href={`tel:${child.dial}`}>
-                <Icon name="phone" />
+                <Pic name="phone" />
                 <span>
                   <b>{child.number}</b>
                   <span>{child.name}</span>
@@ -76,9 +81,10 @@ export function AdultDoor({ children }: { children: ReactNode }) {
   }
   return (
     <main className="page" tabIndex={-1}>
-      <h1>আপনার বয়স কত?</h1>
-      <p className="lead">সামনের কথাগুলো শুধু বড়দের জন্য।</p>
-      <Listen lines={ASK} onLine={setNow} />
+      <Head listen={<Listen lines={ASK} onLine={setNow} />}>
+        <h1>আপনার বয়স কত?</h1>
+        <p className="lead">সামনের কথাগুলো শুধু বড়দের জন্য।</p>
+      </Head>
       <div className="two">
         <button className="btn quiet" data-now={now === 1} onClick={() => answer('adult')}>
           ১৮ বা তার বেশি
@@ -94,9 +100,9 @@ export function AdultDoor({ children }: { children: ReactNode }) {
 
 export const Adults = () => (
   <main className="page list" tabIndex={-1}>
-    <h1>বড়দের জন্য</h1>
-    <p className="lead">লজ্জার কিছু নেই। এখানে যা দেখবেন, তা কেউ জানবে না।</p>
-    <Aloud of={ADULT} say="লজ্জার কিছু নেই। এখানে যা দেখবেন, তা কেউ জানবে না।" id="adults" />
-    <p className="fine">আশেপাশে কেউ থাকলে ওপরের ক্যালেন্ডার চিহ্ন ছুঁলেই পাতা লুকায়। ফোনের ব্রাউজারের ইতিহাস আলাদা মুছতে হয়।</p>
+    <Aloud of={ADULT} title="বড়দের জন্য" lead="লজ্জার কিছু নেই। এখানে যা দেখবেন, তা কেউ জানবে না।" id="adults" />
+    <p className="fine">
+      আশেপাশে কেউ থাকলে ওপরের ক্যালেন্ডার চিহ্ন স্পর্শ করলেই পাতা লুকায়।{!window.MindVoice && ' ফোনের ব্রাউজারের ইতিহাস আলাদা মুছতে হয়।'}
+    </p>
   </main>
 );

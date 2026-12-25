@@ -43,7 +43,7 @@ export default async ({ site, START, lesson, at, btn, engine, until, step, clean
     assert.equal((await at(p)).scene, next);
   }
   await step(p, 4);
-  await p.getByText('ঘরের চারটা জিনিস ছুঁয়ে দেখুন').waitFor({ timeout: 240000 });
+  await p.getByText('ঘরের চারটা জিনিস স্পর্শ করে দেখুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

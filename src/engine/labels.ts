@@ -55,7 +55,7 @@ export class LabelLayer {
   }
 
   /** Places labels in two side columns ordered by height, so they never cover each other. */
-  layout(camera: THREE.Camera, width: number, height: number, turn: THREE.Quaternion) {
+  layout(camera: THREE.Camera, width: number, height: number, turn: THREE.Quaternion, under = 0, over = 0) {
     const rows: { item: LabelItem; x: number; y: number; w: number; h: number }[] = [];
     for (const item of this.items.values()) {
       if (!item.shown) continue;
@@ -75,8 +75,8 @@ export class LabelLayer {
     }
     rows.sort((a, b) => a.x - b.x);
     const half = Math.ceil(rows.length / 2);
-    this.column(rows.slice(0, half), 'left', width, height);
-    this.column(rows.slice(half), 'right', width, height);
+    this.column(rows.slice(0, half), 'left', width, height - under, over);
+    this.column(rows.slice(half), 'right', width, height - under, over);
   }
 
   private column(
@@ -84,9 +84,11 @@ export class LabelLayer {
     side: 'left' | 'right',
     width: number,
     height: number,
+    over: number,
   ) {
     const gap = 6;
-    const top = 40;
+    // Below the bar, and on the left below the small note that stands under it.
+    const top = Math.max(40, over + (side === 'left' ? 34 : 8));
     // Leaves room for the 3D buttons in the lower right corner.
     const bottom = height - (side === 'right' ? 66 : 10);
     rows.sort((a, b) => a.y - b.y);

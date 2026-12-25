@@ -156,7 +156,7 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     metalness: 0,
     side: spec.cuttable ? THREE.DoubleSide : THREE.FrontSide,
   });
-  if (material instanceof THREE.MeshPhysicalMaterial && spec.texture !== 'bone' && spec.id !== 'skin' && spec.wet !== 0) {
+  if (material instanceof THREE.MeshPhysicalMaterial && spec.texture !== 'bone' && spec.motion !== 'skin' && spec.wet !== 0) {
     // Living tissue is wet: a thin clear film over a soft, slightly uneven surface.
     material.clearcoat = spec.wet ?? 0.55;
     material.clearcoatRoughness = 0.24;

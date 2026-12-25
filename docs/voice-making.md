@@ -4,6 +4,8 @@ For the owner's PC and the coding agent on it. The tool is `tools/voice/`. It sp
 
 **State, 23 December 2026.** The owner heard two samples made this way (Nina, a woman; Omar, a man) and said both are right, and asked for them to be more natural still. The same evening they heard the polished second pair and said both sound natural: **Nina and Omar, made this way, are the chosen narrators.** Then they chose the children by ear too: **Tuni for the girls** and **Tutul 1 for the boys** ("টুটুল ১ ভালো"). All four voices the stories need are settled. **Not yet allowed in the app**: part 1. The second pair was made on Linux with this model and this clean-up, the takes chosen by hand from the measures; the samples are with the owner, not in this repository. `make.py` has spoken three short children's lines on Linux as a check that it works. It has **not** been run over the app's lines, and is **not tested** on Windows.
 
+**25 December 2026.** Six kinds of voice in one minute: `python tools/voice/make.py samples` writes `voice-build/samples/six.mp3` (woman, man, girl, boy, old woman, old man; the lines are under `samples` in `cast.json`). `make` does it first when the file is not there. The model has no old voice, so `older` in `child.py` makes one from a grown reader: 12% slower, 6 to 7% lower, a little darker, no shaking. Tried on finished lines read by other voices; the six themselves are **not made and not heard yet**.
+
 ## 1. Before anything goes into the app
 
 | Question | Answer found on 23 December 2026 |

@@ -40,10 +40,37 @@ final class Voice extends UtteranceProgressListener implements TextToSpeech.OnIn
     for (Locale l : BENGALI) {
       if (tts.isLanguageAvailable(l) >= TextToSpeech.LANG_AVAILABLE && tts.setLanguage(l) >= TextToSpeech.LANG_AVAILABLE) {
         bengali = true;
+        best();
         return;
       }
     }
     bengali = false;
+  }
+
+  /** The best voice already on the phone: installed, working offline, from Bangladesh if there is one, then by quality. */
+  private void best() {
+    android.speech.tts.Voice pick = null;
+    int top = Integer.MIN_VALUE;
+    java.util.Set<android.speech.tts.Voice> all;
+    try {
+      all = tts.getVoices();
+    } catch (RuntimeException e) { // some engines throw here
+      return;
+    }
+    if (all == null) return;
+    for (android.speech.tts.Voice v : all) {
+      if (v == null || !v.getLocale().getLanguage().matches("bn|ben")) continue;
+      if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+      int score = v.getQuality()
+          + (v.getLocale().getCountry().matches("BD|BGD") ? 1000 : 0)
+          - (v.isNetworkConnectionRequired() ? 5000 : 0);
+      if (score > top) {
+        top = score;
+        pick = v;
+      }
+    }
+    if (pick != null && tts.setVoice(pick) == TextToSpeech.SUCCESS)
+      android.util.Log.i("MindVoice", "voice " + pick.getName() + " " + pick.getLocale() + " quality " + pick.getQuality());
   }
 
   @JavascriptInterface

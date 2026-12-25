@@ -30,13 +30,13 @@ export default {
   scenes: [
     {
       id: 'sc-onset',
-      title: 'রাত দুটো',
+      title: 'রাত দুইটা',
       beat: 'onset',
       lens: 'inside',
       setting: 'urban',
       state: start('chokro', 'wide', { ...empty, stretch: 0.3 }, { physiology: low }),
       segments: [
-        { text: 'রাত দুটো। মেসে সবাই ঘুমে। আমি না।', ev: [], ...adnan, cue: { ease: 5 } },
+        { text: 'রাত দুইটা। মেসে সবাই ঘুমে। আমি না।', ev: [], ...adnan, cue: { ease: 5 } },
         { text: 'প্রথম ঘর। একা লাগা।', ev: [], ...adnan, cue: { view: 'low', stage: { glow: ['alone'], mood: 0.2 } } },
         { text: 'দ্বিতীয় ঘর। হাতে ফোন।', ev: [], ...adnan, cue: { stage: { glow: ['watch'] } } },
         {
@@ -82,7 +82,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'কোন ঘরটা আপনার চেনা?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'একা লাগলেই হাত যায়',
@@ -123,7 +123,7 @@ export default {
         { text: 'একা, চাপে বা একঘেয়ে লাগলে মন চেনা একটা স্বস্তি খোঁজে।', ev: ['nm-pornography-2026'], cue: moment('a-thought') },
         { text: 'রাত, বিছানা, ফোন। শুধু ইশারাতেই টান জাগে।', ev: ['berridge-robinson-2016'], cue: moment('pull') },
         { text: 'টান মানে চাওয়া। চাওয়া আর ভালো লাগা এক নয়।', ev: ['berridge-robinson-2016'], cue: moment('pull', { ease: 8 }) },
-        { text: 'তারপর নিজেকে গালি। শরীর সেটাকেও চাপ ধরে।', ev: ['dickerson-kemeny-2004', 'mcewen-2019'], cue: moment('cortisol') },
+        { text: 'তারপর নিজেকে গালি। শরীর সেটাকেও চাপ হিসেবে নেয়।', ev: ['dickerson-kemeny-2004', 'mcewen-2019'], cue: moment('cortisol') },
         {
           text: 'চাপ বাড়লে আবার স্বস্তির খোঁজ। চাকা ঘুরল।',
           ev: ['nm-pornography-2026'],
@@ -134,10 +134,10 @@ export default {
           ev: ['gho-urges'],
           cue: { view: 'wide', stage: { stretch: 0.5, mood: 0.1 } },
         },
-        { text: 'একটু থামলে টানটা নেমে যাওয়ার সময় পায়। "এটা টান, হুকুম নয়।"', ev: ['buhle-2014', 'gho-urges'], cue: moment('second-look') },
+        { text: 'একটু থামলে টানটা নেমে যাওয়ার সময় পায়। “এটা টান, হুকুম নয়।”', ev: ['buhle-2014', 'gho-urges'], cue: moment('second-look') },
         { text: 'এই থামাটা বারবার করে শেখা যায়।', ev: ['gho-urges'], cue: leave('low', { glow: ['alone'], stretch: 0.3, mood: 0 }) },
       ],
-      note: 'সরল করা ছবি। ডোপামিন "আনন্দের হরমোন" নয়, আর এ অভ্যাস নিয়ে গবেষণা এখনো চলছে। ঢেউয়ের কথাটা জুয়ার টান নিয়ে লেখা পাতা থেকে নেওয়া।',
+      note: 'সরল করা ছবি। ডোপামিন “আনন্দের হরমোন” নয়, আর এ অভ্যাস নিয়ে গবেষণা এখনো চলছে। ঢেউয়ের কথাটা জুয়ার টান নিয়ে লেখা পাতা থেকে নেওয়া।',
     },
     {
       id: 'sc-outside',
@@ -176,7 +176,7 @@ export default {
           cue: { view: 'wheel', physiology: low, stage: { glow: [], thoughts: [], stretch: 0.35, mood: 0.1 } },
         },
         {
-          text: 'তবে পর্দারটা অভিনয়। ওখান থেকে সম্পর্ক শেখা যায় না।',
+          text: 'তবে পর্দায় যা দেখা যায়, তা অভিনয়। ওখান থেকে সম্পর্ক শেখা যায় না।',
           ev: ['phw-pornography'],
           cue: { view: 'low', stage: { glow: ['watch'] } },
         },
@@ -262,7 +262,7 @@ export default {
       setting: 'any',
       state: start('chokro', 'window', { ...empty, stretch: 0.6, mood: 0.25 }, { physiology: low }),
       segments: [
-        { text: 'আরেকটা কথা। কেউ যদি বলে, "টাকা দে, নইলে ছবি ছড়াব"?', ev: ['esafety-sextortion'], cue: { physiology: rising } },
+        { text: 'আরেকটা কথা। কেউ যদি বলে, “টাকা দে, নইলে ছবি ছড়াব”?', ev: ['esafety-sextortion'], cue: { physiology: rising } },
         {
           text: 'দোষটা তার। আপনার নয়।',
           ev: ['esafety-sextortion'],
@@ -301,7 +301,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'সামনের চারটা জিনিস ছুঁয়ে দিন।',
+        prompt: 'সামনের চারটা জিনিস স্পর্শ করুন।',
         done: 'চাকাটা এখন ধীর।',
         note: 'এটা একটা ছবি। আসল জীবনে সময় লাগে। একদিন পিছলে গেলে সব শেষ নয়।',
         cue: { view: 'touch', stage: { ...empty, glow: [] } },
@@ -387,7 +387,7 @@ export default {
       setting: 'urban',
       state: start('chokro', 'wheel', { ...empty, stretch: 0.15 }),
       segments: [
-        { text: 'তিন মাস পর। রাত দুটো।', ev: [], ...adnan },
+        { text: 'তিন মাস পর। রাত দুইটা।', ev: [], ...adnan },
         { text: 'চাকাটা এখনো আছে। তবে ধীর।', ev: [], ...adnan, cue: { stage: { stretch: 0.02 } } },
         { text: 'আজ একা লাগছে। ফোনটা হাতে নিলাম।', ev: [], ...adnan, cue: { view: 'low', stage: { glow: ['alone'] } } },
         { text: 'তানিম, জেগে আছিস?', ev: [], ...adnan },
@@ -440,6 +440,7 @@ export default {
       evidence: ['esafety-sextortion', 'bd-cyber-2026'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'লজ্জা যত ভারী, চাকা তত জোরে ঘোরে।', still: 'sc-onset-7' },
     { text: 'দেখা মানেই রোগ নয়। অভ্যাস বদলানো যায়।', still: 'sc-belief-2' },

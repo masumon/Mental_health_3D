@@ -16,10 +16,11 @@
   },
   "groups": [
     { "id": "head", "name": "মাথা" },
-    { "id": "breath", "name": "শ্বাস" },
+    { "id": "breath", "name": "শ্বাস, গলা" },
     { "id": "chest", "name": "বুক" },
     { "id": "belly", "name": "পেট" },
-    { "id": "shoulders", "name": "কাঁধ, হাত, ত্বক" },
+    { "id": "shoulders", "name": "কাঁধ, হাত" },
+    { "id": "whole", "name": "সারা শরীর" },
     { "id": "mind", "name": "মন" }
   ],
   "paths": [
@@ -109,6 +110,7 @@
       "id": "dizzy",
       "name": "মাথা ঘোরে, ঝিমঝিম করে",
       "words": ["ঘরটা দুলছে", "মাথা হালকা লাগে"],
+      "pic": "light-head",
       "group": "head",
       "check": true,
       "steps": [
@@ -172,6 +174,7 @@
       "id": "hot-head",
       "name": "মাথা গরম, জ্বালাপোড়া করে",
       "words": ["মাথা ঝালাপালা করে", "মাথায় আগুন জ্বলে"],
+      "pic": "cortisol",
       "group": "head",
       "check": true,
       "steps": [
@@ -230,6 +233,7 @@
       "id": "tight-head",
       "name": "মাথা ভারী, চেপে ধরা",
       "words": ["মাথায় চাপ", "মাথায় বেল্ট বাঁধা"],
+      "pic": "head-tight",
       "group": "head",
       "check": true,
       "steps": [
@@ -274,12 +278,13 @@
         "alarms": ["head", "stroke", "seizure"],
         "evidence": ["nhs-wales-headache"]
       },
-      "known": { "sure": "পেশির লম্বা টানের সঙ্গে মাথাব্যথার যোগ আছে।", "unsure": "কারণ শুধু টেনশন নয়। চোখ, ঘুম, মাইগ্রেন, ওষুধও হতে পারে।" }
+      "known": { "sure": "পেশি অনেকক্ষণ টান হয়ে থাকার সঙ্গে মাথাব্যথার যোগ আছে।", "unsure": "কারণ শুধু টেনশন নয়। চোখ, ঘুম, মাইগ্রেন, ওষুধও হতে পারে।" }
     },
     {
       "id": "foggy",
       "name": "মাথা কাজ করে না",
       "words": ["মাথা আউলাইয়া গেছে", "কিছু মনে থাকে না", "ব্রেন স্টপ"],
+      "pic": "thinking-dims",
       "group": "head",
       "check": false,
       "steps": [
@@ -340,7 +345,8 @@
       "id": "throat",
       "name": "গলায় কিছু আটকে আছে",
       "words": ["গলা চেপে আসে", "দলা পাকিয়ে আছে"],
-      "group": "head",
+      "pic": "throat-tight",
+      "group": "breath",
       "check": false,
       "steps": [
         { "kind": "off", "text": "কান্না বা কথা চেপে রাখা। টেনশন, ক্লান্তি।", "moment": "a-thought", "evidence": ["hey-globus"] },
@@ -383,6 +389,7 @@
       "id": "dry-mouth",
       "name": "মুখ শুকিয়ে আসে",
       "words": ["জিহ্বা আটকে যায়"],
+      "pic": "nose-air",
       "group": "head",
       "check": false,
       "steps": [
@@ -428,10 +435,11 @@
       "id": "jaw",
       "name": "চোয়াল ব্যথা, দাঁত চেপে ধরি",
       "words": ["ঘুমে দাঁত কিড়মিড়"],
+      "pic": "muscles-tight",
       "group": "head",
       "check": false,
       "steps": [
-        { "kind": "off", "text": "রাগ গিলে ফেলা, লম্বা টেনশন।", "moment": "a-thought", "evidence": ["nhs-tmd"] },
+        { "kind": "off", "text": "রাগ গিলে ফেলা, অনেক দিনের টেনশন।", "moment": "a-thought", "evidence": ["nhs-tmd"] },
         {
           "kind": "brain",
           "text": "মস্তিষ্ক ভাবল বিপদ। কয়েকটা জায়গা একসঙ্গে জেগে উঠল।",
@@ -476,6 +484,7 @@
       "id": "ringing",
       "name": "কানে ভোঁ ভোঁ, শব্দ বেশি লাগে",
       "words": ["কানে শোঁ শোঁ", "ছোট শব্দেও কষ্ট"],
+      "pic": "on-guard",
       "group": "head",
       "check": false,
       "steps": [
@@ -526,6 +535,7 @@
       "id": "blush",
       "name": "মুখ গরম, লাল হয়ে যায়",
       "words": ["গরম ঢেউ ওঠে"],
+      "pic": "adrenaline",
       "group": "head",
       "check": false,
       "steps": [
@@ -572,6 +582,7 @@
       "id": "pounding",
       "name": "বুক ধড়ফড় করে",
       "words": ["কলিজা কাঁপে", "বুক লাফায়"],
+      "pic": "heart-race",
       "group": "chest",
       "check": true,
       "steps": [
@@ -632,6 +643,7 @@
       "id": "chest-tight",
       "name": "বুকে চাপ, ভারী",
       "words": ["বুকে পাথর চাপা"],
+      "pic": "slow-breath",
       "group": "chest",
       "check": true,
       "steps": [
@@ -692,6 +704,7 @@
       "id": "breath",
       "name": "দম আটকে আসে",
       "words": ["শ্বাস পাই না", "বারবার দীর্ঘশ্বাস"],
+      "pic": "breath-fast",
       "group": "breath",
       "check": true,
       "steps": [
@@ -755,6 +768,7 @@
       "id": "belly",
       "name": "পেট মোচড়ায়, বমি ভাব",
       "words": ["পেটে পাক দেয়", "গা গুলায়"],
+      "pic": "belly-knot",
       "group": "belly",
       "check": false,
       "steps": [
@@ -810,6 +824,7 @@
       "id": "bowel",
       "name": "বারবার পায়খানা, পেট ফাঁপে",
       "words": ["পেট নেমে যায়", "গ্যাস আর গ্যাস"],
+      "pic": "gut-wakes",
       "group": "belly",
       "check": false,
       "steps": [
@@ -856,6 +871,7 @@
       "id": "urine",
       "name": "বারবার প্রস্রাব পায়",
       "words": ["ভয়ে প্রস্রাবের চাপ"],
+      "pic": "body-watched",
       "group": "belly",
       "check": false,
       "steps": [
@@ -906,6 +922,7 @@
       "id": "appetite",
       "name": "খেতে ইচ্ছে করে না, বা শুধু খাই",
       "words": ["মুখে রুচি নেই"],
+      "pic": "low-energy",
       "group": "belly",
       "check": false,
       "steps": [
@@ -956,6 +973,7 @@
       "id": "numb",
       "name": "হাত-পা ঝিনঝিন, অবশ",
       "words": ["ঠোঁট ঝিনঝিন", "হাতে পিঁপড়া হাঁটে"],
+      "pic": "hands-tingle",
       "group": "shoulders",
       "check": true,
       "steps": [
@@ -1006,6 +1024,7 @@
       "id": "shaking",
       "name": "হাত-পা কাঁপে",
       "words": ["শরীর কাঁপে", "কাপ ধরতে পারি না"],
+      "pic": "shaking",
       "group": "shoulders",
       "check": false,
       "steps": [
@@ -1061,10 +1080,11 @@
       "id": "aches",
       "name": "ঘাড়, পিঠ, সারা শরীর ব্যথা",
       "words": ["গা হাত পা কামড়ায়", "মাজা ব্যথা"],
-      "group": "shoulders",
+      "pic": "pain-comes",
+      "group": "whole",
       "check": false,
       "steps": [
-        { "kind": "off", "text": "লম্বা চাপ, ভারী কাজ, কম ঘুম।", "moment": "a-thought", "evidence": ["apa-stress", "selim-2010"] },
+        { "kind": "off", "text": "অনেক দিনের চাপ, ভারী কাজ, কম ঘুম।", "moment": "a-thought", "evidence": ["apa-stress", "selim-2010"] },
         {
           "kind": "brain",
           "text": "কম ঘুম, ভয় আর মন খারাপে মস্তিষ্ক ব্যথার আওয়াজ বাড়াতে পারে।",
@@ -1116,7 +1136,8 @@
       "id": "tired",
       "name": "শরীর দুর্বল, শক্তি নেই",
       "words": ["শইলডা ভাইঙ্গা আসে", "পা চলে না"],
-      "group": "shoulders",
+      "pic": "slow-hormones",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "কম ঘুম, চাপ, শোক, মন খারাপ।", "moment": "a-thought", "evidence": ["nhs-tiredness"] },
@@ -1131,7 +1152,7 @@
         { "kind": "feel", "text": "উঠতে ইচ্ছে করে না। একটু কাজেই শেষ।", "moment": "low-energy", "evidence": ["nhs-tiredness", "wahid-2021"] },
         {
           "kind": "shows",
-          "text": "বেশি শোন, কাজ ফেলে রাখেন, কম কথা বলেন।",
+          "text": "বেশি শুয়ে থাকেন, কাজ ফেলে রাখেন, কম কথা বলেন।",
           "moment": "low-energy",
           "evidence": ["nhs-depression-symptoms"]
         },
@@ -1166,7 +1187,8 @@
       "id": "blood-faint",
       "name": "রক্ত বা সুচ দেখলে মাথা ঘুরে পড়ি",
       "words": ["ইনজেকশনে অজ্ঞান"],
-      "group": "shoulders",
+      "pic": "blood-flow",
+      "group": "whole",
       "check": true,
       "steps": [
         { "kind": "off", "text": "রক্ত, সুচ বা কাটা জায়গা চোখে পড়ল।", "moment": "a-thought", "evidence": ["leicspart-needles"] },
@@ -1226,6 +1248,7 @@
       "id": "dying",
       "name": "মনে হয় মরে যাচ্ছি",
       "words": ["জান বের হয়ে যাচ্ছে", "মাথা ঠিক থাকবে না মনে হয়"],
+      "pic": "fear-loop",
       "group": "mind",
       "check": true,
       "steps": [
@@ -1289,6 +1312,7 @@
       "id": "unreal",
       "name": "নিজেকে অচেনা লাগে",
       "words": ["সব স্বপ্নের মতো", "কাচের ওপারে আছি"],
+      "pic": "far-away",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1357,6 +1381,7 @@
       "id": "alone",
       "name": "গুটিয়ে থাকতে ইচ্ছে করে",
       "words": ["কারও সঙ্গে কথা ভালো লাগে না", "দরজা বন্ধ করে থাকি"],
+      "pic": "leaning-close",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1408,6 +1433,7 @@
       "id": "sleepless",
       "name": "ঘুম আসে না",
       "words": ["চোখের পাতা এক হয় না", "মাঝরাতে জেগে যাই"],
+      "pic": "wide-awake",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1453,6 +1479,7 @@
       "id": "anger",
       "name": "হঠাৎ রাগ, সহ্য হয় না",
       "words": ["মাথায় রক্ত ওঠে", "মেজাজ খারাপ"],
+      "pic": "anger-rises",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1506,6 +1533,7 @@
       "id": "startle",
       "name": "একটু শব্দেই চমকে উঠি",
       "words": ["সারাক্ষণ ভয় ভয়", "কু ডাকে মন"],
+      "pic": "second-look",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1555,12 +1583,13 @@
         "alarms": ["harm"],
         "evidence": ["nhs-ptsd", "nice-ptsd"]
       },
-      "known": { "sure": "ধাক্কার পরে সতর্ক থাকা চেনা সাড়া।", "unsure": "সবাইকে আগের ঘটনা থাকতে হবে, এমন নয়।" }
+      "known": { "sure": "ধাক্কার পরে সতর্ক থাকা চেনা সাড়া।", "unsure": "সবার বেলায় আগের কোনো ঘটনা থাকবেই, এমন নয়।" }
     },
     {
       "id": "tears",
       "name": "কান্না থামে না, বা আসেই না",
       "words": ["কান্না আটকে আছে", "বুক ফাটে"],
+      "pic": "memory-rings",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1611,6 +1640,7 @@
       "id": "flat",
       "name": "কিছুই ভালো লাগে না",
       "words": ["মন মরে গেছে", "কিছুই অনুভব হয় না"],
+      "pic": "little-pull",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1667,6 +1697,7 @@
       "id": "worry-loop",
       "name": "মাথায় চিন্তা ঘুরতেই থাকে",
       "words": ["টেনশন যায় না", "মনে চাপ"],
+      "pic": "a-thought",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1702,12 +1733,13 @@
         "evidence": ["nhs-helping-others"]
       },
       "doctor": { "first": "বেশির ভাগ দিন চললে, কাজ আটকালে ডাক্তার দেখান।", "alarms": ["harm"], "evidence": ["nhs-gad", "nice-gad-assess"] },
-      "known": { "sure": "লম্বা চিন্তায় শরীরও ক্লান্ত হয়।", "unsure": "বাস্তব সমস্যাও থাকে: অভাব, ঋণ, অসুখ। শুধু শ্বাসে তা মেটে না।" }
+      "known": { "sure": "অনেক দিন চিন্তায় থাকলে শরীরও ক্লান্ত হয়।", "unsure": "বাস্তব সমস্যাও থাকে: অভাব, ঋণ, অসুখ। শুধু শ্বাসে তা মেটে না।" }
     },
     {
       "id": "nightmare",
       "name": "খারাপ স্বপ্নে ঘুম ভাঙে",
       "words": ["বোবায় ধরে", "স্বপ্নে কেউ তাড়া করে"],
+      "pic": "dreaming",
       "group": "mind",
       "check": false,
       "steps": [
@@ -1761,7 +1793,8 @@
       "id": "sweat",
       "name": "হঠাৎ ঘেমে যাই",
       "words": ["তালু ভিজে থাকে", "কপালে ঘাম আসে"],
-      "group": "shoulders",
+      "pic": "sweat",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "গরম নেই। তবু ভয় বা টেনশনে ঘাম।", "moment": "a-thought", "evidence": ["mind-anxiety-symptoms"] },
@@ -1811,7 +1844,8 @@
       "id": "goosebumps",
       "name": "গায়ে কাঁটা দেয়, শিউরে উঠি",
       "words": ["গা ছমছম করে", "লোম দাঁড়িয়ে যায়"],
-      "group": "shoulders",
+      "pic": "hair-rise",
+      "group": "whole",
       "check": false,
       "steps": [
         { "kind": "off", "text": "হঠাৎ ভয়, ঠান্ডা, রাগ। কখনো একটা গান।", "moment": "a-thought", "evidence": ["cleveland-goosebumps"] },
@@ -1854,6 +1888,7 @@
       "id": "twitch",
       "name": "চোখের পাতা লাফায়",
       "words": ["চোখ নাচে", "পেশি তিরতির করে"],
+      "pic": "eyelid",
       "group": "head",
       "check": false,
       "steps": [
@@ -1861,7 +1896,7 @@
         { "kind": "brain", "text": "টানা চাপে শরীর সতর্ক থাকে। পেশিও শক্ত থাকে।", "moment": "on-guard", "evidence": ["apa-stress"] },
         {
           "kind": "messenger",
-          "text": "স্নায়ু ফাঁকে বার্তা ছাড়ে, ওপারে সাড়া জাগে।",
+          "text": "স্নায়ু ফাঁকে খবর ছাড়ে, ওপারে সাড়া জাগে।",
           "moment": "nerve-gap",
           "evidence": ["cleveland-neurotransmitters"]
         },
@@ -1894,6 +1929,7 @@
       "id": "dry-eyes",
       "name": "চোখ শুকনো, জ্বালা করে",
       "words": ["ঝাপসা দেখি", "চোখ ক্লান্ত"],
+      "pic": "dry-eyes",
       "group": "head",
       "check": false,
       "steps": [
@@ -1934,6 +1970,7 @@
       "id": "blocked-nose",
       "name": "কাঁদলে নাক বন্ধ, নাকে পানি",
       "words": ["নাক টানি", "মাথা ভার লাগে"],
+      "pic": "tears-rise",
       "group": "head",
       "check": false,
       "steps": [
@@ -1979,6 +2016,7 @@
       "id": "smell-memory",
       "name": "একটা গন্ধে সব ফিরে আসে",
       "words": ["গন্ধটা পেলেই সেই দিন", "হঠাৎ থমকে যাই"],
+      "pic": "smell-back",
       "group": "mind",
       "check": false,
       "steps": [
@@ -2024,6 +2062,7 @@
       "id": "constipation",
       "name": "পায়খানা কষা",
       "words": ["কয়েক দিন হয় না", "পেট ভার লাগে"],
+      "pic": "nerve-rush",
       "group": "belly",
       "check": false,
       "steps": [
@@ -2058,13 +2097,14 @@
         "alarms": ["belly"],
         "evidence": ["nhsw-constipation", "nhsw-underactive-thyroid"]
       },
-      "known": { "sure": "চাপ, মন খারাপ আর কিছু ওষুধে পায়খানা কষতে পারে।", "unsure": "একজনের কেন হলো, অনেক সময় একটা কারণ দিয়ে বলা যায় না।" }
+      "known": { "sure": "চাপ, মন খারাপ আর কিছু ওষুধে পায়খানা কষা হতে পারে।", "unsure": "একজনের কেন হলো, অনেক সময় একটা কারণ দিয়ে বলা যায় না।" }
     },
     {
       "id": "period",
       "body": "woman",
       "name": "মাসিক দেরি করে বা বন্ধ",
       "words": ["তারিখ পেরিয়ে গেছে", "কয়েক মাস হয়নি"],
+      "pic": "cycle",
       "group": "belly",
       "check": false,
       "steps": [
@@ -2128,6 +2168,7 @@
       "id": "desire",
       "name": "কাছে আসার ইচ্ছা কমে গেছে",
       "words": ["মন টানে না", "শুধু ঘুমাতে চাই"],
+      "pic": "fond",
       "group": "mind",
       "check": false,
       "steps": [
@@ -2173,6 +2214,7 @@
       "id": "body-guard",
       "name": "কাছে এলে শরীর ভয় পায়",
       "words": ["শরীর শক্ত হয়ে যায়", "শরীর সাড়া দেয় না"],
+      "pic": "alarm-brain",
       "group": "belly",
       "check": false,
       "steps": [
@@ -2239,7 +2281,8 @@
       "body": "woman",
       "name": "হঠাৎ গরমের ঢেউ, রাতে ঘাম",
       "words": ["গায়ে আগুন লাগে", "রাতে ভিজে উঠি"],
-      "group": "chest",
+      "pic": "cycle-brain",
+      "group": "whole",
       "age": "adult",
       "check": false,
       "steps": [
@@ -2283,7 +2326,8 @@
       "id": "cold-slow",
       "name": "শীত লাগে, শরীর ধীর",
       "words": ["হাত-পা ঠান্ডা", "উঠলে মাথা ঘোরে"],
-      "group": "shoulders",
+      "pic": "vagus-heart",
+      "group": "whole",
       "check": true,
       "steps": [
         { "kind": "off", "text": "অনেক দিন শরীর খাবার কম পাচ্ছে।", "moment": "a-thought", "evidence": ["nhs-eating"] },
@@ -2326,6 +2370,7 @@
       "id": "raw-hands",
       "name": "ধুতে ধুতে হাত ফেটে গেছে",
       "words": ["হাত খসখসে", "সাবানে জ্বলে"],
+      "pic": "dry-skin",
       "group": "shoulders",
       "check": false,
       "steps": [
@@ -2376,6 +2421,7 @@
       "id": "wet-bed",
       "name": "ঘুমে বিছানা ভিজে যায়",
       "words": ["রাতে টের পায় না", "সকালে চাদর ভেজা"],
+      "pic": "bladder-calls",
       "group": "belly",
       "age": "child",
       "check": false,
@@ -2407,6 +2453,7 @@
       "id": "growing",
       "name": "ঘাম, ব্রণ, গলা ভাঙা",
       "words": ["গলা ভেঙে যায়", "মুখে দানা উঠেছে"],
+      "pic": "thyroid",
       "group": "head",
       "age": "teen",
       "check": false,
@@ -2658,7 +2705,7 @@
       "id": "pesticide",
       "name": "কীটনাশকের কাজ",
       "feels": "মাথাব্যথা, অস্থির, মন খারাপ, অনেক দিন ধরে।",
-      "why": "লম্বা সংস্পর্শের সঙ্গে যোগ দেখা গেছে, কারণ প্রমাণিত নয়।",
+      "why": "অনেক দিন এর কাছাকাছি থাকার সঙ্গে যোগ দেখা গেছে, কারণ প্রমাণিত নয়।",
       "asks": "কোন বিষ, কত দিন ছিটান, ডাক্তারকে বলুন।",
       "signs": ["flat", "worry-loop", "tight-head"],
       "moment": "low-energy",
@@ -2667,7 +2714,7 @@
     },
     {
       "id": "long-pain",
-      "name": "লম্বা দিনের ব্যথা",
+      "name": "অনেক দিনের ব্যথা",
       "feels": "ব্যথায় ঘুম নেই, মন ভেঙে যায়।",
       "why": "ব্যথা, ঘুম আর মন একে অন্যকে টানে।",
       "asks": "ব্যথা আর মন, দুটোর কথাই ডাক্তারকে বলুন।",
@@ -2681,6 +2728,7 @@
       "id": "worry",
       "name": "একটা দুশ্চিন্তা থেকে সারা শরীর",
       "words": ["কাল কী হবে?"],
+      "pic": "fear-loop",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "মনে হলো: কাল যদি চাকরিটা না থাকে?", "moment": "a-thought", "evidence": ["nhs-gad"] },
@@ -2728,6 +2776,7 @@
       "id": "judged",
       "name": "লোকে কী বলবে",
       "words": ["সবাই আমাকে দেখছে"],
+      "pic": "shaking",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "সবার সামনে কথা বলতে হবে।", "moment": "a-thought", "evidence": ["dickerson-kemeny-2004"] },
@@ -2765,9 +2814,10 @@
       "id": "low",
       "name": "মন খারাপ যখন থেকে যায়",
       "words": ["অনেক দিন ভালো নেই"],
+      "pic": "low-energy",
       "group": "chain",
       "steps": [
-        { "kind": "off", "text": "হারানো, একা থাকা, লম্বা চাপ। কখনো কারণ মেলে না।", "moment": "a-thought", "evidence": ["who-depression"] },
+        { "kind": "off", "text": "হারানো, একা থাকা, অনেক দিনের চাপ। কখনো কারণ মেলে না।", "moment": "a-thought", "evidence": ["who-depression"] },
         { "kind": "brain", "text": "একটা জায়গা নয়, কয়েকটা জালের যোগাযোগ বদলায়।", "moment": "thinking-dims", "evidence": ["kaiser-2015"] },
         { "kind": "brain", "text": "কষ্টের স্মৃতি আগে মনে আসে।", "moment": "memory-rings", "evidence": ["kohler-2015"] },
         { "kind": "messenger", "text": "কারও কর্টিসল একটু বেশি থাকে, সবার নয়।", "moment": "cortisol", "evidence": ["stetler-miller-2011"] },
@@ -2788,6 +2838,7 @@
       "id": "craving",
       "name": "টান, আসক্তির শরীর",
       "words": ["আর একবার", "হাত চলে যায়"],
+      "pic": "pull",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "একটা ইশারা: ফোনের শব্দ, গন্ধ, একই মোড়।", "moment": "a-thought", "evidence": ["berridge-robinson-2016"] },
@@ -2819,6 +2870,7 @@
       "id": "attraction",
       "name": "কাউকে ভালো লাগলে",
       "words": ["বুকের ভেতর কেমন করে"],
+      "pic": "body-watched",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "তাঁর নাম ভেসে উঠল পর্দায়।", "moment": "a-thought", "evidence": ["acevedo-2012"] },
@@ -2836,6 +2888,7 @@
       "id": "reminder",
       "name": "পুরোনো ঘটনা হঠাৎ ফিরে এলে",
       "words": ["যেন এখনই ঘটছে"],
+      "pic": "far-away",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "একটা গন্ধ, একটা শব্দ।", "moment": "a-thought", "evidence": ["brewin-2018", "nhs-ptsd"] },
@@ -2868,6 +2921,7 @@
       "id": "pain",
       "name": "ব্যথার পথ",
       "words": ["ব্যথাটা কি মনের বানানো?"],
+      "pic": "pain-comes",
       "group": "chain",
       "steps": [
         {
@@ -2909,6 +2963,7 @@
       "id": "dream",
       "name": "স্বপ্নের রাতে শরীর",
       "words": ["স্বপ্ন কেন দেখি?"],
+      "pic": "asleep",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "আলো নিভল। পিনিয়াল থেকে মেলাটোনিন বাড়ে।", "moment": "asleep", "evidence": ["statpearls-melatonin"] },
@@ -2945,6 +3000,7 @@
       "id": "settle",
       "name": "ঢেউ কীভাবে নামে",
       "words": ["আবার স্বাভাবিক"],
+      "pic": "settled",
       "group": "chain",
       "steps": [
         { "kind": "off", "text": "ঘটনাটা অন্যভাবে ভাবলে মস্তিষ্কের ভয়ের সাড়া কমে।", "moment": "second-look", "evidence": ["buhle-2014"] },
@@ -2960,6 +3016,7 @@
       "id": "child",
       "name": "ছোটদের শরীরে",
       "words": ["পেট ব্যথা, স্কুলে যাব না"],
+      "pic": "belly-knot",
       "group": "life",
       "steps": [
         { "kind": "body", "text": "ছোটদের হৃৎস্পন্দন এমনিতেই দ্রুত।", "moment": "at-rest", "evidence": ["fleming-2011"] },
@@ -2984,6 +3041,7 @@
       "id": "teen",
       "name": "কিশোর বয়সে",
       "words": ["কেউ বোঝে না"],
+      "pic": "asleep",
       "group": "life",
       "steps": [
         { "kind": "brain", "text": "ভেবে থামার অংশ পাকে শেষের দিকে।", "moment": "thinking-dims", "evidence": ["nimh-teen-brain"] },
@@ -3016,6 +3074,7 @@
       "body": "woman",
       "name": "মাসিকের আগে মন",
       "words": ["এই কদিন সব বিরক্ত লাগে"],
+      "pic": "low-energy",
       "group": "life",
       "steps": [
         { "kind": "messenger", "text": "হরমোন ওঠে নামে। কেউ কেউ বেশি টের পান।", "moment": "cycle-brain", "evidence": ["nhs-pms"] },
@@ -3031,6 +3090,7 @@
       "body": "expecting",
       "name": "পেটে সন্তান এলে",
       "words": ["কখনো খুশি, কখনো ভয়"],
+      "pic": "dreaming",
       "group": "life",
       "steps": [
         { "kind": "messenger", "text": "হরমোন বদলায়। ক্লান্তি, বমি ভাব, আবেগ বাড়ে।", "moment": "carrying", "evidence": ["nhs-preg-tired"] },
@@ -3054,6 +3114,7 @@
       "body": "woman",
       "name": "সন্তান হওয়ার পরে",
       "words": ["খুশি হওয়ার কথা, কান্না পায়"],
+      "pic": "little-pull",
       "group": "life",
       "steps": [
         {
@@ -3099,6 +3160,7 @@
       "body": "woman",
       "name": "মাসিক বন্ধের বয়সে",
       "words": ["হঠাৎ গরম লাগে"],
+      "pic": "wide-awake",
       "group": "life",
       "steps": [
         { "kind": "messenger", "text": "ডিম্বাশয়ের হরমোন কমে, ওঠানামা করে।", "moment": "cycle", "evidence": ["nhsw-menopause"] },
@@ -3133,6 +3195,7 @@
       "id": "older",
       "name": "বয়স হলে",
       "words": ["আগের মতো পারি না"],
+      "pic": "heart-race",
       "group": "life",
       "steps": [
         {
@@ -3168,6 +3231,7 @@
       "id": "back-breath",
       "name": "ধীর শ্বাস কী করে",
       "words": ["ফুঁ দিয়ে ছাড়ি"],
+      "pic": "vagus-heart",
       "group": "back",
       "steps": [
         {
@@ -3193,6 +3257,7 @@
       "id": "back-sleep",
       "name": "ঘুম কী ফেরায়",
       "words": ["একটা ভালো রাত"],
+      "pic": "night-pool",
       "group": "back",
       "steps": [
         { "kind": "now", "text": "রোজ এক সময়ে উঠুন, ছুটির দিনেও।", "moment": "asleep", "evidence": ["nhs-insomnia"] },
@@ -3212,6 +3277,7 @@
       "id": "back-move",
       "name": "হাঁটলে কী হয়",
       "words": ["দশ মিনিট"],
+      "pic": "heart-race",
       "group": "back",
       "steps": [
         { "kind": "now", "text": "দশ মিনিট হাঁটুন। ঘরের উঠানেও চলে।", "moment": "settled", "evidence": ["nhs-exercise-depression"] },
@@ -3238,6 +3304,7 @@
       "id": "back-light",
       "name": "দিনের আলো কী করে",
       "words": ["ভোরের রোদ"],
+      "pic": "day-light",
       "group": "back",
       "steps": [
         { "kind": "now", "text": "দিনের আলোয় একটু বাইরে দাঁড়ান।", "moment": "settled", "evidence": ["nhs-sad-treatment"] },
@@ -3256,6 +3323,7 @@
       "id": "back-company",
       "name": "পাশে মানুষ থাকলে",
       "words": ["চুপ করে বসা"],
+      "pic": "leaning-close",
       "group": "back",
       "steps": [
         { "kind": "now", "text": "একজনকে বলুন: কিছু করতে হবে না, শুধু বসো।", "moment": "leaning-close", "evidence": ["nhs-helping-others"] },
@@ -3274,6 +3342,7 @@
       "id": "back-therapy",
       "name": "কথার চিকিৎসা ভেতরে কী বদলায়",
       "words": ["শুধু কথা বলে কী হবে?"],
+      "pic": "second-look",
       "group": "back",
       "steps": [
         {
@@ -3305,6 +3374,7 @@
       "id": "back-medicine",
       "name": "ওষুধ কী করে",
       "words": ["ওষুধ খেলে কি নেশা হবে?"],
+      "pic": "nerve-gap",
       "group": "back",
       "steps": [
         {
@@ -3313,7 +3383,7 @@
           "moment": "leaning-close",
           "evidence": ["nhs-depression-treatment"]
         },
-        { "kind": "messenger", "text": "ওষুধ স্নায়ুর বার্তার চলাচল বদলায়।", "moment": "a-thought", "evidence": ["nhs-depression-treatment"] },
+        { "kind": "messenger", "text": "ওষুধ স্নায়ুর খবরের চলাচল বদলায়।", "moment": "a-thought", "evidence": ["nhs-depression-treatment"] },
         {
           "kind": "time",
           "text": "বিষণ্নতার ওষুধে সাধারণত চার সপ্তাহের মধ্যে ফল বোঝা যায়।",
@@ -3341,6 +3411,7 @@
       "id": "back-again",
       "name": "আবার ফিরে এলে",
       "words": ["ভালো ছিলাম, আবার কেন?"],
+      "pic": "memory-rings",
       "group": "back",
       "steps": [
         {

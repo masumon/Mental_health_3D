@@ -29,7 +29,8 @@ function begin(): SoundWorld | null {
   if (hidden) return null;
   if (!world) {
     if (typeof AudioContext === 'undefined') return null;
-    ctx = new AudioContext();
+    // Nothing here answers a touch within a few hundredths of a second, so the phone may gather more at a time and not stutter.
+    ctx = new AudioContext({ latencyHint: 'playback' });
     const w = get();
     world = new SoundWorld(ctx, { nature: w.natureLevel, music: w.musicLevel, heart: w.heart ? 1 : 0, tone: 1 });
     if (ducks) world.duck(true);

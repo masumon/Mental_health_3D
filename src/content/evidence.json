@@ -21,7 +21,7 @@
       "url": "https://111.wales.nhs.uk/Encyclopaedia/p/article/panicdisorder?locale=en",
       "reviewed": "2026-12-14",
       "supports": "প্যানিক অ্যাটাক ও প্যানিক ডিসঅর্ডারের পার্থক্য; সাধারণত ৫ থেকে ২০ মিনিট; স্পষ্ট কারণ ছাড়াও হতে পারে; অ্যাটাকের সময় করণীয়; চিকিৎসার পথ; কারণ পুরো জানা নেই; চিকিৎসার লক্ষ্য অ্যাটাক কমানো ও কষ্ট হালকা করা; সাহায্য না নিলে বাড়তে পারে",
-      "limits": "পাতাটিতে গভীর শ্বাস নিতে বলা হয়েছে এবং একটি সম্ভাব্য কারণ হিসেবে 'chemical imbalance' লেখা আছে। এই পাঠ দুটির কোনোটিই নেয়নি, কারণ clinical review register-এ লেখা আছে"
+      "limits": "পাতাটিতে গভীর শ্বাস নিতে বলা হয়েছে এবং একটি সম্ভাব্য কারণ হিসেবে 'chemical imbalance' লেখা আছে। গল্পে এই দুটির কোনোটিই বলা হয় না"
     },
     {
       "id": "nice-cg113-public",
@@ -65,7 +65,7 @@
       "url": "https://www.nhs.uk/conditions/heart-attack/",
       "reviewed": "2026-03-31",
       "supports": "হার্ট অ্যাটাকের বিপদচিহ্ন ও জরুরি পদক্ষেপ",
-      "limits": "জরুরি নম্বর যুক্তরাজ্যের; এই app-এ বাংলাদেশের ৯৯৯ দেওয়া হয়েছে"
+      "limits": "জরুরি নম্বর যুক্তরাজ্যের; এই অ্যাপে বাংলাদেশের ৯৯৯ দেওয়া হয়েছে"
     },
     {
       "id": "nhs-chest-pain",
@@ -278,7 +278,7 @@
       "kind": "official",
       "url": "https://dghs.gov.bd/pages/news/6922dc3e933eb65569e0f3c2",
       "supports": "২৪ ঘণ্টা চিকিৎসকের পরামর্শ; কলের খরচ আছে",
-      "limits": "১২ নভেম্বর ২০২৬ থেকে বন্ধ ছিল, ১০ ডিসেম্বর আবার চালু হয়েছে বলে প্রথম আলো জানিয়েছে। প্রথম আলো কলটি বিনা খরচের বলেছে, অধিদপ্তরের ২০১৬ সালের পাতায় খরচ লেখা; তাই app বলে, খরচ লাগতে পারে। প্রকাশের আগে আবার যাচাই দরকার"
+      "limits": "১২ নভেম্বর ২০২৬ থেকে বন্ধ ছিল, ১০ ডিসেম্বর আবার চালু হয়েছে বলে প্রথম আলো জানিয়েছে। প্রথম আলো কলটি বিনা খরচের বলেছে, অধিদপ্তরের ২০১৬ সালের পাতায় খরচ লেখা; তাই অ্যাপ বলে, খরচ লাগতে পারে। প্রকাশের আগে আবার যাচাই দরকার"
     },
     {
       "id": "kaan-pete-roi",
@@ -341,7 +341,7 @@
       "kind": "সাধারণ স্বাস্থ্য নির্দেশনা",
       "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/anxiety-and-panic-attacks/for-friends-family/",
       "supports": "চাপ না দেওয়া, কী লাগবে জিজ্ঞেস করা, পায়ে মাটিতে চাপ দেওয়া, চিকিৎসকের কাছে যেতে সাহায্য করা",
-      "limits": "দাতব্য সংস্থার নির্দেশনা। পাতাটি গভীর শ্বাসের কথাও বলে, app-এ আরামদায়ক শ্বাস রাখা হয়েছে।"
+      "limits": "দাতব্য সংস্থার নির্দেশনা। পাতাটি গভীর শ্বাসের কথাও বলে, অ্যাপে আরামদায়ক শ্বাস রাখা হয়েছে।"
     },
     {
       "id": "nhs-panic-disorder",
@@ -548,7 +548,7 @@
       "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/dissociative-disorders/depersonalization-derealization-disorder",
       "reviewed": "2026-01",
       "supports": "সাময়িকভাবে এমন লাগা সাধারণ; অনুভূতিটা সত্যি নয়, এই বোধ থাকে, সাইকোসিস থেকে এটাই পার্থক্য; শরীরের কারণ ও খিঁচুনি আগে দেখা; উন্নতি সম্ভব",
-      "limits": "চিকিৎসকদের জন্য লেখা; রোগ নির্ণয় এই app করে না"
+      "limits": "চিকিৎসকদের জন্য লেখা; রোগ নির্ণয় এই অ্যাপ করে না"
     },
     {
       "id": "mind-dissociation-self",
@@ -813,7 +813,7 @@
       "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/",
       "reviewed": "2024-04-26",
       "supports": "কাছের কাউকে জানানো, মানুষের সঙ্গে থাকা, শুধু আজকের দিনটা পার করায় মন দেওয়া, এখনই বিপদ হলে জরুরি নম্বর",
-      "limits": "পাতার ফোন নম্বরগুলো যুক্তরাজ্যের; এই app-এ শুধু বাংলাদেশের নম্বর আছে"
+      "limits": "পাতার ফোন নম্বরগুলো যুক্তরাজ্যের; এই অ্যাপে শুধু বাংলাদেশের নম্বর আছে"
     },
     {
       "id": "nhs-stress",
@@ -866,7 +866,7 @@
       "kind": "official",
       "url": "https://bdlaws.minlaw.gov.bd/act-details-1207.html?lang=en",
       "supports": "অপ্রাপ্তবয়স্ক মানে ১৮ বছরের কম মেয়ে, ২১ বছরের কম ছেলে; ধারা ৪: খবর পেলে ইউএনও, ম্যাজিস্ট্রেট, শিক্ষা, সমাজসেবা ও মহিলা বিষয়ক কর্মকর্তা, থানা ও স্থানীয় প্রতিনিধি ব্যবস্থা নেবেন; ধারা ১৯: বিশেষ বিধানে আদালতের নির্দেশ ও অভিভাবকের সম্মতি লাগে",
-      "limits": "শিক্ষককে জানানো আইনে লেখা নেই, app-এর পরামর্শ; আইনজীবী কথাটা মেলাননি"
+      "limits": "শিক্ষককে জানানো আইনে লেখা নেই, অ্যাপের পরামর্শ; আইনজীবী কথাটা মেলাননি"
     },
     {
       "id": "sharma-2013",
@@ -886,7 +886,7 @@
       "kind": "review",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4539877",
       "supports": "বিয়ের আগে অসুখ লুকানো ও পরে জানাজানি হলে প্রতারণার অভিযোগ; মনের অসুখ থাকা বেশির ভাগ মানুষের বিয়ে হয়; চিকিৎসায় অনেকে ভালো থাকেন",
-      "limits": "ভারতের কথা; আইনের অংশ বাংলাদেশে খাটে না। বেশির ভাগের বিয়ে হয়, এটা খুব গুরুতর নয় এমন অসুখ নিয়ে বলা; বিয়ে নিয়ে app-এর পরামর্শ app-এর নিজের"
+      "limits": "ভারতের কথা; আইনের অংশ বাংলাদেশে খাটে না। বেশির ভাগের বিয়ে হয়, এটা খুব গুরুতর নয় এমন অসুখ নিয়ে বলা; বিয়ে নিয়ে অ্যাপের পরামর্শ অ্যাপের নিজের"
     },
     {
       "id": "unicef-bd-child-marriage",
@@ -896,7 +896,7 @@
       "kind": "official",
       "url": "https://www.unicef.org/bangladesh/en/child-protection",
       "supports": "বাল্যবিবাহ আর কম বয়সে গর্ভধারণে মেয়েদের স্বাস্থ্য ও ভালো থাকার দীর্ঘদিনের ক্ষতি; পড়া ছেড়ে দেওয়া, সন্তান জন্মের সময় মৃত্যু ও ঘরে সহিংসতার ঝুঁকি বেশি",
-      "limits": "সংস্থার নিজের পাতা; সংখ্যাগুলো app-এ ব্যবহার করা হয়নি"
+      "limits": "সংস্থার নিজের পাতা; সংখ্যাগুলো অ্যাপে ব্যবহার করা হয়নি"
     },
     {
       "id": "hossain-2020",
@@ -936,7 +936,7 @@
       "kind": "guideline",
       "url": "https://extension.usu.edu/strongermarriage/blog/6-questions-to-talk-about-before-getting-married",
       "supports": "বিয়ের আগে ঘরের কাজের ভাগ, টাকাপয়সা, সন্তান চাওয়া না-চাওয়া নিয়ে দুজনের খোলাখুলি কথা বলার পরামর্শ",
-      "limits": "বিশ্ববিদ্যালয়ের পরামর্শের পাতা, গবেষণাপত্র নয়; যুক্তরাষ্ট্রের জন্য লেখা; পড়াশোনা আর কোথায় থাকব, এই দুটি কথা app-এর যোগ করা"
+      "limits": "বিশ্ববিদ্যালয়ের পরামর্শের পাতা, গবেষণাপত্র নয়; যুক্তরাষ্ট্রের জন্য লেখা; পড়াশোনা আর কোথায় থাকব, এই দুটি কথা অ্যাপের যোগ করা"
     },
     {
       "id": "burgess-2022",
@@ -957,7 +957,7 @@
       "url": "https://www.nhs.uk/medicines/diazepam/common-questions-about-diazepam/",
       "reviewed": "",
       "supports": "ঘুম বা উদ্বেগের এই ধরনের ওষুধে অভ্যাস হতে পারে; হঠাৎ বন্ধ করলে বিভ্রান্তি বা খিঁচুনি হতে পারে, আস্তে আস্তে কমালে সেই ঝুঁকি কম",
-      "limits": "পাতাটি একটি ওষুধ নিয়ে, সব ঘুমের ওষুধ নিয়ে নয়। app কোনো ওষুধের নাম বা মাত্রা বলে না"
+      "limits": "পাতাটি একটি ওষুধ নিয়ে, সব ঘুমের ওষুধ নিয়ে নয়। অ্যাপ কোনো ওষুধের নাম বা মাত্রা বলে না"
     },
     {
       "id": "nhs-stomach-ache",
@@ -1033,7 +1033,7 @@
       "url": "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/",
       "reviewed": "2026-06-23",
       "supports": "টাকা নিয়ন্ত্রণ, বার্তা পড়া, মানুষ থেকে আলাদা করা নির্যাতনের চিহ্ন; যে কেউ শিকার হতে পারেন, পুরুষও; প্রস্তুত না হলে ছেড়ে যেতে না বলা",
-      "limits": "পাতার নম্বর ও আইন যুক্তরাজ্যের; এই app-এ শুধু বাংলাদেশের নম্বর আছে"
+      "limits": "পাতার নম্বর ও আইন যুক্তরাজ্যের; এই অ্যাপে শুধু বাংলাদেশের নম্বর আছে"
     },
     {
       "id": "govuk-abuse",
@@ -2548,7 +2548,7 @@
       "kind": "reference",
       "url": "https://www.prothomalo.com/bangladesh/wvgkkx2ghe",
       "supports": "দেশে মাদক নেন এমন মানুষ আনুমানিক ৮৩ লাখ",
-      "limits": "সংবাদ প্রতিবেদন; তখন জরিপটি প্রকাশিত হয়নি। খবরে ৮৩ লাখের সবাইকে \"আসক্ত\" বলা হয়েছে; app তা বলে না",
+      "limits": "সংবাদ প্রতিবেদন; তখন জরিপটি প্রকাশিত হয়নি। খবরে ৮৩ লাখের সবাইকে \"আসক্ত\" বলা হয়েছে; অ্যাপ তা বলে না",
       "reviewed": "2025-06-26"
     },
     {
@@ -4645,7 +4645,7 @@
       "kind": "guideline",
       "url": "https://mensadviceline.org.uk/male-victims/support-for-male-victims/",
       "supports": "সব নির্যাতন শারীরিক নয়; ভয়ে, নিয়ন্ত্রণে বা হুমকিতে থাকা নির্যাতন হতে পারে; পাল্টা আঘাত না করা; নিরাপদ হলে তারিখসহ লিখে রাখা; বিশ্বস্ত কাউকে জানানো; কাগজ ও অল্প টাকা নিরাপদে রাখা; ফোনে চার্জ রাখা; আঘাত লাগলে ডাক্তার দেখানো",
-      "limits": "যুক্তরাজ্যের পরামর্শ, গবেষণা নয়; পাতার নম্বরগুলো বাংলাদেশে চলে না, তাই app-এ দেওয়া হয়নি; পাতায় বছর পাওয়া যায়নি"
+      "limits": "যুক্তরাজ্যের পরামর্শ, গবেষণা নয়; পাতার নম্বরগুলো বাংলাদেশে চলে না, তাই অ্যাপে দেওয়া হয়নি; পাতায় বছর পাওয়া যায়নি"
     },
     {
       "id": "karim-2021",
@@ -5176,7 +5176,7 @@
       "kind": "official",
       "url": "https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
       "supports": "ছবি নিয়ে হুমকিতে টাকা না দেওয়া, যোগাযোগ বন্ধ করা, প্রমাণ না মোছা, জানানো; দোষ ভুক্তভোগীর নয়; টাকা দিলেও হুমকি থামবে, এমন নিশ্চয়তা নেই; যে কোনো বয়সে হতে পারে, কিশোর ও তরুণ ছেলেরাও ঝুঁকিতে; কথা বন্ধ করা, টাকা না দেওয়া কারণ থামার নিশ্চয়তা নেই ও আরও চাইতে পারে; বার্তা, প্রোফাইল ও লেনদেনের তথ্য রাখা; অ্যাপে ও পুলিশে জানানো",
-      "limits": "যুক্তরাজ্যের পাতা; সেখানকার নম্বর এই app-এ নেই; যুক্তরাজ্যের পুলিশি অভিজ্ঞতা; বাংলাদেশের আলাদা হিসাব নেই"
+      "limits": "যুক্তরাজ্যের পাতা; সেখানকার নম্বর এই অ্যাপে নেই; যুক্তরাজ্যের পুলিশি অভিজ্ঞতা; বাংলাদেশের আলাদা হিসাব নেই"
     },
     {
       "id": "nhs-phobias",
@@ -6431,7 +6431,7 @@
       "url": "https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/",
       "reviewed": "2026-08-20",
       "supports": "মাসিকের এক-দুই সপ্তাহ আগে তীব্র মন খারাপ, শুরু হওয়ার কদিন পরে কমে; অন্তত দুই মাসিকের ডায়েরি; ডাক্তার",
-      "limits": "গল্পের মীমের এই সমস্যা আছে, এমন বলা হয়নি"
+      "limits": "গল্পের মিমের এই সমস্যা আছে, এমন বলা হয়নি"
     },
     {
       "id": "nhsinform-pms",
@@ -7414,7 +7414,7 @@
       "kind": "commentary",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10618084/",
       "supports": "moncrieff-2022-এর জবাব: বিষণ্নতায় সেরোটোনিনের ভূমিকা আছে বলে এই গবেষকদের মত",
-      "limits": "গবেষকদের মতভেদ আছে; app কোনো পক্ষকে শেষ কথা বলে না"
+      "limits": "গবেষকদের মতভেদ আছে; অ্যাপ কোনো পক্ষকে শেষ কথা বলে না"
     },
     {
       "id": "motomura-2013",
@@ -7982,6 +7982,116 @@
       "url": "https://www.royalberkshire.nhs.uk/media/0ptda3ym/grounding-techniques-to-help-with-anxiety_apr26.pdf",
       "supports": "পা দিয়ে মাটিতে চাপ দিয়ে মাটিটা টের পাওয়া",
       "limits": "হাসপাতালের পাতা; নিজে করার কৌশল"
+    },
+    {
+      "id": "openstax-leg-bones",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 8.4 Bones of the Lower Limb",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+      "supports": "উরুর হাড় সবচেয়ে লম্বা ও শক্ত; পায়ের পাতার বাঁক ধাক্কা সামলায়",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-back-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.3 Axial Muscles of the Head, Neck, and Back",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "supports": "পিঠের পেশি মেরুদণ্ড সোজা করে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-trunk-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.4 Axial Muscles of the Abdominal Wall, and Thorax",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "supports": "পেটের পেশি শরীরের মাঝের অংশ বাঁকায় আর স্থির রাখে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-arm-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "supports": "বুক, বাহু ও হাতের পেশির কাজ",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-leg-muscles",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "supports": "কোমর, উরু ও পায়ের পেশির কাজ",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-pancreas",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+      "supports": "ইনসুলিন ও গ্লুকাগন; লিভার জমানো চিনি আবার গ্লুকোজ করে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-vessels",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels",
+      "supports": "ধমনি হৃৎপিণ্ড থেকে রক্ত নেয়; শিরার কপাট রক্ত হৃৎপিণ্ডের দিকে রাখে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-immune",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "supports": "প্লীহা রক্ত ছাঁকে; থাইমাসে রোগ ঠেকানোর কোষ বড় হয়, বয়ঃসন্ধির পর তা ছোট হতে থাকে",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-mouth",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 23.3 The Mouth, Pharynx, and Esophagus",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus",
+      "supports": "জিভ, লালা, খাবারের নালি; চাপের সময় লালা কমে মুখ শুকায়",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-liver",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+      "supports": "লিভার পিত্ত বানায়, পিত্তথলি জমায়, অগ্ন্যাশয় হজমের রস দেয়",
+      "limits": "পাঠ্যবই"
+    },
+    {
+      "id": "openstax-urine",
+      "org": "OpenStax, Rice University",
+      "title": "Anatomy and Physiology 2e, 25.2 Gross Anatomy of Urine Transport",
+      "year": "2022",
+      "kind": "textbook",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+      "supports": "কিডনির দুই নালি থেকে প্রস্রাব মূত্রথলিতে জমে",
+      "limits": "পাঠ্যবই"
     }
   ]
 }

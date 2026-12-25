@@ -15,6 +15,9 @@ import { LAID, Stage } from '../stage/Stage';
 import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
 import type { AssetId, EngineStats, PartMode, PartSpec, PathSpec, SceneState, Tier, ViewSpec } from './types';
+import { Governor, STEPS } from './governor';
+import { ROOM, RoomCache } from './roomCache';
+import { isTouch, keepSpeed, savedSpeed } from './speed';
 
 export interface EngineOptions {
   canvas: HTMLCanvasElement;
@@ -73,8 +76,9 @@ export class AnatomyEngine {
   private stage: Stage | null = null;
   /** Corner shadows, focus and glow; only on devices that keep up. */
   private lens: Lens | null = null;
-  /** Someone in bed sinks into the mattress; this lets the anatomy be drawn over the bed once we look inside. */
-  private overBed = new THREE.Mesh(
+  private readonly roomCache = new RoomCache();
+  /** Drawn between the room and the body: once we look inside, no table, book or mattress stays in front of it. */
+  private overRoom = new THREE.Mesh(
     new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)),
     new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }),
   );
@@ -90,9 +94,12 @@ export class AnatomyEngine {
   private speed = 1;
   private reduced: boolean;
   private viewId = '';
+  /** The shot looks past a person at something far behind: the lens keeps all of it sharp. */
+  private deep = false;
   private placeId = '';
   private touchKey = '';
   private inset = 0;
+  private roof = 0;
   private tween: {
     fromT: THREE.Vector3;
     fromO: THREE.Spherical;
@@ -113,13 +120,17 @@ export class AnatomyEngine {
   private disposed = false;
   /** Being made ready behind the loading picture: nothing to draw yet. */
   private busy = false;
-  private odd = false;
   private still = false;
   private frames = 0;
   private fps = 0;
   private fpsAt = performance.now();
-  private slowSince = 0;
-  private pixelRatio: number;
+  private pixelRatio = 1;
+  private readonly governor: Governor;
+  /** When the last picture was drawn, if the frame before this one drew one. */
+  private drewAt: number | null = null;
+  private shadowCount = 0;
+  private shadowDue = true;
+  private shadowLater = 0;
   private down: { x: number; y: number; t: number; id: number } | null = null;
   private pointers = new Set<number>();
   private triangles = 0;
@@ -127,14 +138,20 @@ export class AnatomyEngine {
   constructor(private readonly o: EngineOptions) {
     this.reduced = o.reducedMotion;
     this.renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    const mobile = typeof window !== 'undefined' && window.innerWidth < 600;
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, o.tier === 'high' ? (mobile ? 1.5 : 2) : mobile ? 1.25 : 1.5);
-    this.renderer.setPixelRatio(this.pixelRatio);
+    const speed = savedSpeed();
+    this.governor = new Governor(speed.at, speed.ceiling);
+    this.setRatio();
+    // Asking the chip how each shader compiled makes the page wait for it; only a developer needs the answer.
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
+    this.renderer.info.autoReset = false; // the lens draws several passes; all of them are one picture
     this.renderer.setClearColor(0, 0);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1.35;
     this.camera.layers.enable(OVERLAY);
-    if (o.tier === 'high') this.lens = new Lens(this.renderer);
+    if (o.tier === 'high') {
+      this.lens = new Lens(this.renderer);
+      this.lens.light = !STEPS[this.governor.at]!.lens;
+    }
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
@@ -163,15 +180,17 @@ export class AnatomyEngine {
     // Words are drawn apart from the scene; lights count there too, or half the shaders would exist twice.
     key.layers.enable(OVERLAY);
     rim.layers.enable(OVERLAY);
+    key.layers.enable(ROOM);
+    rim.layers.enable(ROOM);
     // Lights ride with the camera so the lit side always faces the learner.
     this.camera.add(key, rim, key.target, rim.target);
     key.target.position.set(0, 0, -1);
     rim.target.position.set(0, 0, -1);
-    this.scene.add(this.camera, this.body, this.overBed);
-    this.overBed.visible = false;
-    this.overBed.frustumCulled = false;
-    this.overBed.renderOrder = -1;
-    this.overBed.onBeforeRender = (r) => r.clearDepth();
+    this.scene.add(this.camera, this.body, this.overRoom);
+    this.overRoom.visible = false;
+    this.overRoom.frustumCulled = false;
+    this.overRoom.renderOrder = -1;
+    this.overRoom.onBeforeRender = (r) => r.clearDepth();
 
     this.controls = new OrbitControls(this.camera, o.canvas);
     this.controls.enableDamping = !this.reduced;
@@ -204,6 +223,8 @@ export class AnatomyEngine {
 
   /** Resolves once the first place and the body can be shown; later places follow while the lesson runs. */
   async load(assets: AssetId[], places: PlaceId[] = [], casting: Partial<Record<PlaceId, Casting>> = {}): Promise<void> {
+    // Nothing is drawn until everything has been asked for: a picture drawn half way makes the page wait for each shader.
+    this.busy = true;
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     const done = assets.map(() => 0);
     let people = 0;
@@ -224,30 +245,15 @@ export class AnatomyEngine {
         report();
       }),
       ...assets.map(async (asset, i) => {
-        const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
-        const gltf = await loader.loadAsync(file, (e) => {
-          done[i] = e.total ? (e.loaded / e.total) * 0.9 : 0.4;
+        await this.fetchParts(loader, asset, (f) => {
+          done[i] = f * 0.9;
           report();
         });
-        if (this.disposed) return;
-        for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
-          const node = gltf.scene.getObjectByName(spec.id);
-          const found =
-            node &&
-            ((node as THREE.Mesh).isMesh
-              ? (node as THREE.Mesh)
-              : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
-          // A real mesh always wins over one drawn in code.
-          const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
-          if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
-          this.addPart(spec, source);
-        }
         done[i] = 1;
         report();
       }),
     ]);
     if (this.disposed) return;
-    this.busy = true;
     try {
       await this.warm(places[0]);
     } finally {
@@ -267,6 +273,43 @@ export class AnatomyEngine {
         if (this.state?.stage?.place === id) this.applyState(this.state, true);
       }
     })();
+  }
+
+  private async fetchParts(loader: GLTFLoader, asset: AssetId, onProgress?: (f: number) => void) {
+    const file = `${this.o.assetBase}models/${asset}${this.o.tier === 'lite' ? '.lite' : ''}.glb`;
+    const gltf = await loader.loadAsync(file, (e) => onProgress?.(e.total ? e.loaded / e.total : 0.45));
+    if (this.disposed) return;
+    for (const spec of this.o.parts.filter((p) => p.asset === asset)) {
+      const node = gltf.scene.getObjectByName(spec.id);
+      const found =
+        node &&
+        ((node as THREE.Mesh).isMesh
+          ? (node as THREE.Mesh)
+          : (node.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined));
+      // A real mesh always wins over one drawn in code.
+      const source = found ?? (spec.form ? buildForm(spec.form, this.o.tier) : undefined);
+      if (!source) throw new Error(`3D part missing in asset: ${spec.id}`);
+      this.addPart(spec, source);
+    }
+  }
+
+  private readonly more = new Map<AssetId, Promise<void>>();
+  /** Brings one more model file to a body that is already on the screen. Asked twice, it is fetched once; after a failure it may be asked again. */
+  add(asset: AssetId): Promise<void> {
+    let job = this.more.get(asset);
+    if (!job) {
+      job = (async () => {
+        await this.fetchParts(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), asset);
+        if (this.disposed) return;
+        // The shaders are made before the parts are shown, so the picture does not stop when they come.
+        await this.renderer.compileAsync(this.scene, this.camera);
+        if (this.disposed) return;
+        this.refresh();
+      })();
+      this.more.set(asset, job);
+      job.catch(() => this.more.delete(asset));
+    }
+    return job;
   }
 
   /**
@@ -321,8 +364,10 @@ export class AnatomyEngine {
     if (sign) gl.deleteSync(sign);
     // Time spent on getting ready says nothing about how fast the phone draws.
     this.frames = 0;
-    this.slowSince = 0;
     this.fpsAt = performance.now();
+    this.governor.settle();
+    this.drewAt = null;
+    this.shadowDue = true;
     this.dirty = true;
   }
 
@@ -369,6 +414,10 @@ export class AnatomyEngine {
   }
 
   applyState(state: SceneState, instant = false) {
+    // A new shot: its first pictures say nothing about speed, and its shadows are drawn now and once more when people have moved.
+    this.governor.settle();
+    this.shadowDue = true;
+    this.shadowLater = performance.now() + 1500;
     this.o.onPlace?.(state.stage?.place);
     this.state = state;
     for (const part of this.parts.values()) part.mode = this.modeOf(part.spec.id);
@@ -440,10 +489,14 @@ export class AnatomyEngine {
     this.dirty = true;
   }
 
-  /** Height at the bottom of the picture that words and buttons cover. The subject moves up by half of it. */
-  setInset(px: number) {
-    if (px === this.inset) return;
+  /**
+   * Height at the bottom of the picture that words and buttons cover. The subject moves up by half of it.
+   * `roof` is the bar over the top: nothing to touch may end up under it.
+   */
+  setInset(px: number, roof = this.roof) {
+    if (px === this.inset && roof === this.roof) return;
     this.inset = px;
+    this.roof = roof;
     this.offsetView();
     // The words came up over things to touch: frame them again for the room that is left.
     if (this.touchKey && this.viewId && !this.isolated) this.setView(this.viewId, false);
@@ -508,13 +561,15 @@ export class AnatomyEngine {
     const h = (this.o.canvas.parentElement ?? this.o.canvas).clientHeight || 1;
     // The words cover `inset` pixels at the bottom; the view offset already lifts the picture by half of that.
     const words = h > this.inset ? Math.min(0.8, this.inset / h) : 0;
+    // Half a finger below the bar, so that the whole finger lands on the picture.
+    const bar = Math.min(0.4, (2 * (this.roof + 24)) / h);
     return frameMarks(
       target,
       dir,
       at,
       fov,
       this.camera.aspect,
-      { side: 0.86, low: -0.92 + words, top: 0.9 - words },
+      { side: 0.86, low: -0.92 + words, top: 1 - Math.max(0.1, bar) - words },
       distance,
       FAR_FOR_TOUCH,
     );
@@ -525,18 +580,23 @@ export class AnatomyEngine {
     const view = this.o.views[id];
     if (!shot && !view) return;
     this.viewId = id;
+    this.deep = shot?.deep ?? false;
     if (shot) {
       const f = this.fitShot(shot.radius, shot.fov);
       const d = this.fitMarks(shot.target, shot.dir, f.fov, f.distance);
       // A wide scene of things to touch may need the camera further back than a drag may take it.
       this.controls.maxDistance = this.touchKey ? Math.max(FAR, d * 1.02) : FAR;
-      return this.moveTo(shot.target, shot.dir, 0, instant, f.fov, d);
+      // Never behind the near wall. What the shorter way loses at the edges, a wider lens gives back.
+      const inside = Math.min(d, this.stage!.indoors(shot.target, shot.dir, d));
+      const fov = inside < d ? Math.min(Math.max(f.fov, 84), THREE.MathUtils.radToDeg(2 * Math.atan((Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * d) / inside))) : f.fov;
+      return this.moveTo(shot.target, shot.dir, 0, instant, fov, inside);
     }
     if (!view) return;
     const target = new THREE.Vector3(...view.target).applyQuaternion(this.body.quaternion),
       dir = new THREE.Vector3(...view.dir).applyQuaternion(this.body.quaternion);
     // From straight above, the head of a lying person belongs at the top of the picture.
     if (this.stage?.laid()) dir.z = Math.max(dir.z, 0.12 * Math.abs(dir.y));
+    this.controls.maxDistance = Math.max(FAR, this.fitDistance(view.radius, 30) * 1.02);
     this.moveTo(target, dir, view.radius, instant);
   }
 
@@ -624,7 +684,7 @@ export class AnatomyEngine {
       mesh.material.blending = opaque ? THREE.NoBlending : THREE.NormalBlending;
     }
     mesh.material.depthWrite = part.ghost < 0.5 && part.alpha > 0.5;
-    mesh.renderOrder = part.spec.id === 'skin' ? 12 : part.ghost > 0.5 ? 10 : 0;
+    mesh.renderOrder = part.spec.motion === 'skin' ? 12 : part.ghost > 0.5 ? 10 : 0;
     return moved;
   }
 
@@ -632,7 +692,20 @@ export class AnatomyEngine {
     if (this.disposed) return;
     this.timer.update(now);
     if (this.busy) return;
-    if (this.step(Math.min(this.timer.getDelta(), 0.1))) this.draw();
+    if (!this.step(Math.min(this.timer.getDelta(), 0.1))) {
+      this.drewAt = null;
+      return;
+    }
+    this.draw();
+    if (this.still) return;
+    this.measure(now);
+    // Only the gap between two pictures drawn one after the other says how fast this phone is.
+    const gap = this.drewAt === null ? null : now - this.drewAt;
+    this.drewAt = now;
+    if (gap === null) return;
+    if (gap > 1000)
+      this.governor.settle(); // the app was away
+    else if (this.governor.frame(gap)) this.applyStep();
   };
 
   /** Moves everything forward by dt seconds. Returns whether the picture changed. */
@@ -688,7 +761,7 @@ export class AnatomyEngine {
       this.key.intensity = 2.1 * (1 - 0.78 * away) * air;
       this.rim.intensity = 1.3 * (1 - 0.8 * away) * air;
       this.scene.environmentIntensity = 0.55 * (1 - 0.68 * away) * air;
-      this.overBed.visible = this.stage.laid() && (this.state?.stage?.inside ?? 0) > 0.02;
+      this.overRoom.visible = on && (this.state?.stage?.inside ?? 0) > 0.02;
       active = active || on;
     }
 
@@ -714,19 +787,34 @@ export class AnatomyEngine {
   private draw() {
     // People move slowly; their shadows may follow at every second picture, which halves that work.
     const shadow = this.renderer.shadowMap;
-    this.odd = !this.odd;
+    const every = STEPS[this.governor.at]!.shadowEvery;
     shadow.autoUpdate = false;
-    shadow.needsUpdate = this.still || this.odd;
+    this.shadowCount++;
+    const later = this.shadowLater > 0 && performance.now() > this.shadowLater;
+    if (later) this.shadowLater = 0;
+    shadow.needsUpdate = this.still || this.shadowDue || later || (every > 0 && this.shadowCount % every === 0);
+    this.shadowDue = false;
+    this.renderer.info.reset();
     if (this.lens) {
       const there = this.stage?.presence ?? 0,
         inside = this.state?.stage?.inside ?? 0;
-      this.lens.how.set(0.9, there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
+      this.lens.how.set(0.9, this.deep ? 0 : there * (1 - THREE.MathUtils.smoothstep(inside, 0.1, 0.6)), 0.045);
       this.lens.focus = this.camera.position.distanceTo(this.controls.target);
       this.lens.render(this.scene, this.camera, this.shared.uTime.value);
-    } else this.renderer.render(this.scene, this.camera);
+    } else {
+      const room = !this.still && this.stage?.room;
+      if (room)
+        this.roomCache.render(this.renderer, this.scene, this.camera, room, [
+          ...this.stage!.lightNow(),
+          this.key.intensity,
+          this.rim.intensity,
+          this.scene.environmentIntensity,
+          (this.state?.stage?.inside ?? 0) > 0.02 ? 1 : 0,
+        ]);
+      else this.renderer.render(this.scene, this.camera);
+    }
     const size = this.o.canvas;
-    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion);
-    if (!this.still) this.measure(performance.now());
+    this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion, this.inset, this.roof);
   }
 
   /** Stops live playback and draws one exact moment of a state. Used to make the still images. */
@@ -739,25 +827,31 @@ export class AnatomyEngine {
     this.draw();
   }
 
-  /** Lowers resolution when a device cannot keep up, before anything else is sacrificed. */
+  /** Counts pictures a second, for stats(). */
   private measure(now: number) {
     this.frames++;
     if (now - this.fpsAt < 1000) return;
     this.fps = (this.frames * 1000) / (now - this.fpsAt);
     this.frames = 0;
     this.fpsAt = now;
-    if (this.fps < 26 && this.pixelRatio > 0.8) {
-      this.slowSince ||= now;
-      if (now - this.slowSince > 2500 && this.lens && !this.lens.light) {
-        this.lens.light = true;
-        this.slowSince = 0;
-      } else if (now - this.slowSince > 2500) {
-        this.pixelRatio = Math.max(0.8, this.pixelRatio * 0.8);
-        this.renderer.setPixelRatio(this.pixelRatio);
-        this.resize();
-        this.slowSince = 0;
-      }
-    } else this.slowSince = 0;
+  }
+
+  private setRatio() {
+    const step = STEPS[this.governor.at]!;
+    // A desk screen at the top step keeps its full sharpness.
+    const cap = !isTouch() && this.governor.at === STEPS.length - 1 ? 2 : step.ratio;
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, cap);
+    this.renderer.setPixelRatio(this.pixelRatio);
+  }
+
+  /** The governor moved: a lighter or a richer picture from now on. */
+  private applyStep() {
+    this.setRatio();
+    if (this.lens) this.lens.light = !STEPS[this.governor.at]!.lens;
+    this.resize();
+    this.shadowDue = true;
+    this.dirty = true;
+    keepSpeed(this.governor.save());
   }
 
   private resize() {
@@ -928,6 +1022,7 @@ export class AnatomyEngine {
     for (const path of this.paths.values()) path.dispose();
     this.stage?.dispose();
     this.lens?.dispose();
+    this.roomCache.dispose();
     this.parts.clear();
     this.envTarget?.dispose();
     this.renderer.dispose();

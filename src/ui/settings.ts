@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 import type { SoundWish } from '../world/ambient';
 import type { WorldName } from '../world/palettes';
 import type { Nature } from '../world/sound';
+import { STEPS } from '../engine/governor';
+import { isTouch, savedSpeed } from '../engine/speed';
 
 export interface Settings {
   world: 'auto' | WorldName;
@@ -17,9 +19,11 @@ export interface Settings {
   quality: 'auto' | 'high' | 'lite' | 'off';
   motion: 'auto' | 'full' | 'reduced';
   textScale: 1 | 1.15 | 1.3 | 1.5;
-  /** Auto shows the words only while no voice can be heard. */
+  /** The words of a story: always, unless the person wants less. Auto shows them only while no voice can be heard. */
   captions: 'auto' | 'on' | 'off';
   speed: number;
+  /** A story waits at the end of every step until it is told to go on. */
+  stops: boolean;
   volume: number;
   muted: boolean;
   /** Large and simple: bigger words and buttons, no second lines, and pages that read themselves. */
@@ -30,10 +34,12 @@ export interface Settings {
   keep: boolean;
 }
 const KEY = 'mind3d.settings.v2';
+/** The phone's letter size as the nearest of the app's own steps. */
+export const scaleFrom = (phone = 1): Settings['textScale'] => (phone >= 1.4 ? 1.5 : phone >= 1.23 ? 1.3 : phone >= 1.08 ? 1.15 : 1);
 const defaults: Settings = {
   world: 'auto',
   light: 1,
-  sound: true,
+  sound: false,
   nature: 'auto',
   natureLevel: 0.5,
   music: true,
@@ -42,9 +48,11 @@ const defaults: Settings = {
   pace: 4,
   quality: 'auto',
   motion: 'auto',
-  textScale: 1,
-  captions: 'auto',
+  // Only the Android app can ask the phone. A browser applies the phone's size to the page by itself.
+  textScale: scaleFrom(typeof window === 'undefined' ? 1 : window.MindShell?.textScale?.()),
+  captions: 'on',
   speed: 1,
+  stops: false,
   volume: 1,
   muted: false,
   easy: false,
@@ -100,8 +108,8 @@ export function soundWish(s = current): SoundWish {
 }
 declare global {
   interface Window {
-    /** The Android shell. Only looks go through it: the colour behind the clock and the phone's own buttons. */
-    MindShell?: { bars(colour: string): void };
+    /** The Android shell. Only looks go through it: the bars' colour, and the phone's letter size. */
+    MindShell?: { bars(colour: string): void; textScale?(): number };
   }
 }
 const BAR: Record<WorldName, string> = { dawn: '#eef2eb', dusk: '#2b2839', night: '#14232b' };
@@ -133,17 +141,23 @@ export const useSettings = () =>
   }, getSettings);
 
 export function pickTier(s: Settings): 'high' | 'lite' {
-  if (s.quality === 'high' || s.quality === 'lite') return s.quality;
+  if (s.quality === 'high' || s.quality === 'lite') return s.quality; // the person's own choice always wins
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  return !nav.connection?.saveData && (nav.deviceMemory ?? 4) >= 4 && navigator.hardwareConcurrency >= 6 ? 'high' : 'lite';
+  if (nav.connection?.saveData) return 'lite';
+  // A phone starts light and earns more.
+  if (isTouch()) return savedSpeed().at >= STEPS.length - 1 ? 'high' : 'lite';
+  return (nav.deviceMemory ?? 4) >= 4 && navigator.hardwareConcurrency >= 6 ? 'high' : 'lite';
 }
+let webgl: boolean | null = null;
+/** Asked once: making a context to find out costs a phone a fifth of a second, and pages ask at every turn. */
 export function hasWebGL(): boolean {
+  if (webgl !== null) return webgl;
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return gl !== null;
+    return (webgl = gl !== null);
   } catch {
-    return false;
+    return (webgl = false);
   }
 }
 export const bn = (v: number | string) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]!);

@@ -1,73 +1,66 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GROUPS, TOPICS } from '../content';
 import { loadProblems, type Inside } from '../content/inside';
-import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Pic } from './icons';
+import { More, useShelf } from './lists';
+import { Head, Listen } from './Listen';
+import { mixed, SPOTS } from './pick';
+import { Nothing, Now, Places, usePlace } from './Places';
+import { Coming, Missing } from './States';
 import { useInside } from './useInside';
-
-/** The place last looked at, until the app is closed: coming back finds the list as it was. */
-let kept = '';
+import { picture } from './ways';
 
 /** Every feeling in people's own words, then the ways through the body. `#/inside` */
 export function InsideList() {
-  const { data, failed } = useInside();
-  const [group, setGroup] = useState(kept);
+  const { data, failed, again } = useInside();
+  const { place, pick } = usePlace();
   const [now, setNow] = useState('');
-  const signs = data?.signs.filter((s) => !group || s.group === group) ?? [];
-  const pick = (id: string) => {
-    kept = id === group ? '' : id;
-    setGroup(kept);
-  };
+  const all = useMemo(() => {
+    const by = (id: string) => data?.signs.filter((s) => s.group === id) ?? [];
+    return place ? by(place) : mixed(SPOTS.map((s) => by(s.id)));
+  }, [data, place]);
+  const { shown: signs, more } = useShelf(`inside-${place}`, all);
   return (
     <main className="page list" tabIndex={-1}>
-      <h1>আমার ভেতরে কী হচ্ছে?</h1>
-      <p className="lead line">যেটা মেলে, সেটা ছুঁন। শরীরের ভেতরে গিয়ে দেখাব।</p>
-      {data && (
-        <Listen
-          lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
-          onLine={(i) => setNow(signs[i]?.id ?? '')}
-        />
-      )}
-      <div className="nowrow">
-        <a className="btn big first" href="#/calm">
-          <Icon name="leaf" />
-          <span>
-            <b>এখনই হচ্ছে?</b>
-            <i>আগে শান্ত হই</i>
-          </span>
-        </a>
-        <a className="urgent" href="#/help/danger">
-          <Icon name="emergency" />
-          বুকে ব্যথা, এক পাশ অবশ বা জ্ঞান হারালে
-        </a>
-      </div>
-      <p className="row">
-        <a className="btn quiet" href="#/body">
-          <Icon name="body" />
-          শরীরে ছুঁয়ে দেখাই
-        </a>
-      </p>
-      {failed && <p role="alert">এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>}
+      <Head
+        listen={
+          data && (
+            <Listen
+              lines={signs.map((s) => ({ id: `ui-inside-${s.id}`, text: `${[s.name, ...s.words].join('। ')}।` }))}
+              onLine={(i) => setNow(signs[i]?.id ?? '')}
+            />
+          )
+        }
+      >
+        <h1>আমার ভেতরে কী হচ্ছে?</h1>
+        <p className="lead line">যেটা মেলে, সেটা স্পর্শ করুন।</p>
+      </Head>
+      <Now />
+      <Places place={place} pick={pick} />
+      {failed && <Missing again={again} />}
+      {!data && !failed && <Coming rows={6} />}
       {data && (
         <>
-          <div className="tabs" role="group" aria-label="কোথায় লাগে">
-            {data.groups.map((g) => (
-              <button key={g.id} aria-pressed={g.id === group} onClick={() => pick(g.id)}>
-                {g.name}
-              </button>
-            ))}
-          </div>
-          <Rows of={signs} stills={data.stills} now={now} />
-          {!group &&
-            data.paths.map((p) => (
-              <section key={p.id} aria-labelledby={`in-${p.id}`}>
-                <h2 id={`in-${p.id}`}>{p.name}</h2>
-                <Rows of={data.journeys.filter((j) => j.group === p.id)} stills={data.stills} />
-              </section>
-            ))}
+          <Rows of={signs} now={now} />
+          <More onClick={more} />
+          <a className="btn quiet wide" href="#/feel">
+            <Pic name="book" />
+            আমার মতো কারও গল্প
+          </a>
+          {!place && (
+            <div className="folds">
+              {data.paths.map((p) => (
+                <details key={p.id}>
+                  <summary>{p.name}</summary>
+                  <Rows of={data.journeys.filter((j) => j.group === p.id)} />
+                </details>
+              ))}
+              <Problems />
+            </div>
+          )}
         </>
       )}
-      {data && !group && <Problems />}
+      <Nothing />
       <p className="review">এটা রোগ মাপে না। মিল পেলেই রোগ আছে, এমন নয়। কী হয়েছে, তা ডাক্তার দেখে বলবেন।</p>
       <p className="review">
         শরীরের ৩D: BodyParts3D, © The Database Center for Life Science; ফুসফুস, জরায়ু ও ডিম্বাশয়: HuBMAP Human Reference Atlas। দুটোই CC BY 4.0,
@@ -93,8 +86,8 @@ function Problems() {
     };
   }, []);
   return (
-    <section aria-labelledby="in-problems">
-      <h2 id="in-problems">কোন সমস্যায় শরীরে কী হয়</h2>
+    <details>
+      <summary>কোন সমস্যায় শরীরে কী হয়</summary>
       {GROUPS.map((g) => {
         const of = TOPICS.filter((t) => t.group === g.id && !t.adultOnly && ids.has(t.id));
         return (
@@ -112,25 +105,22 @@ function Problems() {
           )
         );
       })}
-    </section>
+    </details>
   );
 }
 
-const Rows = ({ of, stills, now }: { of: Inside[]; stills: Record<string, string>; now?: string }) => (
+const Rows = ({ of, now }: { of: Inside[]; now?: string }) => (
   <ul className="insides">
-    {of.map((s) => {
-      const face = s.steps.find((t) => t.kind === 'organ' || t.kind === 'feel') ?? s.steps[0]!;
-      return (
-        <li key={s.id}>
-          <a href={`#/body/${s.id}`} data-now={now === s.id}>
-            <img src={`${import.meta.env.BASE_URL}fallback/${stills[face.moment]}.webp`} alt="" loading="lazy" />
-            <span>
-              <b>{s.name}</b>
-              {s.words[0] && <i>“{s.words[0]}”</i>}
-            </span>
-          </a>
-        </li>
-      );
-    })}
+    {of.map((s) => (
+      <li key={s.id}>
+        <a href={`#/body/${s.id}`} data-now={now === s.id}>
+          <img src={picture(`bs-${s.pic}`)} alt="" loading="lazy" />
+          <span>
+            <b>{s.name}</b>
+            {s.words[0] && <i>“{s.words[0]}”</i>}
+          </span>
+        </a>
+      </li>
+    ))}
   </ul>
 );

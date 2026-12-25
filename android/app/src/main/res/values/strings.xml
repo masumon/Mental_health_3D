@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">মন ও মস্তিষ্ক 3D</string>
-    <string name="no_webview">ফোনের “Android System WebView” অ্যাপটি চালু বা হালনাগাদ করে আবার খুলুন।</string>
+    <string name="no_webview">ফোনের “Android System WebView” অ্যাপটি চালু বা আপডেট করে আবার খুলুন।</string>
     <string name="no_dialer">এই যন্ত্র থেকে ফোন করা যায় না। নম্বর: %1$s</string>
     <string name="no_browser">লিংক খোলার মতো কোনো অ্যাপ এই ফোনে নেই।</string>
 </resources>

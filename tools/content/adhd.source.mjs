@@ -36,7 +36,7 @@ export default {
         { text: 'লেখো। নদীর তিনটা গতি।', ev: [], ...teacher, cue: { view: 'board' } },
         { text: 'লামিয়ার মনোযোগ একটা ঘুড়ির মতো। এখন সুতা হাতে।', ev: [], cue: { view: 'window' } },
         {
-          text: 'নদী নামে পাহাড় থেকে... পাহাড়ে কি চিল থাকে?',
+          text: 'নদী নামে পাহাড় থেকে… পাহাড়ে কি চিল থাকে?',
           ev: [],
           ...inner,
           cue: { view: 'page', ease: 5, stage: { stretch: 0.5, poses: { hero: 'gaze' } } },
@@ -73,7 +73,7 @@ export default {
           cue: { view: 'face', stage: { glow: [], poses: { hero: 'tired' } } },
         },
         {
-          text: 'কারও শরীর ছোটে। কারও শুধু মন। মেয়েদেরটা তাই চোখে কম পড়ে।',
+          text: 'কারও শরীর ছোটে। কারও শুধু মন। মেয়েদের বেলায় তাই চোখে পড়ে কম।',
           ev: ['nhs-adhd-young'],
           cue: { view: 'pair', stage: { poses: { hero: 'gaze' } } },
         },
@@ -81,12 +81,12 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার বা আপনার কাছের কারও কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'কাজ শুরু করি, শেষ করতে পারি না',
             cue: { view: 'page', stage: { stretch: 0.7, poses: { hero: 'write' } } },
-            reply: 'মাঝে মাঝে সবারই হয়। ঘরে ও বাইরে, অনেক দিন ধরে হলে দেখিয়ে নেওয়ার মতো।',
+            reply: 'মাঝে মাঝে সবারই হয়। ঘরে-বাইরে অনেক দিন ধরে হলে একবার দেখিয়ে নিন।',
             evidence: ['nimh-adhd'],
           },
           {
@@ -214,28 +214,28 @@ export default {
         cue: { view: 'by', physiology: rising, stage: { stretch: 0.9, poses: { hero: 'tired' } } },
         options: [
           {
-            text: '"দুই ঘা দিলেই মন আসবে।"',
+            text: '“দুই ঘা দিলেই মন আসবে।”',
             fits: false,
             cue: { view: 'face', stage: { stretch: 1, pale: 0.3, poses: { hero: 'startle' } } },
             reply: 'মারলে শেখা হয় না, ভয় শেখা হয়। স্কুলে শিশুকে মারা এ দেশে বেআইনি।',
             evidence: ['who-corporal', 'endcp-bd'],
           },
           {
-            text: '"জুঁই পারে, তুমি পারো না কেন?"',
+            text: '“জুঁই পারে, তুমি পারো না কেন?”',
             fits: false,
             cue: { view: 'pair', stage: { stretch: 1, poses: { hero: 'tired', near: 'notice' } } },
             reply: 'তুলনায় লজ্জা বাড়ে। কাজটা তবু বাকিই থাকে।',
             evidence: ['who-corporal', 'understood-adhd'],
           },
           {
-            text: '"শুধু প্রথম লাইনটা লেখো। তারপর আমাকে দেখাও।"',
+            text: '“শুধু প্রথম লাইনটা লেখো। তারপর আমাকে দেখাও।”',
             fits: true,
             cue: { view: 'page', physiology: calm, stage: { stretch: 0.3, poses: { hero: 'write' } } },
-            reply: 'ছোট কাজ, একবারে একটা কথা, শান্ত গলায়। এতে ধরতে সুবিধা হয়।',
+            reply: 'ছোট কাজ, একবারে একটা কথা, শান্ত গলায়। তাতে মন দেওয়া সহজ হয়।',
             evidence: ['nhs-adhd-young', 'cdc-adhd-class'],
           },
           {
-            text: '"বোর্ডটা মুছে দেবে?"',
+            text: '“বোর্ডটা মুছে দেবে?”',
             fits: true,
             cue: { view: 'by', physiology: calm, stage: { stretch: 0.35, poses: { hero: 'notice' } } },
             reply: 'একটু নড়ার সুযোগ পেলে আবার বসা সহজ হয়।',
@@ -252,7 +252,7 @@ export default {
       setting: 'rural',
       state: start('shreni', 'near', { stretch: 0.7, poses: { hero: 'tired', near: 'toRight' } }),
       segments: [
-        { text: 'দাদি বলে, তোর নজর লেগেছে। কাকা বলে, সব মোবাইলের দোষ।', ev: [], ...friend },
+        { text: 'দাদি বলে, তোর নজর লেগেছে। চাচা বলে, সব মোবাইলের দোষ।', ev: [], ...friend },
         { text: 'দোয়া মনে ভরসা দেয়। চলুক।', ev: [], cue: { view: 'pair', stage: { poses: { hero: 'toLeft', near: 'toRight' } } } },
         { text: 'মোবাইল মন টানে, তাই সময় বেঁধে দেওয়া ভালো।', ev: ['cdc-adhd-about'], cue: { view: 'face' } },
         {
@@ -275,13 +275,13 @@ export default {
       setting: 'rural',
       state: start('shreni', 'window', { stretch: 0.85, poses: { hero: 'gaze' } }),
       segments: [
-        { text: '"মন দাও" বললেই মন আসে না।', ev: ['cdc-adhd-class'] },
+        { text: '“মন দাও” বললেই মন আসে না।', ev: ['cdc-adhd-class'] },
         { text: 'ছোট কাজ। ছোট সময়। মাঝে একটু নড়াচড়া।', ev: ['nhs-adhd-young', 'cdc-adhd-class'], cue: { view: 'page' } },
         { text: 'মেয়েটাকে নয়, তার চারপাশটা একটু সাজান।', ev: ['cdc-adhd-class'], cue: { view: 'touch' } },
       ],
       interaction: {
         type: 'touch',
-        prompt: 'লামিয়ার ঘুড়িটা ফিরিয়ে আনুন। একে একে ছুঁয়ে দিন।',
+        prompt: 'লামিয়ার ঘুড়িটা ফিরিয়ে আনুন। একে একে স্পর্শ করুন।',
         note: 'ঘরে পড়ার সময়ও এগুলো চলে। কার কোনটা কাজে লাগে, একটু একটু করে দেখুন।',
         done: 'সুতা এখন তার নিজের হাতে।',
         cue: { view: 'touch', physiology: calm, parts: outside, ease: 12, stage: { stretch: 0.06, poses: { hero: 'hold' } } },
@@ -335,7 +335,7 @@ export default {
         },
         { text: 'নতুন চিন্তা, কৌতূহল, বিপদে ঠান্ডা মাথা: অনেকে নিজের এই দিকগুলোর কথা বলেন।', ev: ['rcpsych-adhd'], cue: { view: 'window' } },
         {
-          text: 'ভালোটুকু তখনই বলুন। "প্রথম লাইনটা সুন্দর হয়েছে।"',
+          text: 'ভালোটুকু তখনই বলুন। “প্রথম লাইনটা সুন্দর হয়েছে।”',
           ev: ['nhs-adhd-young', 'nimh-adhd', 'cdc-adhd-class'],
           cue: { view: 'page', stage: { stretch: 0.12, poses: { hero: 'write' } } },
         },
@@ -408,7 +408,7 @@ export default {
       ],
       interaction: {
         type: 'settle',
-        prompt: 'সুতা একটু একটু করে গুটিয়ে আনুন। লম্বা করে শ্বাস ছাড়ুন, একবার ছোঁয়া।',
+        prompt: 'সুতা একটু একটু করে গুটিয়ে আনুন। লম্বা করে শ্বাস ছাড়ুন, একবার স্পর্শ।',
         done: 'ঘুড়ি কাছে। দরকার হলে আবার উড়বে।',
         note: 'লম্বা করে শ্বাস ছাড়লে আপনার শরীরও একটু ধীর হতে পারে।',
         rates: [94, 87, 80, 74],
@@ -421,7 +421,7 @@ export default {
     {
       term: 'ADHD',
       en: 'Attention deficit hyperactivity disorder',
-      meaning: 'মন ধরে রাখা, স্থির থাকা বা হুট করে কিছু করা থামানো বেশি কঠিন হয়, এমন একটা ধরন। ছোটবেলা থেকে থাকে। আলসেমি বা বেয়াদবি নয়।',
+      meaning: 'মন ধরে রাখা, স্থির থাকা বা হুট করে কিছু করা থামানো বেশি কঠিন হয়। ছোটবেলা থেকেই থাকে। আলসেমি বা বেয়াদবি নয়।',
       evidence: ['nhs-adhd-young', 'nhsw-adhd'],
     },
     {
@@ -435,9 +435,9 @@ export default {
     {
       id: 'q1',
       question: 'লামিয়া আবার জানালায় তাকিয়ে। কোন কথাটা সাহায্য করে?',
-      options: ['"সবার সামনে দাঁড়িয়ে থাকো।"', '"শুধু প্রথম লাইনটা লেখো।"', '"জুঁইকে দেখে শেখো।"'],
+      options: ['“সবার সামনে দাঁড়িয়ে থাকো।”', '“শুধু প্রথম লাইনটা লেখো।”', '“জুঁইকে দেখে শেখো।”'],
       answer: 1,
-      explain: 'একবারে একটা ছোট কাজ, শান্ত গলায় বললে ধরা সহজ হয়।',
+      explain: 'একবারে একটা ছোট কাজ, শান্ত গলায়। তাতে মন দেওয়া সহজ হয়।',
       scene: 'ad-tether',
       evidence: ['nhs-adhd-young', 'cdc-adhd-class'],
     },
@@ -451,6 +451,7 @@ export default {
       evidence: ['nimh-adhd', 'cdc-adhd-about'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'মন ছুটে যায়। আলসেমি নয়।', still: 'ad-onset-5' },
     { text: 'একবারে একটা ছোট কাজ।', still: 'ad-tether-2' },
@@ -480,7 +481,7 @@ export default {
     {
       version: '0.3.0',
       date: '2026-12-24',
-      note: 'কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: নড়া পা আর খাতায় হাত দেখা যায়, "চেষ্টাই করছে" লাইনে জাগা মস্তিষ্ক, বকা শুনে ভেতর থেকে জোরে চলা হৃৎপিণ্ড, তারপর আবার মুখ। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।',
+      note: 'কথা বদলায়নি। দুর্বল তিন দৃশ্য পালিশ: নড়া পা আর খাতায় হাত দেখা যায়, “চেষ্টাই করছে” লাইনে জাগা মস্তিষ্ক, বকা শুনে ভেতর থেকে জোরে চলা হৃৎপিণ্ড, তারপর আবার মুখ। ভাষা ও চিকিৎসার দিক বিশেষজ্ঞ দেখেননি।',
     },
   ],
 };

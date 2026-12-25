@@ -30,7 +30,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     assert.equal((await at(p)).scene, next);
   }
   await step(p, 5);
-  await p.getByText('ঘাটে যা আছে, ছুঁয়ে দেখুন').waitFor({ timeout: 240000 });
+  await p.getByText('ঘাটে যা আছে, স্পর্শ করে দেখুন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   for (const [mark, name] of Object.entries({ phul: 'দেখি', gamcha: 'ছুঁই', pani: 'শুনি', feet: 'পায়ের নিচে' })) {
     const canvas = await p.locator('.stage canvas').boundingBox(),

@@ -2,16 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import family from '../content/family.json';
 import { holdBack } from './back';
 import { SourceList } from './common';
-import { Icon } from './icons';
-import { Listen } from './Listen';
+import { Icon, Pic } from './icons';
+import { Head, Listen } from './Listen';
 import { FEEL } from './pick';
+
+const OFFERED = new Set(FEEL.filter((t) => t.group === 'mind' && !family.never.includes(t.id)).flatMap((t) => t.feels!));
 
 /** Said aloud it is often too hard, so the phone says it. What is touched here lives only while the page is open. */
 export function FamilyPage({ id }: { id?: string }) {
   const topic = FEEL.find((t) => t.id === id && !family.never.includes(t.id));
-  const choices = topic
-    ? topic.feels!
-    : [...new Set(FEEL.filter((t) => t.group === 'mind' && !family.never.includes(t.id)).flatMap((t) => t.feels!))];
+  // With no story chosen there are many: they stand in groups, so that someone who is struggling finds their own.
+  const groups = topic
+    ? [{ name: '', of: topic.feels! }]
+    : family.groups.map((g) => ({ ...g, of: g.of.filter((w) => OFFERED.has(w)) })).filter((g) => g.of.length);
+  const choices = groups.flatMap((g) => g.of);
   const [picked, setPicked] = useState<string[]>([]);
   const [show, setShow] = useState(false);
   const [now, setNow] = useState(-1);
@@ -28,24 +32,34 @@ export function FamilyPage({ id }: { id?: string }) {
   if (!show)
     return (
       <main className="page" tabIndex={-1}>
-        <h1>{family.pick}</h1>
-        <p className="lead line">ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
-        <Listen
-          lines={[
-            { id: 'ui-family-0', text: `${family.pick} ছুঁয়ে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।` },
-            ...choices.map((w, i) => ({ id: `ui-family-${topic?.id ?? 'any'}-${i + 1}`, text: `${w}।` })),
-          ]}
-          onLine={setNow}
-        />
-        <div className="phrases" role="group" aria-label={family.pick}>
-          {choices.map((w, i) => (
-            <button key={w} aria-pressed={picked.includes(w)} data-now={now === i + 1} onClick={() => toggle(w)}>
-              <Icon name={picked.includes(w) ? 'check' : 'plus'} />
-              {w}
-            </button>
-          ))}
-        </div>
-        <button className="btn big" onClick={() => setShow(true)}>
+        <Head
+          listen={
+            <Listen
+              lines={[
+                { id: 'ui-family-0', text: `${family.pick} স্পর্শ করে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।` },
+                ...choices.map((w, i) => ({ id: `ui-family-${topic?.id ?? 'any'}-${i + 1}`, text: `${w}।` })),
+              ]}
+              onLine={setNow}
+            />
+          }
+        >
+          <h1>{family.pick}</h1>
+          <p className="lead line">স্পর্শ করে বাছুন। তারপর ফোনটা কাছের মানুষের হাতে দিন।</p>
+        </Head>
+        {groups.map((g) => (
+          <section key={g.name} aria-label={g.name || family.pick}>
+            {g.name && <h2>{g.name}</h2>}
+            <div className="phrases">
+              {g.of.map((w) => (
+                <button key={w} aria-pressed={picked.includes(w)} data-now={now === choices.indexOf(w) + 1} onClick={() => toggle(w)}>
+                  <Icon name={picked.includes(w) ? 'check' : 'plus'} />
+                  {w}
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+        <button className="btn big show-now" onClick={() => setShow(true)}>
           <Icon name="show" />
           এবার দেখান
         </button>
@@ -63,10 +77,11 @@ export function FamilyPage({ id }: { id?: string }) {
   const first = picked.length ? 3 : 2;
   return (
     <main className="page showing" tabIndex={-1}>
-      <h1 ref={head} tabIndex={-1}>
-        {family.say}
-      </h1>
-      <Listen lines={lines} onLine={setNow} />
+      <Head listen={<Listen lines={lines} onLine={setNow} />}>
+        <h1 ref={head} tabIndex={-1}>
+          {family.say}
+        </h1>
+      </Head>
       {picked.length > 0 && (
         <ul className="mine" data-now={now === 1}>
           {picked.map((w) => (
@@ -91,13 +106,13 @@ export function FamilyPage({ id }: { id?: string }) {
       </p>
       {topic && (
         <a className="btn quiet" href={`#/lesson/${topic.id}`}>
-          <Icon name="together" />
-          গল্পটা একসঙ্গে দেখি
+          <Pic name="together" />
+          গল্পটা একসঙ্গে দেখুন
         </a>
       )}
       <button className="btn quiet" onClick={() => setShow(false)}>
         <Icon name="back" />
-        বদলাই
+        বদলান
       </button>
       <p className="fine">{family.not} কোনো বিশেষজ্ঞ এখনো এই লেখা দেখে দেননি।</p>
       <details>

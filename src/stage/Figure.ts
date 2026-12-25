@@ -199,7 +199,11 @@ export class Figure {
   private level = 0;
   /** Works out the lighter versions of every part. */
   async lighten() {
-    for (const m of this.meshes) this.levels.push([m.geometry, await lighter(this.parts.get(m)!, m.geometry)]);
+    for (const m of this.meshes) {
+      this.levels.push([m.geometry, await lighter(this.parts.get(m)!, m.geometry)]);
+      // One part at a time, with a breath between: the page stays awake while a person is made ready.
+      await new Promise((go) => setTimeout(go));
+    }
   }
   private readonly parts = new Map<THREE.Mesh, string>();
   /** Chooses how finely the person is drawn from how tall they stand on the screen, in pixels. A little slack keeps it from flickering. */

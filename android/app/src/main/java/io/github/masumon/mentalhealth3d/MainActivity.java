@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
@@ -34,6 +35,8 @@ public final class MainActivity extends Activity {
 
   private FrameLayout root;
   private WebView web;
+  private View cover;
+  private Runnable bars;
   private Voice voice;
 
   @Override
@@ -85,6 +88,7 @@ public final class MainActivity extends Activity {
     voice.attach(web);
     web.addJavascriptInterface(new Shell(this, root), "MindShell");
     root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    cover();
     if (saved == null || web.restoreState(saved) == null) web.loadUrl(BASE + "index.html");
   }
 
@@ -128,6 +132,44 @@ public final class MainActivity extends Activity {
     voice.close();
     close();
     super.onDestroy();
+  }
+
+  /** The opening picture stays over the page until the page is drawn, then fades, so that the night colour never jumps to the morning's. */
+  private void cover() {
+    if (cover != null) root.removeView(cover);
+    cover = new View(this);
+    cover.setBackgroundResource(R.drawable.opening);
+    root.addView(cover, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    // A page that never says it is drawn is shown all the same.
+    root.postDelayed(this::uncover, 6000);
+  }
+
+  /** The page has chosen its light. Once that is drawn, the opening picture goes, and only then do the phone's bars take the colour. */
+  void whenOpen(Runnable paint) {
+    if (cover == null || web == null) {
+      paint.run();
+      return;
+    }
+    bars = paint;
+    final WebView now = web;
+    now.postDelayed(() -> {
+      if (now != web) return;
+      now.postVisualStateCallback(1, new WebView.VisualStateCallback() {
+        @Override
+        public void onComplete(long id) {
+          uncover();
+        }
+      });
+    }, 300);
+  }
+
+  private void uncover() {
+    final View old = cover;
+    if (old == null) return;
+    cover = null;
+    if (bars != null) bars.run();
+    bars = null;
+    old.animate().alpha(0).setDuration(600).withEndAction(() -> root.removeView(old));
   }
 
   private void close() {

@@ -612,7 +612,7 @@ export const mess: PlaceMaker = ({ high, u }) => {
       fan: { target: [0.35, 1.45, 0.1], tall: [0.35, 1.45, 0.1], dir: [0.12, -0.1, 1], radius: 1.2, fov: 66 },
       dial: { target: [DIAL[0], DIAL[1] - 0.02, DIAL[2]], dir: [-0.16, 0.02, 1], radius: 0.36, fov: 38 },
       steady: { target: [0.02, 1.12, 0.05], dir: [0.06, 0.12, 1], radius: 1.02, fov: 62 },
-      back: { target: [0.2, 0.92, 0.2], dir: [1, 0.2, 0.42], radius: 0.8, fov: 50 },
+      back: { target: [0.2, 0.92, 0.2], dir: [1, 0.2, -0.1], radius: 0.8, fov: 50 },
       from: { target: [0.05, 0.95, 0.04], dir: [1, 0.2, 0.55], radius: 0.6, fov: 44 },
       feet: { target: [0.05, 0.3, 0.2], dir: [0.55, 0.62, 1], radius: 0.48, fov: 40 },
       window: { target: [X0, 1.45, 1.35], dir: [1, 0.02, -0.32], radius: 0.9, fov: 48 },

@@ -22,15 +22,32 @@ class Libra:
         so = ort.SessionOptions()
         so.intra_op_num_threads = threads
         so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        if "CUDAExecutionProvider" in ort.get_available_providers() and hasattr(ort, "preload_dlls"):
+            ort.preload_dlls()  # the card's own libraries, as pip put them
         want = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider") if p in ort.get_available_providers()]
         onnx_dir = folder / "onnx" if (folder / "onnx" / "talker.onnx").exists() else folder
         self.talker, self.predictor, self.decoder = (
             ort.InferenceSession(str(onnx_dir / f"{n}.onnx"), so, providers=want) for n in ("talker", "predictor", "decoder"))
         self.voices = {v["name"]: v["id"] for v in self.c["voices"]}
         self.rate = self.c["sample_rate"]
+        # On a graphics card the model's memory stays on the card between steps instead of going back and forth.
+        self.bind = "cuda" if self.talker.get_providers()[0] == "CUDAExecutionProvider" else None
 
     def _ids(self, s):
         return self.tok.encode(s, add_special_tokens=False).ids
+
+    def _step(self, model, feed, stay):
+        """One run of a model. The outputs named in `stay` are kept where the model runs; the rest come back as arrays."""
+        if not self.bind:
+            return model.run(None, feed)
+        io = model.io_binding()
+        for name, v in feed.items():
+            io.bind_ortvalue_input(name, v if isinstance(v, ort.OrtValue) else ort.OrtValue.ortvalue_from_numpy(v))
+        names = [o.name for o in model.get_outputs()]
+        for name in names:
+            io.bind_output(name, self.bind if name in stay else "cpu")
+        model.run_with_iobinding(io)
+        return [v if name in stay else v.numpy() for name, v in zip(names, io.get_outputs())]
 
     @staticmethod
     def _pick(x, rng, temp, k):
@@ -51,9 +68,12 @@ class Libra:
         row = lambda a: np.array([a], np.int64)
         tk, pr = c["talker"], c["predictor"]
         empty = lambda m: np.zeros((m["layers"], 1, m["kv_heads"], 0, m["head_dim"]), np.float32)
-        h, logit, pk, pv = self.talker.run(None, dict(
+        # The talker gives (h, logit, keys, values) and the predictor (logit, keys, values): only the scores are read here.
+        keep_t = [o.name for i, o in enumerate(self.talker.get_outputs()) if i != 1]
+        keep_p = [o.name for o in self.predictor.get_outputs()[1:]]
+        h, logit, pk, pv = self._step(self.talker, dict(
             text_ids=row(ti), text_mask=np.ones((1, len(ti)), np.float32), codec_ids=row(ci), codec_mask=np.array([mask], np.float32),
-            codes=np.zeros((1, 0, 16), np.int64), past_k=empty(tk), past_v=empty(tk)))
+            codes=np.zeros((1, 0, 16), np.int64), past_k=empty(tk), past_v=empty(tk)), keep_t)
         none_i, none_f = np.zeros((1, 0), np.int64), np.zeros((1, 0), np.float32)
         seen, out = np.zeros(logit.shape[-1], bool), []
         # A take that runs on far past any natural reading has lost its way.
@@ -67,14 +87,14 @@ class Libra:
             if first == k["eos"]:
                 return np.array(out, np.int64)
             seen[first] = True
-            _, a, b = self.predictor.run(None, dict(h=h, code=np.array([first]), past_k=empty(pr), past_v=empty(pr)))
+            _, a, b = self._step(self.predictor, dict(h=h, code=np.array([first]), past_k=empty(pr), past_v=empty(pr)), keep_p)
             codes = [first]
             for _ in range(15):
-                l, a, b = self.predictor.run(None, dict(h=h, code=np.array([codes[-1]]), past_k=a, past_v=b))
+                l, a, b = self._step(self.predictor, dict(h=h, code=np.array([codes[-1]]), past_k=a, past_v=b), keep_p)
                 codes.append(self._pick(l[0].astype(np.float64), rng, temp, top))
             out.append(codes)
-            h, logit, pk, pv = self.talker.run(None, dict(
-                text_ids=none_i, text_mask=none_f, codec_ids=none_i, codec_mask=none_f, codes=np.array([[codes]], np.int64), past_k=pk, past_v=pv))
+            h, logit, pk, pv = self._step(self.talker, dict(
+                text_ids=none_i, text_mask=none_f, codec_ids=none_i, codec_mask=none_f, codes=np.array([[codes]], np.int64), past_k=pk, past_v=pv), keep_t)
         return None
 
     def _sound(self, codes):

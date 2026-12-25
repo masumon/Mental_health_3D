@@ -84,7 +84,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার বা আপনার শিশুর কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'অনেক শব্দে মাথা ভরে যায়',
@@ -214,7 +214,7 @@ export default {
         cue: { view: 'crowd', stage: { away: stared, stretch: 0.8 } },
         options: [
           {
-            text: '"একটা চড় দিলেই চুপ করবে।"',
+            text: '“একটা চড় দিলেই চুপ করবে।”',
             fits: false,
             cue: { view: 'body', stage: { away: seat, stretch: 1 } },
             reply: 'ভয় যোগ হলে ভেতরটা আরও ভরে যায়। মারা কোনো সাহায্য নয়।',
@@ -235,7 +235,7 @@ export default {
             evidence: ['nas-meltdown'],
           },
           {
-            text: '"আপা, কিছু লাগবে?" নিচু গলায়',
+            text: '“আপা, কিছু লাগবে?” নিচু গলায়',
             fits: true,
             cue: { view: 'near', stage: { away: seat, stretch: 0.5, poses: { near: 'shrug' } } },
             reply: 'মা জানেন কী লাগবে। জিজ্ঞেস করাটাই ভরসা।',
@@ -277,7 +277,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'আয়ানের জন্য বাসটা শান্ত করুন। একে একে ছুঁয়ে দিন।',
+        prompt: 'আয়ানের জন্য বাসটা শান্ত করুন। একে একে স্পর্শ করুন।',
         note: 'কানে টুপি বা হেডফোনও অনেকের কাজে লাগে। কার কী লাগে, সে-ই সবচেয়ে ভালো জানে।',
         done: 'শব্দ সরে গেছে। চারটা রং আবার আলাদা।',
         cue: {
@@ -395,7 +395,7 @@ export default {
       ],
       interaction: {
         type: 'settle',
-        prompt: 'আয়ানের চরকিতে আস্তে ফুঁ দিন। একটা লম্বা ফুঁ, একবার ছোঁয়া।',
+        prompt: 'আয়ানের চরকিতে আস্তে ফুঁ দিন। একটা লম্বা ফুঁ, একবার স্পর্শ।',
         done: 'রংগুলো ঘুরছে, একটা একটা করে।',
         note: 'লম্বা করে শ্বাস ছাড়লে আপনার শরীরও একটু ধীর হতে পারে।',
         rates: [98, 90, 82, 74],
@@ -415,7 +415,7 @@ export default {
     {
       term: 'মেল্টডাউন',
       en: 'Meltdown',
-      meaning: 'চারপাশের চাপ আর সইতে না পেরে নিজের ওপর নিয়ন্ত্রণ কিছুক্ষণের জন্য হারিয়ে ফেলা। জেদ বা দুষ্টুমি নয়।',
+      meaning: 'চারপাশের চাপ আর সইতে না পেরে কিছুক্ষণ নিজেকে সামলাতে না পারা। জেদ বা দুষ্টুমি নয়।',
       evidence: ['nas-meltdown', 'meltdown-2023'],
     },
   ],
@@ -439,6 +439,7 @@ export default {
       evidence: ['nhs-autism', 'who-autism', 'autistica-causes'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'জেদ নয়। ভেতরে আর জায়গা নেই।', still: 'au-full-4' },
     { text: 'শিশুকে নয়, চারপাশটাকে বদলান।', still: 'au-calm-3' },

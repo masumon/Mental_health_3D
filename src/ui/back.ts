@@ -56,3 +56,28 @@ export function holdBack(onClose: () => void, stack: Stack = window.history): ()
     }, 0);
   };
 }
+
+/**
+ * How many of the app's own pages lie behind this one, written on each entry of the history, so that it holds after a reload.
+ * The first page has none: going back from there would leave the app.
+ */
+export interface Trail {
+  readonly state: unknown;
+  replaceState(data: unknown, title: string): void;
+}
+const LEAF = '#/calendar';
+let depth = 0;
+let last = '';
+const depthOf = (s: Trail) => (s.state as { n?: number } | null)?.n;
+
+export function step(hash: string, s: Trail = window.history) {
+  const n = depthOf(s);
+  // Hiding behind the calendar and coming back replaces the entry; it is no step.
+  if (n !== undefined) depth = n;
+  else if (s.state === null) {
+    if (last && last !== LEAF && hash !== LEAF) depth++;
+    s.replaceState({ n: depth }, '');
+  }
+  last = hash;
+}
+export const canGoBack = (s: Trail = window.history) => (depthOf(s) ?? 0) > 0;

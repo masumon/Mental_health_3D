@@ -1,5 +1,7 @@
 # One app for everyone: age, reading, seeing, hearing, touching
 
+> **From 25 December 2026 the final page-by-page plan is [ui-plan.md](ui-plan.md).** Where sizes, places or words differ, that page is right; the reasons and sources here still hold.
+
 How the screens fit each kind of person, with exact values, the reason, how sure the reason is, and how to check it. Write new screens to this page and to [where everything sits](ux-psychology.md). The numbers F1 to F23 point to its table of findings. The look of tokens is in the [design system](design-system.md). What the finished app should be, and how pictures and 3D should look, is in `docs/vision.md`, `docs/final-result.md` and `docs/visual-direction.md`.
 
 **সংক্ষেপে।** সবার জন্য একটাই অ্যাপ, সাতটা আলাদা অ্যাপ নয়। যে পড়তে পারে না, যার চোখে কম দেখে, যার হাত কাঁপে, তাদের জন্য যা দরকার তা শুরু থেকেই সবার জন্য আছে। বাকিটা এক ছোঁয়ায় বদলানো যায়: "বড় ও সহজ"।

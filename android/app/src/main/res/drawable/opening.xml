@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 288 dp is the size Android 12 and later give the mark on their own opening screen, so it does not jump when this one takes over. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/ink" />
-    <item android:drawable="@mipmap/ic_launcher_foreground" android:gravity="center" android:width="192dp" android:height="192dp" />
+    <item android:drawable="@mipmap/ic_launcher_foreground" android:gravity="center" android:width="288dp" android:height="288dp" />
 </layer-list>

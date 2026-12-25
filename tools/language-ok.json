@@ -1,0 +1,9 @@
+{
+  "note": "Lines that tools/language.mjs would mark and that stay as they are. has: words in the line; why: the reason.",
+  "lines": [
+    {
+      "has": "The Database Center for Life Science; ফুসফুস",
+      "why": "credit that the licence asks for, in one line"
+    }
+  ]
+}

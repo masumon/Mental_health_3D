@@ -21,7 +21,7 @@ describe('a fit at the tiffin break', () => {
     const said = lines('ep-doctor')
       .map((g) => g.text)
       .join(' ');
-    for (const w of ['একবার খিঁচুনি মানেই মৃগী নয়', 'ওষুধ বন্ধ নয়']) expect(said).toContain(w);
+    for (const w of ['একবার খিঁচুনি মানেই মৃগী নয়', 'ওষুধ বন্ধ করবেন না']) expect(said).toContain(w);
   });
   it('opens the way for someone who does not want to live', () => {
     const said = lines('ep-class')

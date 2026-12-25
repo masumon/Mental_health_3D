@@ -28,7 +28,7 @@ export default async ({ LITE, lesson, btn, engine, until, step, clean, ready }) 
   await answer(7, 'আপনার বা চেনা কারও কি এমন হয়?', 'হুঁশ ফিরলে মাথা ধরে, ঘুম পায়', 'খিঁচুনির পরে এমন হয়।');
   const marks = { bag: 'শক্ত বইয়ের ব্যাগ', cloth: 'ভাঁজ করা ওড়না', clock: 'আপার হাতঘড়ি', crowd: 'ভিড়' };
   await step(p, 4);
-  await p.getByText('রুবি আপার সঙ্গে হাত লাগান। একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
+  await p.getByText('রুবি আপার সঙ্গে হাত লাগান। একে একে স্পর্শ করুন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

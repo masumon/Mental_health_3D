@@ -6,7 +6,7 @@ export default async ({ lesson, at, engine, step, clean, ready, LITE }) => {
   await ready(p);
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
   const n = await p.locator('.steps button').count();
-  assert.equal(n, 9);
+  assert.equal(n, 10);
   for (let i = 1; i <= n; i++) {
     await step(p, i);
     await p.waitForTimeout(250);

@@ -27,7 +27,7 @@ export default {
   ages: ['teen', 'adult'],
   contentNote: 'ক্লাসে সবার সামনে ভয় পাওয়ার দৃশ্য আছে। বড় বড় চোখ দেখা যায়, সেগুলো মনের ছবি। কেউ কাউকে নিয়ে হাসে না।',
   objectives: [
-    'লোকের সামনে ভয় পেলে শরীর আর মাথায় কী হয়, দেখা',
+    'লোকের সামনে ভয় পেলে শরীর আর মাথায় কী হয়',
     'সবাই যতটা দেখছে মনে হয়, আসলে ততটা দেখে না, এটা দেখা',
     'একজন থেকে তিনজন, তারপর ক্লাস: ছোট ধাপে এগোনো জানা',
   ],
@@ -83,7 +83,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'লোকের সামনে দাঁড়ালে তোমার কী হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবে, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবে, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'মুখ গরম হয়ে যায়',
@@ -123,7 +123,7 @@ export default {
         { text: 'তিরিশ জোড়া চোখ। মাথা এটাকেই বিপদ ধরে নিল।', ev: ['nhs-social-anxiety'] },
         { text: 'ভেতরের পাহারা জেগে ওঠে।', ev: sourcesOf('alarm-brain'), cue: moment('alarm-brain', teen) },
         {
-          text: 'তখন গুছিয়ে ভাবা কঠিন হয়। জানা লাইনও মনে না আসতে পারে।',
+          text: 'তখন গুছিয়ে ভাবা কঠিন হয়। জানা লাইনও হারিয়ে যেতে পারে।',
           ev: [...sourcesOf('thinking-dims'), 'shields-2017'],
           cue: moment('thinking-dims', teen),
         },
@@ -158,7 +158,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'তিনটা মাথা ছুঁয়ে দেখো। ভেতরে কী চলছে?',
+        prompt: 'তিনটা মাথা স্পর্শ করে দেখো। ভেতরে কী চলছে?',
         note: 'এগুলো বানানো ভাবনা। কার মনে কী আছে, আসলে কেউ দেখতে পায় না।',
         done: 'কেউ তার ভুল গুনছিল না।',
         cue: { view: 'heads', stage: { glow: [], stare: 0.3, poses: { hero: 'stand' } } },
@@ -357,7 +357,7 @@ export default {
           cue: { view: 'heads', ease: 5, stage: { ...three, stretch: 0.35, stare: 0.6 } },
         },
         {
-          text: 'একটা ধাপে আরাম এলে তবেই পরেরটা। কারও গতি এক নয়।',
+          text: 'একটা ধাপ সহজ লাগলে তবেই পরেরটা। কারও গতি এক নয়।',
           ev: ['nhs-social-anxiety'],
           cue: moment('second-look', { ...teen, stage: { ...three, stretch: 0.15 } }),
         },
@@ -458,13 +458,13 @@ export default {
     {
       term: 'সামাজিক ভয়',
       en: 'Social anxiety',
-      meaning: 'মানুষের সামনে কথা বলা, খাওয়া বা দাঁড়ানো নিয়ে এমন ভয়, যা অনেক দিন থাকে আর জীবন আটকে দেয়। শুধু লাজুক স্বভাব নয়।',
+      meaning: 'মানুষের সামনে কথা বলা, খাওয়া বা দাঁড়ানো নিয়ে ভয়। অনেক দিন থাকে, জীবন আটকে দেয়। শুধু লাজুক স্বভাব নয়।',
       evidence: ['nhs-social-anxiety'],
     },
     {
       term: 'ধাপে ধাপে মুখোমুখি হওয়া',
       en: 'Step by step exposure',
-      meaning: 'ভয়ের কাজটাকে ছোট ভাগে ভেঙে সবচেয়ে সহজটা দিয়ে শুরু করা, আরাম এলে পরের ধাপে যাওয়া।',
+      meaning: 'ভয়ের কাজটাকে ছোট ভাগে ভেঙে সবচেয়ে সহজটা দিয়ে শুরু করা, সহজ লাগলে পরের ধাপে যাওয়া।',
       evidence: ['nice-cg159-young', 'nhs-social-anxiety'],
     },
   ],
@@ -488,6 +488,7 @@ export default {
       evidence: ['nice-cg159-young', 'nhs-social-anxiety'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'মাথা চোখকে বিপদ ভাবে। তাই গলা কাঁপে।', still: 'ae-class-4' },
     { text: 'সবাই নিজের ভাবনায় ব্যস্ত।', still: 'ae-heads-2' },

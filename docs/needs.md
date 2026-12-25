@@ -6,7 +6,7 @@
 
 1. **আগে দেখুন:** `npm run doctor`। যা আছে তা চাইবেন না।
 2. **নিজে করতে পারেন:** repo-র ভেতরের `npm ci`, এই repo-র script, পাতা পড়া।
-3. **মালিককে বলবেন:** PC-তে program বসানো, VS Code extension, MCP server, account, কোনো শর্তে "Agree", টাকা, phone-এর setting।
+3. **বসাতে পারেন (মালিকের কথা, ২৫ ডিসেম্বর ২০২৬):** চলতি ধাপে যে বিনা খরচের program লাগে আর PC-তে নেই। থাকলে সেটাই ব্যবহার করবেন। মালিক বলেছেন Blender আর FFmpeg বসানো আছে। **মালিককে বলবেন:** নতুন VS Code extension, MCP server, account, কোনো শর্তে "Agree", টাকা, phone-এর setting।
 4. **একবারে সব চাইবেন,** যে কাজ ধরেছেন শুধু তার জন্য। পরের কাজের জিনিস আগে নয়।
 5. **অপেক্ষায় বসে থাকবেন না।** যেটুকু ওটা ছাড়া চলে, সেটুকু করতে থাকুন।
 6. **শূন্য খরচ।** টাকা লাগে এমন কিছু প্রস্তাব করবেন না। "বিনামূল্যের trial" মানেও খরচ।
@@ -168,4 +168,4 @@ Claude Code, Cursor বা অন্য agent-এ একই `command` আর `ar
 
 ## Skill
 
-Repo-র ভেতরেই আছে, কিছু বসাতে হয় না: `.agents/skills/`। Copilot, Codex, Gemini CLI নিজে খুঁজে পায়। যে agent পায় না, সে [AGENTS.md](../AGENTS.md#skills)-এর তালিকা থেকে ফাইলটা খুলে পড়বে। বাইরের কারও বানানো skill বা plugin বসানোর আগে মালিককে বলুন।
+Repo-র ভেতরেই আছে, কিছু বসাতে হয় না: `.agents/skills/`। Claude Code একই ফাইল পড়ে `.claude/skills/` থেকে। Copilot, Codex, Gemini CLI নিজে খুঁজে পায়। যে agent পায় না, সে [AGENTS.md](../AGENTS.md#skills)-এর তালিকা থেকে ফাইলটা খুলে পড়বে। বাইরের কারও বানানো skill বা plugin বসানোর আগে মালিককে বলুন।

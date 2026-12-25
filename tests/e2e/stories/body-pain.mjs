@@ -10,7 +10,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     [2, 'আপনার কষ্টটা কোথায় বেশি?', 'গলায় দলা', /ছোট চুমুকে পানি/, 'bp-outside'],
     [
       8,
-      'কাছের কেউ বললেন, "আমার বড় কোনো রোগ হয়নি তো?" আপনি কী বলবেন?',
+      'কাছের কেউ বললেন, “আমার বড় কোনো রোগ হয়নি তো?” আপনি কী বলবেন?',
       'কষ্টটা সত্যি। চলো, একজন ডাক্তারকেই সবটা বলি।',
       /বিশ্বাসও হলো, পথও হলো/,
       'bp-turn',
@@ -24,7 +24,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     assert.equal((await at(p)).scene, next);
   }
   await step(p, 9);
-  await p.getByText('করিমের রেডিওর আওয়াজ কমান। পাঁচটা জিনিস ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
+  await p.getByText('করিমের রেডিওর আওয়াজ কমান। পাঁচটা জিনিস স্পর্শ করুন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

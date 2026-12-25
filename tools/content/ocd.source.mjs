@@ -21,7 +21,7 @@ export default {
   ages: ['teen', 'adult'],
   contentNote: 'এখানে বারবার হাত ধোয়া আর মনের খচখচে ভয় আছে। অস্বস্তি লাগলে থামুন, বা পরে আসুন। নাঈম বানানো চরিত্র।',
   objectives: [
-    'খচখচে চিন্তা আর বারবার করার চক্রটা চেনা',
+    'খচখচে চিন্তা আর বারবার করার চক্রটা কেমন',
     'চিন্তা আসা আর মানুষটার চরিত্র যে এক নয়',
     'কাছের মানুষ কীভাবে পাশে থাকবেন, আর কখন ডাক্তার',
   ],
@@ -95,7 +95,7 @@ export default {
           cue: { physiology: uneasy, stage: { stretch: 0.75, mood: 0.2, poses: { hero: 'standing' } } },
         },
         {
-          text: 'যতবার ধোয়া, কাঁটার পথ তত গভীর।',
+          text: 'যতবার ধোয়, কাঁটার পথ তত গভীর হয়।',
           ev: ['mind-ocd-friends', 'cntw-ocd'],
           cue: { physiology: rising, stage: { stretch: 1, mood: 0.3 } },
         },
@@ -143,7 +143,7 @@ export default {
       segments: [
         { text: 'তুই তো একটু বেশিই পরিষ্কার!', ev: [], ...waiting, cue: { view: 'mate' } },
         { text: 'সবাই হাসে। কেউ কাঁটাটা দেখে না।', ev: ['mind-ocd-friends'], cue: { view: 'wide', stage: { stretch: 0.7, mood: 0.15 } } },
-        { id: 'oc-outside-2b', text: 'ঠাট্টা নয়। জিজ্ঞেস করুন, "ভেতরে কী চলছে?" তারপর শুনুন।', ev: ['mind-ocd-friends'], cue: { view: 'door' } },
+        { id: 'oc-outside-2b', text: 'ঠাট্টা নয়। জিজ্ঞেস করুন, “ভেতরে কী চলছে?” তারপর শুনুন।', ev: ['mind-ocd-friends'], cue: { view: 'door' } },
         { text: 'নাঈম পরিষ্কার থাকতে ভালোবাসে বলে ধোয় না। ভয়টা থামাতে ধোয়।', ev: ['nhs-ocd-symptoms'], cue: { view: 'hands' } },
         {
           text: 'লজ্জায় সে কাউকে বলেও না।',
@@ -167,7 +167,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কাঁটাটা কোথায় আটকায়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'তালা বা চুলা বারবার দেখা',
@@ -216,7 +216,7 @@ export default {
           cue: moment('a-thought', { labels: [], stage: { ...alone, stretch: 0, poses: { hero: 'standing' } } }),
         },
         {
-          text: 'এমন অনাহূত চিন্তা প্রায় সবার মনেই কখনো না কখনো আসে।',
+          text: 'এমন না চাওয়া চিন্তা প্রায় সবার মনেই কখনো না কখনো আসে।',
           ev: ['nhs-ocd-symptoms'],
           cue: leave('street', { ...alone, stretch: 0 }),
         },
@@ -319,7 +319,7 @@ export default {
         },
         { text: 'সবচেয়ে কম ভয়টা আগে। প্রশিক্ষিত থেরাপিস্ট পাশে থাকেন।', ev: ['nhs-ocd-treatment'], cue: { view: 'pair' } },
         {
-          text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ বুঝতে ১২ সপ্তাহও লাগতে পারে, নিজে বন্ধ করবেন না।',
+          text: 'দরকার হলে ওষুধ, ডাক্তারের পরামর্শে। কাজ হচ্ছে কি না বুঝতে ১২ সপ্তাহও লাগতে পারে। নিজে বন্ধ করবেন না।',
           ev: ['nhs-ocd-treatment'],
           cue: { view: 'face' },
         },
@@ -383,7 +383,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'কাঁটাটা ঘুরুক। আপনি সকালটা ফিরিয়ে আনুন, চারটা জিনিস ছুঁয়ে।',
+        prompt: 'কাঁটাটা ঘুরুক। আপনি সকালটা ফিরিয়ে আনুন, চারটা জিনিস স্পর্শ করে।',
         note: 'এটা চিকিৎসার অনুশীলন নয়, শুধু ধারণাটা দেখানো।',
         done: 'কাঁটাটা একটু আছে। দিনটাও এগোচ্ছে।',
         cue: { view: 'wide', stage: { ...beside, poses: { hero: 'standing', near: 'free' } } },
@@ -466,6 +466,7 @@ export default {
       evidence: ['nhs-ocd-symptoms'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'বারবার করলে স্বস্তি আসে, থাকে না।', still: 'oc-thorn-5' },
     { text: 'না চাওয়া চিন্তা আপনার চরিত্র নয়।', still: 'oc-belief-3' },

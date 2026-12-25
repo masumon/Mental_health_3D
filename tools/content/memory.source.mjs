@@ -61,7 +61,7 @@ export default {
           cue: moment('nerve-rush', { physiology: rising }),
         },
         {
-          text: 'কিডনির ওপরের গ্রন্থি কর্টিসল ছাড়ে। কাজের শক্তি জোগাতে।',
+          text: 'কাজের শক্তি জোগাতে কিডনির ওপরের গ্রন্থি কর্টিসল ছাড়ে।',
           ev: ['openstax-adrenal', ...sourcesOf('cortisol')],
           cue: moment('cortisol'),
         },
@@ -122,7 +122,7 @@ export default {
         },
         { text: 'তাড়ার মুহূর্তে জানা কথাও মনে করা কঠিন হয়।', ev: ['shields-2017'], cue: moment('thinking-dims') },
         {
-          text: 'মনের চাপ থেকে হওয়া ভুলে যাওয়া সাধারণত থাকে না। চাপ কমলে কমে আসে।',
+          text: 'মনের চাপে মানুষ যা ভোলে, তা সাধারণত সাময়িক। চাপ কমলে ভোলাও কমে আসে।',
           ev: ['nia-forgetfulness'],
           cue: leave('wide', { stretch: 0.15, poses: { hero: 'free' } }, { physiology: calm }),
         },
@@ -154,7 +154,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনি বেশি কী ভুলে যান?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'ঘরে ঢুকে কেন এলাম',
@@ -206,7 +206,7 @@ export default {
           cue: { view: 'wide' },
         },
         {
-          text: 'আবার ভুলে যাওয়া মানেই বড় রোগ, সেটাও নয়।',
+          text: 'আবার ভুলে গেলেই যে বড় রোগ, তা-ও নয়।',
           ev: ['nhs-memory-loss'],
           cue: { view: 'face', stage: { glow: [], poses: { hero: 'wonder' } } },
         },
@@ -283,14 +283,14 @@ export default {
         { text: 'ঘুম আগে। না ঘুমালে নতুন কথা মনে রাখা কঠিন হয়।', ev: ['newbury-2021'], cue: { view: 'hall', stage: { stretch: 0.45 } } },
         { text: 'নিজেকে গালি দেবেন না। তাতে চিরকুট আরও ওড়ে।', ev: ['shields-2017'], cue: { view: 'slips', stage: { stretch: 0.75 } } },
         {
-          text: 'মাথার টনিক কেনার আগে ডাক্তারকে জিজ্ঞেস করুন। স্মৃতির রোগ ঠেকায়, এমন প্রমাণ নেই।',
+          text: 'মাথার টনিক কেনার আগে ডাক্তারকে জিজ্ঞেস করুন। টনিক স্মৃতির রোগ ঠেকায়, এমন প্রমাণ নেই।',
           ev: ['nia-memory', 'nccih-dementia'],
           cue: { view: 'face', stage: { stretch: 0.6 } },
         },
       ],
       interaction: {
         type: 'touch',
-        prompt: 'পাঠাগারটা শান্ত করি। চারটা জিনিস ছুঁয়ে দেখুন।',
+        prompt: 'পাঠাগারটা শান্ত করি। চারটা জিনিস স্পর্শ করে দেখুন।',
         note: 'এটা শুধু অভ্যাসগুলো দেখানো। স্মৃতির পরীক্ষা নয়।',
         done: 'আলো স্থির। বইটা হাতের কাছে।',
         cue: { view: 'wide', stage: { poses: { hero: 'free' } } },
@@ -327,7 +327,7 @@ export default {
         { text: 'থাইরয়েড, ভিটামিনের অভাব, কম ঘুম, কোনো কোনো ওষুধ থেকেও মানুষ ভোলে।', ev: ['nia-memory'], ...doctor, cue: { view: 'talk' } },
         { text: 'এমন কিছু কারণের চিকিৎসা আছে। তাই দেখিয়ে নেওয়া ভালো।', ev: ['nia-memory', 'nia-forgetfulness'], cue: { view: 'pair' } },
         {
-          text: 'একই প্রশ্ন বারবার, চেনা পথ হারানো, রান্না বা টাকা সামলাতে না পারা, দেরি নয়।',
+          text: 'একই প্রশ্ন বারবার। চেনা পথ হারানো। রান্না বা টাকা সামলাতে না পারা। এমন হলে দেরি করবেন না।',
           ev: ['nia-memory', 'nia-memory-guide'],
           cue: { view: 'pair' },
         },
@@ -338,7 +338,7 @@ export default {
           cue: { view: 'face' },
         },
         {
-          text: 'আপনার ভুলে যাওয়াও যদি বারবার হয়, দিনের কাজ আটকায়, আপনিও দেখান।',
+          text: 'আপনিও যদি বারবার ভোলেন, আর তাতে দিনের কাজ আটকায়, তাহলে ডাক্তার দেখান।',
           ev: ['nhs-memory-loss'],
           ...doctor,
           cue: { view: 'doctor' },
@@ -351,7 +351,7 @@ export default {
           cue: { view: 'talk' },
         },
         {
-          text: 'হঠাৎ বিভ্রান্তি, মুখ বেঁকে যাওয়া বা কথা জড়িয়ে গেলে দেরি নয়। ৯৯৯ নম্বরে ফোন করুন।',
+          text: 'হঠাৎ মাথা এলোমেলো হলে, মুখ বেঁকে গেলে বা কথা জড়ালে দেরি নয়। ৯৯৯ নম্বরে ফোন করুন।',
           ev: ['nhs-wales-confusion', 'nhs-stroke', 'bd-999'],
           cue: { overlay: 'emergency' },
         },
@@ -390,7 +390,7 @@ export default {
   ],
   casting: { chamber: { hero: 'jamila', near: 'dadi' } },
   keyTerms: [
-    { term: 'মনোযোগ', en: 'Attention', meaning: 'কোনো কথা মনে জমা হওয়ার আগে যেটুকু মন সেখানে থাকতে হয়।', evidence: ['greene-2021'] },
+    { term: 'মনোযোগ', en: 'Attention', meaning: 'কোনো কথা মনে জমা হওয়ার আগে সেদিকে যেটুকু মন দিতে হয়।', evidence: ['greene-2021'] },
     { term: 'হিপোক্যাম্পাস', en: 'Hippocampus', meaning: 'মস্তিষ্কের যে অংশ স্মৃতির সূচির মতো কাজ করে।', evidence: ['ninds-brain'] },
     {
       term: 'ডিমেনশিয়া',
@@ -419,6 +419,7 @@ export default {
       evidence: ['alzheimers-society-say'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'বইটা হারায়নি, তাড়ায় হাতে আসছে না।', still: 'me-library-4' },
     { text: 'একবারে একটা কাজ, বাকিটা কাগজে।', still: 'me-son-3' },

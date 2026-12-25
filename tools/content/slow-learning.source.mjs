@@ -26,8 +26,8 @@ export default {
   audience: 'যে শিশুর শিখতে বা কথা বলতে দেরি হয়, তার মা-বাবা, দাদি আর শিক্ষক',
   ages: ['child', 'adult', 'older'],
   contentNote: 'এক শিশুকে অন্যের সঙ্গে তুলনা করা হয়, মা দোষ শোনেন। কেউ মারে না। রতন বানানো চরিত্র।',
-  objectives: ['দেরি মানে অলস নয়, কেন', 'কোন বয়সে কী না হলে দেখাবেন', 'ঘরে ও স্কুলে কীভাবে শেখাবেন'],
-  disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি শিশুর কোনো অবস্থা ধরে না। পরীক্ষা ও সিদ্ধান্ত ডাক্তারের সঙ্গে।',
+  objectives: ['দেরি মানে কেন অলসতা নয়', 'কোন বয়সে কী না হলে দেখাবেন', 'ঘরে ও স্কুলে কীভাবে শেখাবেন'],
+  disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি শিশুর রোগ নির্ণয় করে না। পরীক্ষা ও সিদ্ধান্ত ডাক্তারের সঙ্গে।',
   scenes: [
     {
       id: 'lt-onset',
@@ -38,7 +38,7 @@ export default {
       state: start('matirghor', 'wide', { away: without('hero', 'near'), stretch: 0.8, poses: { hero: 'count', near: 'toRight' } }),
       segments: [
         { text: 'বিকেল। রতন তেঁতুলবিচি গুনছে।', ev: [], cue: { ease: 4 } },
-        { text: 'এক, দুই... পাঁচ।', ev: [], ...child, cue: { view: 'seeds' } },
+        { text: 'এক, দুই… পাঁচ।', ev: [], ...child, cue: { view: 'seeds' } },
         {
           text: 'সবাই পারে। আমি আটকে যাই।',
           ev: ['rcpsych-slow-learning'],
@@ -70,9 +70,14 @@ export default {
           ...inner,
           cue: { view: 'face', stage: { thoughts: ['থাকে না কেন?'] } },
         },
-        { text: 'তুলনা করলে শিশু টের পায়। নিজেকে ছোট ভাবে।', ev: ['rcpsych-slow-learning'], cue: { view: 'body', stage: { thoughts: [] } } },
+        {
+          text: 'তুলনা করলে শিশু টের পায়। নিজেকে ছোট ভাবে।',
+          ev: ['rcpsych-slow-learning'],
+          // The sister stands where this camera stands, and her back filled the picture: she is out for these two lines.
+          cue: { view: 'body', stage: { thoughts: [], away: without('hero', 'near', 'aunt') } },
+        },
         { text: 'আমার কি কোনো ভুল হয়েছিল?', ev: [], ...mother, cue: { view: 'near' } },
-        { text: 'বোন ঝুমুর একটা জিনিস দেখেছে। ছুঁয়ে গুনলে ভাই পারে।', ev: [], cue: { view: 'sister' } },
+        { text: 'বোন ঝুমুর একটা জিনিস দেখেছে। ছুঁয়ে গুনলে ভাই পারে।', ev: [], cue: { view: 'sister', stage: { away: without('hero', 'near', 'aunt', 'sister') } } },
       ],
     },
     {
@@ -109,7 +114,7 @@ export default {
       interaction: {
         type: 'find',
         target: 'hippocampus',
-        prompt: 'নতুন কিছু মনে রাখতে কোনটা লাগে? খুঁজে ছুঁয়ে দিন।',
+        prompt: 'নতুন কিছু মনে রাখতে কোনটা লাগে? খুঁজে স্পর্শ করুন।',
         success: 'ঠিক। এটা হিপোক্যাম্পাস। বারবার, একটু একটু করে শিখলে শেখা বসে।',
       },
       note: 'সরল করা ছবি। কোন শিশুর কেন দেরি হয়, তা এই ছবি বলে না। অনেক সময় কারণ জানাই যায় না।',
@@ -123,7 +128,7 @@ export default {
       state: start('matirghor', 'small', { away: without('small', 'near'), stretch: 0.3, poses: { near: 'toRight' } }),
       segments: [
         { text: 'চার বছর আগে। রতনের বয়স তখন তিন।', ev: [], cue: { ease: 4 } },
-        { text: 'মুরগি দেখলে শুধু বলত, "কক"। আর কিছু নয়।', ev: [], cue: { view: 'small' } },
+        { text: 'মুরগি দেখলে শুধু বলত, “কক”। আর কিছু নয়।', ev: [], cue: { view: 'small' } },
         { text: 'এক বছরেও শব্দে সাড়া না দিলে আগে কানের পরীক্ষা।', ev: ['evelina-speech'], cue: { view: 'yard' } },
         { text: 'দুই বছরেও কথা বলার চেষ্টা না করলে দেখান।', ev: ['evelina-speech'], cue: { view: 'small' } },
         { text: 'তিন বছরেও শুধু এক-দুই শব্দ? তখনও দেখান।', ev: ['evelina-speech'], cue: { view: 'near' } },
@@ -132,7 +137,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার চেনা কোনো শিশুর কি এমন হয়?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'ডাকলে অনেক সময় ফেরে না',
@@ -181,7 +186,7 @@ export default {
           ev: ['nhs-learning-disability', 'rcpsych-slow-learning'],
           cue: { view: 'near', stage: { poses: { near: 'tired' } } },
         },
-        { text: 'সিলেটে অটিজম আছে এমন শিশুর মায়েরাও এ দোষ শুনেছেন।', ev: ['sylhet-autism'], cue: { view: 'pair' } },
+        { text: 'সিলেটে অটিজম আছে এমন শিশুদের মায়েরাও এমন দোষ শুনেছেন।', ev: ['sylhet-autism'], cue: { view: 'pair' } },
       ],
       interaction: {
         type: 'say',
@@ -263,7 +268,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'রতনের সঙ্গে শিখুন। একে একে ছুঁয়ে দিন।',
+        prompt: 'রতনের সঙ্গে শিখুন। একে একে স্পর্শ করুন।',
         note: 'ঘরে যা আছে, তা দিয়েই হয়।',
         done: 'চারাটা একটু সোজা হলো। রতনও।',
         cue: { view: 'touch', stage: { stretch: 0, poses: { hero: 'toLeft', near: 'offerRight' } } },
@@ -280,7 +285,7 @@ export default {
           {
             mark: 'hen',
             name: 'উঠানের মুরগি',
-            reply: '"কক" বললে মা বলেন, হ্যাঁ, মুরগি দানা খায়।',
+            reply: '“কক” বললে মা বলেন, হ্যাঁ, মুরগি দানা খায়।',
             evidence: ['nhs-build-sentences'],
             cue: { view: 'touch' },
           },
@@ -304,7 +309,7 @@ export default {
       segments: [
         { text: 'সারা দিন ওর পেছনে। আর পারি না।', ev: [], ...mother },
         {
-          text: 'দেশে এমন শিশুর ৯০৬ জন অভিভাবকের দশে প্রায় আটজন মাঝারি চাপে ছিলেন।',
+          text: 'দেশে এমন শিশুদের ৯০৬ জন অভিভাবকের মধ্যে প্রতি দশে প্রায় আটজন মাঝারি চাপে ছিলেন।',
           ev: ['bd-ndd-caregivers'],
           cue: { view: 'father', ease: 4 },
         },
@@ -336,7 +341,7 @@ export default {
         { physiology: rising },
       ),
       segments: [
-        { text: 'ক্লাসে কেউ হেসেছে, "এত বড় ছেলে, তিনের পরে আটকায়!"', ev: [] },
+        { text: 'ক্লাসে কেউ হেসেছে, “এত বড় ছেলে, তিনের পরে আটকায়!”', ev: [] },
         { text: 'আমি আর স্কুলে যাব না।', ev: ['rcpsych-slow-learning'], ...inner, cue: { view: 'face', stage: { thoughts: ['যাব না'] } } },
         {
           text: 'রতন, আগে বইটা খোলো। শুধু এটুকু।',
@@ -434,8 +439,9 @@ export default {
       evidence: ['rcn-small-steps'],
     },
   ],
+  today: 2,
   summary: [
-    { text: 'দেরি মানে অলস নয়, মায়ের দোষও নয়।', still: 'lt-marks-3' },
+    { text: 'দেরি মানে অলসতা নয়, মায়ের দোষও নয়।', still: 'lt-marks-3' },
     { text: 'কথা দেরিতে এলে আগে কানের পরীক্ষা।', still: 'lt-doctor-1' },
     { text: 'এক ধাপ করে, হাতে ধরে, বারবার।', still: 'lt-hands-2' },
     { text: 'তুলনা শুধু গতকালের নিজের সঙ্গে।', still: 'lt-close-2' },
@@ -445,7 +451,7 @@ export default {
     'রতনের কী আছে, গল্প তা বলে না। দর্শকের শিশু নিয়েও কিছু ধরে নেয় না।',
     'সে সবার সমান হয়ে গেল, এমন কথা নেই। চারাটা ছোটই থাকে।',
     'বয়সের সীমাগুলো যুক্তরাজ্য ও যুক্তরাষ্ট্রের পাতা থেকে নেওয়া। শিশু বিশেষজ্ঞ ও স্পিচ থেরাপিস্টের দেখা বাকি।',
-    'শিশু বিকাশ কেন্দ্র কমছে বলে খবর আছে। তাই "আছে কি না জিজ্ঞেস করুন" বলা হয়েছে।',
+    'শিশু বিকাশ কেন্দ্র কমছে বলে খবর আছে। তাই “আছে কি না জিজ্ঞেস করুন” বলা হয়েছে।',
     'গ্রহণের বিশ্বাস আর তাবিজ নিয়ে তর্ক বা হাসাহাসি নেই। দাদিকে একটা কাজ দেওয়া হয়।',
   ],
   review: {

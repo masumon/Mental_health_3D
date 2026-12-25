@@ -1,36 +1,93 @@
+import { useState, type ReactNode } from 'react';
 import type { Topic } from '../content';
 import { Icon } from './icons';
-import { groupsOf, isOpen } from './pick';
+import { isOpen, PLACE } from './pick';
+import { bn } from './settings';
 import { picture } from './ways';
 
-const SIGN: Record<string, string> = {
-  mind: 'low',
-  home: 'home',
-  mistaken: 'eye',
-  work: 'work',
-  young: 'young',
-  habit: 'mobile',
-  loss: 'loss',
-  care: 'together',
-};
+/** How far each long list was opened, until the app is closed: coming back from a story finds the list as it was. */
+const opened = new Map<string, number>();
+const STEP = 6;
 
-/** Narrows a long list. A group with nothing in it is not shown, so no touch ends in an empty page. */
-export function Groups({ of, at, onPick }: { of: Topic[]; at: string; onPick: (id: string) => void }) {
-  const groups = groupsOf(of);
-  if (groups.length < 2) return null;
+/** Six at a time: a long list is work, and the tired see it first. */
+export function useShelf<T>(id: string, list: T[]) {
+  const [, again] = useState(0);
+  const n = opened.get(id) ?? STEP;
+  const more = () => {
+    opened.set(id, n + STEP);
+    again((x) => x + 1);
+  };
+  return { shown: list.slice(0, n), more: n < list.length ? more : undefined };
+}
+
+export const More = ({ onClick }: { onClick?: () => void }) =>
+  onClick ? (
+    <button className="btn quiet wide" onClick={onClick}>
+      <Icon name="more" />
+      আরও দেখুন
+    </button>
+  ) : null;
+
+/** The same for names to choose from: six, and a button for the rest. Nothing is hidden past an edge. */
+export function Some({ id, of }: { id: string; of: ReactNode[] }) {
+  const { shown, more } = useShelf(id, of);
   return (
-    <div className="groups" role="group" aria-label="কোন দিকের কথা">
-      <button aria-pressed={at === ''} onClick={() => onPick('')}>
-        <Icon name="more" />
-        সব
-      </button>
-      {groups.map((g) => (
-        <button key={g.id} aria-pressed={at === g.id} onClick={() => onPick(g.id === at ? '' : g.id)}>
-          <Icon name={SIGN[g.id] ?? 'more'} />
-          {g.name}
+    <>
+      {shown}
+      {more && (
+        <button onClick={more}>
+          <Icon name="more" />
+          আরও দেখুন
         </button>
-      ))}
-    </div>
+      )}
+    </>
+  );
+}
+
+/** One story: its picture, what is said about it, how long it is and, if asked, where in the body it is felt. */
+export function StoryCard({
+  t,
+  say,
+  under,
+  still = t.still,
+  where = true,
+  time = true,
+  now,
+}: {
+  t: Topic;
+  say: string[];
+  under?: string;
+  still?: string;
+  where?: boolean;
+  time?: boolean;
+  now?: boolean;
+}) {
+  return (
+    <li>
+      <a href={`#/lesson/${t.id}`} data-now={now}>
+        {still && <img src={picture(still)} alt="" loading="lazy" />}
+        <span>
+          {say.map((w) => (
+            <b key={w}>{w}</b>
+          ))}
+          {under && <i>{under}</i>}
+          {time && (
+            <small>
+              <span>
+                <Icon name="clock" />
+                {bn(t.min ?? 1)} মিনিট
+              </span>
+              {where && t.place && (
+                <span>
+                  <Icon name="body" />
+                  {PLACE[t.place]}
+                </span>
+              )}
+            </small>
+          )}
+        </span>
+      </a>
+    </li>
   );
 }
 
@@ -41,17 +98,9 @@ export function Stories({ of, now }: { of: Topic[]; now?: number }) {
   return (
     <>
       {ready.length > 0 && (
-        <ul className="ways even">
+        <ul className="feels">
           {ready.map((t, i) => (
-            <li key={t.id}>
-              <a data-now={now === i} href={`#/lesson/${t.id}`}>
-                {t.still && <img src={picture(t.still)} alt="" loading="lazy" />}
-                <span>
-                  <b>{t.title}</b>
-                  <i>{t.line}</i>
-                </span>
-              </a>
-            </li>
+            <StoryCard key={t.id} t={t} say={[t.title, t.feels?.[0] ? `“${t.feels[0]}”` : t.line]} now={now === i} />
           ))}
         </ul>
       )}

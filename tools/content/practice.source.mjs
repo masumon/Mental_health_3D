@@ -14,9 +14,9 @@ export default {
   subtitle: 'শ্বাস, শরীর, ঘুম, হাঁটা',
   audience: 'যিনি নিজে একটু হালকা হতে চান',
   ages: ['teen', 'adult', 'older'],
-  contentNote: 'একদিনে একটা। খারাপ লাগলে থামবেন, সেটাও ঠিক আছে।',
+  contentNote: 'এক দিনে একটা। খারাপ লাগলে থামবেন, সেটাও ঠিক আছে।',
   objectives: ['ছয়টা ছোট চর্চা', 'কে সাবধানে করবেন', 'কখন থামবেন, কখন ডাক্তার'],
-  disclaimer: 'সরল করা শেখার দৃশ্য। এটি চিকিৎসার বদলি নয়, কারও রোগ নির্ণয়ও করে না।',
+  disclaimer: 'সরল করা শেখার দৃশ্য। এটি চিকিৎসার বিকল্প নয়, কারও রোগ নির্ণয়ও করে না।',
   scenes: [
     {
       id: 'pc-onset',
@@ -82,9 +82,9 @@ export default {
       ],
       interaction: {
         type: 'settle',
-        prompt: 'শিউলির সঙ্গে ধীরে ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।',
-        done: 'এটুকুই। পাঁচবারও যথেষ্ট শুরু।',
-        note: 'ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না। মাথা ঘুরলে থামুন।',
+        prompt: 'শিউলির সঙ্গে ধীরে ছাড়ুন। প্রতিবার একবার স্পর্শ করুন।',
+        done: 'এটুকুই। শুরুতে পাঁচবারই যথেষ্ট।',
+        note: 'ছবিটা আপনার স্পর্শে চলে, আপনার শরীর মাপে না। মাথা ঘুরলে থামুন।',
         rates: [98, 92, 86, 80, 74],
         cue: { view: 'pair', stage: { stretch: 0.4, poses: { hero: 'belly' } } },
       },
@@ -151,7 +151,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'ঘাটে যা আছে, ছুঁয়ে দেখুন',
+        prompt: 'ঘাটে যা আছে, স্পর্শ করে দেখুন',
         done: 'মন এখন একটু এখানে।',
         note: 'নিজের ঘরেও হয়। পাঁচটা জিনিস দেখুন, চারটা ছুঁয়ে দেখুন, তিনটা শব্দ শুনুন।',
         cue: { view: 'wide' },
@@ -181,7 +181,7 @@ export default {
         },
         { text: 'এটা কি আমি বদলাতে পারি?', ev: ['nhs-worries'], cue: { view: 'knot' } },
         {
-          text: 'পারলে একটা ছোট কাজ ঠিক করুন। না পারলে ছেড়ে দেওয়ার চর্চা।',
+          text: 'পারলে একটা ছোট কাজ ঠিক করুন। না পারলে ছেড়ে দেওয়ার চর্চা করুন।',
           ev: ['nhs-worries'],
           cue: { view: 'watch', stage: { stretch: 0.2, poses: { hero: 'awake' } } },
         },
@@ -239,7 +239,7 @@ export default {
           ev: ['nccih-meditation'],
           cue: { view: 'trio', stage: { poses: { hero: 'toRight', by: 'explain' } } },
         },
-        { text: 'দুই সপ্তাহেও মন না ফিরলে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'who-depression'], cue: { view: 'pair' } },
+        { text: 'দুই সপ্তাহেও মন ভালো না হলে ডাক্তার দেখান।', ev: ['nhs-low-mood', 'who-depression'], cue: { view: 'pair' } },
       ],
     },
     {
@@ -253,7 +253,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'এখন কোনটা সবচেয়ে বেশি লাগছে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'বুক ধড়ফড়, ভয়',
@@ -290,7 +290,7 @@ export default {
       setting: 'rural',
       state: start('pukur', 'wide', { stretch: 0.3, away: ['by'] }),
       segments: [
-        { text: 'পানি একদিনে নামে না।', ev: ['rethink-recovery'] },
+        { text: 'পানি এক দিনে নামে না।', ev: ['rethink-recovery'] },
         { text: 'তবু একটা একটা ধাপ দেখা যায়।', ev: [], cue: { view: 'lamp', stage: { stretch: 0.1 } } },
         { text: 'কাল আবার কয়েক মিনিট।', ev: ['who-dwm-2020'], cue: { view: 'pair', stage: { stretch: 0 } } },
       ],
@@ -327,6 +327,7 @@ export default {
       evidence: ['nhs-worries'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'শ্বাস: ছোট, নরম, ধীরে ছাড়া।', still: 'pc-breath-4' },
     { text: 'পেশি: শক্ত, তারপর ঢিলা।', still: 'pc-muscle-2' },

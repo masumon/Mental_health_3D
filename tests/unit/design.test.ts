@@ -1,11 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { examples } from '../../src/content/examples.json';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EVIDENCE_IDS, contrast, tokens } from './design.helpers';
 import family from '../../src/content/family.json';
 import near from '../../src/content/near.json';
 import words from '../../src/content/search-words.json';
 import { TOPICS } from '../../src/content';
-import { holdBack, onPop, type Stack } from '../../src/ui/back';
+import { canGoBack, holdBack, onPop, step, type Stack } from '../../src/ui/back';
 import { ADULT, FEEL, FOR_ALL, NEAR, OPEN, find, fold, isOpen } from '../../src/ui/pick';
 
 const css = readFileSync('src/ui/styles.css', 'utf8');
@@ -25,6 +26,90 @@ describe('colours', () => {
   }
 });
 
+describe('one design for every page', () => {
+  const start = css.indexOf('* {\n  box-sizing');
+  const head = css.slice(0, start);
+  // Paper has its own sizes and is black on white.
+  const rest = [css.slice(start), ...['again', 'poster', 'problem'].map((f) => readFileSync(`src/ui/${f}.css`, 'utf8'))].join('\n');
+  const names = (of: RegExp) => new Set([...head.matchAll(of)].map((m) => m[1]!));
+  it('writes a colour, a corner, a letter size or a gap only in the shared set', () => {
+    expect(start).toBeGreaterThan(0);
+    expect(rest.match(/#[0-9a-f]{3,8}\b|rgba?\(\d[^)]*\)/gi) ?? [], 'colours').toEqual([]);
+    expect(rest.match(/radius: [^;]*[1-9][^;]*;/g) ?? [], 'corners').toEqual([]);
+    expect(rest.match(/font(-size)?: [^;]*\d(rem|em)\b[^;]*;/g) ?? [], 'letters').toEqual([]);
+    expect(rest.match(/box-shadow: [^;]*rgb\(0[^;]*;/g) ?? [], 'shadows').toEqual([]);
+    // 9mm is on paper; 34vh is the open middle of the first page lying down.
+    expect(
+      (rest.match(/\bgap: [^;]*\d[^;]*;/g) ?? []).filter((g) => !/9mm|34vh/.test(g)),
+      'gaps',
+    ).toEqual([]);
+  });
+  it('takes the room inside a box from the five gaps', () => {
+    // Longer numbers keep a place free for something else that lies there; the safe edges and half a dot have their own sum.
+    const own =
+      /padding: (104px 0 250px|var\(--g-s\) 90px 92px|calc\(\(var\(--tap\) - 4px\) \/ 2\) 0);|padding-inline: calc\(48px \+ 4\.5rem\);/;
+    const screen = rest.replace(readFileSync('src/ui/poster.css', 'utf8'), '');
+    expect((screen.match(/\bpadding[a-z-]*: [^;]*\dpx[^;]*;/g) ?? []).filter((p) => !own.test(p))).toEqual([]);
+  });
+  it('has one bar and one card of danger, and one word for a touch', () => {
+    for (const f of readdirSync('src/ui').filter((n) => n.endsWith('.tsx'))) {
+      const page = readFileSync(`src/ui/${f}`, 'utf8');
+      if (f !== 'Bar.tsx') expect(page, f).not.toMatch(/className="(top|sos|brand)"/);
+      if (f !== 'Places.tsx') expect(page, f).not.toMatch(/className="urgent/);
+      expect(page, f).not.toMatch(/ছুঁ|ছোঁ|চাপুন/);
+    }
+  });
+  it('keeps the set small', () => {
+    expect(names(/(--t-[\w-]+):/g).size, 'letter sizes').toBeLessThanOrEqual(7);
+    expect(names(/(--r-[\w-]+):/g).size, 'corners').toBeLessThanOrEqual(4);
+    expect(names(/(--[\w-]+): (?:#[0-9a-f]{6}|\d+ \d+ \d+);/g).size, 'colours at one time of day').toBeLessThanOrEqual(30);
+  });
+  it('has three heights of a line and four lengths of movement, and moves only place and opacity', () => {
+    expect([...names(/(--lh-[\w-]+):/g)]).toEqual(['--lh-head', '--lh-row', '--lh-read']);
+    expect([...head.matchAll(/(--[\w-]+): [\d.]+m?s;/g)].map((m) => m[1])).toEqual(['--press', '--turn', '--open', '--slow']);
+    expect(rest.match(/line-height: (?!var\(--lh-)[^;]*;/g) ?? [], 'heights').toEqual([]);
+    expect(rest.match(/font: \d[^;]*var\(--t-[\w-]+\)(?!\/var\(--lh-)[^;]*;/g) ?? [], 'heights beside a size').toEqual([]);
+    // The veil behind a sheet does not get the shared set in an older WebView, so it carries its own number.
+    expect(rest.replaceAll('var(--open, 320ms)', '').match(/(transition|animation)[^;]*\d(ms|s)\b[^;]*;/g) ?? [], 'lengths').toEqual([]);
+    expect(rest.match(/transition: (?!transform|opacity|none|\s)[^;]*;/g) ?? [], 'what moves').toEqual([]);
+    for (const [, frames] of rest.matchAll(/@keyframes \w+ \{([\s\S]*?)\n\}/g))
+      for (const [, what] of frames!.matchAll(/^\s+([\w-]+):/gm)) expect(['opacity', 'transform']).toContain(what);
+  });
+  it('keeps the colour of danger for help and danger', () => {
+    for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/--help/.test(rule!)) expect(of).toMatch(/\.(sos|call|warn|urgent)\b|\.doors a:first-child|\.calm \.first/);
+  });
+  it('gives the title of a page one size, or the larger one over a living picture', () => {
+    for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/\bh1\s*$/.test(of!) && /--t-/.test(rule!)) expect(rule, of).toMatch(/--t-(xxl|hero)/);
+  });
+  it('puts the button that reads a page aloud beside its title, and nowhere else', () => {
+    for (const f of readdirSync('src/ui').filter((n) => n.endsWith('.tsx'))) {
+      const page = readFileSync(`src/ui/${f}`, 'utf8');
+      const all = page.match(/<(Listen|Again)\b/g)?.length ?? 0;
+      const beside = page.match(/listen=\{[^<]*<(Listen|Again)\b/g)?.length ?? 0;
+      expect(beside, f).toBe(all);
+    }
+  });
+});
+describe('the small pictures', () => {
+  const files = readdirSync('public/icons');
+  it('has one for each name, light enough', () => {
+    const names = readFileSync('src/ui/icons.tsx', 'utf8')
+      .match(/PicName =\s*([^;]+);/)![1]!
+      .match(/\w+/g)!;
+    const likes = Object.keys(examples).map((n) => `like-${n}`);
+    expect(files.sort()).toEqual([...names, ...likes].map((n) => `${n}.webp`).sort());
+    const sizes = files.map((f) => readFileSync(`public/icons/${f}`).length);
+    // The familiar things of a story are shown larger than a sign, one at a time.
+    files.forEach((f, i) => expect(sizes[i], f).toBeLessThanOrEqual((f.startsWith('like-') ? 14 : 6) * 1024));
+    expect(sizes.reduce((a, b) => a + b)).toBeLessThanOrEqual(150 * 1024);
+  });
+  it('shows what is on its way, or did not come, in one way on every page', () => {
+    for (const f of readdirSync('src/ui').filter((n) => n.endsWith('.tsx') && n !== 'States.tsx'))
+      expect(readFileSync(`src/ui/${f}`, 'utf8'), f).not.toMatch(/fallback=\{<p|আনা গেল না|একটু অপেক্ষা করুন/);
+  });
+});
 describe('ways into a story', () => {
   const ids = new Set(TOPICS.map((t) => t.id));
   it('never puts a topic for adults beside anything a teenager sees', () => {
@@ -88,6 +173,45 @@ function fake(): Stack & { all: unknown[] } {
   };
   return s;
 }
+describe('the back button at the top', () => {
+  const history = () => {
+    const all: unknown[] = [null];
+    let at = 0;
+    return {
+      get state() {
+        return all[at];
+      },
+      replaceState(d: unknown) {
+        all[at] = d;
+      },
+      go(hash: string) {
+        all.length = ++at;
+        all.push(null);
+        step(hash, this);
+      },
+      swap(hash: string) {
+        all[at] = null;
+        step(hash, this);
+      },
+      back(hash: string) {
+        at--;
+        step(hash, this);
+      },
+    };
+  };
+  it('goes to the page before, never out of the app, and does not count hiding behind the calendar', () => {
+    const s = history();
+    step('#/feel', s);
+    expect(canGoBack(s)).toBe(false);
+    s.swap('#/calendar');
+    s.swap('#/feel');
+    expect(canGoBack(s)).toBe(false);
+    s.go('#/lesson/grief');
+    expect(canGoBack(s)).toBe(true);
+    s.back('#/feel');
+    expect(canGoBack(s)).toBe(false);
+  });
+});
 const later = () => new Promise((r) => setTimeout(r, 5));
 
 describe('the back button of the phone', () => {

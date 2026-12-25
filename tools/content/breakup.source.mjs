@@ -67,7 +67,7 @@ export default {
           cue: { ...into('person', person, { glow: [] }), paths: ['body-to-brain'] },
         },
         {
-          text: 'এক ছোট গবেষণায় সম্পর্ক ভাঙা মানুষকে পুরোনো ছবি দেখানো হয়েছিল।',
+          text: 'একটা ছোট গবেষণায়, সম্পর্ক ভেঙেছে এমন মানুষকে পুরোনো ছবি দেখানো হয়েছিল।',
           ev: ['kross-2011'],
           cue: { view: 'head', parts: hurt, cut: 1, paths: [], highlight: [], labels: [] },
         },
@@ -152,7 +152,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার কোনটা চেনা লাগে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'বারবার তার পাতা দেখি',
@@ -196,8 +196,8 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'কার্ড তিনটা একটা একটা করে ছুঁয়ে নামিয়ে রাখুন।',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        prompt: 'কার্ড তিনটা একটা একটা স্পর্শ করে নামিয়ে রাখুন।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         done: 'টান আলগা হলো। জানালায় ভোরের আলো।',
         cue: { view: 'cards', stage: { ...alone, poses: { hero: 'phone' }, glow: [] } },
         from: { stretch: 0.9, mood: 0.45, pale: 0.3 },
@@ -248,7 +248,7 @@ export default {
           cue: { view: 'wide', stage: { pale: 0.2 } },
         },
         {
-          text: 'তাই ঠাট্টা নয়। জিজ্ঞেস করুন, "আজ খেয়েছিস?" তারপর শুনুন।',
+          text: 'তাই ঠাট্টা নয়। জিজ্ঞেস করুন, “আজ খেয়েছিস?” তারপর শুনুন।',
           ev: ['nhs-helping-others'],
           cue: { view: 'near', stage: { pale: 0, poses: { hero: 'absent', near: 'toRight' } } },
         },
@@ -265,7 +265,7 @@ export default {
       segments: [
         { text: 'ছেলেরা এসব নিয়ে কাঁদে নাকি?', ev: [], ...tareq },
         {
-          text: 'কষ্ট ছেলে মেয়ে দেখে আসে না। কান্না চেপে রাখতে হবে, এমনও নয়।',
+          text: 'কষ্ট ছেলে-মেয়ে দেখে আসে না। কান্না চেপে রাখতে হবে, এমনও নয়।',
           ev: ['ccf-breakup', 'rcpsych-depression', 'cruse-men'],
           cue: { view: 'face' },
         },
@@ -409,7 +409,7 @@ export default {
     {
       term: 'ইনসুলা ও সিঙ্গুলেট',
       en: 'Insula and cingulate',
-      meaning: 'মস্তিষ্কের দুটো জায়গা। শরীরের ব্যথায় জাগে, এক ছোট গবেষণায় সম্পর্ক ভাঙার কষ্টেও জেগেছে।',
+      meaning: 'মস্তিষ্কের দুটো জায়গা। শরীরের ব্যথায় জাগে, একটা ছোট গবেষণায় সম্পর্ক ভাঙার কষ্টেও জেগেছে।',
       evidence: ['kross-2011'],
     },
     {
@@ -422,7 +422,7 @@ export default {
   checks: [
     {
       id: 'q1',
-      question: 'রাতে বার্তা পাঠাতে খুব ইচ্ছে হলে আগে কী?',
+      question: 'রাতে মেসেজ পাঠাতে খুব ইচ্ছে হলে আগে কী?',
       options: ['এখনই পাঠাব', 'ভরসার একজনকে ফোন করব', 'তার বন্ধুকে জিজ্ঞেস করব'],
       answer: 1,
       explain: 'টানটা একসময় নামে। তার আগে একজন পাশে থাকলে সহজ হয়।',
@@ -439,6 +439,7 @@ export default {
       evidence: ['who-depression', 'nhs-low-mood'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'এই কষ্ট সত্যি। শরীরেও লাগে।', still: 'br-body-2' },
     { text: 'পাতাটা কিছুদিন চোখের আড়ালে।', still: 'br-cards-3' },

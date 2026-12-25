@@ -1,5 +1,8 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { Lesson } from '../../src/lesson/schema';
 import { createVoices } from '../../src/narration/voices';
+import cast from '../../tools/voice/cast.json';
 
 const world = globalThis as { window?: unknown };
 
@@ -20,5 +23,24 @@ describe('the Android voice', () => {
     speak();
     expect(names).toHaveLength(2);
     expect(new Set(names).size).toBe(2);
+  });
+});
+
+describe('who speaks with which voice', () => {
+  it('has a minute to listen to: six kinds of voice, each with lines that are in the app and need no number read out', () => {
+    const all = new Map(
+      readdirSync('src/content/lessons').flatMap((f) =>
+        (JSON.parse(readFileSync(`src/content/lessons/${f}`, 'utf8')) as Lesson).scenes.flatMap((s) =>
+          s.segments.map((g) => [g.id, g.text] as const),
+        ),
+      ),
+    );
+    expect(Object.keys(cast.samples)).toEqual(['woman', 'man', 'girl', 'boy', 'old-woman', 'old-man']);
+    for (const [who, [voice, ...ids]] of Object.entries(cast.samples)) {
+      if (who.startsWith('old')) expect(Object.keys(cast.elders)).toContain(voice);
+      if (/girl|boy/.test(who)) expect(Object.keys(cast.children)).toContain(voice);
+      expect(ids.length, who).toBeGreaterThan(1);
+      for (const id of ids) expect(all.get(id), id).toMatch(/^[^০-৯0-9]+$/);
+    }
   });
 });

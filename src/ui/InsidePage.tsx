@@ -1,34 +1,41 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AgeId } from '../body/picture.mjs';
 import { BODY, moment } from '../content';
+import { MORE, withLayers } from '../content/bodyLayers';
 import type { Cause, Inside, InsideData } from '../content/inside';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import type { SceneState } from '../engine/types';
 import { hush, say } from '../narration/say';
 import { Sheet, SourceList } from './common';
 import { find, framesOf } from './frames';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
+import { Who } from './Who';
 import { ProblemPage } from './ProblemPage';
 import { SceneView } from './SceneView';
 import { bn, useSettings } from './settings';
-import { useBody, useEnlarged, useInside, useSex } from './useInside';
+import { useBody, useEnlarged, useInside, useLayers, useSex } from './useInside';
 
 /** "What is happening inside me, and why": one feeling, told by the moving body in a few short steps. `#/body/<id>` */
 export const InsidePage = ({ id }: { id: string }) => (id.startsWith('of-') ? <ProblemPage id={id.slice(3)} /> : <Feeling id={id} />);
 
 function Feeling({ id }: { id: string }) {
   useEnlarged();
-  const { data, failed } = useInside();
+  const { data, failed, again } = useInside();
   const x = data && find(data, id);
   if (data && x) return <Player x={x} data={data} />;
   return (
     <main className="lesson where" tabIndex={-1} data-scene="inside">
       <div className="over">
         <div className="heard" aria-live="polite">
-          {failed ? <p>এই অংশটা আনা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p> : data ? <p>এই পাতাটি নেই।</p> : <p>একটু অপেক্ষা করুন।</p>}
+          {failed ? <p>এই অংশটা আসেনি। ইন্টারনেট এলে আবার চেষ্টা করুন।</p> : data ? <p>এই পাতাটি নেই।</p> : <p>আসছে…</p>}
           {(failed || data) && (
             <p className="then">
-              <a className="btn" href="#/inside">
+              {failed && (
+                <button className="btn" onClick={again}>
+                  আবার চেষ্টা
+                </button>
+              )}
+              <a className={failed ? 'btn quiet' : 'btn'} href="#/inside">
                 সব অনুভূতি
               </a>
               <a className="btn quiet" href="#/calm">
@@ -60,10 +67,12 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
   const frame = frames[at]!;
   const last = at === frames.length - 1;
   const shown = asked ? frame.moment : 'at-rest';
+  const [live, setLive] = useState(0);
+  const [layers] = useLayers(engine, asked && frames.some((f) => f.moment in MORE), live);
   const state = useMemo<SceneState>(() => {
-    const m = moment(shown, age);
+    const m = layers === 'here' ? withLayers(shown, moment(shown, age)) : moment(shown, age);
     return { ...m, view: seen(m.view) };
-  }, [shown, age, seen]);
+  }, [shown, age, seen, layers]);
   const alarms = (x.doctor?.alarms ?? []).filter((a) => a !== 'harm').map((a) => data.alarms[a]!.text);
   const harm = x.doctor?.alarms.includes('harm');
   const who = BODY.ages.find((a) => a.id === age)!;
@@ -109,11 +118,12 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
         inset={inset}
         onSelect={() => {}}
         engine={engine}
+        onReady={() => setLive((n) => n + 1)}
         beats
       />
       <p className="stage-tag">
         <b>{x.name}</b>
-        <span>সরল করা দৃশ্য</span>
+        <span>সরল করা ছবি</span>
       </p>
       <div className="over" ref={over}>
         {!asked ? (
@@ -130,8 +140,8 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
               <a className="btn call" href="tel:999">
                 <Icon name="phone" /> ৯৯৯
               </a>
-              <button className="btn" onClick={() => setAsked(true)}>
-                এমন কিছু নেই, দেখি
+              <button className="btn glass" onClick={() => setAsked(true)}>
+                এমন কিছু নেই, দেখান
               </button>
             </div>
           </>
@@ -163,12 +173,12 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                 )}
                 {frame.kind === 'doctor' && harm && (
                   <a className="btn" href="#/help/alone">
-                    <Icon name="together" /> একা থাকবেন না
+                    <Pic name="together" /> একা থাকবেন না
                   </a>
                 )}
                 {last && (
                   <a className="btn" href="#/calm">
-                    <Icon name="leaf" /> একটু শান্ত হই
+                    <Pic name="lily" /> একটু শান্ত হই
                   </a>
                 )}
                 {last && (
@@ -179,18 +189,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
               </div>
             )}
             {!x.age && at < x.steps.length && x.group !== 'life' && (
-              <div className="spots ages" role="group" aria-label="কার শরীর">
-                {BODY.ages.map((a) => (
-                  <button key={a.id} aria-pressed={a.id === age} onClick={() => setAge(a.id)}>
-                    {a.name}
-                  </button>
-                ))}
-                {!x.body && age !== 'child' && (
-                  <button aria-pressed={sex === 'woman'} onClick={() => setSex(sex === 'woman' ? 'man' : 'woman')}>
-                    নারী
-                  </button>
-                )}
-              </div>
+              <Who age={age} setAge={setAge} sex={x.body ? undefined : sex} setSex={setSex} />
             )}
             {age !== 'adult' && at === 0 && (
               <p className="age-note" aria-live="polite">
@@ -206,7 +205,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                 </li>
               ))}
             </ol>
-            <div className="dock" role="group" aria-label="ধাপ নিয়ন্ত্রণ">
+            <div className="dock" role="group" aria-label="আগের ও পরের ধাপ">
               <button className="icon" onClick={() => go(at - 1)} disabled={at === 0} aria-label="আগের ধাপ">
                 <Icon name="prev" fill />
                 <small>আগের</small>
@@ -296,7 +295,7 @@ function More({
       </section>
       <details>
         <summary>এই ধাপের সূত্র</summary>
-        <SourceList ids={[...evidence, ...m.evidence]} />
+        <SourceList ids={[...new Set([...evidence, ...m.evidence, ...x.steps.flatMap((s) => MORE[s.moment ?? '']?.evidence ?? [])])]} />
       </details>
       <details>
         <summary>বাকি সব সূত্র</summary>

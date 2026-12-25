@@ -28,7 +28,7 @@ export default {
   ages: ['teen', 'adult'],
   sensitive: true,
   contentNote: 'এখানে অনলাইনে ভয় দেখানোর কথা আছে। কোনো ছবি দেখানো হয় না। চাইলে ভরসার একজনকে পাশে নিয়ে দেখুন। লিনা ও শিলা বানানো চরিত্র।',
-  objectives: ['ভয় দেখানো বার্তা এলে শরীর আর মাথায় কী হয়', 'কী করলে ভয় দেখানো মানুষটার হাত ছোট হয়', 'কেউ আপনাকে বললে প্রথম কথাটা কী হবে'],
+  objectives: ['ভয় দেখানো বার্তা এলে শরীর আর মাথায় কী হয়', 'কী করলে ভয় দেখানো মানুষটার জোর কমে', 'কেউ আপনাকে বললে প্রথম কথাটা কী হবে'],
   disclaimer:
     'সরল করা ব্যাখ্যার দৃশ্য। এটি আইনি পরামর্শ বা চিকিৎসার বিকল্প নয়। আইন ও সাহায্যের নিয়ম বদলাতে পারে, থানায় বা সহায়তার নম্বরে জেনে নিন।',
   scenes: [
@@ -43,7 +43,7 @@ export default {
         { text: 'রাত দশটা। লিনার পড়া প্রায় শেষ।', ev: [], cue: { ease: 5 } },
         { text: 'ফোনে একটা বার্তা আসে। অচেনা নাম।', ev: [], cue: { view: 'hand', stage: { poses: { hero: 'phone' } } } },
         {
-          text: '"তোমার একটা ছবি আমার কাছে আছে। কথা না শুনলে সবাই দেখবে।"',
+          text: '“তোমার একটা ছবি আমার কাছে আছে। কথা না শুনলে সবাই দেখবে।”',
           ev: [],
           cue: { view: 'face', ease: 6, physiology: fear, stage: { poses: { hero: 'startle' }, glow: ['hush'], mood: 0.2 } },
         },
@@ -115,7 +115,7 @@ export default {
           cue: { view: 'window', ease: 6, stage: { thoughts: ['বলা যাবে না'] } },
         },
         {
-          text: 'দোষ লিনার নয়। ছবিটা আসল হোক বা বানানো, দোষ যে ভয় দেখায় তার।',
+          text: 'দোষ লিনার নয়। ছবিটা আসল হোক বা বানানো, দোষ তার, যে ভয় দেখায়।',
           ev: ['ceop-blackmail', 'esafety-sextortion'],
           cue: { view: 'face', ease: 7, stage: { thoughts: [], mood: 0.2, pale: 0.1, glow: ['hush'], poses: { hero: 'absent' } } },
         },
@@ -150,7 +150,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার বা কাছের কারও সঙ্গে কোনটা মেলে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'কাউকে বলিনি',
@@ -187,10 +187,10 @@ export default {
       setting: 'urban',
       state: start('janala', 'wide', { ...alone, poses: { hero: 'wipe' }, glow: ['pay'], mood: 0.35, pale: 0.2 }, { physiology: fear }),
       segments: [
-        { text: 'প্রথম দমকা। "এখনই টাকা দাও।"', ev: [], cue: { ease: 3 } },
-        { text: 'দ্বিতীয় দমকা। "কাউকে বললে শেষ।"', ev: [], cue: { view: 'window', stage: { glow: ['pay', 'hush'], mood: 0.45 } } },
+        { text: 'প্রথম দমকা। “এখনই টাকা দাও।”', ev: [], cue: { ease: 3 } },
+        { text: 'দ্বিতীয় দমকা। “কাউকে বললে শেষ।”', ev: [], cue: { view: 'window', stage: { glow: ['pay', 'hush'], mood: 0.45 } } },
         {
-          text: 'তৃতীয়টা আসে নিজের ভেতর থেকে। "সব মুছে ফেলি। যেন কিছু হয়নি।"',
+          text: 'তৃতীয়টা আসে নিজের ভেতর থেকে। “সব মুছে ফেলি। যেন কিছু হয়নি।”',
           ev: [],
           cue: { view: 'wide', stage: { glow: ['pay', 'hush', 'erase'], mood: 0.5 } },
         },
@@ -198,8 +198,8 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'পাল্লা তিনটা ছুঁয়ে বন্ধ করুন।',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        prompt: 'পাল্লা তিনটা স্পর্শ করে বন্ধ করুন।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         done: 'হাওয়া থেমেছে। বাতির আলোটা আবার ঘরে ফিরেছে।',
         cue: { view: 'window', stage: { ...alone, poses: { hero: 'phone' }, glow: [] } },
         from: { stretch: 0.6, mood: 0.5, pale: 0.25 },
@@ -221,7 +221,7 @@ export default {
           {
             mark: 'hush',
             name: 'কাউকে বললে শেষ',
-            reply: 'উল্টো। বললেই সে একা আর আপনাকে ধরে রাখতে পারে না। একজনকে বলুন।',
+            reply: 'উল্টো। কাউকে বললেই তার জোর কমে যায়। একজনকে বলুন।',
             evidence: ['ceop-blackmail', 'unicef-sextortion'],
             cue: { view: 'wide', stage: { glow: ['lamp'], poses: { hero: 'sit' } } },
           },
@@ -254,7 +254,7 @@ export default {
           cue: { view: 'face', ease: 6, stage: { poses: { hero: 'wipe' }, glow: ['hush'], mood: 0.3 } },
         },
         {
-          text: 'লোকেও বলে, "ছবি দিয়েছে কেন? দোষ তো মেয়েরই।"',
+          text: 'লোকেও বলে, “ছবি দিয়েছে কেন? দোষ তো মেয়েরই।”',
           ev: [],
           cue: { view: 'window', stage: { glow: ['hush', 'pay'], mood: 0.4 } },
         },
@@ -352,7 +352,7 @@ export default {
         { physiology: calm },
       ),
       segments: [
-        { text: 'মা-ও শোনেন। "বকব ভেবেছিলি? আমিই ভুল বুঝেছি।"', ev: [], cue: { view: 'mother' } },
+        { text: 'মা-ও শোনেন। “বকব ভেবেছিলি? আমিই ভুল বুঝেছি।”', ev: [], cue: { view: 'mother' } },
         {
           text: 'আগে প্রমাণ রাখা: বার্তা, নাম, সময়। তারপর ব্লক।',
           ev: ['nca-sextortion', 'esafety-sextortion'],
@@ -364,7 +364,7 @@ export default {
           cue: { view: 'pair' },
         },
         {
-          text: 'আঠারোর আগে তোলা ছবি হলে "টেক ইট ডাউন"। ছবি না পাঠিয়েই কিছু অ্যাপে তা আটকাতে বলা যায়।',
+          text: 'আঠারোর আগে তোলা ছবি হলে “টেক ইট ডাউন”। ছবি না পাঠিয়েই কিছু অ্যাপে তা আটকাতে বলা যায়।',
           ev: ['takeitdown-faq'],
           cue: { view: 'sister' },
         },
@@ -380,7 +380,7 @@ export default {
         },
         { text: 'বয়স আঠারোর কম হলে শিশু সহায়তা, ১০৯৮।', ev: ['bd-1098', 'bd-children-act-2013'], cue: { view: 'wide' } },
       ],
-      note: 'টেক ইট ডাউন সব অ্যাপে কাজ করে না, আর ছবি পুরো মুছে যাবে এমন কথা দেয় না। আঠারোর পরে তোলা ছবির জন্য একই রকম সেবা আছে, নাম স্টপ এনসিআইআই।',
+      note: 'টেক ইট ডাউন সব অ্যাপে কাজ করে না। ছবি পুরো মুছে যাবে, এমন কথাও দেয় না। আঠারোর পরে তোলা ছবির জন্য একই রকম আরেকটা সেবা আছে, নাম স্টপ এনসিআইআই।',
     },
     {
       id: 'ot-help',
@@ -404,7 +404,7 @@ export default {
           cue: { view: 'talk', stage: { poses: { hero: 'toLeft', near: 'offerRight' } } },
         },
         {
-          text: 'এমন হলে ভয়, ঘুমহীনতা, মন খারাপ আসতে পারে। তাই দেরি নয়, কাউকে বলুন।',
+          text: 'এমন হলে ভয়, ঘুম না হওয়া, মন খারাপ আসতে পারে। তাই দেরি নয়, কাউকে বলুন।',
           ev: ['rahman-2023', 'nhs-low-mood'],
           cue: { view: 'pair' },
         },
@@ -460,7 +460,7 @@ export default {
     {
       term: 'অনলাইন ব্ল্যাকমেইল',
       en: 'Online blackmail (sextortion)',
-      meaning: 'ছবি বা গোপন কথা ছড়ানোর ভয় দেখিয়ে টাকা বা অন্য কিছু চাওয়া। দোষ যে ভয় দেখায় তার।',
+      meaning: 'ছবি বা গোপন কথা ছড়ানোর ভয় দেখিয়ে টাকা বা অন্য কিছু চাওয়া। দোষ তার, যে ভয় দেখায়।',
       evidence: ['nca-sextortion', 'ceop-blackmail'],
     },
     {
@@ -502,6 +502,7 @@ export default {
       evidence: ['unicef-sextortion', 'ceop-blackmail'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'তোমার দোষ না।', still: 'ot-told-4' },
     { text: 'টাকা নয়, উত্তর নয়। প্রমাণ রাখো।', still: 'ot-wind-3' },

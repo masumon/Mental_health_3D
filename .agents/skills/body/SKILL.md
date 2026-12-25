@@ -1,6 +1,6 @@
 ---
 name: body
-description: Shows what happens inside the body and why: brain, nerves, hormones, heart, breath, gut. Use for job 5 of the work list, #/body, #/inside, or an inside view in a story.
+description: 'Shows what happens inside the body and why: brain, nerves, hormones, heart, breath, gut. Use for job 5 of the work list, #/body, #/inside, or an inside view in a story.'
 ---
 
 # The body inside

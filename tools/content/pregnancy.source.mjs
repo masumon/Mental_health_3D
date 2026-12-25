@@ -20,7 +20,7 @@ export default {
   version: '0.4.0',
   title: 'গর্ভাবস্থা',
   subtitle: 'নাজমার ঘর',
-  audience: 'যিনি মা হতে চলেছেন, আর যাঁরা তাঁর স্বামী, শাশুড়ি, মা, বোন',
+  audience: 'যিনি মা হতে চলেছেন, আর তাঁর স্বামী, শাশুড়ি, মা, বোন',
   ages: ['teen', 'adult'],
   contentNote: 'গর্ভাবস্থার ভয় আর জরুরি লক্ষণের কথা আছে। প্রসব বা রক্ত দেখানো হয় না। নাজমা ও সেলিম বানানো চরিত্র।',
   objectives: ['গর্ভাবস্থায় মন কেন দোলে', 'আগে থেকে কী কী ঠিক রাখবেন', 'কোন লক্ষণে তখনই হাসপাতাল'],
@@ -62,7 +62,7 @@ export default {
           ev: [],
           cue: { view: 'belly', ease: 6, stage: { inside: 1, glow: ['belly'], poses: { hero: 'belly' } } },
         },
-        { text: 'ছোট্ট একটা হৃদয়। মায়ের হৃদয়ের চেয়ে দ্রুত চলে।', ev: ['leeds-fetal-heart'] },
+        { text: 'ছোট্ট একটা হৃৎপিণ্ড। মায়েরটার চেয়ে দ্রুত চলে।', ev: ['leeds-fetal-heart'] },
         {
           text: 'চব্বিশ সপ্তাহের কাছাকাছি সে মায়ের বুকের শব্দ শুনতে পায়।',
           ev: ['nhsinform-weeks'],
@@ -77,7 +77,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার শরীর এখন কী বলছে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         cue: { view: 'seat', stage: { poses: { hero: 'belly' } } },
         options: [
           {
@@ -153,7 +153,7 @@ export default {
           },
         },
         {
-          text: 'শরীরে রক্ত বাড়ে। মায়ের হৃদয়ও একটু জোরে চলে।',
+          text: 'শরীরে রক্ত বাড়ে। মায়ের হৃৎপিণ্ডও একটু জোরে চলে।',
           ev: ['oregon-pregnancy'],
           cue: { ...into('person', person, { glow: ['belly'] }), cut: 0, highlight: ['heart-ventricles'], labels: ['heart-ventricles'] },
         },
@@ -235,7 +235,7 @@ export default {
             text: 'কাল চেকআপে আমিও যাব।',
             fits: true,
             cue: { view: 'near', stage: { mood: 0, stretch: 0.5, poses: { hero: 'toLeft', near: 'offerRight' } } },
-            reply: 'পাশে থাকলে ভরসা মেলে। গ্রামের গবেষণায়, ঘরের কাজে সাহায্য পাওয়া মায়েদের উদ্বেগ কম দেখা গেছে।',
+            reply: 'পাশে থাকলে ভরসা মেলে। গ্রামের গবেষণায় দেখা গেছে, যে মায়েরা ঘরের কাজে সাহায্য পান, তাঁদের উদ্বেগ কম।',
             evidence: ['nasreen-2011', 'nhs-helping-others'],
           },
         ],
@@ -259,7 +259,7 @@ export default {
         },
         { text: 'কেউ বলেন, বেশি খেলে বাচ্চা বড় হয়ে যাবে।', ev: ['rangdin-food'], cue: { view: 'by', stage: { away: [] } } },
         {
-          text: 'পুষ্টির খাবার ঠিকমতো দরকার। মা অপুষ্টিতে ভুগলে বাচ্চা কম ওজনের হতে পারে।',
+          text: 'পুষ্টিকর খাবার ঠিকমতো খাওয়া দরকার। মা অপুষ্টিতে ভুগলে বাচ্চা কম ওজনের হতে পারে।',
           ev: ['who-preg-food'],
           cue: { view: 'belly', stage: { poses: { hero: 'belly' } } },
         },
@@ -315,10 +315,10 @@ export default {
       ],
       interaction: {
         type: 'settle',
-        prompt: 'নাজমার সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।',
+        prompt: 'নাজমার সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার স্পর্শ করুন।',
         cue: { ...into('person', { ...person, airways: 'solid' }, { stretch: 0.1 }), highlight: [], labels: [] },
         done: 'বৃষ্টি এখনো আছে। বুকটা একটু হালকা।',
-        note: 'ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না। মাথা ঘুরলে থামুন, নিজের মতো শ্বাস নিন।',
+        note: 'ছবিটা আপনার স্পর্শে চলে, আপনার শরীর মাপে না। মাথা ঘুরলে থামুন, নিজের মতো শ্বাস নিন।',
         rates: [98, 92, 86, 80, 76],
       },
     },
@@ -340,7 +340,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'ছয়টা জিনিস ছুঁয়ে দিন। একে একে সব তৈরি হবে।',
+        prompt: 'ছয়টা জিনিস স্পর্শ করুন। একে একে সব তৈরি হবে।',
         done: 'সব হাতের কাছে। ভ্যানটাও দরজায়।',
         note: 'আপনার এলাকার হাসপাতাল আর গাড়ির নম্বর আজই লিখে রাখুন।',
         cue: { view: 'ready', stage: { away: ['by'], poses: { hero: 'belly', near: 'toRight' } } },
@@ -370,7 +370,7 @@ export default {
           {
             mark: 'bag',
             name: 'ব্যাগ',
-            reply: 'বাচ্চাকে মোছা আর জড়ানোর পরিষ্কার কাপড়।',
+            reply: 'বাচ্চাকে মোছানো আর জড়ানোর পরিষ্কার কাপড়।',
             evidence: ['who-birth-plan'],
             cue: { view: 'ready' },
           },
@@ -402,7 +402,7 @@ export default {
         { text: 'প্রেশার মাপি। আপনার মনের খবরটাও বলুন।', ev: ['nhs-preg-mind'], ...doctor, cue: { view: 'doctor' } },
         { text: 'গর্ভাবস্থায় মনের কষ্ট হয় অনেকের। এর চিকিৎসা আছে।', ev: ['who-maternal-mind'], cue: { view: 'pair' } },
         {
-          text: 'রোজ কান্না, কিছুই ভালো না লাগা, ভয়ে দিন আটকে গেলে দেরি নয়।',
+          text: 'রোজ কান্না পেলে, কিছুই ভালো না লাগলে, বা ভয়ে দিন আটকে গেলে দেরি নয়।',
           ev: ['nhs-preg-mind', 'nhs-preg-tired', 'nhs-gad'],
           cue: { view: 'face' },
         },
@@ -418,8 +418,8 @@ export default {
           ev: ['who-adolescent-pregnancy'],
           cue: { view: 'face' },
         },
-        { text: 'কথা বলে চিকিৎসা আছে। ওষুধ লাগলে ডাক্তার বুঝে দেন।', ev: ['nhs-preg-mind'], cue: { view: 'talk' } },
-        { text: 'নিজে নিজে ওষুধ শুরু করবেন না। চলতি ওষুধ হঠাৎ বন্ধও নয়।', ev: ['nhs-preg-mind'], cue: { view: 'doctor' } },
+        { text: 'কথা বলার চিকিৎসা আছে। ওষুধ লাগলে ডাক্তার বুঝে দেন।', ev: ['nhs-preg-mind'], cue: { view: 'talk' } },
+        { text: 'নিজে নিজে ওষুধ শুরু করবেন না। যে ওষুধ চলছে, হঠাৎ বন্ধও করবেন না।', ev: ['nhs-preg-mind'], cue: { view: 'doctor' } },
         {
           text: 'আর বাঁচতে ইচ্ছে না করলে এখনই কাউকে বলুন। একা থাকবেন না।',
           ev: ['nhs-suicidal-thoughts', 'who-maternal-mind'],
@@ -454,7 +454,7 @@ export default {
         },
         {
           id: 'pr-danger-3b',
-          text: 'পেটে তীব্র ব্যথা। মুখ, হাত ফুলে যাওয়া।',
+          text: 'পেটে তীব্র ব্যথা। মুখ বা হাত ফুলে যাওয়া।',
           ev: ['cdc-maternal', 'dghs-danger'],
           cue: { view: 'pair', stage: { glow: ['hot-belly'], poses: { hero: 'cramp' } } },
         },
@@ -526,6 +526,7 @@ export default {
       evidence: ['nhs-baby-moves'],
     },
   ],
+  today: 2,
   summary: [
     { text: 'ভয় পাওয়া মানে খারাপ মা হওয়া নয়।', still: 'pr-drops-6' },
     { text: 'ভয়টা মুখে বলুন।', still: 'pr-say-3' },

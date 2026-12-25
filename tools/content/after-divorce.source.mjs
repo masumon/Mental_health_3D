@@ -121,7 +121,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'আপনার সঙ্গে কোনটা মেলে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'রাতে ঘুম আসে না',
@@ -227,7 +227,7 @@ export default {
     },
     {
       id: 'tl-man',
-      title: '"ভালো আছি"',
+      title: '“ভালো আছি”',
       beat: 'aftermath',
       lens: 'outside',
       setting: 'urban',
@@ -252,7 +252,7 @@ export default {
         },
         { text: 'ভালো না থাকলেও বলা যায়, বাবা। চা নিয়ে বসো।', ev: [], ...seller, cue: { view: 'tea' } },
         {
-          text: 'ফোনে মেয়ে। জাহিদ "মা কী করে?" জিজ্ঞেস করতে গিয়েও থামে।',
+          text: 'ফোনে মেয়ে। জাহিদ “মা কী করে?” জিজ্ঞেস করতে গিয়েও থামে।',
           ev: ['better-health-children'],
           cue: { view: 'from', stage: { poses: { near: 'call' } } },
         },
@@ -301,7 +301,7 @@ export default {
             text: 'কাল বাচ্চাটাকে স্কুলে আমি দিয়ে আসি?',
             fits: true,
             cue: { view: 'pair', stage: { stretch: 0, mood: 0, poses: { hero: 'toLeft', aunt: 'offerRight' } } },
-            reply: 'ছোট, সত্যিকারের কাজ। "কিছু লাগলে বোলো" কথাটার চেয়ে এটা নেওয়া সহজ।',
+            reply: 'ছোট, সত্যিকারের কাজ। “কিছু লাগলে বোলো” কথাটার চেয়ে এটা নেওয়া সহজ।',
             evidence: ['nhs-helping-others'],
           },
           {
@@ -315,14 +315,14 @@ export default {
             text: 'একদম ঠিক করেছ। ও মানুষটাই খারাপ।',
             fits: false,
             cue: { view: 'pair', stage: { stretch: 0.6, mood: 0.2, poses: { hero: 'absent', aunt: 'toRight' } } },
-            reply: 'রায় দিলে মানুষ মন খুলতে পারেন না। আর সন্তান শুনলে তার দুজনকেই ভালোবাসাটা কঠিন হয়।',
+            reply: 'রায় দিলে মানুষ মন খুলতে পারেন না। আর সন্তান শুনলে দুজনকেই ভালোবাসা তার জন্য কঠিন হয়।',
             evidence: ['healthdirect-divorce', 'nhs-helping-others'],
           },
           {
             text: 'কিছু বলতে হবে না। আমি একটু বসি।',
             fits: true,
             cue: { view: 'aunt', stage: { stretch: 0.1, mood: 0, poses: { hero: 'toLeft', aunt: 'sit' } } },
-            reply: 'সব চুপ একরকম নয়। কলপাড়ের চুপ দূরে ঠেলে, এই চুপ কাছে রাখে।',
+            reply: 'সব চুপ থাকা এক রকম নয়। কলপাড়ের চুপ দূরে ঠেলে, এই চুপ কাছে রাখে।',
             evidence: ['nhs-helping-others'],
           },
         ],
@@ -336,7 +336,7 @@ export default {
       setting: 'urban',
       state: start('adha', 'touch', { ...alone, poses: { hero: 'gaze' }, stretch: 0.9, mood: 0.2 }, { physiology: heavy }),
       segments: [
-        { text: 'খালি জায়গা একদিনে ভরে না। সময় লাগে।', ev: ['healthdirect-divorce'], cue: { ease: 5 } },
+        { text: 'খালি জায়গা এক দিনে ভরে না। সময় লাগে।', ev: ['healthdirect-divorce'], cue: { ease: 5 } },
         {
           text: 'সবকিছু হাতে নেই। একটা জায়গা আছে, একটা জিনিস আছে। সেখান থেকে শুরু।',
           ev: ['healthdirect-divorce'],
@@ -345,8 +345,8 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'দেয়ালের দাগ, তাক আর জানালা ছুঁয়ে দেখুন।',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        prompt: 'দেয়ালের দাগ, তাক আর জানালা স্পর্শ করে দেখুন।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         done: 'ঘরটা আগের মতো হয়নি। মৌসুমীর মতো হচ্ছে।',
         cue: { view: 'touch', stage: { ...alone, poses: { hero: 'around' }, glow: [] } },
         from: { stretch: 1, mood: 0.25, pale: 0 },
@@ -361,7 +361,7 @@ export default {
           {
             mark: 'rack',
             name: 'নিজের সেলাইয়ের বাক্স রাখুন',
-            reply: 'নিজের একটা কাজ, রোজ একটু। মন খারাপে সহজ কাজ দিয়ে শুরু করা ভালো।',
+            reply: 'নিজের একটা কাজ, রোজ একটু। মন খারাপ থাকলে সহজ কাজ দিয়ে শুরু করা ভালো।',
             evidence: ['nhs-low-mood'],
             cue: { view: 'touch', stage: { glow: ['dawn'] } },
           },
@@ -495,6 +495,7 @@ export default {
       evidence: ['nhs-helping-others'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'সংসার ভাঙলেও শোক হয়। শরীরও সাড়া দেয়।', still: 'tl-half-3' },
     { text: 'সন্তানকে বারবার বলুন: তোমার দোষ নেই।', still: 'tl-child-3' },
@@ -504,7 +505,7 @@ export default {
   safetyNotes: [
     'কেন আলাদা হলো বা দোষ কার, কোথাও বলা হয় না।',
     'কাউকে ফিরে যেতে বা সংসার ছাড়তে বলা হয় না। সিদ্ধান্ত যাঁর, তাঁর।',
-    'ঘরে নির্যাতন থাকলে ১০৯ আর জরুরি হলে ৯৯৯ বলা আছে। নির্যাতনের গল্প আলাদা পাঠে।',
+    'ঘরে নির্যাতন থাকলে ১০৯ আর জরুরি হলে ৯৯৯ বলা আছে। নির্যাতনের কথা আলাদা গল্পে আছে।',
     'সন্তানকে দিয়ে অন্য বাড়ির খোঁজ না নেওয়ার কথা আছে।',
     'আইনের ব্যাখ্যা দেওয়া হয়নি, শুধু সরকারি আইনি সহায়তার নম্বর আছে।',
     'যার বাঁচতে ইচ্ছে করে না, তার জন্য সাহায্যের পাতা এক চাপে খোলে। কোনো উপায়ের কথা নেই।',

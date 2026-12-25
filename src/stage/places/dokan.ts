@@ -533,7 +533,7 @@ const shop =
         by: { target: [-1.2, 1.3, 0.4], dir: [0.7, 0.03, 1], radius: 0.42, fov: 40 },
         hands: { target: [0, 0.66, 0.26], dir: [0.14, 0.42, 1], radius: 0.36, fov: 38 },
         phone: { target: [-0.56, 0.6, 0.06], dir: [0.2, 0.55, 1], radius: 0.34, fov: 38 },
-        shelves: { target: [-0.35, 1.25, BACK + 0.2], dir: [0.16, 0.02, 1], radius: 0.95, fov: 46 },
+        shelves: { target: [-0.35, 1.25, BACK + 0.2], dir: [0.16, 0.02, 1], radius: 0.95, fov: 46, deep: true },
         stream: { target: [0, 0.42, 0.62], dir: [0.16, 0.5, 1], radius: 0.95, fov: 48 },
         path: { target: [0, 0.14, 0.9], dir: [0.02, 1.0, 1], radius: 1.25, fov: 46 },
         door: { target: [SIDE - 0.2, 1.2, 0.9], dir: [-1, 0.03, 0.34], radius: 1.0, fov: 50 },

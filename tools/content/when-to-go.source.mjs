@@ -15,7 +15,7 @@ export default {
   audience: 'যিনি ভাবছেন যাব কি যাব না, আর তাঁর পরিবার',
   ages: ['teen', 'adult', 'older'],
   contentNote: 'স্ট্রোক, সন্তান হওয়ার পরের একটা জরুরি অসুখ আর মৃত্যুর কথা অল্প কথায় আছে। কিছু দেখানো হয় না।',
-  objectives: ['কোন কষ্টে ডাক্তার দেখাতে হয়', 'কোনটা আজই, কোনটা এখনই', '"আছর" ভেবে দেরি করলে কী ক্ষতি'],
+  objectives: ['কোন কষ্টে ডাক্তার দেখাতে হয়', 'কোনটা আজই, কোনটা এখনই', '“আছর” ভেবে দেরি করলে কী ক্ষতি'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।',
   scenes: [
     {
@@ -29,7 +29,7 @@ export default {
         { text: 'রহিমার মাসখানেক ধরে ঘুম নেই, খেতে ইচ্ছে করে না।', ev: [] },
         { text: 'আর কটা দিন দেখি।', ev: [], ...inner, cue: { view: 'face', stage: { thoughts: ['আর কটা দিন দেখি'] } } },
         {
-          text: 'এই "কটা দিন" অনেকের বেলায় বছর হয়ে যায়।',
+          text: 'এই “কটা দিন” অনেকের বেলায় বছর হয়ে যায়।',
           ev: ['who-simh-bd-2020', 'bd-services-2021'],
           cue: { view: 'wide', physiology: rising, ease: 6 },
         },
@@ -60,7 +60,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'কোনটা আপনার বা কাছের কারও সঙ্গে মেলে?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'কয়েক দিন ধরে মন ভালো নেই',
@@ -103,7 +103,7 @@ export default {
           ev: ['nhs-stroke', 'bd-999'],
           cue: { ...back('face', { poses: { hero: 'press' } }), overlay: 'emergency' },
         },
-        { text: 'এগুলো "টেনশন" বলে ফেলে রাখবেন না।', ev: ['nhs-stroke', 'nhs-chest-pain'], cue: { view: 'pair' } },
+        { text: 'এগুলো “টেনশন” বলে ফেলে রাখবেন না।', ev: ['nhs-stroke', 'nhs-chest-pain'], cue: { view: 'pair' } },
       ],
     },
     {
@@ -114,7 +114,7 @@ export default {
       setting: 'urban',
       state: start('atur', 'three', birth, { physiology: rising }),
       segments: [
-        { text: 'সন্তান হওয়ার সাত দিন। মা একদম ঘুমান না, এলোমেলো বলেন।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'] },
+        { text: 'সন্তান হয়েছে সাত দিন। মা একদম ঘুমান না, এলোমেলো বলেন।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'] },
         { text: 'যা নেই, তা দেখেন বা শোনেন।', ev: ['nhs-postpartum-psychosis'], cue: { view: 'face' } },
         { text: 'কেউ বলেন, আছর লেগেছে।', ev: ['who-simh-bd-2020'], cue: { view: 'by' } },
         { text: 'এটা একটা অসুখ। খুব দ্রুত বাড়ে।', ev: ['nhs-postpartum-psychosis', 'rcpsych-pp-carers'], cue: { view: 'pair' } },
@@ -248,7 +248,7 @@ export default {
       segments: [
         { text: 'রবিবার যাব। তুই সঙ্গে চল।', ev: [], voice: 'other', who: 'hero' },
         { text: 'চলো।', ev: [], ...near, cue: { view: 'near' } },
-        { text: 'দেরি হয়ে গেছে মনে হলেও, আজকেরটাই সবচেয়ে কাছের দিন।', ev: [], cue: { view: 'wide' } },
+        { text: 'দেরি হয়ে গেছে মনে হলেও, শুরু করার সবচেয়ে কাছের দিন আজই।', ev: [], cue: { view: 'wide' } },
       ],
     },
   ],
@@ -263,7 +263,7 @@ export default {
     {
       term: 'হঠাৎ বিভ্রান্তি',
       en: 'Sudden confusion',
-      meaning: 'কয়েক ঘণ্টা বা দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।',
+      meaning: 'কয়েক ঘণ্টা বা কয়েক দিনে এলোমেলো হয়ে যাওয়া। শরীরের বড় সমস্যার লক্ষণ হতে পারে। এখনই হাসপাতাল।',
       evidence: ['nhs-confusion', 'nhs-wales-confusion', 'healthdirect-delirium'],
     },
   ],
@@ -287,6 +287,7 @@ export default {
       evidence: ['nhs-low-mood'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'দুই সপ্তাহ পেরোলে বা কাজ আটকালে ডাক্তার।', still: 'wg-signs-2' },
     { text: 'নতুন মা হঠাৎ এলোমেলো হলে আজই হাসপাতাল।', still: 'wg-mother-5' },
@@ -296,7 +297,7 @@ export default {
   safetyNotes: [
     'চরিত্র ও সংলাপ সাজানো, কোনো আসল মানুষের উদ্ধৃতি নয়।',
     'মৃত্যুর কথা একবার, সংখ্যাসহ, আর সঙ্গে সঙ্গে কী করা যায় বলা হয়েছে। বিশ্বের হিসাব, দেশের নয়।',
-    '"মা আর বাচ্চার সঙ্গে একজন থাকুন" আমাদের সাবধানী পরামর্শ, বিশেষজ্ঞ দেখবেন।',
+    '“মা আর বাচ্চার সঙ্গে একজন থাকুন” আমাদের সাবধানী পরামর্শ, বিশেষজ্ঞ দেখবেন।',
     'হাসপাতালের সময় ও কেন্দ্রের নাম সরকারি পাতায় ২০২৬-১২-২৩ তারিখে দেখা।',
   ],
   review: {

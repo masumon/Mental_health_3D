@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <bool name="day">true</bool>
     <color name="ink">#14232b</color>
     <style name="App" parent="@android:style/Theme.Material.NoActionBar">
         <!-- The first thing seen: the same night colour the app opens on, with the mark in the middle. No sudden white. -->
@@ -7,5 +8,7 @@
         <item name="android:statusBarColor">@color/ink</item>
         <item name="android:navigationBarColor">@color/ink</item>
         <item name="android:colorBackground">@color/ink</item>
+        <!-- The page asks the phone "light or dark?", and Android answers with this theme, not with the phone's own setting. Left out, it was always night here. -->
+        <item name="android:isLightTheme">@bool/day</item>
     </style>
 </resources>

@@ -21,6 +21,8 @@ export interface Inside {
   name: string;
   words: string[];
   group: string;
+  /** The moment whose picture stands beside its name in a list, each row its own. */
+  pic: string;
   steps: InsideStep[];
   /** Only in this body: a woman's, or one that carries a child. */
   body?: 'woman' | 'expecting';

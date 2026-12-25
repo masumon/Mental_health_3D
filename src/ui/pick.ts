@@ -11,6 +11,49 @@ export const OPEN = FOR_ALL.filter(isOpen);
 export const LATER = FOR_ALL.filter((t) => !isOpen(t));
 export const FEEL = OPEN.filter((t) => t.feels?.length);
 
+/** The body parts a story can be felt in, as said on its card. */
+export const PLACE: Record<string, string> = {
+  head: 'মাথায়',
+  face: 'মুখে',
+  neck: 'ঘাড়ে, গলায়',
+  chest: 'বুকে',
+  belly: 'পেটে',
+  back: 'পিঠে',
+  hands: 'হাতে',
+  whole: 'সারা শরীরে',
+};
+/**
+ * The places asked on both pages of feelings, with one name and one order on each: here the stories a place covers, in inside.json
+ * its signs. `also` is a story felt there too, and which of its own words say so.
+ */
+export const SPOTS: { id: string; name: string; of: string[]; also?: Record<string, number> }[] = [
+  { id: 'head', name: 'মাথা', of: ['head'] },
+  { id: 'breath', name: 'শ্বাস, গলা', of: ['neck'], also: { 'panic-inside': 1 } },
+  { id: 'chest', name: 'বুক', of: ['chest'] },
+  { id: 'belly', name: 'পেট', of: ['belly'] },
+  { id: 'shoulders', name: 'কাঁধ, হাত', of: ['hands'] },
+  { id: 'whole', name: 'সারা শরীর', of: ['whole', 'back'] },
+  { id: 'mind', name: 'মন', of: ['face'] },
+];
+/** The first of each place, then the second of each: the first cards cover the whole body. */
+export const mixed = <T>(by: T[][]): T[] =>
+  Array.from({ length: Math.max(0, ...by.map((of) => of.length)) }, (_, i) => by.flatMap((of) => of[i] ?? [])).flat();
+/**
+ * The picture that stands for a group: a face that can be seen, no words in the scene, and no two alike.
+ * A group not named here shows its first story that has a picture.
+ */
+const FACE: Record<string, string> = {
+  mind: 'in-onset-2',
+  home: 'pp-lamp-2',
+  mistaken: 'ep-onset-3',
+  work: 'an-road-2',
+  young: 'cf-torch-1',
+  habit: 'om-mother-4',
+  loss: 'oa-onset-2',
+  care: 'wh-friend-3',
+};
+export const faceOf = (group: string) => FACE[group] ?? OPEN.find((t) => t.group === group && t.still)?.still;
+
 export interface Seen {
   sees: string[];
   taken: string;
@@ -56,3 +99,7 @@ export function find(text: string, list: Topic[] = FOR_ALL): Topic[] {
       })
     : list;
 }
+
+/** Words of someone who may be in danger: people come before stories. Read after `fold`, so that spellings count as one. */
+const GRAVE = /(^| )(মর(ে|ত|ব|া|ন|ি)|বাচ(ত|ব|া|ি)|আত্মহ|সেস কর|সুইসাইড|suicide)/;
+export const grave = (text: string) => GRAVE.test(fold(text));

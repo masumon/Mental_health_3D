@@ -32,7 +32,7 @@
         [0.045, 1.69, -0.025],
         [-0.045, 1.69, -0.025]
       ],
-      "info": "শরীর নড়ানোর নির্দেশ দেয় এবং স্পর্শ, ব্যথা ও তাপমাত্রার খবর গ্রহণ করে।",
+      "info": "শরীর নাড়ানোর নির্দেশ দেয়। স্পর্শ, ব্যথা আর ঠান্ডা-গরমের খবরও এখানে আসে।",
       "evidence": ["ninds-brain", "openstax-cns"]
     },
     {
@@ -49,7 +49,7 @@
         [0.045, 1.675, -0.07],
         [-0.045, 1.675, -0.07]
       ],
-      "info": "স্বাদ ও স্পর্শের মতো অনুভূতির খবর বুঝতে এবং পড়া ও হিসাবের কাজে সাহায্য করে।",
+      "info": "স্বাদ ও স্পর্শের মতো অনুভূতির খবর বুঝতে সাহায্য করে। পড়া আর হিসাবের কাজেও লাগে।",
       "evidence": ["ninds-brain"]
     },
     {
@@ -83,7 +83,7 @@
         [0.025, 1.625, -0.1],
         [-0.025, 1.625, -0.1]
       ],
-      "info": "চোখ থেকে আসা খবর বিশ্লেষণ করে।",
+      "info": "চোখ থেকে আসা খবর বোঝে।",
       "evidence": ["ninds-brain"]
     },
     {
@@ -100,7 +100,7 @@
         [0.03, 1.66, -0.03],
         [-0.03, 1.66, -0.03]
       ],
-      "info": "মস্তিষ্কের এক অংশ থেকে আরেক অংশে খবর নিয়ে যাওয়া স্নায়ুতন্তুর গুচ্ছ।",
+      "info": "স্নায়ুর সরু তারের গুচ্ছ। মস্তিষ্কের এক অংশের খবর আরেক অংশে নিয়ে যায়।",
       "evidence": ["openstax-cns"]
     },
     {
@@ -114,7 +114,7 @@
       "cuttable": true,
       "group": "network",
       "anchors": [[-0.006, 1.664, 0.02]],
-      "info": "শরীরের ভেতরের অবস্থার খবর আর আবেগ নিয়ে কাজ করা নেটওয়ার্কের একটি অংশ।",
+      "info": "শরীরের ভেতরের খবর আর আবেগ নিয়ে কয়েকটা অংশ মিলে কাজ করে। এটি তার একটি।",
       "evidence": ["khalsa-2018", "kyriakoulis-2025"]
     },
     {
@@ -127,10 +127,10 @@
       "texture": "cortex",
       "group": "network",
       "anchors": [
-        [0.042, 1.643, 0.0],
-        [-0.042, 1.643, 0.0]
+        [0.042, 1.643, 0],
+        [-0.042, 1.643, 0]
       ],
-      "info": "হৃৎস্পন্দন বা শ্বাসের মতো শরীরের ভেতরের খবর গ্রহণ ও বিশ্লেষণের একটি গুরুত্বপূর্ণ জায়গা।",
+      "info": "হৃৎস্পন্দন বা শ্বাসের মতো শরীরের ভেতরের খবর বোঝার একটা বড় জায়গা।",
       "evidence": ["khalsa-2018"]
     },
     {
@@ -143,7 +143,7 @@
       "texture": "none",
       "group": "deep",
       "anchors": [[0.002, 1.656, -0.01]],
-      "info": "মস্তিষ্কের বাঁ ও ডান পাশকে যুক্ত করা স্নায়ুতন্তুর সেতু।",
+      "info": "স্নায়ুর তারের সেতু। মস্তিষ্কের বাঁ আর ডান পাশকে জুড়ে রাখে।",
       "evidence": ["openstax-cns"]
     },
     {
@@ -159,7 +159,7 @@
         [0.012, 1.638, -0.02],
         [-0.012, 1.638, -0.02]
       ],
-      "info": "শরীর ও ইন্দ্রিয় থেকে আসা খবর মস্তিষ্কের অন্য অংশে পৌঁছে দেওয়ার কেন্দ্র।",
+      "info": "শরীর ও ইন্দ্রিয় থেকে আসা খবর মস্তিষ্কের অন্য অংশে পৌঁছে দেয়।",
       "evidence": ["ninds-brain"]
     },
     {
@@ -175,7 +175,7 @@
         [0.031, 1.617, -0.022],
         [-0.031, 1.617, -0.022]
       ],
-      "info": "স্মৃতি তৈরি ও মনে করার কাজে সাহায্য করে।",
+      "info": "নতুন স্মৃতি রাখতে আর পরে মনে করতে সাহায্য করে।",
       "evidence": ["ninds-brain"]
     },
     {
@@ -188,10 +188,10 @@
       "texture": "organ",
       "group": "network",
       "anchors": [
-        [0.025, 1.617, 0.0],
-        [-0.025, 1.617, 0.0]
+        [0.025, 1.617, 0],
+        [-0.025, 1.617, 0]
       ],
-      "info": "সম্ভাব্য বিপদ শনাক্ত করা ও শরীরকে সাড়া দিতে প্রস্তুত করার নেটওয়ার্কের একটি অংশ। এটি একা ভয় বা প্যানিক তৈরি করে না: অ্যামিগডালা নষ্ট হয়ে যাওয়া তিনজন মানুষেরও গবেষণাগারে প্যানিক হয়েছিল।",
+      "info": "কয়েকটা অংশ মিলে বিপদ হতে পারে কি না বোঝে, শরীরকে তৈরি করে। এটি তার একটি। এটি একা ভয় বা প্যানিক তৈরি করে না। অ্যামিগডালা নষ্ট হয়ে গেছে, এমন তিনজন মানুষেরও গবেষণাগারে প্যানিক হয়েছিল।",
       "evidence": ["kyriakoulis-2025", "fanselow-2018", "feinstein-2013"]
     },
     {
@@ -204,7 +204,7 @@
       "texture": "organ",
       "group": "network",
       "anchors": [[0.005, 1.619, 0.001]],
-      "info": "শরীরের ভেতরের ভারসাম্য ও চাপের সাড়া নিয়ন্ত্রণে মস্তিষ্ক আর শরীরের মধ্যে সংযোগ রাখে।",
+      "info": "মস্তিষ্ক আর শরীরের মধ্যে যোগ রাখে। শরীরের ভেতরের ভারসাম্য আর চাপের সাড়া সামলায়।",
       "evidence": ["ninds-brain", "apa-stress"]
     },
     {
@@ -216,7 +216,7 @@
       "roughness": 0.5,
       "texture": "organ",
       "group": "deep",
-      "anchors": [[0.0, 1.606, 0.007]],
+      "anchors": [[0, 1.606, 0.007]],
       "info": "হাইপোথ্যালামাসের নির্দেশে নানা হরমোন ছাড়ে।",
       "evidence": ["apa-stress", "openstax-adrenal"]
     },
@@ -230,7 +230,7 @@
       "texture": "organ",
       "group": "network",
       "anchors": [[0.008, 1.585, -0.018]],
-      "info": "শ্বাস ও হৃৎস্পন্দনের মতো স্বয়ংক্রিয় কাজ চালায় এবং মস্তিষ্ককে শরীরের সঙ্গে যুক্ত রাখে।",
+      "info": "শ্বাস ও হৃৎস্পন্দনের মতো যেসব কাজ নিজে থেকে চলে, সেগুলো চালায়। মস্তিষ্ককে শরীরের সঙ্গে জুড়ে রাখে।",
       "evidence": ["ninds-brain", "kyriakoulis-2025"]
     },
     {
@@ -246,7 +246,7 @@
         [0.03, 1.59, -0.07],
         [-0.03, 1.59, -0.07]
       ],
-      "info": "নড়াচড়ার সমন্বয় ও শরীরের ভারসাম্য রাখতে সাহায্য করে।",
+      "info": "নড়াচড়া গুছিয়ে করতে আর শরীরের টাল ঠিক রাখতে সাহায্য করে।",
       "evidence": ["ninds-brain", "openstax-cns"]
     },
     {
@@ -259,8 +259,8 @@
       "motion": "skin",
       "texture": "none",
       "group": "shell",
-      "anchors": [[0.0, 1.55, 0.09]],
-      "info": "শরীরের বাইরের আবরণ। এখানে শুধু শরীরের সীমারেখা বোঝাতে স্বচ্ছভাবে দেখানো হয়েছে।",
+      "anchors": [[0, 1.55, 0.09]],
+      "info": "শরীরের বাইরের আবরণ। এখানে কাচের মতো দেখানো, শুধু শরীরের সীমা বোঝাতে।",
       "evidence": ["bodyparts3d"]
     },
     {
@@ -273,7 +273,7 @@
       "texture": "bone",
       "group": "bone",
       "anchors": [[0.045, 1.66, 0.06]],
-      "info": "মস্তিষ্ককে ঘিরে থাকা হাড়। এখানে মস্তিষ্কের অবস্থান বোঝাতে দেখানো হয়েছে।",
+      "info": "মস্তিষ্ককে ঘিরে থাকা হাড়। মস্তিষ্ক কোথায় আছে, তা বোঝাতে দেখানো।",
       "evidence": ["bodyparts3d"]
     },
     {
@@ -285,8 +285,8 @@
       "roughness": 0.75,
       "texture": "bone",
       "group": "bone",
-      "anchors": [[0.0, 1.42, -0.05]],
-      "info": "এর ভেতর দিয়ে সুষুম্নাকাণ্ড যায়, যা মস্তিষ্কের নির্দেশ শরীরে পৌঁছে দেয়।",
+      "anchors": [[0, 1.42, -0.05]],
+      "info": "এর ভেতর দিয়ে সুষুম্নাকাণ্ড যায়। মস্তিষ্কের নির্দেশ সেই পথে শরীরে পৌঁছায়।",
       "evidence": ["openstax-ans"]
     },
     {
@@ -303,7 +303,7 @@
         [0.09, 1.24, 0.075],
         [-0.09, 1.24, 0.075]
       ],
-      "info": "হৃৎপিণ্ড ও ফুসফুসকে ঘিরে রাখে এবং শ্বাস নেওয়ার সময় ওপরে ও বাইরে সরে।",
+      "info": "হৃৎপিণ্ড ও ফুসফুসকে ঘিরে রাখে। শ্বাস নেওয়ার সময় ওপরে ও বাইরে সরে।",
       "evidence": ["openstax-breathing"]
     },
     {
@@ -316,7 +316,7 @@
       "texture": "bone",
       "group": "bone",
       "anchors": [[0.12, 1.41, 0.01]],
-      "info": "কলারবোন ও কাঁধের পাখনার হাড়। এখানে ঘাড় ও কাঁধের পেশির অবস্থান বোঝাতে দেখানো হয়েছে।",
+      "info": "কলারবোন ও কাঁধের পাখনার হাড়। ঘাড় ও কাঁধের পেশি কোথায়, তা বোঝাতে দেখানো।",
       "evidence": ["bodyparts3d"]
     },
     {
@@ -333,7 +333,7 @@
         [0.075, 1.435, -0.05],
         [-0.075, 1.435, -0.05]
       ],
-      "info": "চাপের সময় শরীরের পেশি শক্ত হয়ে যায়। ঘাড় ও কাঁধে তা অনেকেই টের পান।",
+      "info": "চাপের সময় শরীরের পেশি শক্ত হয়ে যায়। অনেকে সেটা ঘাড়ে আর কাঁধে টের পান।",
       "evidence": ["apa-stress"]
     },
     {
@@ -347,7 +347,7 @@
       "texture": "muscle",
       "group": "heart",
       "anchors": [[0.04, 1.29, 0.065]],
-      "info": "নিচের দুটি প্রকোষ্ঠ। এরা সংকুচিত হয়ে ফুসফুসে ও সারা শরীরে রক্ত পাঠায়।",
+      "info": "নিচের দুটি কুঠুরি। চেপে ছোট হয়ে ফুসফুসে ও সারা শরীরে রক্ত পাঠায়।",
       "evidence": ["openstax-heart", "nakatani-2011"]
     },
     {
@@ -364,7 +364,7 @@
         [-0.025, 1.32, 0.035],
         [0.04, 1.335, 0.01]
       ],
-      "info": "ওপরের দুটি প্রকোষ্ঠ। রক্ত এখানে এসে জমা হয়, তারপর নিলয়ে যায়।",
+      "info": "ওপরের দুটি কুঠুরি। রক্ত এখানে এসে জমা হয়, তারপর নিলয়ে যায়।",
       "evidence": ["openstax-heart"]
     },
     {
@@ -378,7 +378,7 @@
       "texture": "none",
       "group": "heart",
       "anchors": [[0.03, 1.31, 0.07]],
-      "info": "হৃৎপিণ্ডের পেশিকে রক্ত জোগায়। এখানে রক্ত চলাচল আটকে গেলে হার্ট অ্যাটাক হয়, যা প্যানিক অ্যাটাক থেকে আলাদা এবং জরুরি অবস্থা।",
+      "info": "হৃৎপিণ্ডের পেশিকে রক্ত জোগায়। এখানে রক্ত চলাচল আটকে গেলে হার্ট অ্যাটাক হয়। সেটা প্যানিক অ্যাটাক থেকে আলাদা, আর জরুরি অবস্থা।",
       "evidence": ["nhs-heart-attack"]
     },
     {
@@ -391,7 +391,7 @@
       "motion": "vessel",
       "texture": "none",
       "group": "vessel",
-      "anchors": [[0.018, 1.38, 0.0]],
+      "anchors": [[0.018, 1.38, 0]],
       "info": "হৃৎপিণ্ড থেকে অক্সিজেনভরা রক্ত সারা শরীরে নিয়ে যায়।",
       "evidence": ["openstax-heart"]
     },
@@ -406,7 +406,7 @@
       "texture": "none",
       "group": "vessel",
       "anchors": [[0.03, 1.365, 0.035]],
-      "info": "ডান নিলয় থেকে রক্ত ফুসফুসে নেয়। এই রক্তে অক্সিজেন কম, তাই ধমনি হলেও নীল রঙে দেখানো হয়েছে। রঙ শুধু চেনার জন্য।",
+      "info": "ডান নিলয় থেকে রক্ত ফুসফুসে নেয়। এই রক্তে অক্সিজেন কম, তাই ধমনি হলেও নীল রঙে দেখানো হয়েছে। রং শুধু চেনার জন্য।",
       "evidence": ["openstax-heart"]
     },
     {
@@ -454,7 +454,7 @@
         [0.05, 1.25, 0.04],
         [-0.05, 1.25, 0.04]
       ],
-      "info": "শ্বাস নেওয়ার প্রধান পেশি। সংকুচিত হলে নিচে নামে, তখন ফুসফুসে বাতাস ঢোকে।",
+      "info": "শ্বাস নেওয়ার প্রধান পেশি। টান হলে নিচে নামে, তখন ফুসফুসে বাতাস ঢোকে।",
       "evidence": ["openstax-breathing"]
     },
     {
@@ -486,7 +486,7 @@
         [0.06, 1.1, -0.015],
         [-0.06, 1.1, -0.015]
       ],
-      "info": "রক্ত ছেঁকে প্রস্রাব তৈরি করে। এখানে অ্যাড্রিনাল গ্রন্থির অবস্থান বোঝাতে দেখানো হয়েছে।",
+      "info": "রক্ত ছেঁকে প্রস্রাব তৈরি করে। অ্যাড্রিনাল গ্রন্থি কোথায়, তা বোঝাতে দেখানো।",
       "evidence": ["openstax-adrenal"]
     },
     {
@@ -517,7 +517,7 @@
         [0.09, 1.33, 0.055],
         [-0.09, 1.33, 0.055]
       ],
-      "info": "শ্বাস নিলে ফোলে, ছাড়লে ছোট হয়। ডানে তিন ভাগ, বামে দুই। একজন সত্যিকার মানুষের ফুসফুস থেকে তৈরি, এই বুকের মাপে বসানো।",
+      "info": "শ্বাস নিলে ফোলে, ছাড়লে ছোট হয়। ডানে তিন ভাগ, বাঁয়ে দুই। একজন সত্যিকার মানুষের ফুসফুস থেকে তৈরি, এই বুকের মাপে বসানো।",
       "evidence": ["openstax-breathing"]
     },
     {
@@ -560,8 +560,8 @@
       "texture": "bone",
       "group": "bone",
       "anchors": [
-        [0.24, 1.0, -0.01],
-        [-0.24, 1.0, -0.01]
+        [0.24, 1, -0.01],
+        [-0.24, 1, -0.01]
       ],
       "info": "হাতের নড়াচড়া, কাঁপুনি আর ঝিনঝিন কোথায়, তা বোঝাতে আঁকা। হাড় নিজে কাঁপে না, পেশি কাঁপায়।",
       "evidence": ["bodyparts3d"]
@@ -594,7 +594,7 @@
         [0.018, 1.462, 0.01],
         [-0.018, 1.462, 0.01]
       ],
-      "info": "শরীর কত জোরে চলবে, তাতে হাত আছে। বেশি বা কম কাজ করলে মনের অসুখের মতো লাগতে পারে। আকার হাতে আঁকা।",
+      "info": "শরীর কত জোরে চলবে, তা ঠিক রাখতে সাহায্য করে। বেশি বা কম কাজ করলে মনের অসুখের মতো লাগতে পারে। আকার হাতে আঁকা।",
       "evidence": ["cleveland-thyroid"],
       "texture": "organ",
       "form": "thyroid"
@@ -727,8 +727,8 @@
       "roughness": 0.7,
       "group": "pelvis",
       "anchors": [
-        [0.1, 0.96, 0.0],
-        [-0.1, 0.96, 0.0]
+        [0.1, 0.96, 0],
+        [-0.1, 0.96, 0]
       ],
       "info": "পেটের নিচের অঙ্গগুলোকে ঘিরে রাখে।",
       "evidence": ["bodyparts3d"],
@@ -930,7 +930,7 @@
     {
       "id": "nerve-pockets",
       "asset": "body",
-      "name": "বার্তার থলি",
+      "name": "খবরের থলি",
       "term": "Synaptic vesicles",
       "color": "#8fb7d9",
       "roughness": 0.3,
@@ -951,7 +951,7 @@
       "roughness": 0.25,
       "group": "small",
       "anchors": [[0.004, 1.301, 0.034]],
-      "info": "ফাঁক পেরিয়ে ওপারে যায়, কাজ শেষে সরে যায়। অন্তত একশ রকম আছে।",
+      "info": "ফাঁক পেরিয়ে ওপারে যায়, কাজ শেষে সরে যায়। অন্তত একশো রকম আছে।",
       "evidence": ["cleveland-neurotransmitters"],
       "form": "nerve-messengers",
       "texture": "none",
@@ -961,13 +961,13 @@
     {
       "id": "nerve-doors",
       "asset": "body",
-      "name": "বার্তা নেওয়ার দরজা",
+      "name": "খবর নেওয়ার দরজা",
       "term": "Receptors",
       "color": "#7a5aa6",
       "roughness": 0.4,
       "group": "small",
       "anchors": [[-0.01, 1.2965, 0.034]],
-      "info": "প্রতিটা বার্তার আলাদা দরজা।",
+      "info": "প্রতিটা খবরের আলাদা দরজা।",
       "evidence": ["cleveland-neurotransmitters"],
       "form": "nerve-doors",
       "texture": "none"
@@ -981,7 +981,7 @@
       "roughness": 0.42,
       "group": "small",
       "anchors": [[0.022, 1.29, 0.034]],
-      "info": "বার্তা পেয়ে জাগে, বা শান্ত হয়।",
+      "info": "খবর পেয়ে জাগে, বা শান্ত হয়।",
       "evidence": ["cleveland-neurotransmitters"],
       "form": "nerve-next",
       "texture": "organ"
@@ -1027,6 +1027,350 @@
       "evidence": ["nhlbi-sleep"],
       "form": "night-dreams",
       "texture": "none"
+    },
+    {
+      "id": "skin-whole",
+      "asset": "layers",
+      "name": "পুরো শরীরের ত্বক",
+      "term": "Skin",
+      "color": "#7f553d",
+      "roughness": 0.7,
+      "texture": "none",
+      "group": "shell",
+      "anchors": [[0, 1.3, 0.12]],
+      "info": "শরীরের বাইরের আবরণ। কাপড়ের নিচের অংশ এই মডেলে নেই।",
+      "evidence": ["bodyparts3d"],
+      "motion": "skin"
+    },
+    {
+      "id": "lungi",
+      "asset": "layers",
+      "name": "লুঙ্গি",
+      "term": "Cloth",
+      "color": "#30545f",
+      "roughness": 0.95,
+      "texture": "none",
+      "group": "shell",
+      "anchors": [[0, 0.6, 0.12]],
+      "info": "পরনের কাপড়, হাতে আঁকা।",
+      "evidence": ["bodyparts3d"],
+      "wet": 0
+    },
+    {
+      "id": "leg-bones",
+      "asset": "layers",
+      "name": "পায়ের হাড়",
+      "term": "Femur, patella, tibia, fibula",
+      "color": "#e6dcc6",
+      "roughness": 0.75,
+      "texture": "bone",
+      "group": "bone",
+      "anchors": [
+        [0.1, 0.6, 0],
+        [-0.1, 0.6, 0]
+      ],
+      "info": "উরুর হাড় শরীরের সবচেয়ে লম্বা আর শক্ত হাড়।",
+      "evidence": ["openstax-leg-bones", "bodyparts3d"]
+    },
+    {
+      "id": "foot-bones",
+      "asset": "layers",
+      "name": "পায়ের পাতার হাড়",
+      "term": "Tarsals, metatarsals, phalanges",
+      "color": "#e6dcc6",
+      "roughness": 0.75,
+      "texture": "bone",
+      "group": "bone",
+      "anchors": [
+        [0.11, 0.05, 0.05],
+        [-0.11, 0.05, 0.05]
+      ],
+      "info": "এদের বাঁকানো গড়ন হাঁটা আর দৌড়ের ধাক্কা সামলায়।",
+      "evidence": ["openstax-leg-bones", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-hip",
+      "asset": "layers",
+      "name": "কোমরের পেশি",
+      "term": "Gluteal and deep hip muscles",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.1, 0.92, -0.08],
+        [-0.1, 0.92, -0.08]
+      ],
+      "info": "শরীরের সবচেয়ে বড় আর জোরালো পেশির কয়েকটা এখানে।",
+      "evidence": ["openstax-leg-muscles", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-thigh",
+      "asset": "layers",
+      "name": "উরুর পেশি",
+      "term": "Quadriceps, hamstrings, adductors",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.1, 0.65, 0.06],
+        [-0.1, 0.65, 0.06]
+      ],
+      "info": "হাঁটু সোজা করে আর ধরে রাখে। ভয়ে শরীর তৈরি হলে পেশিতে রক্ত বেশি যায়।",
+      "evidence": ["openstax-leg-muscles", "openstax-ans", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-calf-foot",
+      "asset": "layers",
+      "name": "পায়ের গোছার পেশি",
+      "term": "Calf, shin and foot muscles",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.11, 0.32, -0.05],
+        [-0.11, 0.32, -0.05]
+      ],
+      "info": "গোড়ালির সঙ্গে জোড়া। শরীর সোজা রাখা আর চলার কাজে লাগে।",
+      "evidence": ["openstax-leg-muscles", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-forearm-hand",
+      "asset": "layers",
+      "name": "হাতের পেশি",
+      "term": "Forearm and hand muscles",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.26, 1, 0.02],
+        [-0.26, 1, 0.02]
+      ],
+      "info": "কবজি, হাত আর আঙুল নাড়ায়।",
+      "evidence": ["openstax-arm-muscles", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-upper-arm",
+      "asset": "layers",
+      "name": "বাহুর পেশি",
+      "term": "Deltoid, biceps, triceps",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.2, 1.27, 0],
+        [-0.2, 1.27, 0]
+      ],
+      "info": "কাঁধ থেকে হাত তোলে, কনুই ভাঁজ আর সোজা করে।",
+      "evidence": ["openstax-arm-muscles", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-back",
+      "asset": "layers",
+      "name": "পিঠের পেশি",
+      "term": "Back muscles",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.06, 1.25, -0.1],
+        [-0.06, 1.25, -0.1]
+      ],
+      "info": "মেরুদণ্ড সোজা করে আর ধরে রাখে।",
+      "evidence": ["openstax-back-muscles", "bodyparts3d"]
+    },
+    {
+      "id": "muscles-chest",
+      "asset": "layers",
+      "name": "বুকের পেশি",
+      "term": "Pectoral and serratus muscles",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.08, 1.33, 0.08],
+        [-0.08, 1.33, 0.08]
+      ],
+      "info": "বাহু আর কাঁধ নাড়ায়।",
+      "evidence": ["openstax-arm-muscles", "bodyparts3d"],
+      "motion": "ribs"
+    },
+    {
+      "id": "muscles-belly",
+      "asset": "layers",
+      "name": "পেটের পাশের পেশি",
+      "term": "External oblique, linea alba",
+      "color": "#8f4038",
+      "roughness": 0.6,
+      "texture": "muscle",
+      "group": "muscle",
+      "anchors": [
+        [0.1, 1.08, 0.07],
+        [-0.1, 1.08, 0.07]
+      ],
+      "info": "শরীরের মাঝের অংশ বাঁকায় আর স্থির রাখে। পেটের সোজা পেশি এই মডেলে নেই।",
+      "evidence": ["openstax-trunk-muscles", "bodyparts3d"]
+    },
+    {
+      "id": "liver",
+      "asset": "layers",
+      "name": "লিভার",
+      "term": "Liver",
+      "color": "#8a4a3c",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "digest",
+      "anchors": [[-0.05, 1.2, 0.06]],
+      "info": "হজমের জন্য পিত্ত বানায়। দরকারে জমানো চিনি রক্তে ছাড়ে।",
+      "evidence": ["openstax-liver", "openstax-pancreas", "bodyparts3d"]
+    },
+    {
+      "id": "gallbladder",
+      "asset": "layers",
+      "name": "পিত্তথলি",
+      "term": "Gallbladder",
+      "color": "#7f9a57",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "digest",
+      "anchors": [[-0.045, 1.13, 0.06]],
+      "info": "পরের খাবার পর্যন্ত পিত্ত জমা রাখে।",
+      "evidence": ["openstax-liver", "bodyparts3d"]
+    },
+    {
+      "id": "pancreas",
+      "asset": "layers",
+      "name": "অগ্ন্যাশয়",
+      "term": "Pancreas",
+      "color": "#d9ab7c",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "digest",
+      "anchors": [[0, 1.12, 0.03]],
+      "info": "হজমের রস দেয়। ইনসুলিনও এখানে তৈরি হয়।",
+      "evidence": ["openstax-liver", "openstax-pancreas", "bodyparts3d"]
+    },
+    {
+      "id": "spleen",
+      "asset": "layers",
+      "name": "প্লীহা",
+      "term": "Spleen",
+      "color": "#8b4b5f",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "digest",
+      "anchors": [[0.09, 1.17, 0]],
+      "info": "রক্ত ছাঁকে, রোগজীবাণু সরায়।",
+      "evidence": ["openstax-immune", "bodyparts3d"]
+    },
+    {
+      "id": "thymus",
+      "asset": "layers",
+      "name": "থাইমাস",
+      "term": "Thymus",
+      "color": "#d9a59a",
+      "roughness": 0.5,
+      "texture": "organ",
+      "group": "throat",
+      "anchors": [[0, 1.38, 0.05]],
+      "info": "রোগ ঠেকানোর কোষ এখানে তৈরি হয়ে ওঠে। কৈশোরের পর এটি ছোট হতে থাকে।",
+      "evidence": ["openstax-immune", "bodyparts3d"]
+    },
+    {
+      "id": "gullet",
+      "asset": "layers",
+      "name": "খাবারের নালি",
+      "term": "Oesophagus",
+      "color": "#cf8f85",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "digest",
+      "anchors": [[0, 1.36, -0.01]],
+      "info": "গলা থেকে পাকস্থলীতে খাবার নামায়।",
+      "evidence": ["openstax-mouth", "bodyparts3d"]
+    },
+    {
+      "id": "tongue",
+      "asset": "layers",
+      "name": "জিভ",
+      "term": "Tongue",
+      "color": "#cf7f7a",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "face",
+      "anchors": [[0, 1.54, 0.06]],
+      "info": "স্বাদ, চিবানো, গেলা আর কথা বলায় লাগে।",
+      "evidence": ["openstax-mouth", "bodyparts3d"]
+    },
+    {
+      "id": "salivary-glands",
+      "asset": "layers",
+      "name": "লালার গ্রন্থি",
+      "term": "Salivary glands",
+      "color": "#dcae9a",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "face",
+      "anchors": [
+        [0.05, 1.55, 0.02],
+        [-0.05, 1.55, 0.02]
+      ],
+      "info": "লালা বানায়। চাপের সময় লালা কমে, তাই মুখ শুকিয়ে যায়।",
+      "evidence": ["openstax-mouth", "bodyparts3d"]
+    },
+    {
+      "id": "ureters",
+      "asset": "layers",
+      "name": "কিডনির নালি",
+      "term": "Ureters",
+      "color": "#d8b98f",
+      "roughness": 0.45,
+      "texture": "organ",
+      "group": "pelvis",
+      "anchors": [
+        [0.04, 1, 0],
+        [-0.04, 1, 0]
+      ],
+      "info": "কিডনি থেকে মূত্রথলিতে প্রস্রাব নামায়।",
+      "evidence": ["openstax-urine", "bodyparts3d"]
+    },
+    {
+      "id": "arteries-limbs",
+      "asset": "layers",
+      "name": "হাত-পায়ের ধমনি",
+      "term": "Arteries of the limbs",
+      "color": "#c4473f",
+      "roughness": 0.45,
+      "texture": "none",
+      "group": "vessel",
+      "anchors": [
+        [0.24, 1.1, 0],
+        [-0.24, 1.1, 0]
+      ],
+      "info": "হৃৎপিণ্ড থেকে রক্ত বয়ে নেয়।",
+      "evidence": ["openstax-vessels", "bodyparts3d"]
+    },
+    {
+      "id": "veins-limbs",
+      "asset": "layers",
+      "name": "হাত-পায়ের শিরা",
+      "term": "Veins of the limbs",
+      "color": "#5a7396",
+      "roughness": 0.45,
+      "texture": "none",
+      "group": "vessel",
+      "anchors": [
+        [0.24, 1.1, 0.01],
+        [-0.24, 1.1, 0.01]
+      ],
+      "info": "রক্ত হৃৎপিণ্ডের দিকে ফেরায়। ভেতরের ছোট কপাট উল্টো যেতে দেয় না।",
+      "evidence": ["openstax-vessels", "bodyparts3d"]
     }
   ],
   "layers": [
@@ -1140,6 +1484,40 @@
         "night-floor",
         "night-dreams"
       ]
+    },
+    {
+      "id": "whole-skin",
+      "name": "পুরো ত্বক ও কাপড়",
+      "parts": ["skin-whole", "lungi"]
+    },
+    {
+      "id": "leg-bone",
+      "name": "পায়ের হাড়",
+      "parts": ["leg-bones", "foot-bones"]
+    },
+    {
+      "id": "whole-muscle",
+      "name": "সারা শরীরের পেশি",
+      "parts": [
+        "muscles-hip",
+        "muscles-thigh",
+        "muscles-calf-foot",
+        "muscles-forearm-hand",
+        "muscles-upper-arm",
+        "muscles-back",
+        "muscles-chest",
+        "muscles-belly"
+      ]
+    },
+    {
+      "id": "limb-vessel",
+      "name": "হাত-পায়ের রক্তনালি",
+      "parts": ["arteries-limbs", "veins-limbs"]
+    },
+    {
+      "id": "more-organ",
+      "name": "লিভার ও আরও অঙ্গ",
+      "parts": ["liver", "gallbladder", "pancreas", "spleen", "thymus", "gullet", "tongue", "salivary-glands", "ureters"]
     }
   ]
 }

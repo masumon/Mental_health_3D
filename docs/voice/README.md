@@ -9,19 +9,19 @@
 - **ছোটদের কথা:** কোনো শিশুর গলা রেকর্ড করা হবে না। একজন নারী হালকা গলায় পড়বেন, নকল না করে।
 - **গতি:** মিনিটে প্রায় ৭০ শব্দ, থামাসহ। বিপদের কথা ধীরে টানবেন না, স্পষ্ট করে।
 
-সব মিলিয়ে ৫১৬৪টি লাইন: নারীর গলায় ২৭৩১, পুরুষের গলায় ২৪৩৩।
+সব মিলিয়ে ৫২০৩টি লাইন: নারীর গলায় ২৭৬০, পুরুষের গলায় ২৪৪৩।
 
 | তালিকা | বিষয় | নারী | পুরুষ |
 |---|---|---|---|
 | [`calm`](calm.csv) | শান্ত হওয়ার পাতা ও শ্বাস | ১৮ | ০ |
 | [`help`](help.csv) | সাহায্যের পাতা | ১০ | ০ |
-| [`body`](body.csv) | "কোথায় কষ্ট?" ও শরীরের অংশ | ৮৪ | ০ |
+| [`body`](body.csv) | "কোথায় কষ্ট?" ও শরীরের অংশ | ১০৭ | ০ |
 | [`adhd`](adhd.csv) | মন যখন ঘুড়ির মতো উড়ে যায় (ADHD) | ৭৮ | ১ |
 | [`after-divorce`](after-divorce.csv) | তালাক বা আলাদা হওয়ার পর | ৭৫ | ৩ |
 | [`after-flood`](after-flood.csv) | বন্যা ও ঘূর্ণিঝড়ের পর | ৬৯ | ৪ |
 | [`after-trauma`](after-trauma.csv) | ট্রমার পর | ৪ | ৮৯ |
 | [`all-eyes`](all-eyes.csv) | সব চোখ আমার দিকে | ৮০ | ২ |
-| [`anger`](anger.csv) | কাজের চাপ ও রাগ | ৮ | ৭৮ |
+| [`anger`](anger.csv) | কাজের চাপ ও রাগ | ৮ | ৮০ |
 | [`attraction`](attraction.csv) | আকর্ষণ, ডোপামিন, কর্টিসল | ৮৬ | ২ |
 | [`autism`](autism.csv) | অটিজম: জগৎটা যখন বেশি জোরে | ৬ | ৬৮ |
 | [`before-marriage`](before-marriage.csv) | বিয়ের আগে | ৯৫ | ৩ |
@@ -48,7 +48,7 @@
 | [`hurt-at-home`](hurt-at-home.csv) | ঘরে অপমানিত মানুষ | ৩ | ৭৬ |
 | [`jinn-or-fit`](jinn-or-fit.csv) | "জিনে ধরা" ও খিঁচুনির মতো কাঁপা | ৭২ | ৩ |
 | [`long-illness`](long-illness.csv) | শরীরের খবর সবাই নেয় | ১২ | ৮৬ |
-| [`low-mood`](low-mood.csv) | মন খারাপ থেকে বিষণ্নতা | ৫ | ৮৫ |
+| [`low-mood`](low-mood.csv) | মন খারাপ থেকে বিষণ্নতা | ৫ | ৮৯ |
 | [`marriage-health`](marriage-health.csv) | দাম্পত্য ও যৌন স্বাস্থ্য (১৮+) | ৭ | ৮৩ |
 | [`memory`](memory.csv) | ভুলে যাওয়া ও স্মৃতি | ৭৬ | ৪ |
 | [`men`](men.csv) | পুরুষের চাপ | ৩ | ৮৪ |
@@ -58,7 +58,7 @@
 | [`one-more`](one-more.csv) | আর একটা, তারপর ঘুমাব | ৭ | ৭৭ |
 | [`online-threat`](online-threat.csv) | ছবি দিয়ে কেউ ভয় দেখালে | ৭৯ | ০ |
 | [`panic-attack`](panic-attack.csv) | প্যানিক অ্যাটাক | ০ | ৫৩ |
-| [`panic-inside`](panic-inside.csv) | প্যানিক অ্যাটাক | ৫ | ৭৭ |
+| [`panic-inside`](panic-inside.csv) | প্যানিক অ্যাটাক | ৫ | ৮১ |
 | [`phobia`](phobia.csv) | একটা জিনিসের তীব্র ভয় | ৮২ | ৩ |
 | [`postpartum`](postpartum.csv) | সন্তান জন্মের পর | ৮১ | ৪ |
 | [`practice`](practice.csv) | নিজে করার চর্চা | ৬১ | ০ |
@@ -69,7 +69,7 @@
 | [`sleep-paralysis`](sleep-paralysis.csv) | ঘুম ও বোবায় ধরা | ৭ | ৬৬ |
 | [`slow-learning`](slow-learning.csv) | শিখতে দেরি, কথা দেরিতে ফোটে | ১৬ | ৬৮ |
 | [`storm-inside`](storm-inside.csv) | হঠাৎ আবেগের ঝড়, তারপর ফাঁকা | ৩ | ৭০ |
-| [`tension`](tension.csv) | টেনশন ও দুশ্চিন্তা | ৮৩ | ৩ |
+| [`tension`](tension.csv) | টেনশন ও দুশ্চিন্তা | ৮৯ | ৩ |
 | [`therapies`](therapies.csv) | কোন চিকিৎসায় কী হয় | ৭ | ৬৬ |
 | [`two-homes`](two-homes.csv) | এক উঠান, দুই দরজা | ৮৬ | ২ |
 | [`two-mirrors`](two-mirrors.csv) | দুই আয়না | ১৩ | ৭৭ |

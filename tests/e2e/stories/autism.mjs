@@ -7,7 +7,7 @@ export default async ({ lesson, btn, engine, until, step, clean, ready, LITE }) 
   assert.equal(await engine(p, (e) => e.complete.then(() => true)), true);
   assert.equal(await p.locator('.steps button').count(), 10);
   await step(p, 7);
-  await p.getByText('আয়ানের জন্য বাসটা শান্ত করুন। একে একে ছুঁয়ে দিন।').waitFor({ timeout: 240000 });
+  await p.getByText('আয়ানের জন্য বাসটা শান্ত করুন। একে একে স্পর্শ করুন।').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   const canvas = await p.locator('.stage canvas').boundingBox(),
     panel = await p.locator('.ask').boundingBox();

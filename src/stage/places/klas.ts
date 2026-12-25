@@ -519,7 +519,7 @@ function landscape() {
   const { c, g } = canvas(1400, 600),
     Y = (y: number) => 300 - ((y - BOARD[1]) / BH) * 600;
   g.fillStyle = 'rgba(244,240,226,.9)';
-  g.font = '600 62px "Noto Serif Bengali", "Noto Sans Bengali", serif';
+  g.font = '600 62px "Hind Siliguri", sans-serif';
   g.textAlign = 'center';
   g.fillText('আমাদের নদী', 640, 92);
   for (const [y, s] of [

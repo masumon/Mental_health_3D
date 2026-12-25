@@ -16,7 +16,7 @@ export default {
   subtitle: 'দরজার ওপাশে কী হয়',
   audience: 'যিনি সাহায্য নিতে ভাবছেন, আর যিনি তাঁকে সঙ্গে নিয়ে যাবেন',
   ages: ['teen', 'adult', 'older'],
-  contentNote: 'এখানে কাউন্সেলর আর ডাক্তারের ঘর দেখানো হয়েছে। সব জায়গায় সবকিছু একরকম হয় না। রাফি বানানো চরিত্র।',
+  contentNote: 'এখানে কাউন্সেলর আর ডাক্তারের ঘর দেখানো হয়েছে। সব জায়গায় সবকিছু এক রকম হয় না। রাফি বানানো চরিত্র।',
   objectives: ['কে মনের কোন কাজটা করেন', 'প্রথম দিনে কী জিজ্ঞেস করা হয়, আর কী গোপন থাকে', 'কোথায় যাবেন, দুই মিনিটে কী বলবেন'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি কারও রোগ নির্ণয় করে না।',
   scenes: [
@@ -75,7 +75,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'এখন কোনটা আপনার কাছাকাছি?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'শরীরেও কষ্ট',
@@ -92,7 +92,7 @@ export default {
           {
             text: 'রোজকার কাজই আটকে গেছে',
             cue: { view: 'doctor', stage: { place: 'chamber', glow: [] } },
-            reply: 'সাইকিয়াট্রিস্ট দেখান। কথা বলে চিকিৎসাও সঙ্গে চলতে পারে।',
+            reply: 'সাইকিয়াট্রিস্ট দেখান। কথা বলার চিকিৎসাও সঙ্গে চলতে পারে।',
             evidence: ['rcpsych-psychiatrist', 'rcpsych-antidepressants'],
           },
           {
@@ -316,7 +316,7 @@ export default {
           cue: { view: 'face', stage: { poses: { hero: 'toLeft' } } },
         },
         { text: 'মানুষটার সঙ্গে না মিললে বদলানো যায়। তাতে দোষ নেই।', ev: ['mind-in-therapy'], cue: { view: 'pair' } },
-        { text: 'মানসিক কষ্টের কার্যকর চিকিৎসা আছে। প্রথম ধাপটা একটা কথা।', ev: ['who-mental-disorders'], cue: { view: 'wide' } },
+        { text: 'মানসিক কষ্টের কার্যকর চিকিৎসা আছে। প্রথম ধাপ শুধু একটা কথা বলা।', ev: ['who-mental-disorders'], cue: { view: 'wide' } },
       ],
     },
   ],
@@ -359,6 +359,7 @@ export default {
       evidence: ['ranzcp-first-visit'],
     },
   ],
+  today: 3,
   summary: [
     { text: 'না বুঝলে সাধারণ ডাক্তার দিয়ে শুরু।', still: 'fv-who-5' },
     { text: 'তৈরি না থাকলে সব বলতে হয় না।', still: 'fv-room-4' },

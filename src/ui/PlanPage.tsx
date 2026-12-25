@@ -10,14 +10,14 @@ export function PlanPage() {
   return (
     <main className="page plan" tabIndex={-1}>
       <h1>আমার নিজের নোট</h1>
-      <p className="lead">নিজের জন্য লিখে ছাপিয়ে রাখুন। এখানে যা লিখবেন তা ফোনে বা কোথাও জমা থাকে না—পাতা ছাড়লেই মুছে যাবে।</p>
+      <p className="lead">নিজের জন্য লিখে ছাপিয়ে রাখুন। এখানে যা লিখবেন তা ফোনে বা কোথাও জমা থাকে না। পাতা ছাড়লেই মুছে যাবে।</p>
       <div className="poster-actions">
         <button className="btn" onClick={() => window.print()}>
-          <Icon name="next" />
-          ছাপাই বা PDF করি
+          <Icon name="print" />
+          ছাপুন বা PDF করুন
         </button>
         <a className="btn quiet" href="#/practice">
-          চর্চার পাতায় ফিরি
+          চর্চার পাতায় ফিরুন
         </a>
       </div>
       <section className="plan-card">

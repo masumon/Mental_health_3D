@@ -114,3 +114,5 @@ One set of organs, six outlines. `shapes` in `body-scenes.json` holds the child,
 3. `breath-fast` and `slow-breath`: lungs and diaphragm must move together. The amounts are under `MOTION == 9` in `material.ts`.
 4. `belly-knot`: the bowel must stay behind the skin. `shaking` and `hands-tingle`: the arm bones must stay inside the arms, and the two hand nerves on them.
 5. A cheap phone: `body` is the heaviest look. If it drops frames, take `bowel` and `arm-bones` out of its `ghost` list.
+
+**In a story, not these four:** `blood-flow`, `dry-skin`, `nerve-gap` and `night-pool` are drawn as small scenes of their own (`PART_VIEWS` in `src/content/index.ts`). Beside a person in a place the camera misses them: `blood-flow` came out empty in `tension` on 25 December 2026. The other three were not tried there.

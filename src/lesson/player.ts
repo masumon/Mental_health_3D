@@ -11,6 +11,8 @@ export interface PlayerSnapshot {
   speed: number;
   muted: boolean;
   volume: number;
+  /** Stopped at the end of a step, because the person asked for that. Playing goes on with the next one. */
+  between: boolean;
   /** Which voice is speaking, or null when subtitles run on the silent clock. */
   voice: VoiceProvider['id'] | null;
 }
@@ -45,10 +47,12 @@ export class LessonPlayer {
   constructor(
     readonly lesson: Lesson,
     private readonly voices: VoiceProvider[],
-    opts: { speed: number; muted: boolean; volume: number },
+    { stops = false, ...opts }: { speed: number; muted: boolean; volume: number; stops?: boolean },
   ) {
-    this.snap = { scene: 0, segment: 0, status: 'paused', progress: 0, voice: null, ...opts };
+    this.snap = { scene: 0, segment: 0, status: 'paused', progress: 0, voice: null, between: false, ...opts };
+    this.stops = stops;
   }
+  private stops: boolean;
 
   subscribe = (fn: () => void) => {
     this.listeners.add(fn);
@@ -75,7 +79,7 @@ export class LessonPlayer {
 
   play() {
     if (this.snap.status === 'playing') return;
-    if (this.snap.status === 'interaction') return this.next();
+    if (this.snap.status === 'interaction' || this.snap.between) return this.next();
     if (this.snap.status === 'ended') this.goTo(0);
     this.set({ status: 'playing' });
     // A sentence cannot be resumed half way by most voices, so it is spoken again from its start.
@@ -100,14 +104,15 @@ export class LessonPlayer {
     this.hush();
     const target = this.lesson.scenes[s]!;
     this.t = target.segments[segment]!.start;
-    this.set({ scene: s, segment, progress: this.t / target.duration, status: playing ? 'playing' : 'paused' });
+    this.set({ scene: s, segment, progress: this.t / target.duration, status: playing ? 'playing' : 'paused', between: false });
     if (playing) this.speak();
   }
 
   /** Moves on and plays, also from an interaction. */
   next() {
     if (this.snap.scene >= this.lesson.scenes.length - 1) return this.finish();
-    const resume = this.snap.status !== 'paused';
+    // Stopped by the app at the end of a step, not by the person: going on means playing.
+    const resume = this.snap.status !== 'paused' || this.snap.between;
     this.set({ status: 'paused' });
     this.goTo(this.snap.scene + 1);
     if (resume) this.play();
@@ -124,6 +129,9 @@ export class LessonPlayer {
     this.play();
   }
 
+  setStops(stops: boolean) {
+    this.stops = stops;
+  }
   setSpeed(speed: number) {
     this.set({ speed });
     this.respeak();
@@ -217,8 +225,11 @@ export class LessonPlayer {
     } else if (this.scene.interaction) {
       this.t = this.scene.duration;
       this.set({ status: 'interaction' });
-    } else if (this.snap.scene < this.lesson.scenes.length - 1) this.goTo(this.snap.scene + 1);
-    else this.finish();
+    } else if (this.snap.scene >= this.lesson.scenes.length - 1) this.finish();
+    else if (this.stops) {
+      this.t = this.scene.duration;
+      this.set({ status: 'paused', between: true });
+    } else this.goTo(this.snap.scene + 1);
   }
 
   private finish() {

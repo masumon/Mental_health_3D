@@ -30,7 +30,7 @@ export default async ({ lesson, at, btn, engine, until, step, clean, ready, LITE
     assert.equal((await at(p)).scene, next);
   }
   await step(p, 4);
-  await p.getByText('একটা একটা চিহ্ন ছুঁয়ে চিনে নিন').waitFor({ timeout: 240000 });
+  await p.getByText('একটা একটা চিহ্ন স্পর্শ করে চিনে নিন').waitFor({ timeout: 240000 });
   await until(p, (e) => !e.cameraState().moving);
   for (const [mark, name] of Object.entries({
     'dhap-ek': 'ঘুম কমছে',

@@ -208,7 +208,7 @@
       "labels": ["amygdala", "hypothalamus"],
       "paths": ["threat-network"],
       "ease": 3,
-      "simple": "অ্যামিগডালা \"ভয়ের সুইচ\" নয়। এটি ছাড়াও ভয় ও প্যানিক হতে পারে।",
+      "simple": "অ্যামিগডালা “ভয়ের সুইচ” নয়। এটি ছাড়াও ভয় ও প্যানিক হতে পারে।",
       "evidence": ["kyriakoulis-2025", "feinstein-2013", "fanselow-2018"]
     },
     "nerve-rush": {
@@ -499,7 +499,7 @@
       "labels": ["striatum"],
       "paths": [],
       "ease": 10,
-      "simple": "\"একটা রাসায়নিক কম বলেই এমন\", কথাটা প্রমাণিত নয়।",
+      "simple": "“একটা রাসায়নিক কম বলেই এমন”, কথাটা প্রমাণিত নয়।",
       "evidence": ["nhs-depression-symptoms", "moncrieff-2022"]
     },
     "pull": {
@@ -511,7 +511,7 @@
       "labels": ["striatum"],
       "paths": ["reward"],
       "ease": 5,
-      "simple": "ডোপামিন \"আনন্দের হরমোন\" নয়, মূলত টান বা চাওয়ার সঙ্গে যুক্ত।",
+      "simple": "ডোপামিন “আনন্দের হরমোন” নয়, মূলত টান বা চাওয়ার সঙ্গে যুক্ত।",
       "evidence": ["berridge-robinson-2016"]
     },
     "fond": {
@@ -1014,7 +1014,7 @@
       "moment": "nerve-rush",
       "evidence": ["mccorry-2007", "carter-goldstein-2015", "openstax-ans"],
       "from": "স্নায়ুর প্রান্ত ও অ্যাড্রিনাল",
-      "not": "একা \"ভয়\" তৈরি করে না"
+      "not": "একা “ভয়” তৈরি করে না"
     },
     {
       "id": "adrenaline",
@@ -1044,7 +1044,7 @@
       "moment": "vagus-heart",
       "evidence": ["mccorry-2007", "openstax-ans-control"],
       "from": "ভেগাস ও ঘামের স্নায়ু",
-      "not": "শুধু \"শান্তির\" রাসায়নিক নয়, কাজ জায়গাভেদে আলাদা"
+      "not": "শুধু “শান্তির” রাসায়নিক নয়, কাজ জায়গাভেদে আলাদা"
     },
     {
       "id": "dopamine",
@@ -1054,7 +1054,7 @@
       "moment": "pull",
       "evidence": ["berridge-robinson-2016"],
       "from": "মাঝমস্তিষ্ক",
-      "not": "\"আনন্দের হরমোন\" নয়"
+      "not": "“আনন্দের হরমোন” নয়"
     },
     {
       "id": "serotonin",
@@ -1074,7 +1074,7 @@
       "moment": "fond",
       "evidence": ["msd-endocrine", "nave-2015"],
       "from": "হাইপোথ্যালামাসে তৈরি, পিটুইটারি থেকে ছাড়ে",
-      "not": "\"ভালোবাসার হরমোন\", এ কথা জোর দিয়ে বলা যায় না"
+      "not": "“ভালোবাসার হরমোন”, এ কথা জোর দিয়ে বলা যায় না"
     },
     {
       "id": "melatonin",

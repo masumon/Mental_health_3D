@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { banglaDate } from './dates';
-import { show } from './hide';
+import { firstHide, show } from './hide';
 import { bn } from './settings';
 
 const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
-const DAYS = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+const DAYS = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'];
 /** What anyone looking over a shoulder sees. It is a real, working calendar. */
 export function CalendarPage() {
   const now = new Date();
   const [at, setAt] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const last = useRef(0);
   const main = useRef<HTMLElement>(null);
+  const [tip, setTip] = useState(firstHide);
+  useEffect(() => {
+    const t = setTimeout(() => setTip(false), 9000);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => {
     main.current?.focus();
     window.scrollTo(0, 0);
@@ -36,6 +41,11 @@ export function CalendarPage() {
       <p>
         {bn(b.day)} {b.month} {bn(b.year)}, {b.season}কাল
       </p>
+      {tip && (
+        <p className="cal-tip" role="status">
+          ফিরতে আজকের তারিখে পরপর দুবার স্পর্শ করুন।
+        </p>
+      )}
       <div className="cal-head">
         <button onClick={() => move(-1)} aria-label="আগের মাস">
           ‹

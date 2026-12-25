@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { ShapeId } from '../body/picture.mjs';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import { wear } from '../engine/shape';
@@ -30,6 +30,8 @@ interface Props {
   outline?: (place?: PlaceId) => ShapeId | undefined;
   /** Pixels at the bottom covered by words and buttons; the picture is composed above them. */
   inset?: number;
+  /** Pixels at the top covered by a bar; things to touch are kept below it. */
+  roof?: number;
   /** The drawn heart is heard while the picture is inside the body. */
   beats?: boolean;
   /** Buttons for turning the model by hand. A lesson keeps them in its menu. */
@@ -54,7 +56,8 @@ export function SceneView(p: Props) {
   const latest = useRef(p);
   latest.current = p;
   const reduced = isReduced(settings);
-  const tier = pickTier(settings);
+  // Fixed while this view lives: a speed learnt in the middle of a story changes the models only at the next one.
+  const tier = useMemo(() => pickTier(settings), [settings.quality]); // eslint-disable-line react-hooks/exhaustive-deps
   const off = settings.quality === 'off';
   // The body belongs to the person in the picture. Another person comes with another place, which is a cut, so this is at once.
   const worn = useRef<ShapeId | undefined>(undefined);
@@ -107,7 +110,7 @@ export function SceneView(p: Props) {
           },
         });
         engine.applyState(latest.current.state, true);
-        engine.setInset(latest.current.inset ?? 0);
+        engine.setInset(latest.current.inset ?? 0, latest.current.roof ?? 0);
         await engine.load(['brain', 'body'], latest.current.places, latest.current.casting);
         if (!live) return;
         const l = latest.current;
@@ -176,8 +179,8 @@ export function SceneView(p: Props) {
   }, [ready, reduced, e]);
 
   useEffect(() => {
-    if (ready) e.current?.setInset(p.inset ?? 0);
-  }, [ready, p.inset, e]);
+    if (ready) e.current?.setInset(p.inset ?? 0, p.roof ?? 0);
+  }, [ready, p.inset, p.roof, e]);
 
   const retry = useCallback(() => {
     setLost(false);
@@ -195,7 +198,7 @@ export function SceneView(p: Props) {
         tabIndex={ready ? 0 : -1}
         role="application"
         hidden={phase === 'fallback'}
-        aria-label={`3D মডেল।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান, যোগ ও বিয়োগ দিয়ে কাছে বা দূরে আনুন, শূন্য দিয়ে আগের জায়গায় ফিরুন।`}
+        aria-label={`3D ছবি।${seen ? ` এখন চিহ্নিত: ${seen}।` : ''} তীর চিহ্ন দিয়ে ঘোরান। যোগ ও বিয়োগ দিয়ে কাছে আনুন বা দূরে নিন। শূন্য চাপলে আগের জায়গায় ফেরে।`}
       />
       <div ref={labels} className="labels" hidden={!ready} />
       {phase === 'loading' && (
@@ -204,7 +207,7 @@ export function SceneView(p: Props) {
           <div className="bar">
             <i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
           </div>
-          <p>দৃশ্য আসছে</p>
+          <p>ছবি আসছে</p>
           {slow && (
             <button className="btn quiet" onClick={() => setSkipped(true)}>
               ছবি দিয়ে দেখুন
@@ -214,7 +217,7 @@ export function SceneView(p: Props) {
       )}
       {phase === 'error' && (
         <div className="stage-msg" role="alert">
-          <p>3D দৃশ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা ছবি দিয়ে পাঠটি চালিয়ে যান।</p>
+          <p>3D ছবি আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা থামা ছবি দিয়ে গল্পটা চালিয়ে যান।</p>
           <div className="row">
             <button className="btn" onClick={retry}>
               আবার চেষ্টা
@@ -229,14 +232,14 @@ export function SceneView(p: Props) {
         <figure className="still">
           <img
             src={`${import.meta.env.BASE_URL}fallback/${p.still}.webp`}
-            alt={seen ? `স্থির ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের স্থির ছবি'}
+            alt={seen ? `থামা ছবি। চিহ্নিত অংশ: ${seen}` : 'এই ধাপের থামা ছবি'}
           />
           <figcaption>
             {off
-              ? 'আপনি 3D বন্ধ রেখেছেন, তাই স্থির ছবি দেখানো হচ্ছে।'
+              ? '“শুধু ছবি” বাছা আছে, তাই থামা ছবি দেখা যাচ্ছে।'
               : skipped
                 ? 'ছবি দিয়ে চলছে।'
-                : 'এই যন্ত্রে 3D চলছে না, তাই স্থির ছবি দেখানো হচ্ছে।'}
+                : 'এই যন্ত্রে 3D চলছে না, তাই থামা ছবি দেখা যাচ্ছে।'}
             {!off && (
               <button className="link" onClick={retry}>
                 আবার 3D চেষ্টা
@@ -246,18 +249,21 @@ export function SceneView(p: Props) {
         </figure>
       )}
       {ready && p.tools !== false && (
-        <div className="tools" role="group" aria-label="3D নিয়ন্ত্রণ">
+        <div className="tools" role="group" aria-label="ছবি ঘোরানো, কাছে ও দূরে">
           <button onClick={() => e.current?.zoomBy(0.8)} aria-label="কাছে আনুন">
             <Icon name="plus" />
           </button>
           <button onClick={() => e.current?.zoomBy(1.25)} aria-label="দূরে নিন">
             <Icon name="minus" />
           </button>
-          <button onClick={() => e.current?.resetView()} aria-label="আগের দৃশ্যে ফিরুন">
+          <button onClick={() => e.current?.rotateBy(Math.PI / 4, 0)} aria-label="ঘোরান">
+            <Icon name="replay" />
+          </button>
+          <button onClick={() => e.current?.resetView()} aria-label="শুরুর অবস্থায়">
             <Icon name="reset" />
           </button>
           {p.onLayers && (
-            <button onClick={p.onLayers} aria-label="স্তর বাছাই">
+            <button onClick={p.onLayers} aria-label="ভেতরে দেখুন">
               <Icon name="layers" />
             </button>
           )}

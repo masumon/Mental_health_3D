@@ -164,7 +164,7 @@ export default {
           ev: ['nimh-psychosis', 'nhs-psychosis'],
           cue: { ...back('face', { mood: 0.1, poses: { hero: 'awake' } }), labels: [] },
         },
-        { text: 'প্রায়ই কৈশোরের শেষ থেকে পঁচিশের কাছাকাছি শুরু। আগে বা পরেও হয়।', ev: ['nimh-psychosis'], cue: { view: 'body' } },
+        { text: 'শুরুটা প্রায়ই কৈশোরের শেষ থেকে পঁচিশের কাছাকাছি। আগে বা পরেও হয়।', ev: ['nimh-psychosis'], cue: { view: 'body' } },
         { text: 'এটা তার দোষ নয়। ভানও নয়।', ev: ['nimh-psychosis', 'mind-voices'], cue: { view: 'face', stage: { mood: 0 } } },
       ],
       note: 'মস্তিষ্কের ছবিটা একটা ধারণা, বাদলের বা আপনার মস্তিষ্কের ছবি নয়।',
@@ -195,7 +195,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'কাছের কারও মধ্যে এমন কিছু দেখছেন?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         cue: { view: 'hero', stage: { mood: 0.15, stretch: 0.6, thoughts: [] } },
         options: [
           {
@@ -328,9 +328,9 @@ export default {
           cue: { view: 'doctor' },
         },
         { text: 'তাড়াতাড়ি চিকিৎসা শুরু হলে সাধারণত বেশি কাজে দেয়।', ev: ['nhs-psychosis', 'nimh-psychosis'], cue: { view: 'pair' } },
-        { text: 'ওষুধ, কথা বলে চিকিৎসা, পরিবারকে নিয়ে বসা। একসঙ্গে চলে।', ev: ['who-schizophrenia', 'nhs-psychosis'], cue: { view: 'talk' } },
+        { text: 'ওষুধ, কথা বলার চিকিৎসা, পরিবারকে নিয়ে বসা। সব একসঙ্গে চলে।', ev: ['who-schizophrenia', 'nhs-psychosis'], cue: { view: 'talk' } },
         {
-          text: 'একটু ভালো লাগলেই ওষুধ হঠাৎ বন্ধ নয়। অসুবিধা হলে ডাক্তারকে বলুন।',
+          text: 'একটু ভালো লাগলেই ওষুধ হঠাৎ বন্ধ করবেন না। অসুবিধা হলে ডাক্তারকে বলুন।',
           ev: ['nhs-psychosis', 'nimh-schizophrenia'],
           cue: { view: 'doctor' },
         },
@@ -372,7 +372,7 @@ export default {
       ],
       interaction: {
         type: 'settle',
-        prompt: 'লাবনীর সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার ছুঁয়ে দিন।',
+        prompt: 'লাবনীর সঙ্গে আস্তে শ্বাস ছাড়ুন। প্রতিবার একবার স্পর্শ করুন।',
         cue: { ...into('person', { ...person, airways: 'solid' }), highlight: [], labels: [] },
         done: 'কাঁধ দুটো একটু নামল। এবার লাবনী ঘুমাতে যাবে।',
         note: 'এটা ক্লান্ত যত্নকারীর জন্য, বাদলের চিকিৎসা নয়। মাথা ঘুরলে থামুন।',
@@ -393,7 +393,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'ছয়টা জিনিস ছুঁয়ে দিন। চায়ের দোকানটা কাছে ফিরবে।',
+        prompt: 'ছয়টা জিনিস স্পর্শ করুন। চায়ের দোকানটা কাছে ফিরবে।',
         done: 'দোকানটা আবার রাস্তার ওপারেই।',
         note: 'কোন ওষুধ, কতটা, কত দিন: সেটা শুধু ডাক্তার ঠিক করেন।',
         cue: { view: 'table', stage: { away: [] } },
@@ -403,7 +403,7 @@ export default {
           {
             mark: 'medicine',
             name: 'ওষুধ',
-            reply: 'নিয়ম মতো ওষুধ। নিজে থেকে হঠাৎ বন্ধ নয়।',
+            reply: 'নিয়মমতো ওষুধ। নিজে থেকে হঠাৎ বন্ধ নয়।',
             evidence: ['nhs-psychosis', 'nimh-schizophrenia'],
             cue: { view: 'table' },
           },
@@ -488,7 +488,7 @@ export default {
   checks: [
     {
       id: 'q1',
-      question: 'বাদল বলে, "তোমরা শুনছ না?" কী বললে ভালো?',
+      question: 'বাদল বলে, “তোমরা শুনছ না?” কী বললে ভালো?',
       options: ['কেউ নেই, চুপ করো', 'আমি শুনছি না, কিন্তু ভয়টা বুঝি', 'হ্যাঁ, আমিও শুনছি'],
       answer: 1,
       explain: 'তর্ক নয়, মিথ্যা সায়ও নয়। ভয়টা নিয়ে কথা।',
@@ -498,13 +498,14 @@ export default {
     {
       id: 'q2',
       question: 'একটু ভালো লাগছে। ওষুধ কি বন্ধ করা যায়?',
-      options: ['হ্যাঁ, নিজেই বন্ধ করব', 'না, আগে ডাক্তারের সঙ্গে কথা', 'এক দিন পর পর খাব'],
+      options: ['হ্যাঁ, নিজেই বন্ধ করব', 'না, আগে ডাক্তারের সঙ্গে কথা', 'এক দিন পরপর খাব'],
       answer: 1,
       explain: 'হঠাৎ বন্ধ করলে কষ্টটা ফিরে আসতে পারে।',
       scene: 'vo-doctor',
       evidence: ['nhs-psychosis', 'nimh-schizophrenia'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'তার কাছে শব্দটা সত্যি। এটা ভান নয়।', still: 'vo-sounds-6' },
     { text: 'তর্ক নয়, শিকল নয়। নাম ধরে ডাকুন।', still: 'vo-sister-2' },

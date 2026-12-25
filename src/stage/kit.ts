@@ -209,7 +209,7 @@ export const PLACE_TONE = /* glsl */ `
   { float g = dot(gl_FragColor.rgb, vec3(.3,.59,.11));
     gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(g), uGrey, .35) * .62, uMood * .8);
     gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.62,.645,.66) * (.30 + .86 * g), uPale * .9);
-    gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrey * (.55 + .7 * g), uDim); }`;
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrey * (.8 + .22 * g), uDim); }`;
 
 const MATTER_HEAD = /* glsl */ `
   uniform float uDim, uMood, uPale, uGrain; uniform vec3 uGrey; varying vec3 vAt; varying vec4 vGrain; centroid varying vec3 vTone;
@@ -354,7 +354,7 @@ export function board(text: string, w: number, h: number, ink: string, paper: st
   g.textBaseline = 'middle';
   let size = c.height * 0.5;
   do {
-    g.font = `600 ${size}px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif`;
+    g.font = `600 ${size}px "Hind Siliguri", sans-serif`;
     size *= 0.94;
   } while (g.measureText(text).width > c.width * 0.86);
   g.fillText(text, c.width / 2, c.height * 0.54);

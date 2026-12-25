@@ -14,7 +14,7 @@ describe('the one who cares for everyone', () => {
     const said = lines('cg-list')
       .map((g) => g.text)
       .join(' ');
-    for (const w of ['মা, তোমার কোনটা কেমন চাই?', 'গোসলটা তুই দিস']) expect(said).toContain(w);
+    for (const w of ['মা, তোমার কোনটা কেমন চাই?', 'গোসলটা তুই করাস']) expect(said).toContain(w);
   });
   it('does not call burn-out an illness, and does not leave it to the nurse alone', () => {
     const said = lines('cg-nurse')
@@ -40,7 +40,7 @@ describe('the one who cares for everyone', () => {
     const said = lines('cg-close')
       .map((g) => g.text)
       .join(' ');
-    for (const w of ['মা এখনও অসুস্থ']) expect(said).toContain(w);
+    for (const w of ['মা এখনো অসুস্থ']) expect(said).toContain(w);
   });
   it('lets the viewer do it by hand', () => {
     const x = story.scenes.find((s) => s.id === 'cg-list')!.interaction as unknown as { type: string; spots: { mark: string }[] };

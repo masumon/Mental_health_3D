@@ -1,7 +1,7 @@
 // Authoring source: one night with Rakib. The pictures carry the story and the voice explains;
 // nothing here is meant to be read as a page. Script outline: research topic T01.
 // People and lines are composed examples. The app says so, and they are nobody's testimony.
-import { moment, sourcesOf } from './body.mjs';
+import { leave, like, moment, sourcesOf } from './body.mjs';
 import { calm, rising, high, all, CORTEX, outside, person, chest, lungs, brain, through, into, back, start, inner } from './shared.mjs';
 
 const tanvir = { voice: 'companion', who: 'near' };
@@ -9,13 +9,14 @@ const tanvir = { voice: 'companion', who: 'near' };
 export default {
   schemaVersion: '1.1.0',
   id: 'panic-inside',
-  version: '0.5.0',
+  version: '0.6.0',
   title: 'প্যানিক অ্যাটাক',
   subtitle: 'রাকিবের এক রাত',
   audience: 'যাঁর এমন হয়, আর যিনি তাঁর পাশে থাকেন',
   ages: ['teen', 'adult', 'older'],
   contentNote: 'এখানে প্যানিকের কয়েকটা মিনিট ভেতর থেকে দেখানো হয়েছে। অস্বস্তি লাগলে থামুন, বা পরে আসুন। রাকিব বানানো চরিত্র।',
   objectives: ['প্যানিকের সময় শরীর ও মনে কী হয়', 'নিজে কী করবেন, পাশে থাকলে কী বলবেন', 'কখন ডাক্তার দেখাবেন'],
+  want: { text: 'পরীক্ষায় পাস করতে', icon: 'book', at: 'in-onset-1' },
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি আপনার শরীর মাপে না, রোগও নির্ণয় করে না।',
   scenes: [
     {
@@ -32,11 +33,16 @@ export default {
           ev: ['nhs-wales-panic'],
           cue: { view: 'desk', physiology: rising, ease: 5, stage: { poses: { hero: 'startle' }, mood: 0.25 } },
         },
-        { text: 'আবার কী হলো আমার?', ev: ['nhs-wales-panic'], ...inner, cue: { view: 'face', physiology: high, ease: 5, narrow: 0.2 } },
+        {
+          text: 'আবার কী হলো আমার?',
+          ev: ['nhs-wales-panic'],
+          ...inner,
+          cue: { view: 'face', physiology: high, ease: 5, narrow: 0.2, stage: { poses: { hero: 'storm' }, mood: 0.4 } },
+        },
         {
           text: 'বুক ধড়ফড় করছে।',
           ev: ['nhs-anxiety-fear-panic', 'nhs-wales-panic'],
-          cue: { view: 'from', narrow: 0, stage: { poses: { hero: 'storm' }, mood: 0.4 } },
+          cue: { ...moment('heart-race'), physiology: high },
         },
         {
           id: 'in-onset-4b',
@@ -44,46 +50,24 @@ export default {
           ev: ['nhs-anxiety-fear-panic', 'nhs-wales-panic', ...sourcesOf('nerve-rush')],
           cue: { ...moment('nerve-rush'), physiology: high },
         },
-        { text: 'এই কষ্ট সত্যি। রাকিব ভান করছে না।', ev: ['nhs-wales-panic', 'mccorry-2007'], cue: back('face') },
+        { text: 'এই কষ্ট সত্যি। রাকিব ভান করছে না।', ev: ['nhs-wales-panic', 'mccorry-2007'], cue: leave('face', {}, { physiology: high }) },
         {
           text: 'প্রথমবার এমন হলে দেরি না করে ডাক্তার দেখান।',
           ev: ['nhs-chest-pain', 'nice-cg113-public'],
           cue: { view: 'wide', narrow: 0 },
         },
         {
-          text: 'বুকে চাপ ধরলে, বুকব্যথা না কমলে, তীব্র শ্বাসকষ্ট হলে বা কেউ জ্ঞান হারালে প্যানিক ধরে নেবেন না। এখনই ৯৯৯।',
+          text: 'বুকে চাপ, বুকব্যথা যা কমছে না, বা তীব্র শ্বাসকষ্ট হলে প্যানিক ধরে নেবেন না।',
+          ev: ['nhs-heart-attack', 'nhs-chest-pain', 'bd-999'],
+          cue: { overlay: 'emergency' },
+        },
+        {
+          id: 'in-onset-7b',
+          text: 'কেউ জ্ঞান হারালেও না। এখনই ৯৯৯।',
           ev: ['nhs-heart-attack', 'nhs-chest-pain', 'bd-999'],
           cue: { overlay: 'emergency' },
         },
       ],
-    },
-    {
-      id: 'in-body',
-      title: 'বুকের ভেতরে',
-      beat: 'body',
-      lens: 'inside',
-      setting: 'urban',
-      state: start('mess', 'chest', { away: ['near'], poses: { hero: 'storm' }, mood: 0.4 }, { physiology: high }),
-      segments: [
-        { text: 'চলুন, রাকিবের বুকের ভেতরে যাই।', ev: [], cue: into('torso', person) },
-        {
-          text: 'হৃৎপিণ্ড জোরে চলছে। তবু তার নিজের একটা তাল আছে।',
-          ev: ['mccorry-2007', 'openstax-heart'],
-          cue: { view: 'heart', parts: chest },
-        },
-        {
-          text: 'শরীর ধরে নিয়েছে, সামনে বিপদ। তাই দৌড়ানোর জন্য তৈরি হচ্ছে।',
-          ev: ['openstax-ans', 'mccorry-2007'],
-          cue: { view: 'person', parts: person, paths: ['sympathetic', 'motor'] },
-        },
-        {
-          text: 'শ্বাস ছোট আর দ্রুত। তাতে মাথা হালকা লাগতে পারে, হাত ঝিনঝিন করতে পারে।',
-          ev: ['msd-hyperventilation', 'meuret-ritz-2010'],
-          cue: { view: 'breathing', parts: lungs, paths: [] },
-        },
-        { text: 'অথচ ঘরে আগুন লাগেনি। কেউ তাড়াও করছে না।', ev: ['nhs-wales-panic'], cue: back('wide', { mood: 0.2 }) },
-      ],
-      note: 'রেখাগুলো স্নায়ুপথের নকশা, সঠিক অবস্থান নয়।',
     },
     {
       id: 'in-thoughts',
@@ -98,18 +82,26 @@ export default {
         { physiology: high, narrow: 0.3 },
       ),
       segments: [
-        { text: 'আমি মরে যাচ্ছি।', ev: ['ohst-2018', 'nhs-wales-panic'], ...inner, cue: { stage: { thoughts: ['মরে যাচ্ছি'] } } },
         {
+          id: 'in-thoughts-2',
           text: 'দম বন্ধ হয়ে যাচ্ছে।',
           ev: ['nhs-anxiety-fear-panic', 'baker-2022'],
           ...inner,
-          cue: { ...into('breathing', lungs, { stretch: 0.5 }), narrow: 0 },
+          cue: { ...into('breathing', lungs, { stretch: 0 }), narrow: 0 },
         },
         {
+          id: 'in-thoughts-1',
+          text: 'আমি মরে যাচ্ছি।',
+          ev: ['ohst-2018', 'nhs-wales-panic'],
+          ...inner,
+          cue: { ...back('face', { thoughts: ['মরে যাচ্ছি'], stretch: 0.4 }), narrow: 0.3 },
+        },
+        {
+          id: 'in-thoughts-3',
           text: 'এখান থেকে পালাতে হবে।',
           ev: ['baker-2022', 'mindwell-helper'],
           ...inner,
-          cue: { ...back('from', { poses: { hero: 'flee' }, stretch: 0.6, mood: 0.7 }), narrow: 0.4 },
+          cue: { ...back('from', { poses: { hero: 'flee' }, thoughts: [], stretch: 0.6, mood: 0.7 }), narrow: 0.4 },
         },
         {
           id: 'in-thoughts-3b',
@@ -119,6 +111,7 @@ export default {
           cue: { view: 'face', stage: { poses: { hero: 'press' }, thoughts: ['মাথা খারাপ?'] } },
         },
         {
+          id: 'in-thoughts-4',
           text: 'মা, আমাকে বাঁচাও।',
           ev: ['hewitt-2021'],
           ...inner,
@@ -128,14 +121,16 @@ export default {
           id: 'in-thoughts-4b',
           text: 'প্যানিকে মাথা খারাপ হয় না। শুধু ভয়টা তা-ই বলে।',
           ev: ['cntw-panic-2020'],
-          cue: { view: 'face', narrow: 0.1, stage: { mood: 0.5 } },
+          cue: { view: 'face', narrow: 0.1, stage: { mood: 0.5, poses: { hero: 'ground' } } },
         },
         {
+          id: 'in-thoughts-5',
           text: 'বুকের ধড়ফড় ভয় বাড়ায়। সেই ভয় আবার ধড়ফড় বাড়ায়।',
           ev: ['khalsa-2018', 'ohst-2018', 'cntw-panic-2020'],
           cue: { ...into('person', through), paths: ['body-to-brain', 'sympathetic'], narrow: 0.1 },
         },
         {
+          id: 'in-thoughts-6',
           text: 'আগেও তো এমন হয়েছিল। চলে গিয়েছিল।',
           ev: ['hewitt-2021'],
           ...inner,
@@ -149,7 +144,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'কোনটা আপনার চেনা?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'হার্টে কিছু হয়ে যাচ্ছে',
@@ -169,6 +164,49 @@ export default {
           },
         ],
       },
+    },
+    {
+      id: 'in-body',
+      title: 'রাকিবের ভেতরে',
+      beat: 'body',
+      lens: 'inside',
+      setting: 'urban',
+      state: start('mess', 'chest', { away: ['near'], poses: { hero: 'storm' }, mood: 0.4 }, { physiology: high }),
+      segments: [
+        { text: 'চলুন, রাকিবের ভেতরে যাই।', ev: [], cue: into('torso', person) },
+        {
+          id: 'in-body-3',
+          text: 'মস্তিষ্ক ধরে নিয়েছে, সামনে বিপদ।',
+          ev: ['kyriakoulis-2025', 'mccorry-2007'],
+          cue: { ...moment('alarm-brain'), physiology: high },
+        },
+        { id: 'in-body-3a', ...like('alarm') },
+        {
+          id: 'in-body-3b',
+          text: 'খবর ছোটে স্নায়ু বেয়ে। রক্তে মেশে অ্যাড্রিনালিন।',
+          ev: ['openstax-ans', 'openstax-adrenal', 'carter-goldstein-2015'],
+          cue: { ...moment('adrenaline'), physiology: high },
+        },
+        {
+          id: 'in-body-2',
+          text: 'হৃৎপিণ্ড জোরে চলছে। তবু তার নিজের একটা তাল আছে।',
+          ev: ['mccorry-2007', 'openstax-heart'],
+          cue: { ...moment('heart-race'), physiology: high },
+        },
+        {
+          id: 'in-body-4',
+          text: 'শ্বাস ছোট আর দ্রুত। তাতে মাথা হালকা লাগতে পারে, হাত ঝিনঝিন করতে পারে।',
+          ev: ['msd-hyperventilation', 'meuret-ritz-2010'],
+          cue: { ...moment('breath-fast'), physiology: high },
+        },
+        {
+          id: 'in-body-5',
+          text: 'অথচ ঘরে আগুন লাগেনি। কেউ তাড়াও করছে না।',
+          ev: ['nhs-wales-panic'],
+          cue: leave('wide', { mood: 0.2 }, { physiology: high }),
+        },
+      ],
+      note: 'রেখাগুলো স্নায়ুপথের নকশা, সঠিক অবস্থান নয়।',
     },
     {
       id: 'in-thinking',
@@ -195,9 +233,9 @@ export default {
           cue: { view: 'brain', cut: 0, paths: [], highlight: ['prefrontal'], narrow: 0.6 },
         },
         {
-          text: 'এটা বুদ্ধির অভাব নয়। লম্বা উপদেশ তখন ধরা যায় না, ছোট একটা কথা ধরা যায়।',
+          text: 'এটা বুদ্ধির অভাব নয়। তখন লম্বা উপদেশ মাথায় ঢোকে না, ছোট একটা কথা ঢোকে।',
           ev: ['yang-2018', 'mindwell-helper'],
-          cue: { ...back('face'), narrow: 0.1 },
+          cue: { ...moment('second-look'), physiology: rising },
         },
       ],
       note: 'ভয়ের সময় মস্তিষ্কের অনেক অংশ একসঙ্গে কাজ করে। এখানে কয়েকটা দেখানো হয়েছে।',
@@ -225,7 +263,11 @@ export default {
           cue: { physiology: rising, ease: 8, stage: { glow: ['together'], poses: { hero: 'ground' } } },
         },
         { text: 'এটুকুই লাগে। শান্ত গলা, ছোট কথা, আর পাশে থাকা।', ev: ['mindwell-helper'], cue: { view: 'back' } },
-        { text: 'কিছু হয় নাই, এত ভীতু কেন, এসব বলবেন না। না জিজ্ঞেস করে গায়ে হাতও দেবেন না।', ev: ['mindwell-helper'], cue: { view: 'pair' } },
+        {
+          text: '“কিছু হয় নাই”, “এত ভিতু কেন”, এসব বলবেন না। না জিজ্ঞেস করে গায়ে হাতও দেবেন না।',
+          ev: ['mindwell-helper'],
+          cue: { view: 'pair' },
+        },
       ],
       interaction: {
         type: 'say',
@@ -295,20 +337,30 @@ export default {
             stage: { poses: { hero: 'belly' }, glow: [], mood: 0.1 },
           },
         },
-        { text: 'মাথা ঘুরলে বা অস্থির লাগলে শ্বাসের দিকে মন দেওয়া থামান।', ev: ['meuret-ritz-2010', 'baker-2022'], cue: { view: 'pair' } },
+        {
+          id: 'in-steps-4b',
+          text: 'আস্তে শ্বাস ছাড়লে হৃৎপিণ্ডও একটু ধীর হয়।',
+          ev: ['mccorry-2007', 'laborde-2022'],
+          cue: { ...moment('vagus-heart'), ease: 8 },
+        },
+        {
+          text: 'মাথা ঘুরলে বা অস্থির লাগলে শ্বাসের দিকে মন দেওয়া থামান।',
+          ev: ['meuret-ritz-2010', 'baker-2022'],
+          cue: { ...moment('light-head'), physiology: rising },
+        },
         {
           text: 'দেখুন, হৃৎপিণ্ড আস্তে আস্তে শান্ত হচ্ছে। বেশির ভাগ সময় পাঁচ থেকে বিশ মিনিট লাগে। কারও আরও বেশি।',
           ev: ['nhs-panic-disorder', 'nhs-wales-panic'],
-          cue: { ...into('heart', chest), physiology: calm, ease: 14 },
+          cue: { ...moment('settled', { view: 'heart' }), physiology: calm, ease: 14 },
         },
-        { text: 'ঘরটা আবার আগের মতো।', ev: [], cue: { ...back('wide', { mood: 0, stretch: 0, poses: { hero: 'tired' } }) } },
+        { text: 'ঘরটা আবার আগের মতো।', ev: [], cue: leave('wide', { mood: 0, stretch: 0 }) },
       ],
       interaction: {
         type: 'settle',
-        cue: into('person', { ...person, ...all(CORTEX, 'ghost'), airways: 'solid' }),
-        prompt: 'আস্তে শ্বাস ছাড়ুন, আর প্রতিবার একবার ছুঁয়ে দিন।',
+        cue: { ...into('person', { ...person, ...all(CORTEX, 'ghost'), airways: 'solid' }), highlight: [], labels: [], paths: [], cut: 0 },
+        prompt: 'আস্তে শ্বাস ছাড়ুন, আর প্রতিবার একবার স্পর্শ করুন।',
         done: 'এই তো, ঢেউটা নেমে গেছে। আপনার সময় বেশি লাগলেও ক্ষতি নেই।',
-        note: 'ছবিটা আপনার ছোঁয়ায় চলে, আপনার শরীর মাপে না।',
+        note: 'ছবিটা আপনার স্পর্শে চলে, আপনার শরীর মাপে না।',
         rates: [112, 104, 96, 88, 80, 72],
       },
     },
@@ -397,14 +449,14 @@ export default {
           ev: ['nice-cg113-public', 'nhs-palpitations'],
           voice: 'other',
           who: 'doctor',
-          cue: { view: 'doctor' },
+          cue: moment('thyroid'),
         },
         {
           text: 'এটার নাম প্যানিক অ্যাটাক। এর চিকিৎসা আছে।',
           ev: ['nice-cg113-public', 'nhs-panic-disorder', 'who-anxiety'],
           voice: 'other',
           who: 'doctor',
-          cue: { view: 'talk' },
+          cue: leave('talk'),
         },
         {
           id: 'in-help-3c',
@@ -412,16 +464,20 @@ export default {
           ev: ['nhs-wales-panic'],
           voice: 'other',
           who: 'doctor',
-          cue: { view: 'face' },
+          cue: moment('alarm-brain', { physiology: calm }),
         },
         {
           id: 'in-help-3b',
           text: 'ছোটদেরও হয়। বুক ধড়ফড় করে, মাথা ঘোরে, শ্বাস নিতে কষ্ট হয়। ওরা শুধু বলে, খারাপ লাগছে।',
           ev: ['cdc-child-anxiety', 'nhs-child-anxiety'],
-          cue: { view: 'wide' },
+          cue: leave('wide'),
         },
-        { text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ডাক্তার ওষুধও দেন।', ev: ['nhs-panic-disorder', 'who-anxiety'], cue: { view: 'pair' } },
-        { id: 'in-help-4c', text: 'চিকিৎসার লক্ষ্য দুটো। অ্যাটাক কমানো, আর কষ্টটা হালকা করা।', ev: ['nhs-wales-panic'], cue: { view: 'talk' } },
+        {
+          text: 'কথা বলে চিকিৎসা হয়। দরকার হলে ডাক্তার ওষুধও দেন।',
+          ev: ['nhs-panic-disorder', 'who-anxiety'],
+          cue: moment('second-look', { physiology: calm }),
+        },
+        { id: 'in-help-4c', text: 'চিকিৎসার লক্ষ্য দুটো। অ্যাটাক কমানো, আর কষ্টটা হালকা করা।', ev: ['nhs-wales-panic'], cue: leave('talk') },
         {
           id: 'in-help-4b',
           text: 'ঘুমের ওষুধ নিজে নিজে শুরু করবেন না। রোজ খেলে হঠাৎ বন্ধও করবেন না।',
@@ -498,6 +554,7 @@ export default {
       evidence: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'কষ্টটা সত্যি, আর ঢেউটা নামে।', still: 'in-steps-7' },
     { text: 'পা মাটিতে। আস্তে শ্বাস ছাড়ুন।', still: 'in-steps-2' },
@@ -537,6 +594,11 @@ export default {
       version: '0.5.0',
       date: '2026-12-24',
       note: 'দুর্বল তিন দৃশ্য পালিশ: হাত ঝিনঝিন ও দম বন্ধ ভেতর থেকে, পালানোর তাড়া ও মাথায় হাত, সিলিং ফ্যান ফ্রেমের বাইরে, ডাক্তারের ঘরে এক ছবি বারবার নয়। বিশেষজ্ঞ দেখেননি।',
+    },
+    {
+      version: '0.6.0',
+      date: '2026-12-25',
+      note: 'আট ধাপের ক্রম, ভেতরে বেশি সময়, একটা চেনা উদাহরণ, সে কী চায়; মুখের ভাষায় কয়েকটা লাইন। বিশেষজ্ঞ দেখেননি।',
     },
   ],
 };

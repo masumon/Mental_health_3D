@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Physiology } from '../engine/types';
 import type { Cue, Interaction } from '../lesson/schema';
 import { hush, say, type Line } from '../narration/say';
-import { Icon } from './icons';
+import { Icon, Pic } from './icons';
 import { bn, useSettings } from './settings';
 import { live } from './spoken';
 
@@ -89,16 +89,16 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
         <p>{end ? task.done : task.prompt}</p>
         {end ? (
           <button className="btn" onClick={onNext}>
-            এগিয়ে যাই
+            এগিয়ে যান
           </button>
         ) : (
           <>
             <button className="settle" onClick={tap} style={{ '--n': taps / (task.rates.length - 1) } as React.CSSProperties}>
-              <Icon name="leaf" />
+              <Pic name="lily" />
               <span>ছাড়ছি</span>
             </button>
             <button className="link" onClick={onNext}>
-              এড়িয়ে যাই
+              এড়িয়ে যান
             </button>
           </>
         )}
@@ -125,7 +125,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
           ))}
         </div>
         <button className="btn" onClick={onNext}>
-          এগিয়ে যাই
+          এগিয়ে যান
         </button>
         {task.type === 'recognise' && <small>{task.note}</small>}
       </section>
@@ -152,7 +152,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
           ))}
         </div>
         <button className="btn" onClick={onNext}>
-          এগিয়ে যাই
+          এগিয়ে যান
         </button>
         <small>{task.note}</small>
       </section>
@@ -177,7 +177,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
           ))}
         </div>
         <button className="btn" onClick={onNext}>
-          এগিয়ে যাই
+          এগিয়ে যান
         </button>
       </section>
     );
@@ -196,7 +196,7 @@ export function Ask({ id, task, found, foundName, parts = [], onFind, touched, o
         </div>
       )}
       <button className="btn" onClick={onNext}>
-        {found === 'yes' ? 'এগিয়ে যাই' : 'এড়িয়ে যাই'}
+        {found === 'yes' ? 'এগিয়ে যান' : 'এড়িয়ে যান'}
       </button>
     </section>
   );

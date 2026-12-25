@@ -15,7 +15,7 @@ export default {
   audience: 'যিনি কষ্টে থাকা একজনের পাশে আছেন',
   ages: ['teen', 'adult', 'older'],
   contentNote: 'ভয়, রাগ, নেশার ঘোর, খিঁচুনি আর জ্ঞান হারানোর কথা আছে। আঘাত বা রক্ত দেখানো হয় না।',
-  objectives: ['আগে নিজেকে শান্ত রাখা', 'কোন অবস্থায় কী বলবেন, কী বলবেন না', 'কখন ৯৯৯'],
+  objectives: ['আগে নিজেকে শান্ত রাখবেন কীভাবে', 'কোন অবস্থায় কী বলবেন, কী বলবেন না', 'কখন ৯৯৯'],
   disclaimer: 'সরল করা ব্যাখ্যার দৃশ্য। এটি প্রাথমিক চিকিৎসার প্রশিক্ষণের বিকল্প নয়।',
   scenes: [
     {
@@ -53,7 +53,7 @@ export default {
         },
         { text: 'পাশে থাকুন। ছোট ছোট কথা বলুন।', ev: ['mind-panic-help'], cue: back('pair', { poses: { hero: 'brace', near: 'toRight' } }) },
         {
-          text: 'বুকে চাপ, ব্যথা না কমলে, বা হাতে-চোয়ালে ছড়ালে ভয় ধরে নেবেন না। ৯৯৯।',
+          text: 'বুকে চাপ থাকলে, ব্যথা না কমলে, বা হাতে-চোয়ালে ছড়ালে শুধু ভয় ভাববেন না। ৯৯৯।',
           ev: ['nhs-chest-pain', 'nhs-heart-attack', 'bd-999'],
           cue: { view: 'near', overlay: 'emergency' },
         },
@@ -127,7 +127,7 @@ export default {
         { text: 'রাকিব বলছে, দেয়ালের ওপাশে কারা তার কথা বলছে।', ev: [], cue: { view: 'chest' } },
         { text: 'সে ভান করছে না। তার কাছে এটা সত্যি।', ev: ['mind-psychosis-help'], cue: { view: 'pair' } },
         {
-          text: 'তর্ক করবেন না। "হ্যাঁ, আমিও শুনি"ও বলবেন না।',
+          text: 'তর্ক করবেন না। “হ্যাঁ, আমিও শুনি”ও বলবেন না।',
           ev: ['mind-psychosis-help', 'rethink-behaviour'],
           cue: { view: 'door', stage: { poses: { near: 'hear' } } },
         },
@@ -136,7 +136,7 @@ export default {
       ],
       interaction: {
         type: 'say',
-        prompt: 'সে জিজ্ঞেস করল, "শুনছ না তুমি?"',
+        prompt: 'সে জিজ্ঞেস করল, “শুনছ না তুমি?”',
         options: [
           {
             text: 'আমি শুনছি না। তবে তোমার ভয় লাগছে, বুঝছি।',
@@ -195,7 +195,7 @@ export default {
           ...rafi,
           cue: { view: 'near', stage: { stretch: 0.4, poses: { near: 'offerRight' } } },
         },
-        { text: '"কাঁদিস না", "অন্যদের কষ্ট আরও বেশি", এসব এখন নয়।', ev: ['who-pfa-2014'], cue: { view: 'face' } },
+        { text: '“কাঁদিস না”, “অন্যদের কষ্ট আরও বেশি”, এসব এখন নয়।', ev: ['who-pfa-2014'], cue: { view: 'face' } },
         {
           text: 'পানি দিন। কাকে ডাকলে তার ভালো লাগবে, জিজ্ঞেস করুন।',
           ev: ['who-pfa-2014'],
@@ -211,7 +211,7 @@ export default {
       setting: 'urban',
       state: start('ghor', 'wide', { away: ['by'], poses: { hero: 'side', near: 'sit' } }),
       segments: [
-        { text: 'মদ বা অন্য নেশায় বেহুঁশ মানুষকে "ঘুমাক" বলে একা রাখবেন না।', ev: ['nhs-alcohol-poisoning'] },
+        { text: 'মদ বা অন্য নেশায় বেহুঁশ মানুষকে “ঘুমাক” বলে একা রাখবেন না।', ev: ['nhs-alcohol-poisoning'] },
         { text: 'জেগে থাকলে বসিয়ে রাখুন। না জাগলে কাত করে শোয়ান।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'sleep' } },
         { text: 'শ্বাস চলছে কি না, বারবার দেখুন।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'cheek' } },
         { text: 'বমি করানো, ঠান্ডা পানিতে গোসল, কফি: কোনোটাই নয়।', ev: ['nhs-alcohol-poisoning'], cue: { view: 'pair' } },
@@ -220,7 +220,7 @@ export default {
           ev: ['nhs-alcohol-poisoning', 'bd-999'],
           cue: { view: 'near', overlay: 'emergency' },
         },
-        { text: 'বকাঝকা কাল। আজ শুধু প্রাণটা।', ev: [], cue: { view: 'wide' } },
+        { text: 'বকাঝকা কাল। আজ শুধু প্রাণটা বাঁচানো।', ev: [], cue: { view: 'wide' } },
       ],
     },
     {
@@ -371,6 +371,7 @@ export default {
       evidence: ['mind-psychosis-help'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'আগে নিজের শ্বাস। তারপর দেখুন, শুনুন, পৌঁছে দিন।', still: 'fm-onset-2' },
     { text: 'তর্ক নয়। কষ্টটা মেনে নিন।', still: 'fm-voices-3' },

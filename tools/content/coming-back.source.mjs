@@ -80,7 +80,7 @@ export default {
           cue: { view: 'hands', ease: 5, stage: { glow: ['pull', 'hold'], poses: { hero: 'tired', near: 'sit' } } },
         },
         {
-          text: 'একটা সরকারি জরিপের খবর, দেশে প্রায় ৮৩ লাখ মানুষ এতে জড়িয়ে। আপনি একা নন।',
+          text: 'এক সরকারি জরিপের খবর বলছে, দেশে প্রায় ৮৩ লাখ মানুষ এতে জড়িয়ে আছেন। আপনি একা নন।',
           ev: ['prothomalo-dnc-2025'],
           cue: { view: 'road', stage: { glow: ['hold'], mood: 0.6 } },
         },
@@ -137,7 +137,7 @@ export default {
       interaction: {
         type: 'recognise',
         prompt: 'নিজের বা কাছের কারও মধ্যে এমন কিছু দেখছেন?',
-        note: 'এটা পরীক্ষা নয়। যা ছোঁবেন, কোথাও রাখা হয় না।',
+        note: 'এটা পরীক্ষা নয়। যা স্পর্শ করবেন, কোথাও রাখা হয় না।',
         options: [
           {
             text: 'ছাড়তে চাই, বারবার আটকে যাই',
@@ -187,7 +187,7 @@ export default {
         },
         { text: 'না পেলে অস্থিরতার জায়গাটা জেগে ওঠে।', ev: ['nida-brain'], cue: moment('alarm-brain') },
         {
-          text: 'আর সামনের অংশ, যে বলে "থামো", তার জোর কমে যায়।',
+          text: 'আর সামনের অংশ, যে বলে “থামো”, তার জোর কমে যায়।',
           ev: ['nida-brain', 'nida-misuse'],
           cue: moment('thinking-dims', { highlight: ['prefrontal'], labels: ['prefrontal'] }),
         },
@@ -324,7 +324,7 @@ export default {
       ],
       interaction: {
         type: 'touch',
-        prompt: 'সাদা দাগগুলো ছুঁয়ে শফিকের জন্য পথ বানান।',
+        prompt: 'সাদা দাগগুলো স্পর্শ করে শফিকের জন্য পথ বানান।',
         note: 'পথটা উপমা। কার আগে কোনটা লাগবে, ডাক্তার বলবেন।',
         done: 'গেট খুলে গেল। প্রতিদিন একটা দাগ।',
         cue: {
@@ -381,7 +381,7 @@ export default {
           ev: ['nida-treatment'],
           cue: { view: 'near', stage: { glow: ['hold'], poses: { hero: 'tired', near: 'offerRight' } } },
         },
-        { text: 'একটা কথা পরিবারও জানুন। কিছুদিন ছাড়ার পর শরীর আর আগের মতো সয় না।', ev: ['nida-treatment'], cue: { view: 'hero' } },
+        { text: 'একটা কথা পরিবারেরও জানা দরকার। কিছুদিন ছেড়ে থাকার পর শরীর আর আগের মতো সইতে পারে না।', ev: ['nida-treatment'], cue: { view: 'hero' } },
         { text: 'তখন আবার নিলে মৃত্যুও হতে পারে।', ev: ['nida-treatment'], cue: { view: 'pair', ease: 5 } },
         {
           text: 'ডাকলে সাড়া নেই, শ্বাস ধীর বা বন্ধ, খিঁচুনি, ঠোঁট নীল। এখনই ৯৯৯।',
@@ -404,7 +404,7 @@ export default {
       setting: 'any',
       state: start('chamber', 'wide'),
       segments: [
-        { text: 'এখানে বিচার হয় না। কী নেন, কতদিন, খুলে বলুন।', ev: ['nhs-drug-help'], ...doctor, cue: { view: 'talk' } },
+        { text: 'এখানে বিচার হয় না। কী নেন, কত দিন, খুলে বলুন।', ev: ['nhs-drug-help'], ...doctor, cue: { view: 'talk' } },
         {
           text: 'চিকিৎসা আছে। কারও কাউন্সেলিং, কারও ওষুধও লাগে, আমার দেখাশোনায়।',
           ev: ['nida-treatment', 'nhs-drug-help'],
@@ -423,7 +423,7 @@ export default {
         },
         {
           id: 'cb-help-4b',
-          text: 'কিশোর বয়সে মস্তিষ্ক তখনও গড়ছে। তখন শুরু হলে আসক্তির ঝুঁকি বেশি।',
+          text: 'কিশোর বয়সে মস্তিষ্ক গড়ে ওঠা শেষ হয় না। তখন শুরু হলে আসক্তির ঝুঁকি বেশি।',
           ev: ['nida-teen-brain'],
           cue: { view: 'talk' },
         },
@@ -513,6 +513,7 @@ export default {
       evidence: ['bd-999', 'frank-emergency'],
     },
   ],
+  today: 1,
   summary: [
     { text: 'আটকে পড়া চরিত্রের দোষ নয়।', still: 'cb-inside-4' },
     { text: 'হঠাৎ একা নয়, ডাক্তারের সঙ্গে ছাড়ুন।', still: 'cb-body-5' },

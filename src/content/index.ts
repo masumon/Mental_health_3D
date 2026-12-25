@@ -72,6 +72,10 @@ export interface Topic {
   beside?: string;
   /** What it feels like, in people's own words, for those who do not know its name. */
   feels?: string[];
+  /** Minutes the story takes, rounded from its lesson; a test keeps them equal. */
+  min?: number;
+  /** Where in the body it is mostly felt. */
+  place?: string;
   /** Never listed next to material for teenagers. */
   adultOnly?: boolean;
   /** Where the last page leads on to: the same thing from the other side, or the real body for the grown-up beside a child. */

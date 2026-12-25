@@ -64,6 +64,8 @@ const segment = z.strictObject({
   voice: z.enum(['narrator', 'inner', 'companion', 'other']).optional(),
   /** Cast id of the person in the scene who says it. */
   who: z.string().optional(),
+  /** A familiar thing beside what happens inside: its id in src/content/examples.json. The line says it, the picture shows it. */
+  example: z.string().optional(),
 });
 /** The picture while the learner is asked something, on top of the last sentence's picture. */
 const shown = { cue: cue.optional() };
@@ -157,6 +159,10 @@ export const lessonSchema = z
     /** Shows a discreet way out, for people who share a phone or are not safe at home. */
     sensitive: z.boolean().optional(),
     objectives: z.array(z.string()).min(1),
+    /** What the person wants, in three words at most, with a sign: shown while the line `at` is said. */
+    want: z.strictObject({ text: z.string().max(24), icon: z.string(), at: z.string() }).optional(),
+    /** The one thing to do after the story: which line of `summary`. */
+    today: z.number().int().min(1),
     disclaimer: z.string(),
     duration: z.number().positive(),
     /** Who plays which part in a place, when it is not the person who usually does. */

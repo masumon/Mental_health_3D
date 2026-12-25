@@ -1,12 +1,24 @@
 // Renders the still image of every lesson step (used when 3D cannot run), the cover and the PNG icons.
-// Run after `npm run build`:  npm run stills [-- segment-id ... | --missing]   (--missing draws only the lines that have no picture yet)
+// Run after `npm run build`:  npm run stills [-- segment-id ... | --missing | --old]
+// (--missing draws only the lines that have no picture yet; --old draws every picture that is not of today's size, so that
+// a long run that was stopped is taken up where it stopped)
+// The picture is taken large and then made small: 3,637 of them go into the APK, and together they must stay under 38 MB.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { freemem } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'vite';
 import { MOMENTS, moment } from './content/body.mjs';
 import { launch, ready, root, serve } from '../tests/e2e/lib.mjs';
 
 const only = process.argv.slice(2);
+const SIDE = 512,
+  QUALITY = 0.5;
+/** The width written in a WebP's header, or 0. Chrome writes the extended header (VP8X), older pictures the plain one. */
+const widthOf = async (file) => {
+  const b = await readFile(file).catch(() => null),
+    kind = b?.toString('latin1', 12, 16);
+  return kind === 'VP8X' ? b.readUIntLE(24, 3) + 1 : kind === 'VP8 ' ? b.readUInt16LE(26) & 0x3fff : 0;
+};
 const vite = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 const { resolveState } = await vite.ssrLoadModule('/src/lesson/resolve.ts');
 const names = (await readdir(join(root, 'src/content/lessons'))).map((f) => f.replace('.json', ''));
@@ -28,13 +40,19 @@ for (const id of MOMENTS) jobs.push({ id: `bs-${id}`, lesson: 'body', state: mom
 const out = join(root, 'public/fallback');
 await mkdir(out, { recursive: true });
 const drawn = await readdir(out);
+const widths = only.includes('--old') ? await Promise.all(jobs.map((j) => widthOf(join(out, `${j.id}.webp`)))) : [];
 const list = only.includes('--missing')
   ? jobs.filter((j) => !drawn.includes(`${j.id}.webp`))
-  : only.length
+  : only.includes('--old')
+    ? jobs.filter((j, i) => widths[i] !== SIDE)
+    : only.length
     ? jobs.filter((j) => only.includes(j.id))
     : jobs;
+console.log(list.length, 'pictures to draw');
 const site = await serve();
-const browser = await launch();
+// The graphics process of one browser only grows as place after place is loaded, so it is closed and opened again in small
+// pieces, and a piece waits while the PC is short of memory.
+let browser;
 
 async function worker(n) {
   const page = await browser.newPage({ viewport: { width: 820, height: 820 } });
@@ -45,7 +63,7 @@ async function worker(n) {
   });
   let open = '';
   for (;;) {
-    const job = list.shift();
+    const job = piece.shift();
     if (!job) break;
     if (open !== job.lesson) {
       open = job.lesson;
@@ -69,35 +87,39 @@ async function worker(n) {
     }
     let webp = '';
     // The compositor can drop a lone frame, which leaves an empty picture, so an empty one is drawn again. A dark room at night is small, not empty.
-    for (let tries = 0; webp.length < 5200; tries++) {
+    for (let tries = 0; webp.length < 2400; tries++) {
       if (tries > 5) throw new Error(`${job.id} stayed empty`);
       await page.evaluate((s) => {
         window.__engine.freeze(s, 5);
       }, job.state);
       await page.waitForTimeout(150);
       const png = await page.screenshot({ timeout: 240000 });
-      webp = await page.evaluate(async (b64) => {
-        const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-        const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
-        c.getContext('2d').drawImage(img, 0, 0);
-        return c.toDataURL('image/webp', 0.8).split(',')[1];
-      }, png.toString('base64'));
+      webp = await page.evaluate(
+        async ([b64, side, quality]) => {
+          const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+          const c = Object.assign(document.createElement('canvas'), { width: side, height: side });
+          const g = c.getContext('2d');
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(img, 0, 0, side, side);
+          return c.toDataURL('image/webp', quality).split(',')[1];
+        },
+        [png.toString('base64'), SIDE, QUALITY],
+      );
     }
     await writeFile(join(out, `${job.id}.webp`), Buffer.from(webp, 'base64'));
     console.log(n, job.id, Math.round((webp.length * 0.75) / 1024), 'KB');
   }
   await page.close();
 }
-await Promise.all([0, 1].map(worker));
-
-if (!only.length) {
-  const svg = await readFile(join(root, 'public/icon.svg'), 'utf8');
-  for (const size of [192, 512]) {
-    const page = await browser.newPage({ viewport: { width: size, height: size } });
-    await page.setContent(`<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
-    await page.screenshot({ path: join(root, `public/icon-${size}.png`) });
-    await page.close();
-  }
+const PIECE = 60;
+let piece = [];
+while (list.length) {
+  while (freemem() < 4.5 * 2 ** 30) await new Promise((r) => setTimeout(r, 15000));
+  piece = list.splice(0, PIECE);
+  browser = await launch();
+  // One page only: with two, the PC had under 2 GB left.
+  await worker(0);
+  await browser.close();
+  console.log('left', list.length, 'free', (freemem() / 2 ** 30).toFixed(1), 'GB');
 }
-await browser.close();
 site.close();

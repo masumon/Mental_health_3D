@@ -37,10 +37,11 @@ export async function serve(dir = join(root, 'dist')) {
   return { url: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() };
 }
 
-export async function launch() {
+/** `extra`: more switches for Chrome. */
+export async function launch(extra = []) {
   let executablePath = process.env.CHROMIUM_PATH;
   if (!executablePath && process.platform !== 'linux') {
-    const own = { headless: true, args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] };
+    const own = { headless: true, args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', ...extra] };
     return chromium.launch({ ...own, channel: 'chrome' }).catch(() => chromium.launch({ ...own, channel: 'msedge' }));
   }
   let args = ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
@@ -49,7 +50,7 @@ export async function launch() {
     executablePath = await pkg.executablePath();
     args = [...pkg.args.filter((a) => !/single-process|no-zygote|headless/.test(a)), ...args];
   }
-  return chromium.launch({ executablePath, args, headless: true });
+  return chromium.launch({ executablePath, args: [...args, ...extra], headless: true });
 }
 
 export const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'bn-BD' };

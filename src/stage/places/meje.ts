@@ -94,7 +94,7 @@ function stitched(border: string, ground: string, name: string) {
   g.setLineDash([]);
   g.fillStyle = border;
   g.textAlign = 'center';
-  g.font = '600 40px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = '600 40px "Hind Siliguri", sans-serif';
   g.fillText(name, W / 2, L - 164);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -201,7 +201,7 @@ const home = (g: CanvasRenderingContext2D) => {
 };
 const letter = (g: CanvasRenderingContext2D) => {
   g.fillStyle = '#33405c';
-  g.font = '500 30px "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif';
+  g.font = '500 30px "Hind Siliguri", sans-serif';
   g.fillText('বাবা ইউসুফ,', 24, 48);
   g.strokeStyle = '#7f8db0';
   g.lineWidth = 5;
