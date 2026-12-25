@@ -2159,7 +2159,7 @@
       "nhs-high-bp"
      ],
      "cue": {
-      "view": "inside-blood",
+      "view": "heart",
       "parts": {
        "prefrontal": "hidden",
        "motor-sensory": "hidden",
@@ -2180,21 +2180,21 @@
        "skin": "hidden",
        "skull": "hidden",
        "spine": "hidden",
-       "ribcage": "hidden",
+       "ribcage": "ghost",
        "shoulder-girdle": "hidden",
        "neck-shoulder-muscles": "hidden",
-       "heart-ventricles": "hidden",
-       "heart-atria": "hidden",
-       "coronary-arteries": "hidden",
-       "great-arteries": "hidden",
-       "pulmonary-arteries": "hidden",
-       "great-veins": "hidden",
+       "heart-ventricles": "solid",
+       "heart-atria": "solid",
+       "coronary-arteries": "solid",
+       "great-arteries": "solid",
+       "pulmonary-arteries": "solid",
+       "great-veins": "solid",
        "airways": "hidden",
-       "diaphragm": "hidden",
+       "diaphragm": "ghost",
        "adrenals": "hidden",
        "kidneys": "hidden",
        "stomach": "hidden",
-       "lungs": "hidden",
+       "lungs": "ghost",
        "bowel": "hidden",
        "striatum": "hidden",
        "arm-bones": "hidden",
@@ -2210,9 +2210,9 @@
        "womb": "hidden",
        "pelvis": "hidden",
        "pineal": "hidden",
-       "vessel-wall": "solid",
-       "red-cells": "solid",
-       "blood-messengers": "solid",
+       "vessel-wall": "hidden",
+       "red-cells": "hidden",
+       "blood-messengers": "hidden",
        "skin-top": "hidden",
        "skin-deep": "hidden",
        "skin-fat": "hidden",
@@ -2231,13 +2231,14 @@
        "night-dreams": "hidden"
       },
       "highlight": [
-       "blood-messengers"
+       "great-arteries"
       ],
       "labels": [
-       "red-cells",
-       "blood-messengers"
+       "great-arteries"
       ],
-      "paths": [],
+      "paths": [
+       "sympathetic"
+      ],
       "physiology": {
        "heartRate": 82,
        "breathRate": 16,
@@ -2245,11 +2246,12 @@
        "tension": 0.35
       },
       "cut": 0,
-      "ease": 4,
+      "ease": 3,
       "narrow": 0,
       "stage": {
        "inside": 1,
-       "thoughts": []
+       "thoughts": [],
+       "stretch": 0
       }
      },
      "audio": null

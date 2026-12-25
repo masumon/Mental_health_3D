@@ -224,7 +224,16 @@ export default {
           ev: ['wahid-2021'],
           cue: { view: 'three', stage: { stretch: 1, mood: 0.2 } },
         },
-        { text: 'প্রেশার চেহারা দেখে বোঝা যায় না। মেপে জানতে হয়।', ev: ['nhs-high-bp'], cue: moment('blood-flow', { physiology: tense }) },
+        {
+          text: 'প্রেশার চেহারা দেখে বোঝা যায় না। মেপে জানতে হয়।',
+          ev: ['nhs-high-bp'],
+          cue: moment('heart-race', {
+            physiology: tense,
+            highlight: ['great-arteries'],
+            labels: ['great-arteries'],
+            stage: { stretch: 0 },
+          }),
+        },
         {
           id: 'te-outside-5',
           text: '“এত চিন্তা কোরো না” বলে লাভ হয় না। পাশে বসে শুনুন।',

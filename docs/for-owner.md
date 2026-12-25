@@ -11,3 +11,7 @@
 - [ ] তালিকা, লেখার মাপ, "পেছনে" বোতাম আর নড়াচড়া দেখা: আগে `test-results/pages/c2-before.webp`, পরে `test-results/pages/c2-after.webp` (রাতে: `c2-before-night.webp`, `c2-after-night.webp`)
 - [ ] আইকনের নমুনা (নিচের bar, শুরুর পাতা, তিন মুখ) আর ফোনের নতুন আইকন, শাপলা: `test-results/icons/sheet.png`; পাতায় আগে `test-results/pages/c3-before.webp`, পরে `c3-after.webp` (রাতে `-night`)
 - [ ] আসছে, আসেনি, খালি, ইন্টারনেট নেই: `test-results/pages/c3-states.webp`; অ্যাপ খোলার পর্দা: `test-results/icons/opening.webp`
+- [ ] গল্পের শুরু আর শেষের নতুন চেহারা, সে কী চায়, চেনা উদাহরণ: আগে `test-results/pages/c4-before.webp`, পরে `test-results/pages/c4-after.webp`; ছয় উদাহরণের ছবি `test-results/icons/likes.png`
+- [ ] চার গল্পের ভাষা, আগে ও পরে ৪৫ লাইন: `test-results/stories/c4-lines.txt`; মালিকের পছন্দই বাকি গল্পের মাপকাঠি
+- [ ] একটা গল্প (`#/lesson/tension`) শব্দ বন্ধ রেখে দেখা: সে কী চায় আর শরীরে কী হলো, বোঝা যায় কি না
+- [ ] ছয় কণ্ঠ এক মিনিটে (নারী, পুরুষ, বালিকা, বালক, বয়স্ক নারী, বয়স্ক পুরুষ): `voice-build/samples/six.mp3`, `auto-work` পরের বার বানাবে

@@ -101,7 +101,7 @@ export default {
           text: 'এখান থেকে পালাতে হবে।',
           ev: ['baker-2022', 'mindwell-helper'],
           ...inner,
-          cue: { ...back('from', { poses: { hero: 'flee' }, stretch: 0.6, mood: 0.7 }), narrow: 0.4 },
+          cue: { ...back('from', { poses: { hero: 'flee' }, thoughts: [], stretch: 0.6, mood: 0.7 }), narrow: 0.4 },
         },
         {
           id: 'in-thoughts-3b',

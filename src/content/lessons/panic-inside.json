@@ -768,6 +768,7 @@
        "poses": {
         "hero": "flee"
        },
+       "thoughts": [],
        "stretch": 0.6,
        "mood": 0.7
       },
