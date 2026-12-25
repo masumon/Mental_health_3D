@@ -15,6 +15,8 @@ import { LAID, Stage } from '../stage/Stage';
 import type { PlaceId } from '../stage/places/ids';
 import type { Casting } from '../stage/places/types';
 import type { AssetId, EngineStats, PartMode, PartSpec, PathSpec, SceneState, Tier, ViewSpec } from './types';
+import { Governor, STEPS } from './governor';
+import { isTouch, keepSpeed, savedSpeed } from './speed';
 
 export interface EngineOptions {
   canvas: HTMLCanvasElement;
@@ -113,13 +115,17 @@ export class AnatomyEngine {
   private disposed = false;
   /** Being made ready behind the loading picture: nothing to draw yet. */
   private busy = false;
-  private odd = false;
   private still = false;
   private frames = 0;
   private fps = 0;
   private fpsAt = performance.now();
-  private slowSince = 0;
-  private pixelRatio: number;
+  private pixelRatio = 1;
+  private readonly governor: Governor;
+  /** When the last picture was drawn, if the frame before this one drew one. */
+  private drewAt: number | null = null;
+  private shadowCount = 0;
+  private shadowDue = true;
+  private shadowLater = 0;
   private down: { x: number; y: number; t: number; id: number } | null = null;
   private pointers = new Set<number>();
   private triangles = 0;
@@ -127,14 +133,18 @@ export class AnatomyEngine {
   constructor(private readonly o: EngineOptions) {
     this.reduced = o.reducedMotion;
     this.renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    const mobile = typeof window !== 'undefined' && window.innerWidth < 600;
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, o.tier === 'high' ? (mobile ? 1.5 : 2) : mobile ? 1.25 : 1.5);
-    this.renderer.setPixelRatio(this.pixelRatio);
+    const speed = savedSpeed();
+    this.governor = new Governor(speed.at, speed.ceiling);
+    this.setRatio();
+    this.renderer.info.autoReset = false; // the lens draws several passes; all of them are one picture
     this.renderer.setClearColor(0, 0);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1.35;
     this.camera.layers.enable(OVERLAY);
-    if (o.tier === 'high') this.lens = new Lens(this.renderer);
+    if (o.tier === 'high') {
+      this.lens = new Lens(this.renderer);
+      this.lens.light = !STEPS[this.governor.at]!.lens;
+    }
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
@@ -321,8 +331,10 @@ export class AnatomyEngine {
     if (sign) gl.deleteSync(sign);
     // Time spent on getting ready says nothing about how fast the phone draws.
     this.frames = 0;
-    this.slowSince = 0;
     this.fpsAt = performance.now();
+    this.governor.settle();
+    this.drewAt = null;
+    this.shadowDue = true;
     this.dirty = true;
   }
 
@@ -369,6 +381,10 @@ export class AnatomyEngine {
   }
 
   applyState(state: SceneState, instant = false) {
+    // A new shot: its first pictures say nothing about speed, and its shadows are drawn now and once more when people have moved.
+    this.governor.settle();
+    this.shadowDue = true;
+    this.shadowLater = performance.now() + 1500;
     this.o.onPlace?.(state.stage?.place);
     this.state = state;
     for (const part of this.parts.values()) part.mode = this.modeOf(part.spec.id);
@@ -632,7 +648,19 @@ export class AnatomyEngine {
     if (this.disposed) return;
     this.timer.update(now);
     if (this.busy) return;
-    if (this.step(Math.min(this.timer.getDelta(), 0.1))) this.draw();
+    if (!this.step(Math.min(this.timer.getDelta(), 0.1))) {
+      this.drewAt = null;
+      return;
+    }
+    this.draw();
+    if (this.still) return;
+    this.measure(now);
+    // Only the gap between two pictures drawn one after the other says how fast this phone is.
+    const gap = this.drewAt === null ? null : now - this.drewAt;
+    this.drewAt = now;
+    if (gap === null) return;
+    if (gap > 1000) this.governor.settle(); // the app was away
+    else if (this.governor.frame(gap)) this.applyStep();
   };
 
   /** Moves everything forward by dt seconds. Returns whether the picture changed. */
@@ -714,9 +742,14 @@ export class AnatomyEngine {
   private draw() {
     // People move slowly; their shadows may follow at every second picture, which halves that work.
     const shadow = this.renderer.shadowMap;
-    this.odd = !this.odd;
+    const every = STEPS[this.governor.at]!.shadowEvery;
     shadow.autoUpdate = false;
-    shadow.needsUpdate = this.still || this.odd;
+    this.shadowCount++;
+    const later = this.shadowLater > 0 && performance.now() > this.shadowLater;
+    if (later) this.shadowLater = 0;
+    shadow.needsUpdate = this.still || this.shadowDue || later || (every > 0 && this.shadowCount % every === 0);
+    this.shadowDue = false;
+    this.renderer.info.reset();
     if (this.lens) {
       const there = this.stage?.presence ?? 0,
         inside = this.state?.stage?.inside ?? 0;
@@ -726,7 +759,6 @@ export class AnatomyEngine {
     } else this.renderer.render(this.scene, this.camera);
     const size = this.o.canvas;
     this.labels.layout(this.camera, size.clientWidth, size.clientHeight, this.body.quaternion);
-    if (!this.still) this.measure(performance.now());
   }
 
   /** Stops live playback and draws one exact moment of a state. Used to make the still images. */
@@ -739,25 +771,31 @@ export class AnatomyEngine {
     this.draw();
   }
 
-  /** Lowers resolution when a device cannot keep up, before anything else is sacrificed. */
+  /** Counts pictures a second, for stats(). */
   private measure(now: number) {
     this.frames++;
     if (now - this.fpsAt < 1000) return;
     this.fps = (this.frames * 1000) / (now - this.fpsAt);
     this.frames = 0;
     this.fpsAt = now;
-    if (this.fps < 26 && this.pixelRatio > 0.8) {
-      this.slowSince ||= now;
-      if (now - this.slowSince > 2500 && this.lens && !this.lens.light) {
-        this.lens.light = true;
-        this.slowSince = 0;
-      } else if (now - this.slowSince > 2500) {
-        this.pixelRatio = Math.max(0.8, this.pixelRatio * 0.8);
-        this.renderer.setPixelRatio(this.pixelRatio);
-        this.resize();
-        this.slowSince = 0;
-      }
-    } else this.slowSince = 0;
+  }
+
+  private setRatio() {
+    const step = STEPS[this.governor.at]!;
+    // A desk screen at the top step keeps its full sharpness.
+    const cap = !isTouch() && this.governor.at === STEPS.length - 1 ? 2 : step.ratio;
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, cap);
+    this.renderer.setPixelRatio(this.pixelRatio);
+  }
+
+  /** The governor moved: a lighter or a richer picture from now on. */
+  private applyStep() {
+    this.setRatio();
+    if (this.lens) this.lens.light = !STEPS[this.governor.at]!.lens;
+    this.resize();
+    this.shadowDue = true;
+    this.dirty = true;
+    keepSpeed(this.governor.save());
   }
 
   private resize() {

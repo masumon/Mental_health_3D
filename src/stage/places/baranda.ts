@@ -24,7 +24,7 @@ const W0 = -1.55,
 const WOOD = '#6d4c35',
   SEAT = 0.43,
   SHELF = 1.52,
-  FAN: P3 = [0.3, 2.12, 0.42];
+  FAN: P3 = [-0.86, 0.74, -0.62];
 /** Four places on the mat. The first is hers, the second her husband's. */
 const PLATES: P3[] = [
   [-0.1, 0.014, 0.98],
@@ -507,30 +507,55 @@ const veranda =
     );
     group.add(house, mesh(k, things), mesh(shine, glossy));
 
-    /* The fan. It runs only while she needs it. */
+    /* The fan: a small one on a stool against the wall. It runs only while she needs it.
+       Nothing hangs over her: a ceiling fan never shares a frame with someone this low. */
     const fan = new THREE.Group(),
       blades = new Kit(high).of('metal'),
-      hub = new Kit(high).of('metal');
-    hub.rod([FAN[0], FAN[1] + 0.02, FAN[2]], [FAN[0], under(FAN[2]) - 0.05, FAN[2]], 0.011, '#c9cbc2').turned(
+      stand = new Kit(high).of('metal'),
+      cage = new THREE.Group();
+    const top = FAN[1] - 0.29;
+    stand.soft([0.24, 0.03, 0.24], 0.01, '#8c6a3a', { at: [FAN[0], top - 0.015, FAN[2]] });
+    for (const x of [-0.085, 0.085])
+      for (const z of [-0.085, 0.085]) stand.rod([FAN[0] + x * 1.15, 0, FAN[2] + z * 1.15], [FAN[0] + x, top - 0.03, FAN[2] + z], 0.014, '#6d5238');
+    stand.turned(
       [
         [0, 0],
-        [0.075, 0.004],
-        [0.085, 0.03],
-        [0.06, 0.07],
-        [0.02, 0.085],
-        [0, 0.085],
+        [0.09, 0],
+        [0.095, 0.02],
+        [0.03, 0.04],
+        [0.016, 0.05],
+        [0.016, 0.24],
+        [0, 0.24],
       ],
-      '#d9d8cc',
-      { at: [FAN[0], FAN[1], FAN[2]] },
+      '#4f8aa0',
+      { at: [FAN[0], top, FAN[2]] },
     );
-    for (let i = 0; i < 3; i++)
-      blades.box([0.5, 0.006, 0.105], (p) => mix('#e0ddcd', '#8f8a7c', smooth(0.38, 0.56, Math.hypot(p.x, p.z))), {
-        at: [Math.cos(i * 2.094) * 0.34, 0, Math.sin(i * 2.094) * 0.34],
-        turn: [7, -i * 120, 0],
-      });
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2;
+      blades.soft([0.09, 0.055, 0.006], 0.002, '#7fc0cf', { at: [Math.cos(a) * 0.062, Math.sin(a) * 0.062, 0], turn: [0, 0, (i / 3) * 360] });
+    }
+    const wires = new Kit(high).of('metal');
+    for (const z of [-0.035, 0.035]) for (const q of [0.05, 0.09, 0.13]) wires.ring(q, 0.0022, '#c7d2cf', { at: [0, 0, z] });
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      wires.pipe(
+        [
+          [0, 0, 0.045],
+          [Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0.04],
+          [Math.cos(a) * 0.132, Math.sin(a) * 0.132, 0],
+          [Math.cos(a) * 0.09, Math.sin(a) * 0.09, -0.04],
+        ],
+        0.0016,
+        '#c7d2cf',
+        6,
+      );
+    }
     fan.add(mesh(blades, glossy, false));
-    fan.position.set(FAN[0], FAN[1] + 0.02, FAN[2]);
-    house.add(fan, mesh(hub, glossy, false));
+    cage.add(fan, mesh(wires, glossy, false));
+    cage.position.set(...FAN);
+    // Turned towards where she sits.
+    cage.rotation.y = Math.atan2(-FAN[0], -FAN[2]);
+    house.add(cage, mesh(stand, glossy, false));
 
     /* Plates that are not there any more, and the one that comes back beside hers. */
     const ghosts = PLATES.slice(1).map((at) => {
@@ -780,7 +805,7 @@ const veranda =
         room: { target: [1.38, 1.05, -1.1], dir: [-0.16, 0.04, 1], radius: 0.92, fov: 50 },
         empty: { target: [0.72, 1.02, -0.5], dir: [-0.2, 0.06, 1], radius: 1.08, fov: 54, tall: [0.78, 1.02, -0.5] },
         heights: { target: [0.94, 1.12, -1.0], dir: [0.25, 0.05, 1], radius: 0.4, fov: 36 },
-        fan: { target: [0.2, 1.62, 0.25], dir: [-0.3, -0.3, 1], radius: 0.72, fov: 50 },
+        fan: { target: [-0.5, 0.8, -0.3], dir: [0.3, 0.14, 1], radius: 0.6, fov: 46 },
         bench: { target: [0.14, 0.62, 0.05], dir: [0.12, 0.6, 1], radius: 0.56, fov: 42 },
         touch: { target: [0.02, 0.6, 0.5], dir: [0.12, 0.46, 1], radius: 0.92, fov: 48 },
         pair: { target: [0.33, 0.94, 0.05], dir: [-0.16, 0.09, 1], radius: 0.6, fov: 44 },
@@ -815,7 +840,7 @@ const veranda =
         (dome.material as THREE.ShaderMaterial).uniforms.uT!.value = t;
         speed = to(speed, s.glow.includes('fan') ? 1 : 0, 0.8);
         if (moving) spin = (spin + dt * 9.5 * speed) % 6.2832;
-        fan.rotation.y = spin;
+        fan.rotation.z = spin;
         memory = to(memory, s.glow.includes('plates') ? 1 : 0, 1.4);
         ghosts.forEach((g, i) => {
           const on = smooth(i * 0.22, 0.5 + i * 0.22, memory);

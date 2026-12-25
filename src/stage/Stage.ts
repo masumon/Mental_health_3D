@@ -462,6 +462,16 @@ export class Stage {
     if (instant) for (const t of this.thoughts) t.sprite.visible = words.includes(t.text);
   }
 
+  private readonly frustum = new THREE.Frustum();
+  private readonly view = new THREE.Matrix4();
+  private readonly ball = new THREE.Sphere(new THREE.Vector3(), 1.6);
+  private inPicture(root: THREE.Object3D, camera: THREE.Camera): boolean {
+    this.view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    this.frustum.setFromProjectionMatrix(this.view);
+    root.getWorldPosition(this.ball.center).y += 0.8;
+    return this.frustum.intersectsSphere(this.ball);
+  }
+
   /** Returns whether anything is on stage. */
   update(dt: number, d: StageDrive, moving: boolean, instant: boolean): boolean {
     const b = this.current,
@@ -487,6 +497,9 @@ export class Stage {
     for (const { figure, spec } of b.people.values()) {
       figure.root.position.z = spec.at[2] * (1 + this.stretch * (b.place.pull ?? 0));
       if (!figure.root.visible) continue;
+      // Someone wholly outside the picture is not posed: nobody sees it, and a phone has less to do.
+      // The ball round them is generous (arms out, lying down, an inward-turned warp), so nobody is left half still.
+      if (!instant && !this.inPicture(figure.root, d.camera)) continue;
       figure.detail(this.tall(figure.root, d.camera));
       const hero = spec.id === b.place.hero;
       figure.update(instant ? 10 : dt, {

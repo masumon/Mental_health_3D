@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 import type { SoundWish } from '../world/ambient';
 import type { WorldName } from '../world/palettes';
 import type { Nature } from '../world/sound';
+import { STEPS } from '../engine/governor';
+import { isTouch, savedSpeed } from '../engine/speed';
 
 export interface Settings {
   world: 'auto' | WorldName;
@@ -133,9 +135,12 @@ export const useSettings = () =>
   }, getSettings);
 
 export function pickTier(s: Settings): 'high' | 'lite' {
-  if (s.quality === 'high' || s.quality === 'lite') return s.quality;
+  if (s.quality === 'high' || s.quality === 'lite') return s.quality; // the person's own choice always wins
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  return !nav.connection?.saveData && (nav.deviceMemory ?? 4) >= 4 && navigator.hardwareConcurrency >= 6 ? 'high' : 'lite';
+  if (nav.connection?.saveData) return 'lite';
+  // A phone starts light and earns more.
+  if (isTouch()) return savedSpeed().at >= STEPS.length - 1 ? 'high' : 'lite';
+  return (nav.deviceMemory ?? 4) >= 4 && navigator.hardwareConcurrency >= 6 ? 'high' : 'lite';
 }
 export function hasWebGL(): boolean {
   try {

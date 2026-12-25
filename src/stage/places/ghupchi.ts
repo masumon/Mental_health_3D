@@ -349,17 +349,9 @@ const make =
       { at: [-0.98, 0, 1.75] },
     );
 
-    /* Clothes on a rope along the back wall, over the bicycle. */
-    shell.pipe(
-      [
-        [wx1 + 0.3, 2.14, Z0 + 0.03],
-        [1.3, 2.03, Z0 + 0.12],
-        [X1 - 0.03, 2.12, Z0 + 0.03],
-      ],
-      0.0045,
-      '#d8d2c0',
-      12,
-    );
+    /* Clothes folded over a wooden rail on pegs along the back wall, over the bicycle. No rope: this room is for a very low mood. */
+    k.soft([X1 - wx1 - 0.34, 0.045, 0.14], 0.012, '#7a5c3c', { at: [(X1 + wx1 + 0.26) / 2, 2.092, Z0 + 0.1] });
+    for (const x of [wx1 + 0.4, 1.4, X1 - 0.14]) k.soft([0.05, 0.11, 0.1], 0.012, '#5f462e', { at: [x, 2.03, Z0 + 0.05] });
     const hang = (x: number, w: number, h: number, c: string, stripe?: string, over = 0.5) => {
       const nx = stripe ? 60 : 16,
         ny = stripe ? 44 : 9;
@@ -389,18 +381,10 @@ const make =
     hang(1.12, 0.46, 0.44, '#b5483f', '#e3d6b8', 0.8);
     hang(1.66, 0.34, 0.86, '#46566a');
     hang(2.16, 0.44, 0.6, '#c9bb9a');
-    // A bare bulb that is not lit, and a fan that stands still.
-    k.rod([0.62, H, 0.9], [0.62, H - 0.34, 0.9], 0.004, '#3f3d3a')
-      .turned(
-        [
-          [0.022, 0],
-          [0.024, 0.05],
-          [0, 0.056],
-        ],
-        '#3f3d3a',
-        { at: [0.62, H - 0.39, 0.9] },
-      )
-      .ball(0.034, '#e6e2d0', { at: [0.62, H - 0.42, 0.9] });
+    // A lamp on the wall, not lit. Nothing hangs from the ceiling in this room.
+    k.soft([0.09, 0.13, 0.03], 0.01, '#3f3d3a', { at: [0.62, 2.34, Z0 + 0.02] })
+      .rod([0.62, 2.34, Z0 + 0.02], [0.62, 2.36, Z0 + 0.1], 0.012, '#3f3d3a')
+      .ball(0.045, '#e6e2d0', { at: [0.62, 2.36, Z0 + 0.12] });
 
     /* The same Phoenix-made roadster thousands ride: frame, guards, rack, saddle, stand. */
     const b = new Kit(high),

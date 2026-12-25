@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { ShapeId } from '../body/picture.mjs';
 import type { AnatomyEngine } from '../engine/AnatomyEngine';
 import { wear } from '../engine/shape';
@@ -54,7 +54,8 @@ export function SceneView(p: Props) {
   const latest = useRef(p);
   latest.current = p;
   const reduced = isReduced(settings);
-  const tier = pickTier(settings);
+  // Fixed while this view lives: a speed learnt in the middle of a story changes the models only at the next one.
+  const tier = useMemo(() => pickTier(settings), [settings.quality]); // eslint-disable-line react-hooks/exhaustive-deps
   const off = settings.quality === 'off';
   // The body belongs to the person in the picture. Another person comes with another place, which is a cut, so this is at once.
   const worn = useRef<ShapeId | undefined>(undefined);
