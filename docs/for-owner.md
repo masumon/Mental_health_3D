@@ -7,6 +7,7 @@
 - [ ] ন১: আগে `test-results/pages/before.webp`, পরে `after-dawn.webp`, `after-dusk.webp`, `after-night.webp` ("খুব মৃদু"): রং, কার্ড, ওপরের bar চোখে আরাম লাগে কি না
 - [ ] ন২: আগে `test-results/pages/n2-before.webp`, পরে `n2-after.webp`, ছোট ফোনে বড় অক্ষরে `n2-320.webp`: শুরুর নিচের তিন ছবি, দলের নতুন ছবি, সূত্রের বাংলা লাইন
 - [ ] ন৩: আগে `test-results/pages/n3-before.webp`, পরে `n3-after.webp`, ভেতরের ধাপ আর ছোট ফোন `n3-steps.webp`: শান্ত হই-এর নিচে এক বোতাম, সাহায্য আর চর্চার ছবির কার্ড, ফোনের বড় বোতাম
+- [ ] ন৪: আগে `test-results/pages/n4-before.webp`, পরে `n4-after.webp`, ছোট ফোনে সবচেয়ে বড় অক্ষরে `n4-small.webp`: বড় শরীর আর টানা যায় এমন sheet, গল্প শুরুর পর্দা, নিজে ঘুরে দেখা
 
 ## ফোনে নতুন APK (২৬ ডিসেম্বর, রাত ১২:৫৫)
 

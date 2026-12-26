@@ -1578,11 +1578,65 @@ i {
   }
 }
 
+/* The picture takes what the words leave, and nothing has to be scrolled to reach the buttons. */
 .lab {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - max(56px, var(--tap)) - 1px - env(safe-area-inset-top) - var(--tabs, 0px));
+}
+.lab-view {
+  position: relative;
   flex: 1;
-  display: grid;
-  grid-template-rows: minmax(270px, 47dvh) auto;
+  min-width: 0;
   min-height: 0;
+}
+.lab-view > .stage {
+  position: absolute;
+  inset: 0;
+}
+.lab .panel {
+  flex: none;
+  max-height: 60%;
+  overflow-y: auto;
+  /* The row of buttons reaches the lower edge, so that no words show under it. */
+  padding-bottom: 0;
+}
+.lab .caption {
+  font-size: var(--t-m);
+  line-height: var(--lh-row);
+  text-align: center;
+}
+.lab .dock {
+  padding-block: var(--g-xs) max(var(--g-xs), env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.lab .dock .icon {
+  min-width: 64px;
+  min-height: 56px;
+  align-content: center;
+  border-radius: var(--r-m);
+}
+.lab .dock .icon.main {
+  border-radius: var(--r-round);
+}
+.lab .dock .icon[data-on='true'] {
+  background: var(--soft);
+}
+.lab .tabs {
+  flex-wrap: nowrap;
+  gap: var(--g-xs);
+}
+.lab .tabs button {
+  flex: 1 1 auto;
+  min-width: var(--tap);
+  padding-inline: var(--g-xs);
+  font-size: var(--t-s);
+}
+[data-big] .lab .tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 /* A lesson is a scene that fills the screen. Its few words sit on a soft shade at the bottom. */
 .lesson {
@@ -1742,14 +1796,24 @@ i {
     opacity: 0;
   }
 }
-.lesson .stage-tag {
+/* The first thing in the shade under the picture, in the room the shade leaves free: it lies on no picture and no words. */
+.over > .stage-tag {
+  position: static;
+  justify-self: start;
+  width: auto;
+  margin-top: calc(-1 * var(--g-xl));
+}
+/* What the picture is about, small under the bar. */
+.stage-name {
   position: absolute;
   left: max(14px, env(safe-area-inset-left));
   top: calc(max(6px, env(safe-area-inset-top)) + 54px);
-  background: rgb(var(--shade) / 0.6);
-  font-size: var(--t-xs);
+  max-width: 60vw;
   padding: 0 var(--g-s);
-  text-shadow: 0 1px 3px rgb(var(--shade));
+  border-radius: var(--r-s);
+  background: rgb(var(--shade) / 0.6);
+  font: 600 var(--t-m)/var(--lh-row) var(--head);
+  pointer-events: none;
 }
 .over {
   --link: rgb(var(--mint));
@@ -1794,26 +1858,25 @@ i {
   padding-bottom: var(--g-s);
 }
 .intro h2 {
-  font-size: var(--t-hero);
+  font-size: var(--t-xl);
 }
 /* With the largest letters the words are longer than the screen: the button to begin stays in sight. */
 .intro > .btn.big {
   position: sticky;
-  bottom: var(--g-s);
+  /* Down to the edge itself: no words show under it. */
+  bottom: calc(-1 * max(var(--g-s), env(safe-area-inset-bottom)));
   z-index: 1;
 }
 .intro p {
-  font-size: var(--t-m);
-  line-height: var(--lh-read);
+  font-size: var(--t-s);
+  line-height: var(--lh-row);
 }
+/* One small group on the shade itself, not a box in a box: the picture keeps the screen. */
 .why {
   display: grid;
-  gap: var(--g-s);
+  gap: var(--g-xs);
   margin: 0;
-  padding: var(--g-m) var(--g-m);
   width: 100%;
-  border-radius: var(--r-m);
-  background: var(--surface-2);
   text-align: start;
 }
 .why div {
@@ -1828,29 +1891,20 @@ i {
 }
 .why dd {
   margin: 0;
-  font-size: var(--t-m);
+  font-size: var(--t-s);
   line-height: var(--lh-row);
+}
+[data-big] .why div {
+  display: block;
 }
 .intro .btn {
   width: min(100%, 22rem);
 }
 /* On a short phone the way to begin, and the way to calm, are in sight without scrolling. */
 @media (max-height: 700px) {
-  .why {
-    gap: var(--g-xs);
-    padding: var(--g-s) var(--g-m);
-  }
-  .why dd,
-  .intro p {
-    font-size: var(--t-s);
-    line-height: var(--lh-row);
-  }
   .intro {
     gap: var(--g-xs);
     padding-bottom: 0;
-  }
-  .intro h2 {
-    font-size: var(--t-xl);
   }
   .intro > small {
     display: none;
@@ -1942,36 +1996,90 @@ details > .spots + .spots {
   bottom: auto;
   flex-direction: column;
 }
+/* Three heights, pulled by its head or opened by touch: useSheet.ts, where the same two shares stand. */
 .bodysheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  height: 34%;
+  /* With large letters a third would hold the names and nothing under them. */
+  min-height: min(14rem, 50%);
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+.bodysheet[data-at='low'],
+.bodysheet[style*='height'] {
+  min-height: 0;
+}
+.bodysheet[data-at='low'] {
+  height: auto;
+}
+.bodysheet[data-at='high'] {
+  height: 70%;
+}
+.bodysheet[data-at='low']:not([style*='height']) > .bodysheet-in {
+  display: none;
+}
+.bodysheet-head {
+  flex: none;
+  padding: var(--g-s) var(--g-l);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.bodysheet-head::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto var(--g-s);
+  border-radius: var(--r-round);
+  background: var(--dim);
+}
+/* It rides on the sheet's upper edge, in the corner of the picture. */
+.bodysheet .stage-tag {
+  bottom: calc(100% + var(--g-xs));
+}
+.bodysheet-in {
+  flex: 1;
+  min-height: 0;
   display: grid;
   /* A row that scrolls sideways must keep its height when the sheet is full. */
   grid-auto-rows: max-content;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--g-s);
-  max-height: 47dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--g-s) var(--g-l) var(--g-m);
-  border-radius: var(--r-l) var(--r-l) 0 0;
-  background: var(--surface);
-  color: var(--text);
-  text-align: center;
+  padding: 0 var(--g-l) var(--g-m);
 }
-.bodysheet[data-low='true'] > :not(.bodysheet-tabs) {
+/* With the sheet pulled up there is no room for a column of buttons; pulled down again, they are back. */
+.bodypage:has([data-at='high']) .tools {
   display: none;
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  [data-big] .bodypage:has([data-at='mid']) .tools {
+    display: none;
+  }
 }
 .bodysheet-tabs {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: auto;
   padding: var(--g-xs);
-  border-radius: var(--r-round);
+  border-radius: var(--r-l);
   background: var(--surface-2);
 }
 .bodysheet-tabs button {
   min-height: var(--tap);
-  border-radius: var(--r-round);
+  padding: 0 var(--g-xs);
+  border-radius: var(--r-l);
+  font-size: min(var(--t-m), 22px);
+  line-height: var(--lh-row);
   font-weight: 600;
 }
 .bodysheet-tabs [aria-selected='true'] {
@@ -2027,12 +2135,31 @@ details > .spots + .spots {
   .bodypage {
     flex-direction: row;
   }
-  .bodysheet {
+  .bodysheet,
+  .bodysheet[data-at] {
     flex: 1;
-    max-height: none;
+    height: auto;
     /* A margin, not padding: what is scrolled must not pass under the help button. */
     margin-top: calc(2 * var(--g-xl));
     border-radius: var(--r-l) 0 0;
+  }
+  .bodysheet[data-at='low'] > .bodysheet-in {
+    display: grid;
+  }
+  .bodysheet-head {
+    touch-action: auto;
+    cursor: auto;
+  }
+  .bodysheet-head::before {
+    display: none;
+  }
+  .bodypage:has([data-at='high']) .tools {
+    display: flex;
+  }
+  /* The sheet stands at the right, so its left edge is not the picture's corner. */
+  .bodysheet .stage-tag {
+    inset: auto calc(100% + var(--g-s)) var(--g-xs) auto;
+    white-space: nowrap;
   }
   .lesson.bodypage > .stage {
     flex: 1.1;
@@ -2044,14 +2171,6 @@ details > .spots + .spots {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--g-s);
-}
-.inside .stage-tag {
-  display: grid;
-  font-size: var(--t-xs);
-  max-width: 60vw;
-}
-.inside .stage-tag b {
-  font: 600 var(--t-m)/var(--lh-row) var(--head);
 }
 .kind {
   font-size: var(--t-s);
@@ -2089,6 +2208,12 @@ details > .spots + .spots {
 }
 .inside .dock .icon:disabled {
   opacity: 0.35;
+}
+/* One filled button at a time: at the end, and while something is asked, the way on is among the words. */
+.over .dock .icon.main:disabled,
+.over:has(.ask) .dock .icon.main {
+  background: var(--surface-2);
+  color: var(--stage-text);
 }
 .cause summary {
   min-height: 48px;
@@ -2284,17 +2409,17 @@ details > .spots + .spots {
 .label3d[hidden] {
   display: none;
 }
+/* Always there, in the lower left corner of the picture, quiet: no ground, only a soft shade behind the letters. */
 .stage-tag {
   position: absolute;
-  left: 8px;
-  top: 6px;
-  display: grid;
-  padding: var(--g-xs) var(--g-s);
-  border-radius: var(--r-s);
-  background: rgb(var(--shade) / 0.8);
+  left: max(var(--g-m), env(safe-area-inset-left));
+  bottom: var(--g-xs);
   font-size: var(--t-xs);
   line-height: var(--lh-row);
   color: var(--stage-text);
+  text-shadow:
+    0 0 2px rgb(var(--shade)),
+    0 1px 4px rgb(var(--shade));
   pointer-events: none;
 }
 .tools {
@@ -2386,6 +2511,19 @@ details > .spots + .spots {
   flex-direction: column;
   gap: var(--g-s);
   min-width: 0;
+}
+/* Five buttons need nearly the whole width of a small phone: the words under the picture get a line of their own. */
+.lab .tools {
+  bottom: calc(var(--g-s) + 1.4em);
+}
+/* On a small picture they would lie on the names of the parts. The same four stand under "আরও". */
+[data-big] .lab .tools {
+  display: none;
+}
+@media (max-height: 700px) {
+  .lab .tools {
+    display: none;
+  }
 }
 .steps {
   list-style: none;
@@ -2540,11 +2678,6 @@ input[type='range'] {
 .sheet .tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-}
-.parts ul {
-  list-style: none;
-  padding: 0;
-  columns: 14rem 2;
 }
 
 .sheet {
@@ -2756,11 +2889,11 @@ dd {
     gap: 34vh;
   }
   .lab {
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 25rem;
-    height: calc(100dvh - 60px);
+    flex-direction: row;
   }
-  .panel {
-    overflow-y: auto;
+  .lab .panel {
+    width: 25rem;
+    max-height: none;
     padding: var(--g-m) var(--g-xl);
   }
   .sheet {
@@ -2771,11 +2904,11 @@ dd {
 /* Short landscape phones: model and words side by side. */
 @media (max-width: 899px) and (orientation: landscape) and (max-height: 520px) {
   .lab {
-    grid-template: minmax(0, 1fr) / 1fr 1fr;
-    height: calc(100dvh - 58px);
+    flex-direction: row;
   }
-  .panel {
-    overflow-y: auto;
+  .lab .panel {
+    width: 50%;
+    max-height: none;
   }
   .over {
     padding: var(--g-xl) var(--g-l) var(--g-s);
@@ -3022,9 +3155,9 @@ details[open] > :not(summary) {
     top: 58px;
     bottom: auto;
   }
-  .lesson .stage-tag {
+  .stage-name {
     top: 14px;
-    left: 68px;
+    left: 116px;
   }
 }
 
@@ -3072,6 +3205,10 @@ details[open] > :not(summary) {
   order: 1;
 }
 @media (max-width: 359px) {
+  /* Its second line would push the danger card under the lower bar. */
+  [data-big] .btn.first i {
+    display: none;
+  }
   .start > :not(.first, .urgent) {
     order: 1;
   }

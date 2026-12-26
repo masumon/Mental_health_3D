@@ -121,11 +121,9 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
         onReady={() => setLive((n) => n + 1)}
         beats
       />
-      <p className="stage-tag">
-        <b>{x.name}</b>
-        <span>সরল করা ছবি</span>
-      </p>
+      <p className="stage-name">{x.name}</p>
       <div className="over" ref={over}>
+        <p className="stage-tag">সরল করা ছবি</p>
         {!asked ? (
           <>
             <div className="heard" aria-live="polite">
@@ -147,6 +145,21 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
           </>
         ) : (
           <>
+            {/* Whose body stands above, folded so that the picture keeps the screen; the words are right over the buttons that move them. */}
+            {!x.age && at < x.steps.length && x.group !== 'life' && (
+              <details className="whose">
+                <summary>
+                  কার শরীর: {who.name}
+                  {!x.body && age !== 'child' && (sex === 'man' ? ', পুরুষ' : ', নারী')}
+                </summary>
+                <Who age={age} setAge={setAge} sex={x.body ? undefined : sex} setSex={setSex} />
+              </details>
+            )}
+            {age !== 'adult' && at === 0 && (
+              <p className="age-note" aria-live="polite">
+                {who.lines[0]}
+              </p>
+            )}
             <div className="heard" aria-live="polite" data-kind={frame.kind}>
               <p className="kind">{frame.label}</p>
               {frame.lines.map((l) => (
@@ -172,7 +185,7 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                   </a>
                 )}
                 {frame.kind === 'doctor' && harm && (
-                  <a className="btn" href="#/help/alone">
+                  <a className="btn call" href="#/help/alone">
                     <Pic name="together" /> একা থাকবেন না
                   </a>
                 )}
@@ -187,14 +200,6 @@ function Player({ x, data }: { x: Inside; data: InsideData }) {
                   </a>
                 )}
               </div>
-            )}
-            {!x.age && at < x.steps.length && x.group !== 'life' && (
-              <Who age={age} setAge={setAge} sex={x.body ? undefined : sex} setSex={setSex} />
-            )}
-            {age !== 'adult' && at === 0 && (
-              <p className="age-note" aria-live="polite">
-                {who.lines[0]}
-              </p>
             )}
             <ol className="steps" aria-label="ধাপ">
               {frames.map((f, i) => (

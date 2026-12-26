@@ -210,11 +210,9 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
         engine={spots.ref}
         beats
       />
-      <p className="stage-tag">
-        <b>{title}</b>
-        <span>সরল করা ছবি</span>
-      </p>
+      <p className="stage-name">{title}</p>
       <div className="over" ref={over}>
+        <p className="stage-tag">সরল করা ছবি</p>
         {!asked ? (
           <>
             <div className="heard" aria-live="polite">
@@ -236,6 +234,13 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
           </>
         ) : (
           <>
+            <div className="spots in-row" ref={row} role="group" aria-label="কোথায় কী হয়">
+              {stops.map((s, i) => (
+                <button key={s.id} aria-pressed={i === at[0]} onClick={() => setAt([i, 0])}>
+                  {s.name}
+                </button>
+              ))}
+            </div>
             <div className="heard" aria-live="polite" data-kind={shot.key}>
               <p className="kind">
                 {stop.name} · {shot.label}
@@ -246,7 +251,7 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
             {last && (
               <div className="then">
                 {harm && (
-                  <a className="btn" href="#/help/alone">
+                  <a className="btn call" href="#/help/alone">
                     <Pic name="together" /> একা থাকবেন না
                   </a>
                 )}
@@ -258,13 +263,6 @@ function Player({ title, problem, data, cast }: { title: string; problem: Proble
                 </a>
               </div>
             )}
-            <div className="spots in-row" ref={row} role="group" aria-label="কোথায় কী হয়">
-              {stops.map((s, i) => (
-                <button key={s.id} aria-pressed={i === at[0]} onClick={() => setAt([i, 0])}>
-                  {s.name}
-                </button>
-              ))}
-            </div>
             <ol className="steps" aria-label="ধাপ">
               {stop.shots.map((f, i) => (
                 <li key={f.key}>

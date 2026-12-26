@@ -455,6 +455,29 @@ const suites = {
       // Every spot names a danger sign now, the belly too (sudden severe pain: 999 first), since the content review of 35662ee6.
       assert.equal(await p.locator('.then a[href="tel:999"]').count(), 1, `${name}: emergency number beside the words`);
     }
+    // The sheet has three heights: pulled by its head, or by touching the open name again. The pull is not also a press.
+    const sheet = p.locator('.bodysheet');
+    const tall = (h) => p.locator(`.bodysheet[data-at="${h}"]`).waitFor();
+    const pull = async (by) => {
+      const r = await p.locator('.bodysheet-head').boundingBox();
+      await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+      await p.mouse.down();
+      await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2 + by, { steps: 4 });
+      await p.mouse.up();
+      await p.waitForTimeout(400);
+    };
+    const share = async () => (await sheet.boundingBox()).height / (await p.locator('main').boundingBox()).height;
+    await tall('mid');
+    assert.ok(Math.abs((await share()) - 0.34) < 0.02, `a third to begin with: ${await share()}`);
+    await pull(-60);
+    await tall('high');
+    assert.ok(Math.abs((await share()) - 0.7) < 0.02, `most of it: ${await share()}`);
+    await pull(500);
+    await tall('low');
+    assert.equal(await p.locator('.bodysheet-in').isVisible(), false);
+    await p.getByRole('tab', { name: 'অনুভূতি' }).click();
+    await tall('mid');
+    assert.ok(await p.locator('.bodysheet .stage-tag').isVisible());
     // Touching the body itself, not only the buttons. The whole figure comes back when a spot is released.
     await btn(p, 'কাঁধ, হাত').click();
     await until(p, (e) => !e.cameraState().moving);
@@ -470,7 +493,7 @@ const suites = {
     const asked = () => p.evaluate(() => performance.getEntriesByType('resource').filter((r) => r.name.includes('models/layers')).length);
     assert.equal(await asked(), 0, 'the layers are not fetched before they are asked for');
     // The second name on the sheet: a messenger is drawn on the same body and told in words.
-    await p.getByRole('tab', { name: 'খবর' }).click();
+    await p.getByRole('tab', { name: 'শরীরের বার্তা' }).click();
     await btn(p, 'কর্টিসল').click();
     await p.locator('.sent').getByText('কোথা থেকে').waitFor();
     await until(p, (e) => e.state.paths.includes('cortisol-far') && e.state.parts.liver === 'solid');
@@ -514,6 +537,8 @@ const suites = {
     const seen = [];
     for (let i = 0; i < 20; i++) {
       seen.push(await p.locator('main').getAttribute('data-step'));
+      const filled = await p.locator('.over .btn:not(.quiet, .bare, .call):visible, .over .icon.main:enabled').count();
+      assert.ok(filled <= 1, `${seen.at(-1)}: ${filled} filled buttons`);
       if (await btn(p, 'পরের ধাপ').isDisabled()) break;
       await btn(p, 'পরের ধাপ').click();
     }
@@ -850,8 +875,19 @@ async function access(which) {
     const e = await open('#/explore', { context: { bypassCSP: true } });
     await ready(e);
     await check(e, 'explore');
+    assert.ok(await e.locator('.lab .tools').isVisible(), 'the buttons that turn the model are there');
     await btn(e, 'ভেতরে দেখুন').click();
     await check(e, 'layers');
+    await e.keyboard.press('Escape');
+    await btn(e, 'সব অংশ ও আরও').click();
+    await check(e, 'parts');
+    await e.context().close();
+    for (const hash of ['#/body', '#/body/foggy', '#/body/of-tension']) {
+      const b = await open(hash, { context: { bypassCSP: true } });
+      await ready(b);
+      await check(b, hash);
+      await b.context().close();
+    }
   }
   if (which === 'worlds')
     for (const world of ['dusk', 'night'])

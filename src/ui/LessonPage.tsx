@@ -358,7 +358,6 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
       <div className="chapter" key={scene.id}>
         {begun && <h2>{scene.title}</h2>}
       </div>
-      <p className="stage-tag">সরল করা ছবি</p>
       {begun && !task && !part && (way || lit.length > 0) && (
         <div className="mini" style={{ '--above': `${inset + 8}px` } as CSSProperties}>
           {way ? (
@@ -376,6 +375,7 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
       )}
       {begun && !task && !part && <Beside lesson={lesson} line={segment} above={inset + 8} />}
       <div className="over" ref={over} data-intro={!begun}>
+        <p className="stage-tag">সরল করা ছবি</p>
         {!begun ? (
           <section className="intro">
             <Head
@@ -466,14 +466,14 @@ function Stage({ lesson, from }: { lesson: Lesson; from?: string }) {
                     ))}
                   </ol>
                 )}
-                {caption && (
-                  <p className="caption" data-voice={segment.voice ?? 'narrator'} aria-live={snap.voice && !snap.muted ? 'off' : 'polite'}>
-                    {segment.text}
-                  </p>
-                )}
                 {snap.status === 'paused' && ready && !rested && (
                   <p className="rest">
                     <span>থেমে থাকাও ঠিক আছে।</span> <a href="#/calm">একটু শান্ত হই</a> <a href="#/">আজ এটুকুই</a>
+                  </p>
+                )}
+                {caption && (
+                  <p className="caption" data-voice={segment.voice ?? 'narrator'} aria-live={snap.voice && !snap.muted ? 'off' : 'polite'}>
+                    {segment.text}
                   </p>
                 )}
               </>

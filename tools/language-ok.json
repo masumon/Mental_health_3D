@@ -4,6 +4,14 @@
     {
       "has": "The Database Center for Life Science; ফুসফুস",
       "why": "credit that the licence asks for, in one line"
+    },
+    {
+      "has": "শরীরের বার্তা",
+      "why": "the owner's own name for this tab, docs/new-look.md, part 3"
+    },
+    {
+      "has": "কোন বার্তা",
+      "why": "the same tab, for a screen reader"
     }
   ]
 }
