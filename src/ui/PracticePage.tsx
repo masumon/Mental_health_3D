@@ -61,10 +61,10 @@ function Choose() {
         ))}
       </nav>
       <div className="pairs">
-        <a className="btn glass" href="#/lesson/practice">
+        <a className="btn quiet" href="#/lesson/practice">
           গল্পে দেখুন, কোনটা কীভাবে
         </a>
-        <a className="btn glass" href="#/plan">
+        <a className="btn quiet" href="#/plan">
           নিজের নোট লিখুন
         </a>
       </div>
@@ -126,17 +126,17 @@ function Guided({ set }: { set: Practice }) {
               আজ এটুকুই
             </a>
             <div className="pair">
-              <button className="btn glass" onClick={() => to(0)}>
+              <button className="btn quiet" onClick={() => to(0)}>
                 আবার শুরু
               </button>
-              <a className="btn glass" href="#/practice">
+              <a className="btn quiet" href="#/practice">
                 আরেকটা চর্চা
               </a>
             </div>
           </>
         ) : (
           <div className="pair">
-            <button className="btn glass" disabled={i === 0} onClick={() => to(i - 1)}>
+            <button className="btn quiet" disabled={i === 0} onClick={() => to(i - 1)}>
               আগেরটা
             </button>
             <button className="btn" onClick={() => to(i + 1)}>
@@ -176,7 +176,7 @@ function Squeeze({ step }: { step: Step }) {
       <p>{phase ? 'ব্যথা হলে থামুন।' : step.more}</p>
       <div className="row">
         <button
-          className={phase ? 'btn glass' : 'btn'}
+          className={phase ? 'btn quiet' : 'btn'}
           onClick={() => {
             hush();
             setPhase(phase ? '' : 'hold');

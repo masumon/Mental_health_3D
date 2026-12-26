@@ -337,7 +337,7 @@ const suites = {
     assert.equal(await p.locator('.feels a').count(), 6);
     await btn(p, 'আরও দেখুন').click();
     assert.ok((await p.locator('.feels a').count()) > 6);
-    await btn(p, 'আরামের সেটিংস').click();
+    await btn(p, 'আরাম').click();
     await p.locator('dialog').waitFor();
     await p.goBack();
     await p.locator('dialog').waitFor({ state: 'detached' });
@@ -371,7 +371,7 @@ const suites = {
     await btn(p, 'এবার দেখান').click();
     assert.ok((await p.locator('.mine').innerText()).includes(said));
     // Taking the traces away needs a second, separate touch, and leaves nothing behind.
-    await btn(p, 'আরামের সেটিংস').click();
+    await btn(p, 'আরাম').click();
     await btn(p, 'গোপনীয়তা').click();
     await btn(p, 'ছাপ মুছুন').click();
     await p.waitForTimeout(500);
@@ -407,7 +407,12 @@ const suites = {
     await p.waitForFunction(() => window.ctxs.some((c) => c.state === 'running'));
     // Place and tune are cut below what a small speaker can sound, or it rattles.
     await p.waitForFunction(() => window.cuts.some((f) => f.type === 'highpass' && f.frequency.value >= 180));
-    await btn(p, /শব্দ/).first().click();
+    // The switch for it is the first thing under "comfort".
+    await btn(p, 'আরাম').click();
+    const sound = p.locator('dialog').getByRole('switch').first();
+    assert.ok(await sound.isChecked());
+    await sound.click();
+    assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('mind3d.settings.v2')).sound), false);
     clean(p);
   },
   async body() {
@@ -628,7 +633,7 @@ const suites = {
           const seen = [...bar.querySelectorAll('a, button')].filter((e) => e.checkVisibility());
           const cut = seen.filter((e) => {
             const r = e.getBoundingClientRect();
-            return r.left < 0 || r.right > innerWidth || r.width < 43.5 || r.height < 47.5;
+            return r.left < 0 || r.right > innerWidth || r.width < 47.5 || r.height < 47.5;
           });
           const out = cut.map((e) => `cut or small: ${e.getAttribute('aria-label') ?? e.textContent}`);
           if (!seen.some((e) => e.getAttribute('aria-label') === 'পাতা লুকান')) out.push('no way to hide');
@@ -653,9 +658,12 @@ const suites = {
   // The page faults of ui-audit.md that could come back: white on white, a small link, a list a thousand screens long, the way back.
   async repairs() {
     // On a tall phone these three once opened on a bare wall.
-    assert.deepEqual(await blankCheck(browser, site.url, ['breakup', 'online-threat', 'after-divorce', 'exam-bullying', 'hurt-at-home']), []);
+    assert.deepEqual(
+      await blankCheck(browser, site.url, ['breakup', 'online-threat', 'after-divorce', 'exam-bullying', 'hurt-at-home']),
+      [],
+    );
     const p = await open('#/body/dizzy', { settings: { ...LITE, muted: true } });
-    const [ink, ground] = await p.locator('.then .btn.glass').evaluate((e) =>
+    const [ink, ground] = await p.locator('.then .btn.quiet').evaluate((e) =>
       [getComputedStyle(e).color, getComputedStyle(e).backgroundColor].map((c) =>
         c
           .match(/[\d.]+/g)
@@ -695,7 +703,7 @@ const suites = {
     const l = await open('#/', { settings: LITE, device: { ...PHONE, viewport: { width: 780, height: 360 } } });
     const tabs = await l.locator('.tabs-bar').boundingBox();
     assert.ok(tabs.x === 0 && tabs.width < 100 && tabs.height > 250, 'lying down, the four places stand at the side');
-    await btn(l, 'আরামের সেটিংস').click();
+    await btn(l, 'আরাম').click();
     const tops = await l.locator('.sheet .tabs button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
     assert.deepEqual([tops[0] === tops[1], tops[2] === tops[3], tops[1] < tops[2]], [true, true, true]);
     clean(l);

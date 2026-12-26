@@ -6,6 +6,7 @@ import family from '../../src/content/family.json';
 import near from '../../src/content/near.json';
 import words from '../../src/content/search-words.json';
 import { TOPICS } from '../../src/content';
+import { GROUNDS, darker, groundOf } from '../../src/ui/dim';
 import { canGoBack, holdBack, onPop, step, type Stack } from '../../src/ui/back';
 import { ADULT, FEEL, FOR_ALL, NEAR, OPEN, find, fold, isOpen } from '../../src/ui/pick';
 
@@ -24,6 +25,37 @@ describe('colours', () => {
       expect(contrast(t['--accent']!, t['--surface']!), 'signs').toBeGreaterThanOrEqual(3);
     });
   }
+});
+
+describe('a dimmer screen', () => {
+  for (const world of ['dawn', 'dusk', 'night'] as const)
+    for (const light of [1, 0.85, 0.7, 0.55])
+      it(`${world} at ${light}: words, links, buttons and help stay readable`, () => {
+        const t = tokens(css, world);
+        for (const g of GROUNDS) {
+          const ground = darker(t[g]!, groundOf(light, world));
+          for (const ink of ['--text', '--dim', '--link']) expect(contrast(t[ink]!, ground), `${ink} on ${g}`).toBeGreaterThanOrEqual(4.5);
+        }
+        for (const [ink, ground] of [
+          ['--on-accent', '--accent'],
+          ['--help', '--help-bg'],
+          ['--text', '--help-bg'],
+          ['--text', '--soft'],
+        ])
+          expect(contrast(t[ink!]!, t[ground!]!), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+      });
+  it('never lays one shade over the whole page, and leaves help and buttons their own colours', () => {
+    expect(readFileSync('src/ui/App.tsx', 'utf8')).not.toMatch(/className="dim"/);
+    expect(css, 'the shade stays under the words of a story').toMatch(/\[data-dim\] \.stage \{\s*isolation: isolate;/);
+    expect(GROUNDS.join()).not.toMatch(/help|accent|soft/);
+  });
+  it('opens in the colour of the page, so that nothing jumps', () => {
+    const night = tokens(css, 'night')['--bg']!;
+    for (const f of ['index.html', 'public/manifest.webmanifest', 'android/app/src/main/res/values/theme.xml'])
+      expect(readFileSync(f, 'utf8'), f).toContain(night);
+    const settings = readFileSync('src/ui/settings.ts', 'utf8');
+    for (const w of ['dawn', 'dusk', 'night']) expect(settings).toContain(`${w}: '${tokens(css, w)['--bg']}'`);
+  });
 });
 
 describe('one design for every page', () => {

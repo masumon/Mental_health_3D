@@ -176,17 +176,17 @@ export function HelpPage({ door }: { door?: string }) {
         </details>
       )}
       {at === 'danger' && (
-        <a className="btn glass" href="#/lesson/first-minutes">
+        <a className="btn quiet" href="#/lesson/first-minutes">
           পাশের মানুষ কী করবেন, দেখুন
         </a>
       )}
       {at === 'doctor' && (
-        <a className="btn glass" href="#/lesson/first-visit">
+        <a className="btn quiet" href="#/lesson/first-visit">
           প্রথম দিন কী হয়, দেখুন
         </a>
       )}
       {at === 'talk' && (
-        <a className="btn glass" href="#/help/alone">
+        <a className="btn quiet" href="#/help/alone">
           {DOORS.alone.ask}
         </a>
       )}

@@ -31,7 +31,7 @@ import java.util.Locale;
 public final class MainActivity extends Activity {
   private static final String HOST = "appassets.androidplatform.net";
   private static final String BASE = "https://" + HOST + "/";
-  private static final int INK = Color.rgb(20, 35, 43);
+  private static final int INK = Color.rgb(17, 29, 36);
 
   private FrameLayout root;
   private WebView web;

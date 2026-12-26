@@ -83,12 +83,7 @@ const look = () => {
     if (r.height < 47.5 && !inline && !(mine(cx, cy - 23) && mine(cx, cy + 23))) out.push(`low ${Math.round(r.height)}px ${short(e)}`);
     // The dots of a story or a practice are narrower; the arrows beside them do the same and are whole.
     // In the frame of the top bar 44 wide and 48 high is enough.
-    if (
-      r.width < (e.closest('.top .set') ? 43.5 : 47.5) &&
-      !inline &&
-      !e.closest('.steps, .dots') &&
-      !(mine(cx - 23, cy) && mine(cx + 23, cy))
-    )
+    if (r.width < 47.5 && !inline && !e.closest('.steps, .dots') && !(mine(cx - 23, cy) && mine(cx + 23, cy)))
       out.push(`narrow ${Math.round(r.width)}px ${short(e)}`);
     if (!e.disabled && !inline && !mine(cx, cy)) {
       const t = document.elementFromPoint(cx, cy);
@@ -162,7 +157,7 @@ const DEEP = {
   },
   settings: async (o) => {
     const p = await open('#/', o);
-    await button(p, 'আরামের সেটিংস').click();
+    await button(p, 'আরাম').click();
     return p;
   },
   'welcome 1': (o) => open('#/', { ...o, fresh: true }),
@@ -243,7 +238,7 @@ const largest = async (p) => {
     let size = 0;
     [...document.querySelectorAll('button, a[href]')].forEach((e, n) => {
       const r = e.getBoundingClientRect();
-      const strong = e.matches('.btn:not(.quiet, .glass), .icon.main') ? 4 : 1;
+      const strong = e.matches('.btn:not(.quiet, .bare), .icon.main') ? 4 : 1;
       const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       if (!t || !e.contains(t) || r.width * r.height * strong <= size) return;
       size = r.width * r.height * strong;
@@ -284,7 +279,7 @@ const facts = () =>
         const inSight = (e) => e.checkVisibility({ visibilityProperty: true }) && !e.closest('details:not([open])');
         return {
           h1: [...document.querySelectorAll('h1')].filter(inSight).length,
-          full: [...document.querySelectorAll('main .btn:not(.quiet, .glass, [aria-pressed]), main .call-card.main')]
+          full: [...document.querySelectorAll('main .btn:not(.quiet, .bare, [aria-pressed]), main .call-card.main')]
             .filter(inSight)
             .map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 24)),
         };
@@ -348,7 +343,7 @@ const ROLES = {
   },
   async 2(bad) {
     const p = await open('#/', { settings: {} });
-    await tap(p, button(p, 'আরামের সেটিংস'));
+    await tap(p, button(p, 'আরাম'));
     const large = p.locator('dialog input[name="textScale"]').last();
     await tap(p, large.locator('xpath=ancestor::label'));
     const scale = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--scale'));

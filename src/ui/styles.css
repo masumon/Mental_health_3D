@@ -9,8 +9,8 @@
   --t-m: 1.125rem;
   --t-l: 1.22rem;
   --t-xl: 1.4rem;
-  --t-xxl: 1.95rem;
-  --t-hero: clamp(1.8rem, 8vw, 2.6rem);
+  --t-xxl: 1.7rem;
+  --t-hero: clamp(1.6rem, 6.6vw, 2.2rem);
   /* A title; a button or a row; words to read. */
   --lh-head: 1.4;
   --lh-row: 1.35;
@@ -65,56 +65,53 @@
 .poster,
 [data-world='dawn'] {
   color-scheme: light;
-  --bg: #eef2eb;
-  --surface: #fafbf6;
-  --surface-2: #dfe8e0;
-  --line: #c3d0c7;
-  --text: #25332f;
-  --dim: #4d5c56;
-  --accent: #37685b;
+  --bg: #f3f1ea;
+  --surface: #fffdf8;
+  --surface-2: #e8ebe1;
+  --line: #d3d8cb;
+  --text: #22302c;
+  --dim: #50605a;
+  --accent: #2f6a5a;
   --on-accent: #ffffff;
-  --link: #295c4f;
-  --soft: #d3e4da;
-  --help: #7d4029;
-  --help-bg: #f7e8de;
-  --help-line: #dcb7a3;
-  --veil: 238 242 235;
+  --link: #27594c;
+  --soft: #dcebe1;
+  --help: #8a4226;
+  --help-bg: #fbe9dd;
+  --veil: 243 241 234;
   --sky: #8fb4bb, #cbd9d1 26%, #f3dfc6 33%, #86a5a1 40%, #a9c4be 46%, #8fb3ae;
 }
 [data-world='dusk'] {
   color-scheme: dark;
-  --bg: #2b2839;
-  --surface: #373348;
-  --surface-2: #453f58;
-  --line: #5f5875;
-  --text: #f4ece7;
-  --dim: #cdc2c9;
+  --bg: #252433;
+  --surface: #312f42;
+  --surface-2: #3f3c53;
+  --line: #524e69;
+  --text: #f5eee9;
+  --dim: #cbc3cc;
   --accent: #edc0a4;
   --on-accent: #38211a;
   --link: #f2cbb2;
-  --soft: #54465c;
+  --soft: #4c4157;
   --help: #f6c4b0;
   --help-bg: #4a3340;
-  --help-line: #8a6068;
-  --veil: 40 36 54;
+  --veil: 37 36 51;
   --sky: #3f4a6b, #7d6a86 24%, #d69f82 33%, #5d5c78 40%, #8b7488 46%, #4c5472;
 }
 [data-world='night'] {
   color-scheme: dark;
-  --bg: #14232b;
-  --surface: #1d3038;
-  --surface-2: #28414a;
-  --line: #3f5962;
-  --text: #e6ece5;
-  --dim: #b2c0bb;
+  --bg: #111d24;
+  --surface: #1b2b33;
+  --surface-2: #263b44;
+  --line: #36505a;
+  --text: #e8ede6;
+  --dim: #afbdb8;
   --accent: #8cbba7;
   --on-accent: #12302a;
   --link: #b8dacb;
-  --soft: #274a48;
-  --help: #dba790;
+  --soft: #24433f;
+  --help: #e3b09a;
   --help-bg: #3b2c2c;
-  --help-line: #77574e;
-  --veil: 20 35 43;
+  --veil: 17 29 36;
   --sky: #142433, #1e3a48 24%, #446a72 33%, #28454e 40%, #2c4d57 46%, #16303a;
 }
 * {
@@ -258,8 +255,7 @@ main:focus {
 }
 a.brand,
 .top .set {
-  border: 1px solid var(--line);
-  border-radius: var(--r-l);
+  border-radius: var(--r-round);
   background: var(--surface);
 }
 a.brand {
@@ -268,29 +264,18 @@ a.brand {
   min-width: 48px;
   padding: 0 var(--g-m) 0 var(--g-s);
 }
-.top:is([data-fit='1'], [data-fit='2']) .word,
-.top[data-fit='2'] .tune {
+.top[data-fit='1'] .word {
   display: none;
 }
-.top:is([data-fit='1'], [data-fit='2']) a.brand {
+.top[data-fit='1'] a.brand {
   padding: 0;
 }
 .top .set {
   display: flex;
 }
-.top .set .icon {
-  min-width: 44px;
-}
 /* Three dots are thin as a line; here they are as strong as the signs beside them. */
 .top .dots svg {
   stroke-width: 3;
-}
-/* On or off is told by the ground and by the stroke through the sign, not by colour alone. */
-.top .tune[aria-pressed='true'] {
-  background: var(--soft);
-}
-.top .tune[aria-pressed='false'] {
-  color: var(--dim);
 }
 .sos {
   display: flex;
@@ -298,7 +283,7 @@ a.brand {
   gap: var(--g-xs);
   min-height: 48px;
   padding: 0 var(--g-m);
-  border-radius: var(--r-l);
+  border-radius: var(--r-round);
   color: var(--help-bg);
   background: var(--help);
   font: 600 var(--t-s)/var(--lh-row) var(--head);
@@ -318,17 +303,21 @@ a.brand {
   gap: var(--g-s);
   min-height: var(--tap);
   padding: var(--g-s) var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
   line-height: var(--lh-row);
 }
+/* Three steps: the one main thing is filled, the next has a soft ground, the last is words alone. */
 .btn.quiet {
-  background: var(--surface);
+  background: var(--soft);
   color: var(--text);
-  font-weight: 400;
+}
+.btn.bare {
+  background: none;
+  color: var(--link);
 }
 .btn[aria-pressed='true'] {
   box-shadow: inset 0 0 0 2px var(--link);
@@ -385,7 +374,7 @@ a.brand {
   gap: var(--g-l);
 }
 .page h2 {
-  margin-top: 14px;
+  margin-top: var(--g-s);
 }
 .page ul:not([class]) {
   padding-inline-start: 1.2em;
@@ -409,7 +398,7 @@ small {
 .note {
   background: var(--surface);
   padding: var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   display: grid;
   gap: var(--g-s);
 }
@@ -449,50 +438,38 @@ details[open] > summary::before {
   grid-template-columns: 1fr 1fr;
   gap: var(--g-m);
 }
-.ways li:first-child {
-  grid-column: 1 / -1;
-}
-.ways a {
-  position: relative;
-  /* The words stand in the box. */
+/* One card on every page: the picture on top, its name under it. Nothing is ever written on the picture. */
+.ways a,
+.tile.pic,
+.door,
+.feels a,
+.insides a {
   display: flex;
-  align-items: flex-end;
-  aspect-ratio: 1;
-  border-radius: var(--r-l);
+  flex-direction: column;
+  align-items: stretch;
+  gap: normal;
+  height: 100%;
+  padding: 0;
+  border-radius: var(--r-m);
   overflow: hidden;
-  /* A box that only clips still grows with its words; one that hides keeps to the square. */
-  overflow: clip;
+  background: var(--surface);
+  color: var(--text);
+  line-height: var(--lh-row);
+  text-align: start;
   text-decoration: none;
-  color: var(--stage-text);
+}
+:is(.ways a, .tile.pic, .door, .feels a, .insides a) > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   background: var(--pic);
 }
-.ways img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.ways a > span {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  padding: calc(2 * var(--g-l)) var(--g-m) var(--g-m);
-  line-height: var(--lh-row);
-  background: linear-gradient(transparent, rgb(var(--shade) / 0.86) 46%);
-}
-.ways.even li:first-child {
-  grid-column: auto;
-}
-.ways.even li:first-child:last-child,
-.ways.even li:nth-child(odd):last-child {
-  grid-column: 1 / -1;
-}
-.ways.even li:nth-child(odd):last-child a {
-  aspect-ratio: 2;
-}
-.home h2 {
-  margin-top: 30px;
+:is(.ways a, .tile.pic, .door, .feels a, .insides a) > span {
+  display: grid;
+  align-content: start;
+  gap: var(--g-xs);
+  padding: var(--g-s) var(--g-m) var(--g-m);
 }
 .soon {
   list-style: none;
@@ -596,12 +573,25 @@ details[open] > summary::before {
 .world canvas[data-on='true'] {
   opacity: 1;
 }
-.dim {
-  position: fixed;
+/* A dimmer screen: the shade lies on the 3D picture and on photographs, never on words, buttons or help. dim.ts darkens the ground. */
+/* Kept to itself, or the shade would climb over the words that stand on the picture. */
+[data-dim] .stage {
+  isolation: isolate;
+}
+[data-dim] :is(.world, .stage)::before {
+  content: '';
+  position: absolute;
   inset: 0;
-  z-index: 60;
+  z-index: 1;
   pointer-events: none;
   background: rgb(var(--shade));
+  opacity: var(--dimmed);
+}
+[data-dim] .stage > :not(canvas) {
+  z-index: 2;
+}
+[data-dim] :is(main, dialog) img:not(.pic-sign):not(.soon-seen) {
+  filter: brightness(calc(1 - var(--dimmed)));
 }
 [data-place='world'] body {
   background: transparent;
@@ -665,17 +655,13 @@ html[data-place='world'] {
   align-items: center;
   justify-content: center;
   min-height: 56px;
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
   font: 600 var(--t-m)/var(--lh-row) var(--head);
   cursor: pointer;
 }
 .home-more[open] summary {
   margin-bottom: 18px;
-}
-.btn.glass {
-  background: rgb(var(--veil) / 0.88);
-  color: var(--text);
 }
 i {
   font-style: normal;
@@ -734,17 +720,17 @@ i {
   align-items: center;
   justify-content: center;
 }
-/* A sign alone is misread by many, so its word stands under it. */
+/* A sign alone is misread by many, so its word stands beside it. */
 .hear {
-  display: grid;
-  place-content: center;
-  justify-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--g-xs);
   flex: none;
-  min-width: 56px;
-  min-height: max(56px, var(--tap));
-  padding: var(--g-xs);
-  border-radius: var(--r-l);
-  font-size: var(--t-xs);
+  min-height: var(--tap);
+  padding: 0 var(--g-m) 0 var(--g-s);
+  border-radius: var(--r-round);
+  font-size: var(--t-s);
   line-height: var(--lh-row);
   background: var(--soft);
   color: var(--text);
@@ -769,9 +755,8 @@ i {
   gap: var(--g-s);
   min-height: var(--tap);
   padding: var(--g-s) var(--g-l);
-  border-radius: var(--r-l);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--r-round);
+  background: var(--surface-2);
   color: var(--text);
   line-height: var(--lh-row);
   text-decoration: none;
@@ -780,6 +765,10 @@ i {
 .seg input:checked + span {
   background: var(--soft);
   box-shadow: inset 0 0 0 2px var(--accent);
+}
+/* Whole sentences are too tall for a round end. */
+:is(.phrases, .picks) button {
+  border-radius: var(--r-m);
 }
 /* Over the 3D picture the same shape is glass. */
 .over :is(.spots, .picks) button,
@@ -792,39 +781,6 @@ i {
   color: rgb(var(--shade));
 }
 
-/* A row with a picture: what it is, and at most one quiet line under it. */
-.door,
-.feels a,
-.insides a {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--g-m);
-  min-height: 88px;
-  height: 100%;
-  padding: var(--g-s) var(--g-l) var(--g-s) var(--g-s);
-  border: 1px solid var(--line);
-  border-radius: var(--r-l);
-  background: var(--surface);
-  color: var(--text);
-  line-height: var(--lh-row);
-  text-align: start;
-  text-decoration: none;
-}
-.door {
-  grid-template-columns: 88px minmax(0, 1fr) auto;
-}
-:is(.door, .feels a, .insides a) > img {
-  width: 88px;
-  height: 72px;
-  object-fit: cover;
-  border-radius: var(--r-m);
-  background: var(--pic);
-}
-:is(.door, .feels a, .insides a) > span {
-  display: grid;
-  gap: var(--g-xs);
-}
 .door b,
 .feels b:first-child,
 .insides b {
@@ -837,9 +793,21 @@ i {
   color: var(--dim);
   font-size: var(--t-s);
 }
-.door > svg {
-  rotate: 180deg;
-  color: var(--dim);
+/* Three ways in stand side by side; with large letters or on a narrow phone each becomes a row (below). */
+.trio {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g-s);
+}
+.trio .door > span {
+  padding-inline: var(--g-s);
+}
+.trio .door b {
+  font-size: var(--t-s);
+}
+.trio .door i {
+  display: none;
 }
 /* What is being read aloud now. */
 :is(.door, .feels a, .insides a, .phrases button)[data-now='true'] {
@@ -886,7 +854,7 @@ i {
   width: 100%;
   min-height: max(84px, var(--tap));
   padding: var(--g-m) var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: rgb(var(--veil) / 0.92);
   color: var(--text);
   text-align: start;
@@ -930,26 +898,6 @@ i {
   background: var(--soft);
   box-shadow: inset 0 0 0 3px var(--accent);
 }
-.tile.pic {
-  min-height: 124px;
-  padding: 0;
-  color: var(--stage-text);
-  background: var(--pic);
-}
-.tile.pic img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-.tile.pic > span {
-  position: absolute;
-  inset: auto 0 0;
-  padding: calc(2 * var(--g-l)) var(--g-m) var(--g-s);
-  background: linear-gradient(transparent, rgb(var(--shade) / 0.88) 44%);
-}
 .urgent {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
@@ -957,8 +905,7 @@ i {
   gap: var(--g-m);
   min-height: 72px;
   padding: var(--g-xs) var(--g-m);
-  border: 1px solid var(--help-line);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--help-bg);
   color: var(--help);
   text-align: start;
@@ -988,7 +935,7 @@ i {
 }
 .card {
   background: rgb(var(--veil) / 0.94);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   padding: var(--g-l);
   text-align: start;
 }
@@ -1049,6 +996,7 @@ i {
   list-style: none;
   padding: 0;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--g-m);
 }
 .feels small {
@@ -1077,7 +1025,7 @@ i {
   gap: var(--g-s);
   padding: 0 var(--g-l);
   min-height: var(--tap);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -1105,7 +1053,7 @@ i {
   min-height: 84px;
   font-weight: 600;
   font-size: var(--t-m);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
 }
 
 .faces {
@@ -1120,7 +1068,7 @@ i {
   gap: var(--g-s);
   min-height: 92px;
   padding: var(--g-s) var(--g-xs);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
   line-height: var(--lh-row);
 }
@@ -1147,7 +1095,7 @@ i {
 .mine {
   list-style: none;
   padding: var(--g-l) var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--soft);
   display: grid;
   gap: var(--g-s);
@@ -1165,7 +1113,7 @@ i {
   gap: var(--g-l);
   min-height: 64px;
   padding: var(--g-s) var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
   line-height: var(--lh-row);
 }
@@ -1176,7 +1124,7 @@ i {
 }
 .showing [data-now='true'] {
   box-shadow: 0 0 0 3px var(--accent);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
 }
 .poster {
   background: var(--on-accent);
@@ -1222,7 +1170,7 @@ i {
 }
 .coming i {
   min-height: 88px;
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface-2);
   opacity: 0.55;
 }
@@ -1230,7 +1178,7 @@ i {
   display: grid;
   gap: var(--g-s);
   padding: var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
 }
 .poster small {
@@ -1326,7 +1274,7 @@ i {
   gap: var(--g-l);
   min-height: 84px;
   padding: var(--g-m) var(--g-xl);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: rgb(var(--veil) / 0.9);
   color: var(--text);
   text-decoration: none;
@@ -1367,7 +1315,7 @@ i {
 }
 .calls li {
   background: rgb(var(--veil) / 0.92);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   padding: var(--g-s);
 }
 .calls p {
@@ -1384,7 +1332,7 @@ i {
   gap: var(--g-l);
   min-height: 72px;
   padding: var(--g-s) var(--g-l);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface-2);
   color: var(--text);
   text-decoration: none;
@@ -1420,7 +1368,7 @@ i {
 }
 .help details {
   background: rgb(var(--veil) / 0.92);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   padding: var(--g-xs) var(--g-l);
 }
 .help details ul {
@@ -1430,7 +1378,7 @@ i {
 .help details .sources {
   padding: 0;
 }
-.help .btn.glass {
+.help .btn.quiet {
   min-height: 52px;
 }
 
@@ -1536,7 +1484,7 @@ i {
 }
 .calm .btn {
   min-height: 56px;
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
 }
 .calm .about {
   background: rgb(var(--veil) / 0.8);
@@ -1681,7 +1629,6 @@ i {
 }
 [data-place='stage'] .top :is(a.brand, .set) {
   background: rgb(var(--shade) / 0.62);
-  border-color: rgb(var(--glass) / 0.24);
   color: var(--stage-text);
 }
 [data-place='stage'] .offline {
@@ -1859,8 +1806,8 @@ i {
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
-.over .btn:is(.glass, .quiet) {
-  background: rgb(var(--shade) / 0.72);
+.over .btn.quiet {
+  background: var(--ground-far);
 }
 .intro {
   display: grid;
@@ -2178,8 +2125,8 @@ details > .spots + .spots {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: var(--g-s);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--g-m);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .where .over details {
   text-align: center;
@@ -2380,7 +2327,7 @@ details > .spots + .spots {
   display: flex;
   gap: var(--g-xs);
   background: rgb(var(--shade) / 0.8);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   padding: var(--g-xs);
 }
 .tools button {
@@ -2797,19 +2744,11 @@ dd {
   .page.list {
     max-width: 64rem;
   }
-  .feels {
-    grid-template-columns: 1fr 1fr;
-  }
+  .feels,
+  .insides,
+  .page.list .tiles,
   .ways {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .ways li:first-child,
-  .ways.even li:nth-child(odd):last-child,
-  .ways.even li:first-child:last-child {
-    grid-column: auto;
-  }
-  .ways.even li:nth-child(odd):last-child a {
-    aspect-ratio: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .nowrow {
     grid-template-columns: minmax(0, 25rem) auto;
@@ -2894,17 +2833,10 @@ dd {
   scroll-behavior: auto !important;
 }
 
-/* The name of the app in two short lines, so that it has room beside the three signs. */
 @media (max-width: 430px) {
   .top,
   .top nav {
     gap: var(--g-xs);
-  }
-  span.brand .word {
-    max-width: 5.4em;
-    white-space: normal;
-    text-wrap: balance;
-    font-size: min(var(--t-xs), 18px);
   }
 }
 @media (min-width: 800px) and (min-height: 480px) {
@@ -2950,7 +2882,6 @@ dd {
     --line: var(--text);
   }
   .btn.quiet,
-  .btn.glass,
   .tile:not(.pic),
   :is(.door, .feels a, .insides a),
   .seg span,
@@ -2965,7 +2896,6 @@ dd {
   .top,
   .tabs-bar,
   .skip,
-  .dim,
   .offline,
   .page > :not(.poster) {
     display: none !important;
@@ -3062,9 +2992,8 @@ details[open] > :not(summary) {
 .btn {
   box-shadow: var(--lift);
 }
-/* The lighter buttons have an edge, so that they never look switched off. */
-.btn:is(.quiet, .glass):not([aria-pressed='true']) {
-  box-shadow: inset 0 0 0 1px var(--accent);
+.btn:is(.quiet, .bare):not([aria-pressed='true']) {
+  box-shadow: none;
 }
 .tabs-bar {
   backdrop-filter: blur(14px);
@@ -3168,9 +3097,43 @@ details[open] > :not(summary) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
-  .arrive .acts.start > * {
+  .arrive .acts.start > :not(.trio) {
     grid-column: auto;
     justify-self: stretch;
     width: auto;
+  }
+}
+
+/* Words that need the width: the picture stands beside them. dataset.big is set from the size of the letters. */
+[data-big] :is(.trio, .feels, .insides) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-big] :is(.door, .feels a, .insides a) {
+  flex-direction: row;
+  align-items: center;
+}
+[data-big] :is(.door, .feels a, .insides a) > img {
+  flex: none;
+  align-self: stretch;
+  width: 96px;
+  height: auto;
+  min-height: 72px;
+  aspect-ratio: auto;
+}
+@media (max-width: 359px) {
+  :is(.trio, .feels, .insides) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.door, .feels a, .insides a) {
+    flex-direction: row;
+    align-items: center;
+  }
+  :is(.door, .feels a, .insides a) > img {
+    flex: none;
+    align-self: stretch;
+    width: 96px;
+    height: auto;
+    min-height: 72px;
+    aspect-ratio: auto;
   }
 }

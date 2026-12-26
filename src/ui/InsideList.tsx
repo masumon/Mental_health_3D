@@ -43,7 +43,7 @@ export function InsideList() {
         <>
           <Rows of={signs} now={now} />
           <More onClick={more} />
-          <a className="btn quiet wide" href="#/feel">
+          <a className="btn bare wide" href="#/feel">
             <Pic name="book" />
             আমার মতো কারও গল্প
           </a>

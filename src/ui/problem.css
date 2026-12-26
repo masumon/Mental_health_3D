@@ -31,8 +31,7 @@
   display: block;
   min-height: 48px;
   padding: var(--g-m) var(--g-l);
-  border: 1px solid var(--line);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
   font-weight: 600;
 }

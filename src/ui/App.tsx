@@ -25,7 +25,6 @@ import { PlanPage } from './PlanPage';
 import { PosterPage } from './PosterPage';
 import { PracticePage } from './PracticePage';
 import { isNew } from './seen';
-import { useSettings } from './settings';
 import { Coming, Safe } from './States';
 import { TopicsPage } from './TopicsPage';
 import { Welcome } from './Welcome';
@@ -92,7 +91,6 @@ export function App() {
   const [fresh, setFresh] = useState(isNew);
   // Not during a story, on one symptom's page, or at the first welcome. The calendar returns before this is used.
   const bar = page !== 'lesson' && !(page === 'body' && arg) && !(home && fresh);
-  const { light } = useSettings();
   // A story sets its own place: its last page is a plain one.
   useLayoutEffect(() => {
     if (page !== 'lesson') document.documentElement.dataset.place = place;
@@ -114,7 +112,6 @@ export function App() {
   return (
     <>
       {world && <WorldView place={home ? 'home' : 'calm'} />}
-      {light < 1 && <div className="dim" style={{ opacity: (1 - light) * 1.1 }} aria-hidden="true" />}
       <a
         className="skip"
         href="#main"
@@ -125,7 +122,7 @@ export function App() {
       >
         মূল অংশে যান
       </a>
-      <Bar up={home ? null : upOf(page, arg)} sound={world} settings={place === 'stage' ? null : () => setSettings(true)} help={!help} />
+      <Bar up={home ? null : upOf(page, arg)} settings={place === 'stage' ? null : () => setSettings(true)} help={!help} />
       {!online && (
         <p className="offline" role="status">
           এখন ইন্টারনেট নেই। আগে খোলা অংশগুলো চলবে।
@@ -297,7 +294,7 @@ function About() {
       <h2>গোপনীয়তা</h2>
       <p>
         অ্যাকাউন্ট লাগে না। আপনার নাম, উত্তর বা কী দেখলেন, কিছুই নেওয়া হয় না। শুধু লেখার আকার বা কণ্ঠের মতো পছন্দ, আর কোন গল্পে থেমেছিলেন, আপনার
-        যন্ত্রে থাকে। সংবেদনশীল গল্পের বেলায় সেটুকুও রাখা হয় না। আরামের সেটিংসে “গোপনীয়তা” থেকে সব মুছে ফেলা যায়।
+        যন্ত্রে থাকে। সংবেদনশীল গল্পের বেলায় সেটুকুও রাখা হয় না। “আরাম”-এর “গোপনীয়তা” থেকে সব মুছে ফেলা যায়।
       </p>
       <h2>স্কুল, ক্লিনিক বা বাড়ির জন্য</h2>
       <p>

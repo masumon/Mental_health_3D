@@ -74,10 +74,10 @@ export function CalmPage() {
               {place ? 'যেখানে ছিলেন, সেখানে' : 'শেষ করুন'}
             </a>
             <div className="pair">
-              <button className="btn glass" onClick={() => to(0)}>
+              <button className="btn quiet" onClick={() => to(0)}>
                 আবার শুরু
               </button>
-              <a className="btn glass" href="#/help/talk">
+              <a className="btn quiet" href="#/help/talk">
                 কারও সঙ্গে কথা বলুন
               </a>
             </div>
@@ -86,7 +86,7 @@ export function CalmPage() {
           /* The first step has one button only: there is nothing to go back to. */
           <div className={i === 0 ? 'pair one' : 'pair'}>
             {i > 0 && (
-              <button className="btn glass" onClick={() => to(i - 1)}>
+              <button className="btn quiet" onClick={() => to(i - 1)}>
                 আগেরটা
               </button>
             )}
@@ -196,7 +196,7 @@ function Breath({ text, more, onSkip }: { text: string; more: string; onSkip: ()
           </button>
         )}
         <button
-          className={run ? 'btn glass' : 'btn'}
+          className={run ? 'btn quiet' : 'btn'}
           onClick={() => {
             hush();
             setPhase('out');
@@ -206,7 +206,7 @@ function Breath({ text, more, onSkip }: { text: string; more: string; onSkip: ()
           {run ? 'থামান' : 'ছন্দ চালান'}
         </button>
         {!run && (
-          <button className="btn glass" onClick={onSkip}>
+          <button className="btn quiet" onClick={onSkip}>
             এই ধাপ বাদ
           </button>
         )}

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="day">true</bool>
-    <color name="ink">#14232b</color>
+    <color name="ink">#111d24</color>
     <style name="App" parent="@android:style/Theme.Material.NoActionBar">
         <!-- The first thing seen: the same night colour the app opens on, with the mark in the middle. No sudden white. -->
         <item name="android:windowBackground">@drawable/opening</item>

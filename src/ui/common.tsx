@@ -219,11 +219,12 @@ export const Toggle = ({ name, label }: { name: 'sound' | 'music' | 'heart' | 'e
   );
 };
 
+/** `tone` is the settings sheet, where the switch itself already stands at the top. */
 export function SoundChoices({ tone }: { tone?: boolean }) {
   const s = useSettings();
   return (
     <>
-      <Toggle name="sound" label="পেছনের শব্দ" />
+      {!tone && <Toggle name="sound" label="পেছনের শব্দ" />}
       {s.sound && (
         <>
           <Choice
@@ -287,7 +288,8 @@ export function SettingsSheet({ onClose, voice }: { onClose: () => void; voice?:
   const { easy } = useSettings();
   const canBuzz = 'vibrate' in navigator;
   return (
-    <Sheet title="আরামের সেটিংস" onClose={onClose}>
+    <Sheet title="আরাম" onClose={onClose}>
+      <Toggle name="sound" label="পেছনের শব্দ" />
       <div className="tabs" role="group" aria-label="কোন সেটিংস">
         {TABS.map((t) => (
           <button key={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>

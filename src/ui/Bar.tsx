@@ -3,19 +3,15 @@ import site from '../config/site.config.json';
 import { canGoBack } from './back';
 import { hide } from './hide';
 import { Icon, Pic } from './icons';
-import { updateSettings, useSettings } from './settings';
 
-/** What goes when the letters are large or the phone is narrow: first the word on the left, then the sound, which is in the settings too. Hide and help never go. */
-const STEPS = 2;
 function useFit() {
   const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const bar = ref.current!;
     const fit = () => {
-      for (let n = 0; n <= STEPS; n++) {
-        bar.dataset.fit = String(n);
-        if (bar.scrollWidth <= bar.clientWidth) return;
-      }
+      // Only the word on the left may go, for large letters or a narrow phone. Comfort, hide and help stay.
+      bar.dataset.fit = '0';
+      if (bar.scrollWidth > bar.clientWidth) bar.dataset.fit = '1';
     };
     // The watcher speaks once as soon as the page is laid out, before it is painted. Measuring here as well would lay the
     // whole page out inside React's own task, which made it the longest block on the 3D pages.
@@ -27,10 +23,9 @@ function useFit() {
   return ref;
 }
 
-/** One bar on every page: on the left the name or the way back, on the right the small jobs in one frame, then help in full colour. */
-export function Bar({ up, sound, settings, help }: { up: string | null; sound: boolean; settings: (() => void) | null; help: boolean }) {
+/** One bar on every page: on the left the name or the way back, on the right comfort and hide, then help in full colour. */
+export function Bar({ up, settings, help }: { up: string | null; settings: (() => void) | null; help: boolean }) {
   const ref = useFit();
-  const { sound: on } = useSettings();
   let left: ReactNode;
   if (up === null)
     left = (
@@ -60,19 +55,14 @@ export function Bar({ up, sound, settings, help }: { up: string | null; sound: b
       {left}
       <nav aria-label="দ্রুত পথ">
         <div className="set">
-          <button className="icon" onClick={hide} aria-label="পাতা লুকান">
-            <Icon name="calendar" />
-          </button>
-          {sound && (
-            <button className="icon tune" onClick={() => updateSettings({ sound: !on })} aria-pressed={on} aria-label="পেছনের শব্দ">
-              <Icon name={on ? 'sound' : 'nosound'} />
-            </button>
-          )}
           {settings && (
-            <button className="icon" onClick={settings} aria-label="আরামের সেটিংস">
+            <button className="icon" onClick={settings} aria-label="আরাম">
               <Icon name="settings" />
             </button>
           )}
+          <button className="icon" onClick={hide} aria-label="পাতা লুকান">
+            <Icon name="calendar" />
+          </button>
         </div>
         {help && (
           <a className="sos" href="#/help">

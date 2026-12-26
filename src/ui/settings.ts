@@ -4,6 +4,7 @@ import type { WorldName } from '../world/palettes';
 import type { Nature } from '../world/sound';
 import { STEPS } from '../engine/governor';
 import { isTouch, savedSpeed } from '../engine/speed';
+import { GROUNDS, darker, groundOf, shadeOf } from './dim';
 
 export interface Settings {
   world: 'auto' | WorldName;
@@ -112,17 +113,30 @@ declare global {
     MindShell?: { bars(colour: string): void; textScale?(): number };
   }
 }
-const BAR: Record<WorldName, string> = { dawn: '#eef2eb', dusk: '#2b2839', night: '#14232b' };
+const BAR: Record<WorldName, string> = { dawn: '#f3f1ea', dusk: '#252433', night: '#111d24' };
 
 export function applyToDocument() {
   const world = pickWorld(current);
-  document.documentElement.dataset.world = world;
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', BAR[world]);
+  const root = document.documentElement;
+  root.dataset.world = world;
+  const by = groundOf(current.light, world);
+  const bar = darker(BAR[world], by);
+  for (const g of GROUNDS) root.style.removeProperty(g);
+  root.toggleAttribute('data-dim', current.light < 1);
+  if (current.light < 1) {
+    root.style.setProperty('--dimmed', String(shadeOf(current.light)));
+    const now = getComputedStyle(root);
+    for (const [g, c] of GROUNDS.map((g) => [g, now.getPropertyValue(g).trim()] as const))
+      if (/^#[0-9a-f]{6}$/i.test(c)) root.style.setProperty(g, darker(c, by));
+  }
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', bar);
   // In the app the phone's own bars take the same colour. An older shell has no such door, and its bars stay dark.
-  window.MindShell?.bars(BAR[world]);
-  document.documentElement.style.setProperty('--scale', String(current.easy ? Math.max(1.3, current.textScale) : current.textScale));
-  document.documentElement.toggleAttribute('data-easy', current.easy);
-  document.documentElement.dataset.motion = isReduced(current) ? 'reduced' : 'full';
+  window.MindShell?.bars(bar);
+  const scale = current.easy ? Math.max(1.3, current.textScale) : current.textScale;
+  root.style.setProperty('--scale', String(scale));
+  root.toggleAttribute('data-big', scale >= 1.3);
+  root.toggleAttribute('data-easy', current.easy);
+  root.dataset.motion = isReduced(current) ? 'reduced' : 'full';
 }
 const query = () => window.matchMedia('(prefers-reduced-motion: reduce)');
 export const isReduced = (s: Settings) => s.motion === 'reduced' || (s.motion === 'auto' && query().matches);

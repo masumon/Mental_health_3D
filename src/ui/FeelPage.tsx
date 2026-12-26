@@ -91,7 +91,7 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
         </section>
       ) : (
         <>
-          <a className="btn quiet wide" href="#/inside">
+          <a className="btn bare wide" href="#/inside">
             <Pic name="body" />
             শরীরে কী হয়, দেখুন
           </a>

@@ -48,20 +48,21 @@ export function Home() {
             </span>
           </a>
           {place && (
-            <a className="btn glass wide" href={`#/lesson/${place.lesson}/${place.scene}`}>
+            <a className="btn quiet wide" href={`#/lesson/${place.lesson}/${place.scene}`}>
               <Icon name="play" fill /> আগের গল্পটা চালিয়ে যান
             </a>
           )}
-          {DOORS.map((d, i) => (
-            <a key={d.href} className="door" href={d.href} data-now={now === i + 2}>
-              <img src={picture(d.still)} alt="" />
-              <span>
-                <b>{d.title}</b>
-                <i>{d.line}</i>
-              </span>
-              <Icon name="back" />
-            </a>
-          ))}
+          <div className="trio">
+            {DOORS.map((d, i) => (
+              <a key={d.href} className="door" href={d.href} data-now={now === i + 2}>
+                <img src={picture(d.still)} alt="" />
+                <span>
+                  <b>{d.title}</b>
+                  <i>{d.line}</i>
+                </span>
+              </a>
+            ))}
+          </div>
           <Danger now={now === 5} />
         </div>
       </section>
@@ -114,7 +115,7 @@ export function Home() {
 }
 
 const Pictures = ({ of }: { of: Way[] }) => (
-  <ul className="ways even">
+  <ul className="ways">
     {of.map((w) => (
       <li key={w.href}>
         <a href={w.href}>
