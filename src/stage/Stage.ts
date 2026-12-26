@@ -10,6 +10,7 @@ import { EMPTY_STAGE, type StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
 import { OVERLAY } from '../engine/lens';
 import { ROOM } from '../engine/roomCache';
+import { isTouch } from '../engine/speed';
 import { shadersReady } from '../engine/ready';
 import { isLying, isStanding, type PoseId } from './poses';
 
@@ -94,7 +95,8 @@ export class Stage {
   constructor(private readonly o: { loader: GLTFLoader; assetBase: string; high: boolean; renderer: THREE.WebGLRenderer }) {
     this.group.scale.setScalar(STAGE_SCALE);
     this.sun.castShadow = o.high;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    const shadowSize = isTouch() ? 1024 : 2048;
+    this.sun.shadow.mapSize.set(shadowSize, shadowSize);
     this.sun.shadow.bias = -0.0006;
     this.sun.shadow.normalBias = 0.012;
     this.sun.shadow.radius = 4;
@@ -489,7 +491,7 @@ export class Stage {
       const eye = b.people.get(b.place.hero)!.figure.root.localToWorld(new THREE.Vector3(0, b.laid ? 0.9 : 1.15, 0.45)),
         maker = new THREE.PMREMGenerator(renderer);
       renderer.shadowMap.needsUpdate = true;
-      b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: 128, position: eye });
+      b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: isTouch() ? 64 : 128, position: eye });
       maker.dispose();
     });
     for (const p of b.plain?.values() ?? []) p.dispose();
@@ -710,7 +712,13 @@ export class Stage {
     );
     this.halo.dispose();
     this.u.uNoise.value.dispose();
-    for (const b of this.places.values()) b.around?.dispose();
+    for (const b of this.places.values()) {
+      b.around?.dispose();
+      for (const p of b.plain?.values() ?? []) p.dispose();
+    }
+    this.places.clear();
+    this.loading.clear();
+    this.gltf.clear();
     this.sun.dispose();
   }
 }
