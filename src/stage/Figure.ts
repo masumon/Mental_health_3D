@@ -463,11 +463,27 @@ export class Figure {
         (0.05 + 0.2 * THREE.MathUtils.smoothstep(down, 2, 16)) * (1 - torn) + heavy,
         THREE.MathUtils.smoothstep(down, 18, 27),
       );
-    // Lips move in short uneven groups while the person speaks.
-    const speak =
-      this.talk && !still
-        ? Math.max(0, Math.sin(t * 11) * 0.5 + Math.sin(t * 17.3) * 0.35 + 0.2) * (Math.sin(t * 2.3) > -0.7 ? 1 : 0.1)
-        : 0;
+    // Lips follow a syllable-paced Bengali cadence with natural word pauses, vowel width, and brief bilabial closures.
+    let speak = 0,
+      lipWide = 0,
+      lipPress = 0;
+    if (this.talk && !still) {
+      const syl = t * 4.4,
+        si = Math.floor(syl),
+        sf = syl - si;
+      const pause = chance(Math.floor(si / 4) * 3.1 + this.seed) < 0.22;
+      if (!pause) {
+        const shape = Math.sin(sf * Math.PI);
+        const kind = chance(si * 5.7 + this.seed * 2.3);
+        if (kind < 0.18 && sf < 0.45) {
+          lipPress = Math.sin((sf / 0.45) * Math.PI);
+        } else {
+          const amp = 0.45 + 0.55 * chance(si * 7.3 + this.seed);
+          speak = shape * amp;
+          if (kind > 0.62) lipWide = shape * amp;
+        }
+      }
+    }
     const breathe = Math.max(p.mouth * (0.5 + 0.5 * d.breath), speak);
     this.uniforms.uShut.value = shut;
     if (own) this.face.creases(this.uniforms.uCrease.value);
@@ -484,7 +500,7 @@ export class Figure {
         w[i.worry!] = worry;
         w[i.ease!] = ease;
         w[i.breath!] = breathe;
-      } else this.face.write(at, w, shut, speak, still ? 0 : 0.06 * settle(t * 0.23 + 4) + 0.1 * said * Math.sin(t * 1.9));
+      } else this.face.write(at, w, shut, speak, still ? 0 : 0.06 * settle(t * 0.23 + 4) + 0.1 * said * Math.sin(t * 1.9), lipWide, lipPress);
     }
   }
 

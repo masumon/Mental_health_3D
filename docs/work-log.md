@@ -7,7 +7,7 @@ PC-র agent এখানে লেখে, যাতে পরের দিন �
 ```text
 ## 2026-12-26 · ভেতরের ধীর দৃশ্য, দাড়ি-চোখ ও মাঠের ব্যাট (সারি ফ২ আংশিক) · ফোনে দেখা বাকি
 
-- করা হলো: ফোনে ভেতরের দৃশ্য হালকা করতে `src/engine/material.ts`-এ touch ডিভাইসে `clearcoat` বাদ, `uGhost >= 0.92` স্তরে 3D noise ও derivative bump বাদ, আর touch-এ এক-স্তর bump; স্বচ্ছ মাথায় চোখের গোলা না ভাসতে `Figure.ts` ও `surface.ts`-এ `uXray`-এ চোখ-পাপড়ি মিলিয়ে দেওয়া; `surface.ts`-এ সাদা দাড়ি-চুলের কিনারা নরম করা; `src/stage/places/maath.ts`-এ বসা ছেলেটির ঊরু থেকে ক্রিকেট ব্যাট সরানো
+- করা হলো: ফোনে ভেতরের দৃশ্য হালকা করতে `src/engine/material.ts`-এ touch ডিভাইসে `clearcoat` বাদ, `uGhost >= 0.92` স্তরে 3D noise ও derivative bump বাদ, আর touch-এ এক-স্তর bump; স্বচ্ছ মাথায় চোখের গোলা না ভাসতে `Figure.ts` ও `surface.ts`-এ `uXray`-এ চোখ-পাপড়ি মিলিয়ে দেওয়া; `surface.ts`-এ সাদা দাড়ি-চুলের কিনারা নরম করা; `src/stage/places/maath.ts`-এ বসা ছেলেটির ঊরু থেকে ক্রিকেট ব্যাট সরানো; সব ৬২ গল্পের 3D বাংলা লেবেল কার্ড (`.label3d`, `.label-lines`) স্পষ্ট ও ঝকঝকে করা (`styles.css`), আর বাংলা সিলেবল-তালে স্বাভাবিক ঠোঁট নড়া (`Figure.ts`, `face.ts`)
 - চালানো হয়েছে (PC): `npm run check -- quick` (typecheck, 50 ফাইল / 1,387 unit test, build সবুজ); ব্রাউজার suite `quiet`, `exam-bullying`, `panic-inside` পাস
 - চালানো হয়নি: আসল ফোনে fps ও ছবি দেখা, নতুন APK, সারি ফ২-এর মেমরি মাপ (#১৮)
 - এরপর: Colab-এর কণ্ঠ শেষ হলে `takes.zip` এনে ধাপ ১ ও ৩; ফোনে সারি ফ১+ফ২ যাচাই

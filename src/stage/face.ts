@@ -125,15 +125,17 @@ export class Face {
    * mouth, `live` the small life of the brows. While someone else speaks the mouth does nothing at all: a lip that moves then
    * looks as if it were saying the words.
    */
-  write(at: readonly number[], w: number[], shut: number, speak: number, live: number) {
+  write(at: readonly number[], w: number[], shut: number, speak: number, live: number, wide = 0, press = 0) {
     for (let i = 0; i < N; i++) w[at[i]!] = this.now[i]!;
     const open = 1 - shut;
     w[at[BLINK]!] = shut;
     for (const i of lidUnits) w[at[i]!]! *= open;
     w[at[IN_L]!]! += live;
     w[at[IN_R]!]! += live * 0.8;
-    w[at[PART]!] = Math.max(this.now[PART]!, 0.5 * speak);
-    w[at[JAW]!] = Math.max(this.now[JAW]!, 0.12 * speak);
+    w[at[PART]!] = Math.max(this.now[PART]!, 0.52 * speak);
+    w[at[JAW]!] = Math.max(this.now[JAW]!, 0.14 * speak);
+    if (wide > 0) w[at[PLACE.spread]!] = Math.max(this.now[PLACE.spread]!, 0.24 * wide);
+    if (press > 0) w[at[PLACE.press]!] = Math.max(this.now[PLACE.press]!, 0.35 * press);
   }
 
   /** The folds the skin makes of it, for the shader: across the forehead, between the brows, beside the mouth. */

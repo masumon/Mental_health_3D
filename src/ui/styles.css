@@ -2374,14 +2374,15 @@ details > .spots + .spots {
   height: 100%;
 }
 .label-lines line {
-  stroke: var(--stage-text);
-  stroke-width: 1.2;
-  opacity: 0.75;
+  stroke: rgb(var(--spot) / 0.82);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.9;
 }
 .label-lines circle {
   fill: rgb(var(--spot));
-  stroke: var(--pic);
-  stroke-width: 1;
+  stroke: rgb(var(--shade) / 0.9);
+  stroke-width: 1.5;
 }
 .label3d {
   position: absolute;
@@ -2392,8 +2393,12 @@ details > .spots + .spots {
   min-height: var(--tap);
   padding: var(--g-xs) var(--g-s);
   border-radius: var(--r-s);
-  background: rgb(var(--shade) / 0.8);
+  border: 1px solid rgb(var(--spot) / 0.42);
+  background: rgb(var(--shade) / 0.86);
+  backdrop-filter: blur(8px);
+  color: var(--stage-text);
   font-size: min(var(--t-s), 18px);
+  font-weight: 600;
   line-height: var(--lh-row);
   text-align: start;
 }
@@ -2403,8 +2408,10 @@ details > .spots + .spots {
   inset: -6px -4px;
 }
 .label3d[aria-pressed='true'] {
+  background: rgb(var(--shade) / 0.94);
+  border-color: rgb(var(--spot));
   color: rgb(var(--spot));
-  box-shadow: inset 0 0 0 1.5px rgb(var(--spot));
+  box-shadow: inset 0 0 0 1px rgb(var(--spot));
 }
 .label3d[hidden] {
   display: none;
