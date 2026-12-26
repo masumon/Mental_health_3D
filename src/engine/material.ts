@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SHAPE_GLSL, shapeUniforms } from './shape';
+import { isTouch } from './speed';
 import type { PartSpec, Tier } from './types';
 
 export interface SharedUniforms {
@@ -149,7 +150,8 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     uHiColor: { value: new THREE.Color('#f3c88a') },
     uCut: { value: 0 },
   };
-  const Base = tier === 'high' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+  const touch = isTouch();
+  const Base = tier === 'high' && !touch ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
   const material = new Base({
     color: spec.color,
     roughness: spec.roughness,
@@ -167,6 +169,7 @@ export function createTissueMaterial(spec: PartSpec, shared: SharedUniforms, tie
     ...material.defines,
     MOTION: spec.motion ? MOTION_ID[spec.motion] : 0,
     TISSUE: tier === 'high' ? TEXTURE_ID[spec.texture ?? 'none'] : 0,
+    ...(touch ? { LITE_TISSUE: 1 } : {}),
     // What is drawn many times enlarged is no part of the person's outline.
     ...(spec.form && spec.form !== 'thyroid' ? {} : { BENDS: 1 }),
     ...(spec.cuttable ? { CUTTABLE: 1 } : {}),
@@ -198,22 +201,26 @@ ${NOISE}`,
 #ifdef CUTTABLE
   if (vP.x > mix(0.085, 0.0015, uCut)) discard;
 #endif
+#if TISSUE > 0
+  if (uGhost < .92) {
 #if TISSUE == 1
-  float n1 = vn(vP * 220.), n2 = vn(vP * 900.);
-  diffuseColor.rgb *= mix(vec3(.90,.80,.80), vec3(1.05,1.03,1.0), n1) * (.95 + .1 * n2);
+    float n1 = vn(vP * 220.), n2 = vn(vP * 900.);
+    diffuseColor.rgb *= mix(vec3(.90,.80,.80), vec3(1.05,1.03,1.0), n1) * (.95 + .1 * n2);
 #elif TISSUE == 2
-  float fib = vn(vec3(vP.x * 900., vP.y * 130., vP.z * 900.));
-  diffuseColor.rgb *= .80 + .34 * fib;
+    float fib = vn(vec3(vP.x * 900., vP.y * 130., vP.z * 900.));
+    diffuseColor.rgb *= .80 + .34 * fib;
 #elif TISSUE == 3
-  diffuseColor.rgb *= .86 + .24 * vn(vP * 170.);
-  float vein = pow(1. - abs(2. * vn(vP * 210. + 1.6 * vn(vP * 90.)) - 1.), 14.);
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.74,.36,.36), .5 * vein);
+    diffuseColor.rgb *= .86 + .24 * vn(vP * 170.);
+    float vein = pow(1. - abs(2. * vn(vP * 210. + 1.6 * vn(vP * 90.)) - 1.), 14.);
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.74,.36,.36), .5 * vein);
 #elif TISSUE == 4
-  diffuseColor.rgb *= .92 + .12 * vn(vP * 240.);
+    diffuseColor.rgb *= .92 + .12 * vn(vP * 240.);
 #elif TISSUE == 5
-  // Small many-sided fields under the thin skin of the lung.
-  float field = abs(2. * vn(vP * 260.) - 1.) * abs(2. * vn(vP * 260. + 9.) - 1.);
-  diffuseColor.rgb *= .80 + .20 * vn(vP * 90.) + .16 * smoothstep(.0, .12, field);
+    // Small many-sided fields under the thin skin of the lung.
+    float field = abs(2. * vn(vP * 260.) - 1.) * abs(2. * vn(vP * 260. + 9.) - 1.);
+    diffuseColor.rgb *= .80 + .20 * vn(vP * 90.) + .16 * smoothstep(.0, .12, field);
+#endif
+  }
 #endif
   float ao = mix(.28, 1., vAo);
   diffuseColor.rgb *= mix(ao, 1., uGhost);
@@ -223,12 +230,18 @@ ${NOISE}`,
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
 #if TISSUE > 0 && TISSUE != 4
-  // Uneven by a hair's breadth, so that the wet film breaks the light into small points.
-  float hill = vn(vP * 420.) + .5 * vn(vP * 1100.);
-  vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx);
-  float det = dot(sx, r1); det = abs(det) < 1e-12 ? 1e-12 : det;
-  vec3 slope = (dFdx(hill) * r1 + dFdy(hill) * r2) / det * .00022;
-  normal = normalize(normal - clamp(slope, -.35, .35) * (1. - uGhost));
+  if (uGhost < .92) {
+    // Uneven by a hair's breadth, so that the wet film breaks the light into small points.
+#ifdef LITE_TISSUE
+    float hill = vn(vP * 420.);
+#else
+    float hill = vn(vP * 420.) + .5 * vn(vP * 1100.);
+#endif
+    vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx);
+    float det = dot(sx, r1); det = abs(det) < 1e-12 ? 1e-12 : det;
+    vec3 slope = (dFdx(hill) * r1 + dFdy(hill) * r2) / det * .00022;
+    normal = normalize(normal - clamp(slope, -.35, .35) * (1. - uGhost));
+  }
 #endif`,
       )
       .replace(
@@ -256,6 +269,6 @@ ${NOISE}`,
       );
   };
   material.customProgramCacheKey = () =>
-    `tissue-${spec.motion ?? 0}-${spec.texture ?? 0}-${spec.cuttable ? 1 : 0}-${spec.id === 'skin'}-${material.defines!.BENDS ?? 0}-${tier}`;
+    `tissue-${spec.motion ?? 0}-${spec.texture ?? 0}-${spec.cuttable ? 1 : 0}-${spec.id === 'skin'}-${material.defines!.BENDS ?? 0}-${tier}-${touch ? 1 : 0}`;
   return { material, uniforms };
 }

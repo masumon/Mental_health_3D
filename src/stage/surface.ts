@@ -196,7 +196,7 @@ float hash1(float x) { return fract(sin(x * 91.7) * 4375.85); }
 float strands(float x) { float i = floor(x), f = fract(x); return mix(hash1(i), hash1(i + 1.), f * f * (3. - 2. * f)); }`;
 /** Lashes and the edge of the hair are cut into single hairs here, so no hard line runs across the forehead. */
 const HAIR_COLOR = /* glsl */ `#include <color_fragment>
-  float fine = 1., cover = 1.;
+  float fine = 1., cover = 1., cut = .5;
   if (vPart.y < .5) {
     float x = vPart.x * 60., o = vPart.y / .49, tooth = abs(fract(x + .25 * hash1(floor(x))) - .5) * 2.;
     float aa = fwidth(x) + .001; cover = clamp((1. - o * .75 - tooth) / (.12 + aa * 2.) + .5, 0., 1.) * clamp((.4 + .6 * hash1(floor(x) + 3.) - o) / .16 + .5, 0., 1.) * smoothstep(-.02, .1, o - .34 * hash1(floor(x) + 11.));
@@ -204,8 +204,9 @@ const HAIR_COLOR = /* glsl */ `#include <color_fragment>
     float e = (vPart.y - .51) / .49, x = vPart.x * 640., w = fwidth(x);
     float s = strands(x * 1.6) * .6 + strands(x * .53 + 9.) * .4;
     // Hair begins thin and grows dense: single hairs first, and no hard line where they start.
-    cover = clamp((e - s * .5 * clamp(2.6 - w, .5, 1.) + .1) / (.34 + fwidth(e) * 1.5), 0., 1.) * mix(.6, 1., smoothstep(.05, .5, e));
+    cover = clamp((e - s * .5 * clamp(2.6 - w, .5, 1.) + .1) / (.34 + fwidth(e) * 1.5), 0., 1.) * mix(.6, 1., smoothstep(.05, .5, e)) * smoothstep(0., .16, e);
     fine = mix(1., .62 + .76 * strands(x * 1.7 + 4.), clamp(1.6 - w, 0., 1.));
+    cut = .36 + .24 * s;
   }
   diffuseColor.rgb *= fine;
   // The parting: a fine line of skin where the hair falls to both sides.
@@ -213,18 +214,20 @@ const HAIR_COLOR = /* glsl */ `#include <color_fragment>
   #ifdef ALPHA_TO_COVERAGE
   if (cover < .08) discard; diffuseColor.a *= cover;
   #else
-  if (cover < .5) discard;
+  if (cover < cut) discard;
   #endif`;
 /** The soft band of light that runs across combed hair. */
 const HAIR_TAIL = /* glsl */ `
   if (vPart.y > .5) { float up = dot(normalize(normal), normalize(vec3(.12, .62, .77))); outgoingLight += (.05 + diffuseColor.rgb * .5) * pow(clamp(up, 0., 1.), 14.) * (.35 + .9 * fine) * .55 * (1. - uDrain * .4); }`;
 /** On triangles thinner than a pixel the light can run away; no skin or hair is ever that bright. */
 const SPARK = '\n  outgoingLight = min(outgoingLight, max(diffuseColor.rgb, vec3(0.)) * 2. + .05);\n';
-/** One small light that every wet eye carries. */
+/** One small light that every wet eye carries. Fades away as the head turns clear so eyeballs do not float inside. */
 const EYE_TAIL = /* glsl */ `
   vec3 en = normalize(normal), ev = normalize(vViewPosition);
+  float eyeKeep = 1. - smoothstep(.05, .4, uXray);
   outgoingLight += vec3(1., .96, .9) * (smoothstep(.988, .996, dot(reflect(-ev, en), normalize(vec3(-.32, .48, .82)))) * .85 + .05 * pow(1. - abs(dot(en, ev)), 3.));
-  outgoingLight *= 1. - .95 * uShut;`;
+  outgoingLight *= (1. - .95 * uShut) * eyeKeep;
+  diffuseColor.a *= eyeKeep;`;
 
 export interface PersonUniforms {
   uXray: { value: number };

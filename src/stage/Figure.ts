@@ -317,6 +317,11 @@ export class Figure {
       for (const k of ['phone', 'pen', 'torch'] as const) this.held[k].visible = this.holds === k && this.xray < 0.25 && this.fadeNow < 0.4;
     const through = this.xray > 0 || this.fadeNow > 0.01;
     for (const m of this.meshes) {
+      const part = this.parts.get(m);
+      if (part === 'eye' || part === 'lash') {
+        m.visible = this.xray < 0.45 && this.fadeNow < 0.95;
+        if (!m.visible) continue;
+      }
       const mat = m.material as THREE.MeshStandardMaterial;
       if (mat.transparent !== through) {
         mat.transparent = through;
