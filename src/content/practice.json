@@ -9,7 +9,7 @@
   "sets": [
     {
       "id": "muscle",
-      "icon": "body",
+      "still": "pc-muscle-4",
       "title": "শরীর ঢিলা করা",
       "steps": [
         {
@@ -69,7 +69,7 @@
     },
     {
       "id": "worry",
-      "icon": "book",
+      "still": "pc-worry-2",
       "title": "চিন্তাকে সময় দেওয়া",
       "steps": [
         {
@@ -105,7 +105,7 @@
     },
     {
       "id": "sleep",
-      "icon": "low",
+      "still": "pc-sleep-4",
       "title": "ঘুমের আগে",
       "steps": [
         { "id": "do-sleep-1", "kind": "say", "text": "ফোন দূরে রাখুন", "more": "এই ধাপগুলো দেখে নিয়ে তারপর।", "evidence": ["nhs-insomnia"] },
@@ -128,7 +128,7 @@
     },
     {
       "id": "walk",
-      "icon": "well",
+      "still": "pc-walk-4",
       "title": "ছোট একটা কাজ",
       "steps": [
         {

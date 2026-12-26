@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import practice from '../content/practice.json';
-import { hush, say } from '../narration/say';
+import { hush, say, type Line } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
 import { SourceList } from './common';
-import { Icon, Pic, Sign } from './icons';
 import { Head, Listen } from './Listen';
-import { bn, useSettings } from './settings';
+import { useSettings } from './settings';
 import { live } from './spoken';
+import { Dots, Moves } from './Steps';
 import { steady } from './twice';
+import { picture } from './ways';
 
 interface Step {
   id: string;
@@ -21,7 +22,7 @@ interface Step {
 }
 interface Practice {
   id: string;
-  icon: string;
+  still: string;
   title: string;
   steps: Step[];
 }
@@ -48,17 +49,21 @@ function Choose() {
       <p className="lead">
         <span>{practice.lead}</span>
       </p>
-      <nav className="doors soft" aria-label={practice.title}>
-        <a href="#/calm" data-now={now === 1}>
-          <Pic name="lily" />
-          <b>{FLOWER}</b>
-        </a>
-        {SETS.map((s, i) => (
-          <a key={s.id} data-now={now === i + 2} href={`#/practice/${s.id}`}>
-            <Sign name={s.icon} />
-            <b>{s.title}</b>
-          </a>
-        ))}
+      <nav aria-label={practice.title}>
+        <ul className="ways">
+          {[{ href: '#/calm', still: 'pc-breath-1', title: FLOWER }, ...SETS.map((s) => ({ ...s, href: `#/practice/${s.id}` }))].map(
+            (s, i) => (
+              <li key={s.href}>
+                <a href={s.href} data-now={now === i + 1}>
+                  <img src={picture(s.still)} alt="" />
+                  <span>
+                    <b>{s.title}</b>
+                  </span>
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
       </nav>
       <div className="pairs">
         <a className="btn quiet" href="#/lesson/practice">
@@ -100,9 +105,10 @@ function Guided({ set }: { set: Practice }) {
   return (
     <main className="calm" tabIndex={-1} data-step={step.id}>
       {step.hold ? (
-        <Squeeze key={step.id} step={step} />
+        <Squeeze key={step.id} step={step} lines={lines} />
       ) : (
         <div className="say" aria-live={live()}>
+          {i === 0 && <p className="first">{practice.warn}</p>}
           <Head mid listen={<Again lines={lines} />}>
             <h1 className="rise" key={`${step.id}-a`}>
               {step.text}
@@ -114,19 +120,14 @@ function Guided({ set }: { set: Practice }) {
         </div>
       )}
       <div className="acts">
-        {i === 0 && <p className="first">{practice.warn}</p>}
-        <ol className="dots" aria-label={`ধাপ ${bn(i + 1)}, মোট ${bn(set.steps.length)}`}>
-          {set.steps.map((s, n) => (
-            <li key={s.id} aria-current={n === i ? 'step' : undefined} />
-          ))}
-        </ol>
+        <Dots i={i} n={set.steps.length} />
         {last ? (
           <>
             <a className="btn" href="#/">
               আজ এটুকুই
             </a>
             <div className="pair">
-              <button className="btn quiet" onClick={() => to(0)}>
+              <button className="btn bare" onClick={() => to(0)}>
                 আবার শুরু
               </button>
               <a className="btn quiet" href="#/practice">
@@ -135,23 +136,16 @@ function Guided({ set }: { set: Practice }) {
             </div>
           </>
         ) : (
-          <div className="pair">
-            <button className="btn quiet" disabled={i === 0} onClick={() => to(i - 1)}>
-              আগেরটা
-            </button>
-            <button className="btn" onClick={() => to(i + 1)}>
-              পরেরটা <Icon name="next" fill />
-            </button>
-          </div>
+          <Moves i={i} own={!!step.hold} to={to} />
         )}
-        <About ids={[...practice.evidence, ...set.steps.flatMap((s) => s.evidence)]} />
+        {last && <About ids={[...practice.evidence, ...set.steps.flatMap((s) => s.evidence)]} />}
       </div>
     </main>
   );
 }
 
 /** One round: the flower closes while the muscle is held and opens, more slowly, as it is let go. It never starts by itself. */
-function Squeeze({ step }: { step: Step }) {
+function Squeeze({ step, lines }: { step: Step; lines: Line[] }) {
   const [phase, setPhase] = useState<'' | 'hold' | 'let'>('');
   const { buzz } = useSettings();
   useEffect(() => {
@@ -170,9 +164,11 @@ function Squeeze({ step }: { step: Step }) {
   useEffect(() => () => setGuide(null), []);
   return (
     <div className="say breath" data-run={!!phase} data-phase={phase}>
-      <h1 className={phase ? 'guide' : undefined} role="status">
-        {phase === 'hold' ? 'আস্তে শক্ত করুন' : phase === 'let' ? 'এবার ছেড়ে দিন' : step.text}
-      </h1>
+      <Head mid listen={!phase && <Again lines={lines} />}>
+        <h1 className={phase ? 'guide' : undefined} aria-live="polite">
+          {phase === 'hold' ? 'আস্তে শক্ত করুন' : phase === 'let' ? 'এবার ছেড়ে দিন' : step.text}
+        </h1>
+      </Head>
       <p>{phase ? 'ব্যথা হলে থামুন।' : step.more}</p>
       <div className="row">
         <button

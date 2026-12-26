@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import calm from '../content/calm.json';
-import { hush, say } from '../narration/say';
+import { hush, say, type Line } from '../narration/say';
 import { setGuide } from '../world/guide';
 import { Again } from './Again';
 import { Icon } from './icons';
 import { Head } from './Listen';
+import { Dots, Moves } from './Steps';
 import { SourceList } from './common';
 import { getPlace } from './place';
 import { bn, updateSettings, useSettings, type Settings } from './settings';
@@ -38,9 +39,17 @@ export function CalmPage() {
   return (
     <main className="calm" tabIndex={-1} data-step={step.id}>
       {step.kind === 'breath' ? (
-        <Breath text={step.text} more={step.more} onSkip={() => to(i + 1)} />
+        <Breath lines={lines} />
       ) : (
         <div className="say" aria-live={live()}>
+          {i === 0 && (
+            <a className="first" href="#/help/danger">
+              <Icon name="emergency" />
+              <span>
+                বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে <b>আগে জরুরি সাহায্য</b>
+              </span>
+            </a>
+          )}
           <Head mid listen={<Again lines={lines} />}>
             <h1 className="rise" key={`${step.id}-a`}>
               {step.text}
@@ -53,28 +62,14 @@ export function CalmPage() {
         </div>
       )}
       <div className="acts">
-        {i === 0 && (
-          <p className="first">
-            বুকে চাপ, তীব্র শ্বাসকষ্ট বা জ্ঞান হারালে{' '}
-            <a href="#/help/danger">
-              <Icon name="emergency" /> আগে জরুরি সাহায্য
-            </a>
-          </p>
-        )}
-        <div className="dots" role="group" aria-label={`ধাপ ${bn(i + 1)}, মোট ${bn(STEPS.length)}`}>
-          {STEPS.map((s, n) => (
-            <button key={s.id} aria-label={`ধাপ ${bn(n + 1)}: ${s.text}`} aria-current={n === i ? 'step' : undefined} onClick={() => to(n)}>
-              <i />
-            </button>
-          ))}
-        </div>
+        <Dots i={i} n={STEPS.length} />
         {last ? (
           <>
             <a className="btn" href={place ? `#/lesson/${place.lesson}/${place.scene}` : '#/'}>
               {place ? 'যেখানে ছিলেন, সেখানে' : 'শেষ করুন'}
             </a>
             <div className="pair">
-              <button className="btn quiet" onClick={() => to(0)}>
+              <button className="btn bare" onClick={() => to(0)}>
                 আবার শুরু
               </button>
               <a className="btn quiet" href="#/help/talk">
@@ -83,30 +78,20 @@ export function CalmPage() {
             </div>
           </>
         ) : (
-          /* The first step has one button only: there is nothing to go back to. */
-          <div className={i === 0 ? 'pair one' : 'pair'}>
-            {i > 0 && (
-              <button className="btn quiet" onClick={() => to(i - 1)}>
-                আগেরটা
-              </button>
-            )}
-            <button className="btn" onClick={() => to(i + 1)}>
-              পরেরটা <Icon name="next" fill />
-            </button>
-          </div>
+          <Moves i={i} own={step.kind === 'breath'} to={to} />
         )}
-        <details className="about">
-          <summary>এই ধাপগুলো নিয়ে</summary>
-          {last && (
+        {last && (
+          <details className="about">
+            <summary>এই ধাপগুলো নিয়ে</summary>
             <p>
               <a href="#/practice">ভালো দিনের জন্য আরও চর্চা</a>
             </p>
-          )}
-          <p>
-            এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই অ্যাপ আপনার শ্বাস বা হৃৎস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন।
-          </p>
-          <SourceList ids={STEPS.flatMap((s) => s.evidence)} />
-        </details>
+            <p>
+              এগুলো চিকিৎসা নয়, আর সবার ক্ষেত্রে সমান কাজ করে না। এই অ্যাপ আপনার শ্বাস বা হৃৎস্পন্দন মাপে না। বারবার এমন হলে চিকিৎসকের সঙ্গে কথা বলুন।
+            </p>
+            <SourceList ids={STEPS.flatMap((s) => s.evidence)} />
+          </details>
+        )}
       </div>
     </main>
   );
@@ -132,7 +117,7 @@ function Tally({ n }: { n: number }) {
 
 /** Spoken for the first breaths, then left to the flower. */
 const VOICED = 3;
-function Breath({ text, more, onSkip }: { text: string; more: string; onSkip: () => void }) {
+function Breath({ lines }: { lines: Line[] }) {
   const { pace, buzz } = useSettings();
   const [run, setRun] = useState(false);
   const [phase, setPhase] = useState<'in' | 'out'>('out');
@@ -178,17 +163,12 @@ function Breath({ text, more, onSkip }: { text: string; more: string; onSkip: ()
   };
   return (
     <div className="say breath" data-run={run} data-phase={phase}>
-      {run ? (
-        <h1 className="guide" role="status">
-          {phase === 'in' ? 'হালকা করে নিন' : 'ধীরে ছাড়ুন'}
+      <Head mid listen={!run && <Again lines={lines} />}>
+        <h1 className={run ? 'guide' : undefined} aria-live="polite">
+          {!run ? lines[0]!.text : phase === 'in' ? 'হালকা করে নিন' : 'ধীরে ছাড়ুন'}
         </h1>
-      ) : (
-        <>
-          <h1>{text}</h1>
-          <p>{more}</p>
-        </>
-      )}
-      {run && <p>মাথা ঘুরলে থামুন, স্বাভাবিক শ্বাস নিন।</p>}
+      </Head>
+      <p>{run ? 'মাথা ঘুরলে থামুন, স্বাভাবিক শ্বাস নিন।' : lines[1]!.text}</p>
       <div className="row">
         {run && pace === 0 && (
           <button className="btn" onClick={own}>
@@ -205,11 +185,6 @@ function Breath({ text, more, onSkip }: { text: string; more: string; onSkip: ()
         >
           {run ? 'থামান' : 'ছন্দ চালান'}
         </button>
-        {!run && (
-          <button className="btn quiet" onClick={onSkip}>
-            এই ধাপ বাদ
-          </button>
-        )}
       </div>
       {run && (
         <fieldset className="seg">

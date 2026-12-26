@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import evidence from '../../src/content/evidence.json';
 import family from '../../src/content/family.json';
@@ -10,8 +11,18 @@ import { faceOf, FEEL, FOR_ALL, groupsOf } from '../../src/ui/pick';
 
 describe('pages', () => {
   it('a list names only signs that can be drawn', () => {
-    const named = [...practice.sets, ...family.asks, ...family.poster.steps].map((x) => x.icon);
+    const named = [...family.asks, ...family.poster.steps].map((x) => x.icon);
     for (const name of named) expect([...THINGS, ...Object.keys(P)], name).toContain(name);
+  });
+  it('a way in shows a picture that is there', () => {
+    const named = [
+      ...practice.sets.map((s) => s.still),
+      ...['HelpPage.tsx', 'PracticePage.tsx', 'Home.tsx', 'ways.ts'].flatMap((f) =>
+        [...readFileSync(`src/ui/${f}`, 'utf8').matchAll(/still: '([\w-]+)'/g)].map((m) => m[1]!),
+      ),
+    ];
+    expect(named.length).toBeGreaterThan(12);
+    for (const still of named) expect(existsSync(`public/fallback/${still}.webp`), still).toBe(true);
   });
   it('every phrase of the family card stands in one group', () => {
     const offered = new Set(FEEL.filter((t) => t.group === 'mind' && !family.never.includes(t.id)).flatMap((t) => t.feels!));

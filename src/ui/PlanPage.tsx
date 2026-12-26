@@ -16,7 +16,7 @@ export function PlanPage() {
           <Icon name="print" />
           ছাপুন বা PDF করুন
         </button>
-        <a className="btn quiet" href="#/practice">
+        <a className="btn bare" href="#/practice">
           চর্চার পাতায় ফিরুন
         </a>
       </div>

@@ -261,9 +261,17 @@ const suites = {
     await btn(s, 'থামান').waitFor();
     assert.equal((await at(s)).scene, 'brain');
     clean(s);
-    // Calm: the dots go to a step, and a looking step has one circle for each thing.
+    // Calm: danger stands above the first step only, one button is filled, and a looking step has one circle for each thing.
     const c = await open('#/calm');
-    await btn(c, /^ধাপ ৪:/).click();
+    const full = c.locator('main .btn:not(.quiet, .bare)');
+    assert.equal(await c.locator('a.first[href="#/help/danger"]').count(), 1);
+    for (let i = 0; i < 3; i++) {
+      assert.equal(await full.count(), 1, 'one filled button');
+      await btn(c, 'পরেরটা').click();
+      await c.waitForTimeout(450);
+    }
+    assert.equal(await c.locator('.first').count(), 0);
+    assert.equal(await c.locator('.dots li').count(), 8);
     const found = c.locator('.tally button');
     assert.equal(await found.count(), 5);
     await found.first().click();
@@ -299,6 +307,7 @@ const suites = {
       // Two presses within 0.4 s count as one, for hands that shake.
       await p.waitForTimeout(450);
     }
+    assert.equal(await p.locator('main .btn:not(.quiet, .bare)').count(), 1, 'the rhythm is the one filled button');
     await btn(p, 'ছন্দ চালান').click();
     await p.locator('.guide', { hasText: 'হালকা করে নিন' }).waitFor();
     await p.locator('.guide', { hasText: 'ধীরে ছাড়ুন' }).waitFor({ timeout: 9000 });

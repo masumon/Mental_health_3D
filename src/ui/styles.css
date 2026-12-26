@@ -844,7 +844,7 @@ i {
   display: none;
 }
 /* What is being read aloud now. */
-:is(.door, .feels a, .insides a, .phrases button)[data-now='true'] {
+:is(.door, .feels a, .insides a, .ways a, .phrases button)[data-now='true'] {
   outline: 3px solid var(--link);
   outline-offset: 2px;
 }
@@ -1302,44 +1302,8 @@ i {
   gap: var(--g-m);
   margin-top: auto;
 }
-.doors a {
-  display: flex;
-  align-items: center;
-  gap: var(--g-l);
-  min-height: 84px;
-  padding: var(--g-m) var(--g-xl);
-  border-radius: var(--r-m);
-  background: rgb(var(--veil) / 0.9);
-  color: var(--text);
-  text-decoration: none;
-}
-.doors b {
-  font: 600 var(--t-xl)/var(--lh-head) var(--head);
-}
-.doors .pic-sign {
-  width: 48px;
-  height: 48px;
-  margin: -4px;
-}
-.doors svg {
-  width: 40px;
-  height: 40px;
-  color: var(--accent);
-}
-.doors a:first-child {
-  background: var(--help-bg);
-}
-.doors a:first-child :is(svg, b) {
-  color: var(--help);
-}
-.doors.soft a:first-child {
-  background: rgb(var(--veil) / 0.9);
-}
-.doors.soft a:first-child svg {
-  color: var(--accent);
-}
-.doors.soft a:first-child b {
-  color: var(--text);
+.doors .urgent b {
+  font-size: var(--t-m);
 }
 .calls {
   list-style: none;
@@ -1350,10 +1314,9 @@ i {
 .calls li {
   background: rgb(var(--veil) / 0.92);
   border-radius: var(--r-m);
-  padding: var(--g-s);
 }
 .calls p {
-  padding: var(--g-s) var(--g-s) var(--g-xs);
+  padding: var(--g-s) var(--g-l) var(--g-m);
   line-height: var(--lh-read);
 }
 .calls p :is(small, span) {
@@ -1366,13 +1329,14 @@ i {
   gap: var(--g-l);
   min-height: 72px;
   padding: var(--g-s) var(--g-l);
-  border-radius: var(--r-m);
-  background: var(--surface-2);
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  background: var(--soft);
   color: var(--text);
   text-decoration: none;
   line-height: var(--lh-row);
 }
 .call-card.main {
+  min-height: 84px;
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -1531,78 +1495,57 @@ i {
   padding-bottom: var(--g-m);
   text-align: start;
 }
-.calm .first {
-  background: rgb(var(--veil) / 0.9);
-  border-radius: var(--r-m);
-  padding: var(--g-s) var(--g-m) 0;
-  font-size: var(--t-s);
-  line-height: var(--lh-row);
-  color: var(--text);
-  justify-self: center;
-}
-.calm .first a {
-  color: var(--help);
-  font-weight: 600;
+/* Danger, or what to take care of: one line above the first step. */
+.calm .say .first {
   display: flex;
-  justify-content: center;
   align-items: center;
+  gap: var(--g-s);
   min-height: var(--tap);
+  padding: var(--g-xs) var(--g-m);
+  border-radius: var(--r-m);
+  background: rgb(var(--veil) / 0.9);
+  color: var(--text);
+  font-size: var(--t-xs);
+  line-height: var(--lh-row);
+}
+.calm .say a.first {
+  background: var(--help-bg);
+  color: var(--help);
+  text-align: start;
+  text-decoration: none;
+}
+.calm .first svg {
+  flex: none;
+}
+.calm .first b {
+  display: block;
+}
+/* Words alone would lie on the water. */
+.calm .btn.bare {
+  background: rgb(var(--veil) / 0.8);
 }
 .calm .pair.one {
   grid-template-columns: 1fr;
 }
-/* Eight places to touch, each a whole finger tall; the mark inside stays small. They take the full width of the screen. */
+/* Small marks close together, not touched: they only show where one is. */
 .calm .dots {
   display: flex;
-  width: 100vw;
-  justify-self: center;
-}
-/* Lying down, the four places stand at the left: the row is as wide as what is left. */
-@media (orientation: landscape) and (max-height: 520px) {
-  .tabs-bar ~ #view .calm .dots {
-    width: calc(100vw - 84px - env(safe-area-inset-left));
-  }
-}
-.calm .dots button {
-  flex: 1;
-  height: var(--tap);
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-.calm .dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--r-s);
-  background: rgb(var(--veil) / 0.9);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-.calm .dots [aria-current] i {
-  width: 26px;
-  background: var(--accent);
-}
-/* A practice only shows where it is: these marks are not touched. */
-.calm ol.dots {
-  width: auto;
+  justify-content: center;
+  align-items: center;
+  gap: var(--g-s);
+  height: var(--g-xl);
   list-style: none;
   padding: 0;
-  gap: var(--g-s);
-  align-items: center;
-  height: var(--g-xl);
 }
-.calm ol.dots li {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--r-s);
+.calm .dots li {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-round);
   background: rgb(var(--veil) / 0.9);
   box-shadow: 0 0 0 1px var(--accent);
 }
-.calm ol.dots li[aria-current] {
-  width: 26px;
+.calm .dots li[aria-current] {
+  width: 18px;
   background: var(--accent);
 }
 .tally {
@@ -2944,7 +2887,6 @@ dd {
 button,
 .btn,
 .tile,
-.doors a,
 .tabs-bar a,
 .icon,
 .sos {
@@ -2958,14 +2900,14 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-:is(.btn, .tile, .doors a, .icon, .sos, .door, .feels a, .insides a, .tabs-bar a),
+:is(.btn, .tile, .icon, .sos, .door, .feels a, .insides a, .tabs-bar a),
 :is(.groups, .phrases, .tabs, .spots, .picks) button,
 .signs :is(a, button) {
   transition:
     transform var(--press) var(--ease),
     opacity var(--press) var(--ease);
 }
-:is(.btn, .tile, .doors a, .icon, .sos, .door, .feels a, .insides a, .tabs-bar a):active,
+:is(.btn, .tile, .icon, .sos, .door, .feels a, .insides a, .tabs-bar a):active,
 :is(.groups, .phrases, .tabs, .spots, .picks) button:active,
 .signs :is(a, button):active {
   transform: scale(0.975);
@@ -3013,8 +2955,7 @@ details[open] > :not(summary) {
 .sheet::backdrop {
   animation: dimIn var(--open, 320ms) ease;
 }
-.tile,
-.doors a {
+.tile {
   box-shadow: var(--lift);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -3063,14 +3004,6 @@ details[open] > :not(summary) {
   }
   .calm :is(.say h1, .guide) {
     font-size: var(--t-xl);
-  }
-  .calm .first {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    column-gap: var(--g-s);
-    padding-top: 0;
   }
   .calm .acts {
     width: min(100%, 34rem);

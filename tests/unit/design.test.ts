@@ -109,7 +109,7 @@ describe('one design for every page', () => {
   });
   it('keeps the colour of danger for help and danger', () => {
     for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))
-      if (/--help/.test(rule!)) expect(of).toMatch(/\.(sos|call|warn|urgent)\b|\.doors a:first-child|\.calm \.first/);
+      if (/--help/.test(rule!)) expect(of).toMatch(/\.(sos|call|warn|urgent)\b|\.calm \.say a\.first/);
   });
   it('gives the title of a page one size, or the larger one over a living picture', () => {
     for (const [, of, rule] of rest.matchAll(/([^{}]+)\{([^{}]*)\}/g))

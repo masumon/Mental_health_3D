@@ -87,7 +87,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
                 <b>চুপচাপ দেখুন</b>
               </span>
             </button>
-            <button className="btn quiet wide" onClick={leave}>
+            <button className="btn bare wide" onClick={leave}>
               <Icon name="next" /> বাদ দিই
             </button>
           </div>
@@ -125,7 +125,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
             <button className="btn big wide" onClick={() => setAt(2)}>
               এটাই ভালো
             </button>
-            <button className="btn quiet wide" onClick={leave}>
+            <button className="btn bare wide" onClick={leave}>
               <Icon name="next" /> বাদ দিই
             </button>
           </div>

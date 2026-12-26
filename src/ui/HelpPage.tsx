@@ -6,8 +6,10 @@ import { hush, say } from '../narration/say';
 import { Again } from './Again';
 import { Head } from './Listen';
 import { SourceList } from './common';
-import { Icon, Pic, Sign } from './icons';
+import { Icon, Pic } from './icons';
+import { Danger } from './Places';
 import { bn } from './settings';
+import { picture } from './ways';
 
 const E = emergency.emergency;
 const helpline = (door: string) => emergency.helplines.filter((h) => h.door === door);
@@ -48,12 +50,13 @@ const Call = ({
   </li>
 );
 
+/** Danger first and in its own colour; the others are the picture cards of every page. */
 const ASKS = [
-  { href: '#/help/danger', icon: 'emergency', text: 'এখনই বিপদ' },
-  { href: '#/help/alone', icon: 'together', text: DOORS.alone.ask },
-  { href: '#/help/talk', icon: 'talk', text: 'কারও সঙ্গে কথা বলতে চাই' },
-  { href: '#/help/doctor', icon: 'doctor', text: 'ডাক্তার দেখাতে চাই' },
-  { href: '#/family', icon: 'show', text: 'কাছের মানুষকে দেখাতে চাই' },
+  { href: '#/help/danger', still: '', text: 'এখনই বিপদ' },
+  { href: '#/help/alone', still: 'fm-crying-5', text: DOORS.alone.ask },
+  { href: '#/help/talk', still: 'fv-who-3', text: 'কারও সঙ্গে কথা বলতে চাই' },
+  { href: '#/help/doctor', still: 'fv-doctor-2', text: 'ডাক্তার দেখাতে চাই' },
+  { href: '#/family', still: 'oa-record-1', text: 'কাছের মানুষকে দেখাতে চাই' },
 ];
 
 /** Five doors first, then one thing behind each. Every number was read on its owner's own page on the date shown. */
@@ -91,12 +94,19 @@ export function HelpPage({ door }: { door?: string }) {
           <h1>{help.ask.text}</h1>
         </Head>
         <nav className="doors" aria-label="কোন সাহায্য">
-          {ASKS.map((a, i) => (
-            <a key={a.href} href={a.href} data-now={line === i + 1}>
-              <Sign name={a.icon} />
-              <b>{a.text}</b>
-            </a>
-          ))}
+          <Danger to={ASKS[0]!.href} title={ASKS[0]!.text} text="" now={line === 1} />
+          <ul className="ways">
+            {ASKS.slice(1).map((a, i) => (
+              <li key={a.href}>
+                <a href={a.href} data-now={line === i + 2}>
+                  <img src={picture(a.still)} alt="" />
+                  <span>
+                    <b>{a.text}</b>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </main>
     );
@@ -105,17 +115,17 @@ export function HelpPage({ door }: { door?: string }) {
       <Head mid listen={<Again lines={lines} onLine={setLine} />}>
         <h1>{DOORS[at].title}</h1>
       </Head>
-      {at === 'alone' && (
-        <p className="lead">
-          {texts.slice(1).map((t, i) => (
-            <span key={t} data-now={line === i + 1}>
-              {t}
-            </span>
-          ))}
-        </p>
-      )}
       <ul className="calls">
         {(at === 'danger' || at === 'alone') && <Call {...E} main />}
+        {at === 'alone' && (
+          <li className="lead">
+            {texts.slice(1).map((t, i) => (
+              <span key={t} data-now={line === i + 1}>
+                {t}
+              </span>
+            ))}
+          </li>
+        )}
         {at === 'danger' && helpline('danger').map((h) => <Call key={h.dial} {...h} />)}
         {(at === 'talk' || at === 'alone') &&
           helpline('talk').map((h) => <Call key={h.dial} {...h} open={talkOpen()} now={lit(h.dial)} main={at === 'talk'} />)}

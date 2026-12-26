@@ -110,7 +110,7 @@ export function FamilyPage({ id }: { id?: string }) {
           গল্পটা একসঙ্গে দেখুন
         </a>
       )}
-      <button className="btn quiet" onClick={() => setShow(false)}>
+      <button className="btn bare" onClick={() => setShow(false)}>
         <Icon name="back" />
         বদলান
       </button>

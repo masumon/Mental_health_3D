@@ -1,12 +1,13 @@
 // The eight pages of part 2, side by side in one picture, after `npm run build`.
 // node tools/page-sheet.mjs before          -> test-results/pages/before.webp
 // node tools/page-sheet.mjs after night 360 -> the same pages at night on a narrow phone
+// PAGES=help,calm node tools/page-sheet.mjs small -> other pages, eight at most
 // node tools/page-sheet.mjs dim night 390 0.55 1.5 -> the same with the lowest brightness and the largest letters
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { PHONE, launch, ready, serve } from '../tests/e2e/lib.mjs';
 
-const PAGES = ['#/', '#/feel', '#/topics', '#/inside', '#/body', '#/lesson/panic-attack', '#/help', '#/calm'];
+const PAGES = (process.env.PAGES ?? ",feel,topics,inside,body,lesson/panic-attack,help,calm").split(",").map((p) => `#/${p}`);
 const [name = 'now', world = 'dawn', wide = '390', light = '1', scale = '1'] = process.argv.slice(2);
 const width = Number(wide);
 const height = 844;

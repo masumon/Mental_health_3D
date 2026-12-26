@@ -36,12 +36,11 @@
   .plan .poster-actions {
     display: none;
   }
-  .plan-card {
+  .plan .plan-card {
     background: white;
     border: 1px solid black;
   }
-  .plan-field b,
-  .plan-field textarea {
+  .plan .plan-field :is(b, textarea) {
     color: black;
     background: white;
     border-color: black;
@@ -60,7 +59,6 @@
   padding: 1.1rem;
   border-radius: var(--r-m);
   background: var(--surface);
-  border: 1px solid var(--line);
   margin: 1rem 0;
 }
 .plan-field {

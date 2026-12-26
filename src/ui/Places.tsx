@@ -46,7 +46,7 @@ export function Danger({
       </span>
       <span>
         <b>{title}</b>
-        <i>{text}</i>
+        {text && <i>{text}</i>}
       </span>
       <Icon name="back" />
     </a>

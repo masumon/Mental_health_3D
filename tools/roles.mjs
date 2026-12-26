@@ -487,7 +487,7 @@ const ROLES = {
     const c = await open('#/calm', o);
     await settle(c, 500);
     await twice(c, button(c, 'পরেরটা'));
-    const dot = await c.locator('.dots [aria-current]').getAttribute('aria-label');
+    const dot = await c.locator('ol.dots').getAttribute('aria-label');
     if (!/ধাপ ২/.test(dot)) bad('calm', `two quick touches went to ${dot}`);
     await c.context().close();
     const s = await open('#/lesson/tension', o);
