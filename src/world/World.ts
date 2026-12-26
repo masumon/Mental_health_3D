@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { shadersReady } from '../engine/ready';
 import { PALETTES, type WorldName } from './palettes';
 
 /**
@@ -142,6 +143,10 @@ export class World {
     if (this.visible) this.start();
   };
   onLost?: () => void;
+  /** The first picture has been drawn. */
+  onReady?: () => void;
+  private ready = false;
+  private gone = false;
 
   constructor(private o: WorldOptions) {
     this.renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, powerPreference: 'low-power' });
@@ -230,8 +235,20 @@ export class World {
     this.watch.observe(o.canvas);
     this.resize();
     document.addEventListener('visibilitychange', this.onVisible);
-    if (!o.still) this.start();
+    if (!o.still) void this.warm();
   }
+
+  /** The shaders first, one at a time: drawn at once, the page stood still for them, and the first stroke of a thumb with it. */
+  private async warm() {
+    this.renderer.compile(this.scene, this.camera);
+    await shadersReady(this.renderer, () => !this.gone);
+    if (this.gone) return;
+    this.ready = true;
+    // While a thumb moves the page even the first picture waits; start() comes when it rests.
+    if (!this.paused) this.start();
+  }
+  /** Asked to rest, by a page that moves, before there was anything to draw. */
+  private paused = false;
 
   setWorld(name: WorldName) {
     const p = PALETTES[name];
@@ -575,6 +592,7 @@ export class World {
   }
 
   private draw() {
+    if (!this.ready && !this.o.still) return;
     const t = this.time,
       b = this.breath;
     this.u.uTime!.value = t;
@@ -627,6 +645,8 @@ export class World {
     this.last = now;
     this.step(Math.min(dt, 0.12));
     this.draw();
+    this.onReady?.();
+    this.onReady = undefined;
     this.slow = dt > 0.055 ? this.slow + 1 : Math.max(0, this.slow - 1);
     if (this.slow > 30 && this.scale > 0.5) {
       this.slow = 0;
@@ -635,12 +655,14 @@ export class World {
     }
   };
   start() {
-    if (!this.raf && this.visible && !this.o.still) {
+    this.paused = false;
+    if (this.ready && !this.raf && this.visible && !this.o.still) {
       this.last = performance.now();
       this.raf = requestAnimationFrame(this.loop);
     }
   }
   stop() {
+    this.paused = true;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
   }
@@ -650,11 +672,13 @@ export class World {
     this.stop();
     this.tween = null;
     this.breath = breath;
+    this.ready = true;
     this.time = time;
     this.draw();
   }
 
   dispose() {
+    this.gone = true;
     this.stop();
     this.watch.disconnect();
     document.removeEventListener('visibilitychange', this.onVisible);

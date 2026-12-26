@@ -43,7 +43,8 @@ export function WorldView({ place }: { place: 'home' | 'calm' }) {
           w.dispose();
           world.current = null;
         };
-        setOn(true);
+        if (still) setOn(true);
+        else w.onReady = () => live && setOn(true);
       })
       .catch((e) => console.warn('living scene unavailable', e));
     return () => {

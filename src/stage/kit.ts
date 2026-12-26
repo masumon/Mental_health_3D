@@ -147,7 +147,7 @@ export class Kit {
     );
   }
   ball(r: number, paint: Paint, put: Put = {}) {
-    return this.add(new THREE.IcosahedronGeometry(r, this.high ? 3 : 2), paint, put);
+    return this.add(round(r, this.high ? 3 : 2), paint, put);
   }
   ring(r: number, tube: number, paint: Paint, put: Put = {}) {
     return this.add(new THREE.TorusGeometry(r, tube, this.high ? 8 : 5, this.high ? 24 : 14), paint, put);
@@ -175,6 +175,15 @@ export class Kit {
   }
 }
 
+/** Round things are worked out once and then copied: a yard has hundreds, and each used to be made from nothing. */
+const ROUNDS = new Map<number, THREE.BufferGeometry>(),
+  BLOBS = new Map<number, THREE.BufferGeometry>();
+function round(r: number, detail: number) {
+  let one = ROUNDS.get(detail);
+  if (!one) ROUNDS.set(detail, (one = new THREE.BufferGeometry().copy(new THREE.IcosahedronGeometry(1, detail))));
+  return one.clone().scale(r, r, r);
+}
+
 const COLOURS = new Map<string, THREE.Color>();
 /** A colour made once and shared, for what a room changes in every frame. Read it, never change it. */
 export const colour = (hex: string) => {
@@ -182,7 +191,7 @@ export const colour = (hex: string) => {
   if (!c) COLOURS.set(hex, (c = new THREE.Color(hex)));
   return c;
 };
-export const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(new THREE.Color(b), THREE.MathUtils.clamp(t, 0, 1));
+export const mix = (a: string, b: string, t: number) => colour(a).clone().lerp(colour(b), THREE.MathUtils.clamp(t, 0, 1));
 /** Rises from a to b; with a above b it falls instead, as in shader code. */
 export const smooth = (a: number, b: number, x: number) =>
   a < b ? THREE.MathUtils.smoothstep(x, a, b) : 1 - THREE.MathUtils.smoothstep(x, b, a);
@@ -369,12 +378,16 @@ export function board(text: string, w: number, h: number, ink: string, paper: st
 
 /** A ball whose vertices are shared, so it stays smooth after it is bent. */
 export function blob(r: number, detail = 2) {
-  const g = new THREE.IcosahedronGeometry(r, detail);
-  g.deleteAttribute('uv');
-  g.deleteAttribute('normal');
-  const m = mergeVertices(g, 1e-4);
-  m.computeVertexNormals();
-  return m;
+  let one = BLOBS.get(detail);
+  if (!one) {
+    const g = new THREE.IcosahedronGeometry(1, detail);
+    g.deleteAttribute('uv');
+    g.deleteAttribute('normal');
+    one = mergeVertices(g, 1e-4);
+    one.computeVertexNormals();
+    BLOBS.set(detail, one);
+  }
+  return one.clone().scale(r, r, r);
 }
 
 /* ---------- Things that grow and stand in the country ---------- */

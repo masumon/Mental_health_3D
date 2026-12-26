@@ -277,7 +277,8 @@ export class Figure {
     this.glow = damp(this.glow, this.glowGoal, 3, dt);
     this.stareNow = damp(this.stareNow, this.stare, 2, dt);
     this.stareMix = damp(this.stareMix, this.stareUp, 2, dt);
-    this.fadeNow = damp(this.fadeNow, this.fade, 3, dt);
+    // Gone before the camera has really set off: it flies past them, and a half-clear body showed the main person's face through itself.
+    this.fadeNow = damp(this.fadeNow, this.fade, 10, dt);
     this.drain = damp(this.drain, this.drainGoal, 1.1, dt);
     if (dt > 0) this.straight = damp(this.straight, this.xrayGoal > 0.02 ? 1 : 0, 3.4, dt);
     this.pose(d);

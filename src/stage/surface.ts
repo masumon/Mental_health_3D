@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { pause } from '../engine/ready';
 import { NOISE, noiseTexture } from './noise';
 
 /** What the build notes about a person's face, kept on the skin material. */
@@ -39,9 +40,11 @@ export async function facePictures(base: string): Promise<FacePictures> {
   const all = c.getImageData(0, 0, s * 2, s * 2).data,
     out = new Uint8Array(s * s * 4);
   // Rows are turned over, so the first row is the chin.
-  for (let y = 0; y < s; y++)
+  for (let y = 0; y < s; y++) {
+    if (y % 32 === 0) await pause();
     for (let x = 0; x < s; x++)
       for (let k = 0; k < 4; k++) out[((s - 1 - y) * s + x) * 4 + k] = all[((y + (k >> 1) * s) * s * 2 + x + (k % 2) * s) * 4]!;
+  }
   const t = new THREE.DataTexture(out, s, s, THREE.RGBAFormat);
   t.generateMipmaps = true;
   t.minFilter = THREE.LinearMipmapLinearFilter;

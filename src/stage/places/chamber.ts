@@ -428,9 +428,21 @@ export const chamber: PlaceMaker = ({ high, u }) => {
     ],
     light: { sun: '#ffe6c2', sunAt: [-4, 3.1, 1.5], sunPower: 4.6, sky: '#e6eded', ground: '#b9a88e', fill: 2.3 },
     shots: {
-      // On a tall screen the patient, who sits at the right, was cut in half; this shows more of them.
-      wide: { target: [0.3, 0.9, 0.85], tall: [0.24, 0.88, 0.7], dir: [1, 0.24, -0.62], radius: 1.1, fov: 46 },
-      talk: { target: [0.2, 0.95, 0.88], dir: [1, 0.16, -0.12], radius: 0.92, fov: 60 },
+      // From the side a tall screen cut the patient or the doctor in half. From the corner by the window all three are whole.
+      wide: {
+        target: [0.3, 0.9, 0.85],
+        dir: [1, 0.24, -0.62],
+        radius: 1.1,
+        fov: 46,
+        onTall: { target: [0.3, 0.92, 0.75], dir: [-1.5, 0.75, 1.1], radius: 1.05 },
+      },
+      talk: {
+        target: [0.2, 0.95, 0.88],
+        dir: [1, 0.16, -0.12],
+        radius: 0.92,
+        fov: 60,
+        onTall: { target: [0.25, 0.92, 0.75], dir: [-1.5, 0.62, 1.7], radius: 1.05 },
+      },
       doctor: { target: [0.3, 1.08, 1.6], dir: [-0.42, 0.08, -1], radius: 0.4, fov: 38 },
       face: { target: [0.02, 1.13, 0.06], dir: [0.62, 0.04, 1], radius: 0.26, fov: 34 },
       pair: { target: [0.32, 0.95, 0.05], dir: [-0.14, 0.14, 1], radius: 0.58, fov: 42 },

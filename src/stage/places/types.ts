@@ -26,6 +26,8 @@ export interface Shot {
   radius: number;
   /** Where to look on a tall screen, when a wide aim would leave the person at the edge. */
   tall?: P3;
+  /** On a tall screen, a place of its own for the camera, when stepping back is not enough: nobody may be cut in half. */
+  onTall?: { target: P3; dir: P3; radius: number };
   /** Lens in degrees. */
   fov?: number;
   /** The thing looked at is far behind a person: nothing is left out of focus, or the face would be a smudge. */

@@ -10,6 +10,7 @@ import { EMPTY_STAGE, type StageState } from './state';
 import type { CastMember, Casting, Place } from './places/types';
 import { OVERLAY } from '../engine/lens';
 import { ROOM } from '../engine/roomCache';
+import { shadersReady } from '../engine/ready';
 import { isLying, isStanding, type PoseId } from './poses';
 
 export interface StageDrive {
@@ -252,9 +253,9 @@ export class Stage {
     const s = b?.place.shots[id];
     if (!b || !s) return null;
     return {
-      target: new THREE.Vector3(...(tall && s.tall ? s.tall : s.target)).multiplyScalar(STAGE_SCALE).add(b.offset!),
-      dir: new THREE.Vector3(...s.dir),
-      radius: s.radius * STAGE_SCALE,
+      target: new THREE.Vector3(...((tall && (s.onTall?.target ?? s.tall)) || s.target)).multiplyScalar(STAGE_SCALE).add(b.offset!),
+      dir: new THREE.Vector3(...((tall && s.onTall?.dir) || s.dir)),
+      radius: ((tall && s.onTall?.radius) || s.radius) * STAGE_SCALE,
       fov: s.fov ?? 30,
       deep: s.deep ?? false,
     };
@@ -352,10 +353,31 @@ export class Stage {
   }
 
   /** Works out the light around a place before anyone sees it. */
-  prepare(id: PlaceId) {
-    const b = this.places.get(id),
-      now = this.current;
+  async prepare(id: PlaceId): Promise<void> {
+    const b = this.places.get(id);
     if (!b || b.around) return;
+    // Its few plain shaders first, so that taking the picture does not make the page wait for them.
+    const { renderer } = this.o,
+      speck = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+    this.aside(b, () =>
+      this.plainly(b, (top) => {
+        const was = renderer.getRenderTarget();
+        renderer.setRenderTarget(speck);
+        renderer.compile(top, new THREE.PerspectiveCamera());
+        renderer.setRenderTarget(was);
+      }),
+    );
+    speck.dispose();
+    await shadersReady(renderer, () => !this.gone);
+    // The story may have come here meanwhile, and taken the picture itself.
+    if (this.gone || b.around) return;
+    this.aside(b, () => this.surround(b));
+  }
+
+  /** Does something with a place as if it were the one shown, and leaves the one that is shown as it was. */
+  private aside(b: Built, run: () => void) {
+    const now = this.current;
+    if (now === b) return run();
     const at = this.group.position.clone(),
       power = [this.sun.intensity, this.fill.intensity],
       air = this.air;
@@ -363,7 +385,7 @@ export class Stage {
     b.root.visible = true;
     this.group.position.copy(b.offset!);
     this.light(b);
-    this.surround(b);
+    run();
     b.root.visible = false;
     this.group.position.copy(at);
     this.air = air;
@@ -404,16 +426,14 @@ export class Stage {
     };
   }
 
-  /** Takes a picture all round from where the main person is, so that walls, ground and sky light the people as they would. */
-  private surround(b: Built) {
-    const { renderer } = this.o,
-      l = b.place.light,
+  /** Shows a place without its people and in plain colours for as long as `run` takes, for the picture taken all round. */
+  private plainly(b: Built, run: (top: THREE.Scene) => void) {
+    const l = b.place.light,
       hidden = [...b.people.values()].map((p) => p.figure.root),
       was = hidden.map((h) => h.visible),
       top = new THREE.Scene(),
       up = this.group.parent,
-      was3 = [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value],
-      shadows = renderer.shadowMap.autoUpdate;
+      was3 = [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value];
     for (const h of hidden) h.visible = false;
     for (const m of b.marks.values()) {
       m.sprite.visible = false;
@@ -425,11 +445,17 @@ export class Stage {
     b.place.update(0, 0, false, 0, this.state?.place === b.id ? this.state : { ...EMPTY_STAGE, place: b.id }, true);
     // For this blurred picture things need their colours, not their grain: one short shader instead of a second set of long ones.
     const real: [THREE.Mesh, THREE.Material][] = [],
-      plain: THREE.Material[] = [];
+      plain = (b.plain ??= new Map());
     b.root.traverse((o) => {
       const mesh = o as THREE.Mesh,
         m = mesh.material as THREE.MeshStandardMaterial | undefined;
       if (!m?.isMeshStandardMaterial) return;
+      real.push([mesh, m]);
+      const have = plain.get(m);
+      if (have) {
+        mesh.material = have;
+        return;
+      }
       const p = new THREE.MeshLambertMaterial({
         color: m.color.clone().multiplyScalar(0.92),
         vertexColors: m.vertexColors,
@@ -442,25 +468,32 @@ export class Stage {
         opacity: m.opacity,
         depthWrite: m.depthWrite,
       });
-      real.push([mesh, m]);
-      plain.push(p);
+      plain.set(m, p);
       mesh.material = p;
     });
     top.add(this.group);
     top.updateMatrixWorld(true);
-    const eye = b.people.get(b.place.hero)!.figure.root.localToWorld(new THREE.Vector3(0, b.laid ? 0.9 : 1.15, 0.45)),
-      maker = new THREE.PMREMGenerator(renderer);
-    renderer.shadowMap.needsUpdate = true;
-    b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: 128, position: eye });
-    maker.dispose();
+    run(top);
     up?.add(this.group);
     for (const [mesh, m] of real) mesh.material = m;
-    for (const p of plain) p.dispose();
-    renderer.shadowMap.autoUpdate = shadows;
     hidden.forEach((h, i) => {
       h.visible = was[i]!;
     });
     [this.u.uDim.value, this.u.uMood.value, this.u.uPale.value] = was3 as [number, number, number];
+  }
+
+  /** Takes a picture all round from where the main person is, so that walls, ground and sky light the people as they would. */
+  private surround(b: Built) {
+    const { renderer } = this.o;
+    this.plainly(b, (top) => {
+      const eye = b.people.get(b.place.hero)!.figure.root.localToWorld(new THREE.Vector3(0, b.laid ? 0.9 : 1.15, 0.45)),
+        maker = new THREE.PMREMGenerator(renderer);
+      renderer.shadowMap.needsUpdate = true;
+      b.around = maker.fromScene(top, 0.03, 0.05, 160, { size: 128, position: eye });
+      maker.dispose();
+    });
+    for (const p of b.plain?.values() ?? []) p.dispose();
+    b.plain = undefined;
     b.lit = [];
     b.root.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
@@ -690,6 +723,8 @@ interface Built {
   offset?: THREE.Vector3;
   laid?: boolean;
   around?: THREE.WebGLRenderTarget;
+  /** Its surfaces in plain colours, only until the picture all round is taken. */
+  plain?: Map<THREE.Material, THREE.Material>;
   lit?: THREE.MeshStandardMaterial[];
 }
 
