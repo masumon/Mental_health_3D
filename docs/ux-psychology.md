@@ -1,6 +1,6 @@
 # Where everything sits, and why
 
-> **From 25 December 2026 the final page-by-page plan is [ui-plan.md](ui-plan.md).** Where sizes, places or words differ, that page is right; the reasons and sources here still hold.
+> **From 26 December 2026 the look, layout and sizes are in [new-look.md](new-look.md); what it does not say is in [ui-plan.md](ui-plan.md).** Where sizes, places or words differ, those pages are right, in that order; the reasons and sources here still hold.
 
 The decision guide for every screen of the website and the Android app. Read it before you add or move a button, a card, a grid, a sheet or a page. How things look (colours, type, sizes) is in the [design system](design-system.md). What changes for someone who cannot read, a child, an older person or a helper is in [one app for everyone](design-for-everyone.md). This page is about what a thing is for, where it goes, and which finding it rests on.
 

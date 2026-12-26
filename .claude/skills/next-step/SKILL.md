@@ -39,7 +39,7 @@ Look at the row for this step only. Run the check; if it answers, use it and ins
 
 1. Write the plan in five lines at most: what, which files, how it is proved. Then begin, without waiting.
 2. Open the one skill that fits: `phone-speed`, `test-on-phone`, `body-layers`, `body`, `make-story`, `plate-scene`, `make-place`, `make-person`, `polish-scene`, `fix-checks`.
-3. For a page or a control, `docs/prototype/` is the final look and behaviour, and wins over the plan where they differ. Search its README for that page and read only that part. Compare at 390 x 844 (`npx vite docs/prototype --port 5199`).
+3. For a page or a control, `docs/new-look.md` is the final look, layout and sizes, and wins wherever pages differ; read its part 2 and the row of your page. For behaviour it does not cover, use `docs/prototype/`: search its README for that page and read only that part. Compare at 390 x 844 (`npx vite docs/prototype --port 5199`).
 4. The smallest change that gives the best result, by the plan's way or a better one (below). A picture before, one after, from the same place.
 
 ### A better way is welcome
@@ -48,7 +48,7 @@ The owner said on 25 December 2026: use better technology or a better plan freel
 
 - Say in one or two lines why it is better. Prove it with a before and after: picture, number or test. Not better: keep the old way.
 - Write the new way into the plan and `docs/work-log.md`, so that the next chat follows it. Too big for this chat: add a ☐ row to the "অগ্রগতি" table in the right place, and go on.
-- Look and behaviour: improve freely inside `docs/prototype/`. A change to its navigation or overall look is shown to the owner as before and after pictures.
+- Look and behaviour: improve freely inside `docs/new-look.md`. A change to the navigation or overall look is shown to the owner as before and after pictures.
 - Not changed by this: "Never" in `CLAUDE.md`, zero cost, and what is asked of the owner below.
 
 ## 4. Prove it

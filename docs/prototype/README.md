@@ -1,5 +1,7 @@
 # অ্যাপের ডেমো: শেষ UI, UX আর আচরণের রেফারেন্স
 
+> **২৬ ডিসেম্বর ২০২৬ থেকে চেহারা, সাজ আর মাপ [new-look.md](../new-look.md) থেকে।** এই ডেমো শুধু আচরণের জন্য, যেখানে new-look.md কিছু বলেনি।
+
 মালিকের কথায় (২৪-১২-২০২৬): এই ডেমোটাই শেষ অ্যাপের চেহারা আর আচরণ। আসল অ্যাপ বানানোর সময় এটা চালিয়ে, দেখে দেখে মেলান। `js/engine.js` আসল অ্যাপের 3D ইঞ্জিন থেকে বানানো, ওটা হাতে বদলাবেন না। অ্যাপের কোড এতে বদলায়নি।
 
 This folder is a plain HTML, CSS and JavaScript demo. It is the reference for how the app must look and behave. It is not the app and it is not imported by the app.

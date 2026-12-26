@@ -8,7 +8,7 @@ The live board of this project. **Every agent and every developer reads this pag
 >
 > **PC-তে Claude Code: `/next-step` লিখলেই পরের কাজ শুরু হয় ([skill](../.agents/skills/next-step/SKILL.md)); এক chat-এ এক টুকরা, তারপর `/clear`।** ক্লাউড এজেন্টরা থেমে আছে, নিচের "Next" তালিকার **C** সারিও এখন PC-র; ক্রম পরিকল্পনার।
 >
-> **চেহারা আর আচরণের রেফারেন্স, চালানো যায় এমন ডেমো: [docs/prototype/](prototype/README.md)**
+> **চেহারা, সাজ আর মাপ: [docs/new-look.md](new-look.md)।** আচরণের ডেমো: [docs/prototype/](prototype/README.md)
 
 ## Where it stands (updated 2026-12-24, PC wrap-up)
 

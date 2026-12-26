@@ -1,6 +1,6 @@
 # Design system
 
-> **From 25 December 2026 the final page-by-page plan is [ui-plan.md](ui-plan.md).** Where sizes, places or words differ, that page is right; the reasons and sources here still hold.
+> **From 26 December 2026 the look, layout and sizes are in [new-look.md](new-look.md); what it does not say is in [ui-plan.md](ui-plan.md).** Where sizes, places or words differ, those pages are right, in that order; the reasons and sources here still hold.
 
 **Feeling.** A quiet place that is not in a hurry. Nothing blinks, shouts, counts or rewards.
 

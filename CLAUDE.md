@@ -17,7 +17,8 @@ Short 3D stories in Bengali about mind, brain and body, for people in Bangladesh
 | Need | Place |
 |---|---|
 | order of work, what counts as done | `docs/plan.md`, only the current part; it names what to look up in `docs/implementation-plan.md` |
-| final look and behaviour | `docs/prototype/` |
+| final look, layout and sizes | `docs/new-look.md` |
+| behaviour it does not cover | `docs/prototype/` |
 | rules, commands and folders in full | `AGENTS.md`, search it, do not read it whole |
 | stories (edit these, then `npm run content`) | `tools/content/<story>.source.mjs` |
 | people and places; body and drawing; pages | `src/stage`; `src/engine`; `src/ui` |
