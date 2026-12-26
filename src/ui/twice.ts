@@ -17,7 +17,7 @@ export function steady(gap = TWICE, now: () => number = () => performance.now())
 }
 
 /** How far a trembling finger strays between its two touches, in CSS pixels. */
-const STRAY = 40;
+export const STRAY = 40;
 
 /** What was touched, by its name; nothing when it is not a control. */
 const named = (e: Event) => {

@@ -72,7 +72,7 @@ export function AdultDoor({ children }: { children: ReactNode }) {
           </ul>
         )}
         <p>
-          <button className="link" onClick={() => answer(null)}>
+          <button className="btn bare" onClick={() => answer(null)}>
             ভুল চেপেছি
           </button>
         </p>

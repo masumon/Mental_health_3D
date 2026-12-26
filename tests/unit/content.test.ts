@@ -19,7 +19,7 @@ import type { InsideData } from '../../src/content/inside';
 import { framesOf } from '../../src/ui/frames';
 import practice from '../../src/content/practice.json';
 import { banglaDate, talkOpen } from '../../src/ui/dates';
-import { faceOf, FEEL, FOR_ALL, grave, groupsOf, OPEN, PLACE, SPOTS } from '../../src/ui/pick';
+import { faceOf, FEEL, FOR_ALL, grave, groupsOf, OPEN, SPOTS } from '../../src/ui/pick';
 
 /** Source text with every indented line joined to the one before, so that a search does not depend on where the formatter breaks a line. */
 const source = (path: string) => readFileSync(path, 'utf8').replace(/\n[ \t]+/g, ' ');
@@ -426,7 +426,11 @@ describe('choosing a story', () => {
     for (const t of OPEN) {
       const lesson = JSON.parse(readFileSync(`src/content/lessons/${t.id}.json`, 'utf8')) as { duration: number };
       expect(t.min, t.id).toBe(Math.max(1, Math.round(lesson.duration / 60)));
-      if (t.place) expect(PLACE[t.place], t.id).toBeTruthy();
+      if (t.place)
+        expect(
+          SPOTS.some((p) => p.of.includes(t.place!)),
+          t.id,
+        ).toBe(true);
     }
   });
   // Stories about getting help are not felt in a part of the body; they have their own door on the first page and among the topics.

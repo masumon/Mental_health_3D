@@ -4,6 +4,8 @@ import family from '../../src/content/family.json';
 import practice from '../../src/content/practice.json';
 import { TOPICS } from '../../src/content';
 import { P, THINGS } from '../../src/ui/icons';
+import { orgOf, yearOf } from '../../src/content/orgs';
+import { SOURCES } from '../../src/content/sources';
 import { faceOf, FEEL, FOR_ALL, groupsOf } from '../../src/ui/pick';
 
 describe('pages', () => {
@@ -21,6 +23,15 @@ describe('pages', () => {
     expect(faces.every(Boolean)).toBe(true);
     expect(new Set(faces).size).toBe(faces.length);
     expect(TOPICS.length).toBeGreaterThan(0);
+  });
+  it('every source says who stands behind it, and when, in Bengali', () => {
+    for (const s of SOURCES) {
+      expect(orgOf(s), s.id).toMatch(/[ঀ-৿]/);
+      expect(`${orgOf(s)} ${yearOf(s)}`, s.id).not.toMatch(/[A-Za-z0-9]/);
+    }
+    expect(orgOf({ org: 'NHS', kind: 'guideline' })).toContain('যুক্তরাজ্য');
+    expect(orgOf({ org: 'NIMH, Bangladesh', kind: 'study' })).toContain('ঢাকা');
+    expect(yearOf({ year: '2011, updated 2020' })).toBe('২০১১, হালনাগাদ ২০২০');
   });
   it('the notes of the sources are in the words of a reader', () => {
     for (const s of evidence.sources)

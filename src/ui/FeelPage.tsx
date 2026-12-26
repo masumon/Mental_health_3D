@@ -67,7 +67,6 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
             say={card(t)}
             under={beside ? seenIn(t.id)!.taken : undefined}
             still={beside ? seenIn(t.id)!.still : t.still}
-            where={false}
             time={!beside}
             now={now === i + 1}
           />
@@ -79,11 +78,11 @@ export function FeelPage({ near: beside = false }: { near?: boolean }) {
           <h2 id="none">কেউ অসুস্থ নয়, শুধু জানতে চাই</h2>
           <p>মন আর শরীর কীভাবে কাজ করে, ঘুরে দেখতে পারেন।</p>
           <p className="pairs">
-            <a className="btn quiet" href="#/body">
+            <a className="btn bare" href="#/body">
               <Pic name="body" />
               শরীরে স্পর্শ করে দেখুন
             </a>
-            <a className="btn quiet" href="#/topics">
+            <a className="btn bare" href="#/topics">
               <Pic name="book" />
               সব গল্প
             </a>

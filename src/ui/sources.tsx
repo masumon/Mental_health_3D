@@ -1,21 +1,34 @@
 import { useState } from 'react';
 import { loadLesson, TOPICS } from '../content';
+import { orgOf, yearOf } from '../content/orgs';
 import { SOURCE, SOURCES, type EvidenceSource } from '../content/sources';
 import { Icon } from './icons';
 import { fold, isOpen } from './pick';
 import { bn } from './settings';
 
+/** The name in its own letters, so that a screen reader says it in its own tongue. */
+const Name = ({ of: s }: { of: EvidenceSource }) => (
+  <span lang={/[ঀ-৿]/.test(s.org + s.title) ? undefined : 'en'}>
+    {s.org}: {s.title}
+  </span>
+);
+
+/** Under a page: two lines here can read, then the way to the page itself. The original names stand on `#/sources`. */
 export const SourceList = ({ ids }: { ids: string[] }) => (
   <ul className="sources">
     {[...new Set(ids)].map((id) => {
       const s = SOURCE.get(id)!;
       return (
         <li key={id}>
-          <a href={s.url} target="_blank" rel="noreferrer noopener">
-            {s.org}: {s.title}
-            {s.year && ` (${s.year})`}
-          </a>
+          <b>{[orgOf(s), yearOf(s)].filter(Boolean).join(', ')}</b>
+          <span>যা সমর্থন করে: {s.supports}</span>
           {s.limits && <span>সীমাবদ্ধতা: {s.limits}</span>}
+          <a href={s.url} target="_blank" rel="noreferrer noopener">
+            সূত্র দেখুন
+            <span className="sr">
+              : <Name of={s} />
+            </span>
+          </a>
         </li>
       );
     })}
@@ -26,9 +39,9 @@ const Full = ({ of }: { of: EvidenceSource[] }) => (
   <ul className="sources full">
     {of.map((s) => (
       <li key={s.id}>
+        <b>{[orgOf(s), yearOf(s)].filter(Boolean).join(', ')}</b>
         <a href={s.url} target="_blank" rel="noreferrer noopener">
-          {s.org}: {s.title}
-          {s.year && ` (${s.year})`}
+          <Name of={s} />
         </a>
         <span>যা সমর্থন করে: {s.supports}</span>
         {s.limits && <span>সীমাবদ্ধতা: {s.limits}</span>}
@@ -66,7 +79,7 @@ export function AllSources() {
   const words = fold(text).split(' ').filter(Boolean);
   const found = words.length
     ? SOURCES.filter((s) => {
-        const h = fold(`${s.org} ${s.title} ${s.year} ${s.supports}`);
+        const h = fold(`${s.org} ${orgOf(s)} ${s.title} ${s.year} ${s.supports}`);
         return words.every((w) => h.includes(w));
       })
     : [];

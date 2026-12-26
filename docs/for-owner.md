@@ -5,6 +5,7 @@
 ## নতুন চেহারা (সারি ন১–ন৪)
 
 - [ ] ন১: আগে `test-results/pages/before.webp`, পরে `after-dawn.webp`, `after-dusk.webp`, `after-night.webp` ("খুব মৃদু"): রং, কার্ড, ওপরের bar চোখে আরাম লাগে কি না
+- [ ] ন২: আগে `test-results/pages/n2-before.webp`, পরে `n2-after.webp`, ছোট ফোনে বড় অক্ষরে `n2-320.webp`: শুরুর নিচের তিন ছবি, দলের নতুন ছবি, সূত্রের বাংলা লাইন
 
 ## ফোনে নতুন APK (২৬ ডিসেম্বর, রাত ১২:৫৫)
 

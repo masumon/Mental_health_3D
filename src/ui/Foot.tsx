@@ -4,15 +4,15 @@ import site from '../config/site.config.json';
 const o = site.organisation;
 /** Who made it and who stands behind it: quietly, on the first page's foot and the About page, nowhere else. */
 export const Credit = () => (
-  <>
-    <p>
+  <p className="credit">
+    <span>
       Developer:{' '}
       <a href={DEVELOPER.url} target="_blank" rel="noreferrer noopener">
         {DEVELOPER.name}
       </a>
-    </p>
+    </span>
     {o.name && (
-      <p>
+      <span>
         Powered by{' '}
         {o.website ? (
           <a href={o.website} target="_blank" rel="noreferrer noopener">
@@ -21,7 +21,7 @@ export const Credit = () => (
         ) : (
           o.name
         )}
-      </p>
+      </span>
     )}
-  </>
+  </p>
 );

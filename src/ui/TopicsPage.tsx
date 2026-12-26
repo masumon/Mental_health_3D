@@ -104,12 +104,12 @@ export function TopicsPage({ open }: { open?: string }) {
         </>
       )}
       <p className="pairs">
-        <a className="btn quiet" href="#/feel">
+        <a className="btn bare" href="#/feel">
           <Pic name="heart" />
           কোনটা জানি না
         </a>
         {ADULT.length > 0 && (
-          <a className="btn quiet" href="#/adults">
+          <a className="btn bare" href="#/adults">
             <Icon name="lock" />
             বড়দের কথা
           </a>

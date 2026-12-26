@@ -11,17 +11,6 @@ export const OPEN = FOR_ALL.filter(isOpen);
 export const LATER = FOR_ALL.filter((t) => !isOpen(t));
 export const FEEL = OPEN.filter((t) => t.feels?.length);
 
-/** The body parts a story can be felt in, as said on its card. */
-export const PLACE: Record<string, string> = {
-  head: 'মাথায়',
-  face: 'মুখে',
-  neck: 'ঘাড়ে, গলায়',
-  chest: 'বুকে',
-  belly: 'পেটে',
-  back: 'পিঠে',
-  hands: 'হাতে',
-  whole: 'সারা শরীরে',
-};
 /**
  * The places asked on both pages of feelings, with one name and one order on each: here the stories a place covers, in inside.json
  * its signs. `also` is a story felt there too, and which of its own words say so.
@@ -43,14 +32,14 @@ export const mixed = <T>(by: T[][]): T[] =>
  * A group not named here shows its first story that has a picture.
  */
 const FACE: Record<string, string> = {
-  mind: 'in-onset-2',
-  home: 'pp-lamp-2',
+  mind: 'te-knot-4',
+  home: 'pp-close-4',
   mistaken: 'ep-onset-3',
-  work: 'an-road-2',
-  young: 'cf-torch-1',
+  work: 'an-line-3',
+  young: 'qc-close-1',
   habit: 'om-mother-4',
   loss: 'oa-onset-2',
-  care: 'wh-friend-3',
+  care: 'rc-again-4',
 };
 export const faceOf = (group: string) => FACE[group] ?? OPEN.find((t) => t.group === group && t.still)?.still;
 

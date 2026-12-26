@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ReviewNote } from './common';
+import { ReviewNote, Sheet } from './common';
 import { Credit } from './Foot';
 import { Icon, Pic } from './icons';
 import { Danger } from './Places';
@@ -19,16 +19,24 @@ const LINES = [
 
 const DOORS = [
   { href: '#/body', still: 'what-1', title: 'শরীরে কী হচ্ছে', line: 'ঘুরিয়ে, স্পর্শ করে দেখুন' },
-  { href: '#/topics', still: 'te-knot-4', title: 'আমার মতো কেউ', line: 'ভেতর থেকে দেখা' },
+  { href: '#/topics', still: 'in-onset-2', title: 'আমার মতো কেউ', line: 'ভেতর থেকে দেখা' },
   { href: '#/near', still: 'in-companion-4', title: 'পাশের মানুষের জন্য', line: 'তাকে বুঝতে চাই' },
 ];
 
+/** What waits below: three pictures, each opening its own sheet. */
+const MORE = [
+  { id: 'today', still: 'pc-breath-1', name: 'আজকের জন্য', title: 'আজকের জন্য' },
+  { id: 'look', still: 'heart-1', name: 'দেখুন', title: 'দেখুন ও জানুন' },
+  { id: 'show', still: 'oa-record-1', name: 'দেখান', title: 'দেখান ও জানান' },
+] as const;
+
 /**
  * Whoever feels worst comes first and never has to scroll. Then three ways in that need no name: the body,
- * somebody like me, somebody beside me. Everything else waits, closed, under one word.
+ * somebody like me, somebody beside me. Everything else waits below, in three.
  */
 export function Home() {
   const [now, setNow] = useState(-1);
+  const [open, setOpen] = useState<(typeof MORE)[number] | null>(null);
   const place = getPlace();
   return (
     <main className="home" tabIndex={-1}>
@@ -47,11 +55,6 @@ export function Home() {
               <i>আস্তে শ্বাস, নরম কণ্ঠ</i>
             </span>
           </a>
-          {place && (
-            <a className="btn quiet wide" href={`#/lesson/${place.lesson}/${place.scene}`}>
-              <Icon name="play" fill /> আগের গল্পটা চালিয়ে যান
-            </a>
-          )}
           <div className="trio">
             {DOORS.map((d, i) => (
               <a key={d.href} className="door" href={d.href} data-now={now === i + 2}>
@@ -63,53 +66,67 @@ export function Home() {
               </a>
             ))}
           </div>
+          {place && (
+            <a className="btn bare wide" href={`#/lesson/${place.lesson}/${place.scene}`}>
+              <Icon name="play" fill /> আগের গল্পটা চালিয়ে যান
+            </a>
+          )}
           <Danger now={now === 5} />
         </div>
       </section>
       <div className="below">
         <div className="page">
-          <details className="home-more">
-            <summary>আরও</summary>
-            <section aria-labelledby="for-today">
-              <h2 id="for-today">আজকের জন্য</h2>
-              <Today />
-              <Pictures of={WAYS.today} />
-              <a className="btn quiet wide" href="#/plan">
-                আমার নিজের নোট
-              </a>
-            </section>
-            <section aria-labelledby="to-look">
-              <h2 id="to-look">দেখুন ও জানুন</h2>
-              <Pictures of={WAYS.look} />
-              <a className="btn quiet wide" href="#/adults">
-                বড়দের কথা
-              </a>
-            </section>
-            <section aria-labelledby="to-show">
-              <h2 id="to-show">দেখান ও জানান</h2>
-              <Pictures of={WAYS.show} />
-              <p className="pairs">
-                <a className="btn quiet" href="#/poster">
-                  দেয়ালে লাগানোর পাতা
-                </a>
-                <a className="btn quiet" href="#/sources">
-                  সূত্র ও প্রমাণ
-                </a>
-                <a className="btn quiet" href="#/about">
-                  পরিচিতি ও লাইসেন্স
-                </a>
-                <button className="btn quiet" onClick={seeWelcomeAgain}>
-                  শুরুর তিনটা কথা আবার
+          <section aria-labelledby="home-more">
+            <h2 id="home-more">আরও</h2>
+            <div className="trio">
+              {MORE.map((m) => (
+                <button key={m.id} className="door" aria-haspopup="dialog" onClick={() => setOpen(m)}>
+                  <img src={picture(m.still)} alt="" loading="lazy" />
+                  <span>
+                    <b>{m.name}</b>
+                  </span>
                 </button>
-              </p>
-            </section>
-          </details>
+              ))}
+            </div>
+          </section>
           <ReviewNote />
           <footer className="foot">
             <Credit />
           </footer>
         </div>
       </div>
+      {open && (
+        <Sheet title={open.title} onClose={() => setOpen(null)}>
+          {open.id === 'today' && <Today />}
+          <Pictures of={WAYS[open.id]} />
+          {open.id === 'today' && (
+            <a className="btn quiet wide" href="#/plan">
+              আমার নিজের নোট
+            </a>
+          )}
+          {open.id === 'look' && (
+            <a className="btn quiet wide" href="#/adults">
+              বড়দের কথা
+            </a>
+          )}
+          {open.id === 'show' && (
+            <p className="pairs">
+              <a className="btn quiet" href="#/poster">
+                দেয়ালে লাগানোর পাতা
+              </a>
+              <a className="btn quiet" href="#/sources">
+                সূত্র ও প্রমাণ
+              </a>
+              <a className="btn quiet" href="#/about">
+                পরিচিতি ও লাইসেন্স
+              </a>
+              <button className="btn quiet" onClick={seeWelcomeAgain}>
+                শুরুর তিনটা কথা আবার
+              </button>
+            </p>
+          )}
+        </Sheet>
+      )}
     </main>
   );
 }

@@ -43,10 +43,6 @@ export function InsideList() {
         <>
           <Rows of={signs} now={now} />
           <More onClick={more} />
-          <a className="btn bare wide" href="#/feel">
-            <Pic name="book" />
-            আমার মতো কারও গল্প
-          </a>
           {!place && (
             <div className="folds">
               {data.paths.map((p) => (
@@ -58,6 +54,10 @@ export function InsideList() {
               <Problems />
             </div>
           )}
+          <a className="btn bare wide" href="#/feel">
+            <Pic name="book" />
+            আমার মতো কারও গল্প
+          </a>
         </>
       )}
       <Nothing />

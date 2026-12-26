@@ -414,6 +414,12 @@ small {
   border-top: 1px solid var(--line);
   padding-top: var(--g-m);
 }
+.page .review.card {
+  padding: var(--g-m) var(--g-l);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--surface);
+}
 summary {
   cursor: pointer;
   min-height: var(--tap);
@@ -494,6 +500,26 @@ details[open] > summary::before {
   align-items: center;
   min-height: 48px;
 }
+/* One left over at the end lies down across both columns, so that nothing stands beside an empty place. */
+.ways > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.ways > :last-child:nth-child(odd) a {
+  flex-direction: row;
+  align-items: center;
+}
+.ways > :last-child:nth-child(odd) img {
+  flex: none;
+  width: 120px;
+}
+/* On a sheet the ground is the colour of a card, so the cards take the next one. */
+.sheet :is(.ways a, .faces button:not([aria-pressed='true'])) {
+  background: var(--surface-2);
+}
+.ways i {
+  color: var(--dim);
+  font-size: var(--t-s);
+}
 .ways b {
   display: block;
   font: 600 var(--t-m)/var(--lh-row) var(--head);
@@ -553,6 +579,23 @@ details[open] > summary::before {
   align-items: center;
   min-height: var(--tap);
   margin-inline-end: 18px;
+}
+/* One quiet line in the middle; where it does not fit, two, and the dot between goes. */
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--g-s);
+  font-size: var(--t-xs);
+}
+.credit a {
+  margin: 0;
+}
+@media (min-width: 440px) {
+  :root:not([data-big]) .credit > :not(:first-child)::before {
+    content: '· ';
+  }
 }
 
 /* The living place behind the home and calm pages. */
@@ -644,24 +687,15 @@ html[data-place='world'] {
   grid-column: 1 / -1;
 }
 /* The three ways in: a picture, a few words and a mark that says "go". */
+/* Words alone would lie on the water. */
+.arrive .btn.bare {
+  background: rgb(var(--veil) / 0.8);
+}
 .arrive .say p {
   font-weight: 600;
 }
 .arrive .acts.start {
   grid-template-columns: minmax(0, 1fr);
-}
-.home-more summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
-  border-radius: var(--r-m);
-  background: var(--surface);
-  font: 600 var(--t-m)/var(--lh-row) var(--head);
-  cursor: pointer;
-}
-.home-more[open] summary {
-  margin-bottom: 18px;
 }
 i {
   font-style: normal;
@@ -2746,8 +2780,7 @@ dd {
   }
   .feels,
   .insides,
-  .page.list .tiles,
-  .ways {
+  .page.list .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .nowrow {
@@ -2757,9 +2790,6 @@ dd {
   }
 }
 @media (min-width: 900px) {
-  .page.list .ways {
-    grid-template-columns: repeat(4, 1fr);
-  }
   .tabs-bar:not(.low) {
     position: sticky;
     inset: max(56px, var(--tap)) 0 auto;
@@ -2883,7 +2913,7 @@ dd {
   }
   .btn.quiet,
   .tile:not(.pic),
-  :is(.door, .feels a, .insides a),
+  :is(.door, .feels a, .insides a, .ways a, .tile.pic),
   .seg span,
   .call-card {
     box-shadow: inset 0 0 0 2px var(--text);
@@ -3104,15 +3134,24 @@ details[open] > :not(summary) {
   }
 }
 
+/* Where the three ways in lie one under another, danger goes above them: it is never below the first screen for want of room. */
+[data-big] .start > :not(.first, .urgent) {
+  order: 1;
+}
+@media (max-width: 359px) {
+  .start > :not(.first, .urgent) {
+    order: 1;
+  }
+}
 /* Words that need the width: the picture stands beside them. dataset.big is set from the size of the letters. */
-[data-big] :is(.trio, .feels, .insides) {
+[data-big] :is(.trio, .feels, .insides, .ways, .tiles) {
   grid-template-columns: minmax(0, 1fr);
 }
-[data-big] :is(.door, .feels a, .insides a) {
+[data-big] :is(.door, .feels a, .insides a, .ways a, .tile.pic) {
   flex-direction: row;
   align-items: center;
 }
-[data-big] :is(.door, .feels a, .insides a) > img {
+[data-big] :is(.door, .feels a, .insides a, .ways a, .tile.pic) > img {
   flex: none;
   align-self: stretch;
   width: 96px;
@@ -3121,14 +3160,14 @@ details[open] > :not(summary) {
   aspect-ratio: auto;
 }
 @media (max-width: 359px) {
-  :is(.trio, .feels, .insides) {
+  :is(.trio, .feels, .insides, .ways, .tiles) {
     grid-template-columns: minmax(0, 1fr);
   }
-  :is(.door, .feels a, .insides a) {
+  :is(.door, .feels a, .insides a, .ways a, .tile.pic) {
     flex-direction: row;
     align-items: center;
   }
-  :is(.door, .feels a, .insides a) > img {
+  :is(.door, .feels a, .insides a, .ways a, .tile.pic) > img {
     flex: none;
     align-self: stretch;
     width: 96px;

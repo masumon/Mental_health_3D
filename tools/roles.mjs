@@ -47,10 +47,22 @@ const look = () => {
   // Words: cut by a box that hides what does not fit, or past the edge of the screen.
   for (const e of top.querySelectorAll('*')) {
     if (![...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || !seen(e)) continue;
-    const range = document.createRange();
-    range.selectNodeContents(e);
-    const r = range.getBoundingClientRect();
-    if (!r.width) continue;
+    // Its own words only: a child with words is looked at by itself, and one meant for screen readers alone is not seen at all.
+    const boxes = [...e.childNodes]
+      .filter((n) => n.nodeType === 3 && n.data.trim())
+      .flatMap((n) => {
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        return [...range.getClientRects()];
+      })
+      .filter((b) => b.width);
+    if (!boxes.length) continue;
+    const r = {
+      left: Math.min(...boxes.map((b) => b.left)),
+      right: Math.max(...boxes.map((b) => b.right)),
+      top: Math.min(...boxes.map((b) => b.top)),
+      bottom: Math.max(...boxes.map((b) => b.bottom)),
+    };
     let rolls = false;
     for (let b = e; b && b !== document.documentElement; b = b.parentElement) {
       const s = getComputedStyle(b);
@@ -349,6 +361,8 @@ const ROLES = {
     const scale = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--scale'));
     if (Number(scale) < 1.5) bad('settings', `words did not grow (${scale})`);
     await p.keyboard.press('Escape');
+    // The sheet takes its own step off the history; an address opened in the same instant would be undone by it.
+    await settle(p, 400);
     await p.goto(`${site.url}#/lesson/tension`);
     await tap(p, button(p, START));
     await ready(p);
@@ -495,6 +509,17 @@ const ROLES = {
       await settle(h, 500);
       await twice(h, h.locator(find).first());
       if ((await at(h)) !== want) bad('home', `two quick touches on ${find} led to ${await at(h)}`);
+      await h.context().close();
+    }
+    // The same on what opens a sheet: it stays open, and nothing in it is pressed.
+    for (const n of [3, 4, 5]) {
+      const h = await open('#/', o);
+      const d = h.locator('.door').nth(n);
+      await d.scrollIntoViewIfNeeded();
+      await settle(h, 500);
+      await twice(h, d);
+      if ((await at(h)) !== '#/' || (await h.locator('dialog').count()) !== 1)
+        bad('home', `two quick touches on picture ${n + 1} lost its sheet`);
       await h.context().close();
     }
   },

@@ -328,6 +328,22 @@ const suites = {
     assert.equal(await p.evaluate(() => document.documentElement.hasAttribute('data-easy')), true);
     await btn(p, 'এটাই ভালো').click();
     await btn(p, 'এবার দেখুন').click();
+    // Under the first screen three pictures open their own sheets; a link inside goes on, and back comes home in one press.
+    assert.equal(await p.locator('.trio').nth(1).locator('.door').count(), 3);
+    await btn(p, 'আজকের জন্য').click();
+    await btn(p, 'ভালো না').click();
+    await p.getByRole('link', { name: 'কারও সঙ্গে কথা বলুন' }).waitFor();
+    await shut(p);
+    await btn(p, 'দেখুন').click();
+    await p.getByRole('link', { name: 'বড়দের কথা' }).waitFor();
+    await shut(p);
+    await btn(p, 'দেখান').click();
+    await p.getByRole('link', { name: 'সূত্র ও প্রমাণ' }).click();
+    await p.waitForURL(/#\/sources$/);
+    await p.goBack();
+    await p.locator('.arrive').waitFor();
+    assert.equal(await p.locator('dialog').count(), 0);
+    assert.match(p.url(), /#\/$/);
     // By feeling, with nothing named; and the back button of the phone closes a sheet first.
     await p.getByRole('link', { name: /আমার মতো কেউ/ }).click();
     await p.locator('.tiles a').first().waitFor();

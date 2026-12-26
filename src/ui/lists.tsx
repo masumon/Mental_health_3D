@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Topic } from '../content';
 import { Icon } from './icons';
-import { isOpen, PLACE } from './pick';
+import { isOpen } from './pick';
 import { bn } from './settings';
 import { picture } from './ways';
 
@@ -44,13 +44,12 @@ export function Some({ id, of }: { id: string; of: ReactNode[] }) {
   );
 }
 
-/** One story: its picture, what is said about it, how long it is and, if asked, where in the body it is felt. */
+/** One story: its picture, its name and one small line. How long it is stands on its first screen, and here where there is no other line. */
 export function StoryCard({
   t,
   say,
   under,
   still = t.still,
-  where = true,
   time = true,
   now,
 }: {
@@ -58,7 +57,6 @@ export function StoryCard({
   say: string[];
   under?: string;
   still?: string;
-  where?: boolean;
   time?: boolean;
   now?: boolean;
 }) {
@@ -77,12 +75,6 @@ export function StoryCard({
                 <Icon name="clock" />
                 {bn(t.min ?? 1)} মিনিট
               </span>
-              {where && t.place && (
-                <span>
-                  <Icon name="body" />
-                  {PLACE[t.place]}
-                </span>
-              )}
             </small>
           )}
         </span>
@@ -100,7 +92,7 @@ export function Stories({ of, now }: { of: Topic[]; now?: number }) {
       {ready.length > 0 && (
         <ul className="feels">
           {ready.map((t, i) => (
-            <StoryCard key={t.id} t={t} say={[t.title, t.feels?.[0] ? `“${t.feels[0]}”` : t.line]} now={now === i} />
+            <StoryCard key={t.id} t={t} say={[t.title]} under={t.feels?.[0] ? `“${t.feels[0]}”` : t.line} time={false} now={now === i} />
           ))}
         </ul>
       )}

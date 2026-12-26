@@ -7,16 +7,22 @@ import { Icon } from './icons';
 import { Coming, Safe } from './States';
 import { clearTraces } from './seen';
 import { updateSettings, useSettings, type Settings } from './settings';
+import { STRAY, TWICE } from './twice';
 
 /** Where the last touch was, from the left. A sheet opens from there. */
 let touched = '';
 if (typeof window !== 'undefined') window.addEventListener('pointerdown', (e) => (touched = `${e.clientX}px`), true);
+/** Where and when the last click was, before the one now. */
+let clicked = { x: 0, y: 0, t: -Infinity };
+if (typeof window !== 'undefined')
+  window.addEventListener('click', (e) => (clicked = { x: e.clientX, y: e.clientY, t: e.timeStamp }), true);
 
 /** Bottom sheet built on the native dialog, which brings focus trapping and Escape with it. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const leave = useRef(onClose);
   leave.current = onClose;
+  const opener = useRef(clicked);
   useEffect(() => {
     const d = ref.current!;
     if (touched) d.style.setProperty('--from', `calc(${touched} - (100vw - min(100vw, 40rem)) / 2)`);
@@ -37,6 +43,13 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         e.preventDefault();
         onClose();
       }}
+      onClickCapture={(e) => {
+        // The second touch of a trembling hand, still where the first one opened this: it neither shuts the sheet nor presses what came up.
+        const o = opener.current;
+        if (!e.detail || e.timeStamp - o.t >= TWICE || Math.hypot(e.clientX - o.x, e.clientY - o.y) >= STRAY) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
@@ -56,7 +69,9 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
 
 /** The one plain notice that no clinician has checked this yet. It comes off only when a named reviewer is in the data. */
 export const ReviewNote = () => (
-  <p className="review">কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এই অ্যাপ দেখে দেননি। শেখার জন্য দেখুন, চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে নিন।</p>
+  <p className="review card">
+    কোনো মনোরোগ বিশেষজ্ঞ বা মনোবিজ্ঞানী এখনো এই অ্যাপ দেখে দেননি। শেখার জন্য দেখুন, চিকিৎসার সিদ্ধান্ত ডাক্তারের সঙ্গে নিন।
+  </p>
 );
 
 const LazySourceList = lazy(() => import('./sources').then((m) => ({ default: m.SourceList })));
